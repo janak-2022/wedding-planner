@@ -16,11 +16,19 @@ class AuthCubit extends Cubit<AuthState> {
   final email = TextEditingController(text: 'janak@gmail.com');
   final password = TextEditingController(text: 'Admin@123');
 
-  Future<void> init() async {
-    (await _authUc()).fold(
-      (error) => emit(AuthState.failed(message: error.message)),
-      (response) => emit(AuthState.success()),
-    );
+  void init() {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      (await _authUc()).fold(
+        (error) => emit(AuthState.failed(message: error.message)),
+        (response) => Future.microtask(() {
+          if (response) {
+            emit(AuthState.success());
+          } else {
+            emit(const AuthState.failed());
+          }
+        }),
+      );
+    });
   }
 
   Future<void> login(BuildContext context) async {

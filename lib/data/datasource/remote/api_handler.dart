@@ -26,19 +26,15 @@ Future<GenericResponse<T>> request<T>(
       statusCode: response.response.statusCode ?? 0,
     );
   } on DioException catch (e, st) {
-    /*// Handle Dio-specific exceptions
+    // Handle Dio-specific exceptions
     //LoggerHelper.getLogger().severe('DioException', e, st);
-    throw _handleDioError(e);*/
-    throw ApiException(
-      message: e.toString(),
-      statusCode: e.response?.statusCode ?? 0,
-    );
+    throw _handleDioError(e);
   } on ApiException catch (e, st) {
+    LoggerHelper.getLogger(WeddingPlannerApp).severe('ApiException', e, st);
     // Re-throw ApiException to allow higher-level handling
-    //LoggerHelper.getLogger(ClimeactionApp).severe('ApiException', e, st);
     rethrow;
   } catch (e, st) {
-    //LoggerHelper.getLogger(ClimeactionApp).severe('Catch', e, st);
+    LoggerHelper.getLogger(WeddingPlannerApp).severe('Catch', e, st);
     // Catch any unexpected errors and wrap them in an ApiException
     throw ApiException(
       statusCode: -6, // Use a unique status code for unexpected errors
@@ -50,44 +46,26 @@ Future<GenericResponse<T>> request<T>(
 ApiException _handleDioError(DioException error) {
   switch (error.type) {
     case DioExceptionType.connectionTimeout:
-      return ApiException(
-        statusCode: -1,
-        message: 'Connection timeout. Please try again later.',
-      );
     case DioExceptionType.sendTimeout:
-      return ApiException(
-        statusCode: -2,
-        message: 'Request send timeout. Please try again later.',
-      );
     case DioExceptionType.receiveTimeout:
       return ApiException(
         statusCode: -3,
-        message: 'Response receive timeout. Please try again later.',
+        message: error.error.cast<String>() ?? '',
       );
     case DioExceptionType.badResponse:
-      try {
-        return ApiException(
-          statusCode: error.response?.statusCode ?? 501,
-          message:
-              error.response?.data['message'] as String? ??
-              'Bad response from server.',
-        );
-      } catch (e) {
-        return ApiException(
-          statusCode: error.response?.statusCode ?? 501,
-          message: error.response?.statusMessage ?? 'Bad response from server.',
-        );
-      }
+      return ApiException(
+        statusCode: error.response?.statusCode ?? -1,
+        message: error.response?.statusMessage ?? '',
+      );
     case DioExceptionType.cancel:
       return ApiException(
         statusCode: -4,
-        message: 'Request was cancelled. Please try again later.',
+        message: error.error.cast<String>() ?? '',
       );
-    case DioExceptionType.unknown:
     default:
       return ApiException(
         statusCode: -5,
-        message: 'An unknown error occurred. Please try again later.',
+        message: error.error.cast<String>() ?? '',
       );
   }
 }

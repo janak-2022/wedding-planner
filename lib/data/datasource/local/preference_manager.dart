@@ -131,8 +131,12 @@ class PreferenceManager {
   }
 
   Future<bool> isAuthenticated() async {
-    final data = await getUserProfile();
-    return data != null;
+    try {
+      final data = await getUserProfile();
+      return data != null;
+    } catch (error) {
+      throw CacheException(message: error.toString());
+    }
   }
 
   Future<void> setNotificationCount(int count) async {

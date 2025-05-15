@@ -2,20 +2,21 @@ import 'package:perfect_wedding_planner/index.dart';
 
 class German implements Language {
   @override
-  String get appName => 'Perfect Wedding Planner';
+  String get appName => 'Perfekter Hochzeitsplaner';
 
   @override
-  String get yes => 'Yes';
+  String get yes => 'Ja';
 
   @override
-  String get no => 'No';
+  String get no => 'Nein';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'Abbrechen';
 
   @override
-  String get logout => 'Logout';
+  String get logout => 'Abmelden';
 
   @override
-  String get logoutMessage => 'Are you sure you want to logout?';
+  String get logoutMessage =>
+      'Sind Sie sicher, dass Sie sich abmelden möchten?';
 }

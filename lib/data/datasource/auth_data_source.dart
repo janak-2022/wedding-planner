@@ -23,8 +23,8 @@ class AuthDataSourceImpl implements AuthDataSource {
   Future<bool> authenticated() async {
     try {
       return await _preference.isAuthenticated();
-    } catch (error) {
-      throw CacheException(message: error.toString());
+    } on CacheException {
+      rethrow;
     }
   }
 
