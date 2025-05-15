@@ -1,0 +1,49 @@
+import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+
+extension StringExt on String? {
+  void showToast() {
+    if ((this ?? '').isNotEmpty) {
+      Fluttertoast.showToast(
+        msg: this!,
+        backgroundColor: Color(0xFF515151),
+        textColor: Colors.white,
+      );
+    }
+  }
+
+  void showSnackBar({bool isError = false}) {
+    if ((this ?? '').isNotEmpty) {
+      final snackBar = SnackBar(
+        content: Text(this!),
+        backgroundColor: isError ? Colors.red : Colors.black87,
+      );
+
+      //Routes().scaffoldKey.currentState?.showSnackBar(snackBar);
+    }
+  }
+
+  /*Use as followings
+  String template = "Hello %s, you have %s unread messages.";
+  String formatted = template.format(["User Name", 5]);*/
+  String format(List<dynamic> arguments) {
+    // Use 'this' directly as the base string
+    String result = this ?? '';
+
+    // Replace all occurrences of '%s' with arguments, up to the number of arguments provided
+    for (var argument in arguments) {
+      if (!result.contains("%s")) {
+        break; // Exit early if no more placeholders are found
+      }
+      result = result.replaceFirst("%s", argument?.toString() ?? '');
+    }
+
+    return result;
+  }
+
+  String capitalize() {
+    final value = this ?? '';
+    if (value.isEmpty) return value;
+    return value[0].toUpperCase() + value.substring(1);
+  }
+}

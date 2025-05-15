@@ -1,0 +1,21 @@
+import 'package:dio/dio.dart' hide Headers;
+import 'package:perfect_wedding_planner/index.dart';
+import 'package:retrofit/retrofit.dart';
+
+part 'retrofit_service.g.dart';
+
+@RestApi()
+abstract class RetrofitService {
+  factory RetrofitService(Dio dio, {required String baseUrl}) =
+      _RetrofitService;
+
+  @POST(epLogin)
+  Future<HttpResponse<GenericResponse<UserProfile>>> login(
+    @Body() LoginParams params,
+  );
+
+  @POST(epProfile)
+  Future<HttpResponse<GenericResponse<UserProfile>>> getProfile(
+    @Field(pkFCMToken) String? param,
+  );
+}

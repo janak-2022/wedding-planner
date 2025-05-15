@@ -1,0 +1,169 @@
+import 'dart:convert';
+
+import 'package:perfect_wedding_planner/index.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// SharedPreferences wrapper around basic key-values
+class PreferenceManager {
+  /// generate instance for PreferenceManager which takes instance of
+  /// SharedPreferences
+  PreferenceManager(this._preferences);
+
+  static const String _prefTypeBool = 'bool';
+  static const String _prefTypeStringList = 'string_list';
+  static const String _prefTypeInteger = 'int';
+  static const String _prefTypeDouble = 'double';
+  static const String _prefTypeString = 'string';
+
+  static const String _prefLanguage = 'lang';
+  static const String _prefUser = 'user';
+  static const String _prefToken = 'token';
+  static const String _prefFCMToken = 'fcm-token';
+  static const String _prefNotificationCount = 'notification-count';
+
+  final SharedPreferencesAsync _preferences;
+
+  Future<void> _setPref(String key, dynamic value, String type) async {
+    switch (type) {
+      case _prefTypeBool:
+        return _preferences.setBool(key, value as bool);
+      case _prefTypeInteger:
+        return _preferences.setInt(key, value as int);
+      case _prefTypeDouble:
+        return _preferences.setDouble(key, value as double);
+      case _prefTypeString:
+        return _preferences.setString(key, value as String);
+      case _prefTypeStringList:
+        return _preferences.setStringList(key, value as List<String>);
+    }
+  }
+
+  // ignore: unused_element
+  Future<bool> _getBoolPref(String key, {bool defValue = false}) async {
+    return await _preferences.getBool(key) ?? defValue;
+  }
+
+  // ignore: unused_element
+  Future<int> _getIntPref(String key, {int defValue = 0}) async {
+    return await _preferences.getInt(key) ?? defValue;
+  }
+
+  // ignore: unused_element
+  Future<double> _getDoublePref(String key, {double defValue = 0}) async {
+    return await _preferences.getDouble(key) ?? defValue;
+  }
+
+  Future<String> _getStringPref(String key, {String defValue = ''}) async {
+    return await _preferences.getString(key) ?? defValue;
+  }
+
+  // ignore: unused_element
+  Future<List<String>> _getStringListPref(
+    String key, {
+    List<String> defValue = const <String>[],
+  }) async {
+    return await _preferences.getStringList(key) ?? defValue;
+  }
+
+  Future<void> _removePreference(String key) async {
+    return _preferences.remove(key);
+  }
+
+  /// Sets the language for the App
+  Future<void> setLanguage(String languageCode) async {
+    return _setPref(_prefLanguage, languageCode, _prefTypeString);
+  }
+
+  /// Returns current language of the app
+  Future<String> getLanguage() async {
+    return _getStringPref(
+      _prefLanguage,
+      defValue: AppLocalization.localeCodeEn,
+    );
+  }
+
+  /// clears the language storage, App will fallback in English as default
+  Future<void> clearLanguage() async {
+    return _removePreference(_prefLanguage);
+  }
+
+  Future<void> setUserProfile(UserProfile data) {
+    return _setPref(_prefUser, jsonEncode(data.toJson()), _prefTypeString);
+  }
+
+  Future<UserProfile?> getUserProfile() async {
+    final data = await _getStringPref(_prefUser);
+    if (data.isNotEmpty) {
+      return UserProfile.fromJson(jsonDecode(data) as Map<String, dynamic>);
+    } else {
+      return null;
+    }
+  }
+
+  Future<String> getToken() async {
+    return _getStringPref(_prefToken);
+  }
+
+  Future<void> setToken(String token) {
+    return _setPref(_prefToken, token, _prefTypeString);
+  }
+
+  Future<FirebaseToken> getFCMToken() async {
+    final data = await _getStringPref(_prefFCMToken);
+
+    if (data.isNotEmpty) {
+      return FirebaseToken.fromJson(jsonDecode(data) as Map<String, dynamic>);
+    }
+
+    return FirebaseToken();
+  }
+
+  Future<void> setFCMToken(FirebaseToken token) async {
+    final data = await getFCMToken();
+
+    if (!data.synced || data.token != token.token) {
+      return _setPref(
+        _prefFCMToken,
+        jsonEncode(token.toJson()),
+        _prefTypeString,
+      );
+    }
+  }
+
+  Future<bool> isAuthenticated() async {
+    final data = await getUserProfile();
+    return data != null;
+  }
+
+  Future<void> setNotificationCount(int count) async {
+    await _setPref(_prefNotificationCount, count, _prefTypeInteger);
+  }
+
+  Future<int> getNotificationCount() async {
+    return await _getIntPref(_prefNotificationCount);
+  }
+
+  Future<void> clearUser() async {
+    try {
+      return await _removePreference(_prefUser);
+    } catch (error) {
+      throw CacheException(message: error.toString());
+    }
+  }
+
+  Future<void> clearNotifications() async {
+    try {
+      return await _removePreference(_prefNotificationCount);
+    } catch (error) {
+      throw CacheException(message: error.toString());
+    }
+  }
+
+  Future<void> clearAll() async {
+    try {
+      return await _preferences.clear();
+    } catch (error) {
+      throw CacheException(message: error.toString());
+    }
+  }
+}

@@ -1,0 +1,16 @@
+import 'package:perfect_wedding_planner/index.dart';
+
+const pkFCMToken = 'fcm-token';
+
+const String baseUrl = String.fromEnvironment(ekBaseUrl);
+
+const _prefixApiApp = 'api/app';
+
+const _prefixAppAuth = '$_prefixApiApp/auth';
+const _prefixUser = '$_prefixApiApp/user';
+
+const _prefixUserProfile = '$_prefixUser/profile';
+
+// Api EndPoints
+const epLogin = '$_prefixAppAuth/login';
+const epProfile = '$_prefixUserProfile/me';

@@ -1,0 +1,37 @@
+import 'package:flutter/material.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+class TestStyles {
+  factory TestStyles.of(BuildContext context) {
+    _instance ??= TestStyles._();
+    return _instance!;
+  }
+
+  TestStyles._();
+
+  static TestStyles? _instance;
+
+  TextStyle get textStyle => TextStyle(
+    color: AppColors.cPrimary,
+    fontWeight: FontWeight.w400,
+    fontFamily: 'OpenSans',
+  );
+
+  TextStyle get textStyle10 => textStyle.copyWith(fontSize: 10);
+
+  TextStyle get textStyle12 => textStyle.copyWith(fontSize: 12);
+
+  TextStyle get textStyle14 => textStyle.copyWith(fontSize: 14);
+
+  TextStyle get textStyle16 => textStyle.copyWith(fontSize: 16);
+
+  TextStyle get textStyle18 => textStyle.copyWith(fontSize: 18);
+
+  TextStyle get textStyle20 => textStyle.copyWith(fontSize: 20);
+
+  TextStyle get textStyle24 => textStyle.copyWith(fontSize: 24);
+
+  TextStyle get textStyle28 => textStyle.copyWith(fontSize: 28);
+
+  TextStyle get textStyle36 => textStyle.copyWith(fontSize: 36);
+}

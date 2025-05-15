@@ -1,0 +1,19 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'login.freezed.dart';
+
+part 'login.g.dart';
+
+@freezed
+abstract class LoginParams with _$LoginParams {
+  LoginParams._();
+
+  factory LoginParams({
+    required String userId,
+    required String password,
+    @Default(false) bool rememberMe,
+  }) = _LoginParams;
+
+  factory LoginParams.fromJson(Map<String, Object?> json) =>
+      _$LoginParamsFromJson(json);
+}
