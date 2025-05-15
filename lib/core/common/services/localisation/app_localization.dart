@@ -3,16 +3,15 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:perfect_wedding_planner/index.dart';
-import 'package:perfect_wedding_planner/index.dart';
 
 class AppLocalization {
   AppLocalization(this.preferences);
 
   static const localeCodeEn = 'en';
-  static const localeCodeEs = 'es';
+  static const localeCodeEs = 'de';
 
   static const localeNameEn = 'English';
-  static const localeNameEs = 'Spanish';
+  static const localeNameEs = 'German';
 
   static const localeEn = Locale(localeCodeEn);
   static const localeEs = Locale(localeCodeEs);

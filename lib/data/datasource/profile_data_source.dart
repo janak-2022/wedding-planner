@@ -7,7 +7,7 @@ abstract interface class ProfileDataSource {
 
   Future<bool> logout();
 
-  Future<UserProfile> getProfile(String? param);
+  Future<UserProfile> getProfile();
 }
 
 class ProfileDataSourceImpl implements ProfileDataSource {
@@ -22,7 +22,7 @@ class ProfileDataSourceImpl implements ProfileDataSource {
   final RetrofitService _retrofitService;
 
   @override
-  Future<UserProfile> getProfile(String? param) async {
+  Future<UserProfile> getProfile() async {
     try {
       final token = await _preference.getFCMToken();
 

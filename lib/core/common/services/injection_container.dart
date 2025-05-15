@@ -53,7 +53,19 @@ void _diUseCases() {
   sl
     ..registerLazySingleton(() => AuthUC(sl()))
     ..registerLazySingleton(() => LoginUC(sl()))
-    ..registerLazySingleton(() => GetProfileUC(sl()));
+    ..registerLazySingleton(() => GetProfileUC(sl()))
+    ..registerLazySingleton(() => LogoutUC(sl()));
 }
 
-void _diPresentations() {}
+void _diPresentations() {
+  sl
+    ..registerFactory(() => AuthCubit(sl(), sl()))
+    ..registerFactory(() => LandingCubit())
+    ..registerFactory(() => ProfileCubit(sl(), sl()));
+
+  sl
+    ..registerFactory(SplashScreen.new)
+    ..registerFactory(LoginScreen.new)
+    ..registerFactory(LandingScreen.new)
+    ..registerFactory(ProfileScreen.new);
+}

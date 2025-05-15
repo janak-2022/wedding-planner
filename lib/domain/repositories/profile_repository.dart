@@ -5,5 +5,5 @@ abstract interface class ProfileRepository {
 
   ResultFuture<bool> logout();
 
-  ResultFuture<UserProfile> getProfile(String? param);
+  ResultFuture<UserProfile> getProfile();
 }

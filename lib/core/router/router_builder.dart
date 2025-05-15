@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+part 'router_builder.g.dart';
+
+class RoutesNames {
+  static const String root = '/';
+  static const String splash = 'splash';
+  static const String landing = 'landing';
+  static const String login = 'login';
+  static const String profile = 'profile';
+}
+
+@TypedGoRoute<SplashRoute>(
+  name: RoutesNames.splash,
+  path: '${RoutesNames.root}${RoutesNames.splash}',
+)
+class SplashRoute extends GoRouteData {
+  const SplashRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return sl<SplashScreen>();
+  }
+}
+
+@TypedGoRoute<LandingRoute>(
+  name: RoutesNames.landing,
+  path: '${RoutesNames.root}${RoutesNames.landing}',
+)
+class LandingRoute extends GoRouteData {
+  const LandingRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<LandingCubit>(),
+      child: sl<LandingScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<LoginRoute>(
+  name: RoutesNames.login,
+  path: '${RoutesNames.root}${RoutesNames.login}',
+)
+class LoginRoute extends GoRouteData {
+  const LoginRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return sl<LoginScreen>();
+  }
+}

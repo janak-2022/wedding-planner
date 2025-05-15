@@ -9,7 +9,7 @@ abstract class LoginParams with _$LoginParams {
   LoginParams._();
 
   factory LoginParams({
-    required String userId,
+    required String email,
     required String password,
     @Default(false) bool rememberMe,
   }) = _LoginParams;
