@@ -71,9 +71,9 @@ class ButtonWidget extends StatelessWidget {
             fontWeight: FontWeight.w600,
           ),
           alignment: Alignment.center,
-          backgroundColor: backgroundColor ?? AppColors.cPrimary,
+          backgroundColor: backgroundColor ?? AppColors.bluePrimary,
           foregroundColor: foregroundColor ?? Colors.white,
-          disabledBackgroundColor: backgroundColor ?? AppColors.cPrimary,
+          disabledBackgroundColor: backgroundColor ?? AppColors.bluePrimary,
           disabledForegroundColor: foregroundColor ?? Colors.white,
           padding: padding,
           shape: RoundedRectangleBorder(

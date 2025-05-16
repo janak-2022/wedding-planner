@@ -1,21 +1,33 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const Color cPrimary = Color(0xFF00263E);
+  static const Color pinkPrimary = Color(0xFFD9C0B7);
+  static const Color bluePrimary = Color(0xFF9CB7DF);
+  static const Color greenPrimary = Color(0xFF7DA89B);
+  static const Color orangePrimary = Color(0xFFFAB9B1);
 
-  static MaterialColor primarySwatch = MaterialColor(
-    cPrimary.toARGB32(),
-    <int, Color>{
-      50: cPrimary.withValues(alpha: 0.1), // Lightest shade
-      100: cPrimary.withValues(alpha: 0.2),
-      200: cPrimary.withValues(alpha: 0.3),
-      300: cPrimary.withValues(alpha: 0.4),
-      400: cPrimary.withValues(alpha: 0.5),
-      500: cPrimary, // Normal color
-      600: cPrimary.withValues(alpha: 0.7),
-      700: cPrimary.withValues(alpha: 0.8),
-      800: cPrimary.withValues(alpha: 0.9),
-      900: cPrimary.withValues(alpha: 1.0), // Darkest shade
-    },
-  );
+  static const cTextDark = Color(0xFF181818);
+  static const cTextLight = Color(0xFF8A8A8E);
+
+  static const cDivider = Color(0xFFE7EAEB);
+
+  static MaterialColor get pinkPrimarySwatch => _getSwatchColor(pinkPrimary);
+  static MaterialColor get bluePrimarySwatch => _getSwatchColor(bluePrimary);
+  static MaterialColor get greenPrimarySwatch => _getSwatchColor(greenPrimary);
+  static MaterialColor get orangePrimarySwatch => _getSwatchColor(orangePrimary);
+
+  static MaterialColor _getSwatchColor(Color color) {
+    return MaterialColor(color.toARGB32(), <int, Color>{
+      50: color.withValues(alpha: 0.1), // Lightest shade
+      100: color.withValues(alpha: 0.2),
+      200: color.withValues(alpha: 0.3),
+      300: color.withValues(alpha: 0.4),
+      400: color.withValues(alpha: 0.5),
+      500: color, // Normal color
+      600: color.withValues(alpha: 0.7),
+      700: color.withValues(alpha: 0.8),
+      800: color.withValues(alpha: 0.9),
+      900: color.withValues(alpha: 1.0), // Darkest shade
+    });
+  }
 }

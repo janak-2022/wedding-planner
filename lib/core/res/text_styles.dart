@@ -12,7 +12,7 @@ class TestStyles {
   static TestStyles? _instance;
 
   TextStyle get textStyle => TextStyle(
-    color: AppColors.cPrimary,
+    color: AppColors.bluePrimary,
     fontWeight: FontWeight.w400,
     fontFamily: 'OpenSans',
   );

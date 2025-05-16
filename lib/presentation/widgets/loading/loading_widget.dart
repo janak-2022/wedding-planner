@@ -7,7 +7,7 @@ class LoadingWidget extends StatelessWidget {
   const LoadingWidget({
     super.key,
     this.size = ProgressSize.large,
-    this.foregroundColor = AppColors.cPrimary,
+    this.foregroundColor = AppColors.bluePrimary,
   });
 
   final ProgressSize size;
