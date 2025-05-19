@@ -6,6 +6,9 @@ class SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  ScaffoldWidget(body: LoginScreen(),);
+    return ScaffoldWidget(
+      body: Container(),
+      backgroundColor: AppColors.greenPrimary,
+    );
   }
 }

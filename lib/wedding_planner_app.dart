@@ -26,29 +26,25 @@ class WeddingPlannerApp extends StatelessWidget {
         BlocProvider(lazy: false, create: (context) => sl<AuthCubit>()..init()),
         BlocProvider(lazy: false, create: (context) => sl<ProfileCubit>()),
       ],
-      child: BlocBuilder<LocaleCubit, LocaleState>(
-        builder: (context, state) {
-          return BlocBuilder<ThemeCubit, ThemeData>(
-            builder: (context, state) {
-              return MaterialApp.router(
-                scaffoldMessengerKey: Routes().scaffoldKey,
-                scrollBehavior: const MaterialScrollBehavior().copyWith(
-                  dragDevices: {
-                    PointerDeviceKind.mouse,
-                    PointerDeviceKind.touch,
-                  },
-                ),
-                debugShowCheckedModeBanner: false,
-                onGenerateTitle: (context) => context.strings.appName,
-                theme: state,
-                locale: context.read<LocaleCubit>().locale,
-                localizationsDelegates: AppLocalization.delegates,
-                supportedLocales: AppLocalization.supportedLanguages.map(
-                  (e) => e.locale,
-                ),
-                routerConfig: Routes().router,
-              );
-            },
+      child: Builder(
+        builder: (context) {
+          final tCubit = context.watch<ThemeCubit>();
+          final lCubit = context.watch<LocaleCubit>();
+
+          return MaterialApp.router(
+            scaffoldMessengerKey: Routes().scaffoldKey,
+            scrollBehavior: const MaterialScrollBehavior().copyWith(
+              dragDevices: {PointerDeviceKind.mouse, PointerDeviceKind.touch},
+            ),
+            debugShowCheckedModeBanner: false,
+            onGenerateTitle: (context) => context.strings.appName,
+            theme: tCubit.state,
+            locale: lCubit.locale,
+            localizationsDelegates: AppLocalization.delegates,
+            supportedLocales: AppLocalization.supportedLanguages.map(
+              (e) => e.locale,
+            ),
+            routerConfig: Routes().router,
           );
         },
       ),

@@ -6,9 +6,10 @@ enum ThemeType { green, blue, pink, orange }
 
 class ThemeCubit extends Cubit<ThemeData> {
   ThemeCubit(this.context) : super(AppTheme().greenTheme(context));
+
   final BuildContext context;
 
-  void changeTheme(BuildContext context, ThemeType theme) {
+  void changeTheme(ThemeType theme) {
     switch (theme) {
       case ThemeType.green:
         emit(AppTheme().greenTheme(context));
