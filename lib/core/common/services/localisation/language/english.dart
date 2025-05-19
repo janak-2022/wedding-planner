@@ -18,4 +18,77 @@ class English implements Translation {
 
   @override
   String get logoutMessage => 'Are you sure you want to logout?';
+
+  @override
+  String get erPhoneNumberEmpty => 'Phone number cannot be empty.';
+
+  @override
+  String get erPhoneNumberInvalid => 'Please enter a valid phone number.';
+
+  @override
+  String get erNameEmpty => 'Name cannot be empty.';
+
+  @override
+  String get erEmailEmpty => 'Email cannot be empty.';
+
+  @override
+  String get erEmailInvalid => 'Please enter a valid email address.';
+
+  @override
+  String get erPasswordEmpty => 'Password cannot be empty.';
+
+  @override
+  String get erPasswordInvalid =>
+      'Password must be at least 8 characters long, with at least one uppercase letter, one lowercase letter, one number, and one special character.';
+
+  @override
+  String get createYourAccount => "Create your Account";
+
+  @override
+  String get welcomeToPerfectWeddingPlanner => 'Welcome to Perfect Wedding Planner. PLease create an account to continue';
+
+  @override
+  String get name => 'name';
+
+  @override
+  String get email => 'email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get confirmPassword => 'Confirm Password';
+
+  @override
+  String get doYouHaveAnyInvitationCode => 'Do you have any invitation code?';
+
+  @override
+  String get inviteCode => 'Invite Code';
+
+  @override
+  String get continueTxt => 'Continue';
+
+  @override
+  String get erConfirmPasswordEmpty => 'Please confirm your Password';
+
+  @override
+  String get erPasswordNotMatch => 'Passwords do not match';
+
+  @override
+  String get verifyYourPhoneNumber => 'Verify your phone number';
+
+  @override
+  String get weWillSendYourCodeItHelpsKeepYourAccountSecure => "We'll send you a code. It helps keep your account secure";
+
+  @override
+  String get alreadyHaveAnAccount => "Already have an account?";
+
+  @override
+  String get login => "Login";
+
+  @override
+  String get sendCode => "Send Code";
+
+  @override
+  String get phoneNumber => "Phone Number";
 }

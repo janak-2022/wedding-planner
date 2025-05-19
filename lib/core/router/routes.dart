@@ -30,7 +30,7 @@ class Routes {
         unauthenticated: (initial) {
           if (initial != null) {
             if (!initial.isIntroCompleted) {
-              return LandingRoute().location;
+              return PhoneNumberRoute().location;
             }
             if (!initial.isCurrencyUpdated) {
               //return const CurrencyRoute().location;

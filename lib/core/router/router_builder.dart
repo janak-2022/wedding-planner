@@ -11,6 +11,8 @@ class RoutesNames {
   static const String landing = 'landing';
   static const String login = 'login';
   static const String profile = 'profile';
+  static const String register = "register";
+  static const String phoneNumber = "phone-number";
 }
 
 @TypedGoRoute<SplashRoute>(
@@ -52,5 +54,31 @@ class LoginRoute extends GoRouteData {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return sl<LoginScreen>();
+  }
+}
+
+@TypedGoRoute<RegisterRoute>(
+  name: RoutesNames.register,
+  path: '${RoutesNames.root}${RoutesNames.register}',
+)
+class RegisterRoute extends GoRouteData {
+  const RegisterRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return sl<RegisterScreen>();
+  }
+}
+
+@TypedGoRoute<PhoneNumberRoute>(
+  name: RoutesNames.phoneNumber,
+  path: '${RoutesNames.root}${RoutesNames.phoneNumber}',
+)
+class PhoneNumberRoute extends GoRouteData {
+  const PhoneNumberRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return sl<PhoneNumberScreen>();
   }
 }
