@@ -48,8 +48,6 @@ Future<bool?> showConfirmationDialog(
             ? [
               ButtonWidget(
                 text: negativeLabel ?? context.strings.no,
-                size: ButtonSize.medium,
-                padding: EdgeInsets.symmetric(horizontal: 16),
                 onPressed: () {
                   context.pop(false);
                 },
@@ -58,8 +56,6 @@ Future<bool?> showConfirmationDialog(
             : [],
         ButtonWidget(
           text: positiveLabel ?? context.strings.yes,
-          size: ButtonSize.medium,
-          padding: EdgeInsets.symmetric(horizontal: 16),
           onPressed: () {
             context.pop(true);
           },

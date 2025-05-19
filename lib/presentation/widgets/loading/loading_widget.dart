@@ -4,14 +4,9 @@ import 'package:perfect_wedding_planner/index.dart';
 enum ProgressSize { small, medium, large }
 
 class LoadingWidget extends StatelessWidget {
-  const LoadingWidget({
-    super.key,
-    this.size = ProgressSize.large,
-    this.foregroundColor = AppColors.bluePrimary,
-  });
+  const LoadingWidget({super.key, this.size = ProgressSize.large});
 
   final ProgressSize size;
-  final Color foregroundColor;
 
   double _getSize(ProgressSize size) {
     return size == ProgressSize.large
@@ -38,7 +33,6 @@ class LoadingWidget extends StatelessWidget {
         child: CircularProgressIndicator(
           strokeWidth: _getStrokeWidth(size),
           strokeCap: StrokeCap.round,
-          color: foregroundColor,
         ),
       ),
     );

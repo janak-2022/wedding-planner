@@ -15,18 +15,28 @@ class WeddingPlannerApp extends StatelessWidget {
           lazy: false,
           create: (context) => sl<LocaleCubit>()..init(),
         ),
-        BlocProvider(lazy: false, create: (context) => sl<ThemeCubit>()),
+        BlocProvider(
+          lazy: false,
+          create: (context) {
+            final themeCubit = ThemeCubit(context);
+            registerThemeCubit(themeCubit);
+            return themeCubit;
+          },
+        ),
         BlocProvider(lazy: false, create: (context) => sl<AuthCubit>()..init()),
         BlocProvider(lazy: false, create: (context) => sl<ProfileCubit>()),
       ],
       child: BlocBuilder<LocaleCubit, LocaleState>(
         builder: (context, state) {
           return BlocBuilder<ThemeCubit, ThemeData>(
-              builder: (context, state) {
+            builder: (context, state) {
               return MaterialApp.router(
                 scaffoldMessengerKey: Routes().scaffoldKey,
                 scrollBehavior: const MaterialScrollBehavior().copyWith(
-                  dragDevices: {PointerDeviceKind.mouse, PointerDeviceKind.touch},
+                  dragDevices: {
+                    PointerDeviceKind.mouse,
+                    PointerDeviceKind.touch,
+                  },
                 ),
                 debugShowCheckedModeBanner: false,
                 onGenerateTitle: (context) => context.strings.appName,
@@ -36,7 +46,7 @@ class WeddingPlannerApp extends StatelessWidget {
                 supportedLocales: AppLocalization.supportedLocales,
                 routerConfig: Routes().router,
               );
-            }
+            },
           );
         },
       ),

@@ -1,107 +1,84 @@
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-enum ButtonSize { small, medium, large }
+enum ButtonType { elevated, outline }
 
 enum ButtonState { enable, disable, loading }
 
 class ButtonWidget extends StatelessWidget {
+  factory ButtonWidget.elevated({
+    Key? key,
+    required String text,
+    VoidCallback? onPressed,
+    ButtonState state = ButtonState.enable,
+    bool autoResize = true,
+  }) => ButtonWidget(
+    key: key,
+    text: text,
+    onPressed: onPressed,
+    state: state,
+    autoResize: autoResize,
+    type: ButtonType.elevated,
+  );
+
+  factory ButtonWidget.outline({
+    Key? key,
+    required String text,
+    VoidCallback? onPressed,
+    ButtonState state = ButtonState.enable,
+    bool autoResize = true,
+  }) => ButtonWidget(
+    key: key,
+    text: text,
+    onPressed: onPressed,
+    state: state,
+    autoResize: autoResize,
+    type: ButtonType.outline,
+  );
+
   const ButtonWidget({
+    super.key,
     required this.text,
     required this.onPressed,
-    super.key,
-    this.size = ButtonSize.large,
     this.state = ButtonState.enable,
     this.autoResize = true,
-    this.borderRadius,
-    this.foregroundColor,
-    this.backgroundColor,
-    this.elevation = 0,
-    this.padding = const EdgeInsets.symmetric(horizontal: 30),
+    this.type = ButtonType.elevated,
   });
 
   final String text;
   final VoidCallback? onPressed;
-  final ButtonSize size;
   final ButtonState state;
   final bool autoResize;
-  final BorderRadius? borderRadius;
-  final Color? foregroundColor;
-  final Color? backgroundColor;
-  final double elevation;
-  final EdgeInsets padding;
-
-  double _getHeight() {
-    switch (size) {
-      case ButtonSize.small:
-        return 26;
-      case ButtonSize.medium:
-        return 36;
-      case ButtonSize.large:
-        return 46;
-    }
-  }
-
-  double _getFontSize() {
-    switch (size) {
-      case ButtonSize.small:
-        return 12;
-      case ButtonSize.medium:
-        return 14;
-      case ButtonSize.large:
-        return 16;
-    }
-  }
+  final ButtonType type;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: _getHeight(),
-      width: !autoResize ? double.infinity : null,
-      child: ElevatedButton(
-        onPressed:
-            state == ButtonState.enable && state != ButtonState.loading
-                ? onPressed
-                : null,
-        style: ElevatedButton.styleFrom(
-          elevation: elevation,
-          textStyle: context.textStyles.textStyle16.copyWith(
-            fontSize: _getFontSize(),
-            color: foregroundColor ?? Colors.white,
-            fontWeight: FontWeight.w600,
-          ),
-          alignment: Alignment.center,
-          backgroundColor: backgroundColor ?? AppColors.bluePrimary,
-          foregroundColor: foregroundColor ?? Colors.white,
-          disabledBackgroundColor: backgroundColor ?? AppColors.bluePrimary,
-          disabledForegroundColor: foregroundColor ?? Colors.white,
-          padding: padding,
-          shape: RoundedRectangleBorder(
-            borderRadius: borderRadius ?? BorderRadius.circular(8),
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            ...(state == ButtonState.loading).when(
-              () => [
-                SizedBox(
-                  height: _getFontSize(),
-                  width: _getFontSize(),
-                  child: CircularProgressIndicator(
-                    strokeWidth: size == ButtonSize.large ? 2 : 1,
-                    color: foregroundColor ?? Colors.white,
-                  ),
-                ),
-                SizedBox(width: 16),
-                Text(text, textAlign: TextAlign.center),
-              ],
-              () => [Text(text, textAlign: TextAlign.center)],
-            ),
+    final onPressedButton =
+        state == ButtonState.enable && state != ButtonState.loading
+            ? onPressed
+            : null;
+
+    final child = Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        ...(state == ButtonState.loading).when(
+          () => [
+            LoadingWidget(size: ProgressSize.medium),
+            SizedBox(width: 16),
+            Text(text, textAlign: TextAlign.center),
           ],
+          () => [Text(text, textAlign: TextAlign.center)],
         ),
-      ),
+      ],
+    );
+
+    return SizedBox(
+      width: !autoResize ? double.infinity : null,
+      child:
+          type == ButtonType.elevated
+              ? ElevatedButton(onPressed: onPressedButton, child: child)
+              : OutlinedButton(onPressed: onPressedButton, child: child),
     );
   }
 }

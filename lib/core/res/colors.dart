@@ -10,11 +10,16 @@ class AppColors {
   static const cTextLight = Color(0xFF8A8A8E);
 
   static const cDivider = Color(0xFFE7EAEB);
+  static const cInputIcon = Color(0xFF8A8A8E);
 
   static MaterialColor get pinkPrimarySwatch => _getSwatchColor(pinkPrimary);
+
   static MaterialColor get bluePrimarySwatch => _getSwatchColor(bluePrimary);
+
   static MaterialColor get greenPrimarySwatch => _getSwatchColor(greenPrimary);
-  static MaterialColor get orangePrimarySwatch => _getSwatchColor(orangePrimary);
+
+  static MaterialColor get orangePrimarySwatch =>
+      _getSwatchColor(orangePrimary);
 
   static MaterialColor _getSwatchColor(Color color) {
     return MaterialColor(color.toARGB32(), <int, Color>{

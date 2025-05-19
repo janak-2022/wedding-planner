@@ -12,7 +12,7 @@ class TestStyles {
   static TestStyles? _instance;
 
   TextStyle get textStyle => TextStyle(
-    color: AppColors.bluePrimary,
+    color: AppColors.cTextDark,
     fontWeight: FontWeight.w400,
     fontFamily: 'OpenSans',
   );
@@ -22,6 +22,8 @@ class TestStyles {
   TextStyle get textStyle12 => textStyle.copyWith(fontSize: 12);
 
   TextStyle get textStyle14 => textStyle.copyWith(fontSize: 14);
+
+  TextStyle get textStyle15 => textStyle.copyWith(fontSize: 15);
 
   TextStyle get textStyle16 => textStyle.copyWith(fontSize: 16);
 
