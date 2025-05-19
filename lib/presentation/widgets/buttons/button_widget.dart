@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:perfect_wedding_planner/index.dart';
 
 enum ButtonType { elevated, outline }
 
@@ -53,28 +52,39 @@ class ButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final onPressedButton =
-        state == ButtonState.enable && state != ButtonState.loading
-            ? onPressed
-            : null;
+    final onPressedButton = state == ButtonState.enable ? onPressed : null;
 
     final child = Row(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        ...(state == ButtonState.loading).when(
-          () => [
-            LoadingWidget(size: ProgressSize.medium),
-            SizedBox(width: 16),
-            Text(text, textAlign: TextAlign.center),
-          ],
-          () => [Text(text, textAlign: TextAlign.center)],
-        ),
+        if (state == ButtonState.loading) ...[
+          const SizedBox(
+            height: 20,
+            width: 20,
+            child: CircularProgressIndicator(
+              strokeWidth: 3,
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(width: 16),
+          Text(
+            text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.white, fontSize: 16),
+          ),
+        ] else ...[
+          Text(
+            text,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.white, fontSize: 16),
+          ),
+        ],
       ],
     );
 
     return SizedBox(
-      width: !autoResize ? double.infinity : null,
+      width: autoResize ? null : double.infinity,
       child:
           type == ButtonType.elevated
               ? ElevatedButton(onPressed: onPressedButton, child: child)

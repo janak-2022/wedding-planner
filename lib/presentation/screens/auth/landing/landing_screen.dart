@@ -42,23 +42,17 @@ class LandingScreen extends StatelessWidget {
               ),
               Positioned(
                 top: 40,
-                right: 16,
-                child: TextButton(
-                  onPressed: () {
-                    // Navigate to Country and Currency Screen
-                  },
-                  child: Text(
-                    context.strings.skip,
-                    style: context.textStyles.textStyle14.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
+                right: 10,
+                child: _PageSkipButtonWidget(pages: snapshot),
               ),
               Positioned(
                 bottom: 50,
-                child: _PageControlsWidget(pages: snapshot),
+                left: 20,
+                right: 20,
+                child: SizedBox(
+                  height: 100,
+                  child: _PageControlsWidget(pages: snapshot),
+                ),
               ),
             ],
           );
@@ -124,6 +118,35 @@ class _PageContentWidget extends StatelessWidget {
   }
 }
 
+class _PageSkipButtonWidget extends StatelessWidget {
+  const _PageSkipButtonWidget({required this.pages});
+
+  final List<PageData> pages;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<LandingCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.currentPage,
+      builder: (context, snapshot, _) {
+        return snapshot == pages.length - 1
+            ? SizedBox.shrink()
+            : TextButton(
+              onPressed: () => cubit.onSkipIntro(context),
+              child: Text(
+                context.strings.skip,
+                style: context.textStyles.textStyle14.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
+                ),
+              ),
+            );
+      },
+    );
+  }
+}
+
 class _PageControlsWidget extends StatelessWidget {
   const _PageControlsWidget({required this.pages});
 
@@ -133,48 +156,51 @@ class _PageControlsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<LandingCubit>();
 
-    return Container(
-      height: 100,
-      child: ValueListenableBuilder(
-        valueListenable: cubit.currentPage,
-        builder: (context, snapshot, _) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(
-                    pages.length,
-                    (index) => AnimatedContainer(
-                      duration: const Duration(milliseconds: 300),
-                      margin: const EdgeInsets.symmetric(horizontal: 5),
-                      height: 8,
-                      width: snapshot == index ? 12 : 10,
-                      decoration: BoxDecoration(
-                        color:
-                            snapshot == index
-                                ? AppColors.greenPrimary
-                                : Colors.white.withAlpha(102),
-                        shape: BoxShape.circle,
-                      ),
-                    ),
+    return ValueListenableBuilder(
+      valueListenable: cubit.currentPage,
+      builder: (context, snapshot, _) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: List.generate(
+                pages.length,
+                (index) => AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  margin: const EdgeInsets.symmetric(horizontal: 5),
+                  height: 6,
+                  width: snapshot == index ? 12 : 10,
+                  decoration: BoxDecoration(
+                    color:
+                        snapshot == index
+                            ? AppColors.greenPrimary
+                            : Colors.white.withAlpha(102),
+                    shape: BoxShape.circle,
                   ),
                 ),
-                SizedBox(height: 30),
-                FloatingActionButton(
-                  onPressed: () {
-                    cubit.pageController.jumpToPage(snapshot + 1);
-                  },
-                  shape: const CircleBorder(),
-                  child: Icon(Icons.arrow_forward_rounded, size: 30),
-                ),
-              ],
+              ),
             ),
-          );
-        },
-      ),
+            const SizedBox(height: 30),
+            snapshot == cubit.pages.value.length - 1
+                ? ButtonWidget.elevated(
+                  text: context.strings.getStarted,
+                  autoResize: false,
+                  onPressed: () {},
+                )
+                : FloatingActionButton(
+                  onPressed: () => cubit.onNextPage(context),
+                  backgroundColor: AppColors.greenPrimary,
+                  shape: const CircleBorder(),
+                  child: const Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 30,
+                    color: Colors.white,
+                  ),
+                ),
+          ],
+        );
+      },
     );
   }
 }

@@ -57,4 +57,7 @@ class German implements Translation {
 
   @override
   String get skip => 'SKIP';
+
+  @override
+  String get getStarted => 'Get Started';
 }

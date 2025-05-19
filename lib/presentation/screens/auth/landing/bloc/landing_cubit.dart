@@ -1,5 +1,5 @@
-import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -20,7 +20,10 @@ class PageData {
 }
 
 class LandingCubit extends Cubit<LandingState> {
-  LandingCubit() : super(const LandingState.initial());
+  LandingCubit(this._setIntroductionUseCase)
+    : super(const LandingState.initial());
+
+  final SetIntroductionUseCase _setIntroductionUseCase;
 
   final pageController = PageController();
   final pages = ValueNotifier<List<PageData>>([]);
@@ -54,5 +57,35 @@ class LandingCubit extends Cubit<LandingState> {
         imagePath: AppImages.imgIntro5,
       ),
     ];
+  }
+
+  void onNextPage(BuildContext context) {
+    if (currentPage.value < pages.value.length - 1) {
+      pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeIn,
+      );
+    } else {
+      onSkipIntro(context);
+    }
+  }
+
+  Future<void> onSkipIntro(BuildContext context) async {
+    (await _setIntroductionUseCase()).fold(
+      (error) {
+        logger.fine('Failed to complete introduction ${error.message}');
+      },
+      (response) {
+        context.read<AuthCubit>().onAuthInitialUpdated(response);
+      },
+    );
+  }
+
+  @override
+  Future<void> close() {
+    pages.dispose();
+    currentPage.dispose();
+    pageController.dispose();
+    return super.close();
   }
 }

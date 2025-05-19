@@ -16,14 +16,25 @@ class AuthCubit extends Cubit<AuthState> {
   final email = TextEditingController(text: 'janak@gmail.com');
   final password = TextEditingController(text: 'Admin@123');
 
-  Future<void> init() async {
-    (await _authUc()).fold((error) => emit(AuthState.failed()), (response) {
-      if (response.isIntroCompleted && response.isCurrencyUpdated) {
-        emit(AuthState.success());
-      } else {
-        emit(AuthState.failed(initial: response));
-      }
-    });
+  void init() => _onCheckAuthentication();
+
+  Future<void> _onCheckAuthentication() async {
+    (await _authUc()).fold(
+      (error) {
+        emit(AuthState.failed());
+      },
+      (response) {
+        if (response.isIntroCompleted && response.isCurrencyUpdated) {
+          emit(AuthState.success());
+        } else {
+          emit(AuthState.failed(initial: response));
+        }
+      },
+    );
+  }
+
+  Future<void> onAuthInitialUpdated(InitialData data) async {
+    emit(AuthState.failed(initial: data));
   }
 
   Future<void> login(BuildContext context) async {

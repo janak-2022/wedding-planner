@@ -16,6 +16,26 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  ResultFuture<InitialData> setIntroduction() async {
+    try {
+      return Right(await _dataSource.setIntroCompleted());
+    } on CacheException catch (e) {
+      return Left(CacheFailure(message: e.message, statusCode: e.statusCode));
+    }
+  }
+
+  @override
+  ResultFuture<InitialData> setLanguageAndCurrency(
+    LanguageAndCurrency params,
+  ) async {
+    try {
+      return Right(await _dataSource.setLanguageAndCurrency(params));
+    } on CacheException catch (e) {
+      return Left(CacheFailure(message: e.message, statusCode: e.statusCode));
+    }
+  }
+
+  @override
   ResultFuture<GenericResponse<UserProfile>> login(LoginParams params) async {
     try {
       final result = await _dataSource.login(params);

@@ -32,4 +32,6 @@ abstract interface class Translation {
   String get introMessage5;
 
   String get skip;
+
+  String get getStarted;
 }
