@@ -63,9 +63,9 @@ void _diUseCases() {
 
 void _diPresentations() {
   sl
-    ..registerFactory(() => AuthCubit(sl(), sl()))
+    ..registerLazySingleton(() => AuthCubit(sl(), sl()))
     ..registerFactory(() => LandingCubit())
-    ..registerFactory(() => ProfileCubit(sl(), sl()));
+    ..registerLazySingleton(() => ProfileCubit(sl(), sl()));
 
   sl
     ..registerFactory(SplashScreen.new)

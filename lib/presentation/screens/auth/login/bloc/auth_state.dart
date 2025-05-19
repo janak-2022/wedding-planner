@@ -12,12 +12,6 @@ class AuthState with _$AuthState {
 }
 
 extension AuthStateX on AuthState {
-  bool get isLoading => this is _Loading;
-
-  bool get isAuthenticated => this is _Success;
-
-  bool get isUnauthenticated => this is _Failed;
-
   R when<R>({
     required R Function() initial,
     required R Function() authenticating,
@@ -48,6 +42,4 @@ extension AuthStateX on AuthState {
       AuthState() => initial?.call() ?? orElse(),
     };
   }
-
-  bool get isAuthenticating => this is _Loading;
 }
