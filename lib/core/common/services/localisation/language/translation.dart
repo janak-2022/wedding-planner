@@ -82,4 +82,12 @@ abstract interface class Translation {
   String get skip;
 
   String get getStarted;
+
+  String get currencyTitle;
+
+  String get currencySubtitle;
+
+  String get language;
+
+  String get currency;
 }

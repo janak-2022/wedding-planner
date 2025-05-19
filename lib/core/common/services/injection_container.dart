@@ -66,9 +66,9 @@ void _diUseCases() {
 void _diPresentations() {
   sl
     ..registerLazySingleton(() => AuthCubit(sl(), sl()))
-    ..registerFactory(() => LandingCubit())
+    ..registerFactory(() => LandingCubit(sl()))
     ..registerLazySingleton(() => ProfileCubit(sl(), sl()))
-    ..registerLazySingleton(() => RegisterCubit());
+    ..registerLazySingleton(() => RegisterCubit())
     ..registerFactory(() => LandingCubit(sl()))
     ..registerFactory(() => CurrencyCubit(sl()))
     ..registerLazySingleton(() => ProfileCubit(sl(), sl()));
@@ -79,7 +79,7 @@ void _diPresentations() {
     ..registerFactory(LandingScreen.new)
     ..registerFactory(ProfileScreen.new)
     ..registerFactory(RegisterScreen.new)
-    ..registerFactory(PhoneNumberScreen.new);
+    ..registerFactory(PhoneNumberScreen.new)
     ..registerFactory(CurrencyScreen.new)
     ..registerFactory(ProfileScreen.new);
 }

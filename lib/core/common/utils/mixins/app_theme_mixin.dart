@@ -86,7 +86,7 @@ mixin ThemeMixin {
           ),
           alignment: Alignment.center,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(vertical: 16,horizontal: 30),
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 30),
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -96,6 +96,21 @@ mixin ThemeMixin {
       inputDecorationTheme: _inputDecorationTheme(
         context,
         primaryColor: primaryColor,
+      ),
+      dropdownMenuTheme: DropdownMenuThemeData(
+        textStyle: context.textStyles.textStyle16.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+        inputDecorationTheme: _inputDecorationTheme(
+          context,
+          primaryColor: primaryColor,
+        ),
+        menuStyle: MenuStyle(
+          backgroundColor: WidgetStateProperty.all(Colors.white),
+          shape: WidgetStateProperty.all(
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          ),
+        ),
       ),
     );
   }

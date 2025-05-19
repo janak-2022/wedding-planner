@@ -45,7 +45,8 @@ class English implements Translation {
   String get createYourAccount => "Create your Account";
 
   @override
-  String get welcomeToPerfectWeddingPlanner => 'Welcome to Perfect Wedding Planner. PLease create an account to continue';
+  String get welcomeToPerfectWeddingPlanner =>
+      'Welcome to Perfect Wedding Planner. PLease create an account to continue';
 
   @override
   String get name => 'name';
@@ -78,7 +79,8 @@ class English implements Translation {
   String get verifyYourPhoneNumber => 'Verify your phone number';
 
   @override
-  String get weWillSendYourCodeItHelpsKeepYourAccountSecure => "We'll send you a code. It helps keep your account secure";
+  String get weWillSendYourCodeItHelpsKeepYourAccountSecure =>
+      "We'll send you a code. It helps keep your account secure";
 
   @override
   String get alreadyHaveAnAccount => "Already have an account?";
@@ -132,4 +134,17 @@ class English implements Translation {
 
   @override
   String get getStarted => 'Get Started';
+
+  @override
+  String get currencyTitle => 'Select Your Language and Currency';
+
+  @override
+  String get currencySubtitle =>
+      'Please select your Language preferences to see content specific to your location.';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get currency => 'Currency';
 }
