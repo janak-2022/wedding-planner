@@ -1,10 +1,180 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:perfect_wedding_planner/index.dart';
 
 class LandingScreen extends StatelessWidget {
   const LandingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    final cubit = context.read<LandingCubit>()..init(context);
+
+    return ScaffoldWidget(
+      safeArea: false,
+      body: ValueListenableBuilder(
+        valueListenable: cubit.pages,
+        builder: (context, snapshot, _) {
+          return Stack(
+            children: [
+              PageView.builder(
+                itemCount: snapshot.length,
+                controller: cubit.pageController,
+                physics: ClampingScrollPhysics(),
+                onPageChanged: (index) => cubit.currentPage.value = index,
+                itemBuilder: (BuildContext context, int index) {
+                  return Stack(
+                    children: [
+                      _PageBackgroundWidget(
+                        imagePath: snapshot[index].imagePath,
+                      ),
+                      Positioned(
+                        left: 20,
+                        right: 20,
+                        bottom: 180,
+                        child: _PageContentWidget(
+                          title: snapshot[index].title,
+                          message: snapshot[index].message,
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+              Positioned(
+                top: 40,
+                right: 16,
+                child: TextButton(
+                  onPressed: () {
+                    // Navigate to Country and Currency Screen
+                  },
+                  child: Text(
+                    context.strings.skip,
+                    style: context.textStyles.textStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                bottom: 50,
+                child: _PageControlsWidget(pages: snapshot),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _PageBackgroundWidget extends StatelessWidget {
+  const _PageBackgroundWidget({required this.imagePath});
+
+  final String imagePath;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        image: DecorationImage(image: AssetImage(imagePath), fit: BoxFit.cover),
+      ),
+      child: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              AppColors.cTextDark.withAlpha(40),
+              AppColors.cTextDark.withAlpha(100),
+              AppColors.cTextDark,
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PageContentWidget extends StatelessWidget {
+  const _PageContentWidget({required this.title, required this.message});
+
+  final String title;
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        Text(
+          title,
+          style: context.textStyles.textStyle28.copyWith(
+            fontWeight: FontWeight.w700,
+            color: Colors.white,
+          ),
+        ),
+        SizedBox(height: 10),
+        Text(
+          message,
+          style: context.textStyles.textStyle14.copyWith(color: Colors.white),
+        ),
+      ],
+    );
+  }
+}
+
+class _PageControlsWidget extends StatelessWidget {
+  const _PageControlsWidget({required this.pages});
+
+  final List<PageData> pages;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<LandingCubit>();
+
+    return Container(
+      height: 100,
+      child: ValueListenableBuilder(
+        valueListenable: cubit.currentPage,
+        builder: (context, snapshot, _) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(
+                    pages.length,
+                    (index) => AnimatedContainer(
+                      duration: const Duration(milliseconds: 300),
+                      margin: const EdgeInsets.symmetric(horizontal: 5),
+                      height: 8,
+                      width: snapshot == index ? 12 : 10,
+                      decoration: BoxDecoration(
+                        color:
+                            snapshot == index
+                                ? AppColors.greenPrimary
+                                : Colors.white.withAlpha(102),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 30),
+                FloatingActionButton(
+                  onPressed: () {
+                    cubit.pageController.jumpToPage(snapshot + 1);
+                  },
+                  shape: const CircleBorder(),
+                  child: Icon(Icons.arrow_forward_rounded, size: 30),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
   }
 }
