@@ -9,6 +9,7 @@ class RoutesNames {
   static const String root = '/';
   static const String splash = 'splash';
   static const String landing = 'landing';
+  static const String currency = 'currency';
   static const String login = 'login';
   static const String profile = 'profile';
 }
@@ -38,6 +39,22 @@ class LandingRoute extends GoRouteData {
     return BlocProvider(
       create: (context) => sl<LandingCubit>(),
       child: sl<LandingScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<CurrencyRoute>(
+  name: RoutesNames.currency,
+  path: '${RoutesNames.root}${RoutesNames.currency}',
+)
+class CurrencyRoute extends GoRouteData {
+  const CurrencyRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CurrencyCubit>(),
+      child: sl<CurrencyScreen>(),
     );
   }
 }

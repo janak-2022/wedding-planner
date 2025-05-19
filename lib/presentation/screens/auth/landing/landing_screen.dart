@@ -183,10 +183,18 @@ class _PageControlsWidget extends StatelessWidget {
             ),
             const SizedBox(height: 30),
             snapshot == cubit.pages.value.length - 1
-                ? ButtonWidget.elevated(
-                  text: context.strings.getStarted,
-                  autoResize: false,
-                  onPressed: () {},
+                ? BlocBuilder<LandingCubit, LandingState>(
+                  builder: (context, state) {
+                    return ButtonWidget.elevated(
+                      text: context.strings.getStarted,
+                      autoResize: false,
+                      state: state.maybeWhen(
+                        loading: () => ButtonState.loading,
+                        orElse: () => ButtonState.enable,
+                      ),
+                      onPressed: () => cubit.onNextPage(context),
+                    );
+                  },
                 )
                 : FloatingActionButton(
                   onPressed: () => cubit.onNextPage(context),

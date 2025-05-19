@@ -71,11 +71,11 @@ class LandingCubit extends Cubit<LandingState> {
   }
 
   Future<void> onSkipIntro(BuildContext context) async {
+    emit(const LandingState.loading());
     (await _setIntroductionUseCase()).fold(
-      (error) {
-        logger.fine('Failed to complete introduction ${error.message}');
-      },
+      (error) => emit(const LandingState.failed()),
       (response) {
+        emit(const LandingState.success());
         context.read<AuthCubit>().onAuthInitialUpdated(response);
       },
     );

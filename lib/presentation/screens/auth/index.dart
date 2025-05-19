@@ -1,3 +1,4 @@
+export 'currency/index.dart';
 export 'landing/index.dart';
 export 'login/index.dart';
 export 'splash/index.dart';
