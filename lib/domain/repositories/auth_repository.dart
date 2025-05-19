@@ -5,5 +5,9 @@ abstract interface class AuthRepository {
 
   ResultFuture<InitialData> authenticated();
 
+  ResultFuture<InitialData> setIntroduction();
+
+  ResultFuture<InitialData> setLanguageAndCurrency(LanguageAndCurrency params);
+
   ResultFuture<GenericResponse<UserProfile>> login(LoginParams params);
 }

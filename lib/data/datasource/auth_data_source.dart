@@ -5,6 +5,10 @@ abstract interface class AuthDataSource {
 
   Future<InitialData> authenticated();
 
+  Future<InitialData> setIntroCompleted();
+
+  Future<InitialData> setLanguageAndCurrency(LanguageAndCurrency params);
+
   Future<GenericResponse<UserProfile>> login(LoginParams params);
 }
 
@@ -18,6 +22,28 @@ class AuthDataSourceImpl implements AuthDataSource {
   final NetworkInfo _networkInfo;
   final PreferenceManager _preference;
   final RetrofitService _retrofitService;
+
+  @override
+  Future<InitialData> setIntroCompleted() async {
+    try {
+      await _preference.setIntroduction(true);
+      return _preference.isAuthenticated();
+    } on CacheException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<InitialData> setLanguageAndCurrency(LanguageAndCurrency params) async {
+    try {
+      await _preference.setCurrency(params.currency);
+      await _preference.setLanguage(params.language.languageCode);
+
+      return _preference.isAuthenticated();
+    } on CacheException {
+      rethrow;
+    }
+  }
 
   @override
   Future<InitialData> authenticated() async {

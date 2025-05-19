@@ -78,7 +78,7 @@ mixin ThemeMixin {
           backgroundColor: primaryColor,
           foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(14),
           ),
           textStyle: context.textStyles.textStyle16.copyWith(
             fontWeight: FontWeight.w700,
@@ -86,7 +86,7 @@ mixin ThemeMixin {
           ),
           alignment: Alignment.center,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(horizontal: 30),
+          padding: const EdgeInsets.symmetric(vertical: 16,horizontal: 30),
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(

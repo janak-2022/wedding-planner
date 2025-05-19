@@ -26,3 +26,10 @@ enum Language {
     }
   }
 }
+
+class LanguageAndCurrency {
+  const LanguageAndCurrency({required this.language, required this.currency});
+
+  final Language language;
+  final String currency;
+}

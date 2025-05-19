@@ -33,7 +33,7 @@ class Routes {
               return PhoneNumberRoute().location;
             }
             if (!initial.isCurrencyUpdated) {
-              //return const CurrencyRoute().location;
+              return const CurrencyRoute().location;
             }
           }
           if (state.matchedLocation == const SplashRoute().location) {
