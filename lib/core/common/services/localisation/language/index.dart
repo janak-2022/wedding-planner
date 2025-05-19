@@ -1,3 +1,3 @@
 export 'english.dart';
 export 'german.dart';
-export 'language.dart';
+export 'translation.dart';

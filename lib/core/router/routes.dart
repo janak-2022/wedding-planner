@@ -31,8 +31,16 @@ class Routes {
 
       return aCubit.state.maybeWhen(
         // If user is unauthenticated
-        unauthenticated: (message) {
+        unauthenticated: (initial) {
           // If user is on Splash Screen, redirect them to the login Screen
+          if (initial != null) {
+            if (!initial.isIntroCompleted) {
+              return LandingRoute().location;
+            }
+            if (!initial.isCurrencyUpdated) {
+              //return const CurrencyRoute().location;
+            }
+          }
           if (state.matchedLocation == const SplashRoute().location) {
             return const LoginRoute().location;
           }

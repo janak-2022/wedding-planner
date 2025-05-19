@@ -6,7 +6,7 @@ import 'package:perfect_wedding_planner/index.dart';
 extension BuildContextExt on BuildContext {
   ThemeCubit get themeCubit => read<ThemeCubit>();
 
-  Language get strings => sl<AppLocalization>().of(this);
+  Translation get strings => sl<AppLocalization>().of(this);
 
   TestStyles get textStyles => TestStyles.of(this);
 

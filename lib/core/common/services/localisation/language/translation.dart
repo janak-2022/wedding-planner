@@ -1,4 +1,4 @@
-abstract interface class Language {
+abstract interface class Translation {
   String get appName;
 
   String get yes;

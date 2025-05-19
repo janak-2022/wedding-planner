@@ -19,12 +19,12 @@ class AuthCubit extends Cubit<AuthState> {
   void init() {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       (await _authUc()).fold(
-        (error) => emit(AuthState.failed(message: error.message)),
+        (error) => emit(AuthState.failed()),
         (response) => Future.microtask(() {
-          if (response) {
+          if (response.isIntroCompleted && response.isCurrencyUpdated) {
             emit(AuthState.success());
-          } else {
-            emit(const AuthState.failed());
+          } else if (!response.isIntroCompleted) {
+            emit(AuthState.failed(initial: response));
           }
         }),
       );
@@ -38,7 +38,7 @@ class AuthCubit extends Cubit<AuthState> {
 
     (await _loginUc(params)).fold(
       (failure) {
-        emit(AuthState.failed(message: failure.message));
+        emit(AuthState.failed());
         failure.message.showSnackBar();
       },
       (response) async {

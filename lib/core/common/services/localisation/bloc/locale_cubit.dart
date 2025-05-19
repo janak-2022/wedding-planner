@@ -8,29 +8,27 @@ part 'locale_cubit.freezed.dart';
 part 'locale_state.dart';
 
 class LocaleCubit extends Cubit<LocaleState> {
-  LocaleCubit() : super(const LocaleState.initial());
+  LocaleCubit(this._appLocalization) : super(const LocaleState.initial());
+
+  final AppLocalization _appLocalization;
 
   Locale get locale {
     return state is _Changed
         ? (state as _Changed).locale
-        : AppLocalization.localeEn;
+        : Language.english.locale;
   }
 
   Future<void> init() async {
-    final locale = await sl<AppLocalization>().getAppLocale();
-    await sl<AppLocalization>().setAppLocale(locale);
+    final locale = await _appLocalization.getAppLocale();
+    await _appLocalization.setAppLocale(locale);
     emit(LocaleState.changed(locale));
   }
 
-  Future<void> changeLocale() async {
-    final locale = await sl<AppLocalization>().getAppLocale();
-
-    if (locale.languageCode == AppLocalization.localeCodeEn) {
-      await sl<AppLocalization>().setAppLocale(AppLocalization.localeEs);
-      emit(const LocaleState.changed(AppLocalization.localeEs));
-    } else {
-      await sl<AppLocalization>().setAppLocale(AppLocalization.localeEn);
-      emit(const LocaleState.changed(AppLocalization.localeEn));
+  Future<void> changeLocale(BuildContext context, Language language) async {
+    final locale = await _appLocalization.getAppLocale();
+    if (locale.languageCode != language.languageCode) {
+      await _appLocalization.setAppLocale(language.locale);
+      emit(LocaleState.changed(language.locale));
     }
   }
 }

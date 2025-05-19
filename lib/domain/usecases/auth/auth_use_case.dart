@@ -1,10 +1,10 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class AuthUC extends UseCaseWithoutParams<bool> {
+class AuthUC extends UseCaseWithoutParams<InitialData> {
   const AuthUC(this._repository);
 
   final AuthRepository _repository;
 
   @override
-  ResultFuture<bool> call() => _repository.authenticated();
+  ResultFuture<InitialData> call() => _repository.authenticated();
 }

@@ -3,7 +3,7 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class AuthDataSource {
   const AuthDataSource();
 
-  Future<bool> authenticated();
+  Future<InitialData> authenticated();
 
   Future<GenericResponse<UserProfile>> login(LoginParams params);
 }
@@ -20,7 +20,7 @@ class AuthDataSourceImpl implements AuthDataSource {
   final RetrofitService _retrofitService;
 
   @override
-  Future<bool> authenticated() async {
+  Future<InitialData> authenticated() async {
     try {
       return await _preference.isAuthenticated();
     } on CacheException {

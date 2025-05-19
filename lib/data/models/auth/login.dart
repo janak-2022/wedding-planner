@@ -17,3 +17,16 @@ abstract class LoginParams with _$LoginParams {
   factory LoginParams.fromJson(Map<String, Object?> json) =>
       _$LoginParamsFromJson(json);
 }
+
+@freezed
+abstract class InitialData with _$InitialData {
+  InitialData._();
+
+  factory InitialData({
+    @Default(false) bool isIntroCompleted,
+    @Default(false) bool isCurrencyUpdated,
+  }) = _InitialData;
+
+  factory InitialData.fromJson(Map<String, Object?> json) =>
+      _$InitialDataFromJson(json);
+}

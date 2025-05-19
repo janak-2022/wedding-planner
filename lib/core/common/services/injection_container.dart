@@ -28,7 +28,7 @@ void _diCore() {
     ..registerLazySingleton<AppLocalization>(() => AppLocalization(sl()))
     ..registerLazySingleton<English>(() => English())
     ..registerLazySingleton<German>(() => German())
-    ..registerLazySingleton<LocaleCubit>(() => LocaleCubit());
+    ..registerLazySingleton<LocaleCubit>(() => LocaleCubit(sl()));
 }
 
 void registerThemeCubit(ThemeCubit cubit) {

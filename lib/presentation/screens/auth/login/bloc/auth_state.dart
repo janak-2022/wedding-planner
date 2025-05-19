@@ -8,7 +8,7 @@ class AuthState with _$AuthState {
 
   const factory AuthState.success() = _Success;
 
-  const factory AuthState.failed({String? message}) = _Failed;
+  const factory AuthState.failed({InitialData? initial}) = _Failed;
 }
 
 extension AuthStateX on AuthState {
@@ -22,13 +22,13 @@ extension AuthStateX on AuthState {
     required R Function() initial,
     required R Function() authenticating,
     required R Function() authenticated,
-    required R Function(String? message) unauthenticated,
+    required R Function(InitialData? initial) unauthenticated,
   }) {
     return switch (this) {
       _Initial() => initial(),
       _Loading() => authenticating(),
       _Success() => authenticated(),
-      _Failed(:final message) => unauthenticated(message),
+      _Failed(:final initial) => unauthenticated(initial),
       AuthState() => initial(),
     };
   }
@@ -37,14 +37,14 @@ extension AuthStateX on AuthState {
     R Function()? initial,
     R Function()? authenticating,
     R Function()? authenticated,
-    R Function(String? message)? unauthenticated,
+    R Function(InitialData? initial)? unauthenticated,
     required R Function() orElse,
   }) {
     return switch (this) {
       _Initial() => initial?.call() ?? orElse(),
       _Loading() => authenticating?.call() ?? orElse(),
       _Success() => authenticated?.call() ?? orElse(),
-      _Failed(:final message) => unauthenticated?.call(message) ?? orElse(),
+      _Failed(:final initial) => unauthenticated?.call(initial) ?? orElse(),
       AuthState() => initial?.call() ?? orElse(),
     };
   }

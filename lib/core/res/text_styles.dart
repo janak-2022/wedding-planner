@@ -14,7 +14,7 @@ class TestStyles {
   TextStyle get textStyle => TextStyle(
     color: AppColors.cTextDark,
     fontWeight: FontWeight.w400,
-    fontFamily: 'OpenSans',
+    fontFamily: 'Nunito',
   );
 
   TextStyle get textStyle10 => textStyle.copyWith(fontSize: 10);

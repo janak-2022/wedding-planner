@@ -1,6 +1,6 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class German implements Language {
+class German implements Translation {
   @override
   String get appName => 'Perfekter Hochzeitsplaner';
 

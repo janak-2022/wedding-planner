@@ -15,7 +15,9 @@ class PreferenceManager {
   static const String _prefTypeDouble = 'double';
   static const String _prefTypeString = 'string';
 
-  static const String _prefLanguage = 'lang';
+  static const String _prefIntroduction = 'introduction';
+  static const String _prefLanguage = 'language';
+  static const String _prefCurrency = 'currency';
   static const String _prefUser = 'user';
   static const String _prefToken = 'token';
   static const String _prefFCMToken = 'fcm-token';
@@ -69,22 +71,32 @@ class PreferenceManager {
     return _preferences.remove(key);
   }
 
+  /// Sets the introduction for the App
+  Future<void> setIntroduction(bool value) async {
+    return _setPref(_prefIntroduction, value, _prefTypeBool);
+  }
+
+  Future<bool> getIntroduction({bool defValue = false}) async {
+    return _getBoolPref(_prefIntroduction, defValue: defValue);
+  }
+
   /// Sets the language for the App
   Future<void> setLanguage(String languageCode) async {
     return _setPref(_prefLanguage, languageCode, _prefTypeString);
   }
 
   /// Returns current language of the app
-  Future<String> getLanguage() async {
-    return _getStringPref(
-      _prefLanguage,
-      defValue: AppLocalization.localeCodeEn,
-    );
+  Future<String> getLanguage({bool defValue = true}) async {
+    return _getStringPref(_prefLanguage);
   }
 
-  /// clears the language storage, App will fallback in English as default
-  Future<void> clearLanguage() async {
-    return _removePreference(_prefLanguage);
+  /// Sets the currency for the App
+  Future<void> setCurrency(String currencyCode) async {
+    return _setPref(_prefCurrency, currencyCode, _prefTypeString);
+  }
+
+  Future<String> getCurrency() async {
+    return _getStringPref(_prefCurrency);
   }
 
   Future<void> setUserProfile(UserProfile data) {
@@ -130,10 +142,20 @@ class PreferenceManager {
     }
   }
 
-  Future<bool> isAuthenticated() async {
+  Future<InitialData> isAuthenticated() async {
     try {
       final data = await getUserProfile();
-      return data != null;
+
+      if (data == null) {
+        final currency = await getCurrency();
+
+        return InitialData(
+          isIntroCompleted: await getIntroduction(),
+          isCurrencyUpdated: currency.isNotEmpty,
+        );
+      }
+
+      return InitialData(isIntroCompleted: true, isCurrencyUpdated: true);
     } catch (error) {
       throw CacheException(message: error.toString());
     }

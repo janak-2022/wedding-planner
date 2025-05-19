@@ -7,20 +7,16 @@ import 'package:perfect_wedding_planner/index.dart';
 class AppLocalization {
   AppLocalization(this.preferences);
 
-  static const localeCodeEn = 'en';
-  static const localeCodeEs = 'de';
-
-  static const localeNameEn = 'English';
-  static const localeNameEs = 'German';
-
-  static const localeEn = Locale(localeCodeEn);
-  static const localeEs = Locale(localeCodeEs);
-
-  static const supportedLocales = <Locale>[localeEn, localeEs];
-
-  static const languageCodes = <String>[localeCodeEn, localeCodeEs];
-
-  static const supportedLocaleNames = <String>[localeNameEn, localeNameEs];
+  static const supportedLanguages = [
+    Language.english,
+    Language.french,
+    Language.german,
+    Language.spanish,
+    Language.dutch,
+    Language.italian,
+    Language.russian,
+    Language.french,
+  ];
 
   static const delegate = AppLocalizationsDelegate();
 
@@ -33,8 +29,8 @@ class AppLocalization {
 
   final PreferenceManager preferences;
 
-  Language of(BuildContext context) {
-    final localisation = Localizations.of<Language>(context, Language);
+  Translation of(BuildContext context) {
+    final localisation = Localizations.of<Translation>(context, Translation);
     return localisation ?? English();
   }
 
@@ -48,59 +44,71 @@ class AppLocalization {
   }
 
   Future<Locale> getAppLocale() async {
-    final currentAppLocale = await preferences.getLanguage();
-    return Locale(currentAppLocale);
+    final appLocale = await preferences.getLanguage();
+    if (appLocale.isEmpty) {
+      return Language.english.locale;
+    }
+    return Locale(appLocale);
   }
 
   Future<String> getAppLocaleName() async {
     final appLocale = await getAppLocale();
-    final name = supportedLocaleNames.firstWhere(
-      (element) => element.toLowerCase().startsWith(appLocale.languageCode),
+
+    final language = Language.values.firstWhere(
+      (e) => e.languageCode == appLocale.languageCode,
+      orElse: () => Language.english,
     );
-    return name;
+
+    return language.languageName;
   }
 
   String getSystemLocale() {
-    final systemLocale = Platform.localeName;
-    final validatedSystemLocale = _checkIfSystemLocaleIsSupportedByApp(
-      systemLocale,
-    );
-    return validatedSystemLocale;
+    return _checkIfSystemLocaleIsSupportedByApp(Platform.localeName);
   }
 
   String _checkIfSystemLocaleIsSupportedByApp(String systemLocale) {
-    final appSupportedLocaleThatMatchesSystem = supportedLocales.firstWhere(
-      (element) => systemLocale == element.languageCode,
+    final language = supportedLanguages.firstWhere(
+      (e) => e.languageCode == systemLocale,
+      orElse: () => Language.english,
     );
-    return appSupportedLocaleThatMatchesSystem.languageCode;
-  }
 
-  Future<void> clearLocale() async {
-    await preferences.clearLanguage();
+    return language.languageCode;
   }
 }
 
-class AppLocalizationsDelegate extends LocalizationsDelegate<Language> {
+class AppLocalizationsDelegate extends LocalizationsDelegate<Translation> {
   const AppLocalizationsDelegate();
 
   @override
   bool isSupported(Locale locale) {
-    final result = AppLocalization.languageCodes.contains(locale.languageCode);
-    return result;
+    return Language.values
+        .map((e) => e.languageCode)
+        .contains(locale.languageCode);
   }
 
   @override
-  Future<Language> load(Locale locale) => _load(locale);
+  Future<Translation> load(Locale locale) => _load(locale);
 
-  Future<Language> _load(Locale locale) async {
+  Future<Translation> _load(Locale locale) async {
     switch (locale.languageCode) {
-      case AppLocalization.localeCodeEn:
-        return sl<English>();
-      default:
+      case 'de':
         return sl<German>();
+
+      /*case 'fr':
+        return sl<French>();
+      case 'es':
+        return sl<Spanish>();
+      case 'nl':
+        return sl<Dutch>();
+      case 'it':
+        return sl<Italian>();
+      case 'ru':
+        return sl<Russian>();*/
+      default:
+        return sl<English>();
     }
   }
 
   @override
-  bool shouldReload(LocalizationsDelegate<Language> old) => false;
+  bool shouldReload(LocalizationsDelegate<Translation> old) => false;
 }

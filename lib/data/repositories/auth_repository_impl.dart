@@ -7,7 +7,7 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthDataSource _dataSource;
 
   @override
-  ResultFuture<bool> authenticated() async {
+  ResultFuture<InitialData> authenticated() async {
     try {
       return Right(await _dataSource.authenticated());
     } on CacheException catch (e) {
