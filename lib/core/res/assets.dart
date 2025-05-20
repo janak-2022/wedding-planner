@@ -8,6 +8,7 @@ class AppIcons {
   static const icFacebook = 'assets/icons/ic_facebook.svg';
   static const icGoogle = 'assets/icons/ic_google.svg';
   static const icApple = 'assets/icons/ic_apple.svg';
+  static const icInformation = 'assets/icons/ic_information.svg';
 }
 
 class AppImages {

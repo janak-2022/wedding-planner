@@ -15,16 +15,16 @@ class CurrencyCubit extends Cubit<CurrencyState> {
 
   final formKey = GlobalKey<FormState>();
 
-  final language = ValueNotifier<Language?>(null);
-  final currency = ValueNotifier<Currency?>(null);
+  final language = ValueNotifier<Language>(Language.german);
+  final currency = ValueNotifier<Currency>(Currency.eur);
 
   Future<void> onSavePreferences(BuildContext context) async {
     if (formKey.currentState?.validate() ?? false) {
       emit(const CurrencyState.loading());
 
       final params = LanguageAndCurrency(
-        language: language.value!,
-        currency: currency.value!,
+        language: language.value,
+        currency: currency.value,
       );
 
       (await _setLanguageCurrencyUC(params)).fold(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -65,6 +66,44 @@ Future<bool?> showConfirmationDialog(
   );
 }
 
+Future<bool?> showInformationDialog(
+  BuildContext context, {
+  required String title,
+  required String message,
+  String? positiveLabel,
+  bool negative = true,
+}) {
+  return _showAlert<bool>(
+    context: context,
+    child: AlertDialog(
+      icon: SvgPicture.asset(AppIcons.icInformation, width: 60, height: 60),
+      iconPadding: EdgeInsets.symmetric(vertical: 16),
+      title: Text(title, textAlign: TextAlign.center),
+      content: Text(message, textAlign: TextAlign.center),
+      backgroundColor: Colors.white,
+      titlePadding: EdgeInsets.zero,
+      contentPadding: EdgeInsets.only(left: 16, top: 5, right: 16, bottom: 20),
+      actionsPadding: EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      titleTextStyle: context.textStyles.textStyle22.copyWith(
+        fontWeight: FontWeight.w700,
+      ),
+      contentTextStyle: context.textStyles.textStyle14.copyWith(
+        color: AppColors.cTextLight,
+      ),
+      actions: <Widget>[
+        ButtonWidget(
+          text: positiveLabel ?? context.strings.yes,
+          autoResize: false,
+          onPressed: () {
+            context.pop(true);
+          },
+        ),
+      ],
+    ),
+  );
+}
+
 Future<bool?> showLogoutDialog(BuildContext context) {
   return showConfirmationDialog(
     context,
@@ -75,3 +114,14 @@ Future<bool?> showLogoutDialog(BuildContext context) {
   );
 }
 
+Future<bool?> showInvitationInformationDialog(
+  BuildContext context, {
+  required String message,
+}) {
+  return showInformationDialog(
+    context,
+    title: context.strings.information,
+    message: message,
+    positiveLabel: context.strings.okay,
+  );
+}

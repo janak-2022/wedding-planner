@@ -123,17 +123,26 @@ class _InvitationCodeWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Text(
-              context.strings.doYouHaveAnyInvitationCode,
-              style: context.textStyles.textStyle16.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+        TextButton.icon(
+          label: Text(
+            context.strings.doYouHaveAnyInvitationCode,
+            style: context.textStyles.textStyle16.copyWith(
+              fontWeight: FontWeight.w600,
             ),
-            SizedBox(width: 5),
-            SvgPicture.asset(AppIcons.icInfo, width: 16, height: 16),
-          ],
+          ),
+          iconAlignment: IconAlignment.end,
+          icon: SvgPicture.asset(AppIcons.icInfo, width: 16, height: 16),
+          style: TextButton.styleFrom(
+            padding: EdgeInsets.zero,
+            minimumSize: Size(0, 0),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            visualDensity: VisualDensity.compact,
+          ),
+          onPressed:
+              () => showInvitationInformationDialog(
+                context,
+                message: context.strings.invitationDetails,
+              ),
         ),
         SizedBox(height: 10),
         InputTextWidget(

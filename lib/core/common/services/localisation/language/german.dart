@@ -178,4 +178,13 @@ class German implements Translation {
 
   @override
   String get registerNow => 'Register Now';
+
+  @override
+  String get information => 'Information';
+
+  @override
+  String get invitationDetails => 'It looks like you\'re asking about an invitation code, but it\'s not clear which service or platform you\'re referring to Many apps.';
+
+  @override
+  String get okay => 'Okay';
 }

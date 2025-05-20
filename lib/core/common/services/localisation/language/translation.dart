@@ -110,4 +110,10 @@ abstract interface class Translation {
   String get dontHaveAnAccount;
 
   String get registerNow;
+
+  String get information;
+
+  String get invitationDetails;
+
+  String get okay;
 }
