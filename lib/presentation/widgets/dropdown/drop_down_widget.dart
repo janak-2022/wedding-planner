@@ -36,6 +36,7 @@ class CustomDropdownButton2<T> extends StatelessWidget {
     return FormField(
       validator: validator,
       autovalidateMode: AutovalidateMode.onUserInteraction,
+      initialValue: value,
       builder: (FormFieldState<T> field) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,7 +53,7 @@ class CustomDropdownButton2<T> extends StatelessWidget {
                     color: AppColors.cTextLight,
                   ),
                 ),
-                value: value,
+                value: field.value,
                 items: List.generate(dropdownItems.length, (index) {
                   return DropdownMenuItem<T>(
                     value: dropdownItems[index],
@@ -64,7 +65,7 @@ class CustomDropdownButton2<T> extends StatelessWidget {
                       margin: EdgeInsets.symmetric(horizontal: 10),
                       decoration: BoxDecoration(
                         color:
-                            dropdownItems[index] == value
+                            dropdownItems[index] == field.value
                                 ? AppColors.bluePrimary.withAlpha(25)
                                 : Colors.transparent,
                         borderRadius: BorderRadius.circular(10),
@@ -73,7 +74,6 @@ class CustomDropdownButton2<T> extends StatelessWidget {
                     ),
                   );
                 }),
-                /* onChanged: onChanged,*/
                 onChanged: (T? newValue) {
                   field.didChange(newValue);
                   onChanged?.call(newValue);
@@ -119,9 +119,7 @@ class CustomDropdownButton2<T> extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 5, left: 14, right: 14),
                 child: Text(
                   field.errorText ?? '',
-                  style: context.textStyles.textStyle12.copyWith(
-                    color: Theme.of(context).colorScheme.error,
-                  ),
+                  style: Theme.of(context).inputDecorationTheme.errorStyle,
                 ),
               ),
           ],

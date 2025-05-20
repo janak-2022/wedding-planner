@@ -98,7 +98,6 @@ class _LanguageDropDownWidget extends StatelessWidget {
               onChanged: (item) {
                 if (item != null) {
                   cubit.language.value = item;
-                  //context.read<LocaleCubit>().changeLocale(context, value);
                 }
               },
             );
