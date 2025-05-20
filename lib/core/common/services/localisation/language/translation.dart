@@ -90,4 +90,14 @@ abstract interface class Translation {
   String get language;
 
   String get currency;
+
+  String get selectLanguage;
+
+  String get selectCurrency;
+
+  String get savePreferences;
+
+  String get erLanguageEmpty;
+
+  String get erCurrencyEmpty;
 }

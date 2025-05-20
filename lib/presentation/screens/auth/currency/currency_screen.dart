@@ -7,28 +7,40 @@ class CurrencyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<CurrencyCubit>();
+
     return ScaffoldWidget(
+      bottomNavigationBar: BottomContainerWidget(
+        child: ButtonWidget(
+          text: context.strings.savePreferences,
+          onPressed: () => cubit.onSavePreferences(context),
+        ),
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.strings.currencyTitle,
-              style: context.textStyles.textStyle28.copyWith(
-                fontWeight: FontWeight.w700,
+        child: Form(
+          key: cubit.formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: 50),
+              Text(
+                context.strings.currencyTitle,
+                style: context.textStyles.textStyle28.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
-            ),
-            SizedBox(height: 15),
-            Text(
-              context.strings.currencySubtitle,
-              style: context.textStyles.textStyle14,
-            ),
-            SizedBox(height: 20),
-            _LanguageDropDownWidget(),
-            SizedBox(height: 20),
-            _CurrencyDropDownWidget(),
-          ],
+              SizedBox(height: 15),
+              Text(
+                context.strings.currencySubtitle,
+                style: context.textStyles.textStyle14,
+              ),
+              SizedBox(height: 20),
+              _LanguageDropDownWidget(),
+              SizedBox(height: 20),
+              _CurrencyDropDownWidget(),
+            ],
+          ),
         ),
       ),
     );
@@ -55,23 +67,39 @@ class _LanguageDropDownWidget extends StatelessWidget {
         ValueListenableBuilder(
           valueListenable: cubit.language,
           builder: (context, snapshot, _) {
-            return DropDownWidget(
-              hintText: 'Select Language',
+            return CustomDropdownButton2<Language>(
               value: snapshot,
-              items: List<Language>.from(Language.values.map((e) => e)),
-              onChanged: (value) {
-                if (value != null) {
-                  cubit.language.value = value;
-                }
-              },
-              buildItem: (item) {
+              hint: context.strings.selectLanguage,
+              dropdownItems: List<Language>.from(Language.values.map((e) => e)),
+              itemBuilder: (item) {
                 return Row(
                   children: [
-                    _CountryFlagWidget(countryCode: item.languageCode),
+                    Text(
+                      item.flag,
+                      style: context.textStyles.textStyle28.copyWith(height: 1),
+                    ),
                     const SizedBox(width: 10),
-                    Text(item.languageName),
+                    Text(
+                      item.languageName,
+                      style: context.textStyles.textStyle16.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color:
+                            snapshot == item
+                                ? AppColors.cTextDark
+                                : AppColors.cTextLight,
+                      ),
+                    ),
                   ],
                 );
+              },
+              validator: (item) {
+                return item == null ? context.strings.erLanguageEmpty : null;
+              },
+              onChanged: (item) {
+                if (item != null) {
+                  cubit.language.value = item;
+                  //context.read<LocaleCubit>().changeLocale(context, value);
+                }
               },
             );
           },
@@ -81,43 +109,13 @@ class _LanguageDropDownWidget extends StatelessWidget {
   }
 }
 
-class _CountryFlagWidget extends StatelessWidget {
-  final String countryCode;
-
-  const _CountryFlagWidget({required this.countryCode});
-
-  String _countryCodeToEmoji(String code) {
-    // Ensure it's uppercase
-    final upperCode = code.toUpperCase();
-
-    if (upperCode.length != 2 ||
-        upperCode.codeUnitAt(0) < 0x41 ||
-        upperCode.codeUnitAt(0) > 0x5A ||
-        upperCode.codeUnitAt(1) < 0x41 ||
-        upperCode.codeUnitAt(1) > 0x5A) {
-      return '🏳️';
-    }
-
-    final int first = upperCode.codeUnitAt(0) - 0x41 + 0x1F1E6;
-    final int second = upperCode.codeUnitAt(1) - 0x41 + 0x1F1E6;
-
-    return String.fromCharCode(first) + String.fromCharCode(second);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      _countryCodeToEmoji(countryCode),
-      style: context.textStyles.textStyle28,
-    );
-  }
-}
-
 class _CurrencyDropDownWidget extends StatelessWidget {
   const _CurrencyDropDownWidget();
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<CurrencyCubit>();
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -128,13 +126,36 @@ class _CurrencyDropDownWidget extends StatelessWidget {
           ),
         ),
         SizedBox(height: 10),
-        DropDownWidget(
-          hintText: 'Select Currency',
-          items: ['USD'],
-          buildItem: (value) {
-            return Text(
-              value.toString(),
-              style: context.textStyles.textStyle16,
+        ValueListenableBuilder(
+          valueListenable: cubit.currency,
+          builder: (context, snapshot, _) {
+            return CustomDropdownButton2<Currency>(
+              value: snapshot,
+              hint: context.strings.selectCurrency,
+              dropdownItems: List<Currency>.from(Currency.values.map((e) => e)),
+              itemBuilder: (item) {
+                return SizedBox(
+                  width: double.infinity,
+                  child: Text(
+                    item.display,
+                    style: context.textStyles.textStyle16.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color:
+                          snapshot == item
+                              ? AppColors.cTextDark
+                              : AppColors.cTextLight,
+                    ),
+                  ),
+                );
+              },
+              validator: (item) {
+                return item == null ? context.strings.erCurrencyEmpty : null;
+              },
+              onChanged: (item) {
+                if (item != null) {
+                  cubit.currency.value = item;
+                }
+              },
             );
           },
         ),

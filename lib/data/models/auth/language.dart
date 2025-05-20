@@ -1,22 +1,40 @@
 import 'dart:ui';
 
+import 'package:perfect_wedding_planner/index.dart';
+
 enum Language {
-  english(languageName: 'English', languageCode: 'en'),
-  french(languageName: 'French', languageCode: 'fr'),
-  german(languageName: 'German', languageCode: 'de'),
-  spanish(languageName: 'Spanish', languageCode: 'es'),
-  dutch(languageName: 'Dutch', languageCode: 'nl'),
-  italian(languageName: 'Italian', languageCode: 'it'),
-  russian(languageName: 'Russian', languageCode: 'ru');
+  english(languageName: 'English', languageCode: 'en', countryCode: 'US'),
+  french(languageName: 'French', languageCode: 'fr', countryCode: 'FR'),
+  german(languageName: 'German', languageCode: 'de', countryCode: 'DE'),
+  spanish(languageName: 'Spanish', languageCode: 'es', countryCode: 'ES'),
+  dutch(languageName: 'Dutch', languageCode: 'nl', countryCode: 'NL'),
+  italian(languageName: 'Italian', languageCode: 'it', countryCode: 'IT'),
+  russian(languageName: 'Russian', languageCode: 'ru', countryCode: 'RU');
 
   final String languageName;
   final String languageCode;
+  final String countryCode;
 
-  const Language({required this.languageName, required this.languageCode});
+  const Language({
+    required this.languageName,
+    required this.languageCode,
+    required this.countryCode,
+  });
 
   String get key => name;
 
   Locale get locale => Locale(languageCode);
+
+  String get flag {
+    if (countryCode.length != 2) return '🏳️';
+
+    final upperCode = countryCode.toUpperCase();
+
+    final int first = upperCode.codeUnitAt(0) - 0x41 + 0x1F1E6;
+    final int second = upperCode.codeUnitAt(1) - 0x41 + 0x1F1E6;
+
+    return String.fromCharCode(first) + String.fromCharCode(second);
+  }
 
   static Language fromKey(String key) {
     try {
@@ -31,5 +49,5 @@ class LanguageAndCurrency {
   const LanguageAndCurrency({required this.language, required this.currency});
 
   final Language language;
-  final String currency;
+  final Currency currency;
 }

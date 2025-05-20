@@ -30,48 +30,51 @@ class Routes {
         unauthenticated: (initial) {
           if (initial != null) {
             if (!initial.isIntroCompleted) {
-              return LandingRoute().location;
+              return const LandingRoute().location;
             }
+
             if (!initial.isCurrencyUpdated) {
               return const CurrencyRoute().location;
             }
           }
-          if (state.matchedLocation == const SplashRoute().location) {
+
+          if (state.matchedLocation == const SplashRoute().location ||
+              state.matchedLocation == const CurrencyRoute().location ||
+              protectedRoutes.contains(state.matchedLocation)) {
             return const LoginRoute().location;
           }
-          if (protectedRoutes.contains(state.matchedLocation)) {
-            return const LoginRoute().location;
-          }
+
           return null;
         },
-        authenticated:
-            () => pCubit.state.maybeWhen(
-              initial: () {
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  pCubit.getProfile();
-                });
-                return null;
-              },
-              loading: () => null,
-              success: (data) {
-                if (_isInitialRoute(state.matchedLocation)) {
-                  //return const HomeRoute().location;
-                }
+        authenticated: () {
+          return pCubit.state.maybeWhen(
+            initial: () {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                pCubit.getProfile();
+              });
+              return null;
+            },
+            loading: () => null,
+            success: (data) {
+              if (_isInitialRoute(state.matchedLocation)) {
+                //return const HomeRoute().location;
+              }
 
-                return null;
-              },
-              failed: (message) {
-                if (state.matchedLocation == const SplashRoute().location) {
-                  pCubit.onLogout(context);
-                  return const LoginRoute().location;
-                }
-                if (state.matchedLocation == const LoginRoute().location) {
-                  pCubit.onLogout(context);
-                }
-                return null;
-              },
-              orElse: () => null,
-            ),
+              return null;
+            },
+            failed: (message) {
+              if (state.matchedLocation == const SplashRoute().location) {
+                pCubit.onLogout(context);
+                return const LoginRoute().location;
+              }
+              if (state.matchedLocation == const LoginRoute().location) {
+                pCubit.onLogout(context);
+              }
+              return null;
+            },
+            orElse: () => null,
+          );
+        },
         orElse: () => null,
       );
     },

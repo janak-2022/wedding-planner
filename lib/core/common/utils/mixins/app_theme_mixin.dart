@@ -41,7 +41,10 @@ mixin ThemeMixin {
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(color: Colors.red, width: 1),
+        borderSide: BorderSide(
+          color: Theme.of(context).colorScheme.error,
+          width: 1,
+        ),
       ),
       disabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
@@ -54,7 +57,7 @@ mixin ThemeMixin {
       ),
       errorStyle: context.textStyles.textStyle12.copyWith(
         fontWeight: FontWeight.w500,
-        color: Colors.red,
+        color: Theme.of(context).colorScheme.error,
       ),
     );
   }

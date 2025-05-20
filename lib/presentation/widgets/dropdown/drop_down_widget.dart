@@ -1,68 +1,132 @@
 import 'dart:math' as math;
 
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class DropDownWidget<T> extends StatelessWidget {
-  const DropDownWidget({
+class CustomDropdownButton2<T> extends StatelessWidget {
+  const CustomDropdownButton2({
     super.key,
-    required this.items,
-    required this.buildItem,
-    required this.hintText,
-    this.value,
+    required this.hint,
+    required this.value,
+    required this.dropdownItems,
+    required this.onChanged,
+    required this.itemBuilder,
+    this.selectedItemBuilder,
+    this.buttonHeight,
+    this.buttonWidth,
+    this.buttonPadding,
+    this.itemHeight,
     this.validator,
-    this.onChanged,
   });
 
-  final List<T> items;
+  final String hint;
   final T? value;
-  final String hintText;
+  final List<T> dropdownItems;
   final ValueChanged<T?>? onChanged;
-  final Widget Function(T value) buildItem;
-  final FormFieldValidator<String>? validator;
+  final DropdownButtonBuilder? selectedItemBuilder;
+  final Widget Function(T) itemBuilder;
+  final double? buttonHeight, buttonWidth;
+  final EdgeInsetsGeometry? buttonPadding;
+  final double? itemHeight;
+  final FormFieldValidator<T>? validator;
 
   @override
   Widget build(BuildContext context) {
     return FormField(
-      builder: (state) {
-        return InputDecorator(
-          decoration: InputDecoration().applyDefaults(
-            Theme.of(context).inputDecorationTheme,
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<T>(
-              value: value,
-              hint: Text(
-                hintText,
-                style: context.textStyles.textStyle16.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.cTextLight,
-                ),
-              ),
-              icon: Transform.rotate(
-                angle: -math.pi / 2,
-                child: Icon(
-                  Icons.arrow_back_ios_new_rounded,
-                  color: AppColors.cTextLight,
-                ),
-              ),
-              items: List.generate(items.length, (index) {
-                return DropdownMenuItem<T>(
-                  value: items[index],
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: buildItem(items[index]),
+      validator: validator,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      builder: (FormFieldState<T> field) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            DropdownButtonHideUnderline(
+              child: DropdownButton2<T>(
+                isExpanded: true,
+                hint: Text(
+                  hint,
+                  overflow: TextOverflow.ellipsis,
+                  maxLines: 1,
+                  style: context.textStyles.textStyle15.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.cTextLight,
                   ),
-                );
-              }),
-              isExpanded: true,
-              isDense: true,
-              onChanged: onChanged,
+                ),
+                value: value,
+                items: List.generate(dropdownItems.length, (index) {
+                  return DropdownMenuItem<T>(
+                    value: dropdownItems[index],
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 8,
+                        horizontal: 10,
+                      ),
+                      margin: EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(
+                        color:
+                            dropdownItems[index] == value
+                                ? AppColors.bluePrimary.withAlpha(25)
+                                : Colors.transparent,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: itemBuilder(dropdownItems[index]),
+                    ),
+                  );
+                }),
+                /* onChanged: onChanged,*/
+                onChanged: (T? newValue) {
+                  field.didChange(newValue);
+                  onChanged?.call(newValue);
+                },
+                selectedItemBuilder:
+                    selectedItemBuilder ??
+                    (item) => List.generate(dropdownItems.length, (index) {
+                      return DropdownMenuItem<T>(
+                        value: dropdownItems[index],
+                        child: itemBuilder(dropdownItems[index]),
+                      );
+                    }),
+                buttonStyleData: ButtonStyleData(
+                  padding: EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: AppColors.cDivider, width: 1),
+                  ),
+                ),
+                iconStyleData: IconStyleData(
+                  icon: Transform.rotate(
+                    angle: -math.pi / 2,
+                    child: Icon(Icons.arrow_back_ios_new_rounded),
+                  ),
+                  iconSize: 18,
+                  iconEnabledColor: AppColors.cTextLight,
+                  iconDisabledColor: AppColors.cTextLight,
+                ),
+                dropdownStyleData: DropdownStyleData(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  elevation: 8,
+                ),
+                menuItemStyleData: MenuItemStyleData(
+                  padding: const EdgeInsets.only(left: 0, right: 0),
+                ),
+              ),
             ),
-          ),
+            if (field.hasError)
+              Padding(
+                padding: const EdgeInsets.only(top: 5, left: 14, right: 14),
+                child: Text(
+                  field.errorText ?? '',
+                  style: context.textStyles.textStyle12.copyWith(
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                ),
+              ),
+          ],
         );
       },
-      validator: validator,
     );
   }
 }

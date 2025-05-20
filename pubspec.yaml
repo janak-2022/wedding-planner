@@ -39,6 +39,7 @@ dependencies:
   country_picker: ^2.0.27
   flutter_hls_parser: ^2.0.1
   device_info_plus: ^11.4.0
+  dropdown_button2: ^2.3.9
 
 dev_dependencies:
   flutter_test:

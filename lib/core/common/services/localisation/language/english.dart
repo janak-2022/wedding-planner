@@ -147,4 +147,19 @@ class English implements Translation {
 
   @override
   String get currency => 'Currency';
+
+  @override
+  String get selectLanguage => 'Select Language';
+
+  @override
+  String get selectCurrency => 'Select Currency';
+
+  @override
+  String get savePreferences => 'Save Preferences';
+
+  @override
+  String get erLanguageEmpty => 'Please select a language.';
+
+  @override
+  String get erCurrencyEmpty => 'Please select a currency.';
 }

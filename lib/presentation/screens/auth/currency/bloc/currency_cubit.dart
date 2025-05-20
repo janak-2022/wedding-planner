@@ -1,5 +1,5 @@
-import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -13,5 +13,27 @@ class CurrencyCubit extends Cubit<CurrencyState> {
 
   final SetLanguageCurrencyUC _setLanguageCurrencyUC;
 
+  final formKey = GlobalKey<FormState>();
+
   final language = ValueNotifier<Language?>(null);
+  final currency = ValueNotifier<Currency?>(null);
+
+  Future<void> onSavePreferences(BuildContext context) async {
+    if (formKey.currentState!.validate()) {
+      emit(const CurrencyState.loading());
+
+      final params = LanguageAndCurrency(
+        language: language.value!,
+        currency: currency.value!,
+      );
+
+      (await _setLanguageCurrencyUC(params)).fold(
+        (error) => emit(const CurrencyState.failed()),
+        (response) {
+          emit(const CurrencyState.success());
+          context.read<AuthCubit>().onAuthInitialUpdated(response);
+        },
+      );
+    }
+  }
 }

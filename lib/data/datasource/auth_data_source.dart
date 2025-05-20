@@ -36,7 +36,7 @@ class AuthDataSourceImpl implements AuthDataSource {
   @override
   Future<InitialData> setLanguageAndCurrency(LanguageAndCurrency params) async {
     try {
-      await _preference.setCurrency(params.currency);
+      await _preference.setCurrency(params.currency.currencyCode);
       await _preference.setLanguage(params.language.languageCode);
 
       return _preference.isAuthenticated();
