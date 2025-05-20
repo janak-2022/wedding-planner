@@ -4,7 +4,7 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class CustomDropdownButton2<T> extends StatelessWidget {
+class CustomDropdownButton2<T> extends StatefulWidget {
   const CustomDropdownButton2({
     super.key,
     required this.hint,
@@ -32,11 +32,17 @@ class CustomDropdownButton2<T> extends StatelessWidget {
   final FormFieldValidator<T>? validator;
 
   @override
+  State<CustomDropdownButton2<T>> createState() =>
+      _CustomDropdownButton2State<T>();
+}
+
+class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
+  @override
   Widget build(BuildContext context) {
     return FormField(
-      validator: validator,
+      validator: widget.validator,
       autovalidateMode: AutovalidateMode.onUserInteraction,
-      initialValue: value,
+      initialValue: widget.value,
       builder: (FormFieldState<T> field) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -45,7 +51,7 @@ class CustomDropdownButton2<T> extends StatelessWidget {
               child: DropdownButton2<T>(
                 isExpanded: true,
                 hint: Text(
-                  hint,
+                  widget.hint,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                   style: context.textStyles.textStyle15.copyWith(
@@ -54,9 +60,9 @@ class CustomDropdownButton2<T> extends StatelessWidget {
                   ),
                 ),
                 value: field.value,
-                items: List.generate(dropdownItems.length, (index) {
+                items: List.generate(widget.dropdownItems.length, (index) {
                   return DropdownMenuItem<T>(
-                    value: dropdownItems[index],
+                    value: widget.dropdownItems[index],
                     child: Container(
                       padding: EdgeInsets.symmetric(
                         vertical: 8,
@@ -65,25 +71,27 @@ class CustomDropdownButton2<T> extends StatelessWidget {
                       margin: EdgeInsets.symmetric(horizontal: 10),
                       decoration: BoxDecoration(
                         color:
-                            dropdownItems[index] == field.value
+                            widget.dropdownItems[index] == field.value
                                 ? AppColors.bluePrimary.withAlpha(25)
                                 : Colors.transparent,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: itemBuilder(dropdownItems[index]),
+                      child: widget.itemBuilder(widget.dropdownItems[index]),
                     ),
                   );
                 }),
                 onChanged: (T? newValue) {
                   field.didChange(newValue);
-                  onChanged?.call(newValue);
+                  widget.onChanged?.call(newValue);
                 },
                 selectedItemBuilder:
-                    selectedItemBuilder ??
-                    (item) => List.generate(dropdownItems.length, (index) {
+                    widget.selectedItemBuilder ??
+                    (item) => List.generate(widget.dropdownItems.length, (
+                      index,
+                    ) {
                       return DropdownMenuItem<T>(
-                        value: dropdownItems[index],
-                        child: itemBuilder(dropdownItems[index]),
+                        value: widget.dropdownItems[index],
+                        child: widget.itemBuilder(widget.dropdownItems[index]),
                       );
                     }),
                 buttonStyleData: ButtonStyleData(

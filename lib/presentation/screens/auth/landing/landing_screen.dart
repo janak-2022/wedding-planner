@@ -79,8 +79,10 @@ class _PageBackgroundWidget extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
+              AppColors.cTextDark.withAlpha(200),
               AppColors.cTextDark.withAlpha(40),
-              AppColors.cTextDark.withAlpha(100),
+              AppColors.cTextDark.withAlpha(40),
+              AppColors.cTextDark.withAlpha(150),
               AppColors.cTextDark,
             ],
           ),
