@@ -116,4 +116,6 @@ abstract interface class Translation {
   String get invitationDetails;
 
   String get okay;
+
+  String get searchHere;
 }

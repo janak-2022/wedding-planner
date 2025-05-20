@@ -59,6 +59,7 @@ class _UserDetailsWidget extends StatelessWidget {
         InputTextWidget(
           controller: cubit.name,
           hintText: context.strings.name,
+          keyboardType: TextInputType.name,
           prefixIcon: SvgPicture.asset(AppIcons.icPerson),
           autoValidateMode: AutovalidateMode.onUserInteraction,
           textInputAction: TextInputAction.next,
@@ -87,6 +88,7 @@ class _UserDetailsWidget extends StatelessWidget {
           hintText: context.strings.password,
           prefixIcon: SvgPicture.asset(AppIcons.icLock),
           isPassword: true,
+          keyboardType: TextInputType.visiblePassword,
           autoValidateMode: AutovalidateMode.onUserInteraction,
           textInputAction: TextInputAction.next,
           validator: (value) {
@@ -98,6 +100,7 @@ class _UserDetailsWidget extends StatelessWidget {
           controller: cubit.conPassword,
           hintText: context.strings.confirmPassword,
           isPassword: true,
+          keyboardType: TextInputType.visiblePassword,
           autoValidateMode: AutovalidateMode.onUserInteraction,
           textInputAction: TextInputAction.next,
           prefixIcon: SvgPicture.asset(AppIcons.icLock),
@@ -149,6 +152,7 @@ class _InvitationCodeWidget extends StatelessWidget {
           controller: cubit.invitationCode,
           hintText: context.strings.inviteCode,
           textInputAction: TextInputAction.done,
+          keyboardType: TextInputType.text,
           prefixIcon: SvgPicture.asset(AppIcons.icMailOpen),
           onSubmitted: (_) => cubit.register(context),
         ),

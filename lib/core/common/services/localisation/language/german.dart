@@ -183,8 +183,12 @@ class German implements Translation {
   String get information => 'Information';
 
   @override
-  String get invitationDetails => 'It looks like you\'re asking about an invitation code, but it\'s not clear which service or platform you\'re referring to Many apps.';
+  String get invitationDetails =>
+      'It looks like you\'re asking about an invitation code, but it\'s not clear which service or platform you\'re referring to Many apps.';
 
   @override
   String get okay => 'Okay';
+
+  @override
+  String get searchHere => 'Search here...';
 }

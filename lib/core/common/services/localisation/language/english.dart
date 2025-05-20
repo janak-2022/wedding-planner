@@ -187,4 +187,7 @@ class English implements Translation {
 
   @override
   String get okay => 'Okay';
+
+  @override
+  String get searchHere => 'Search here...';
 }

@@ -101,10 +101,9 @@ class _LoginScreenState extends State<LoginScreen>
               Center(
                 child: TextButton(
                   style: TextButton.styleFrom(
+                    minimumSize: Size.zero,
                     padding: EdgeInsets.zero,
-                    minimumSize: Size(0, 0),
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    visualDensity: VisualDensity.compact,
                   ),
                   child: Text(
                     context.strings.registerNow,
