@@ -30,14 +30,13 @@ class RegisterCubit extends Cubit<RegisterState> {
       password.clear();
       conPassword.clear();
       invitationCode.clear();
-      verificationCode.clear();
     });
   }
 
-  void initMobile() {
+  void initMobile(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      phone.clear();
       verificationCode.clear();
+      phone.updateCountry(country: CountryItem.defaultCountry());
     });
   }
 

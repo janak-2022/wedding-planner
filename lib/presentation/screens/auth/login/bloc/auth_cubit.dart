@@ -62,7 +62,7 @@ class AuthCubit extends Cubit<AuthState> {
         (failure) {
           emit(AuthState.failed());
           if (failure.statusCode == 401) {
-            //
+            PhoneNumberRoute().push<bool>(context);
           } else {
             failure.message.showSnackBar();
           }
