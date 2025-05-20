@@ -7,7 +7,7 @@ class PhoneNumberScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<RegisterCubit>();
+    final cubit = context.read<PhoneNumberCubit>();
 
     return ScaffoldWidget(
       appBar: AppBarWidget(),

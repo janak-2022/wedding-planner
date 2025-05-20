@@ -14,6 +14,7 @@ class RoutesNames {
   static const String profile = 'profile';
   static const String register = "register";
   static const String phoneNumber = "phone-number";
+  static const String phoneVerify = "phone-verify";
 }
 
 @TypedGoRoute<SplashRoute>(
@@ -83,7 +84,10 @@ class RegisterRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return sl<RegisterScreen>();
+    return BlocProvider(
+      create: (context) => sl<RegisterCubit>(),
+      child: sl<RegisterScreen>(),
+    );
   }
 }
 
@@ -96,6 +100,25 @@ class PhoneNumberRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return sl<PhoneNumberScreen>();
+    return BlocProvider(
+      create: (context) => sl<PhoneNumberCubit>(),
+      child: sl<PhoneNumberScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<PhoneVerifyRoute>(
+  name: RoutesNames.phoneVerify,
+  path: '${RoutesNames.root}${RoutesNames.phoneVerify}',
+)
+class PhoneVerifyRoute extends GoRouteData {
+  const PhoneVerifyRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<PhoneNumberCubit>(),
+      child: sl<PhoneVerifyScreen>(),
+    );
   }
 }

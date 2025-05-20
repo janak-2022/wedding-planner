@@ -11,7 +11,6 @@ class RegisterCubit extends Cubit<RegisterState> {
 
   final formKey = GlobalKey<FormState>();
 
-  final phone = MobileController(CountryItem.defaultCountry());
   final name = TextEditingController();
   final email = TextEditingController();
   final password = TextEditingController();
@@ -21,11 +20,5 @@ class RegisterCubit extends Cubit<RegisterState> {
   void register(BuildContext context) {
     /*if (formKey.currentState?.validate() ?? false) {}*/
     PhoneNumberRoute().pushReplacement(context);
-  }
-
-  void sendVerification(BuildContext context) {
-    if (formKey.currentState?.validate() ?? false) {
-      //PhoneNumberRoute().pushReplacement(context);
-    }
   }
 }
