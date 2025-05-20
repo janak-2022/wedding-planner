@@ -12,6 +12,7 @@ abstract class GenericResponse<T> with _$GenericResponse<T> {
     @Default(0) int status,
     @Default('') String message,
     @Default('') String token,
+    @Default(false) bool isVerified,
     T? data,
   }) = _GenericResponse<T>;
 

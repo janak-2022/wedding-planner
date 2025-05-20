@@ -19,114 +19,105 @@ class _LoginScreenState extends State<LoginScreen>
     return ScaffoldWidget(
       appBar: AppBarWidget(),
       backgroundColor: Colors.white,
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-        child: Form(
-          key: cubit.formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.strings.login,
-                style: context.textStyles.textStyle28.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              SizedBox(height: 10),
-              Text(
-                context.strings.loginSubtitle,
-                style: context.textStyles.textStyle14,
-              ),
-              SizedBox(height: 30),
-              _ToggleButtonWidget(),
-              SizedBox(height: 20),
-              _UserDetailsWidget(),
-              const SizedBox(height: 16),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {},
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppColors.cTextDark,
-                  ),
-                  child: Text(context.strings.forgotPassword),
-                ),
-              ),
-              const SizedBox(height: 20),
-              ButtonWidget(
-                text: context.strings.login,
-                autoResize: false,
-                onPressed: () => cubit.login(context),
-              ),
-              const SizedBox(height: 30),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
+      body: BlocBuilder<AuthCubit, AuthState>(
+        builder: (context, state) {
+          return SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            child: Form(
+              key: cubit.formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: Divider()),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(5, 2, 5, 4),
-                    child: Text(
-                      context.strings.or,
-                      style: context.textStyles.textStyle14.copyWith(
-                        color: AppColors.cTextLight,
-                      ),
+                  Text(
+                    context.strings.login,
+                    style: context.textStyles.textStyle28.copyWith(
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
-                  Expanded(child: Divider()),
-                ],
-              ),
-              const SizedBox(height: 30),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
-                  _SocialIcon(icon: AppIcons.icFacebook),
-                  SizedBox(width: 30),
-                  _SocialIcon(icon: AppIcons.icApple),
-                  SizedBox(width: 30),
-                  _SocialIcon(icon: AppIcons.icGoogle),
-                ],
-              ),
-              const SizedBox(height: 30),
-              Center(
-                child: Text(
-                  context.strings.dontHaveAnAccount,
-                  style: context.textStyles.textStyle16.copyWith(
-                    fontWeight: FontWeight.w500,
+                  SizedBox(height: 10),
+                  Text(
+                    context.strings.loginSubtitle,
+                    style: context.textStyles.textStyle14,
                   ),
-                  textAlign: TextAlign.center,
-                ),
+                  SizedBox(height: 30),
+                  _ToggleButtonWidget(),
+                  SizedBox(height: 20),
+                  _UserDetailsWidget(),
+                  const SizedBox(height: 16),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () {},
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.cTextDark,
+                      ),
+                      child: Text(context.strings.forgotPassword),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  ButtonWidget(
+                    text: context.strings.login,
+                    autoResize: false,
+                    state: state.maybeWhen(
+                      authenticating: () => ButtonState.loading,
+                      orElse: () => ButtonState.enable,
+                    ),
+                    onPressed: () => cubit.login(context),
+                  ),
+                  const SizedBox(height: 30),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(child: Divider()),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(5, 2, 5, 4),
+                        child: Text(
+                          context.strings.or,
+                          style: context.textStyles.textStyle14.copyWith(
+                            color: AppColors.cTextLight,
+                          ),
+                        ),
+                      ),
+                      Expanded(child: Divider()),
+                    ],
+                  ),
+                  const SizedBox(height: 30),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: const [
+                      _SocialIcon(icon: AppIcons.icFacebook),
+                      SizedBox(width: 30),
+                      _SocialIcon(icon: AppIcons.icApple),
+                      SizedBox(width: 30),
+                      _SocialIcon(icon: AppIcons.icGoogle),
+                    ],
+                  ),
+                  const SizedBox(height: 30),
+                  Center(
+                    child: Text(
+                      context.strings.dontHaveAnAccount,
+                      style: context.textStyles.textStyle16.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  Center(
+                    child: TextButton(
+                      child: Text(context.strings.registerNow),
+                      onPressed: () {
+                        cubit.state.maybeWhen(
+                          authenticating: () => null,
+                          orElse: () => RegisterRoute().push<bool>(context),
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
-              Center(
-                child: TextButton(
-                  child: Text(context.strings.registerNow),
-                  onPressed: () => RegisterRoute().push<bool>(context),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _toggleButton(String text, bool selected, VoidCallback onTap) {
-    return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          decoration: BoxDecoration(
-            color: selected ? Colors.white : Colors.transparent,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            text,
-            style: TextStyle(
-              fontWeight: FontWeight.w600,
-              color: selected ? Colors.black : Colors.black54,
             ),
-          ),
-        ),
+          );
+        },
       ),
     );
   }
@@ -155,12 +146,20 @@ class _ToggleButtonWidget extends StatelessWidget {
                 context: context,
                 text: context.strings.phoneNumber,
                 snapshot: snapshot,
+                enabled: cubit.state.maybeWhen(
+                  authenticating: () => false,
+                  orElse: () => true,
+                ),
                 onTap: () => cubit.isPhoneSelected.value = true,
               ),
               _buildSwitchWidget(
                 context: context,
                 text: context.strings.email,
                 snapshot: !snapshot,
+                enabled: cubit.state.maybeWhen(
+                  authenticating: () => false,
+                  orElse: () => true,
+                ),
                 onTap: () => cubit.isPhoneSelected.value = false,
               ),
             ],
@@ -175,10 +174,11 @@ class _ToggleButtonWidget extends StatelessWidget {
     required String text,
     required bool snapshot,
     required VoidCallback onTap,
+    bool enabled = true,
   }) {
     return Expanded(
       child: GestureDetector(
-        onTap: () => onTap.call(),
+        onTap: enabled ? () => onTap.call() : null,
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
@@ -216,6 +216,10 @@ class _UserDetailsWidget extends StatelessWidget {
             snapshot
                 ? MobileNumberInputWidget(
                   controller: cubit.phone,
+                  enabled: cubit.state.maybeWhen(
+                    authenticating: () => false,
+                    orElse: () => true,
+                  ),
                   validator:
                       (value) => context.validator.validatePhoneNumber(value),
                 )
@@ -226,6 +230,10 @@ class _UserDetailsWidget extends StatelessWidget {
                   textInputAction: TextInputAction.next,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   prefixIcon: SvgPicture.asset(AppIcons.icMail),
+                  enabled: cubit.state.maybeWhen(
+                    authenticating: () => false,
+                    orElse: () => true,
+                  ),
                   validator: (value) => context.validator.validateEmail(value),
                 ),
             SizedBox(height: 16),
@@ -241,6 +249,10 @@ class _UserDetailsWidget extends StatelessWidget {
         autoValidateMode: AutovalidateMode.onUserInteraction,
         prefixIcon: SvgPicture.asset(AppIcons.icLock),
         onSubmitted: (_) => cubit.login(context),
+        enabled: cubit.state.maybeWhen(
+          authenticating: () => false,
+          orElse: () => true,
+        ),
         validator: (value) => context.validator.validatePassword(value),
       ),
     );

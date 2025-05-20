@@ -46,12 +46,26 @@ class AuthCubit extends Cubit<AuthState> {
     if (formKey.currentState?.validate() ?? false) {
       emit(AuthState.loading());
 
-      final params = LoginParams(email: email.text, password: password.text);
+      final params =
+          isPhoneSelected.value
+              ? LoginParams(
+                mobile: phone.mobileNumber,
+                countryDialCode: phone.dialCode,
+                password: password.text.trim(),
+              )
+              : LoginParams(
+                email: email.text.trim(),
+                password: password.text.trim(),
+              );
 
       (await _loginUc(params)).fold(
         (failure) {
           emit(AuthState.failed());
-          failure.message.showSnackBar();
+          if (failure.statusCode == 401) {
+            //
+          } else {
+            failure.message.showSnackBar();
+          }
         },
         (response) async {
           response.message.showToast();

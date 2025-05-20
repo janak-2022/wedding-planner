@@ -57,6 +57,7 @@ void _diUseCases() {
   sl
     ..registerLazySingleton(() => AuthUC(sl()))
     ..registerLazySingleton(() => LoginUC(sl()))
+    ..registerLazySingleton(() => SignupUC(sl()))
     ..registerLazySingleton(() => GetProfileUC(sl()))
     ..registerLazySingleton(() => LogoutUC(sl()))
     ..registerLazySingleton(() => SetLanguageCurrencyUC(sl()))
@@ -68,7 +69,7 @@ void _diPresentations() {
     ..registerLazySingleton(() => AuthCubit(sl(), sl()))
     ..registerFactory(() => LandingCubit(sl()))
     ..registerFactory(() => CurrencyCubit(sl()))
-    ..registerLazySingleton(() => RegisterCubit())
+    ..registerLazySingleton(() => RegisterCubit(sl()))
     ..registerLazySingleton(() => ProfileCubit(sl(), sl()));
 
   sl

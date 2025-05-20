@@ -10,6 +10,8 @@ abstract interface class AuthDataSource {
   Future<InitialData> setLanguageAndCurrency(LanguageAndCurrency params);
 
   Future<GenericResponse<UserProfile>> login(LoginParams params);
+
+  Future<GenericResponse<UserProfile>> signup(RegisterParams params);
 }
 
 class AuthDataSourceImpl implements AuthDataSource {
@@ -59,6 +61,28 @@ class AuthDataSourceImpl implements AuthDataSource {
     try {
       final response = await request<UserProfile>(_networkInfo, () {
         return _retrofitService.login(params);
+      });
+
+      await _preference.setToken(response.token);
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<UserProfile>> signup(RegisterParams params) async {
+    try {
+      final language = await _preference.getLanguage();
+      final currency = await _preference.getCurrency();
+
+      final body = params.copyWith(language: language, currency: currency);
+
+      final response = await request<UserProfile>(_networkInfo, () {
+        return _retrofitService.signup(body);
       });
 
       await _preference.setToken(response.token);

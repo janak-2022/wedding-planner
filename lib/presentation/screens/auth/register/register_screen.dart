@@ -6,7 +6,7 @@ import 'package:perfect_wedding_planner/index.dart';
 class RegisterScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<RegisterCubit>();
+    final cubit = context.read<RegisterCubit>()..initRegister();
 
     return ScaffoldWidget(
       appBar: AppBarWidget(),

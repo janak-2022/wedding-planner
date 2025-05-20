@@ -8,37 +8,37 @@ class RegisterState with _$RegisterState {
 
   const factory RegisterState.success() = _Success;
 
-  const factory RegisterState.failed({InitialData? initial}) = _Failed;
+  const factory RegisterState.failed() = _Failed;
 }
 
 extension RegisterStateX on RegisterState {
   R when<R>({
     required R Function() initial,
-    required R Function() authenticating,
-    required R Function() authenticated,
-    required R Function(InitialData? initial) unauthenticated,
+    required R Function() loading,
+    required R Function() success,
+    required R Function() failed,
   }) {
     return switch (this) {
       _Initial() => initial(),
-      _Loading() => authenticating(),
-      _Success() => authenticated(),
-      _Failed(:final initial) => unauthenticated(initial),
+      _Loading() => loading(),
+      _Success() => success(),
+      _Failed() => failed(),
       RegisterState() => initial(),
     };
   }
 
   R maybeWhen<R>({
     R Function()? initial,
-    R Function()? authenticating,
-    R Function()? authenticated,
-    R Function(InitialData? initial)? unauthenticated,
+    R Function()? loading,
+    R Function()? success,
+    R Function()? failed,
     required R Function() orElse,
   }) {
     return switch (this) {
       _Initial() => initial?.call() ?? orElse(),
-      _Loading() => authenticating?.call() ?? orElse(),
-      _Success() => authenticated?.call() ?? orElse(),
-      _Failed(:final initial) => unauthenticated?.call(initial) ?? orElse(),
+      _Loading() => loading?.call() ?? orElse(),
+      _Success() => success?.call() ?? orElse(),
+      _Failed() => failed?.call() ?? orElse(),
       RegisterState() => initial?.call() ?? orElse(),
     };
   }

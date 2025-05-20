@@ -1,6 +1,6 @@
 enum Currency {
   ars(symbol: '\$', currencyCode: 'ARS', countryCode: 'AR'),
-  eur(symbol: '€', currencyCode: 'EUR', countryCode: 'EU'),
+  eur(symbol: '€', currencyCode: 'EURO', countryCode: 'EU'),
   syp(symbol: '£', currencyCode: 'SYP', countryCode: 'SY'),
   usd(symbol: '\$', currencyCode: 'USD', countryCode: 'US'),
   cad(symbol: '\$', currencyCode: 'CAD', countryCode: 'CA'),

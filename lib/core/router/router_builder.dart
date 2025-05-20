@@ -84,10 +84,7 @@ class RegisterRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<RegisterCubit>(),
-      child: sl<RegisterScreen>(),
-    );
+    return sl<RegisterScreen>();
   }
 }
 

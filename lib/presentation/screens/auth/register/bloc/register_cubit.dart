@@ -8,7 +8,9 @@ part 'register_cubit.freezed.dart';
 part 'register_state.dart';
 
 class RegisterCubit extends Cubit<RegisterState> {
-  RegisterCubit() : super(const RegisterState.initial());
+  RegisterCubit(this._signupUC) : super(const RegisterState.initial());
+
+  final SignupUC _signupUC;
 
   final formKey = GlobalKey<FormState>();
 
@@ -21,18 +23,54 @@ class RegisterCubit extends Cubit<RegisterState> {
   final phone = MobileController(CountryItem.defaultCountry());
   final verificationCode = TextEditingController();
 
-  void register(BuildContext context) {
-    /*if (formKey.currentState?.validate() ?? false) {
-      PhoneNumberRoute().pushReplacement(context);
-    }*/
-    PhoneNumberRoute().pushReplacement(context);
+  void initRegister() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      name.clear();
+      email.clear();
+      password.clear();
+      conPassword.clear();
+      invitationCode.clear();
+      verificationCode.clear();
+    });
   }
 
-  void sendVerificationCode(BuildContext context) {
-    /*if (formKey.currentState?.validate() ?? false) {
-      PhoneVerifyRoute().push<bool>(context);
-    }*/
-    PhoneVerifyRoute().push<bool>(context);
+  void initMobile() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      phone.clear();
+      verificationCode.clear();
+    });
+  }
+
+  void register(BuildContext context) {
+    if (formKey.currentState?.validate() ?? false) {
+      PhoneNumberRoute().pushReplacement(context);
+    }
+  }
+
+  Future<void> sendVerificationCode(BuildContext context) async {
+    if (formKey.currentState?.validate() ?? false) {
+      emit(const RegisterState.loading());
+
+      final params = RegisterParams(
+        name: name.text.trim(),
+        email: email.text.trim(),
+        password: password.text.trim(),
+        mobile: phone.mobileNumber,
+        countryDialCode: phone.dialCode,
+      );
+
+      (await _signupUC(params)).fold(
+        (error) {
+          error.message.showSnackBar();
+          emit(RegisterState.failed());
+        },
+        (response) {
+          response.message.showToast();
+          emit(RegisterState.success());
+          PhoneVerifyRoute().push<bool>(context);
+        },
+      );
+    }
   }
 
   void resendVerificationCode(BuildContext context) {

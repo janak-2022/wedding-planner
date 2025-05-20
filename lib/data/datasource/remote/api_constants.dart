@@ -13,4 +13,5 @@ const _prefixUserProfile = '$_prefixUser/profile';
 
 // Api EndPoints
 const epLogin = '$_prefixAppAuth/login';
+const epSignUp = '$_prefixAppAuth/signup';
 const epProfile = '$_prefixUserProfile/me';

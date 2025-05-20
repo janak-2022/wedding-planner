@@ -18,4 +18,9 @@ abstract class RetrofitService {
   Future<HttpResponse<GenericResponse<UserProfile>>> getProfile(
     @Field(pkFCMToken) String? param,
   );
+
+  @POST(epSignUp)
+  Future<HttpResponse<GenericResponse<UserProfile>>> signup(
+    @Body() RegisterParams params,
+  );
 }

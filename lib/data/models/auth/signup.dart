@@ -1,0 +1,23 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'signup.freezed.dart';
+
+part 'signup.g.dart';
+
+@freezed
+abstract class RegisterParams with _$RegisterParams {
+  RegisterParams._();
+
+  factory RegisterParams({
+    @Default('') String name,
+    @Default('') String email,
+    @Default('') String mobile,
+    @Default('') String countryDialCode,
+    @Default('') String password,
+    @Default('') String currency,
+    @Default('') String language,
+  }) = _RegisterParams;
+
+  factory RegisterParams.fromJson(Map<String, Object?> json) =>
+      _$RegisterParamsFromJson(json);
+}

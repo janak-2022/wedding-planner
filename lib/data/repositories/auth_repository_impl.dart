@@ -46,4 +46,18 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(NetworkFailure(message: e.message, statusCode: e.statusCode));
     }
   }
+
+  @override
+  ResultFuture<GenericResponse<UserProfile>> signup(
+    RegisterParams params,
+  ) async {
+    try {
+      final result = await _dataSource.signup(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(ApiFailure(message: e.message, statusCode: e.statusCode));
+    } on NetworkException catch (e) {
+      return Left(NetworkFailure(message: e.message, statusCode: e.statusCode));
+    }
+  }
 }

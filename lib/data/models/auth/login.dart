@@ -20,16 +20,6 @@ abstract class LoginParams with _$LoginParams {
       _$LoginParamsFromJson(json);
 }
 
-/*{
-// ALTERNATIVE
-"countryDialCode": "+91",
-"mobile": "7623887060",
-// ALTERNATIVE
-// "email": "abbas.attarwala@openxcell.com",
-"password": "Admin123",
-"rememberMe":true
-}*/
-
 @freezed
 abstract class InitialData with _$InitialData {
   InitialData._();
