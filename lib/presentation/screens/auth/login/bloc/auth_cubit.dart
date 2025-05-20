@@ -15,7 +15,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   final formKey = GlobalKey<FormState>();
 
-  final phone = TextEditingController();
+  final phone = MobileController(CountryItem.defaultCountry());
   final email = TextEditingController();
   final password = TextEditingController();
 

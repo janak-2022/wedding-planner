@@ -19,17 +19,20 @@ class CountryPickerWidget extends StatelessWidget {
     return ValueListenableBuilder(
       valueListenable: controller,
       builder: (context, snapshot, widget) {
-        return GestureDetector(
+        return InkWell(
           onTap: () => _showCountryPickerDialog(context),
           child: Container(
-            padding: EdgeInsets.symmetric(vertical: 14, horizontal: 14),
+            padding: EdgeInsets.symmetric(vertical: 13.5, horizontal: 14),
             decoration: BoxDecoration(
               border: Border.all(color: AppColors.cDivider, width: 1),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                _CountryFlagWidget(countryCode: controller.countryCode),
+                _CountryFlagWidget(
+                  countryCode: controller.countryCode,
+                ),
                 SizedBox(width: 5),
                 Text(
                   '+${controller.dialCode}',

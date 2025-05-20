@@ -9,7 +9,9 @@ abstract class LoginParams with _$LoginParams {
   LoginParams._();
 
   factory LoginParams({
-    required String email,
+    @JsonKey(includeIfNull: false) String? email,
+    @JsonKey(includeIfNull: false) String? mobile,
+    @JsonKey(includeIfNull: false) String? countryDialCode,
     required String password,
     @Default(false) bool rememberMe,
   }) = _LoginParams;
@@ -17,6 +19,16 @@ abstract class LoginParams with _$LoginParams {
   factory LoginParams.fromJson(Map<String, Object?> json) =>
       _$LoginParamsFromJson(json);
 }
+
+/*{
+// ALTERNATIVE
+"countryDialCode": "+91",
+"mobile": "7623887060",
+// ALTERNATIVE
+// "email": "abbas.attarwala@openxcell.com",
+"password": "Admin123",
+"rememberMe":true
+}*/
 
 @freezed
 abstract class InitialData with _$InitialData {

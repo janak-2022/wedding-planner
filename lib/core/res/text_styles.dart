@@ -35,6 +35,8 @@ class TestStyles {
 
   TextStyle get textStyle24 => textStyle.copyWith(fontSize: 24);
 
+  TextStyle get textStyle26 => textStyle.copyWith(fontSize: 26);
+
   TextStyle get textStyle28 => textStyle.copyWith(fontSize: 28);
 
   TextStyle get textStyle36 => textStyle.copyWith(fontSize: 36);

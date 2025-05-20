@@ -214,13 +214,8 @@ class _UserDetailsWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             snapshot
-                ? InputTextWidget(
+                ? MobileNumberInputWidget(
                   controller: cubit.phone,
-                  hintText: context.strings.phoneNumber,
-                  keyboardType: TextInputType.phone,
-                  textInputAction: TextInputAction.next,
-                  autoValidateMode: AutovalidateMode.onUserInteraction,
-                  prefixIcon: SvgPicture.asset(AppIcons.icPhone),
                   validator:
                       (value) => context.validator.validatePhoneNumber(value),
                 )
