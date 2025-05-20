@@ -99,8 +99,8 @@ class CustomDropdownButton2<T> extends StatelessWidget {
                     child: Icon(Icons.arrow_back_ios_new_rounded),
                   ),
                   iconSize: 18,
-                  iconEnabledColor: AppColors.cTextLight,
-                  iconDisabledColor: AppColors.cTextLight,
+                  iconEnabledColor: AppColors.cInputIcon,
+                  iconDisabledColor: AppColors.cInputIcon,
                 ),
                 dropdownStyleData: DropdownStyleData(
                   decoration: BoxDecoration(

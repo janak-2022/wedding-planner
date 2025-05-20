@@ -10,6 +10,7 @@ class CurrencyScreen extends StatelessWidget {
     final cubit = context.read<CurrencyCubit>();
 
     return ScaffoldWidget(
+      appBar: AppBarWidget(),
       bottomNavigationBar: BottomContainerWidget(
         child: ButtonWidget(
           text: context.strings.savePreferences,
@@ -17,25 +18,24 @@ class CurrencyScreen extends StatelessWidget {
         ),
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
         child: Form(
           key: cubit.formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: 50),
               Text(
                 context.strings.currencyTitle,
                 style: context.textStyles.textStyle28.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              SizedBox(height: 15),
+              SizedBox(height: 10),
               Text(
                 context.strings.currencySubtitle,
                 style: context.textStyles.textStyle14,
               ),
-              SizedBox(height: 20),
+              SizedBox(height: 30),
               _LanguageDropDownWidget(),
               SizedBox(height: 20),
               _CurrencyDropDownWidget(),

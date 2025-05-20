@@ -49,10 +49,10 @@ class English implements Translation {
       'Welcome to Perfect Wedding Planner. PLease create an account to continue';
 
   @override
-  String get name => 'name';
+  String get name => 'Name';
 
   @override
-  String get email => 'email';
+  String get email => 'Email';
 
   @override
   String get password => 'Password';
@@ -162,4 +162,19 @@ class English implements Translation {
 
   @override
   String get erCurrencyEmpty => 'Please select a currency.';
+
+  @override
+  String get loginSubtitle => 'Continue your wedding journey with us.';
+
+  @override
+  String get forgotPassword => 'Forgot Password?';
+
+  @override
+  String get or => 'or';
+
+  @override
+  String get dontHaveAnAccount => 'Don’t have an account? ';
+
+  @override
+  String get registerNow => 'Register Now';
 }

@@ -74,3 +74,4 @@ Future<bool?> showLogoutDialog(BuildContext context) {
     positiveLabel: context.strings.logout,
   );
 }
+

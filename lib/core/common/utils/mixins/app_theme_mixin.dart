@@ -74,6 +74,12 @@ mixin ThemeMixin {
       primarySwatch: primarySwatch,
       appBarTheme: _appBarTheme(context),
       textTheme: _textTheme,
+      dividerColor: AppColors.cDivider,
+      dividerTheme: DividerThemeData(
+        color: AppColors.cDivider,
+        thickness: 1,
+        space: 0,
+      ),
       indicatorColor: primaryColor,
       progressIndicatorTheme: ProgressIndicatorThemeData(color: primaryColor),
       elevatedButtonTheme: ElevatedButtonThemeData(

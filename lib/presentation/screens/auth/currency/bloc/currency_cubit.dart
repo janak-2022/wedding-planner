@@ -19,7 +19,7 @@ class CurrencyCubit extends Cubit<CurrencyState> {
   final currency = ValueNotifier<Currency?>(null);
 
   Future<void> onSavePreferences(BuildContext context) async {
-    if (formKey.currentState!.validate()) {
+    if (formKey.currentState?.validate() ?? false) {
       emit(const CurrencyState.loading());
 
       final params = LanguageAndCurrency(

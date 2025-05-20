@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -10,179 +12,111 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen>
     with SingleTickerProviderStateMixin {
-  bool _isPhoneLogin = true;
-  bool _obscurePassword = true;
-  final _phoneController = TextEditingController();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
-  bool isPhoneSelected = true;
-  bool isPasswordVisible = false;
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    final cubit = context.read<AuthCubit>();
+
+    return ScaffoldWidget(
+      appBar: AppBarWidget(),
       backgroundColor: Colors.white,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+        child: Form(
+          key: cubit.formKey,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 24),
-              const Text(
-                'Login',
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                'Continue your wedding journey with us.',
-                style: TextStyle(fontSize: 16, color: Colors.black54),
-              ),
-              const SizedBox(height: 32),
-
-              // Toggle: Phone / Email
-              Container(
-                height: 48,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE6F0EC),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  children: [
-                    _toggleButton('Phone Number', isPhoneSelected, () {
-                      setState(() => isPhoneSelected = true);
-                    }),
-                    _toggleButton('Email', !isPhoneSelected, () {
-                      setState(() => isPhoneSelected = false);
-                    }),
-                  ],
+              Text(
+                context.strings.login,
+                style: context.textStyles.textStyle28.copyWith(
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 24),
-
-              // Phone/Email TextField
-              TextField(
-                keyboardType:
-                    isPhoneSelected
-                        ? TextInputType.phone
-                        : TextInputType.emailAddress,
-                decoration: InputDecoration(
-                  hintText: isPhoneSelected ? 'Phone Number' : 'Email',
-                  prefixIcon: Icon(
-                    isPhoneSelected ? Icons.phone : Icons.email,
-                    color: Colors.black54,
-                  ),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
+              SizedBox(height: 10),
+              Text(
+                context.strings.loginSubtitle,
+                style: context.textStyles.textStyle14,
               ),
-              const SizedBox(height: 16),
-
-              // Password Field
-              TextField(
-                obscureText: !isPasswordVisible,
-                decoration: InputDecoration(
-                  hintText: 'Password',
-                  prefixIcon: const Icon(Icons.lock, color: Colors.black54),
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      isPasswordVisible
-                          ? Icons.visibility
-                          : Icons.visibility_off,
-                    ),
-                    onPressed: () {
-                      setState(() => isPasswordVisible = !isPasswordVisible);
-                    },
-                  ),
-                  contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 12),
-
-              // Forgot Password
+              SizedBox(height: 30),
+              _ToggleButtonWidget(),
+              SizedBox(height: 20),
+              _UserDetailsWidget(),
+              const SizedBox(height: 10),
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: () {},
-                  child: const Text(
-                    'Forgot Password?',
-                    style: TextStyle(color: Colors.black87),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 8),
-
-              // Login Button
-              SizedBox(
-                width: double.infinity,
-                height: 48,
-                child: ElevatedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF7BAE9D),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                  child: Text(
+                    context.strings.forgotPassword,
+                    style: context.textStyles.textStyle16.copyWith(
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
-                  child: const Text(
-                    'Login',
-                    style: TextStyle(fontSize: 16, color: Colors.white),
-                  ),
                 ),
               ),
-
-              const SizedBox(height: 24),
-
-              // Divider with OR
-              Row(
-                children: const [
-                  Expanded(child: Divider(thickness: 1)),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 8.0),
-                    child: Text("or"),
-                  ),
-                  Expanded(child: Divider(thickness: 1)),
-                ],
+              const SizedBox(height: 16),
+              ButtonWidget(
+                text: context.strings.login,
+                autoResize: false,
+                onPressed: () => cubit.login(context),
               ),
-
-              const SizedBox(height: 24),
-
-              // Social Icons (simulated with Icon + CircleAvatar)
+              const SizedBox(height: 30),
               Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
-                  _SocialIcon(icon: Icons.facebook, color: Color(0xFF4267B2)),
-                  SizedBox(width: 24),
-                  _SocialIcon(icon: Icons.apple, color: Colors.black),
-                  SizedBox(width: 24),
-                  _SocialIcon(
-                    icon: Icons.g_mobiledata,
-                    color: Color(0xFFDB4437),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 32),
-
-              // Register Text
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  const Text("Don't have an account?"),
-                  TextButton(
-                    onPressed: () {},
-                    child: const Text(
-                      "Register Now",
-                      style: TextStyle(color: Color(0xFF1AA57B)),
+                  Expanded(child: Divider()),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(5, 2, 5, 4),
+                    child: Text(
+                      context.strings.or,
+                      style: context.textStyles.textStyle14.copyWith(
+                        color: AppColors.cTextLight,
+                      ),
                     ),
                   ),
+                  Expanded(child: Divider()),
                 ],
+              ),
+              const SizedBox(height: 30),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: const [
+                  _SocialIcon(icon: AppIcons.icFacebook),
+                  SizedBox(width: 30),
+                  _SocialIcon(icon: AppIcons.icApple),
+                  SizedBox(width: 30),
+                  _SocialIcon(icon: AppIcons.icGoogle),
+                ],
+              ),
+              const SizedBox(height: 30),
+              Center(
+                child: Text(
+                  context.strings.dontHaveAnAccount,
+                  style: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+              Center(
+                child: TextButton(
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: Size(0, 0),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  child: Text(
+                    context.strings.registerNow,
+                    style: context.textStyles.textStyle16.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.greenPrimary,
+                    ),
+                  ),
+                  onPressed: () {
+                    RegisterRoute().push<bool>(context);
+                  },
+                ),
               ),
             ],
           ),
@@ -214,73 +148,133 @@ class _LoginScreenState extends State<LoginScreen>
   }
 }
 
-class _SocialIcon extends StatelessWidget {
-  final IconData icon;
-  final Color color;
-
-  const _SocialIcon({required this.icon, required this.color});
+class _ToggleButtonWidget extends StatelessWidget {
+  const _ToggleButtonWidget();
 
   @override
   Widget build(BuildContext context) {
-    return CircleAvatar(
-      radius: 20,
-      backgroundColor: Colors.white,
-      child: Icon(icon, size: 24, color: color),
+    final cubit = context.read<AuthCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.isPhoneSelected,
+      builder: (context, snapshot, _) {
+        return Container(
+          height: 48,
+          padding: EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+          decoration: BoxDecoration(
+            color: AppColors.cToggleBackground,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Row(
+            children: [
+              _buildSwitchWidget(
+                context: context,
+                text: context.strings.phoneNumber,
+                snapshot: snapshot,
+                onTap: () => cubit.isPhoneSelected.value = true,
+              ),
+              _buildSwitchWidget(
+                context: context,
+                text: context.strings.email,
+                snapshot: !snapshot,
+                onTap: () => cubit.isPhoneSelected.value = false,
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
-}
 
-class IconTextField extends StatelessWidget {
-  final IconData icon;
-  final String hint;
-  final bool obscureText;
-  final Widget? suffixIcon;
-
-  const IconTextField({
-    super.key,
-    required this.icon,
-    required this.hint,
-    this.obscureText = false,
-    this.suffixIcon,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return TextField(
-      obscureText: obscureText,
-      decoration: InputDecoration(
-        prefixIcon: Icon(icon),
-        suffixIcon: suffixIcon,
-        hintText: hint,
-        filled: true,
-        fillColor: const Color(0xFFF3F3F3),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
+  Widget _buildSwitchWidget({
+    required BuildContext context,
+    required String text,
+    required bool snapshot,
+    required VoidCallback onTap,
+  }) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: () => onTap.call(),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            color:
+                snapshot
+                    ? AppColors.greenPrimarySwatch.shade50
+                    : Colors.transparent,
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            text,
+            style: context.textStyles.textStyle14.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ),
       ),
     );
   }
 }
 
-class SocialIconButton extends StatelessWidget {
-  final IconData icon;
-  final Color bgColor;
-  final Color? iconColor;
-
-  const SocialIconButton({
-    super.key,
-    required this.icon,
-    required this.bgColor,
-    this.iconColor,
-  });
+class _UserDetailsWidget extends StatelessWidget {
+  const _UserDetailsWidget();
 
   @override
   Widget build(BuildContext context) {
-    return CircleAvatar(
-      backgroundColor: bgColor,
-      radius: 20,
-      child: Icon(icon, color: iconColor ?? Colors.white),
+    final cubit = context.read<AuthCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.isPhoneSelected,
+      builder: (context, snapshot, child) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            snapshot
+                ? InputTextWidget(
+                  controller: cubit.phone,
+                  hintText: context.strings.phoneNumber,
+                  keyboardType: TextInputType.phone,
+                  textInputAction: TextInputAction.next,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  prefixIcon: Icon(Icons.phone_rounded),
+                  validator:
+                      (value) => context.validator.validatePhoneNumber(value),
+                )
+                : InputTextWidget(
+                  controller: cubit.email,
+                  hintText: context.strings.email,
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  prefixIcon: const Icon(Icons.email_rounded),
+                  validator: (value) => context.validator.validateEmail(value),
+                ),
+            SizedBox(height: 20),
+            child ?? SizedBox.shrink(),
+          ],
+        );
+      },
+      child: InputTextWidget(
+        controller: cubit.password,
+        isPassword: true,
+        hintText: context.strings.password,
+        textInputAction: TextInputAction.done,
+        autoValidateMode: AutovalidateMode.onUserInteraction,
+        prefixIcon: const Icon(Icons.lock_outline_rounded),
+        onSubmitted: (_) => cubit.login(context),
+        validator: (value) => context.validator.validatePassword(value),
+      ),
     );
+  }
+}
+
+class _SocialIcon extends StatelessWidget {
+  final String icon;
+
+  const _SocialIcon({required this.icon});
+
+  @override
+  Widget build(BuildContext context) {
+    return SvgPicture.asset(icon);
   }
 }

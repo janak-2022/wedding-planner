@@ -13,8 +13,13 @@ class AuthCubit extends Cubit<AuthState> {
   final AuthUC _authUc;
   final LoginUC _loginUc;
 
+  final formKey = GlobalKey<FormState>();
+
+  final phone = TextEditingController(text: '1234567890');
   final email = TextEditingController(text: 'janak@gmail.com');
   final password = TextEditingController(text: 'Admin@123');
+
+  final isPhoneSelected = ValueNotifier<bool>(true);
 
   void init() => _onCheckAuthentication();
 
@@ -38,20 +43,22 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   Future<void> login(BuildContext context) async {
-    emit(AuthState.loading());
+    if (formKey.currentState?.validate() ?? false) {
+      emit(AuthState.loading());
 
-    final params = LoginParams(email: email.text, password: password.text);
+      final params = LoginParams(email: email.text, password: password.text);
 
-    (await _loginUc(params)).fold(
-      (failure) {
-        emit(AuthState.failed());
-        failure.message.showSnackBar();
-      },
-      (response) async {
-        response.message.showToast();
-        emit(AuthState.success());
-      },
-    );
+      (await _loginUc(params)).fold(
+        (failure) {
+          emit(AuthState.failed());
+          failure.message.showSnackBar();
+        },
+        (response) async {
+          response.message.showToast();
+          emit(AuthState.success());
+        },
+      );
+    }
   }
 
   Future<void> logout() async {

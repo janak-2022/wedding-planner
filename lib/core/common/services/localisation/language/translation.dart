@@ -100,4 +100,14 @@ abstract interface class Translation {
   String get erLanguageEmpty;
 
   String get erCurrencyEmpty;
+
+  String get loginSubtitle;
+
+  String get forgotPassword;
+
+  String get or;
+
+  String get dontHaveAnAccount;
+
+  String get registerNow;
 }
