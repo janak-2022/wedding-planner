@@ -49,7 +49,7 @@ class PhoneNumberScreen extends StatelessWidget {
                         SizedBox(width: 15,),
                         Expanded(
                           child: InputTextWidget(
-                            controller: cubit.phoneNumberController,
+                            controller: cubit.phone,
                             hintText: context.strings.phoneNumber,
                             autoValidateMode: AutovalidateMode.onUserInteraction,
                             keyboardType: TextInputType.phone,

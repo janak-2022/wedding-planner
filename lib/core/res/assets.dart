@@ -4,6 +4,7 @@ class AppIcons {
   static const icMail = 'assets/icons/ic_mail.svg';
   static const icMailOpen = 'assets/icons/ic_mail_open.svg';
   static const icPerson = 'assets/icons/ic_person.svg';
+  static const icPhone = 'assets/icons/ic_phone.svg';
   static const icFacebook = 'assets/icons/ic_facebook.svg';
   static const icGoogle = 'assets/icons/ic_google.svg';
   static const icApple = 'assets/icons/ic_apple.svg';

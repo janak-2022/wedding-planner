@@ -10,15 +10,16 @@ part 'register_state.dart';
 class RegisterCubit extends Cubit<RegisterState> {
   RegisterCubit() : super(const RegisterState.initial());
 
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController = TextEditingController();
-  final TextEditingController inviteCodeController = TextEditingController();
-  final TextEditingController phoneNumberController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
 
-  bool isLoading = false;
-  bool isPasswordVisible = false;
-  bool isConfirmPasswordVisible = false;
+  final phone = TextEditingController();
+  final name = TextEditingController();
+  final email = TextEditingController();
+  final password = TextEditingController();
+  final conPassword = TextEditingController();
+  final invitationCode = TextEditingController();
 
+  void register(BuildContext context) {
+    if (formKey.currentState?.validate() ?? false) {}
+  }
 }

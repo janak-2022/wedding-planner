@@ -236,7 +236,7 @@ class _UserDetailsWidget extends StatelessWidget {
                   keyboardType: TextInputType.phone,
                   textInputAction: TextInputAction.next,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
-                  prefixIcon: Icon(Icons.phone_rounded),
+                  prefixIcon: SvgPicture.asset(AppIcons.icPhone),
                   validator:
                       (value) => context.validator.validatePhoneNumber(value),
                 )
@@ -246,10 +246,10 @@ class _UserDetailsWidget extends StatelessWidget {
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.next,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
-                  prefixIcon: const Icon(Icons.email_rounded),
+                  prefixIcon: SvgPicture.asset(AppIcons.icMail),
                   validator: (value) => context.validator.validateEmail(value),
                 ),
-            SizedBox(height: 20),
+            SizedBox(height: 16),
             child ?? SizedBox.shrink(),
           ],
         );
@@ -260,7 +260,7 @@ class _UserDetailsWidget extends StatelessWidget {
         hintText: context.strings.password,
         textInputAction: TextInputAction.done,
         autoValidateMode: AutovalidateMode.onUserInteraction,
-        prefixIcon: const Icon(Icons.lock_outline_rounded),
+        prefixIcon: SvgPicture.asset(AppIcons.icLock),
         onSubmitted: (_) => cubit.login(context),
         validator: (value) => context.validator.validatePassword(value),
       ),

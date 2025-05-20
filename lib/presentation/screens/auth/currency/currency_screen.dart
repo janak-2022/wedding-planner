@@ -37,7 +37,7 @@ class CurrencyScreen extends StatelessWidget {
               ),
               SizedBox(height: 30),
               _LanguageDropDownWidget(),
-              SizedBox(height: 20),
+              SizedBox(height: 16),
               _CurrencyDropDownWidget(),
             ],
           ),
