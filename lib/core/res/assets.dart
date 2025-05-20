@@ -11,6 +11,7 @@ class AppIcons {
   static const icInformation = 'assets/icons/ic_information.svg';
   static const icPassword = 'assets/icons/ic_password.svg';
   static const icPasswordVisible = 'assets/icons/ic_password_visible.svg';
+  static const icTimer = 'assets/icons/ic_timer.svg';
 }
 
 class AppImages {

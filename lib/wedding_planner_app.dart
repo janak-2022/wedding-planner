@@ -25,7 +25,7 @@ class WeddingPlannerApp extends StatelessWidget {
         ),
         BlocProvider(lazy: false, create: (context) => sl<AuthCubit>()..init()),
         BlocProvider(lazy: false, create: (context) => sl<ProfileCubit>()),
-        BlocProvider(lazy: false, create: (context) => sl<RegisterCubit>())
+        BlocProvider(lazy: false, create: (context) => sl<RegisterCubit>()),
       ],
       child: Builder(
         builder: (context) {

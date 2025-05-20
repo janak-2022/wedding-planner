@@ -76,11 +76,17 @@ class English implements Translation {
   String get erPasswordNotMatch => 'Passwords do not match';
 
   @override
-  String get verifyYourPhoneNumber => 'Verify your phone number';
+  String get phoneNumberTitle => 'Verify your phone number';
 
   @override
-  String get weWillSendYourCodeItHelpsKeepYourAccountSecure =>
+  String get phoneNumberSubtitle =>
       "We'll send you a code. It helps keep your account secure";
+
+  @override
+  String get verifyPhoneTitle => 'We just sent an sms';
+
+  @override
+  String get verifyPhoneSubtitle => 'Enter the security code we sent to%s';
 
   @override
   String get alreadyHaveAnAccount => "Already have an account?";
@@ -190,4 +196,16 @@ class English implements Translation {
 
   @override
   String get searchHere => 'Search here...';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get didntGetCode => 'Didn\'t get the code?';
+
+  @override
+  String get resendIt => 'Resend it';
 }

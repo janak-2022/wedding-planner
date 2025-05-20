@@ -41,20 +41,18 @@ class _LoginScreenState extends State<LoginScreen>
               _ToggleButtonWidget(),
               SizedBox(height: 20),
               _UserDetailsWidget(),
-              const SizedBox(height: 10),
+              const SizedBox(height: 16),
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   onPressed: () {},
-                  child: Text(
-                    context.strings.forgotPassword,
-                    style: context.textStyles.textStyle16.copyWith(
-                      fontWeight: FontWeight.w500,
-                    ),
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.cTextDark,
                   ),
+                  child: Text(context.strings.forgotPassword),
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 20),
               ButtonWidget(
                 text: context.strings.login,
                 autoResize: false,
@@ -100,21 +98,8 @@ class _LoginScreenState extends State<LoginScreen>
               ),
               Center(
                 child: TextButton(
-                  style: TextButton.styleFrom(
-                    minimumSize: Size.zero,
-                    padding: EdgeInsets.zero,
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  ),
-                  child: Text(
-                    context.strings.registerNow,
-                    style: context.textStyles.textStyle16.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.greenPrimary,
-                    ),
-                  ),
-                  onPressed: () {
-                    RegisterRoute().push<bool>(context);
-                  },
+                  child: Text(context.strings.registerNow),
+                  onPressed: () => RegisterRoute().push<bool>(context),
                 ),
               ),
             ],

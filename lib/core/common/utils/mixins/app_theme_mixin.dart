@@ -80,8 +80,24 @@ mixin ThemeMixin {
         thickness: 1,
         space: 0,
       ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: primaryColor,
+          minimumSize: Size.zero,
+          padding: EdgeInsets.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          textStyle: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
       indicatorColor: primaryColor,
       progressIndicatorTheme: ProgressIndicatorThemeData(color: primaryColor),
+      textSelectionTheme: TextSelectionThemeData(
+        selectionColor: primarySwatch.shade200,
+        selectionHandleColor: primarySwatch.shade200,
+        cursorColor: primaryColor,
+      ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: primaryColor,

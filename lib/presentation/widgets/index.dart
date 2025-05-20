@@ -6,4 +6,5 @@ export 'dropdown/index.dart';
 export 'input_text_widget.dart';
 export 'loading/index.dart';
 export 'mobile/index.dart';
+export 'pin_input_widget.dart';
 export 'scaffold_widget.dart';

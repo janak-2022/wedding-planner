@@ -100,10 +100,7 @@ class PhoneNumberRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<PhoneNumberCubit>(),
-      child: sl<PhoneNumberScreen>(),
-    );
+    return sl<PhoneNumberScreen>();
   }
 }
 
@@ -116,9 +113,6 @@ class PhoneVerifyRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<PhoneNumberCubit>(),
-      child: sl<PhoneVerifyScreen>(),
-    );
+    return sl<PhoneVerifyScreen>();
   }
 }

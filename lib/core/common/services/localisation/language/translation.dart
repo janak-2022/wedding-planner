@@ -47,9 +47,13 @@ abstract interface class Translation {
 
   String get erPasswordNotMatch;
 
-  String get verifyYourPhoneNumber;
+  String get phoneNumberTitle;
 
-  String get weWillSendYourCodeItHelpsKeepYourAccountSecure;
+  String get phoneNumberSubtitle;
+
+  String get verifyPhoneTitle;
+
+  String get verifyPhoneSubtitle;
 
   String get alreadyHaveAnAccount;
 
@@ -118,4 +122,12 @@ abstract interface class Translation {
   String get okay;
 
   String get searchHere;
+
+  String get done;
+
+  String get edit;
+
+  String get didntGetCode;
+
+  String get resendIt;
 }

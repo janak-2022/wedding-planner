@@ -41,8 +41,8 @@ class LandingScreen extends StatelessWidget {
                 },
               ),
               Positioned(
-                top: 40,
-                right: 10,
+                top: 55,
+                right: 20,
                 child: _PageSkipButtonWidget(pages: snapshot),
               ),
               Positioned(
@@ -134,13 +134,8 @@ class _PageSkipButtonWidget extends StatelessWidget {
             ? SizedBox.shrink()
             : TextButton(
               onPressed: () => cubit.onSkipIntro(context),
-              child: Text(
-                context.strings.skip,
-                style: context.textStyles.textStyle14.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
+              style: TextButton.styleFrom(foregroundColor: Colors.white),
+              child: Text(context.strings.skip),
             );
       },
     );

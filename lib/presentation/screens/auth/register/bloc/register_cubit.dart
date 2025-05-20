@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'register_cubit.freezed.dart';
+
 part 'register_state.dart';
 
 class RegisterCubit extends Cubit<RegisterState> {
@@ -17,8 +18,35 @@ class RegisterCubit extends Cubit<RegisterState> {
   final conPassword = TextEditingController();
   final invitationCode = TextEditingController();
 
+  final phone = MobileController(CountryItem.defaultCountry());
+  final verificationCode = TextEditingController();
+
   void register(BuildContext context) {
-    /*if (formKey.currentState?.validate() ?? false) {}*/
+    /*if (formKey.currentState?.validate() ?? false) {
+      PhoneNumberRoute().pushReplacement(context);
+    }*/
     PhoneNumberRoute().pushReplacement(context);
+  }
+
+  void sendVerificationCode(BuildContext context) {
+    /*if (formKey.currentState?.validate() ?? false) {
+      PhoneVerifyRoute().push<bool>(context);
+    }*/
+    PhoneVerifyRoute().push<bool>(context);
+  }
+
+  void resendVerificationCode(BuildContext context) {
+    /*if (formKey.currentState?.validate() ?? false) {
+      PhoneVerifyRoute().push<bool>(context);
+    }*/
+  }
+
+  void onVerificationCodeChanged(List<TextEditingController?> controllers) {
+    final code = controllers.map((c) => c?.text ?? '').join();
+    verificationCode.text = code;
+  }
+
+  void verifyPhone(BuildContext context) {
+    if (formKey.currentState?.validate() ?? false) {}
   }
 }

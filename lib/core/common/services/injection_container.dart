@@ -69,7 +69,6 @@ void _diPresentations() {
     ..registerFactory(() => LandingCubit(sl()))
     ..registerFactory(() => CurrencyCubit(sl()))
     ..registerLazySingleton(() => RegisterCubit())
-    ..registerLazySingleton(() => PhoneNumberCubit())
     ..registerLazySingleton(() => ProfileCubit(sl(), sl()));
 
   sl
