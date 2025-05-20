@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/core/index.dart';
 
 class InputTextWidget extends StatefulWidget {
@@ -93,8 +94,10 @@ class _InputTextWidgetState extends State<InputTextWidget> {
         suffixIcon:
             widget.isPassword
                 ? IconButton(
-                  icon: Icon(
-                    _obscureText ? Icons.visibility : Icons.visibility_off,
+                  icon: SvgPicture.asset(
+                    _obscureText
+                        ? AppIcons.icPassword
+                        : AppIcons.icPasswordVisible,
                   ),
                   onPressed: () {
                     setState(() {

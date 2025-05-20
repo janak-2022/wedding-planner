@@ -9,6 +9,8 @@ class AppIcons {
   static const icGoogle = 'assets/icons/ic_google.svg';
   static const icApple = 'assets/icons/ic_apple.svg';
   static const icInformation = 'assets/icons/ic_information.svg';
+  static const icPassword = 'assets/icons/ic_password.svg';
+  static const icPasswordVisible = 'assets/icons/ic_password_visible.svg';
 }
 
 class AppImages {
