@@ -17,3 +17,5 @@ const epSignUp = '$_prefixAppAuth/signup';
 const epProfile = '$_prefixUserProfile/me';
 const epVerifyCode = '$_prefixAppAuth/verify-user';
 const epResendCode = '$_prefixAppAuth/verify-user/resend';
+const epForgotPassword = '$_prefixAppAuth/forgot-password';
+const epResetPassword = '$_prefixAppAuth/reset-password';

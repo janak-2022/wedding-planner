@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'generic_response.freezed.dart';
+
 part 'generic_response.g.dart';
 
 mixin _ResponseFields {
@@ -19,6 +20,7 @@ abstract class BaseResponse with _$BaseResponse, _ResponseFields {
     @Default(0) int status,
     @Default('') String message,
     @Default('') String token,
+    @Default('') String hash,
   }) = _BaseResponse;
 
   factory BaseResponse.fromJson(Map<String, Object?> json) =>

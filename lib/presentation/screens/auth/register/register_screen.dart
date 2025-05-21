@@ -24,14 +24,14 @@ class RegisterScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                context.strings.createYourAccount,
+                context.strings.signupTitle,
                 style: context.textStyles.textStyle28.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
               ),
               SizedBox(height: 10),
               Text(
-                context.strings.welcomeToPerfectWeddingPlanner,
+                context.strings.signupSubtitle,
                 style: context.textStyles.textStyle14,
               ),
               SizedBox(height: 30),

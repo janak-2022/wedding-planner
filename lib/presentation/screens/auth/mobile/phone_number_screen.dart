@@ -24,7 +24,7 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                 loading: () => ButtonState.loading,
                 orElse: () => ButtonState.enable,
               ),
-              onPressed: () => cubit.sendVerificationCode(context),
+              onPressed: () => cubit.onSendVerificationCode(context),
             ),
           ),
           body: SingleChildScrollView(

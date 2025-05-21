@@ -27,4 +27,14 @@ abstract class RetrofitService {
   Future<HttpResponse<BaseResponse>> verifyCode(
     @Body() VerificationParams params,
   );
+
+  @POST(epForgotPassword)
+  Future<HttpResponse<BaseResponse>> forgotPassword(
+    @Body() VerificationParams params,
+  );
+
+  @POST(epResetPassword)
+  Future<HttpResponse<BaseResponse>> resetPassword(
+    @Body() VerificationParams params,
+  );
 }

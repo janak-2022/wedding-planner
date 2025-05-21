@@ -25,9 +25,9 @@ abstract interface class Translation {
 
   String get erPhoneNumberInvalid;
 
-  String get createYourAccount;
+  String get signupTitle;
 
-  String get welcomeToPerfectWeddingPlanner;
+  String get signupSubtitle;
 
   String get name;
 
@@ -182,4 +182,12 @@ abstract interface class Translation {
   String get erVerificationCodeEmpty;
 
   String get erVerificationCodeInvalid;
+
+  String get resetPasswordTitle;
+
+  String get resetPasswordSubtitle;
+
+  String get resetPasswordInfo;
+
+  String get createNewPassword;
 }

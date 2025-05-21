@@ -42,6 +42,9 @@ void _diDataSources() {
     )
     ..registerLazySingleton<ProfileDataSource>(
       () => ProfileDataSourceImpl(sl(), sl(), sl()),
+    )
+    ..registerLazySingleton<PasswordDataSource>(
+      () => PasswordDataSourceImpl(sl(), sl()),
     );
 }
 
@@ -50,6 +53,9 @@ void _diRepositories() {
     ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl()))
     ..registerLazySingleton<ProfileRepository>(
       () => ProfileRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<PasswordRepository>(
+      () => PasswordRepositoryImpl(sl()),
     );
 }
 
@@ -63,7 +69,9 @@ void _diUseCases() {
     ..registerLazySingleton(() => SetLanguageCurrencyUC(sl()))
     ..registerLazySingleton(() => SetIntroductionUseCase(sl()))
     ..registerLazySingleton(() => ResendCodeUC(sl()))
-    ..registerLazySingleton(() => VerifyCodeUC(sl()));
+    ..registerLazySingleton(() => VerifyCodeUC(sl()))
+    ..registerLazySingleton(() => ForgotPasswordUC(sl()))
+    ..registerLazySingleton(() => ResetPasswordUC(sl()));
 }
 
 void _diPresentations() {
@@ -72,9 +80,10 @@ void _diPresentations() {
     ..registerFactory(() => LandingCubit(sl()))
     ..registerFactory(() => CurrencyCubit(sl()))
     ..registerFactory(() => RegisterCubit())
-    ..registerFactory(() => PhoneCubit(sl(), sl(), sl()))
-    ..registerLazySingleton(() => ProfileCubit(sl(), sl()))
-    ..registerLazySingleton(() => QuestionnaireCubit());
+    ..registerFactory(() => PhoneCubit(sl(), sl(), sl(), sl()))
+    ..registerFactory(() => PasswordCubit(sl()))
+    ..registerFactory(() => QuestionnaireCubit())
+    ..registerLazySingleton(() => ProfileCubit(sl(), sl()));
 
   sl
     ..registerLazySingleton(SplashScreen.new)
@@ -84,6 +93,7 @@ void _diPresentations() {
     ..registerLazySingleton(RegisterScreen.new)
     ..registerLazySingleton(PhoneNumberScreen.new)
     ..registerLazySingleton(PhoneVerifyScreen.new)
+    ..registerLazySingleton(ResetPasswordScreen.new)
     ..registerLazySingleton(ProfileScreen.new)
     ..registerLazySingleton(QuestionnaireScreen.new);
 }

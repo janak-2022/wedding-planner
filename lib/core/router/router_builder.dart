@@ -18,6 +18,7 @@ class RoutesNames {
   static const String register = "register";
   static const String phoneNumber = "phone-number";
   static const String phoneVerify = "phone-verify";
+  static const String resetPassword = "reset-password";
   static const String questionnaire = "questionnaire";
 }
 
@@ -127,6 +128,24 @@ class PhoneVerifyRoute extends GoRouteData {
     return BlocProvider(
       create: (context) => sl<PhoneCubit>(),
       child: sl<PhoneVerifyScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<ResetPasswordRoute>(
+  name: RoutesNames.resetPassword,
+  path: '${RoutesNames.root}${RoutesNames.resetPassword}',
+)
+class ResetPasswordRoute extends GoRouteData {
+  const ResetPasswordRoute({this.$extra});
+
+  final VerificationParams? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<PasswordCubit>(),
+      child: sl<ResetPasswordScreen>(),
     );
   }
 }

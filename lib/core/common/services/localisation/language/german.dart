@@ -43,10 +43,10 @@ class German implements Translation {
       'Password must be at least 8 characters long, with at least one uppercase letter, one lowercase letter, one number, and one special character.';
 
   @override
-  String get createYourAccount => 'Create Your Account';
+  String get signupTitle => 'Create your account';
 
   @override
-  String get welcomeToPerfectWeddingPlanner =>
+  String get signupSubtitle =>
       'Welcome to Perfect Wedding Planner. PLease create an account to continue';
 
   @override
@@ -294,4 +294,18 @@ class German implements Translation {
   @override
   String get erVerificationCodeInvalid =>
       'Please enter valid 6-digit verification code.';
+
+  @override
+  String get resetPasswordTitle => 'Create new password';
+
+  @override
+  String get resetPasswordSubtitle =>
+      'Your new password must be different from previous';
+
+  @override
+  String get resetPasswordInfo =>
+      'Use at least 8 characters one uppercase letter one lowercase letter and one number in your password';
+
+  @override
+  String get createNewPassword => 'Create New Password';
 }

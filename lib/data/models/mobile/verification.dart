@@ -12,6 +12,8 @@ abstract class VerificationParams with _$VerificationParams {
     @JsonKey(name: 'countryDialCode') @Default('') String dialCode,
     @Default('') String mobile,
     @JsonKey(includeIfNull: false) String? otp,
+    @JsonKey(includeIfNull: false) String? hash,
+    @JsonKey(includeIfNull: false) String? password,
   }) = _VerificationParams;
 
   factory VerificationParams.fromJson(Map<String, Object?> json) =>

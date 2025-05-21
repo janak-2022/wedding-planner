@@ -8,14 +8,19 @@ part 'phone_cubit.freezed.dart';
 part 'phone_state.dart';
 
 class PhoneCubit extends Cubit<PhoneState> {
-  PhoneCubit(this._signupUC, this._resendCodeUC, this._verifyCodeUC)
-    : super(const PhoneState.initial());
+  PhoneCubit(
+    this._signupUC,
+    this._resendCodeUC,
+    this._verifyCodeUC,
+    this._forgotPasswordUC,
+  ) : super(const PhoneState.initial());
 
   final formKey = GlobalKey<FormState>();
 
   final SignupUC _signupUC;
   final ResendCodeUC _resendCodeUC;
   final VerifyCodeUC _verifyCodeUC;
+  final ForgotPasswordUC _forgotPasswordUC;
 
   final phone = MobileController(CountryItem.defaultCountry());
   final verificationCode = TextEditingController();
@@ -35,35 +40,75 @@ class PhoneCubit extends Cubit<PhoneState> {
     }
   }
 
-  Future<void> sendVerificationCode(BuildContext context) async {
+  void onSendVerificationCode(BuildContext context) {
     if ((formKey.currentState?.validate() ?? false)) {
-      emit(const PhoneState.loading());
+      final extras = context.getExtras<RegisterParams>();
+      if (extras != null) {
+        final params = extras.copyWith(
+          mobile: phone.mobileNumber,
+          countryDialCode: phone.plusDialCode,
+        );
 
-      final extras = context.getExtras<RegisterParams>() ?? RegisterParams();
+        _registerUser(context, params);
+      } else {
+        final params = VerificationParams(
+          mobile: phone.mobileNumber,
+          dialCode: phone.plusDialCode,
+        );
 
-      final params = extras.copyWith(
-        mobile: phone.mobileNumber,
-        countryDialCode: phone.plusDialCode,
-      );
-
-      (await _signupUC(params)).fold(
-        (error) {
-          error.message.showSnackBar();
-          emit(PhoneState.failed());
-        },
-        (response) {
-          response.message.showToast();
-          emit(PhoneState.success());
-
-          final params = VerificationParams(
-            mobile: phone.mobileNumber,
-            dialCode: phone.dialCode,
-          );
-
-          PhoneVerifyRoute($extra: params).push<bool>(context);
-        },
-      );
+        _forgotPassword(context, params);
+      }
     }
+  }
+
+  Future<void> _registerUser(
+    BuildContext context,
+    RegisterParams params,
+  ) async {
+    emit(const PhoneState.loading());
+
+    (await _signupUC(params)).fold(
+      (error) {
+        error.message.showSnackBar();
+        emit(PhoneState.failed());
+      },
+      (response) {
+        response.message.showToast();
+        emit(PhoneState.success());
+
+        final params = VerificationParams(
+          mobile: phone.mobileNumber,
+          dialCode: phone.dialCode,
+        );
+
+        PhoneVerifyRoute($extra: params).pushReplacement(context);
+      },
+    );
+  }
+
+  Future<void> _forgotPassword(
+    BuildContext context,
+    VerificationParams params,
+  ) async {
+    emit(const PhoneState.loading());
+
+    (await _forgotPasswordUC(params)).fold(
+      (error) {
+        error.message.showSnackBar();
+        emit(PhoneState.failed());
+      },
+      (response) {
+        response.message.showToast();
+        emit(PhoneState.success());
+
+        final params = VerificationParams(
+          mobile: phone.mobileNumber,
+          dialCode: phone.dialCode,
+        );
+
+        PhoneVerifyRoute($extra: params).pushReplacement(context);
+      },
+    );
   }
 
   Future<void> resendVerificationCode(BuildContext context) async {
@@ -117,8 +162,17 @@ class PhoneCubit extends Cubit<PhoneState> {
       (response) {
         response.message.showToast();
         emit(PhoneState.success());
+
         if (response.token.isNotEmpty) {
           context.read<AuthCubit>().init();
+        } else if (response.hash.isNotEmpty) {
+          final params = VerificationParams(
+            mobile: phone.mobileNumber,
+            dialCode: phone.dialCode,
+            hash: response.hash,
+          );
+
+          ResetPasswordRoute($extra: params).pushReplacement(context);
         } else {
           LoginRoute().go(context);
         }

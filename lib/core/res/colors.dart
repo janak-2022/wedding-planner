@@ -12,6 +12,7 @@ class AppColors {
   static const cDivider = Color(0xFFE7EAEB);
   static const cInputIcon = Color(0xFF8A8A8E);
   static const cToggleBackground = Color(0xFFFAFAFA);
+  static const cInfoBackground = Color(0xFFFCB6CA);
 
   static MaterialColor get pinkPrimarySwatch => _getSwatchColor(pinkPrimary);
 
