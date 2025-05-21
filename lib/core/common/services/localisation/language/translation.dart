@@ -178,4 +178,8 @@ abstract interface class Translation {
   String get resendIt;
 
   String get erAmountEmpty;
+
+  String get erVerificationCodeEmpty;
+
+  String get erVerificationCodeInvalid;
 }

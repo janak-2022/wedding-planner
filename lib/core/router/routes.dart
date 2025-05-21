@@ -26,8 +26,6 @@ class Routes {
 
       final protectedRoutes = ['${RoutesNames.root}${RoutesNames.profile}'];
 
-      return QuestionnaireRoute().location;
-
       return aCubit.state.maybeWhen(
         unauthenticated: (initial) {
           if (initial != null) {
@@ -48,35 +46,34 @@ class Routes {
 
           return null;
         },
-        authenticated: () {
-          return pCubit.state.maybeWhen(
-            initial: () {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                pCubit.getProfile();
-              });
-              return null;
-            },
-            loading: () => null,
-            success: (data) {
-              if (_isInitialRoute(state.matchedLocation)) {
-                //return const HomeRoute().location;
-              }
+        authenticated:
+            () => pCubit.state.maybeWhen(
+              initial: () {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  pCubit.getProfile();
+                });
+                return null;
+              },
+              loading: () => null,
+              success: (data) {
+                if (_isInitialRoute(state.matchedLocation)) {
+                  //return const HomeRoute().location;
+                }
 
-              return null;
-            },
-            failed: (message) {
-              if (state.matchedLocation == const SplashRoute().location) {
-                pCubit.onLogout(context);
-                return const LoginRoute().location;
-              }
-              if (state.matchedLocation == const LoginRoute().location) {
-                pCubit.onLogout(context);
-              }
-              return null;
-            },
-            orElse: () => null,
-          );
-        },
+                return null;
+              },
+              failed: (message) {
+                if (state.matchedLocation == const SplashRoute().location) {
+                  //
+                  return const LoginRoute().location;
+                }
+                if (state.matchedLocation == const LoginRoute().location) {
+                  //
+                }
+                return null;
+              },
+              orElse: () => null,
+            ),
         orElse: () => null,
       );
     },

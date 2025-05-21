@@ -5,6 +5,9 @@ import 'package:perfect_wedding_planner/index.dart';
 
 part 'router_builder.g.dart';
 
+const String pDialCode = 'dialCode';
+const String pMobile = 'mobile';
+
 class RoutesNames {
   static const String root = '/';
   static const String splash = 'splash';
@@ -104,10 +107,14 @@ class PhoneNumberRoute extends GoRouteData {
 
 @TypedGoRoute<PhoneVerifyRoute>(
   name: RoutesNames.phoneVerify,
-  path: '${RoutesNames.root}${RoutesNames.phoneVerify}',
+  path:
+      '${RoutesNames.root}${RoutesNames.phoneVerify}/:${pDialCode}/:${pMobile}',
 )
 class PhoneVerifyRoute extends GoRouteData {
-  const PhoneVerifyRoute();
+  const PhoneVerifyRoute({this.dialCode, this.mobile});
+
+  final String? dialCode;
+  final String? mobile;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {

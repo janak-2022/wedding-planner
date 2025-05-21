@@ -7,52 +7,35 @@ part 'failures.freezed.dart';
 abstract class Failure with _$Failure {
   const Failure._();
 
-  const factory Failure({
+  const factory Failure.cache({
     required String message,
     required dynamic statusCode,
-  }) = _Failure;
-}
+  }) = CacheFailure;
 
-@freezed
-abstract class CacheFailure with _$CacheFailure implements Failure {
-  const factory CacheFailure({
+  const factory Failure.network({
     required String message,
     required dynamic statusCode,
-  }) = _CacheFailure;
+  }) = NetworkFailure;
 
-  const CacheFailure._();
-
-  factory CacheFailure.fromException(CacheException exception) => CacheFailure(
-    message: exception.message,
-    statusCode: exception.statusCode,
-  );
-}
-
-@freezed
-abstract class ApiFailure with _$ApiFailure implements Failure {
-  const factory ApiFailure({
+  const factory Failure.api({
     required String message,
     required dynamic statusCode,
-  }) = _ApiFailure;
+    ErrorBody? body,
+  }) = ApiFailure;
 
-  const ApiFailure._();
+  factory Failure.fromCacheException(CacheException e) {
+    return Failure.cache(message: e.message, statusCode: e.statusCode);
+  }
 
-  factory ApiFailure.fromException(ApiException exception) =>
-      ApiFailure(message: exception.message, statusCode: exception.statusCode);
-}
+  factory Failure.fromNetworkException(NetworkException e) {
+    return Failure.network(message: e.message, statusCode: e.statusCode);
+  }
 
-@freezed
-abstract class NetworkFailure with _$NetworkFailure implements Failure {
-  const factory NetworkFailure({
-    required String message,
-    required dynamic statusCode,
-  }) = _NetworkFailure;
-
-  const NetworkFailure._();
-
-  factory NetworkFailure.fromException(NetworkException exception) =>
-      NetworkFailure(
-        message: exception.message,
-        statusCode: exception.statusCode,
-      );
+  factory Failure.fromApiException(ApiException e) {
+    return Failure.api(
+      message: e.message,
+      statusCode: e.statusCode,
+      body: e.body,
+    );
+  }
 }

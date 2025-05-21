@@ -1,7 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'login.freezed.dart';
-
 part 'login.g.dart';
 
 @freezed
@@ -27,7 +26,14 @@ abstract class InitialData with _$InitialData {
   factory InitialData({
     @Default(false) bool isIntroCompleted,
     @Default(false) bool isCurrencyUpdated,
+    @Default(false) bool isAuthenticated,
   }) = _InitialData;
+
+  factory InitialData.authenticated() => InitialData(
+    isIntroCompleted: true,
+    isCurrencyUpdated: true,
+    isAuthenticated: true,
+  );
 
   factory InitialData.fromJson(Map<String, Object?> json) =>
       _$InitialDataFromJson(json);

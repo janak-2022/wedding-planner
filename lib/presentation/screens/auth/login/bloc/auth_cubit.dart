@@ -15,27 +15,25 @@ class AuthCubit extends Cubit<AuthState> {
 
   final formKey = GlobalKey<FormState>();
 
-  final phone = MobileController(CountryItem.defaultCountry());
+  final phone = MobileController(
+    CountryItem.defaultCountry(),
+    initialNumber: '7656789068',
+  );
   final email = TextEditingController();
-  final password = TextEditingController();
+  final password = TextEditingController(text: 'Admin@1234');
 
   final isPhoneSelected = ValueNotifier<bool>(true);
 
   void init() => _onCheckAuthentication();
 
   Future<void> _onCheckAuthentication() async {
-    (await _authUc()).fold(
-      (error) {
-        emit(AuthState.failed());
-      },
-      (response) {
-        if (response.isIntroCompleted && response.isCurrencyUpdated) {
-          emit(AuthState.success());
-        } else {
-          emit(AuthState.failed(initial: response));
-        }
-      },
-    );
+    (await _authUc()).fold((error) => emit(AuthState.failed()), (response) {
+      if (response.isAuthenticated) {
+        emit(AuthState.success());
+      } else {
+        emit(AuthState.failed(initial: response));
+      }
+    });
   }
 
   Future<void> onAuthInitialUpdated(InitialData data) async {
@@ -50,7 +48,7 @@ class AuthCubit extends Cubit<AuthState> {
           isPhoneSelected.value
               ? LoginParams(
                 mobile: phone.mobileNumber,
-                countryDialCode: phone.dialCode,
+                countryDialCode: phone.plusDialCode,
                 password: password.text.trim(),
               )
               : LoginParams(
@@ -59,12 +57,17 @@ class AuthCubit extends Cubit<AuthState> {
               );
 
       (await _loginUc(params)).fold(
-        (failure) {
+        (error) {
           emit(AuthState.failed());
-          if (failure.statusCode == 401) {
-            PhoneNumberRoute().push<bool>(context);
+          if (error is ApiFailure && !(error.body?.isVerified ?? true)) {
+            error.message.showToast();
+
+            PhoneVerifyRoute(
+              dialCode: phone.dialCode,
+              mobile: phone.mobileNumber,
+            ).push<bool>(context);
           } else {
-            failure.message.showSnackBar();
+            error.message.showSnackBar();
           }
         },
         (response) async {

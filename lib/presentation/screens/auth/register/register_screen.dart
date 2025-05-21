@@ -13,7 +13,11 @@ class RegisterScreen extends StatelessWidget {
       bottomNavigationBar: BottomContainerWidget(
         child: ButtonWidget(
           text: context.strings.continueTxt,
-          onPressed: () => cubit.register(context),
+          onPressed: () {
+            if (cubit.formKey.currentState?.validate() ?? false) {
+              PhoneNumberRoute().pushReplacement(context);
+            }
+          },
         ),
       ),
       body: SingleChildScrollView(
@@ -145,7 +149,11 @@ class _InvitationCodeWidget extends StatelessWidget {
           textInputAction: TextInputAction.done,
           keyboardType: TextInputType.text,
           prefixIcon: SvgPicture.asset(AppIcons.icMailOpen),
-          onSubmitted: (_) => cubit.register(context),
+          onSubmitted: (_) {
+            if (cubit.formKey.currentState?.validate() ?? false) {
+              PhoneNumberRoute().pushReplacement(context);
+            }
+          },
         ),
       ],
     );

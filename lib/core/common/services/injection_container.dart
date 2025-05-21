@@ -61,7 +61,9 @@ void _diUseCases() {
     ..registerLazySingleton(() => GetProfileUC(sl()))
     ..registerLazySingleton(() => LogoutUC(sl()))
     ..registerLazySingleton(() => SetLanguageCurrencyUC(sl()))
-    ..registerLazySingleton(() => SetIntroductionUseCase(sl()));
+    ..registerLazySingleton(() => SetIntroductionUseCase(sl()))
+    ..registerLazySingleton(() => ResendCodeUC(sl()))
+    ..registerLazySingleton(() => VerifyCodeUC(sl()));
 }
 
 void _diPresentations() {
@@ -69,9 +71,9 @@ void _diPresentations() {
     ..registerLazySingleton(() => AuthCubit(sl(), sl()))
     ..registerFactory(() => LandingCubit(sl()))
     ..registerFactory(() => CurrencyCubit(sl()))
-    ..registerLazySingleton(() => RegisterCubit(sl()))..registerLazySingleton(() =>
-      ProfileCubit(sl(), sl()))..registerLazySingleton(() =>
-      QuestionnaireCubit());
+    ..registerLazySingleton(() => RegisterCubit(sl(), sl(), sl()))
+    ..registerLazySingleton(() => ProfileCubit(sl(), sl()))
+    ..registerLazySingleton(() => QuestionnaireCubit());
 
   sl
     ..registerFactory(SplashScreen.new)
@@ -80,6 +82,7 @@ void _diPresentations() {
     ..registerFactory(CurrencyScreen.new)
     ..registerFactory(RegisterScreen.new)
     ..registerFactory(PhoneNumberScreen.new)
-    ..registerFactory(PhoneVerifyScreen.new)..registerFactory(
-      ProfileScreen.new)..registerFactory(QuestionnaireScreen.new);
+    ..registerFactory(PhoneVerifyScreen.new)
+    ..registerFactory(ProfileScreen.new)
+    ..registerFactory(QuestionnaireScreen.new);
 }

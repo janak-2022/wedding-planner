@@ -9,11 +9,13 @@ abstract class UserProfile with _$UserProfile {
   const UserProfile._();
 
   const factory UserProfile({
-    @Default(0) int id,
-    @JsonKey(name: 'first_name') @Default('') String firstName,
-    @JsonKey(name: 'last_name') @Default('') String lastName,
-    @Default('') String phone,
+    @JsonKey(name: '_id') @Default('') String id,
+    @Default('') String name,
     @Default('') String email,
+    @Default('') String phone,
+    @Default('') String countryDialCode,
+    @Default('') String currency,
+    @Default('') String language,
   }) = _UserProfile;
 
   factory UserProfile.fromJson(Map<String, dynamic> json) =>

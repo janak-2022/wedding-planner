@@ -11,11 +11,11 @@ class ProfileRepositoryImpl implements ProfileRepository {
     try {
       return Right(await _dataSource.logout());
     } on ApiException catch (e) {
-      return Left(ApiFailure(message: e.message, statusCode: e.statusCode));
+      return Left(Failure.fromApiException(e));
     } on NetworkException catch (e) {
-      return Left(NetworkFailure(message: e.message, statusCode: e.statusCode));
+      return Left(Failure.fromNetworkException(e));
     } on CacheException catch (e) {
-      return Left(CacheFailure(message: e.message, statusCode: e.statusCode));
+      return Left(Failure.fromCacheException(e));
     }
   }
 
@@ -25,9 +25,9 @@ class ProfileRepositoryImpl implements ProfileRepository {
       final result = await _dataSource.getProfile();
       return Right(result);
     } on ApiException catch (e) {
-      return Left(ApiFailure(message: e.message, statusCode: e.statusCode));
+      return Left(Failure.fromApiException(e));
     } on NetworkException catch (e) {
-      return Left(NetworkFailure(message: e.message, statusCode: e.statusCode));
+      return Left(Failure.fromNetworkException(e));
     }
   }
 }

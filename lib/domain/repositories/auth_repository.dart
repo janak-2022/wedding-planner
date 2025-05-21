@@ -12,4 +12,8 @@ abstract interface class AuthRepository {
   ResultFuture<GenericResponse<UserProfile>> login(LoginParams params);
 
   ResultFuture<GenericResponse<UserProfile>> signup(RegisterParams params);
+
+  ResultFuture<BaseResponse> resendCode(VerificationParams params);
+
+  ResultFuture<BaseResponse> verifyCode(VerificationParams params);
 }

@@ -1,18 +1,38 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'generic_response.freezed.dart';
-
 part 'generic_response.g.dart';
 
+mixin _ResponseFields {
+  int get status;
+
+  String get message;
+
+  String get token;
+}
+
+@freezed
+abstract class BaseResponse with _$BaseResponse, _ResponseFields {
+  const BaseResponse._();
+
+  const factory BaseResponse({
+    @Default(0) int status,
+    @Default('') String message,
+    @Default('') String token,
+  }) = _BaseResponse;
+
+  factory BaseResponse.fromJson(Map<String, Object?> json) =>
+      _$BaseResponseFromJson(json);
+}
+
 @Freezed(genericArgumentFactories: true)
-abstract class GenericResponse<T> with _$GenericResponse<T> {
+abstract class GenericResponse<T> with _$GenericResponse<T>, _ResponseFields {
   const GenericResponse._();
 
   const factory GenericResponse({
     @Default(0) int status,
     @Default('') String message,
     @Default('') String token,
-    @Default(false) bool isVerified,
     T? data,
   }) = _GenericResponse<T>;
 

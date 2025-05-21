@@ -6,7 +6,7 @@ import 'package:perfect_wedding_planner/index.dart';
 class PhoneNumberScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<RegisterCubit>()..initMobile(context);
+    final cubit = context.read<RegisterCubit>()..initMobile();
 
     return BlocBuilder<RegisterCubit, RegisterState>(
       builder: (context, state) {

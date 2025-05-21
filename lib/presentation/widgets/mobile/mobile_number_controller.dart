@@ -5,7 +5,7 @@ class MobileController extends TextEditingController {
   CountryItem _country;
 
   MobileController(CountryItem country, {String? initialNumber})
-      : _country = country {
+    : _country = country {
     text = initialNumber?.trim() ?? '';
   }
 
@@ -23,6 +23,8 @@ class MobileController extends TextEditingController {
     _country = _country.copyWith(code: countryCode);
     notifyListeners(); // Notify listeners of the change
   }
+
+  String get plusDialCode => '+$dialCode';
 
   // Retrieves the current phone code
   String get dialCode => _country.dialCode;
@@ -44,4 +46,12 @@ class MobileController extends TextEditingController {
 
   // Retrieves only the mobile number
   String get mobileNumber => text.trim();
+
+  // Sets the mobile number and triggers a listener update
+  set mobileNumber(String mobileNumber) {
+    value = value.copyWith(
+      text: mobileNumber,
+      selection: TextSelection.collapsed(offset: mobileNumber.length),
+    );
+  }
 }

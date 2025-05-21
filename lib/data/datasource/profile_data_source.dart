@@ -26,9 +26,10 @@ class ProfileDataSourceImpl implements ProfileDataSource {
     try {
       final token = await _preference.getFCMToken();
 
-      final response = await request<UserProfile>(_networkInfo, () {
-        return _retrofitService.getProfile(token.token);
-      });
+      final response = await request<GenericResponse<UserProfile>>(
+        _networkInfo,
+        () => _retrofitService.getProfile(),
+      );
 
       if (response.data != null) {
         unawaited(_preference.setUserProfile(response.data!));

@@ -2,9 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:retrofit/dio.dart';
 
-Future<GenericResponse<T>> request<T>(
+Future<T> request<T>(
   NetworkInfo networkInfo,
-  Future<HttpResponse<GenericResponse<T>>> Function() call,
+  Future<HttpResponse<T>> Function() call,
 ) async {
   try {
     // Check if the device is connected to the internet
@@ -27,8 +27,8 @@ Future<GenericResponse<T>> request<T>(
     );
   } on DioException catch (e, st) {
     // Handle Dio-specific exceptions
-    //LoggerHelper.getLogger().severe('DioException', e, st);
-    throw _handleDioError(e);
+    //LoggerHelper.getLogger(WeddingPlannerApp).severe('DioException', e, st);
+    throw ApiException.fromDioError(e);
   } on ApiException catch (e, st) {
     LoggerHelper.getLogger(WeddingPlannerApp).severe('ApiException', e, st);
     // Re-throw ApiException to allow higher-level handling
@@ -40,32 +40,5 @@ Future<GenericResponse<T>> request<T>(
       statusCode: -6, // Use a unique status code for unexpected errors
       message: 'An unexpected error occurred: ${e.toString()}',
     );
-  }
-}
-
-ApiException _handleDioError(DioException error) {
-  switch (error.type) {
-    case DioExceptionType.connectionTimeout:
-    case DioExceptionType.sendTimeout:
-    case DioExceptionType.receiveTimeout:
-      return ApiException(
-        statusCode: -3,
-        message: error.error.cast<String>() ?? '',
-      );
-    case DioExceptionType.badResponse:
-      return ApiException(
-        statusCode: error.response?.statusCode ?? -1,
-        message: error.response?.statusMessage ?? '',
-      );
-    case DioExceptionType.cancel:
-      return ApiException(
-        statusCode: -4,
-        message: error.error.cast<String>() ?? '',
-      );
-    default:
-      return ApiException(
-        statusCode: -5,
-        message: error.error.cast<String>() ?? '',
-      );
   }
 }

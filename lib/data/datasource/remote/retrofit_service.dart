@@ -15,12 +15,20 @@ abstract class RetrofitService {
   );
 
   @POST(epProfile)
-  Future<HttpResponse<GenericResponse<UserProfile>>> getProfile(
-    @Field(pkFCMToken) String? param,
-  );
+  Future<HttpResponse<GenericResponse<UserProfile>>> getProfile();
 
   @POST(epSignUp)
   Future<HttpResponse<GenericResponse<UserProfile>>> signup(
     @Body() RegisterParams params,
+  );
+
+  @POST(epResendCode)
+  Future<HttpResponse<BaseResponse>> resendCode(
+    @Body() VerificationParams params,
+  );
+
+  @POST(epVerifyCode)
+  Future<HttpResponse<BaseResponse>> verifyCode(
+    @Body() VerificationParams params,
   );
 }

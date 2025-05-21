@@ -69,4 +69,8 @@ class ProfileCubit extends Cubit<ProfileState> {
       );
     }
   }
+
+  void emitInitial() {
+    emit(const ProfileState.initial());
+  }
 }

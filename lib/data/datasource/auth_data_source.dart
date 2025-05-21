@@ -12,6 +12,10 @@ abstract interface class AuthDataSource {
   Future<GenericResponse<UserProfile>> login(LoginParams params);
 
   Future<GenericResponse<UserProfile>> signup(RegisterParams params);
+
+  Future<BaseResponse> resendCode(VerificationParams params);
+
+  Future<BaseResponse> verifyCode(VerificationParams params);
 }
 
 class AuthDataSourceImpl implements AuthDataSource {
@@ -59,9 +63,10 @@ class AuthDataSourceImpl implements AuthDataSource {
   @override
   Future<GenericResponse<UserProfile>> login(LoginParams params) async {
     try {
-      final response = await request<UserProfile>(_networkInfo, () {
-        return _retrofitService.login(params);
-      });
+      final response = await request<GenericResponse<UserProfile>>(
+        _networkInfo,
+        () => _retrofitService.login(params),
+      );
 
       await _preference.setToken(response.token);
 
@@ -81,11 +86,42 @@ class AuthDataSourceImpl implements AuthDataSource {
 
       final body = params.copyWith(language: language, currency: currency);
 
-      final response = await request<UserProfile>(_networkInfo, () {
-        return _retrofitService.signup(body);
-      });
+      final response = await request<GenericResponse<UserProfile>>(
+        _networkInfo,
+        () => _retrofitService.signup(body),
+      );
 
       await _preference.setToken(response.token);
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaseResponse> resendCode(VerificationParams params) async {
+    try {
+      final response = await request<BaseResponse>(_networkInfo, () {
+        return _retrofitService.resendCode(params);
+      });
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaseResponse> verifyCode(VerificationParams params) async {
+    try {
+      final response = await request<BaseResponse>(_networkInfo, () {
+        return _retrofitService.verifyCode(params);
+      });
 
       return response;
     } on ApiException {

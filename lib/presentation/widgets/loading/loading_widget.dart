@@ -20,8 +20,8 @@ class LoadingWidget extends StatelessWidget {
     return size == ProgressSize.large
         ? 3
         : size == ProgressSize.medium
-        ? 1
-        : 0.5;
+        ? 3
+        : 2;
   }
 
   @override

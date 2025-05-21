@@ -145,17 +145,12 @@ class PreferenceManager {
   Future<InitialData> isAuthenticated() async {
     try {
       final data = await getUserProfile();
+      if (data != null) return InitialData.authenticated();
 
-      if (data == null) {
-        final currency = await getCurrency();
-
-        return InitialData(
-          isIntroCompleted: await getIntroduction(),
-          isCurrencyUpdated: currency.isNotEmpty,
-        );
-      }
-
-      return InitialData(isIntroCompleted: true, isCurrencyUpdated: true);
+      return InitialData(
+        isIntroCompleted: await getIntroduction(),
+        isCurrencyUpdated: (await getCurrency()).isNotEmpty,
+      );
     } catch (error) {
       throw CacheException(message: error.toString());
     }

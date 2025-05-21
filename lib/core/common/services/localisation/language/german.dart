@@ -287,4 +287,11 @@ class German implements Translation {
 
   @override
   String get erAmountEmpty => 'Please enter Amount';
+
+  @override
+  String get erVerificationCodeEmpty => 'Verification code cannot be empty.';
+
+  @override
+  String get erVerificationCodeInvalid =>
+      'Please enter valid 6-digit verification code.';
 }

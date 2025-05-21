@@ -35,7 +35,7 @@ class CountryPickerWidget extends StatelessWidget {
                 ),
                 SizedBox(width: 5),
                 Text(
-                  '+${controller.dialCode}',
+                  controller.plusDialCode,
                   style: context.textStyles.textStyle16.copyWith(
                     fontWeight: FontWeight.w500,
                   ),

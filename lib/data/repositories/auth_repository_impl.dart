@@ -11,7 +11,7 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       return Right(await _dataSource.authenticated());
     } on CacheException catch (e) {
-      return Left(CacheFailure(message: e.message, statusCode: e.statusCode));
+      return Left(Failure.fromCacheException(e));
     }
   }
 
@@ -20,7 +20,7 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       return Right(await _dataSource.setIntroCompleted());
     } on CacheException catch (e) {
-      return Left(CacheFailure(message: e.message, statusCode: e.statusCode));
+      return Left(Failure.fromCacheException(e));
     }
   }
 
@@ -31,7 +31,7 @@ class AuthRepositoryImpl implements AuthRepository {
     try {
       return Right(await _dataSource.setLanguageAndCurrency(params));
     } on CacheException catch (e) {
-      return Left(CacheFailure(message: e.message, statusCode: e.statusCode));
+      return Left(Failure.fromCacheException(e));
     }
   }
 
@@ -41,9 +41,9 @@ class AuthRepositoryImpl implements AuthRepository {
       final result = await _dataSource.login(params);
       return Right(result);
     } on ApiException catch (e) {
-      return Left(ApiFailure(message: e.message, statusCode: e.statusCode));
+      return Left(Failure.fromApiException(e));
     } on NetworkException catch (e) {
-      return Left(NetworkFailure(message: e.message, statusCode: e.statusCode));
+      return Left(Failure.fromNetworkException(e));
     }
   }
 
@@ -55,9 +55,33 @@ class AuthRepositoryImpl implements AuthRepository {
       final result = await _dataSource.signup(params);
       return Right(result);
     } on ApiException catch (e) {
-      return Left(ApiFailure(message: e.message, statusCode: e.statusCode));
+      return Left(Failure.fromApiException(e));
     } on NetworkException catch (e) {
-      return Left(NetworkFailure(message: e.message, statusCode: e.statusCode));
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<BaseResponse> resendCode(VerificationParams params) async {
+    try {
+      final result = await _dataSource.resendCode(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<BaseResponse> verifyCode(VerificationParams params) async {
+    try {
+      final result = await _dataSource.verifyCode(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
     }
   }
 }
