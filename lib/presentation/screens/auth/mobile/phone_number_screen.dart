@@ -3,12 +3,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class PhoneNumberScreen extends StatelessWidget {
+class PhoneNumberScreen extends StatefulWidget {
+  @override
+  State<PhoneNumberScreen> createState() => _PhoneNumberScreenState();
+}
+
+class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<RegisterCubit>()..initMobile();
+    final cubit = context.read<PhoneCubit>()..init(context);
 
-    return BlocBuilder<RegisterCubit, RegisterState>(
+    return BlocBuilder<PhoneCubit, PhoneState>(
       builder: (context, state) {
         return ScaffoldWidget(
           appBar: AppBarWidget(),

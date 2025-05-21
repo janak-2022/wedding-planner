@@ -31,7 +31,6 @@ class CurrencyCubit extends Cubit<CurrencyState> {
         (error) => emit(const CurrencyState.failed()),
         (response) {
           emit(const CurrencyState.success());
-          //context.read<LocaleCubit>().changeLocale(context, language.value);
           context.read<AuthCubit>().onAuthInitialUpdated(response);
         },
       );

@@ -5,7 +5,7 @@ import 'package:perfect_wedding_planner/index.dart';
 
 part 'router_builder.g.dart';
 
-const String pDialCode = 'dialCode';
+const String pCode = 'code';
 const String pMobile = 'mobile';
 
 class RoutesNames {
@@ -88,7 +88,10 @@ class RegisterRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return sl<RegisterScreen>();
+    return BlocProvider(
+      create: (context) => sl<RegisterCubit>(),
+      child: sl<RegisterScreen>(),
+    );
   }
 }
 
@@ -97,28 +100,34 @@ class RegisterRoute extends GoRouteData {
   path: '${RoutesNames.root}${RoutesNames.phoneNumber}',
 )
 class PhoneNumberRoute extends GoRouteData {
-  const PhoneNumberRoute();
+  const PhoneNumberRoute({this.$extra});
+
+  final RegisterParams? $extra;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return sl<PhoneNumberScreen>();
+    return BlocProvider(
+      create: (context) => sl<PhoneCubit>(),
+      child: sl<PhoneNumberScreen>(),
+    );
   }
 }
 
 @TypedGoRoute<PhoneVerifyRoute>(
   name: RoutesNames.phoneVerify,
-  path:
-      '${RoutesNames.root}${RoutesNames.phoneVerify}/:${pDialCode}/:${pMobile}',
+  path: '${RoutesNames.root}${RoutesNames.phoneVerify}',
 )
 class PhoneVerifyRoute extends GoRouteData {
-  const PhoneVerifyRoute({this.dialCode, this.mobile});
+  const PhoneVerifyRoute({this.$extra});
 
-  final String? dialCode;
-  final String? mobile;
+  final VerificationParams? $extra;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return sl<PhoneVerifyScreen>();
+    return BlocProvider(
+      create: (context) => sl<PhoneCubit>(),
+      child: sl<PhoneVerifyScreen>(),
+    );
   }
 }
 
@@ -135,5 +144,18 @@ class QuestionnaireRoute extends GoRouteData {
       create: (context) => sl<QuestionnaireCubit>(),
       child: sl<QuestionnaireScreen>(),
     );
+  }
+}
+
+@TypedGoRoute<ProfileRoute>(
+  name: RoutesNames.profile,
+  path: '${RoutesNames.root}${RoutesNames.profile}',
+)
+class ProfileRoute extends GoRouteData {
+  const ProfileRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return sl<ProfileScreen>();
   }
 }

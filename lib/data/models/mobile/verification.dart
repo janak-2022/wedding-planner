@@ -9,7 +9,7 @@ abstract class VerificationParams with _$VerificationParams {
   VerificationParams._();
 
   factory VerificationParams({
-    @Default('') String countryDialCode,
+    @JsonKey(name: 'countryDialCode') @Default('') String dialCode,
     @Default('') String mobile,
     @JsonKey(includeIfNull: false) String? otp,
   }) = _VerificationParams;

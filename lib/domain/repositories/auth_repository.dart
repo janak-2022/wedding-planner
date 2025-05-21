@@ -9,9 +9,9 @@ abstract interface class AuthRepository {
 
   ResultFuture<InitialData> setLanguageAndCurrency(LanguageAndCurrency params);
 
-  ResultFuture<GenericResponse<UserProfile>> login(LoginParams params);
+  ResultFuture<BaseResponse> login(LoginParams params);
 
-  ResultFuture<GenericResponse<UserProfile>> signup(RegisterParams params);
+  ResultFuture<BaseResponse> signup(RegisterParams params);
 
   ResultFuture<BaseResponse> resendCode(VerificationParams params);
 

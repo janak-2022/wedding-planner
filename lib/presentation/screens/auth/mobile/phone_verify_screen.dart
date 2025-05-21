@@ -9,9 +9,9 @@ class PhoneVerifyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<RegisterCubit>()..initVerification(context);
+    final cubit = context.read<PhoneCubit>()..init(context);
 
-    return BlocBuilder<RegisterCubit, RegisterState>(
+    return BlocBuilder<PhoneCubit, PhoneState>(
       builder: (context, state) {
         return ScaffoldWidget(
           appBar: AppBarWidget(),
@@ -97,7 +97,7 @@ class _ResendCodeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<RegisterCubit>();
+    final cubit = context.read<PhoneCubit>();
 
     return ValueListenableBuilder(
       valueListenable: cubit.resendTimer.remainingTime,
@@ -145,7 +145,7 @@ class _ResendButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<RegisterCubit>();
+    final cubit = context.read<PhoneCubit>();
 
     return (enabled && timer.inSeconds == 0).when(
       () => TextButton(

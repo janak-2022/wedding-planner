@@ -14,6 +14,8 @@ extension BuildContextExt on BuildContext {
 
   T? getExtras<T>() => GoRouter.of(this).state.extra?.cast<T>();
 
+  String get routeName => GoRouter.of(this).state.name ?? '';
+
   Map<String, String> getPathParams() {
     return GoRouter.of(this).state.pathParameters;
   }

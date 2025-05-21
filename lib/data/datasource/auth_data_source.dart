@@ -9,9 +9,9 @@ abstract interface class AuthDataSource {
 
   Future<InitialData> setLanguageAndCurrency(LanguageAndCurrency params);
 
-  Future<GenericResponse<UserProfile>> login(LoginParams params);
+  Future<BaseResponse> login(LoginParams params);
 
-  Future<GenericResponse<UserProfile>> signup(RegisterParams params);
+  Future<BaseResponse> signup(RegisterParams params);
 
   Future<BaseResponse> resendCode(VerificationParams params);
 
@@ -61,9 +61,9 @@ class AuthDataSourceImpl implements AuthDataSource {
   }
 
   @override
-  Future<GenericResponse<UserProfile>> login(LoginParams params) async {
+  Future<BaseResponse> login(LoginParams params) async {
     try {
-      final response = await request<GenericResponse<UserProfile>>(
+      final response = await request<BaseResponse>(
         _networkInfo,
         () => _retrofitService.login(params),
       );
@@ -79,14 +79,14 @@ class AuthDataSourceImpl implements AuthDataSource {
   }
 
   @override
-  Future<GenericResponse<UserProfile>> signup(RegisterParams params) async {
+  Future<BaseResponse> signup(RegisterParams params) async {
     try {
       final language = await _preference.getLanguage();
       final currency = await _preference.getCurrency();
 
       final body = params.copyWith(language: language, currency: currency);
 
-      final response = await request<GenericResponse<UserProfile>>(
+      final response = await request<BaseResponse>(
         _networkInfo,
         () => _retrofitService.signup(body),
       );
@@ -122,6 +122,8 @@ class AuthDataSourceImpl implements AuthDataSource {
       final response = await request<BaseResponse>(_networkInfo, () {
         return _retrofitService.verifyCode(params);
       });
+
+      await _preference.setToken(response.token);
 
       return response;
     } on ApiException {

@@ -6,18 +6,14 @@ import 'package:perfect_wedding_planner/index.dart';
 class RegisterScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<RegisterCubit>()..initRegister();
+    final cubit = context.read<RegisterCubit>();
 
     return ScaffoldWidget(
       appBar: AppBarWidget(),
       bottomNavigationBar: BottomContainerWidget(
         child: ButtonWidget(
           text: context.strings.continueTxt,
-          onPressed: () {
-            if (cubit.formKey.currentState?.validate() ?? false) {
-              PhoneNumberRoute().pushReplacement(context);
-            }
-          },
+          onPressed: () => cubit.onRegisterUser(context),
         ),
       ),
       body: SingleChildScrollView(
@@ -149,11 +145,7 @@ class _InvitationCodeWidget extends StatelessWidget {
           textInputAction: TextInputAction.done,
           keyboardType: TextInputType.text,
           prefixIcon: SvgPicture.asset(AppIcons.icMailOpen),
-          onSubmitted: (_) {
-            if (cubit.formKey.currentState?.validate() ?? false) {
-              PhoneNumberRoute().pushReplacement(context);
-            }
-          },
+          onSubmitted: (_) => cubit.onRegisterUser(context),
         ),
       ],
     );

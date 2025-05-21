@@ -28,6 +28,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> _onCheckAuthentication() async {
     (await _authUc()).fold((error) => emit(AuthState.failed()), (response) {
+      logger.fine('AuthCubit: _onCheckAuthentication: $response');
       if (response.isAuthenticated) {
         emit(AuthState.success());
       } else {
@@ -62,10 +63,12 @@ class AuthCubit extends Cubit<AuthState> {
           if (error is ApiFailure && !(error.body?.isVerified ?? true)) {
             error.message.showToast();
 
-            PhoneVerifyRoute(
-              dialCode: phone.dialCode,
+            final params = VerificationParams(
               mobile: phone.mobileNumber,
-            ).push<bool>(context);
+              dialCode: phone.dialCode,
+            );
+
+            PhoneVerifyRoute($extra: params).push<bool>(context);
           } else {
             error.message.showSnackBar();
           }

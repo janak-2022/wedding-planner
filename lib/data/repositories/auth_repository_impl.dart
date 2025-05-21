@@ -36,7 +36,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<UserProfile>> login(LoginParams params) async {
+  ResultFuture<BaseResponse> login(LoginParams params) async {
     try {
       final result = await _dataSource.login(params);
       return Right(result);
@@ -48,9 +48,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<UserProfile>> signup(
-    RegisterParams params,
-  ) async {
+  ResultFuture<BaseResponse> signup(RegisterParams params) async {
     try {
       final result = await _dataSource.signup(params);
       return Right(result);

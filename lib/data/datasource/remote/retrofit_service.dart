@@ -10,17 +10,13 @@ abstract class RetrofitService {
       _RetrofitService;
 
   @POST(epLogin)
-  Future<HttpResponse<GenericResponse<UserProfile>>> login(
-    @Body() LoginParams params,
-  );
+  Future<HttpResponse<BaseResponse>> login(@Body() LoginParams params);
 
   @POST(epProfile)
   Future<HttpResponse<GenericResponse<UserProfile>>> getProfile();
 
   @POST(epSignUp)
-  Future<HttpResponse<GenericResponse<UserProfile>>> signup(
-    @Body() RegisterParams params,
-  );
+  Future<HttpResponse<BaseResponse>> signup(@Body() RegisterParams params);
 
   @POST(epResendCode)
   Future<HttpResponse<BaseResponse>> resendCode(

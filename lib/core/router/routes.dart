@@ -57,7 +57,7 @@ class Routes {
               loading: () => null,
               success: (data) {
                 if (_isInitialRoute(state.matchedLocation)) {
-                  //return const HomeRoute().location;
+                  return const ProfileRoute().location;
                 }
 
                 return null;
@@ -83,6 +83,7 @@ class Routes {
     return {
       const LoginRoute().location,
       const SplashRoute().location,
+      const PhoneVerifyRoute().location,
     }.contains(location);
   }
 }

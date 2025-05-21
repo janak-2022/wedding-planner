@@ -144,8 +144,8 @@ class PreferenceManager {
 
   Future<InitialData> isAuthenticated() async {
     try {
-      final data = await getUserProfile();
-      if (data != null) return InitialData.authenticated();
+      final token = await getToken();
+      if (token.isNotEmpty) return InitialData.authenticated();
 
       return InitialData(
         isIntroCompleted: await getIntroduction(),
