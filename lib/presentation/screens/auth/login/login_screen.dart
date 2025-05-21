@@ -47,8 +47,7 @@ class _LoginScreenState extends State<LoginScreen>
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
-                      /*onPressed: () => PhoneNumberRoute().push<bool>(context),*/
-                      onPressed: () => ResetPasswordRoute().push<bool>(context),
+                      onPressed: () => PhoneNumberRoute().push<bool>(context),
                       style: TextButton.styleFrom(
                         foregroundColor: AppColors.cTextDark,
                       ),
@@ -184,9 +183,9 @@ class _ToggleButtonWidget extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
             color:
-            snapshot
-                ? AppColors.greenPrimarySwatch.shade50
-                : Colors.transparent,
+                snapshot
+                    ? AppColors.greenPrimarySwatch.shade50
+                    : Colors.transparent,
           ),
           alignment: Alignment.center,
           child: Text(
@@ -216,27 +215,27 @@ class _UserDetailsWidget extends StatelessWidget {
           children: [
             snapshot
                 ? MobileNumberInputWidget(
-              controller: cubit.phone,
-              enabled: cubit.state.maybeWhen(
-                authenticating: () => false,
-                orElse: () => true,
-              ),
-              validator:
-                  (value) => context.validator.validatePhoneNumber(value),
-            )
+                  controller: cubit.phone,
+                  enabled: cubit.state.maybeWhen(
+                    authenticating: () => false,
+                    orElse: () => true,
+                  ),
+                  validator:
+                      (value) => context.validator.validatePhoneNumber(value),
+                )
                 : InputTextWidget(
-              controller: cubit.email,
-              hintText: context.strings.email,
-              keyboardType: TextInputType.emailAddress,
-              textInputAction: TextInputAction.next,
-              autoValidateMode: AutovalidateMode.onUserInteraction,
-              prefixIcon: SvgPicture.asset(AppIcons.icMail),
-              enabled: cubit.state.maybeWhen(
-                authenticating: () => false,
-                orElse: () => true,
-              ),
-              validator: (value) => context.validator.validateEmail(value),
-            ),
+                  controller: cubit.email,
+                  hintText: context.strings.email,
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  prefixIcon: SvgPicture.asset(AppIcons.icMail),
+                  enabled: cubit.state.maybeWhen(
+                    authenticating: () => false,
+                    orElse: () => true,
+                  ),
+                  validator: (value) => context.validator.validateEmail(value),
+                ),
             SizedBox(height: 16),
             child ?? SizedBox.shrink(),
           ],
