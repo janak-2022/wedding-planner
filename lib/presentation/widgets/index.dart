@@ -3,6 +3,7 @@ export 'app_bar_widget.dart';
 export 'buttons/index.dart';
 export 'container/index.dart';
 export 'dropdown/index.dart';
+export 'information_message_widget.dart';
 export 'inputs/index.dart';
 export 'loading/index.dart';
 export 'mobile/index.dart';
