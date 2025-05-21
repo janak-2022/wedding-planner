@@ -42,7 +42,7 @@ class English implements Translation {
       'Password must be at least 8 characters long, with at least one uppercase letter, one lowercase letter, one number, and one special character.';
 
   @override
-  String get createYourAccount => "Create your Account";
+  String get createYourAccount => 'Create your Account';
 
   @override
   String get welcomeToPerfectWeddingPlanner =>
@@ -80,7 +80,7 @@ class English implements Translation {
 
   @override
   String get phoneNumberSubtitle =>
-      "We'll send you a code. It helps keep your account secure";
+      'We\'ll send you a code. It helps keep your account secure';
 
   @override
   String get verifyPhoneTitle => 'We just sent an sms';
@@ -89,16 +89,16 @@ class English implements Translation {
   String get verifyPhoneSubtitle => 'Enter the security code we sent to%s';
 
   @override
-  String get alreadyHaveAnAccount => "Already have an account?";
+  String get alreadyHaveAnAccount => 'Already have an account?';
 
   @override
-  String get login => "Login";
+  String get login => 'Login';
 
   @override
-  String get sendCode => "Send Code";
+  String get sendCode => 'Send Code';
 
   @override
-  String get phoneNumber => "Phone Number";
+  String get phoneNumber => 'Phone Number';
 
   @override
   String get introTitle1 => 'Manage Your Wedding Plans In Simple Steps';
@@ -179,7 +179,7 @@ class English implements Translation {
   String get or => 'or';
 
   @override
-  String get dontHaveAnAccount => 'Don’t have an account? ';
+  String get doNotHaveAnAccount => 'Don’t have an account? ';
 
   @override
   String get registerNow => 'Register Now';
@@ -198,14 +198,92 @@ class English implements Translation {
   String get searchHere => 'Search here...';
 
   @override
+  String get next => 'Next';
+
+  @override
+  String get iDoNotKnowYet => 'I don\'t know yet';
+
+  @override
+  String get weddingDateTitle => 'When do you plan on getting married?';
+
+  @override
+  String get weddingDateSubtitle =>
+      'Let us know your wedding date or simply skip the question';
+
+  @override
+  String get weddingDate => 'Wedding date';
+
+  @override
+  String get erWeddingDateEmpty => 'Please select your Wedding Date';
+
+  @override
+  String get aboutSoulMateTitle => 'Tell us about you and your soul mate';
+
+  @override
+  String get aboutSoulMateSubtitle =>
+      'Please enter full name. This information will be used to maintain your account';
+
+  @override
+  String get select => 'Select';
+
+  @override
+  String get enterGroomName => 'Enter Groom Name';
+
+  @override
+  String get enterName => 'Enter Name';
+
+  @override
+  String get bride => 'Bride';
+
+  @override
+  String get groom => 'Groom';
+
+  @override
+  String get other => 'Other';
+
+  @override
+  String get weddingYearTitle => 'In which year do you plan to get married?';
+
+  @override
+  String get weddingYearSubtitle =>
+      'Tell us your date of marriage or if not sure, click on skip button';
+
+  @override
+  String get weddingSeasonTitle =>
+      'Tell us the season you plan your wedding in?';
+
+  @override
+  String get weddingSeasonSubtitle => 'Pick your desired wedding season';
+
+  @override
+  String get weddingDayTitle => 'Tell us about your wedding day?';
+
+  @override
+  String get weddingDaySubtitle =>
+      'Pick the day you plan to getting married on';
+
+  @override
+  String get weddingBudgetTitle => 'Do you have a wedding budget in mind?';
+
+  @override
+  String get weddingBudgetSubtitle =>
+      'Enter your budget with flexibility to edit anytime';
+
+  @override
+  String get enterAmount => 'Enter Amount';
+
+  @override
   String get done => 'Done';
 
   @override
   String get edit => 'Edit';
 
   @override
-  String get didntGetCode => 'Didn\'t get the code?';
+  String get didNotGetCode => 'Didn\'t get the code?';
 
   @override
   String get resendIt => 'Resend it';
+
+  @override
+  String get erAmountEmpty => 'Please enter Amount';
 }

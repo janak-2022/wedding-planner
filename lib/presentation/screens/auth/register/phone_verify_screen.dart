@@ -91,7 +91,7 @@ class _TimerWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              context.strings.didntGetCode,
+              context.strings.didNotGetCode,
               style: context.textStyles.textStyle16.copyWith(
                 fontWeight: FontWeight.w500,
               ),

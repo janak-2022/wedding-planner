@@ -26,6 +26,8 @@ class Routes {
 
       final protectedRoutes = ['${RoutesNames.root}${RoutesNames.profile}'];
 
+      return QuestionnaireRoute().location;
+
       return aCubit.state.maybeWhen(
         unauthenticated: (initial) {
           if (initial != null) {

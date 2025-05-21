@@ -11,7 +11,13 @@ class AppIcons {
   static const icInformation = 'assets/icons/ic_information.svg';
   static const icPassword = 'assets/icons/ic_password.svg';
   static const icPasswordVisible = 'assets/icons/ic_password_visible.svg';
+  static const String icWeddingDate = 'assets/icons/ic_wedding_date.svg';
+  static const String icBrideGroom = 'assets/icons/ic_bride_groom.svg';
+  static const String icWeddingBudget = 'assets/icons/ic_wedding_budget.svg';
+  static const icInfoPink = 'assets/icons/ic_info_pink.svg';
   static const icTimer = 'assets/icons/ic_timer.svg';
+  static const icCurrency = 'assets/icons/ic_currency.svg';
+  static const icCalendar = 'assets/icons/ic_calendar.svg';
 }
 
 class AppImages {

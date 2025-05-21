@@ -69,8 +69,9 @@ void _diPresentations() {
     ..registerLazySingleton(() => AuthCubit(sl(), sl()))
     ..registerFactory(() => LandingCubit(sl()))
     ..registerFactory(() => CurrencyCubit(sl()))
-    ..registerLazySingleton(() => RegisterCubit(sl()))
-    ..registerLazySingleton(() => ProfileCubit(sl(), sl()));
+    ..registerLazySingleton(() => RegisterCubit(sl()))..registerLazySingleton(() =>
+      ProfileCubit(sl(), sl()))..registerLazySingleton(() =>
+      QuestionnaireCubit());
 
   sl
     ..registerFactory(SplashScreen.new)
@@ -79,6 +80,6 @@ void _diPresentations() {
     ..registerFactory(CurrencyScreen.new)
     ..registerFactory(RegisterScreen.new)
     ..registerFactory(PhoneNumberScreen.new)
-    ..registerFactory(PhoneVerifyScreen.new)
-    ..registerFactory(ProfileScreen.new);
+    ..registerFactory(PhoneVerifyScreen.new)..registerFactory(
+      ProfileScreen.new)..registerFactory(QuestionnaireScreen.new);
 }

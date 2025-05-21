@@ -28,6 +28,10 @@ extension DateTimeExt on DateTime {
   String toYyyyMMdd(String separator) {
     return _formatDateTo('yyyy${separator}MM${separator}dd');
   }
+
+  String todMMMYyyy() {
+    return _formatDateTo('d MMM yyyy');
+  }
 }
 
 extension DurationExtensions on Duration {

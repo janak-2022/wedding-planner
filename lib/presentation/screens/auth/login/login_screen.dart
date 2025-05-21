@@ -95,7 +95,7 @@ class _LoginScreenState extends State<LoginScreen>
                   const SizedBox(height: 30),
                   Center(
                     child: Text(
-                      context.strings.dontHaveAnAccount,
+                      context.strings.doNotHaveAnAccount,
                       style: context.textStyles.textStyle16.copyWith(
                         fontWeight: FontWeight.w500,
                       ),

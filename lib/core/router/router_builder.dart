@@ -15,6 +15,7 @@ class RoutesNames {
   static const String register = "register";
   static const String phoneNumber = "phone-number";
   static const String phoneVerify = "phone-verify";
+  static const String questionnaire = "questionnaire";
 }
 
 @TypedGoRoute<SplashRoute>(
@@ -111,5 +112,21 @@ class PhoneVerifyRoute extends GoRouteData {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return sl<PhoneVerifyScreen>();
+  }
+}
+
+@TypedGoRoute<QuestionnaireRoute>(
+  name: RoutesNames.questionnaire,
+  path: '${RoutesNames.root}${RoutesNames.questionnaire}',
+)
+class QuestionnaireRoute extends GoRouteData {
+  const QuestionnaireRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<QuestionnaireCubit>(),
+      child: sl<QuestionnaireScreen>(),
+    );
   }
 }

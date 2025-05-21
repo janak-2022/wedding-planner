@@ -111,7 +111,7 @@ abstract interface class Translation {
 
   String get or;
 
-  String get dontHaveAnAccount;
+  String get doNotHaveAnAccount;
 
   String get registerNow;
 
@@ -123,11 +123,59 @@ abstract interface class Translation {
 
   String get searchHere;
 
+  String get next;
+
+  String get iDoNotKnowYet;
+
+  String get weddingDateTitle;
+
+  String get weddingDateSubtitle;
+
+  String get weddingDate;
+
+  String get erWeddingDateEmpty;
+
+  String get aboutSoulMateTitle;
+
+  String get aboutSoulMateSubtitle;
+
+  String get select;
+
+  String get enterGroomName;
+
+  String get enterName;
+
+  String get bride;
+
+  String get groom;
+
+  String get other;
+
+  String get weddingYearTitle;
+
+  String get weddingYearSubtitle;
+
+  String get weddingSeasonTitle;
+
+  String get weddingSeasonSubtitle;
+
+  String get weddingDayTitle;
+
+  String get weddingDaySubtitle;
+
+  String get weddingBudgetTitle;
+
+  String get weddingBudgetSubtitle;
+
+  String get enterAmount;
+
   String get done;
 
   String get edit;
 
-  String get didntGetCode;
+  String get didNotGetCode;
 
   String get resendIt;
+
+  String get erAmountEmpty;
 }
