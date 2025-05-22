@@ -55,17 +55,6 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                     validator:
                         (value) => context.validator.validatePhoneNumber(value),
                   ),
-                  SizedBox(height: 30),
-                  Text(
-                    context.strings.alreadyHaveAnAccount,
-                    style: context.textStyles.textStyle16.copyWith(
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  TextButton(
-                    child: Text(context.strings.login),
-                    onPressed: () => context.pop(),
-                  ),
                 ],
               ),
             ),

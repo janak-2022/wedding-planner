@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class RegisterScreen extends StatelessWidget {
@@ -38,6 +39,17 @@ class RegisterScreen extends StatelessWidget {
               _UserDetailsWidget(),
               SizedBox(height: 16),
               _InvitationCodeWidget(),
+              SizedBox(height: 30),
+              Text(
+                context.strings.alreadyHaveAnAccount,
+                style: context.textStyles.textStyle16.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+              TextButton(
+                child: Text(context.strings.login),
+                onPressed: () => context.pop(),
+              ),
             ],
           ),
         ),

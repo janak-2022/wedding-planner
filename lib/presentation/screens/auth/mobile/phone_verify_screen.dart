@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class PhoneVerifyScreen extends StatelessWidget {
@@ -38,22 +37,11 @@ class PhoneVerifyScreen extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 10),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        context.strings.verifyPhoneSubtitle.format([
-                          '\n${cubit.phone.plusDialCode} ${cubit.phone.mobileNumber}',
-                        ]),
-                        style: context.textStyles.textStyle14,
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: () => context.pop(),
-                      child: Text(context.strings.edit),
-                    ),
-                  ],
+                Text(
+                  context.strings.verifyPhoneSubtitle.format([
+                    '\n${cubit.phone.plusDialCode} ${cubit.phone.mobileNumber}',
+                  ]),
+                  style: context.textStyles.textStyle14,
                 ),
                 SizedBox(height: 30),
                 PinInputWidget(
