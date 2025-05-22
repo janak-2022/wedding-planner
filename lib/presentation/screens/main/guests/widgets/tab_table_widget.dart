@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -24,8 +26,172 @@ class TabTableWidget extends StatelessWidget {
           ],
         ),
         SizedBox(height: 16),
+        CollapsibleSectionWidget(
+          title: context.strings.notAllocated,
+          count: 0,
+          content: _TableListWidget(count: 0),
+        ),
+        SizedBox(height: 16),
+        CollapsibleSectionWidget(
+          title: context.strings.partiallyFilled,
+          count: 13,
+          content: _TableListWidget(count: 13),
+        ),
+        SizedBox(height: 16),
+        CollapsibleSectionWidget(
+          title: context.strings.allocatedFully,
+          count: 20,
+          content: _TableListWidget(count: 20),
+        ),
       ],
     );
   }
 }
 
+class _TableListWidget extends StatelessWidget {
+  const _TableListWidget({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      itemCount: count,
+      shrinkWrap: true,
+      padding: EdgeInsets.only(top: 10),
+      physics: NeverScrollableScrollPhysics(),
+      separatorBuilder: (context, inex) {
+        return Divider(height: 10, color: Colors.transparent);
+      },
+      itemBuilder: (context, index) {
+        return CollapsibleWidget(
+          title: _TableInfoWidget(expanded: false),
+          content: _TableContentWidget(),
+        );
+      },
+    );
+  }
+}
+
+class _TableInfoWidget extends StatelessWidget {
+  const _TableInfoWidget({required this.expanded});
+
+  final bool expanded;
+
+  @override
+  Widget build(BuildContext context) {
+    return ContainerWidget(
+      child: Row(
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Table 20',
+                style: context.textStyles.textStyle14.copyWith(
+                  fontWeight: FontWeight.w500,
+                  height: 1,
+                ),
+              ),
+              SizedBox(height: 8),
+              Text(
+                '02/24',
+                style: context.textStyles.textStyle12.copyWith(
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.cTextBlue,
+                  height: 1,
+                ),
+              ),
+            ],
+          ),
+          Spacer(),
+          Transform.rotate(
+            angle: expanded ? math.pi / 2 : -math.pi / 2,
+            child: Icon(
+              Icons.arrow_back_ios_new_rounded,
+              size: 16,
+              color: AppColors.cInputIcon,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TableContentWidget extends StatelessWidget {
+  const _TableContentWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        _TableInfoWidget(expanded: true),
+        SizedBox(height: 10),
+        Container(
+          decoration: BoxDecoration(
+            border: Border.all(color: AppColors.cDivider),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+          child: Column(
+            children: [
+              _TableDetailWidget(),
+              SizedBox(height: 10),
+              _TableDetailWidget(),
+              SizedBox(height: 10),
+              _TableDetailWidget(),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _TableDetailWidget extends StatelessWidget {
+  const _TableDetailWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return ContainerWidget(
+      child: Row(
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Thomas Fischer',
+                style: context.textStyles.textStyle14.copyWith(
+                  fontWeight: FontWeight.w500,
+                  height: 1,
+                ),
+              ),
+              SizedBox(height: 8),
+              Text(
+                'Bride Family',
+                style: context.textStyles.textStyle12.copyWith(height: 1),
+              ),
+            ],
+          ),
+          Spacer(),
+          Container(
+            padding: EdgeInsets.symmetric(vertical: 4, horizontal: 10),
+            decoration: BoxDecoration(
+              color: AppColors.bluePrimary,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Text(
+              'Attending',
+              style: context.textStyles.textStyle10.copyWith(
+                fontWeight: FontWeight.w500,
+                color: Colors.white,
+                height: 1,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
