@@ -200,4 +200,24 @@ abstract interface class Translation {
   String get budget;
 
   String get supplier;
+
+  String get status;
+
+  String get table;
+
+  String get menu;
+
+  String get relationship;
+
+  String get guestList;
+
+  String get totalGuests;
+
+  String get attending;
+
+  String get declined;
+
+  String get invited;
+
+  String get toInvite;
 }
