@@ -353,4 +353,13 @@ class German implements Translation {
 
   @override
   String get toInvite => 'To Invite';
+
+  @override
+  String get allocatedFully => 'Allocated to Full';
+
+  @override
+  String get partiallyFilled => 'Partially Filled';
+
+  @override
+  String get notAllocated => 'Not Allocated';
 }

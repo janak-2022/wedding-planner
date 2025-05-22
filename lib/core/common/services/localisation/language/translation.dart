@@ -220,4 +220,10 @@ abstract interface class Translation {
   String get invited;
 
   String get toInvite;
+
+  String get allocatedFully;
+
+  String get partiallyFilled;
+
+  String get notAllocated;
 }

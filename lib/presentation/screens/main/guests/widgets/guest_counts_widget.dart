@@ -2,57 +2,76 @@ import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:primer_progress_bar/primer_progress_bar.dart';
 
+class CountData {
+  CountData({required this.guestCount, required this.statusName});
+
+  final int guestCount;
+  final String statusName;
+}
+
 class GuestCounterWidget extends StatelessWidget {
-  const GuestCounterWidget({super.key});
+  const GuestCounterWidget({
+    super.key,
+    required this.items,
+    required this.baseColor,
+  });
+
+  final Color baseColor;
+  final List<CountData> items;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-      child: ContainerWidget(
-        child: Column(
-          children: [
-            Text(
-              '${context.strings.totalGuests}: 33',
-              style: context.textStyles.textStyle16.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-              textAlign: TextAlign.center,
+    final total = items.fold(0, (previousValue, element) {
+      return previousValue + element.guestCount;
+    });
+
+    return ContainerWidget(
+      child: Column(
+        children: [
+          Text(
+            '${context.strings.totalGuests}: ${total}',
+            style: context.textStyles.textStyle16.copyWith(
+              fontWeight: FontWeight.w600,
             ),
-            const SizedBox(height: 10),
-            PrimerProgressBar(
-              showLegend: false,
-              maxTotalValue: 33,
-              barStyle: SegmentedBarStyle(gap: 0.1, padding: EdgeInsets.zero),
-              segments: [
-                Segment(value: 8, color: Color(0XFF9CB7DF)),
-                Segment(value: 8, color: Color(0XFFBACDE8)),
-                Segment(value: 9, color: Color(0XFFCAD7EC)),
-                Segment(value: 8, color: Color(0XFFE8EDF5)),
-              ],
-            ),
-            const SizedBox(height: 10),
-            const GuestStatusCountWidget(),
-          ],
-        ),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: 10),
+          PrimerProgressBar(
+            showLegend: false,
+            maxTotalValue: total,
+            barStyle: SegmentedBarStyle(gap: 0.1, padding: EdgeInsets.zero),
+            segments: List.generate(items.length, (index) {
+              return Segment(
+                value: items[index].guestCount,
+                color: baseColor.getColorShade(
+                  index + 1,
+                  totalShades: items.length,
+                ),
+              );
+            }),
+          ),
+          const SizedBox(height: 10),
+          GuestStatusCountWidget(items: items),
+        ],
       ),
     );
   }
 }
 
 class GuestStatusCountWidget extends StatelessWidget {
-  const GuestStatusCountWidget({super.key});
+  const GuestStatusCountWidget({super.key, required this.items});
+
+  final List<CountData> items;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        StatusTextWidget(text: '${context.strings.attending} 8'),
-        StatusTextWidget(text: '${context.strings.declined} 8'),
-        StatusTextWidget(text: '${context.strings.invited} 9'),
-        StatusTextWidget(text: '${context.strings.toInvite} 8'),
-      ],
+      children: List.generate(items.length, (index) {
+        return StatusTextWidget(
+          text: '${items[index].statusName} ${items[index].guestCount}',
+        );
+      }),
     );
   }
 }

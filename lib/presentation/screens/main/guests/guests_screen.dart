@@ -12,15 +12,6 @@ class _GuestListScreenState extends State<GuestsScreen>
     with SingleTickerProviderStateMixin {
   TabController? tabController;
 
-  final List<String> _tabs = ['Status', 'Table', 'Menu', 'Relationship'];
-
-  final Map<String, bool> _expandedSections = {
-    'To Invite': false,
-    'Invited': false,
-    'Declined': true,
-    'Attending': false,
-  };
-
   @override
   void initState() {
     super.initState();
@@ -56,7 +47,6 @@ class _GuestListScreenState extends State<GuestsScreen>
               }),
             ),
           ),
-          const GuestCounterWidget(),
           Expanded(
             child: TabBarView(
               controller: tabController,

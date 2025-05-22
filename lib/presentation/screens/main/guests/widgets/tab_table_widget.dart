@@ -6,6 +6,26 @@ class TabTableWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ConstructionWidget();
+    return ListView(
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+      children: [
+        GuestCounterWidget(
+          baseColor: AppColors.bluePrimary,
+          items: [
+            CountData(
+              guestCount: 20,
+              statusName: context.strings.allocatedFully,
+            ),
+            CountData(
+              guestCount: 13,
+              statusName: context.strings.partiallyFilled,
+            ),
+            CountData(guestCount: 0, statusName: context.strings.notAllocated),
+          ],
+        ),
+        SizedBox(height: 16),
+      ],
+    );
   }
 }
+

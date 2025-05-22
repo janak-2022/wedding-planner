@@ -9,8 +9,18 @@ class TabStatusWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       children: [
+        GuestCounterWidget(
+          baseColor: AppColors.bluePrimary,
+          items: [
+            CountData(guestCount: 8, statusName: context.strings.attending),
+            CountData(guestCount: 8, statusName: context.strings.declined),
+            CountData(guestCount: 9, statusName: context.strings.invited),
+            CountData(guestCount: 8, statusName: context.strings.toInvite),
+          ],
+        ),
+        SizedBox(height: 16),
         _ToInviteWidget(),
         SizedBox(height: 16),
         _InvitedWidget(),
