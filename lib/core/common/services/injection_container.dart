@@ -70,6 +70,7 @@ void _diUseCases() {
     ..registerLazySingleton(() => SetIntroductionUseCase(sl()))
     ..registerLazySingleton(() => ResendCodeUC(sl()))
     ..registerLazySingleton(() => VerifyCodeUC(sl()))
+    ..registerLazySingleton(() => ValidateCodeUC(sl()))
     ..registerLazySingleton(() => ForgotPasswordUC(sl()))
     ..registerLazySingleton(() => ResetPasswordUC(sl()));
 }
@@ -80,7 +81,7 @@ void _diPresentations() {
     ..registerFactory(() => LandingCubit(sl()))
     ..registerFactory(() => CurrencyCubit(sl()))
     ..registerFactory(() => RegisterCubit())
-    ..registerFactory(() => PhoneCubit(sl(), sl(), sl(), sl()))
+    ..registerFactory(() => PhoneCubit(sl(), sl(), sl(), sl(), sl()))
     ..registerFactory(() => PasswordCubit(sl()))
     ..registerFactory(() => QuestionnaireCubit())
     ..registerLazySingleton(() => ProfileCubit(sl(), sl()));

@@ -16,6 +16,10 @@ abstract interface class AuthDataSource {
   Future<BaseResponse> resendCode(VerificationParams params);
 
   Future<BaseResponse> verifyCode(VerificationParams params);
+
+  Future<GenericResponse<VerificationData>> validateCode(
+    VerificationParams params,
+  );
 }
 
 class AuthDataSourceImpl implements AuthDataSource {
@@ -122,6 +126,26 @@ class AuthDataSourceImpl implements AuthDataSource {
       final response = await request<BaseResponse>(_networkInfo, () {
         return _retrofitService.verifyCode(params);
       });
+
+      await _preference.setToken(response.token);
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<VerificationData>> validateCode(
+    VerificationParams params,
+  ) async {
+    try {
+      final response = await request<GenericResponse<VerificationData>>(
+        _networkInfo,
+        () => _retrofitService.validateCode(params),
+      );
 
       await _preference.setToken(response.token);
 

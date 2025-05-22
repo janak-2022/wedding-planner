@@ -16,4 +16,8 @@ abstract interface class AuthRepository {
   ResultFuture<BaseResponse> resendCode(VerificationParams params);
 
   ResultFuture<BaseResponse> verifyCode(VerificationParams params);
+
+  ResultFuture<GenericResponse<VerificationData>> validateCode(
+    VerificationParams params,
+  );
 }

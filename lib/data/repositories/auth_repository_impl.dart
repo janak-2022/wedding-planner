@@ -82,4 +82,18 @@ class AuthRepositoryImpl implements AuthRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<GenericResponse<VerificationData>> validateCode(
+    VerificationParams params,
+  ) async {
+    try {
+      final result = await _dataSource.validateCode(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }

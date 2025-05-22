@@ -12,6 +12,7 @@ class PhoneCubit extends Cubit<PhoneState> {
     this._signupUC,
     this._resendCodeUC,
     this._verifyCodeUC,
+    this._validateCodeUC,
     this._forgotPasswordUC,
   ) : super(const PhoneState.initial());
 
@@ -20,6 +21,7 @@ class PhoneCubit extends Cubit<PhoneState> {
   final SignupUC _signupUC;
   final ResendCodeUC _resendCodeUC;
   final VerifyCodeUC _verifyCodeUC;
+  final ValidateCodeUC _validateCodeUC;
   final ForgotPasswordUC _forgotPasswordUC;
 
   final phone = MobileController(CountryItem.defaultCountry());
@@ -104,6 +106,7 @@ class PhoneCubit extends Cubit<PhoneState> {
         final params = VerificationParams(
           mobile: phone.mobileNumber,
           dialCode: phone.dialCode,
+          forgotPassword: true,
         );
 
         PhoneVerifyRoute($extra: params).pushReplacement(context);
@@ -140,21 +143,29 @@ class PhoneCubit extends Cubit<PhoneState> {
     } else if (code.length < 6) {
       context.strings.erVerificationCodeInvalid.showSnackBar();
     } else {
-      resendTimer.stop();
-      await _verifyUser(context);
+      final extras = context.getExtras<VerificationParams>();
+
+      final params = VerificationParams(
+        mobile: phone.mobileNumber,
+        dialCode: phone.plusDialCode,
+        otp: verificationCode.text.trim(),
+      );
+
+      if (extras?.forgotPassword ?? false) {
+        await _validateOTP(context, params);
+      } else {
+        await _verifyUser(context, params);
+      }
     }
   }
 
-  Future<void> _verifyUser(BuildContext context) async {
+  Future<void> _verifyUser(
+    BuildContext context,
+    VerificationParams bodyParams,
+  ) async {
     emit(const PhoneState.loading());
 
-    final params = VerificationParams(
-      mobile: phone.mobileNumber,
-      dialCode: phone.plusDialCode,
-      otp: verificationCode.text.trim(),
-    );
-
-    (await _verifyCodeUC(params)).fold(
+    (await _verifyCodeUC(bodyParams)).fold(
       (error) {
         error.message.showSnackBar();
         emit(PhoneState.failed());
@@ -165,17 +176,34 @@ class PhoneCubit extends Cubit<PhoneState> {
 
         if (response.token.isNotEmpty) {
           context.read<AuthCubit>().init();
-        } else if (response.hash.isNotEmpty) {
-          final params = VerificationParams(
-            mobile: phone.mobileNumber,
-            dialCode: phone.dialCode,
-            hash: response.hash,
-          );
-
-          ResetPasswordRoute($extra: params).pushReplacement(context);
         } else {
           LoginRoute().go(context);
         }
+      },
+    );
+  }
+
+  Future<void> _validateOTP(
+    BuildContext context,
+    VerificationParams bodyParams,
+  ) async {
+    emit(const PhoneState.loading());
+
+    (await _validateCodeUC(bodyParams)).fold(
+      (error) {
+        error.message.showSnackBar();
+        emit(PhoneState.failed());
+      },
+      (response) {
+        response.message.showToast();
+        emit(PhoneState.success());
+
+        final params = bodyParams.copyWith(
+          hash: response.data?.hash,
+          otp: null,
+        );
+
+        ResetPasswordRoute($extra: params).pushReplacement(context);
       },
     );
   }

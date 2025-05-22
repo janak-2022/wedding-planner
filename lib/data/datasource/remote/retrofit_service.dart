@@ -28,6 +28,11 @@ abstract class RetrofitService {
     @Body() VerificationParams params,
   );
 
+  @POST(epValidateCode)
+  Future<HttpResponse<GenericResponse<VerificationData>>> validateCode(
+    @Body() VerificationParams params,
+  );
+
   @POST(epForgotPassword)
   Future<HttpResponse<BaseResponse>> forgotPassword(
     @Body() VerificationParams params,

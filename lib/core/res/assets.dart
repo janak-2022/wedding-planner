@@ -18,6 +18,17 @@ class AppIcons {
   static const icTimer = 'assets/icons/ic_timer.svg';
   static const icCurrency = 'assets/icons/ic_currency.svg';
   static const icCalendar = 'assets/icons/ic_calendar.svg';
+
+  static const icHomeActive = 'assets/icons/ic_home_active.svg';
+  static const icHomeInactive = 'assets/icons/ic_home_inactive.svg';
+  static const icChecklistActive = 'assets/icons/ic_checklist_active.svg';
+  static const icChecklistInactive = 'assets/icons/ic_checklist_inactive.svg';
+  static const icGuestsActive = 'assets/icons/ic_guests_active.svg';
+  static const icGuestsInactive = 'assets/icons/ic_guests_inactive.svg';
+  static const icBudgetActive = 'assets/icons/ic_budget_active.svg';
+  static const icBudgetInactive = 'assets/icons/ic_budget_inactive.svg';
+  static const icSupplierActive = 'assets/icons/ic_supplier_active.svg';
+  static const icSupplierInactive = 'assets/icons/ic_supplier_inactive.svg';
 }
 
 class AppImages {

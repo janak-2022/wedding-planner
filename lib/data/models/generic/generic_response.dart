@@ -20,7 +20,6 @@ abstract class BaseResponse with _$BaseResponse, _ResponseFields {
     @Default(0) int status,
     @Default('') String message,
     @Default('') String token,
-    @Default('') String hash,
   }) = _BaseResponse;
 
   factory BaseResponse.fromJson(Map<String, Object?> json) =>

@@ -27,6 +27,7 @@ class PasswordCubit extends Cubit<PasswordState> {
       (await _resetPasswordUC.call(params)).fold(
         (error) => emit(PasswordState.failed()),
         (response) {
+          response.message.showToast();
           emit(PasswordState.success());
           LoginRoute().go(context);
         },
