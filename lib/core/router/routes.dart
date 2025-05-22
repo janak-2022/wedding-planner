@@ -24,7 +24,14 @@ class Routes {
       final aCubit = sl<AuthCubit>();
       final pCubit = sl<ProfileCubit>();
 
-      final protectedRoutes = ['${RoutesNames.root}${RoutesNames.profile}'];
+      final protectedRoutes = [
+        '${RoutesNames.root}${RoutesNames.home}',
+        '${RoutesNames.root}${RoutesNames.checklist}',
+        '${RoutesNames.root}${RoutesNames.guests}',
+        '${RoutesNames.root}${RoutesNames.budget}',
+        '${RoutesNames.root}${RoutesNames.supplier}',
+        '${RoutesNames.root}${RoutesNames.profile}',
+      ];
 
       return aCubit.state.maybeWhen(
         unauthenticated: (initial) {
@@ -57,7 +64,7 @@ class Routes {
               loading: () => null,
               success: (data) {
                 if (_isInitialRoute(state.matchedLocation)) {
-                  return const ProfileRoute().location;
+                  return const HomeRoute().location;
                 }
 
                 return null;

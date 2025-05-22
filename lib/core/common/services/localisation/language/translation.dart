@@ -190,4 +190,14 @@ abstract interface class Translation {
   String get resetPasswordInfo;
 
   String get createNewPassword;
+
+  String get home;
+
+  String get checklist;
+
+  String get guests;
+
+  String get budget;
+
+  String get supplier;
 }

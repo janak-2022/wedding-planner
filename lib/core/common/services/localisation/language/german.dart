@@ -308,4 +308,19 @@ class German implements Translation {
 
   @override
   String get createNewPassword => 'Create New Password';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get checklist => 'Checklist';
+
+  @override
+  String get guests => 'Guests';
+
+  @override
+  String get budget => 'Budget';
+
+  @override
+  String get supplier => 'Supplier';
 }

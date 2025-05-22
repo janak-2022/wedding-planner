@@ -20,6 +20,11 @@ class RoutesNames {
   static const String phoneVerify = "phone-verify";
   static const String resetPassword = "reset-password";
   static const String questionnaire = "questionnaire";
+  static const String home = 'home';
+  static const String checklist = 'checklist';
+  static const String guests = 'guests';
+  static const String budget = 'budget';
+  static const String supplier = 'supplier';
 }
 
 @TypedGoRoute<SplashRoute>(
@@ -176,5 +181,118 @@ class ProfileRoute extends GoRouteData {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return sl<ProfileScreen>();
+  }
+}
+
+@TypedStatefulShellRoute<RootShellRoute>(
+  branches: [
+    TypedStatefulShellBranch(
+      routes: [
+        TypedGoRoute<HomeRoute>(
+          name: RoutesNames.home,
+          path: '${RoutesNames.root}${RoutesNames.home}',
+        ),
+      ],
+    ),
+    TypedStatefulShellBranch(
+      routes: [
+        TypedGoRoute<ChecklistRoute>(
+          name: RoutesNames.checklist,
+          path: '${RoutesNames.root}${RoutesNames.checklist}',
+        ),
+      ],
+    ),
+    TypedStatefulShellBranch(
+      routes: [
+        TypedGoRoute<GuestsRoute>(
+          name: RoutesNames.guests,
+          path: '${RoutesNames.root}${RoutesNames.guests}',
+        ),
+      ],
+    ),
+    TypedStatefulShellBranch(
+      routes: [
+        TypedGoRoute<BudgetRoute>(
+          name: RoutesNames.budget,
+          path: '${RoutesNames.root}${RoutesNames.budget}',
+        ),
+      ],
+    ),
+    TypedStatefulShellBranch(
+      routes: [
+        TypedGoRoute<SupplierRoute>(
+          name: RoutesNames.supplier,
+          path: '${RoutesNames.root}${RoutesNames.supplier}',
+        ),
+      ],
+    ),
+  ],
+)
+class RootShellRoute extends StatefulShellRouteData {
+  const RootShellRoute();
+
+  @override
+  Widget builder(context, state, navigationShell) {
+    return BottomNavigation(navigationShell: navigationShell);
+  }
+}
+
+class HomeRoute extends GoRouteData {
+  const HomeRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<HomeCubit>(),
+      child: sl<HomeScreen>(),
+    );
+  }
+}
+
+class ChecklistRoute extends GoRouteData {
+  const ChecklistRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<ChecklistCubit>(),
+      child: sl<ChecklistScreen>(),
+    );
+  }
+}
+
+class GuestsRoute extends GoRouteData {
+  const GuestsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<GuestsCubit>(),
+      child: sl<GuestsScreen>(),
+    );
+  }
+}
+
+class BudgetRoute extends GoRouteData {
+  const BudgetRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<BudgetCubit>(),
+      child: sl<BudgetScreen>(),
+    );
+  }
+}
+
+class SupplierRoute extends GoRouteData {
+  const SupplierRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<SupplierCubit>(),
+      child: sl<SupplierScreen>(),
+    );
   }
 }
