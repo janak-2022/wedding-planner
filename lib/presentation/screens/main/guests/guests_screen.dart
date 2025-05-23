@@ -36,7 +36,7 @@ class _GuestListScreenState extends State<GuestsScreen>
       body: Column(
         children: [
           Container(
-            height: kToolbarHeight - 8.0,
+            height: kToolbarHeight - 15,
             decoration: BoxDecoration(color: AppColors.cTabBackground),
             child: TabBar(
               controller: tabController,
