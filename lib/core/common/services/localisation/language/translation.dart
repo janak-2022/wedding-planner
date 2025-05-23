@@ -1,6 +1,8 @@
 abstract interface class Translation {
   String get appName;
 
+  String get splashSubtitle;
+
   String get yes;
 
   String get no;

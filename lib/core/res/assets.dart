@@ -1,4 +1,5 @@
 class AppIcons {
+  static const icAppLogo = 'assets/icons/ic_app_logo.png';
   static const icLock = 'assets/icons/ic_lock.svg';
   static const icInfo = 'assets/icons/ic_info.svg';
   static const icMail = 'assets/icons/ic_mail.svg';
@@ -21,7 +22,6 @@ class AppIcons {
   static const icTimer = 'assets/icons/ic_timer.svg';
   static const icCurrencyEuro = 'assets/icons/ic_currency_euro.svg';
   static const icCalendar = 'assets/icons/ic_calendar.svg';
-
   static const icHomeActive = 'assets/icons/ic_home_active.svg';
   static const icHomeInactive = 'assets/icons/ic_home_inactive.svg';
   static const icChecklistActive = 'assets/icons/ic_checklist_active.svg';

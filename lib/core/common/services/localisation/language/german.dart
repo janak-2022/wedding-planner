@@ -5,6 +5,10 @@ class German implements Translation {
   String get appName => 'Perfekter Hochzeitsplaner';
 
   @override
+  String get splashSubtitle =>
+      'We are happy to plan your most exiting day with you';
+
+  @override
   String get yes => 'Ja';
 
   @override
