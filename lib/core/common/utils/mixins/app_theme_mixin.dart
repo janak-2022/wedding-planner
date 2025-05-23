@@ -62,6 +62,71 @@ mixin ThemeMixin {
     );
   }
 
+  DatePickerThemeData _datePickerThemeData(Color primaryColor) {
+    return DatePickerThemeData(
+      backgroundColor: Colors.white,
+      elevation: 4,
+      headerBackgroundColor: primaryColor,
+      headerForegroundColor: Colors.white,
+      rangePickerBackgroundColor: Colors.grey.shade100,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      dayForegroundColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return Colors.white;
+        } else if (states.contains(WidgetState.disabled)) {
+          return Colors.grey.shade400;
+        }
+        return Colors.black;
+      }),
+      dayBackgroundColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return primaryColor;
+        }
+        return Colors.transparent;
+      }),
+      todayForegroundColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return Colors.white;
+        }
+        return primaryColor;
+      }),
+      todayBackgroundColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return primaryColor;
+        }
+        return Colors.transparent;
+      }),
+      yearForegroundColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return Colors.white;
+        } else if (states.contains(WidgetState.disabled)) {
+          return Colors.grey.shade400;
+        }
+        return Colors.black;
+      }),
+      yearBackgroundColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return primaryColor;
+        }
+        return Colors.transparent;
+      }),
+      yearStyle: const TextStyle(fontSize: 14),
+      dayStyle: const TextStyle(fontSize: 14),
+      weekdayStyle: const TextStyle(
+        fontWeight: FontWeight.w600,
+        color: Colors.grey,
+      ),
+      cancelButtonStyle: TextButton.styleFrom(
+        foregroundColor: primaryColor,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      ),
+      confirmButtonStyle: TextButton.styleFrom(
+        foregroundColor: primaryColor,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      ),
+    );
+  }
+
   ThemeData createTheme(
     BuildContext context, {
     required Color primaryColor,
@@ -98,6 +163,7 @@ mixin ThemeMixin {
         selectionHandleColor: primarySwatch.shade200,
         cursorColor: primaryColor,
       ),
+      datePickerTheme: _datePickerThemeData(primaryColor),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: primaryColor,

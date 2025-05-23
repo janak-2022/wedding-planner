@@ -3,15 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class QuestionnaireScreen extends StatelessWidget {
+class OnboardingQuestionsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<QuestionnaireCubit>();
+    final cubit = context.read<OnboardingQuestionsCubit>();
     final List<_RoleItem> roles = [
-      _RoleItem('Bride', AppIcons.iconFemale), // Use your own icons or images
+      _RoleItem('Bride', AppIcons.iconFemale),
       _RoleItem('Groom', AppIcons.iconMale),
       _RoleItem('Other', AppIcons.iconOther),
     ];
+
     return ScaffoldWidget(
       appBar: AppBarWidget(),
       bottomNavigationBar: BottomContainerWidget(
@@ -254,7 +255,7 @@ class _QuestionWidget extends StatelessWidget {
 class _WeddingBudgetWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<QuestionnaireCubit>();
+    final cubit = context.read<OnboardingQuestionsCubit>();
 
     return Form(
       key: cubit.budgetFormKey,
@@ -278,7 +279,7 @@ class _WeddingBudgetWidget extends StatelessWidget {
 class _WeddingDateWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<QuestionnaireCubit>();
+    final cubit = context.read<OnboardingQuestionsCubit>();
 
     return Form(
       key: cubit.dateFormKey,
@@ -369,7 +370,7 @@ class _WeddingSoulMateWidget extends StatelessWidget {
 class _WeddingYearList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<QuestionnaireCubit>();
+    final cubit = context.read<OnboardingQuestionsCubit>();
 
     return SizedBox(
       height: 522,
@@ -448,7 +449,7 @@ class _WeddingYearList extends StatelessWidget {
 class _WeddingSessionList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<QuestionnaireCubit>();
+    final cubit = context.read<OnboardingQuestionsCubit>();
 
     return SizedBox(
       height: 522,
@@ -527,7 +528,7 @@ class _WeddingSessionList extends StatelessWidget {
 class _WeddingDayList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<QuestionnaireCubit>();
+    final cubit = context.read<OnboardingQuestionsCubit>();
 
     return SizedBox(
       height: 522,
@@ -606,5 +607,6 @@ class _WeddingDayList extends StatelessWidget {
 class _RoleItem {
   final String label;
   final String icon;
+
   _RoleItem(this.label, this.icon);
 }

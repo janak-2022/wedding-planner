@@ -56,9 +56,9 @@ class _DatePickerWidgetState extends State<DatePickerWidget> {
   Future<void> _showDatePickerDialog(BuildContext context) async {
     final date = await showDatePicker(
       context: context,
-      initialDate: DateTime(2021, 7, 25),
-      firstDate: DateTime(2021),
-      lastDate: DateTime(2022),
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(DateTime.now().year + 20),
     );
 
     if (date != null) {

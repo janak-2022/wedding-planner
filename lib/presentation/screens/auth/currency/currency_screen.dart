@@ -115,6 +115,22 @@ class _CurrencyDropDownWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CurrencyCubit>();
 
+    return Theme(
+      data: Theme.of(context).copyWith(
+        dialogTheme: DialogThemeData(
+          backgroundColor: Colors.white,
+          insetPadding: EdgeInsets.symmetric(horizontal: 20),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
+        ),
+        colorScheme: ColorScheme.light(
+          primary: Colors.blue,
+          onPrimary: Colors.white,
+          onSurface: Colors.black,
+        ),
+      ),
+      child: Container(),
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-
 part 'router_builder.g.dart';
 
 const String pCode = 'code';
@@ -20,7 +19,7 @@ class RoutesNames {
   static const String phoneNumber = "phone-number";
   static const String phoneVerify = "phone-verify";
   static const String resetPassword = "reset-password";
-  static const String questionnaire = "questionnaire";
+  static const String onboardingQuestions = "onboarding-questions";
   static const String home = 'home';
   static const String checklist = 'checklist';
   static const String guests = 'guests';
@@ -156,18 +155,18 @@ class ResetPasswordRoute extends GoRouteData {
   }
 }
 
-@TypedGoRoute<QuestionnaireRoute>(
-  name: RoutesNames.questionnaire,
-  path: '${RoutesNames.root}${RoutesNames.questionnaire}',
+@TypedGoRoute<OnboardingQuestionsRoute>(
+  name: RoutesNames.onboardingQuestions,
+  path: '${RoutesNames.root}${RoutesNames.onboardingQuestions}',
 )
-class QuestionnaireRoute extends GoRouteData {
-  const QuestionnaireRoute();
+class OnboardingQuestionsRoute extends GoRouteData {
+  const OnboardingQuestionsRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => sl<QuestionnaireCubit>(),
-      child: sl<QuestionnaireScreen>(),
+      create: (context) => sl<OnboardingQuestionsCubit>(),
+      child: sl<OnboardingQuestionsScreen>(),
     );
   }
 }
