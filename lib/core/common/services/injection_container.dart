@@ -3,7 +3,6 @@ import 'package:get_it/get_it.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-
 final sl = GetIt.instance;
 
 void di() {
@@ -46,6 +45,9 @@ void _diDataSources() {
     )
     ..registerLazySingleton<PasswordDataSource>(
       () => PasswordDataSourceImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<WeddingDataSource>(
+      () => WeddingDataSourceImpl(sl(), sl(), sl()),
     );
 }
 
@@ -57,6 +59,9 @@ void _diRepositories() {
     )
     ..registerLazySingleton<PasswordRepository>(
       () => PasswordRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<WeddingRepository>(
+      () => WeddingRepositoryImpl(sl()),
     );
 }
 
@@ -66,6 +71,7 @@ void _diUseCases() {
     ..registerLazySingleton(() => LoginUC(sl()))
     ..registerLazySingleton(() => SignupUC(sl()))
     ..registerLazySingleton(() => GetProfileUC(sl()))
+    ..registerLazySingleton(() => GetLocalProfileUC(sl()))
     ..registerLazySingleton(() => LogoutUC(sl()))
     ..registerLazySingleton(() => SetLanguageCurrencyUC(sl()))
     ..registerLazySingleton(() => SetIntroductionUseCase(sl()))
@@ -73,7 +79,8 @@ void _diUseCases() {
     ..registerLazySingleton(() => VerifyCodeUC(sl()))
     ..registerLazySingleton(() => ValidateCodeUC(sl()))
     ..registerLazySingleton(() => ForgotPasswordUC(sl()))
-    ..registerLazySingleton(() => ResetPasswordUC(sl()));
+    ..registerLazySingleton(() => ResetPasswordUC(sl()))
+    ..registerLazySingleton(() => CreateWeddingUC(sl()));
 }
 
 void _diPresentations() {
@@ -84,13 +91,13 @@ void _diPresentations() {
     ..registerFactory(() => RegisterCubit())
     ..registerFactory(() => PhoneCubit(sl(), sl(), sl(), sl(), sl()))
     ..registerFactory(() => PasswordCubit(sl()))
-    ..registerFactory(() => OnboardingQuestionsCubit())
+    ..registerFactory(() => OnboardingQuestionsCubit(sl()))
     ..registerFactory(() => HomeCubit())
     ..registerFactory(() => ChecklistCubit())
     ..registerFactory(() => GuestsCubit())
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => SupplierCubit())
-    ..registerLazySingleton(() => ProfileCubit(sl(), sl()));
+    ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
 
   sl
     ..registerLazySingleton(SplashScreen.new)

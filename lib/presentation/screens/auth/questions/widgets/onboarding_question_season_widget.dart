@@ -1,0 +1,28 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+class OnboardingQuestionSeasonWidget extends StatelessWidget {
+  const OnboardingQuestionSeasonWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<OnboardingQuestionsCubit>();
+
+    final seasons = [
+      context.strings.summer,
+      context.strings.winter,
+      context.strings.autumn,
+      context.strings.spring,
+    ];
+
+    return WeddingQuestionWidget(
+      title: context.strings.weddingSeasonTitle,
+      description: context.strings.weddingSeasonSubtitle,
+      child: ItemSelectionListWidget(
+        items: seasons,
+        onChanged: (value, index) => cubit.season.text = value,
+      ),
+    );
+  }
+}

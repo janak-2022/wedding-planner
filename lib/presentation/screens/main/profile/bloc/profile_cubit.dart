@@ -8,20 +8,21 @@ part 'profile_cubit.freezed.dart';
 part 'profile_state.dart';
 
 class ProfileCubit extends Cubit<ProfileState> {
-  ProfileCubit(this._logoutUc, this._getProfileUC)
+  ProfileCubit(this._logoutUc, this._getProfileUC, this._getLocalProfileUC)
     : super(const ProfileState.initial());
 
   final LogoutUC _logoutUc;
   final GetProfileUC _getProfileUC;
+  final GetLocalProfileUC _getLocalProfileUC;
 
-  /* Future<void> initProfile() async {
+  Future<void> initProfile() async {
     emit(ProfileState.loading());
     (await _getLocalProfileUC()).fold((error) {
       error.message.showSnackBar();
       emit(ProfileState.failed(error.message));
     }, (response) => emit(ProfileState.success(response)));
   }
-*/
+
   Future<void> getProfile() async {
     emit(ProfileState.loading());
     (await _getProfileUC()).fold(

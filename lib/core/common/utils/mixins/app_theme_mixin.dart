@@ -51,7 +51,7 @@ mixin ThemeMixin {
         borderSide: BorderSide(color: AppColors.cDivider, width: 1),
       ),
       contentPadding: EdgeInsets.symmetric(vertical: 14, horizontal: 14),
-      hintStyle: context.textStyles.textStyle15.copyWith(
+      hintStyle: context.textStyles.textStyle16.copyWith(
         fontWeight: FontWeight.w500,
         color: AppColors.cTextLight,
       ),

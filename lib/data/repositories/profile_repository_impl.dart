@@ -30,4 +30,16 @@ class ProfileRepositoryImpl implements ProfileRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<UserProfile> getLocalProfile() async {
+    try {
+      final result = await _dataSource.getLocalProfile();
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }

@@ -3,7 +3,10 @@ class AppIcons {
   static const icInfo = 'assets/icons/ic_info.svg';
   static const icMail = 'assets/icons/ic_mail.svg';
   static const icMailOpen = 'assets/icons/ic_mail_open.svg';
-  static const icPerson = 'assets/icons/ic_person.svg';
+  static const icPersonMale = 'assets/icons/ic_person.svg';
+  static const icPersonGroom = 'assets/icons/ic_person_groom.svg';
+  static const icPersonBride = 'assets/icons/ic_person_bride.svg';
+  static const icPersonOther = 'assets/icons/ic_person_other.svg';
   static const icPhone = 'assets/icons/ic_phone.svg';
   static const icFacebook = 'assets/icons/ic_facebook.svg';
   static const icGoogle = 'assets/icons/ic_google.svg';
@@ -16,7 +19,7 @@ class AppIcons {
   static const String icWeddingBudget = 'assets/icons/ic_wedding_budget.svg';
   static const icInfoPink = 'assets/icons/ic_info_pink.svg';
   static const icTimer = 'assets/icons/ic_timer.svg';
-  static const icCurrency = 'assets/icons/ic_currency.svg';
+  static const icCurrencyEuro = 'assets/icons/ic_currency_euro.svg';
   static const icCalendar = 'assets/icons/ic_calendar.svg';
 
   static const icHomeActive = 'assets/icons/ic_home_active.svg';
@@ -29,9 +32,6 @@ class AppIcons {
   static const icBudgetInactive = 'assets/icons/ic_budget_inactive.svg';
   static const icSupplierActive = 'assets/icons/ic_supplier_active.svg';
   static const icSupplierInactive = 'assets/icons/ic_supplier_inactive.svg';
-  static const iconFemale = 'assets/icons/icon_female.svg';
-  static const iconMale = 'assets/icons/icon_male.svg';
-  static const iconOther = 'assets/icons/icon_other.svg';
 }
 
 class AppImages {

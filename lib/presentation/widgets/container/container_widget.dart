@@ -27,9 +27,14 @@ class ContainerWidget extends StatelessWidget {
 }
 
 class BorderedContainerWidget extends StatelessWidget {
-  const BorderedContainerWidget({super.key, required this.child});
+  const BorderedContainerWidget({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+  });
 
   final Widget child;
+  final EdgeInsets? padding;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +43,7 @@ class BorderedContainerWidget extends StatelessWidget {
         border: Border.all(color: AppColors.cDivider),
         borderRadius: BorderRadius.circular(14),
       ),
-      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+      padding: padding,
       child: child,
     );
   }

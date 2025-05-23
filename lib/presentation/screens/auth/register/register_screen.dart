@@ -72,7 +72,7 @@ class _UserDetailsWidget extends StatelessWidget {
           controller: cubit.name,
           hintText: context.strings.name,
           keyboardType: TextInputType.name,
-          prefixIcon: SvgPicture.asset(AppIcons.icPerson),
+          prefixIcon: SvgPicture.asset(AppIcons.icPersonMale),
           autoValidateMode: AutovalidateMode.onUserInteraction,
           textInputAction: TextInputAction.next,
           validator: (value) {
