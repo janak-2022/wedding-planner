@@ -4,33 +4,6 @@ part 'wedding_params.freezed.dart';
 
 part 'wedding_params.g.dart';
 
-enum Partner {
-  @JsonValue('Bride')
-  bride,
-  @JsonValue('Groom')
-  groom,
-  @JsonValue('Other')
-  other,
-}
-
-enum Days {
-  @JsonValue('Mon - Thur')
-  monThurs,
-  @JsonValue('Fri - Sun')
-  friSun,
-}
-
-enum Season {
-  @JsonValue('Summer')
-  summer,
-  @JsonValue('Winter')
-  winter,
-  @JsonValue('Autumn')
-  autumn,
-  @JsonValue('Spring')
-  spring,
-}
-
 @freezed
 abstract class WeddingParams with _$WeddingParams {
   const WeddingParams._();
