@@ -8,7 +8,7 @@ class CollapsibleWidget extends StatefulWidget {
     this.initiallyExpanded = false,
   });
 
-  final Widget title;
+  final Widget Function(bool snapshot) title;
   final Widget content;
   final bool initiallyExpanded;
 
@@ -41,19 +41,19 @@ class _CollapsibleSectionWidgetState extends State<CollapsibleWidget> {
             InkWell(
               onTap: () => _isExpanded.value = !snapshot,
               splashColor: Colors.transparent,
-              child: widget.title,
+              child: widget.title(snapshot),
             ),
-            AnimatedCrossFade(
-              firstChild: SizedBox.shrink(),
-              secondChild: Padding(
-                padding: const EdgeInsets.only(top: 10),
-                child: widget.content,
-              ),
-              crossFadeState:
+            AnimatedSize(
+              duration: const Duration(milliseconds: 100),
+              curve: Curves.easeInOut,
+              alignment: Alignment.topCenter,
+              child:
                   snapshot
-                      ? CrossFadeState.showSecond
-                      : CrossFadeState.showFirst,
-              duration: const Duration(milliseconds: 200),
+                      ? Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: widget.content,
+                      )
+                      : const SizedBox.shrink(),
             ),
           ],
         );

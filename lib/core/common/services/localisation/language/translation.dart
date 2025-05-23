@@ -226,4 +226,8 @@ abstract interface class Translation {
   String get partiallyFilled;
 
   String get notAllocated;
+
+  String get veg;
+
+  String get nonVeg;
 }

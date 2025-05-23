@@ -66,7 +66,7 @@ class _GuestListWidget extends StatelessWidget {
       },
       itemBuilder: (context, index) {
         return CollapsibleWidget(
-          title: _GuestInfoWidget(expanded: false),
+          title: (snapshot) => _GuestInfoWidget(expanded: snapshot),
           content: _GuestMemberList(),
         );
       },

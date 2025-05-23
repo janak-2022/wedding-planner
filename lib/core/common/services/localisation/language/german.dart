@@ -362,4 +362,10 @@ class German implements Translation {
 
   @override
   String get notAllocated => 'Not Allocated';
+
+  @override
+  String get veg => 'Veg';
+
+  @override
+  String get nonVeg => 'Non - Veg';
 }

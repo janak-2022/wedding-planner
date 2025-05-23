@@ -74,14 +74,11 @@ class _CollapsibleSectionWidgetState extends State<CollapsibleSectionWidget> {
                 ),
               ),
             ),
-            AnimatedCrossFade(
-              firstChild: SizedBox.shrink(),
-              secondChild: widget.content,
-              crossFadeState:
-                  snapshot
-                      ? CrossFadeState.showSecond
-                      : CrossFadeState.showFirst,
-              duration: const Duration(milliseconds: 200),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 100),
+              curve: Curves.easeInOut,
+              alignment: Alignment.topCenter,
+              child: snapshot ? widget.content : const SizedBox.shrink(),
             ),
           ],
         );

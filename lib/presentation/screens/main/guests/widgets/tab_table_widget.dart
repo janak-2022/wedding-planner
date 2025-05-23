@@ -55,21 +55,23 @@ class _TableListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      itemCount: count,
-      shrinkWrap: true,
-      padding: EdgeInsets.only(top: 10),
-      physics: NeverScrollableScrollPhysics(),
-      separatorBuilder: (context, inex) {
-        return Divider(height: 10, color: Colors.transparent);
-      },
-      itemBuilder: (context, index) {
-        return CollapsibleWidget(
-          title: _TableInfoWidget(expanded: false),
-          content: _TableContentWidget(),
-        );
-      },
-    );
+    return count > 0
+        ? ListView.separated(
+          itemCount: count,
+          shrinkWrap: true,
+          padding: EdgeInsets.only(top: 10),
+          physics: NeverScrollableScrollPhysics(),
+          separatorBuilder: (context, inex) {
+            return Divider(height: 10, color: Colors.transparent);
+          },
+          itemBuilder: (context, index) {
+            return CollapsibleWidget(
+              title: (snapshot) => _TableInfoWidget(expanded: snapshot),
+              content: _TableContentWidget(),
+            );
+          },
+        )
+        : SizedBox.shrink();
   }
 }
 
