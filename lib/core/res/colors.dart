@@ -8,11 +8,13 @@ class AppColors {
 
   static const cTextDark = Color(0xFF181818);
   static const cTextLight = Color(0xFF8A8A8E);
+  static const cTextBlue = Color(0xFF5778A8);
 
   static const cDivider = Color(0xFFE7EAEB);
   static const cInputIcon = Color(0xFF8A8A8E);
   static const cToggleBackground = Color(0xFFFAFAFA);
   static const cInfoBackground = Color(0xFFFCB6CA);
+  static const cTabBackground = Color(0xFFF8F8F8);
 
   static MaterialColor get pinkPrimarySwatch => _getSwatchColor(pinkPrimary);
 

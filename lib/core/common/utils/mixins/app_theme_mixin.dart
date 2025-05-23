@@ -117,10 +117,21 @@ mixin ThemeMixin {
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: primaryColor,
         foregroundColor: Colors.white,
+        shape: const CircleBorder(),
+        iconSize: 32,
       ),
       inputDecorationTheme: _inputDecorationTheme(
         context,
         primaryColor: primaryColor,
+      ),
+      tabBarTheme: TabBarTheme(
+        indicator: BoxDecoration(color: primaryColor),
+        dividerColor: Colors.transparent,
+        indicatorSize: TabBarIndicatorSize.tab,
+        labelPadding: EdgeInsets.symmetric(horizontal: 23),
+        labelColor: Colors.white,
+        unselectedLabelColor: AppColors.cTextLight,
+        tabAlignment: TabAlignment.center,
       ),
       dropdownMenuTheme: DropdownMenuThemeData(
         textStyle: context.textStyles.textStyle16.copyWith(

@@ -17,6 +17,8 @@ class TestStyles {
     fontFamily: 'Nunito',
   );
 
+  TextStyle get textStyle8 => textStyle.copyWith(fontSize: 8);
+
   TextStyle get textStyle10 => textStyle.copyWith(fontSize: 10);
 
   TextStyle get textStyle12 => textStyle.copyWith(fontSize: 12);

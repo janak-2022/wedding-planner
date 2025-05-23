@@ -195,13 +195,7 @@ class _PageControlsWidget extends StatelessWidget {
                 )
                 : FloatingActionButton(
                   onPressed: () => cubit.onNextPage(context),
-                  backgroundColor: AppColors.greenPrimary,
-                  shape: const CircleBorder(),
-                  child: const Icon(
-                    Icons.arrow_forward_rounded,
-                    size: 30,
-                    color: Colors.white,
-                  ),
+                  child: const Icon(Icons.arrow_forward_rounded),
                 ),
           ],
         );

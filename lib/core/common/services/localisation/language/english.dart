@@ -322,4 +322,49 @@ class English implements Translation {
 
   @override
   String get supplier => 'Supplier';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get table => 'Table';
+
+  @override
+  String get menu => 'Menu';
+
+  @override
+  String get relationship => 'Relationship';
+
+  @override
+  String get guestList => 'Guest List';
+
+  @override
+  String get totalGuests => 'Total Guests';
+
+  @override
+  String get attending => 'Attending';
+
+  @override
+  String get declined => 'Declined';
+
+  @override
+  String get invited => 'Invited';
+
+  @override
+  String get toInvite => 'To Invite';
+
+  @override
+  String get allocatedFully => 'Allocated to Full';
+
+  @override
+  String get partiallyFilled => 'Partially Filled';
+
+  @override
+  String get notAllocated => 'Not Allocated';
+
+  @override
+  String get veg => 'Veg';
+
+  @override
+  String get nonVeg => 'Non - Veg';
 }

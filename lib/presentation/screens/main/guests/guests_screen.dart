@@ -1,11 +1,65 @@
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class GuestsScreen extends StatelessWidget {
+class GuestsScreen extends StatefulWidget {
   const GuestsScreen({super.key});
 
   @override
+  State<GuestsScreen> createState() => _GuestListScreenState();
+}
+
+class _GuestListScreenState extends State<GuestsScreen>
+    with SingleTickerProviderStateMixin {
+  TabController? tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    tabController = TabController(length: 4, vsync: this);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return ScaffoldWidget(body: ConstructionWidget());
+    final tabs = [
+      context.strings.status,
+      context.strings.table,
+      context.strings.menu,
+      context.strings.relationship,
+    ];
+
+    return ScaffoldWidget(
+      appBar: AppBarWidget(title: context.strings.guestList),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        child: const Icon(Icons.add),
+      ),
+      body: Column(
+        children: [
+          Container(
+            height: kToolbarHeight - 15,
+            decoration: BoxDecoration(color: AppColors.cTabBackground),
+            child: TabBar(
+              controller: tabController,
+              isScrollable: true,
+              physics: ClampingScrollPhysics(),
+              tabs: List.generate(tabs.length, (index) {
+                return Center(child: Tab(text: tabs[index]));
+              }),
+            ),
+          ),
+          Expanded(
+            child: TabBarView(
+              controller: tabController,
+              children: [
+                TabStatusWidget(),
+                TabTableWidget(),
+                TabMenuWidget(),
+                TabRelationshipWidget(),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
