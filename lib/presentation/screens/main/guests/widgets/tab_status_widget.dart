@@ -21,66 +21,30 @@ class TabStatusWidget extends StatelessWidget {
           ],
         ),
         SizedBox(height: 16),
-        _ToInviteWidget(),
+        CollapsibleSectionWidget(
+          title: context.strings.toInvite,
+          count: 8,
+          content: _GuestListWidget(count: 8),
+        ),
         SizedBox(height: 16),
-        _InvitedWidget(),
+        CollapsibleSectionWidget(
+          title: context.strings.invited,
+          count: 9,
+          content: _GuestListWidget(count: 9),
+        ),
         SizedBox(height: 16),
-        _DeclinedWidget(),
+        CollapsibleSectionWidget(
+          title: context.strings.declined,
+          count: 8,
+          content: _GuestListWidget(count: 8),
+        ),
         SizedBox(height: 16),
-        _AttendingWidget(),
+        CollapsibleSectionWidget(
+          title: context.strings.attending,
+          count: 8,
+          content: _GuestListWidget(count: 8),
+        ),
       ],
-    );
-  }
-}
-
-class _ToInviteWidget extends StatelessWidget {
-  const _ToInviteWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    return CollapsibleSectionWidget(
-      title: context.strings.toInvite,
-      count: 8,
-      content: _GuestListWidget(count: 8),
-    );
-  }
-}
-
-class _InvitedWidget extends StatelessWidget {
-  const _InvitedWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    return CollapsibleSectionWidget(
-      title: context.strings.invited,
-      count: 9,
-      content: _GuestListWidget(count: 9),
-    );
-  }
-}
-
-class _DeclinedWidget extends StatelessWidget {
-  const _DeclinedWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    return CollapsibleSectionWidget(
-      title: context.strings.declined,
-      count: 8,
-      content: _GuestListWidget(count: 8),
-    );
-  }
-}
-
-class _AttendingWidget extends StatelessWidget {
-  const _AttendingWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    return CollapsibleSectionWidget(
-      title: context.strings.attending,
-      count: 8,
-      content: _GuestListWidget(count: 8),
     );
   }
 }
@@ -103,7 +67,7 @@ class _GuestListWidget extends StatelessWidget {
       itemBuilder: (context, index) {
         return CollapsibleWidget(
           title: _GuestInfoWidget(expanded: false),
-          content: _GuestContentWidget(),
+          content: _GuestMemberList(),
         );
       },
     );
@@ -143,12 +107,9 @@ class _GuestInfoWidget extends StatelessWidget {
             ],
           ),
           Spacer(),
-          Container(
+          ContainerWidget(
+            background: AppColors.bluePrimarySwatch.shade200,
             padding: EdgeInsets.symmetric(vertical: 4, horizontal: 10),
-            decoration: BoxDecoration(
-              color: AppColors.bluePrimarySwatch.shade200,
-              borderRadius: BorderRadius.circular(12),
-            ),
             child: Text(
               'Bride Family',
               style: context.textStyles.textStyle12.copyWith(
@@ -174,7 +135,7 @@ class _GuestInfoWidget extends StatelessWidget {
 }
 
 class _MemberShortNameWidget extends StatelessWidget {
-  const _MemberShortNameWidget({super.key});
+  const _MemberShortNameWidget();
 
   @override
   Widget build(BuildContext context) {
@@ -197,68 +158,48 @@ class _MemberShortNameWidget extends StatelessWidget {
   }
 }
 
-class _GuestContentWidget extends StatelessWidget {
-  const _GuestContentWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.cDivider),
-        borderRadius: BorderRadius.circular(14),
-      ),
-      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-      child: Column(
-        children: [
-          _GuestInfoWidget(expanded: true),
-          SizedBox(height: 10),
-          _GuestMemberList(),
-        ],
-      ),
-    );
-  }
-}
-
 class _GuestMemberList extends StatelessWidget {
   const _GuestMemberList();
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      itemCount: 2,
-      shrinkWrap: true,
-      physics: NeverScrollableScrollPhysics(),
-      separatorBuilder: (context, index) {
-        return Divider(height: 10, color: Colors.transparent);
-      },
-      itemBuilder: (context, index) {
-        return ContainerWidget(
-          background: AppColors.cTabBackground,
-          padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Mahesh Cill',
-                style: context.textStyles.textStyle14.copyWith(
-                  fontWeight: FontWeight.w500,
-                  height: 1,
-                ),
-              ),
-              TextButton(
-                child: Text(
-                  'Adult',
-                  style: context.textStyles.textStyle12.copyWith(
+    return BorderedContainerWidget(
+      child: ListView.separated(
+        itemCount: 2,
+        shrinkWrap: true,
+        physics: NeverScrollableScrollPhysics(),
+        separatorBuilder: (context, index) {
+          return Divider(height: 10, color: Colors.transparent);
+        },
+        itemBuilder: (context, index) {
+          return ContainerWidget(
+            background: AppColors.cTabBackground,
+            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Mahesh Cill',
+                  style: context.textStyles.textStyle14.copyWith(
                     fontWeight: FontWeight.w500,
-                    color: AppColors.cTextBlue,
+                    height: 1,
                   ),
                 ),
-                onPressed: () {},
-              ),
-            ],
-          ),
-        );
-      },
+                TextButton(
+                  child: Text(
+                    'Adult',
+                    style: context.textStyles.textStyle12.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.cTextBlue,
+                    ),
+                  ),
+                  onPressed: () {},
+                ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }

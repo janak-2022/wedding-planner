@@ -36,16 +36,26 @@ class _CollapsibleSectionWidgetState extends State<CollapsibleWidget> {
     return ValueListenableBuilder<bool>(
       valueListenable: _isExpanded,
       builder: (context, snapshot, _) {
-        return InkWell(
-          onTap: () => _isExpanded.value = !snapshot,
-          splashColor: Colors.transparent,
-          child: AnimatedCrossFade(
-            firstChild: widget.title,
-            secondChild: widget.content,
-            crossFadeState:
-                snapshot ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-            duration: const Duration(milliseconds: 200),
-          ),
+        return Column(
+          children: [
+            InkWell(
+              onTap: () => _isExpanded.value = !snapshot,
+              splashColor: Colors.transparent,
+              child: widget.title,
+            ),
+            AnimatedCrossFade(
+              firstChild: SizedBox.shrink(),
+              secondChild: Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: widget.content,
+              ),
+              crossFadeState:
+                  snapshot
+                      ? CrossFadeState.showSecond
+                      : CrossFadeState.showFirst,
+              duration: const Duration(milliseconds: 200),
+            ),
+          ],
         );
       },
     );

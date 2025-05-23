@@ -124,27 +124,16 @@ class _TableContentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        _TableInfoWidget(expanded: true),
-        SizedBox(height: 10),
-        Container(
-          decoration: BoxDecoration(
-            border: Border.all(color: AppColors.cDivider),
-            borderRadius: BorderRadius.circular(14),
-          ),
-          padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-          child: Column(
-            children: [
-              _TableDetailWidget(),
-              SizedBox(height: 10),
-              _TableDetailWidget(),
-              SizedBox(height: 10),
-              _TableDetailWidget(),
-            ],
-          ),
-        ),
-      ],
+    return BorderedContainerWidget(
+      child: Column(
+        children: [
+          _TableDetailWidget(),
+          SizedBox(height: 10),
+          _TableDetailWidget(),
+          SizedBox(height: 10),
+          _TableDetailWidget(),
+        ],
+      ),
     );
   }
 }
@@ -175,12 +164,9 @@ class _TableDetailWidget extends StatelessWidget {
             ],
           ),
           Spacer(),
-          Container(
+          ContainerWidget(
+            background: AppColors.bluePrimary,
             padding: EdgeInsets.symmetric(vertical: 4, horizontal: 10),
-            decoration: BoxDecoration(
-              color: AppColors.bluePrimary,
-              borderRadius: BorderRadius.circular(12),
-            ),
             child: Text(
               'Attending',
               style: context.textStyles.textStyle10.copyWith(
