@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:perfect_wedding_planner/index.dart';
 
 enum ProgressSize { small, medium, large }
 

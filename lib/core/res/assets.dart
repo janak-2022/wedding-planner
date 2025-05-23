@@ -29,6 +29,9 @@ class AppIcons {
   static const icBudgetInactive = 'assets/icons/ic_budget_inactive.svg';
   static const icSupplierActive = 'assets/icons/ic_supplier_active.svg';
   static const icSupplierInactive = 'assets/icons/ic_supplier_inactive.svg';
+  static const iconFemale = 'assets/icons/icon_female.svg';
+  static const iconMale = 'assets/icons/icon_male.svg';
+  static const iconOther = 'assets/icons/icon_other.svg';
 }
 
 class AppImages {

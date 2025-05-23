@@ -25,7 +25,7 @@ Future<T> request<T>(
       message: response.response.statusMessage ?? '',
       statusCode: response.response.statusCode ?? 0,
     );
-  } on DioException catch (e, st) {
+  } on DioException catch (e) {
     // Handle Dio-specific exceptions
     //LoggerHelper.getLogger(WeddingPlannerApp).severe('DioException', e, st);
     throw ApiException.fromDioError(e);
