@@ -45,7 +45,6 @@ abstract class WeddingParams with _$WeddingParams {
     @JsonKey(includeIfNull: false) String? days,
     @JsonKey(includeIfNull: false) String? season,
     @JsonKey(includeIfNull: false) int? budget,
-    @Default(false) bool notification,
   }) = _WeddingParams;
 
   factory WeddingParams.fromJson(Map<String, dynamic> json) =>

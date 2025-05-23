@@ -19,9 +19,15 @@ class OnboardingQuestionSeasonWidget extends StatelessWidget {
     return WeddingQuestionWidget(
       title: context.strings.weddingSeasonTitle,
       description: context.strings.weddingSeasonSubtitle,
-      child: ItemSelectionListWidget(
-        items: seasons,
-        onChanged: (value, index) => cubit.season.text = value,
+      child: ValueListenableBuilder(
+        valueListenable: cubit.season,
+        builder: (context, snapshot, _) {
+          return ItemSelectionListWidget(
+            items: seasons,
+            value: snapshot.text,
+            onChanged: (value, index) => cubit.season.text = value,
+          );
+        }
       ),
     );
   }

@@ -95,9 +95,15 @@ class _OnboardingQuestionYearWidget extends StatelessWidget {
     return WeddingQuestionWidget(
       title: context.strings.weddingYearTitle,
       description: context.strings.weddingYearSubtitle,
-      child: ItemSelectionListWidget(
-        items: years..add(context.strings.other),
-        onChanged: (value, index) => cubit.year.text = value,
+      child: ValueListenableBuilder(
+        valueListenable: cubit.year,
+        builder: (context, snapshot, _) {
+          return ItemSelectionListWidget(
+            value: snapshot.text,
+            items: years..add(context.strings.other),
+            onChanged: (value, index) => cubit.year.text = value,
+          );
+        },
       ),
     );
   }
