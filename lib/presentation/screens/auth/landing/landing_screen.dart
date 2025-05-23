@@ -79,7 +79,6 @@ class _PageBackgroundWidget extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              AppColors.cTextDark.withAlpha(200),
               AppColors.cTextDark.withAlpha(40),
               AppColors.cTextDark.withAlpha(40),
               AppColors.cTextDark.withAlpha(150),
@@ -134,9 +133,23 @@ class _PageSkipButtonWidget extends StatelessWidget {
       builder: (context, snapshot, _) {
         return snapshot == pages.length - 1
             ? SizedBox.shrink()
-            : TextButton(
+            : OutlinedButton(
               onPressed: () => cubit.onSkipIntro(context),
-              style: TextButton.styleFrom(foregroundColor: Colors.white),
+              style: OutlinedButton.styleFrom(
+                backgroundColor: Colors.black.withAlpha(100),
+                foregroundColor: Colors.white,
+                side: BorderSide(color: Colors.white),
+                elevation: 10,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                minimumSize: Size.zero,
+                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 12),
+                textStyle: context.textStyles.textStyle16.copyWith(
+                  fontWeight: FontWeight.w600,
+                  height: 1.5,
+                ),
+              ),
               child: Text(context.strings.skip),
             );
       },

@@ -41,7 +41,7 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
 
   final params = ValueNotifier(WeddingParams());
 
-  final haveWeddingDate = ValueNotifier<bool>(false);
+  final haveWeddingDate = ValueNotifier<bool>(true);
 
   final date = ValueNotifier<DateTime?>(null);
   final year = TextEditingController();
