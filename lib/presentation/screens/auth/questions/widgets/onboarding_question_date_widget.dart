@@ -89,7 +89,7 @@ class _OnboardingQuestionYearWidget extends StatelessWidget {
     final cubit = context.read<OnboardingQuestionsCubit>();
 
     final years = List.generate(5, (index) {
-      return ((DateTime.now().year + 1) - index).toString();
+      return ((DateTime.now().year + 1) + index).toString();
     });
 
     return WeddingQuestionWidget(
