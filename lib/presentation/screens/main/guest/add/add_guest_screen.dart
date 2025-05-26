@@ -544,37 +544,6 @@ class _SegmentedSelector extends StatelessWidget {
   }
 }
 
-class _DropdownTile extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  const _DropdownTile({required this.icon, required this.label});
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 44,
-      decoration: BoxDecoration(
-        color: Color(0xFFF5F5F5),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        children: [
-          SizedBox(width: 12),
-          Icon(icon, color: Colors.grey[700], size: 20),
-          SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              label,
-              style: TextStyle(fontSize: 16, color: Colors.black54),
-            ),
-          ),
-          Icon(Icons.keyboard_arrow_down, color: Colors.grey[700]),
-          SizedBox(width: 12),
-        ],
-      ),
-    );
-  }
-}
-
 class _TagChip extends StatelessWidget {
   final String label;
   final bool isAdd;
@@ -590,7 +559,6 @@ class _TagChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final borderColor = AppColors.cTextBlue;
-    final bgColor = isAdd ? Colors.transparent : AppColors.cToggleBackground;
 
     final chipContent = Row(
       mainAxisSize: MainAxisSize.min,
