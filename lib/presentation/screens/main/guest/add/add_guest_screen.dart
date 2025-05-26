@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:dotted_border/dotted_border.dart';
 
 class AddGuestScreen extends StatefulWidget {
   const AddGuestScreen({super.key});
@@ -90,7 +91,7 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                           showMore
                               ? context.strings.less
                               : context.strings.more,
-                          style: TextStyle(
+                          style: context.textStyles.textStyle16.copyWith(
                             color: AppColors.cTextBlue,
                             fontWeight: FontWeight.w600,
                           ),
@@ -108,8 +109,7 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                     // Age, Gender, Adult/Child/Baby
                     Row(
                       children: [
-                        SizedBox(
-                          width: 200,
+                        Expanded(
                           child: InputTextWidget(
                             controller: TextEditingController(),
                             hintText: context.strings.age,
@@ -137,7 +137,9 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                       value: selectedTable,
                       dropdownItems: tableItems,
                       onChanged: (val) => setState(() => selectedTable = val),
-                      itemBuilder: (item) => Text(item),
+                      itemBuilder:
+                          (item) =>
+                              Text(item, style: context.textStyles.textStyle16),
                     ),
                     SizedBox(height: 8),
                     CustomDropdownButton2<String>(
@@ -145,7 +147,9 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                       value: selectedMenu,
                       dropdownItems: menuItems,
                       onChanged: (val) => setState(() => selectedMenu = val),
-                      itemBuilder: (item) => Text(item),
+                      itemBuilder:
+                          (item) =>
+                              Text(item, style: context.textStyles.textStyle16),
                     ),
                     SizedBox(height: 8),
                     CustomDropdownButton2<String>(
@@ -153,7 +157,9 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                       value: selectedEvent,
                       dropdownItems: eventItems,
                       onChanged: (val) => setState(() => selectedEvent = val),
-                      itemBuilder: (item) => Text(item),
+                      itemBuilder:
+                          (item) =>
+                              Text(item, style: context.textStyles.textStyle16),
                     ),
                     SizedBox(height: 12),
                   ],
@@ -162,10 +168,16 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                     children: [
                       Text(
                         context.strings.tags,
-                        style: TextStyle(fontWeight: FontWeight.w600),
+                        style: context.textStyles.textStyle16.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                       SizedBox(width: 4),
-                      Icon(Icons.info_outline, size: 16, color: Colors.grey),
+                      Icon(
+                        Icons.info_outline,
+                        size: 16,
+                        color: AppColors.cTextBlue,
+                      ),
                     ],
                   ),
                   SizedBox(height: 8),
@@ -199,7 +211,10 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                                 actions: [
                                   TextButton(
                                     onPressed: () => Navigator.pop(context),
-                                    child: Text('Cancel'),
+                                    child: Text(
+                                      'Cancel',
+                                      style: context.textStyles.textStyle16,
+                                    ),
                                   ),
                                   TextButton(
                                     onPressed:
@@ -207,7 +222,10 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                                           context,
                                           _tagController.text.trim(),
                                         ),
-                                    child: Text('Add'),
+                                    child: Text(
+                                      'Add',
+                                      style: context.textStyles.textStyle16,
+                                    ),
                                   ),
                                 ],
                               );
@@ -226,18 +244,9 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                   SizedBox(height: 12),
                   // Add Companion
                   SizedBox(
-                    width: 150,
-                    child: ElevatedButton.icon(
-                      icon: Icon(Icons.add_circle, color: Colors.white),
-                      label: Text(context.strings.addCompanion),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.bluePrimary,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        padding: EdgeInsets.symmetric(vertical: 14),
-                        textStyle: TextStyle(fontWeight: FontWeight.w600),
-                      ),
+                    width: 200,
+                    child: ButtonWidget.elevated(
+                      text: context.strings.addCompanion,
                       onPressed: () {},
                     ),
                   ),
@@ -249,7 +258,9 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                     dropdownItems: relationshipItems,
                     onChanged:
                         (val) => setState(() => selectedRelationship = val),
-                    itemBuilder: (item) => Text(item),
+                    itemBuilder:
+                        (item) =>
+                            Text(item, style: context.textStyles.textStyle16),
                   ),
                   SizedBox(height: 8),
                   InputTextWidget(
@@ -270,7 +281,9 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                     dropdownItems: accommodationItems,
                     onChanged:
                         (val) => setState(() => selectedAccommodation = val),
-                    itemBuilder: (item) => Text(item),
+                    itemBuilder:
+                        (item) =>
+                            Text(item, style: context.textStyles.textStyle16),
                   ),
                   SizedBox(height: 12),
                   // Add New Field (dotted border)
@@ -283,7 +296,7 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                         SizedBox(width: 8),
                         Text(
                           context.strings.addNewField,
-                          style: TextStyle(
+                          style: context.textStyles.textStyle16.copyWith(
                             color: AppColors.cTextBlue,
                             fontWeight: FontWeight.w600,
                           ),
@@ -297,7 +310,9 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                     children: [
                       Text(
                         context.strings.gifts,
-                        style: TextStyle(fontWeight: FontWeight.w600),
+                        style: context.textStyles.textStyle16.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                       Icon(Icons.expand_less, size: 18),
                     ],
@@ -345,30 +360,17 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                     ),
                     label: Text(
                       context.strings.addAttachment,
-                      style: TextStyle(color: AppColors.bluePrimary),
+                      style: context.textStyles.textStyle16.copyWith(
+                        color: AppColors.cTextBlue,
+                      ),
                     ),
                   ),
                   SizedBox(height: 18),
                   // Add Button
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      child: Text(
-                        context.strings.add,
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
-                        ),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.bluePrimary,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        padding: EdgeInsets.symmetric(vertical: 16),
-                      ),
-                      onPressed: () {},
-                    ),
+                  ButtonWidget.elevated(
+                    text: context.strings.add,
+                    onPressed: () {},
+                    autoResize: false,
                   ),
                   SizedBox(height: 16),
                 ],
@@ -397,10 +399,10 @@ class _StatusTabsState extends State<_StatusTabs> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 48,
+      height: 50,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Color(0xFFE6E6E6)),
       ),
       child: Row(
@@ -415,10 +417,10 @@ class _StatusTabsState extends State<_StatusTabs> {
             child: GestureDetector(
               onTap: () => setState(() => selected = index),
               child: Container(
-                margin: EdgeInsets.zero,
+                margin: EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   color: isSelected ? Color(0xFFEAF1FA) : Colors.transparent,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(6),
                 ),
                 alignment: Alignment.center,
                 child: Text(
@@ -452,10 +454,10 @@ class _GenderSelectorState extends State<_GenderSelector> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 48,
+      height: 50,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Color(0xFFE6E6E6)),
       ),
       child: Row(
@@ -473,7 +475,7 @@ class _GenderSelectorState extends State<_GenderSelector> {
                 margin: EdgeInsets.zero,
                 decoration: BoxDecoration(
                   color: isSelected ? Color(0xFFEAF1FA) : Colors.transparent,
-                  borderRadius: BorderRadius.circular(12),
+                  //  borderRadius: BorderRadius.circular(12),
                 ),
                 alignment: Alignment.center,
                 child: Row(
@@ -482,7 +484,7 @@ class _GenderSelectorState extends State<_GenderSelector> {
                   children: [
                     Text(
                       genders[index]['label'] as String,
-                      style: TextStyle(
+                      style: context.textStyles.textStyle16.copyWith(
                         color:
                             isSelected ? AppColors.cTextBlue : Colors.black87,
                         fontWeight: FontWeight.w600,
@@ -518,10 +520,10 @@ class _SegmentedSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 48,
+      height: 50,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Color(0xFFE6E6E6)),
       ),
       child: Row(
@@ -536,7 +538,7 @@ class _SegmentedSelector extends StatelessWidget {
             child: GestureDetector(
               onTap: () => onChanged(index),
               child: Container(
-                margin: EdgeInsets.zero,
+                margin: EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   color: isSelected ? Color(0xFFEAF1FA) : Colors.transparent,
                   borderRadius: BorderRadius.circular(12),
@@ -544,7 +546,7 @@ class _SegmentedSelector extends StatelessWidget {
                 alignment: Alignment.center,
                 child: Text(
                   segments[index],
-                  style: TextStyle(
+                  style: context.textStyles.textStyle16.copyWith(
                     color: isSelected ? AppColors.cTextBlue : Colors.black87,
                     fontWeight: FontWeight.w600,
                   ),
@@ -600,55 +602,68 @@ class _TagChip extends StatelessWidget {
     this.onRemove,
     this.onAdd,
   });
+
   @override
   Widget build(BuildContext context) {
-    final borderColor = AppColors.bluePrimary;
-    final bgColor = isAdd ? Colors.transparent : Color(0xFFF8FAFF);
-    final border =
-        isAdd
-            ? Border.all(color: borderColor, width: 1, style: BorderStyle.solid)
-            : Border.all(color: borderColor, width: 1);
-    return Container(
-      margin: EdgeInsets.symmetric(vertical: 4),
-      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(22),
-        border: border,
-        // Dotted border for Add Tag
-        // For simplicity, use solid border; for true dotted, use a custom painter or package
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            label,
-            style: TextStyle(
+    final borderColor = AppColors.cTextBlue;
+    final bgColor = isAdd ? Colors.transparent : AppColors.cToggleBackground;
+
+    final chipContent = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          label,
+          style: context.textStyles.textStyle16.copyWith(
+            color: AppColors.cTextBlue,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        SizedBox(width: 8),
+        GestureDetector(
+          onTap: isAdd ? onAdd : onRemove,
+          child: Container(
+            width: 22,
+            height: 22,
+            decoration: BoxDecoration(
               color: AppColors.cTextBlue,
-              fontWeight: FontWeight.w600,
-              fontSize: 15,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              isAdd ? Icons.add : Icons.close,
+              color: Colors.white,
+              size: 16,
             ),
           ),
-          SizedBox(width: 8),
-          GestureDetector(
-            onTap: isAdd ? onAdd : onRemove,
-            child: Container(
-              width: 22,
-              height: 22,
-              decoration: BoxDecoration(
-                color: AppColors.bluePrimary,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                isAdd ? Icons.add : Icons.close,
-                color: Colors.white,
-                size: 16,
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
+
+    if (isAdd) {
+      // Dotted border for Add Tag
+      return DottedBorder(
+        color: borderColor,
+        borderType: BorderType.RRect,
+        radius: Radius.circular(22),
+        dashPattern: [4, 3],
+        strokeWidth: 1.5,
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+          color: Colors.transparent,
+          child: chipContent,
+        ),
+      );
+    } else {
+      // Filled for normal tags
+      return Container(
+        margin: EdgeInsets.symmetric(vertical: 4),
+        padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+        decoration: BoxDecoration(
+          color: AppColors.cTextBlue.withAlpha(20),
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: chipContent,
+      );
+    }
   }
 }
 
