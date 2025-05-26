@@ -298,4 +298,6 @@ abstract interface class Translation {
   String get erMarriageDayEmpty;
 
   String get erWeddingBudgetEmpty;
+
+  String get tagName;
 }
