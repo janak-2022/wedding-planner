@@ -4,7 +4,6 @@ import 'package:perfect_wedding_planner/index.dart';
 import 'package:perfect_wedding_planner/presentation/screens/main/guests/add/bloc/add_guest_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-
 final sl = GetIt.instance;
 
 void di() {
@@ -47,6 +46,9 @@ void _diDataSources() {
     )
     ..registerLazySingleton<PasswordDataSource>(
       () => PasswordDataSourceImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<WeddingDataSource>(
+      () => WeddingDataSourceImpl(sl(), sl(), sl()),
     );
 }
 
@@ -58,6 +60,9 @@ void _diRepositories() {
     )
     ..registerLazySingleton<PasswordRepository>(
       () => PasswordRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<WeddingRepository>(
+      () => WeddingRepositoryImpl(sl()),
     );
 }
 
@@ -67,6 +72,7 @@ void _diUseCases() {
     ..registerLazySingleton(() => LoginUC(sl()))
     ..registerLazySingleton(() => SignupUC(sl()))
     ..registerLazySingleton(() => GetProfileUC(sl()))
+    ..registerLazySingleton(() => GetLocalProfileUC(sl()))
     ..registerLazySingleton(() => LogoutUC(sl()))
     ..registerLazySingleton(() => SetLanguageCurrencyUC(sl()))
     ..registerLazySingleton(() => SetIntroductionUseCase(sl()))
@@ -74,7 +80,8 @@ void _diUseCases() {
     ..registerLazySingleton(() => VerifyCodeUC(sl()))
     ..registerLazySingleton(() => ValidateCodeUC(sl()))
     ..registerLazySingleton(() => ForgotPasswordUC(sl()))
-    ..registerLazySingleton(() => ResetPasswordUC(sl()));
+    ..registerLazySingleton(() => ResetPasswordUC(sl()))
+    ..registerLazySingleton(() => CreateWeddingUC(sl()));
 }
 
 void _diPresentations() {
@@ -85,13 +92,13 @@ void _diPresentations() {
     ..registerFactory(() => RegisterCubit())
     ..registerFactory(() => PhoneCubit(sl(), sl(), sl(), sl(), sl()))
     ..registerFactory(() => PasswordCubit(sl()))
-    ..registerFactory(() => QuestionnaireCubit())
+    ..registerFactory(() => OnboardingQuestionsCubit(sl()))
     ..registerFactory(() => HomeCubit())
     ..registerFactory(() => ChecklistCubit())
     ..registerFactory(() => GuestsCubit())
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => SupplierCubit())
-    ..registerLazySingleton(() => ProfileCubit(sl(), sl()));
+    ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
 
   sl
     ..registerLazySingleton(SplashScreen.new)
@@ -102,7 +109,7 @@ void _diPresentations() {
     ..registerLazySingleton(PhoneNumberScreen.new)
     ..registerLazySingleton(PhoneVerifyScreen.new)
     ..registerLazySingleton(ResetPasswordScreen.new)
-    ..registerLazySingleton(QuestionnaireScreen.new)
+    ..registerLazySingleton(OnboardingQuestionsScreen.new)
     ..registerLazySingleton(HomeScreen.new)
     ..registerLazySingleton(ChecklistScreen.new)
     ..registerLazySingleton(GuestsScreen.new)

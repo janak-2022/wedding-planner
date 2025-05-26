@@ -4,7 +4,7 @@ import 'package:perfect_wedding_planner/core/index.dart';
 
 import 'input_text_widget.dart';
 
-class DatePickerWidget extends StatefulWidget {
+class DatePickerWidget extends StatelessWidget {
   const DatePickerWidget({
     super.key,
     this.selected,
@@ -21,34 +21,19 @@ class DatePickerWidget extends StatefulWidget {
   final ValueChanged<DateTime> onDateChange;
 
   @override
-  State<DatePickerWidget> createState() => _DatePickerWidgetState();
-}
-
-class _DatePickerWidgetState extends State<DatePickerWidget> {
-  final controller = TextEditingController();
-
-  @override
-  void didUpdateWidget(covariant DatePickerWidget oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.selected != widget.selected) {
-      controller.text = widget.selected?.todMMMYyyy() ?? '';
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
     return InputTextWidget(
-      controller: controller,
-      hintText: widget.hintText,
+      controller: TextEditingController(text: selected?.todMMMYyyy() ?? ''),
+      hintText: hintText,
       keyboardType: TextInputType.text,
       textInputAction: TextInputAction.done,
-      enabled: widget.enabled,
+      enabled: enabled,
       suffixIcon: Padding(
         padding: EdgeInsets.all(16),
         child: SvgPicture.asset(AppIcons.icCalendar),
       ),
       autoValidateMode: AutovalidateMode.onUserInteraction,
-      validator: widget.validator,
+      validator: validator,
       onTap: () => _showDatePickerDialog(context),
     );
   }
@@ -56,14 +41,13 @@ class _DatePickerWidgetState extends State<DatePickerWidget> {
   Future<void> _showDatePickerDialog(BuildContext context) async {
     final date = await showDatePicker(
       context: context,
-      initialDate: DateTime(2021, 7, 25),
-      firstDate: DateTime(2021),
-      lastDate: DateTime(2022),
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(DateTime.now().year + 20),
     );
 
     if (date != null) {
-      widget.onDateChange(date);
-      controller.text = date.todMMMYyyy();
+      onDateChange(date);
     }
   }
 }

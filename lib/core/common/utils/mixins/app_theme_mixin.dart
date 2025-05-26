@@ -51,13 +51,78 @@ mixin ThemeMixin {
         borderSide: BorderSide(color: AppColors.cDivider, width: 1),
       ),
       contentPadding: EdgeInsets.symmetric(vertical: 14, horizontal: 14),
-      hintStyle: context.textStyles.textStyle15.copyWith(
+      hintStyle: context.textStyles.textStyle16.copyWith(
         fontWeight: FontWeight.w500,
         color: AppColors.cTextLight,
       ),
       errorStyle: context.textStyles.textStyle12.copyWith(
         fontWeight: FontWeight.w500,
         color: Theme.of(context).colorScheme.error,
+      ),
+    );
+  }
+
+  DatePickerThemeData _datePickerThemeData(Color primaryColor) {
+    return DatePickerThemeData(
+      backgroundColor: Colors.white,
+      elevation: 4,
+      headerBackgroundColor: primaryColor,
+      headerForegroundColor: Colors.white,
+      rangePickerBackgroundColor: Colors.grey.shade100,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      dayForegroundColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return Colors.white;
+        } else if (states.contains(WidgetState.disabled)) {
+          return Colors.grey.shade400;
+        }
+        return Colors.black;
+      }),
+      dayBackgroundColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return primaryColor;
+        }
+        return Colors.transparent;
+      }),
+      todayForegroundColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return Colors.white;
+        }
+        return primaryColor;
+      }),
+      todayBackgroundColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return primaryColor;
+        }
+        return Colors.transparent;
+      }),
+      yearForegroundColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return Colors.white;
+        } else if (states.contains(WidgetState.disabled)) {
+          return Colors.grey.shade400;
+        }
+        return Colors.black;
+      }),
+      yearBackgroundColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return primaryColor;
+        }
+        return Colors.transparent;
+      }),
+      yearStyle: const TextStyle(fontSize: 14),
+      dayStyle: const TextStyle(fontSize: 14),
+      weekdayStyle: const TextStyle(
+        fontWeight: FontWeight.w600,
+        color: Colors.grey,
+      ),
+      cancelButtonStyle: TextButton.styleFrom(
+        foregroundColor: primaryColor,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      ),
+      confirmButtonStyle: TextButton.styleFrom(
+        foregroundColor: primaryColor,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
       ),
     );
   }
@@ -98,6 +163,7 @@ mixin ThemeMixin {
         selectionHandleColor: primarySwatch.shade200,
         cursorColor: primaryColor,
       ),
+      datePickerTheme: _datePickerThemeData(primaryColor),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: primaryColor,

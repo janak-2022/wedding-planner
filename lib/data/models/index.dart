@@ -4,3 +4,4 @@ export 'firebase/index.dart';
 export 'generic/index.dart';
 export 'mobile/index.dart';
 export 'user/index.dart';
+export 'wedding/index.dart';

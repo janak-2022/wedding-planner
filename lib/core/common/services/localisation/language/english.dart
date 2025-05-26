@@ -5,6 +5,9 @@ class English implements Translation {
   String get appName => 'Perfect Wedding Planner';
 
   @override
+  String get splashSubtitle => 'We are happy to plan your most exiting day with you';
+
+  @override
   String get yes => 'Yes';
 
   @override
@@ -202,6 +205,13 @@ class English implements Translation {
 
   @override
   String get iDoNotKnowYet => 'I don\'t know yet';
+
+  @override
+  String get weddingDateTitle1 => 'Do you have a wedding date?';
+
+  @override
+  String get weddingDateSubtitle1 =>
+      'Please select your wedding date or simply skip the question';
 
   @override
   String get weddingDateTitle => 'When do you plan on getting married?';
@@ -421,4 +431,37 @@ class English implements Translation {
 
   @override
   String get value => 'Value';
+
+  @override
+  String get summer => 'Summer';
+
+  @override
+  String get winter => 'Winter';
+
+  @override
+  String get autumn => 'Autumn';
+
+  @override
+  String get spring => 'Spring';
+
+  @override
+  String get monToThurs => 'Mon - Thur';
+
+  @override
+  String get friToSun => 'Fri - Sun';
+
+  @override
+  String get erMarriageYearEmpty => 'Please select your Wedding Year';
+
+  @override
+  String get erPartnerTypeEmpty => 'Please select from Groom or Bride';
+
+  @override
+  String get erMarriageSeasonEmpty => 'Please select your Wedding Season';
+
+  @override
+  String get erMarriageDayEmpty => 'Please select your Wedding Day';
+
+  @override
+  String get erWeddingBudgetEmpty => 'Please enter your Wedding Budget';
 }

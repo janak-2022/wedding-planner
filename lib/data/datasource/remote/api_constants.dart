@@ -8,6 +8,7 @@ const _prefixApiApp = 'api/app';
 
 const _prefixAppAuth = '$_prefixApiApp/auth';
 const _prefixUser = '$_prefixApiApp/user';
+const _prefixWedding = '$_prefixApiApp/wedding';
 
 const _prefixUserProfile = '$_prefixUser/profile';
 
@@ -20,3 +21,4 @@ const epResendCode = '$_prefixAppAuth/verify-user/resend';
 const epValidateCode = '$_prefixAppAuth/validate-otp';
 const epForgotPassword = '$_prefixAppAuth/forgot-password';
 const epResetPassword = '$_prefixAppAuth/reset-password';
+const epWeddingCreate = '$_prefixWedding/create';

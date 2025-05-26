@@ -8,6 +8,8 @@ abstract interface class ProfileDataSource {
   Future<bool> logout();
 
   Future<UserProfile> getProfile();
+
+  Future<UserProfile> getLocalProfile();
 }
 
 class ProfileDataSourceImpl implements ProfileDataSource {
@@ -20,6 +22,21 @@ class ProfileDataSourceImpl implements ProfileDataSource {
   final NetworkInfo _networkInfo;
   final PreferenceManager _preference;
   final RetrofitService _retrofitService;
+
+  @override
+  Future<UserProfile> getLocalProfile() async {
+    try {
+      final data = await _preference.getUserProfile();
+
+      if (data != null) {
+        return data;
+      }
+
+      throw CacheException(message: '');
+    } on CacheException {
+      rethrow;
+    }
+  }
 
   @override
   Future<UserProfile> getProfile() async {

@@ -64,8 +64,8 @@ class Routes {
               loading: () => null,
               success: (data) {
                 if (_isInitialRoute(state.matchedLocation)) {
-                  if (data.weddingCreated && data.weddings.isEmpty) {
-                    return QuestionnaireRoute().location;
+                  if (!data.weddingCreated && data.weddings.isEmpty) {
+                    return OnboardingQuestionsRoute().location;
                   }
                   return const HomeRoute().location;
                 }

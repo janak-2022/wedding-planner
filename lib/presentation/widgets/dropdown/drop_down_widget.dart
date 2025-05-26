@@ -4,7 +4,7 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class CustomDropdownButton2<T> extends StatefulWidget {
+class CustomDropdownButton2<T> extends StatelessWidget {
   const CustomDropdownButton2({
     super.key,
     required this.hint,
@@ -12,6 +12,7 @@ class CustomDropdownButton2<T> extends StatefulWidget {
     required this.dropdownItems,
     required this.onChanged,
     required this.itemBuilder,
+    this.hintIcon,
     this.selectedItemBuilder,
     this.buttonHeight,
     this.buttonWidth,
@@ -21,6 +22,7 @@ class CustomDropdownButton2<T> extends StatefulWidget {
   });
 
   final String hint;
+  final Widget? hintIcon;
   final T? value;
   final List<T> dropdownItems;
   final ValueChanged<T?>? onChanged;
@@ -32,17 +34,11 @@ class CustomDropdownButton2<T> extends StatefulWidget {
   final FormFieldValidator<T>? validator;
 
   @override
-  State<CustomDropdownButton2<T>> createState() =>
-      _CustomDropdownButton2State<T>();
-}
-
-class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
-  @override
   Widget build(BuildContext context) {
     return FormField(
-      validator: widget.validator,
+      validator: validator,
       autovalidateMode: AutovalidateMode.onUserInteraction,
-      initialValue: widget.value,
+      initialValue: value,
       builder: (FormFieldState<T> field) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -50,19 +46,30 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
             DropdownButtonHideUnderline(
               child: DropdownButton2<T>(
                 isExpanded: true,
-                hint: Text(
-                  widget.hint,
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1,
-                  style: context.textStyles.textStyle15.copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.cTextLight,
-                  ),
+                hint: Row(
+                  children: [
+                    ...hintIcon != null
+                        ? [
+                          hintIcon ?? const SizedBox.shrink(),
+                          const SizedBox(width: 10),
+                        ]
+                        : [],
+                    Text(
+                      hint,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      style: context.textStyles.textStyle16.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.cTextLight,
+                        height: 1,
+                      ),
+                    ),
+                  ],
                 ),
                 value: field.value,
-                items: List.generate(widget.dropdownItems.length, (index) {
+                items: List.generate(dropdownItems.length, (index) {
                   return DropdownMenuItem<T>(
-                    value: widget.dropdownItems[index],
+                    value: dropdownItems[index],
                     child: Container(
                       padding: EdgeInsets.symmetric(
                         vertical: 8,
@@ -71,31 +78,29 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
                       margin: EdgeInsets.symmetric(horizontal: 10),
                       decoration: BoxDecoration(
                         color:
-                            widget.dropdownItems[index] == field.value
+                            dropdownItems[index] == field.value
                                 ? AppColors.bluePrimary.withAlpha(25)
                                 : Colors.transparent,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: widget.itemBuilder(widget.dropdownItems[index]),
+                      child: itemBuilder(dropdownItems[index]),
                     ),
                   );
                 }),
                 onChanged: (T? newValue) {
                   field.didChange(newValue);
-                  widget.onChanged?.call(newValue);
+                  onChanged?.call(newValue);
                 },
                 selectedItemBuilder:
-                    widget.selectedItemBuilder ??
-                    (item) => List.generate(widget.dropdownItems.length, (
-                      index,
-                    ) {
+                    selectedItemBuilder ??
+                    (item) => List.generate(dropdownItems.length, (index) {
                       return DropdownMenuItem<T>(
-                        value: widget.dropdownItems[index],
-                        child: widget.itemBuilder(widget.dropdownItems[index]),
+                        value: dropdownItems[index],
+                        child: itemBuilder(dropdownItems[index]),
                       );
                     }),
                 buttonStyleData: ButtonStyleData(
-                  padding: EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+                  padding: EdgeInsets.symmetric(vertical: 1, horizontal: 16),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: AppColors.cDivider, width: 1),

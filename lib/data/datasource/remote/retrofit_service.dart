@@ -42,4 +42,9 @@ abstract class RetrofitService {
   Future<HttpResponse<BaseResponse>> resetPassword(
     @Body() VerificationParams params,
   );
+
+  @POST(epWeddingCreate)
+  Future<HttpResponse<BaseResponse>> createWedding(
+    @Body() WeddingParams params,
+  );
 }

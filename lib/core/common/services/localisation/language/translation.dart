@@ -1,6 +1,8 @@
 abstract interface class Translation {
   String get appName;
 
+  String get splashSubtitle;
+
   String get yes;
 
   String get no;
@@ -126,6 +128,10 @@ abstract interface class Translation {
   String get next;
 
   String get iDoNotKnowYet;
+
+  String get weddingDateTitle1;
+
+  String get weddingDateSubtitle1;
 
   String get weddingDateTitle;
 
@@ -270,4 +276,26 @@ abstract interface class Translation {
 
 
 
+
+  String get summer;
+
+  String get winter;
+
+  String get autumn;
+
+  String get spring;
+
+  String get monToThurs;
+
+  String get friToSun;
+
+  String get erMarriageYearEmpty;
+
+  String get erPartnerTypeEmpty;
+
+  String get erMarriageSeasonEmpty;
+
+  String get erMarriageDayEmpty;
+
+  String get erWeddingBudgetEmpty;
 }
