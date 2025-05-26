@@ -33,6 +33,8 @@ class Routes {
         '${RoutesNames.root}${RoutesNames.profile}',
       ];
 
+ /*     return SplashRoute().location;*/
+
       return aCubit.state.maybeWhen(
         unauthenticated: (initial) {
           if (initial != null) {
@@ -63,6 +65,7 @@ class Routes {
               },
               loading: () => null,
               success: (data) {
+                logger.fine(data);
                 if (_isInitialRoute(state.matchedLocation)) {
                   if (!data.weddingCreated && data.weddings.isEmpty) {
                     return OnboardingQuestionsRoute().location;
@@ -94,6 +97,7 @@ class Routes {
       const LoginRoute().location,
       const SplashRoute().location,
       const PhoneVerifyRoute().location,
+      const OnboardingQuestionsRoute().location,
     }.contains(location);
   }
 }

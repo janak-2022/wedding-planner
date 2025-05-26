@@ -177,12 +177,10 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
     //Need to show notification popup then proceed with api call.
     emit(OnboardingQuestionsState.loading());
     (await _createWeddingUC(params.value)).fold(
-      (failure) {
-        emit(OnboardingQuestionsState.failed());
-      },
+      (failure) => emit(OnboardingQuestionsState.failed()),
       (response) {
         emit(OnboardingQuestionsState.success());
-        context.read<AuthCubit>().init();
+        context.read<ProfileCubit>().initProfile();
       },
     );
   }
