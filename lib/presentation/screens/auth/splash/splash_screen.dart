@@ -5,6 +5,7 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScaffoldWidget(
+      safeArea: false,
       backgroundColor: AppColors.greenPrimary,
       body: _SplashScreenContent(),
     );
@@ -19,14 +20,16 @@ class _SplashScreenContent extends StatefulWidget {
 class _SplashScreenContentState extends State<_SplashScreenContent> {
   @override
   Widget build(BuildContext context) {
-    return ScaffoldWidget(
-      backgroundColor: Theme.of(context).primaryColor,
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+    final height = (MediaQuery.sizeOf(context).height + 170) / 2;
+
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Center(child: Image.asset(AppIcons.icAppLogo, width: 170, height: 170)),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Image.asset(AppIcons.icAppLogo, width: 170, height: 170),
-            const SizedBox(height: 10),
+            SizedBox(height: height + 10),
             Text(
               context.strings.appName,
               style: context.textStyles.textStyle18.copyWith(
@@ -47,7 +50,8 @@ class _SplashScreenContentState extends State<_SplashScreenContent> {
             ),
           ],
         ),
-      ),
+        /**/
+      ],
     );
   }
 }
