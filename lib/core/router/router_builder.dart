@@ -24,6 +24,7 @@ class RoutesNames {
   static const String home = 'home';
   static const String checklist = 'checklist';
   static const String guests = 'guests';
+  static const String addGuest = "addGuest";
   static const String budget = 'budget';
   static const String supplier = 'supplier';
 }
@@ -168,6 +169,22 @@ class QuestionnaireRoute extends GoRouteData {
     return BlocProvider(
       create: (context) => sl<QuestionnaireCubit>(),
       child: sl<QuestionnaireScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<AddGuestRoutes>(
+  name: RoutesNames.addGuest,
+  path: '${RoutesNames.root}${RoutesNames.addGuest}',
+)
+class AddGuestRoutes extends GoRouteData {
+  const AddGuestRoutes();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<AddGuestCubit>(),
+      child: sl<AddGuestScreen>(),
     );
   }
 }

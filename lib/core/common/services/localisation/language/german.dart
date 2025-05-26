@@ -368,4 +368,58 @@ class German implements Translation {
 
   @override
   String get nonVeg => 'Non - Veg';
+
+  @override
+  String get accommodation => "Accommodation";
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get addAttachment => 'Add Attachment';
+
+  @override
+  String get addCompanion => 'Add Companion';
+
+  @override
+  String get addNewField => 'Add New Field';
+
+  @override
+  String get addTag => 'Add Tag';
+
+  @override
+  String get additionalEvent => 'Additional Event';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get age => "Age";
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get firstName => 'FirstName';
+
+  @override
+  String get gifts => 'Gifts';
+
+  @override
+  String get lastName => 'Last Name';
+
+  @override
+  String get less => 'Less';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get notes => 'Notes';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get value => 'Value';
 }

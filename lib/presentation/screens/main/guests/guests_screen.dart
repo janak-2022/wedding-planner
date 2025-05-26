@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestsScreen extends StatefulWidget {
@@ -30,7 +31,9 @@ class _GuestListScreenState extends State<GuestsScreen>
     return ScaffoldWidget(
       appBar: AppBarWidget(title: context.strings.guestList),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          AddGuestRoutes().push<bool>(context);
+        },
         child: const Icon(Icons.add),
       ),
       body: Column(

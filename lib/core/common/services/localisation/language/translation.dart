@@ -230,4 +230,44 @@ abstract interface class Translation {
   String get veg;
 
   String get nonVeg;
+
+  String get firstName;
+
+  String get lastName;
+
+  String get less;
+
+  String get more;
+
+  String get age;
+
+  String get additionalEvent;
+
+  String get tags;
+
+  String get addTag;
+
+  String get addCompanion;
+
+  String get address;
+
+  String get notes;
+
+  String get accommodation;
+
+  String get addNewField;
+
+  String get gifts;
+
+  String get description;
+
+  String get value;
+
+  String get addAttachment;
+
+  String get add;
+
+
+
+
 }
