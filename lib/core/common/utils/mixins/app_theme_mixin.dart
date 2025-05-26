@@ -177,7 +177,7 @@ mixin ThemeMixin {
           ),
           alignment: Alignment.center,
           elevation: 0,
-          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 30),
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 24),
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:perfect_wedding_planner/index.dart';
 
 enum ButtonType { elevated, outline }
 
@@ -11,6 +12,7 @@ class ButtonWidget extends StatelessWidget {
     VoidCallback? onPressed,
     ButtonState state = ButtonState.enable,
     bool autoResize = true,
+    Widget? prefixIcon,
   }) => ButtonWidget(
     key: key,
     text: text,
@@ -18,6 +20,7 @@ class ButtonWidget extends StatelessWidget {
     state: state,
     autoResize: autoResize,
     type: ButtonType.elevated,
+    prefixIcon: prefixIcon,
   );
 
   factory ButtonWidget.outline({
@@ -26,6 +29,7 @@ class ButtonWidget extends StatelessWidget {
     VoidCallback? onPressed,
     ButtonState state = ButtonState.enable,
     bool autoResize = true,
+    Widget? prefixIcon,
   }) => ButtonWidget(
     key: key,
     text: text,
@@ -33,6 +37,7 @@ class ButtonWidget extends StatelessWidget {
     state: state,
     autoResize: autoResize,
     type: ButtonType.outline,
+    prefixIcon: prefixIcon,
   );
 
   const ButtonWidget({
@@ -42,6 +47,7 @@ class ButtonWidget extends StatelessWidget {
     this.state = ButtonState.enable,
     this.autoResize = true,
     this.type = ButtonType.elevated,
+    this.prefixIcon,
   });
 
   final String text;
@@ -49,16 +55,80 @@ class ButtonWidget extends StatelessWidget {
   final ButtonState state;
   final bool autoResize;
   final ButtonType type;
+  final Widget? prefixIcon;
 
   @override
   Widget build(BuildContext context) {
     final onPressedButton = state == ButtonState.enable ? onPressed : null;
 
-    final child = Row(
+    return SizedBox(
+      width: autoResize ? null : double.infinity,
+      height: 50,
+      child:
+          type == ButtonType.elevated
+              ? ElevatedButton(
+                onPressed: onPressedButton,
+                child: _ButtonContentWidget(
+                  text: text,
+                  state: state,
+                  prefixIcon: prefixIcon,
+                ),
+              )
+              : OutlinedButton(
+                onPressed: onPressedButton,
+                child: _ButtonContentWidget(
+                  text: text,
+                  state: state,
+                  prefixIcon: prefixIcon,
+                ),
+              ),
+    );
+  }
+}
+
+class _ButtonContentWidget extends StatelessWidget {
+  const _ButtonContentWidget({
+    required this.text,
+    required this.state,
+    this.prefixIcon,
+  });
+
+  final String text;
+  final Widget? prefixIcon;
+  final ButtonState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        if (state == ButtonState.loading) ...[
+        _ButtonLoadingWidget(state: state),
+        ...(prefixIcon != null).when(
+          () => [
+            SizedBox(height: 26, width: 26, child: prefixIcon!),
+            const SizedBox(width: 16),
+          ],
+          () => [],
+        ),
+        _ButtonNameWidget(text: text),
+      ],
+    );
+  }
+}
+
+class _ButtonLoadingWidget extends StatelessWidget {
+  const _ButtonLoadingWidget({required this.state});
+
+  final ButtonState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return (state == ButtonState.loading).when(
+      () => Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
           const SizedBox(
             height: 20,
             width: 20,
@@ -68,27 +138,24 @@ class ButtonWidget extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 16),
-          Text(
-            text,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white, fontSize: 16),
-          ),
-        ] else ...[
-          Text(
-            text,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: Colors.white, fontSize: 16),
-          ),
         ],
-      ],
+      ),
+      () => SizedBox.shrink(),
     );
+  }
+}
 
-    return SizedBox(
-      width: autoResize ? null : double.infinity,
-      child:
-          type == ButtonType.elevated
-              ? ElevatedButton(onPressed: onPressedButton, child: child)
-              : OutlinedButton(onPressed: onPressedButton, child: child),
+class _ButtonNameWidget extends StatelessWidget {
+  const _ButtonNameWidget({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      textAlign: TextAlign.center,
+      style: const TextStyle(color: Colors.white, fontSize: 16),
     );
   }
 }
