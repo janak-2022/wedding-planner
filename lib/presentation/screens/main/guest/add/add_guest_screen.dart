@@ -205,14 +205,14 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                                   controller: _tagController,
                                   autofocus: true,
                                   decoration: InputDecoration(
-                                    hintText: 'Tag name',
+                                    hintText: context.strings.tagName,
                                   ),
                                 ),
                                 actions: [
                                   TextButton(
                                     onPressed: () => Navigator.pop(context),
                                     child: Text(
-                                      'Cancel',
+                                      context.strings.cancel,
                                       style: context.textStyles.textStyle16,
                                     ),
                                   ),
@@ -223,7 +223,7 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                                           _tagController.text.trim(),
                                         ),
                                     child: Text(
-                                      'Add',
+                                      context.strings.add,
                                       style: context.textStyles.textStyle16,
                                     ),
                                   ),
@@ -244,8 +244,9 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                   SizedBox(height: 12),
                   // Add Companion
                   SizedBox(
-                    width: 200,
+                    width: 210,
                     child: ButtonWidget.elevated(
+                      prefixIcon: Icon(Icons.add_circle_outline_rounded,size: 25,),
                       text: context.strings.addCompanion,
                       onPressed: () {},
                     ),
@@ -340,24 +341,7 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                   SizedBox(height: 10),
                   TextButton.icon(
                     onPressed: () {},
-                    icon: Container(
-                      width: 28,
-                      height: 28,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: AppColors.bluePrimary,
-                          width: 2,
-                        ),
-                      ),
-                      child: Center(
-                        child: Icon(
-                          Icons.add,
-                          color: AppColors.bluePrimary,
-                          size: 18,
-                        ),
-                      ),
-                    ),
+                    icon: Icon(Icons.add_circle_outline, size: 25),
                     label: Text(
                       context.strings.addAttachment,
                       style: context.textStyles.textStyle16.copyWith(
@@ -647,7 +631,7 @@ class _TagChip extends StatelessWidget {
         dashPattern: [4, 3],
         strokeWidth: 1.5,
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           color: Colors.transparent,
           child: chipContent,
         ),

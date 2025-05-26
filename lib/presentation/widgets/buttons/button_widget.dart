@@ -107,8 +107,8 @@ class _ButtonContentWidget extends StatelessWidget {
         _ButtonLoadingWidget(state: state),
         ...(prefixIcon != null).when(
           () => [
-            SizedBox(height: 26, width: 26, child: prefixIcon!),
-            const SizedBox(width: 16),
+            SizedBox(child: prefixIcon!),
+            const SizedBox(width: 8),
           ],
           () => [],
         ),

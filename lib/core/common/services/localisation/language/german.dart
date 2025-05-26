@@ -466,4 +466,7 @@ class German implements Translation {
 
   @override
   String get erWeddingBudgetEmpty => 'Please enter your Wedding Budget';
+
+  @override
+  String get tagName => 'Tag name';
 }
