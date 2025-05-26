@@ -41,8 +41,6 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
 
   final params = ValueNotifier(WeddingParams());
 
-  final haveWeddingDate = ValueNotifier<bool>(true);
-
   final date = ValueNotifier<DateTime?>(null);
   final year = TextEditingController();
   final season = TextEditingController();
@@ -62,85 +60,17 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
     }
   }
 
-  void onNextPressed(BuildContext context) {
-    if (formKey.currentState?.validate() ?? false) {
-      final page = controller.page?.round() ?? 0;
-      if (page == 1) {
-        if (haveWeddingDate.value) {
-          params.value = params.value.copyWith(
-            weddingDate: date.value,
-            marriageYear: null,
-          );
-        } else {
-          if (year.text.isEmpty) {
-            context.strings.erMarriageYearEmpty.showSnackBar();
-            return;
-          }
-          params.value = params.value.copyWith(
-            marriageYear: int.tryParse(year.text),
-            weddingDate: null,
-          );
-        }
-      } else if (page == 2) {
-        if (partnerType1.value == null || partnerType2.value == null) {
-          context.strings.erPartnerTypeEmpty.showSnackBar();
-          return;
-        }
-
-        params.value = params.value.copyWith(
-          partner1: partnerType1.value?.label.toLowerCase(),
-          partner2: partnerType2.value?.label.toLowerCase(),
-          partner1Name: partnerName1.text,
-          partner2Name: partnerName2.text,
-        );
-      } else if (page == 3) {
-        if (season.text.isEmpty) {
-          context.strings.erMarriageSeasonEmpty.showSnackBar();
-          return;
-        }
-        params.value = params.value.copyWith(season: season.text.toLowerCase());
-      } else if (page == 4) {
-        if (day.text.isEmpty) {
-          context.strings.erMarriageDayEmpty.showSnackBar();
-          return;
-        }
-
-        if (context.strings.monToThurs == day.text) {
-          params.value = params.value.copyWith(days: 'mon-thurs');
-        } else {
-          params.value = params.value.copyWith(days: 'fri-sun');
-        }
-      } else if (page == 5) {
-        if (budget.text.isEmpty) {
-          context.strings.erWeddingBudgetEmpty.showSnackBar();
-          return;
-        }
-        params.value = params.value.copyWith(budget: int.tryParse(budget.text));
-      }
-
-      if (page < 5) {
-        controller.nextPage(
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeInOut,
-        );
-      } else {
-        _onSubmitOnboardingQuestions(context);
-      }
-    }
-  }
-
   void onSkipPressed(BuildContext context) {
     final page = controller.page?.round() ?? 0;
+
     if (page == 0) {
-      haveWeddingDate.value = false;
-    } else if (page == 1) {
-      date.value = null;
-      year.text = '';
-      params.value = params.value.copyWith(
-        weddingDate: null,
-        marriageYear: null,
-      );
-    } else if (page == 2) {
+      params.value = WeddingParams();
+    } else if (page == 1 && date.value == null) {
+      params.value = WeddingParams();
+    } else if (page == 2 && date.value == null) {
+      season.text = '';
+      params.value = params.value.copyWith(season: null);
+    } else if ((page == 1 && date.value != null) || page == 4) {
       partnerType1.value = null;
       partnerType2.value = null;
       partnerName1.text = '';
@@ -152,18 +82,71 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
         partner1Name: null,
         partner2Name: null,
       );
-    } else if (page == 3) {
-      season.text = '';
-      params.value = params.value.copyWith(season: null);
-    } else if (page == 4) {
-      day.text = '';
-      params.value = params.value.copyWith(days: null);
-    } else if (page == 5) {
+    } else if ((page == 2 && date.value != null) || page == 5) {
       budget.text = '';
       params.value = params.value.copyWith(budget: null);
+    } else if (page == 3) {
+      day.text = '';
+      params.value = params.value.copyWith(days: null);
     }
 
-    if (page < 5) {
+    if (page < (date.value != null ? 2 : 5)) {
+      controller.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    } else {
+      _onSubmitOnboardingQuestions(context);
+    }
+  }
+
+  void onNextPressed(BuildContext context) {
+    final page = controller.page?.round() ?? 0;
+
+    if (page == 0) {
+      params.value = WeddingParams(weddingDate: date.value);
+    } else if (page == 1 && date.value == null) {
+      if (year.text.isEmpty) {
+        context.strings.erMarriageYearEmpty.showSnackBar();
+        return;
+      }
+      params.value = WeddingParams(marriageYear: int.tryParse(year.text));
+    } else if (page == 2 && date.value == null) {
+      if (season.text.isEmpty) {
+        context.strings.erMarriageSeasonEmpty.showSnackBar();
+        return;
+      }
+      params.value = params.value.copyWith(season: season.text.toLowerCase());
+    } else if ((page == 1 && date.value != null) || page == 4) {
+      if (partnerType1.value == null || partnerType2.value == null) {
+        context.strings.erPartnerTypeEmpty.showSnackBar();
+        return;
+      }
+      params.value = params.value.copyWith(
+        partner1: partnerType1.value?.label.toLowerCase(),
+        partner2: partnerType2.value?.label.toLowerCase(),
+        partner1Name: partnerName1.text,
+        partner2Name: partnerName2.text,
+      );
+    } else if ((page == 2 && date.value != null) || page == 5) {
+      if (budget.text.isEmpty) {
+        context.strings.erWeddingBudgetEmpty.showSnackBar();
+        return;
+      }
+      params.value = params.value.copyWith(budget: int.tryParse(budget.text));
+    } else if (page == 3) {
+      if (day.text.isEmpty) {
+        context.strings.erMarriageDayEmpty.showSnackBar();
+        return;
+      }
+      if (context.strings.monToThurs == day.text) {
+        params.value = params.value.copyWith(days: 'mon-thurs');
+      } else {
+        params.value = params.value.copyWith(days: 'fri-sun');
+      }
+    }
+
+    if (page < (date.value != null ? 2 : 5)) {
       controller.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,

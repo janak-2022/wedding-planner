@@ -9,6 +9,7 @@ class OnboardingQuestionsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        centerTitle: true,
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios_new_rounded),
           onPressed: () => cubit.onBackPressed(),
@@ -17,17 +18,26 @@ class OnboardingQuestionsScreen extends StatelessWidget {
       bottomNavigationBar: QuestionsBottomButtonWidget(),
       body: Form(
         key: cubit.formKey,
-        child: PageView(
-          controller: cubit.controller,
-          physics: const NeverScrollableScrollPhysics(),
-          children: [
-            OnboardingQuestionDateTypeWidget(),
-            OnboardingQuestionDateWidget(),
-            OnboardingQuestionPartnerWidget(),
-            OnboardingQuestionSeasonWidget(),
-            OnboardingQuestionDayWidget(),
-            OnboardingQuestionBudgetWidget(),
-          ],
+        child: ValueListenableBuilder(
+          valueListenable: cubit.date,
+          builder: (context, snapshot, _) {
+            return PageView(
+              controller: cubit.controller,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                OnboardingQuestionDateWidget(),
+                ...snapshot == null
+                    ? [
+                      OnboardingQuestionYearWidget(),
+                      OnboardingQuestionSeasonWidget(),
+                      OnboardingQuestionDayWidget(),
+                    ]
+                    : [],
+                OnboardingQuestionPartnerWidget(),
+                OnboardingQuestionBudgetWidget(),
+              ],
+            );
+          },
         ),
       ),
     );

@@ -240,6 +240,9 @@ class English implements Translation {
   String get enterGroomName => 'Enter Groom Name';
 
   @override
+  String get enterBrideName => 'Enter Bride Name';
+
+  @override
   String get enterName => 'Enter Name';
 
   @override

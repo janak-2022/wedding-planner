@@ -22,7 +22,11 @@ class QuestionsBottomButtonWidget extends StatelessWidget {
               SizedBox(height: 16),
               ButtonWidget(
                 text: context.strings.next,
-                onPressed: () => cubit.onNextPressed(context),
+                onPressed: () {
+                  if (cubit.formKey.currentState?.validate() ?? false) {
+                    cubit.onNextPressed(context);
+                  }
+                },
                 state: state.maybeWhen(
                   loading: () => ButtonState.loading,
                   orElse: () => ButtonState.enable,

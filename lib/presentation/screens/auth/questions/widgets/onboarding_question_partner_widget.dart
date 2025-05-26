@@ -16,70 +16,80 @@ class OnboardingQuestionPartnerWidget extends StatelessWidget {
       description: context.strings.aboutSoulMateSubtitle,
       child: Column(
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                flex: 3,
-                child: ValueListenableBuilder(
-                  valueListenable: cubit.partnerType1,
-                  builder: (context, snapshot, _) {
-                    return _PartnerTypeSelectionWidget(
+          ValueListenableBuilder(
+            valueListenable: cubit.partnerType1,
+            builder: (context, snapshot, _) {
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: _PartnerTypeSelectionWidget(
                       value: snapshot,
                       onChanged: (value) => cubit.partnerType1.value = value,
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                flex: 4,
-                child: InputTextWidget(
-                  controller: cubit.partnerName1,
-                  hintText: context.strings.enterName,
-                  autoValidateMode: AutovalidateMode.onUserInteraction,
-                  validator: (value) {
-                    return context.validator.validateEmptyField(
-                      value,
-                      context.strings.erNameEmpty,
-                    );
-                  },
-                ),
-              ),
-            ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    flex: 4,
+                    child: InputTextWidget(
+                      controller: cubit.partnerName1,
+                      hintText:
+                          snapshot?.label == context.strings.groom
+                              ? context.strings.enterGroomName
+                              : snapshot?.label == context.strings.bride
+                              ? context.strings.enterBrideName
+                              : context.strings.enterName,
+                      autoValidateMode: AutovalidateMode.onUserInteraction,
+                      validator: (value) {
+                        return context.validator.validateEmptyField(
+                          value,
+                          context.strings.erNameEmpty,
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 10),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                flex: 3,
-                child: ValueListenableBuilder(
-                  valueListenable: cubit.partnerType2,
-                  builder: (context, snapshot, _) {
-                    return _PartnerTypeSelectionWidget(
+          ValueListenableBuilder(
+            valueListenable: cubit.partnerType2,
+            builder: (context, snapshot, _) {
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: _PartnerTypeSelectionWidget(
                       value: snapshot,
                       onChanged: (value) => cubit.partnerType2.value = value,
-                    );
-                  },
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                flex: 4,
-                child: InputTextWidget(
-                  controller: cubit.partnerName2,
-                  hintText: context.strings.enterName,
-                  autoValidateMode: AutovalidateMode.onUserInteraction,
-                  validator: (value) {
-                    return context.validator.validateEmptyField(
-                      value,
-                      context.strings.erNameEmpty,
-                    );
-                  },
-                ),
-              ),
-            ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    flex: 4,
+                    child: InputTextWidget(
+                      controller: cubit.partnerName2,
+                      hintText:
+                          snapshot?.label == context.strings.groom
+                              ? context.strings.enterGroomName
+                              : snapshot?.label == context.strings.bride
+                              ? context.strings.enterBrideName
+                              : context.strings.enterName,
+                      autoValidateMode: AutovalidateMode.onUserInteraction,
+                      validator: (value) {
+                        return context.validator.validateEmptyField(
+                          value,
+                          context.strings.erNameEmpty,
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ],
       ),

@@ -149,6 +149,8 @@ abstract interface class Translation {
 
   String get enterGroomName;
 
+  String get enterBrideName;
+
   String get enterName;
 
   String get bride;

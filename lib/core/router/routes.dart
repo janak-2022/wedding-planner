@@ -67,10 +67,11 @@ class Routes {
               success: (data) {
                 logger.fine(data);
                 if (_isInitialRoute(state.matchedLocation)) {
-                  if (!data.weddingCreated && data.weddings.isEmpty) {
+                  /*if (!data.weddingCreated && data.weddings.isEmpty) {
                     return OnboardingQuestionsRoute().location;
-                  }
-                  return const HomeRoute().location;
+                  }*/
+                  return OnboardingQuestionsRoute().location;
+                 // return const HomeRoute().location;
                 }
 
                 return null;
