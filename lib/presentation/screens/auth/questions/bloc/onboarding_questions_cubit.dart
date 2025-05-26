@@ -4,7 +4,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'onboarding_questions_cubit.freezed.dart';
-
 part 'onboarding_questions_state.dart';
 
 class RoleItem {
@@ -51,12 +50,14 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
   final partnerType1 = ValueNotifier<RoleItem?>(null);
   final partnerType2 = ValueNotifier<RoleItem?>(null);
 
-  void onBackPressed() {
+  void onBackPressed(BuildContext context) {
     if ((controller.page?.round() ?? 0) > 0) {
       controller.previousPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
+    } else {
+      /*context.read<ProfileCubit>().initProfile();*/
     }
   }
 
