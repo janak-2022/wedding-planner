@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -25,9 +27,11 @@ class LandingCubit extends Cubit<LandingState> {
 
   final SetIntroductionUseCase _setIntroductionUseCase;
 
-  final pageController = PageController();
+  final pageController = PageController(initialPage: 0);
   final pages = ValueNotifier<List<PageData>>([]);
   final currentPage = ValueNotifier<int>(0);
+
+  Timer? _autoScrollTimer;
 
   void init(BuildContext context) {
     pages.value = [
@@ -57,6 +61,22 @@ class LandingCubit extends Cubit<LandingState> {
         imagePath: AppImages.imgIntro5,
       ),
     ];
+
+    _startAutoScroll(context);
+  }
+
+  void _startAutoScroll(BuildContext context) {
+    _autoScrollTimer = Timer.periodic(const Duration(seconds: 4), (timer) {
+      if (currentPage.value < pages.value.length - 1) {
+        pageController.nextPage(
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeInOut,
+        );
+        currentPage.value++;
+      } else {
+        timer.cancel();
+      }
+    });
   }
 
   void onNextPage(BuildContext context) {
@@ -83,6 +103,7 @@ class LandingCubit extends Cubit<LandingState> {
 
   @override
   Future<void> close() {
+    _autoScrollTimer?.cancel();
     pages.dispose();
     currentPage.dispose();
     pageController.dispose();
