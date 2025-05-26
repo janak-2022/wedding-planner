@@ -5,7 +5,8 @@ class English implements Translation {
   String get appName => 'Perfect Wedding Planner';
 
   @override
-  String get splashSubtitle => 'We are happy to plan your most exiting day with you';
+  String get splashSubtitle =>
+      'We are happy to plan your most exiting day with you';
 
   @override
   String get yes => 'Yes';
@@ -470,4 +471,13 @@ class English implements Translation {
 
   @override
   String get tagName => 'Tag name';
+
+  @override
+  String get groomFamily => 'Groom Family';
+
+  @override
+  String get brideFamily => 'Bride Family';
+
+  @override
+  String get others => 'Others';
 }

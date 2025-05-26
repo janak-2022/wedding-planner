@@ -472,4 +472,13 @@ class German implements Translation {
 
   @override
   String get tagName => 'Tag name';
+
+  @override
+  String get groomFamily => 'Groom Family';
+
+  @override
+  String get brideFamily => 'Bride Family';
+
+  @override
+  String get others => 'Others';
 }

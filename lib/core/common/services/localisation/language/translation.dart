@@ -275,10 +275,6 @@ abstract interface class Translation {
 
   String get add;
 
-
-
-
-
   String get summer;
 
   String get winter;
@@ -302,4 +298,10 @@ abstract interface class Translation {
   String get erWeddingBudgetEmpty;
 
   String get tagName;
+
+  String get groomFamily;
+
+  String get brideFamily;
+
+  String get others;
 }
