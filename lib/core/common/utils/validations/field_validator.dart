@@ -13,6 +13,13 @@ class Validator {
     return _instance!;
   }
 
+  String? validateName(String? name) {
+    if (name == null || name.isEmpty) {
+      return _context.strings.erNameEmpty;
+    }
+    return null;
+  }
+
   String? validateEmail(String? email) {
     if (email == null || email.isEmpty) {
       return _context.strings.erEmailEmpty;
@@ -50,13 +57,6 @@ class Validator {
     return null;
   }
 
-  String? validateEmptyField(String? value, String validationMsg) {
-    if (value == null || value.isEmpty) {
-      return validationMsg;
-    }
-    return null;
-  }
-
   String? validatePhoneNumber(String? phoneNumber) {
     if (phoneNumber == null || phoneNumber.isEmpty) {
       return _context.strings.erPhoneNumberEmpty;
@@ -65,6 +65,26 @@ class Validator {
     final regex = RegExp(r'^\+?[1-9]\d{1,14}$');
     if (!regex.hasMatch(phoneNumber)) {
       return _context.strings.erPhoneNumberInvalid;
+    }
+    return null;
+  }
+
+  String? validateBudget(String? budget) {
+    if (budget == null || budget.isEmpty) {
+      return _context.strings.erAmountEmpty;
+    }
+
+    final amount = int.tryParse(budget) ?? 0;
+    if (!(amount > 0)) {
+      return _context.strings.erAmountInvalid;
+    }
+
+    return null;
+  }
+
+  String? validateEmptyField(String? value, String validationMsg) {
+    if (value == null || value.isEmpty) {
+      return validationMsg;
     }
     return null;
   }

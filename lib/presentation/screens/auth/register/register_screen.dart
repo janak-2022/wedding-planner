@@ -75,12 +75,7 @@ class _UserDetailsWidget extends StatelessWidget {
           prefixIcon: SvgPicture.asset(AppIcons.icPersonMale),
           autoValidateMode: AutovalidateMode.onUserInteraction,
           textInputAction: TextInputAction.next,
-          validator: (value) {
-            return context.validator.validateEmptyField(
-              value,
-              context.strings.erNameEmpty,
-            );
-          },
+          validator: (value) => context.validator.validateName(value),
         ),
         SizedBox(height: 16),
         InputTextWidget(
@@ -90,9 +85,7 @@ class _UserDetailsWidget extends StatelessWidget {
           keyboardType: TextInputType.emailAddress,
           autoValidateMode: AutovalidateMode.onUserInteraction,
           textInputAction: TextInputAction.next,
-          validator: (value) {
-            return context.validator.validateEmail(value);
-          },
+          validator: (value) => context.validator.validateEmail(value),
         ),
         SizedBox(height: 16),
         InputTextWidget(
@@ -103,9 +96,7 @@ class _UserDetailsWidget extends StatelessWidget {
           keyboardType: TextInputType.visiblePassword,
           autoValidateMode: AutovalidateMode.onUserInteraction,
           textInputAction: TextInputAction.next,
-          validator: (value) {
-            return context.validator.validatePassword(value);
-          },
+          validator: (value) => context.validator.validatePassword(value),
         ),
         SizedBox(height: 16),
         InputTextWidget(

@@ -20,12 +20,8 @@ class OnboardingQuestionBudgetWidget extends StatelessWidget {
         keyboardType: TextInputType.number,
         prefixIcon: SvgPicture.asset(AppIcons.icCurrencyEuro),
         textInputAction: TextInputAction.done,
-        validator: (value) {
-          return context.validator.validateEmptyField(
-            value,
-            context.strings.erAmountEmpty,
-          );
-        },
+        autoValidateMode: AutovalidateMode.onUserInteraction,
+        validator: (value) => context.validator.validateBudget(value),
       ),
     );
   }

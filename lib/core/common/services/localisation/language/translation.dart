@@ -187,6 +187,8 @@ abstract interface class Translation {
 
   String get erAmountEmpty;
 
+  String get erAmountInvalid;
+
   String get erVerificationCodeEmpty;
 
   String get erVerificationCodeInvalid;

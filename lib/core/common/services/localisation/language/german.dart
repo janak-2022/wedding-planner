@@ -303,6 +303,9 @@ class German implements Translation {
   String get erAmountEmpty => 'Please enter Amount';
 
   @override
+  String get erAmountInvalid => 'Amount must be greater than 0.';
+
+  @override
   String get erVerificationCodeEmpty => 'Verification code cannot be empty.';
 
   @override
