@@ -39,33 +39,25 @@ class Validator {
     return null;
   }
 
-  String? validateConfirmPassword(
-      String? password,
-      String? confirmPassword
-      ) {
+  String? validateConfirmPassword(String? password, String? confirmPassword) {
     if (confirmPassword == null || confirmPassword.isEmpty) {
       return _context.strings.erConfirmPasswordEmpty;
     }
 
-    if(password != confirmPassword) {
+    if (password != confirmPassword) {
       return _context.strings.erPasswordNotMatch;
     }
     return null;
   }
 
-  String? validateEmptyField(
-      String? value,
-      String validationMsg,
-      ) {
+  String? validateEmptyField(String? value, String validationMsg) {
     if (value == null || value.isEmpty) {
       return validationMsg;
     }
     return null;
   }
 
-  String? validatePhoneNumber(
-      String? phoneNumber,
-      ) {
+  String? validatePhoneNumber(String? phoneNumber) {
     if (phoneNumber == null || phoneNumber.isEmpty) {
       return _context.strings.erPhoneNumberEmpty;
     }

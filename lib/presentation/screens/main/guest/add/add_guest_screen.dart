@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
 import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
-import 'package:dotted_border/dotted_border.dart';
 
 class AddGuestScreen extends StatefulWidget {
   const AddGuestScreen({super.key});
@@ -11,45 +12,10 @@ class AddGuestScreen extends StatefulWidget {
 }
 
 class _AddGuestScreenState extends State<AddGuestScreen> {
-  bool showMore = true;
-  int selectedSegment = 0;
-  final List<String> segments = ['Adult', 'Child', 'Baby'];
-
-  // Dropdown values
-  String? selectedTable;
-  String? selectedMenu;
-  String? selectedEvent;
-  String? selectedAccommodation;
-  final List<String> tableItems = ['Table 1', 'Table 2', 'Table 3'];
-  final List<String> menuItems = ['Veg', 'Non-Veg', 'Vegan'];
-  final List<String> eventItems = ['Sangeet', 'Mehendi', 'Reception'];
-  final List<String> accommodationItems = ['Hotel A', 'Hotel B', 'Hotel C'];
-
-  // Add a local variable for relationship dropdown
-  String? selectedRelationship;
-  final List<String> relationshipItems = [
-    'Family',
-    'Friend',
-    'Colleague',
-    'Other',
-  ];
-
-  // Tag management
-  List<String> tags = ['Mandatory', 'Optional'];
-  final TextEditingController _tagController = TextEditingController();
-
   @override
   Widget build(BuildContext context) {
     return ScaffoldWidget(
-      appBar: AppBarWidget(
-        title: 'Add Guest',
-        //actions: [
-        // IconButton(
-        //   icon: Icon(Icons.close),
-        //   onPressed: () => Navigator.pop(context),
-        // ),
-        // ],
-      ),
+      appBar: AppBarWidget(title: 'Add Guest'),
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Center(
@@ -61,231 +27,30 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Name fields
-                  Row(
-                    children: [
-                      Expanded(
-                        child: InputTextWidget(
-                          controller: TextEditingController(),
-                          hintText: context.strings.firstName,
-                        ),
-                      ),
-                      SizedBox(width: 12),
-                      Expanded(
-                        child: InputTextWidget(
-                          controller: TextEditingController(),
-                          hintText: context.strings.lastName,
-                        ),
-                      ),
-                    ],
-                  ),
+                  _GuestNameWidget(),
                   SizedBox(height: 16),
-                  // Status Tabs
-                  _StatusTabs(),
-                  SizedBox(height: 12),
-                  // Less/More toggle
-                  GestureDetector(
-                    onTap: () => setState(() => showMore = !showMore),
-                    child: Row(
-                      children: [
-                        Text(
-                          showMore
-                              ? context.strings.less
-                              : context.strings.more,
-                          style: context.textStyles.textStyle16.copyWith(
-                            color: AppColors.cTextBlue,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        Icon(
-                          showMore ? Icons.expand_less : Icons.expand_more,
-                          color: AppColors.cTextBlue,
-                          size: 18,
-                        ),
-                      ],
+                  GuestInvitationTabsWidget(),
+                  SizedBox(height: 10),
+                  _GuestDetailsWidget(),
+                  SizedBox(height: 10),
+                  TagsWidget(items: ['Mandatory', 'Optional']),
+                  SizedBox(height: 10),
+                  ButtonWidget.elevated(
+                    prefixIcon: Icon(
+                      Icons.add_circle_outline_rounded,
+                      size: 24,
                     ),
+                    text: context.strings.addCompanion,
+                    onPressed: () {},
                   ),
                   SizedBox(height: 10),
-                  if (showMore) ...[
-                    // Age, Gender, Adult/Child/Baby
-                    Row(
-                      children: [
-                        Expanded(
-                          child: InputTextWidget(
-                            controller: TextEditingController(),
-                            hintText: context.strings.age,
-                            prefixIcon: Icon(Icons.cake_outlined),
-                          ),
-                        ),
-                        SizedBox(width: 8),
-                        Expanded(child: _GenderSelector()),
-                      ],
-                    ),
-                    SizedBox(height: 10),
-                    // Segmented control for Adult/Child/Baby
-                    Container(
-                      width: double.infinity,
-                      child: _SegmentedSelector(
-                        segments: segments,
-                        selected: selectedSegment,
-                        onChanged: (i) => setState(() => selectedSegment = i),
-                      ),
-                    ),
-                    SizedBox(height: 10),
-                    // Table, Menu, Additional Event
-                    CustomDropdownButton2<String>(
-                      hint: context.strings.table,
-                      value: selectedTable,
-                      dropdownItems: tableItems,
-                      onChanged: (val) => setState(() => selectedTable = val),
-                      itemBuilder:
-                          (item) =>
-                              Text(item, style: context.textStyles.textStyle16),
-                    ),
-                    SizedBox(height: 8),
-                    CustomDropdownButton2<String>(
-                      hint: context.strings.menu,
-                      value: selectedMenu,
-                      dropdownItems: menuItems,
-                      onChanged: (val) => setState(() => selectedMenu = val),
-                      itemBuilder:
-                          (item) =>
-                              Text(item, style: context.textStyles.textStyle16),
-                    ),
-                    SizedBox(height: 8),
-                    CustomDropdownButton2<String>(
-                      hint: context.strings.additionalEvent,
-                      value: selectedEvent,
-                      dropdownItems: eventItems,
-                      onChanged: (val) => setState(() => selectedEvent = val),
-                      itemBuilder:
-                          (item) =>
-                              Text(item, style: context.textStyles.textStyle16),
-                    ),
-                    SizedBox(height: 12),
-                  ],
-                  // Tags
-                  Row(
-                    children: [
-                      Text(
-                        context.strings.tags,
-                        style: context.textStyles.textStyle16.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      SizedBox(width: 4),
-                      Icon(
-                        Icons.info_outline,
-                        size: 16,
-                        color: AppColors.cTextBlue,
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 8),
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      for (final tag in tags)
-                        _TagChip(
-                          label: tag,
-                          isAdd: false,
-                          onRemove: () {
-                            setState(() => tags.remove(tag));
-                          },
-                        ),
-                      _TagChip(
-                        label: context.strings.addTag,
-                        isAdd: true,
-                        onAdd: () async {
-                          final newTag = await showDialog<String>(
-                            context: context,
-                            builder: (context) {
-                              return AlertDialog(
-                                title: Text(context.strings.addTag),
-                                content: TextField(
-                                  controller: _tagController,
-                                  autofocus: true,
-                                  decoration: InputDecoration(
-                                    hintText: context.strings.tagName,
-                                  ),
-                                ),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () => Navigator.pop(context),
-                                    child: Text(
-                                      context.strings.cancel,
-                                      style: context.textStyles.textStyle16,
-                                    ),
-                                  ),
-                                  TextButton(
-                                    onPressed:
-                                        () => Navigator.pop(
-                                          context,
-                                          _tagController.text.trim(),
-                                        ),
-                                    child: Text(
-                                      context.strings.add,
-                                      style: context.textStyles.textStyle16,
-                                    ),
-                                  ),
-                                ],
-                              );
-                            },
-                          );
-                          if (newTag != null &&
-                              newTag.isNotEmpty &&
-                              !tags.contains(newTag)) {
-                            setState(() => tags.add(newTag));
-                          }
-                          _tagController.clear();
-                        },
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 12),
-                  // Add Companion
-                  SizedBox(
-                    width: 210,
-                    child: ButtonWidget.elevated(
-                      prefixIcon: Icon(Icons.add_circle_outline_rounded,size: 25,),
-                      text: context.strings.addCompanion,
-                      onPressed: () {},
-                    ),
-                  ),
-                  SizedBox(height: 12),
-                  // Relationship, Address, Notes, Accommodation
-                  CustomDropdownButton2<String>(
-                    hint: context.strings.relationship,
-                    value: selectedRelationship,
-                    dropdownItems: relationshipItems,
-                    onChanged:
-                        (val) => setState(() => selectedRelationship = val),
-                    itemBuilder:
-                        (item) =>
-                            Text(item, style: context.textStyles.textStyle16),
-                  ),
-                  SizedBox(height: 8),
-                  InputTextWidget(
-                    controller: TextEditingController(),
-                    hintText: context.strings.address,
-                    prefixIcon: Icon(Icons.location_on_outlined),
-                  ),
-                  SizedBox(height: 8),
-                  InputTextWidget(
-                    controller: TextEditingController(),
-                    hintText: context.strings.notes,
-                    prefixIcon: Icon(Icons.edit_outlined),
-                  ),
-                  SizedBox(height: 8),
-                  CustomDropdownButton2<String>(
-                    hint: context.strings.accommodation,
-                    value: selectedAccommodation,
-                    dropdownItems: accommodationItems,
-                    onChanged:
-                        (val) => setState(() => selectedAccommodation = val),
-                    itemBuilder:
-                        (item) =>
-                            Text(item, style: context.textStyles.textStyle16),
-                  ),
+                  _GuestRelationshipWidget(),
+                  SizedBox(height: 10),
+                  _GuestAddressWidget(),
+                  SizedBox(height: 10),
+                  _GuestNotesWidget(),
+                  SizedBox(height: 10),
+                  _GuestAccommodation(),
                   SizedBox(height: 12),
                   // Add New Field (dotted border)
                   _DashedBorderButton(
@@ -372,257 +137,278 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
   }
 }
 
-class _StatusTabs extends StatefulWidget {
-  @override
-  State<_StatusTabs> createState() => _StatusTabsState();
-}
-
-class _StatusTabsState extends State<_StatusTabs> {
-  int selected = 0;
-  final tabs = ['To Invited', 'Invited', 'Declined', 'Attending'];
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 50,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Color(0xFFE6E6E6)),
-      ),
-      child: Row(
-        children: List.generate(tabs.length * 2 - 1, (i) {
-          if (i.isOdd) {
-            // Divider between segments
-            return Container(width: 1, height: 28, color: Color(0xFFE6E6E6));
-          }
-          final index = i ~/ 2;
-          final isSelected = selected == index;
-          return Expanded(
-            child: GestureDetector(
-              onTap: () => setState(() => selected = index),
-              child: Container(
-                margin: EdgeInsets.all(2),
-                decoration: BoxDecoration(
-                  color: isSelected ? Color(0xFFEAF1FA) : Colors.transparent,
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  tabs[index],
-                  style: TextStyle(
-                    color: isSelected ? AppColors.cTextBlue : Colors.black87,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ),
-          );
-        }),
-      ),
-    );
-  }
-}
-
-class _GenderSelector extends StatefulWidget {
-  @override
-  State<_GenderSelector> createState() => _GenderSelectorState();
-}
-
-class _GenderSelectorState extends State<_GenderSelector> {
-  int selected = 0;
-  final genders = [
-    {'icon': Icons.male, 'label': 'M'},
-    {'icon': Icons.female, 'label': 'F'},
-    {'icon': Icons.transgender, 'label': 'D'},
-  ];
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 50,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Color(0xFFE6E6E6)),
-      ),
-      child: Row(
-        children: List.generate(genders.length * 2 - 1, (i) {
-          if (i.isOdd) {
-            // Divider between segments
-            return Container(width: 1, height: 28, color: Color(0xFFE6E6E6));
-          }
-          final index = i ~/ 2;
-          final isSelected = selected == index;
-          return Expanded(
-            child: GestureDetector(
-              onTap: () => setState(() => selected = index),
-              child: Container(
-                margin: EdgeInsets.zero,
-                decoration: BoxDecoration(
-                  color: isSelected ? Color(0xFFEAF1FA) : Colors.transparent,
-                  //  borderRadius: BorderRadius.circular(12),
-                ),
-                alignment: Alignment.center,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      genders[index]['label'] as String,
-                      style: context.textStyles.textStyle16.copyWith(
-                        color:
-                            isSelected ? AppColors.cTextBlue : Colors.black87,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    SizedBox(width: 4),
-                    Icon(
-                      genders[index]['icon'] as IconData,
-                      color: isSelected ? AppColors.cTextBlue : Colors.black87,
-                      size: 20,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          );
-        }),
-      ),
-    );
-  }
-}
-
-class _SegmentedSelector extends StatelessWidget {
-  final List<String> segments;
-  final int selected;
-  final ValueChanged<int> onChanged;
-  const _SegmentedSelector({
-    required this.segments,
-    required this.selected,
-    required this.onChanged,
-  });
+class _GuestNameWidget extends StatelessWidget {
+  const _GuestNameWidget();
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 50,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Color(0xFFE6E6E6)),
-      ),
-      child: Row(
-        children: List.generate(segments.length * 2 - 1, (i) {
-          if (i.isOdd) {
-            // Divider between segments
-            return Container(width: 1, height: 28, color: Color(0xFFE6E6E6));
-          }
-          final index = i ~/ 2;
-          final isSelected = selected == index;
-          return Expanded(
-            child: GestureDetector(
-              onTap: () => onChanged(index),
-              child: Container(
-                margin: EdgeInsets.all(2),
-                decoration: BoxDecoration(
-                  color: isSelected ? Color(0xFFEAF1FA) : Colors.transparent,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  segments[index],
-                  style: context.textStyles.textStyle16.copyWith(
-                    color: isSelected ? AppColors.cTextBlue : Colors.black87,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            ),
-          );
-        }),
-      ),
-    );
-  }
-}
+    final cubit = context.read<AddGuestCubit>();
 
-class _TagChip extends StatelessWidget {
-  final String label;
-  final bool isAdd;
-  final VoidCallback? onRemove;
-  final VoidCallback? onAdd;
-  const _TagChip({
-    required this.label,
-    this.isAdd = false,
-    this.onRemove,
-    this.onAdd,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final borderColor = AppColors.cTextBlue;
-
-    final chipContent = Row(
-      mainAxisSize: MainAxisSize.min,
+    return Row(
       children: [
-        Text(
-          label,
-          style: context.textStyles.textStyle16.copyWith(
-            color: AppColors.cTextBlue,
-            fontWeight: FontWeight.w600,
+        Expanded(
+          child: InputTextWidget(
+            controller: cubit.firstname,
+            hintText: context.strings.firstName,
+            autoValidateMode: AutovalidateMode.onUserInteraction,
           ),
         ),
-        SizedBox(width: 8),
-        GestureDetector(
-          onTap: isAdd ? onAdd : onRemove,
-          child: Container(
-            width: 22,
-            height: 22,
-            decoration: BoxDecoration(
-              color: AppColors.cTextBlue,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              isAdd ? Icons.add : Icons.close,
-              color: Colors.white,
-              size: 16,
-            ),
+        SizedBox(width: 10),
+        Expanded(
+          child: InputTextWidget(
+            controller: cubit.lastname,
+            hintText: context.strings.lastName,
+            autoValidateMode: AutovalidateMode.onUserInteraction,
           ),
         ),
       ],
     );
+  }
+}
 
-    if (isAdd) {
-      // Dotted border for Add Tag
-      return DottedBorder(
-        color: borderColor,
-        borderType: BorderType.RRect,
-        radius: Radius.circular(22),
-        dashPattern: [4, 3],
-        strokeWidth: 1.5,
-        child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          color: Colors.transparent,
-          child: chipContent,
-        ),
-      );
-    } else {
-      // Filled for normal tags
-      return Container(
-        margin: EdgeInsets.symmetric(vertical: 4),
-        padding: EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-        decoration: BoxDecoration(
-          color: AppColors.cTextBlue.withAlpha(20),
-          borderRadius: BorderRadius.circular(22),
-        ),
-        child: chipContent,
-      );
-    }
+class _GuestDetailsWidget extends StatelessWidget {
+  const _GuestDetailsWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AddGuestCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.guestDetails,
+      builder: (context, snapshot, _) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextButton.icon(
+              onPressed: () => cubit.guestDetails.value = !snapshot,
+              label: Text(
+                snapshot ? context.strings.less : context.strings.more,
+              ),
+              iconAlignment: IconAlignment.end,
+              icon: Icon(snapshot ? Icons.expand_less : Icons.expand_more),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.cTextBlue,
+                textStyle: context.textStyles.textStyle14.copyWith(
+                  color: AppColors.cTextBlue,
+                  fontWeight: FontWeight.w700,
+                ),
+                padding: EdgeInsets.symmetric(vertical: 5),
+              ),
+            ),
+            ...snapshot
+                ? [
+                  GuestAgeGenderWidget(),
+                  SizedBox(height: 10),
+                  _GuestTypeWidget(),
+                  SizedBox(height: 10),
+                  _GuestTableWidget(),
+                  SizedBox(height: 10),
+                  _GuestMenuWidget(),
+                  SizedBox(height: 10),
+                  _GuestEventWidget(),
+                ]
+                : [],
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _GuestTypeWidget extends StatelessWidget {
+  const _GuestTypeWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AddGuestCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.guestType,
+      builder: (context, snapshot, _) {
+        return GuestTabsWidget(
+          selected: snapshot,
+          tabs: [
+            context.strings.adult,
+            context.strings.child,
+            context.strings.baby,
+          ],
+          onTabSelected: (value, index) => cubit.guestType.value = value,
+        );
+      },
+    );
+  }
+}
+
+class _GuestTableWidget extends StatelessWidget {
+  const _GuestTableWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AddGuestCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.table,
+      builder: (context, snapshot, _) {
+        return CustomDropdownButton2<String>(
+          hint: context.strings.table,
+          value: snapshot,
+          dropdownItems: ['Table 1', 'Table 2', 'Table 3'],
+          onChanged: (value) => cubit.table.value = value,
+          itemBuilder: (item) {
+            return Row(
+              children: [Text(item, style: context.textStyles.textStyle16)],
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+class _GuestMenuWidget extends StatelessWidget {
+  const _GuestMenuWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AddGuestCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.menu,
+      builder: (context, snapshot, _) {
+        return CustomDropdownButton2<String>(
+          hint: context.strings.menu,
+          value: snapshot,
+          dropdownItems: ['Menu 1', 'Menu 2', 'Menu 3'],
+          onChanged: (value) => cubit.menu.value = value,
+          itemBuilder: (item) {
+            return Row(
+              children: [Text(item, style: context.textStyles.textStyle16)],
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+class _GuestEventWidget extends StatelessWidget {
+  const _GuestEventWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AddGuestCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.event,
+      builder: (context, snapshot, _) {
+        return CustomDropdownButton2<String>(
+          hint: context.strings.additionalEvent,
+          value: snapshot,
+          dropdownItems: ['Event 1', 'Event 2', 'Event 3'],
+          onChanged: (value) => cubit.event.value = value,
+          itemBuilder: (item) {
+            return Row(
+              children: [Text(item, style: context.textStyles.textStyle16)],
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+class _GuestRelationshipWidget extends StatelessWidget {
+  const _GuestRelationshipWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AddGuestCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.relation,
+      builder: (context, snapshot, _) {
+        return CustomDropdownButton2<String>(
+          hint: context.strings.relationship,
+          value: snapshot,
+          dropdownItems: ['Relation 1', 'Relation 2', 'Relation 3'],
+          onChanged: (value) => cubit.relation.value = value,
+          itemBuilder: (item) {
+            return Row(
+              children: [Text(item, style: context.textStyles.textStyle16)],
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+class _GuestAddressWidget extends StatelessWidget {
+  const _GuestAddressWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AddGuestCubit>();
+
+    return InputTextWidget(
+      controller: cubit.address,
+      hintText: context.strings.address,
+      prefixIcon: Icon(Icons.location_on_outlined),
+    );
+  }
+}
+
+class _GuestNotesWidget extends StatelessWidget {
+  const _GuestNotesWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AddGuestCubit>();
+
+    return InputTextWidget(
+      controller: cubit.notes,
+      hintText: context.strings.notes,
+      prefixIcon: Icon(Icons.edit_outlined),
+    );
+  }
+}
+
+class _GuestAccommodation extends StatelessWidget {
+  const _GuestAccommodation();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AddGuestCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.accommodation,
+      builder: (context, snapshot, _) {
+        return CustomDropdownButton2<String>(
+          hint: context.strings.accommodation,
+          value: snapshot,
+          dropdownItems: [
+            'Accommodation 1',
+            'Accommodation 2',
+            'Accommodation 3',
+          ],
+          onChanged: (value) => cubit.accommodation.value = value,
+          itemBuilder: (item) {
+            return Row(
+              children: [Text(item, style: context.textStyles.textStyle16)],
+            );
+          },
+        );
+      },
+    );
   }
 }
 
 class _DashedBorderButton extends StatelessWidget {
   final Widget child;
   final VoidCallback? onTap;
+
   const _DashedBorderButton({required this.child, this.onTap});
+
   @override
   Widget build(BuildContext context) {
     return CustomPaint(

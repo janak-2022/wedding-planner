@@ -13,3 +13,4 @@ export 'scaffold_widget.dart';
 export 'section/index.dart';
 export 'selection/index.dart';
 export 'tab/index.dart';
+export 'tag/index.dart';

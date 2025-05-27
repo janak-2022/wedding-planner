@@ -304,4 +304,16 @@ abstract interface class Translation {
   String get brideFamily;
 
   String get others;
+
+  String get m;
+
+  String get f;
+
+  String get d;
+
+  String get adult;
+
+  String get child;
+
+  String get baby;
 }

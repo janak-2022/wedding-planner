@@ -481,4 +481,22 @@ class German implements Translation {
 
   @override
   String get others => 'Others';
+
+  @override
+  String get m => 'M';
+
+  @override
+  String get f => 'F';
+
+  @override
+  String get d => 'D';
+
+  @override
+  String get adult => 'Adult';
+
+  @override
+  String get child => 'Child';
+
+  @override
+  String get baby => 'Baby';
 }
