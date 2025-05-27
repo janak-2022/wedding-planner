@@ -89,11 +89,13 @@ class _AddTagButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DottedBorder(
-      borderType: BorderType.RRect,
-      radius: Radius.circular(26),
-      color: Theme.of(context).primaryColor,
-      dashPattern: [6, 3],
-      padding: EdgeInsets.zero,
+      options: RoundedRectDottedBorderOptions(
+        radius: Radius.circular(26),
+        padding: EdgeInsets.zero,
+        strokeWidth: 1.5,
+        color: Theme.of(context).primaryColor,
+        dashPattern: [6, 3],
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

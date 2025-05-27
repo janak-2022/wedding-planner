@@ -128,16 +128,16 @@ class _GuestDetailsWidget extends StatelessWidget {
             ),
             ...snapshot
                 ? [
-                  GuestAgeGenderWidget(),
-                  SizedBox(height: 10),
-                  _GuestTypeWidget(),
-                  SizedBox(height: 10),
-                  _GuestTableWidget(),
-                  SizedBox(height: 10),
-                  _GuestMenuWidget(),
-                  SizedBox(height: 10),
-                  _GuestEventWidget(),
-                ]
+                    GuestAgeGenderWidget(),
+                    SizedBox(height: 10),
+                    _GuestTypeWidget(),
+                    SizedBox(height: 10),
+                    _GuestTableWidget(),
+                    SizedBox(height: 10),
+                    _GuestMenuWidget(),
+                    SizedBox(height: 10),
+                    _GuestEventWidget(),
+                  ]
                 : [],
           ],
         );
@@ -381,10 +381,14 @@ class _GuestAddNewFieldButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DottedBorder(
-      dashPattern: [10, 5],
-      radius: Radius.circular(10),
-      borderType: BorderType.RRect,
-      color: AppColors.bluePrimary,
+      options: RoundedRectDottedBorderOptions(
+        radius: Radius.circular(10),
+        borderPadding: EdgeInsets.zero,
+        padding: EdgeInsets.zero,
+        strokeWidth: 1.5,
+        color: Theme.of(context).primaryColor,
+        dashPattern: [10, 5],
+      ),
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
         onTap: () {},
@@ -443,26 +447,26 @@ class _GuestGiftWidget extends StatelessWidget {
             SizedBox(height: 10),
             ...snapshot
                 ? [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: InputTextWidget(
-                          controller: TextEditingController(),
-                          hintText: context.strings.description,
-                          prefixIcon: Icon(Icons.card_giftcard_outlined),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: InputTextWidget(
+                            controller: TextEditingController(),
+                            hintText: context.strings.description,
+                            prefixIcon: Icon(Icons.card_giftcard_outlined),
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 10),
-                      Expanded(
-                        child: InputTextWidget(
-                          controller: TextEditingController(),
-                          hintText: context.strings.value,
-                          prefixIcon: Icon(Icons.euro),
+                        SizedBox(width: 10),
+                        Expanded(
+                          child: InputTextWidget(
+                            controller: TextEditingController(),
+                            hintText: context.strings.value,
+                            prefixIcon: Icon(Icons.euro),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ]
+                      ],
+                    ),
+                  ]
                 : [],
           ],
         );

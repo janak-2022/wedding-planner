@@ -198,7 +198,7 @@ mixin ThemeMixin {
         context,
         primaryColor: primaryColor,
       ),
-      tabBarTheme: TabBarTheme(
+      tabBarTheme: TabBarThemeData(
         indicator: BoxDecoration(color: primaryColor),
         dividerColor: Colors.transparent,
         indicatorSize: TabBarIndicatorSize.tab,
