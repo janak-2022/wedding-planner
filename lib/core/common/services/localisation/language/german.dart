@@ -468,6 +468,15 @@ class German implements Translation {
   String get erMarriageYearOtherEmpty => 'Please enter your Wedding Year';
 
   @override
+  String get erMarriageYearLengthInvalid => 'Please enter a valid 4-digit year';
+
+  @override
+  String get erMarriageYearInvalid => 'Year cannot be more than 10 years from now';
+
+  @override
+  String get erMarriageYearPast => 'Year cannot be in the past';
+
+  @override
   String get erPartnerTypeEmpty => 'Please select from Groom or Bride';
 
   @override

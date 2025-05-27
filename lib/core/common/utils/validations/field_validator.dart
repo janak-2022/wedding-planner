@@ -82,6 +82,29 @@ class Validator {
     return null;
   }
 
+  String? validateWeddingYear(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return _context.strings.erMarriageYearOtherEmpty;
+    }
+
+    final year = int.tryParse(value);
+    final currentYear = DateTime.now().year;
+
+    if (year == null || value.length != 4) {
+      return _context.strings.erMarriageYearLengthInvalid;
+    }
+
+    if (year < currentYear) {
+      return _context.strings.erMarriageYearPast;
+    }
+
+    if (year > currentYear + 9) {
+      return _context.strings.erMarriageYearInvalid;
+    }
+
+    return null;
+  }
+
   String? validateEmptyField(String? value, String validationMsg) {
     if (value == null || value.isEmpty) {
       return validationMsg;
