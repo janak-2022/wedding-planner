@@ -3,13 +3,13 @@ import 'dart:ui';
 import 'package:perfect_wedding_planner/index.dart';
 
 enum Language {
-  english(languageName: 'English', languageCode: 'en', countryCode: 'US'),
-  french(languageName: 'French', languageCode: 'fr', countryCode: 'FR'),
-  german(languageName: 'German', languageCode: 'de', countryCode: 'DE'),
-  spanish(languageName: 'Spanish', languageCode: 'es', countryCode: 'ES'),
-  dutch(languageName: 'Dutch', languageCode: 'nl', countryCode: 'NL'),
-  italian(languageName: 'Italian', languageCode: 'it', countryCode: 'IT'),
-  russian(languageName: 'Russian', languageCode: 'ru', countryCode: 'RU');
+  english(languageName: 'English', languageCode: 'en', countryCode: 'US'), // USD
+  french(languageName: 'French', languageCode: 'fr', countryCode: 'FR'), // EUR
+  german(languageName: 'German', languageCode: 'de', countryCode: 'DE'), // EUR
+  spanish(languageName: 'Spanish', languageCode: 'es', countryCode: 'ES'), // EUR
+  dutch(languageName: 'Dutch', languageCode: 'nl', countryCode: 'NL'), // EUR
+  italian(languageName: 'Italian', languageCode: 'it', countryCode: 'IT'), // EUR
+  russian(languageName: 'Russian', languageCode: 'ru', countryCode: 'RU'); // RUB
 
   final String languageName;
   final String languageCode;
