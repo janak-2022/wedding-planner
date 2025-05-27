@@ -27,6 +27,7 @@ class MobileNumberInputWidget extends StatelessWidget {
             keyboardType: TextInputType.phone,
             textInputAction: TextInputAction.next,
             enabled: enabled,
+            maxLength: 12,
             autoValidateMode: AutovalidateMode.onUserInteraction,
             validator: validator,
           ),

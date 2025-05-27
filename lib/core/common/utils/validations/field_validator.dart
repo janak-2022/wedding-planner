@@ -62,7 +62,7 @@ class Validator {
       return _context.strings.erPhoneNumberEmpty;
     }
 
-    final regex = RegExp(r'^\+?[1-9]\d{1,14}$');
+    final regex = RegExp(r'^[1-9]\d{5,11}$');
     if (!regex.hasMatch(phoneNumber)) {
       return _context.strings.erPhoneNumberInvalid;
     }
