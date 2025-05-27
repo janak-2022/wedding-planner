@@ -121,7 +121,7 @@ class _PartnerTypeSelectionWidget extends StatelessWidget {
         child: SvgPicture.asset(AppIcons.icPersonMale, fit: BoxFit.contain),
       ),
       onChanged: (value) => onChanged?.call(value),
-      itemBuilder: (item) {
+      itemBuilder: (item, index) {
         return Row(
           children: [
             SizedBox(

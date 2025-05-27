@@ -488,6 +488,12 @@ class English implements Translation {
   String get brideFamily => 'Bride Family';
 
   @override
+  String get groomFriends => 'Groom Friends';
+
+  @override
+  String get brideFriends => 'Bride Friends';
+
+  @override
   String get others => 'Others';
 
   @override

@@ -72,7 +72,7 @@ class _LanguageDropDownWidget extends StatelessWidget {
               value: snapshot,
               hint: context.strings.selectLanguage,
               dropdownItems: List<Language>.from(Language.values.map((e) => e)),
-              itemBuilder: (item) {
+              itemBuilder: (item, index) {
                 return Row(
                   children: [
                     Text(
@@ -144,7 +144,7 @@ class _CurrencyDropDownWidget extends StatelessWidget {
               value: snapshot,
               hint: context.strings.selectCurrency,
               dropdownItems: List<Currency>.from(Currency.values.map((e) => e)),
-              itemBuilder: (item) {
+              itemBuilder: (item, index) {
                 return SizedBox(
                   width: double.infinity,
                   child: Text(

@@ -27,7 +27,7 @@ class CustomDropdownButton2<T> extends StatelessWidget {
   final List<T> dropdownItems;
   final ValueChanged<T?>? onChanged;
   final DropdownButtonBuilder? selectedItemBuilder;
-  final Widget Function(T) itemBuilder;
+  final Widget Function(T, int) itemBuilder;
   final double? buttonHeight, buttonWidth;
   final EdgeInsetsGeometry? buttonPadding;
   final double? itemHeight;
@@ -83,7 +83,7 @@ class CustomDropdownButton2<T> extends StatelessWidget {
                                 : Colors.transparent,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: itemBuilder(dropdownItems[index]),
+                      child: itemBuilder(dropdownItems[index], index),
                     ),
                   );
                 }),
@@ -96,7 +96,7 @@ class CustomDropdownButton2<T> extends StatelessWidget {
                     (item) => List.generate(dropdownItems.length, (index) {
                       return DropdownMenuItem<T>(
                         value: dropdownItems[index],
-                        child: itemBuilder(dropdownItems[index]),
+                        child: itemBuilder(dropdownItems[index], index),
                       );
                     }),
                 buttonStyleData: ButtonStyleData(

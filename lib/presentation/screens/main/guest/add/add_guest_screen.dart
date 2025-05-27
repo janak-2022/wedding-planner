@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -188,12 +186,13 @@ class _GuestTableWidget extends StatelessWidget {
           hintIcon: SvgPicture.asset(AppIcons.icTable),
           dropdownItems: ['Table 1', 'Table 2', 'Table 3'],
           onChanged: (value) => cubit.table.value = value,
-          itemBuilder: (item) {
+          itemBuilder: (item, index) {
             return Row(
               children: [
                 SvgPicture.asset(AppIcons.icTable),
                 const SizedBox(width: 10),
-                Text(item, style: context.textStyles.textStyle16)],
+                Text(item, style: context.textStyles.textStyle16),
+              ],
             );
           },
         );
@@ -216,14 +215,15 @@ class _GuestMenuWidget extends StatelessWidget {
           hint: context.strings.menu,
           value: snapshot,
           hintIcon: SvgPicture.asset(AppIcons.icMenu),
-          dropdownItems: ['Menu 1', 'Menu 2', 'Menu 3'],
+          dropdownItems: [context.strings.nonVeg, context.strings.veg],
           onChanged: (value) => cubit.menu.value = value,
-          itemBuilder: (item) {
+          itemBuilder: (item, index) {
             return Row(
               children: [
                 SvgPicture.asset(AppIcons.icMenu),
                 const SizedBox(width: 10),
-                Text(item, style: context.textStyles.textStyle16)],
+                Text(item, style: context.textStyles.textStyle16),
+              ],
             );
           },
         );
@@ -248,12 +248,13 @@ class _GuestEventWidget extends StatelessWidget {
           hintIcon: SvgPicture.asset(AppIcons.icEvent),
           dropdownItems: ['Event 1', 'Event 2', 'Event 3'],
           onChanged: (value) => cubit.event.value = value,
-          itemBuilder: (item) {
+          itemBuilder: (item, index) {
             return Row(
               children: [
                 SvgPicture.asset(AppIcons.icEvent),
                 const SizedBox(width: 10),
-                Text(item, style: context.textStyles.textStyle16)],
+                Text(item, style: context.textStyles.textStyle16),
+              ],
             );
           },
         );
@@ -276,14 +277,20 @@ class _GuestRelationshipWidget extends StatelessWidget {
           hint: context.strings.relationship,
           value: snapshot,
           hintIcon: SvgPicture.asset(AppIcons.icUsers),
-          dropdownItems: ['Relation 1', 'Relation 2', 'Relation 3'],
+          dropdownItems: [
+            context.strings.brideFamily,
+            context.strings.brideFamily,
+            context.strings.groomFriends,
+            context.strings.groomFamily,
+          ],
           onChanged: (value) => cubit.relation.value = value,
-          itemBuilder: (item) {
+          itemBuilder: (item, index) {
             return Row(
               children: [
                 SvgPicture.asset(AppIcons.icUsers),
                 const SizedBox(width: 10),
-                Text(item, style: context.textStyles.textStyle16)],
+                Text(item, style: context.textStyles.textStyle16),
+              ],
             );
           },
         );
@@ -336,18 +343,15 @@ class _GuestAccommodation extends StatelessWidget {
           hint: context.strings.accommodation,
           hintIcon: SvgPicture.asset(AppIcons.icUsers),
           value: snapshot,
-          dropdownItems: [
-            'Accommodation 1',
-            'Accommodation 2',
-            'Accommodation 3',
-          ],
+          dropdownItems: ['Room No. 1', 'Room No. 2', 'Room No. 3'],
           onChanged: (value) => cubit.accommodation.value = value,
-          itemBuilder: (item) {
+          itemBuilder: (item, index) {
             return Row(
               children: [
                 SvgPicture.asset(AppIcons.icUsers),
                 const SizedBox(width: 10),
-                Text(item, style: context.textStyles.textStyle16)],
+                Text(item, style: context.textStyles.textStyle16),
+              ],
             );
           },
         );
