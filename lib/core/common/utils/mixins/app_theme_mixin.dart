@@ -156,6 +156,14 @@ mixin ThemeMixin {
           ),
         ),
       ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          iconSize: 24,
+          foregroundColor: primaryColor,
+          padding: EdgeInsets.zero,
+          minimumSize: Size.zero,
+        ),
+      ),
       indicatorColor: primaryColor,
       progressIndicatorTheme: ProgressIndicatorThemeData(color: primaryColor),
       textSelectionTheme: TextSelectionThemeData(

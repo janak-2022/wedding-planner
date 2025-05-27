@@ -48,7 +48,7 @@ class CustomDropdownButton2<T> extends StatelessWidget {
           return DropdownMenuItem<T>(
             value: dropdownItems[index],
             child: Container(
-              padding: EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+              padding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
               margin: EdgeInsets.symmetric(horizontal: 10),
               decoration: BoxDecoration(
                 color:
