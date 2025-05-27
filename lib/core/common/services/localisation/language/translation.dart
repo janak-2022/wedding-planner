@@ -326,4 +326,6 @@ abstract interface class Translation {
   String get child;
 
   String get baby;
+
+  String get addNewAccommodation;
 }

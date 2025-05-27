@@ -514,4 +514,7 @@ class German implements Translation {
 
   @override
   String get baby => 'Baby';
+
+  @override
+  String get addNewAccommodation => 'Add new Accommodation';
 }

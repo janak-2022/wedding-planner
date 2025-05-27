@@ -16,7 +16,7 @@ class GuestAgeGenderWidget extends StatelessWidget {
           child: InputTextWidget(
             controller: cubit.age,
             hintText: context.strings.age,
-            prefixIcon: Icon(Icons.cake_outlined),
+            prefixIcon: SvgPicture.asset(AppIcons.icPersonMale),
           ),
         ),
         SizedBox(width: 10),

@@ -354,6 +354,10 @@ class _GuestAccommodation extends StatelessWidget {
               ],
             );
           },
+          bottomWidget: BlueAddTextButtonInfoWidget(
+            text: context.strings.addNewAccommodation,
+            onPressed: () {},
+          ),
         );
       },
     );
@@ -398,7 +402,7 @@ class _GuestAddNewFieldButton extends StatelessWidget {
 }
 
 class _GuestGiftWidget extends StatelessWidget {
-  const _GuestGiftWidget({super.key});
+  const _GuestGiftWidget();
 
   @override
   Widget build(BuildContext context) {
@@ -457,7 +461,7 @@ class _GuestGiftWidget extends StatelessWidget {
 }
 
 class _AddAttachmentWidget extends StatelessWidget {
-  const _AddAttachmentWidget({super.key});
+  const _AddAttachmentWidget();
 
   @override
   Widget build(BuildContext context) {
