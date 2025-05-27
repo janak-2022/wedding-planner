@@ -334,4 +334,12 @@ abstract interface class Translation {
   String get baby;
 
   String get addNewAccommodation;
+
+  String get addNewRelationship;
+
+  String get addNewTable;
+
+  String get addNewMenu;
+
+  String get addNewEvent;
 }

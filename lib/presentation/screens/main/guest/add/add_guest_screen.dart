@@ -189,12 +189,37 @@ class _GuestTableWidget extends StatelessWidget {
           itemBuilder: (item, index) {
             return Row(
               children: [
-                SvgPicture.asset(AppIcons.icTable),
-                const SizedBox(width: 10),
                 Text(item, style: context.textStyles.textStyle16),
+                Spacer(),
+                Text('4/8', style: context.textStyles.textStyle16),
+                SizedBox(width: 30),
+                InkWell(
+                  child: SvgPicture.asset(
+                    AppIcons.icEditDropdown,
+                    width: 18,
+                    height: 18,
+                  ),
+                  onTap: () {},
+                ),
               ],
             );
           },
+          selectedItemBuilder: (item, index) {
+            return Row(
+              children: [
+                SvgPicture.asset(AppIcons.icTable),
+                const SizedBox(width: 10),
+                Text(item, style: context.textStyles.textStyle16),
+                Spacer(),
+                Text('4/8', style: context.textStyles.textStyle16),
+                SizedBox(width: 10),
+              ],
+            );
+          },
+          bottomWidget: BlueAddTextButtonInfoWidget(
+            text: context.strings.addNewTable,
+            onPressed: () {},
+          ),
         );
       },
     );
@@ -220,12 +245,32 @@ class _GuestMenuWidget extends StatelessWidget {
           itemBuilder: (item, index) {
             return Row(
               children: [
+                Text(item, style: context.textStyles.textStyle16),
+                Spacer(),
+                InkWell(
+                  child: SvgPicture.asset(
+                    AppIcons.icEditDropdown,
+                    width: 18,
+                    height: 18,
+                  ),
+                  onTap: () {},
+                ),
+              ],
+            );
+          },
+          selectedItemBuilder: (item, index) {
+            return Row(
+              children: [
                 SvgPicture.asset(AppIcons.icMenu),
                 const SizedBox(width: 10),
                 Text(item, style: context.textStyles.textStyle16),
               ],
             );
           },
+          bottomWidget: BlueAddTextButtonInfoWidget(
+            text: context.strings.addNewMenu,
+            onPressed: () {},
+          ),
         );
       },
     );
@@ -251,12 +296,32 @@ class _GuestEventWidget extends StatelessWidget {
           itemBuilder: (item, index) {
             return Row(
               children: [
+                Text(item, style: context.textStyles.textStyle16),
+                Spacer(),
+                InkWell(
+                  child: SvgPicture.asset(
+                    AppIcons.icEditDropdown,
+                    width: 18,
+                    height: 18,
+                  ),
+                  onTap: () {},
+                ),
+              ],
+            );
+          },
+          selectedItemBuilder: (item, index) {
+            return Row(
+              children: [
                 SvgPicture.asset(AppIcons.icEvent),
                 const SizedBox(width: 10),
                 Text(item, style: context.textStyles.textStyle16),
               ],
             );
           },
+          bottomWidget: BlueAddTextButtonInfoWidget(
+            text: context.strings.addNewEvent,
+            onPressed: () {},
+          ),
         );
       },
     );
@@ -286,6 +351,11 @@ class _GuestRelationshipWidget extends StatelessWidget {
           onChanged: (value) => cubit.relation.value = value,
           itemBuilder: (item, index) {
             return Row(
+              children: [Text(item, style: context.textStyles.textStyle16)],
+            );
+          },
+          selectedItemBuilder: (item, index) {
+            return Row(
               children: [
                 SvgPicture.asset(AppIcons.icUsers),
                 const SizedBox(width: 10),
@@ -293,6 +363,10 @@ class _GuestRelationshipWidget extends StatelessWidget {
               ],
             );
           },
+          bottomWidget: BlueAddTextButtonInfoWidget(
+            text: context.strings.addNewRelationship,
+            onPressed: () {},
+          ),
         );
       },
     );
@@ -352,7 +426,14 @@ class _GuestAccommodation extends StatelessWidget {
                 Spacer(),
                 Text('4/8', style: context.textStyles.textStyle16),
                 SizedBox(width: 30),
-                InkWell(child: SvgPicture.asset(AppIcons.icNote), onTap: () {}),
+                InkWell(
+                  child: SvgPicture.asset(
+                    AppIcons.icEditDropdown,
+                    width: 18,
+                    height: 18,
+                  ),
+                  onTap: () {},
+                ),
               ],
             );
           },

@@ -525,5 +525,17 @@ class English implements Translation {
   String get baby => 'Baby';
 
   @override
-  String get addNewAccommodation => 'Add new Accommodation';
+  String get addNewAccommodation => 'Add New Accommodation';
+
+  @override
+  String get addNewRelationship => 'Add New Relationship';
+
+  @override
+  String get addNewTable => 'Add New Table';
+
+  @override
+  String get addNewMenu => 'Add New Menu';
+
+  @override
+  String get addNewEvent => 'Add New Event';
 }
