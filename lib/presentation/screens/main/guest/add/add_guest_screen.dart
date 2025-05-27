@@ -347,6 +347,11 @@ class _GuestAccommodation extends StatelessWidget {
           onChanged: (value) => cubit.accommodation.value = value,
           itemBuilder: (item, index) {
             return Row(
+              children: [Text(item, style: context.textStyles.textStyle16)],
+            );
+          },
+          selectedItemBuilder: (item, index) {
+            return Row(
               children: [
                 SvgPicture.asset(AppIcons.icUsers),
                 const SizedBox(width: 10),

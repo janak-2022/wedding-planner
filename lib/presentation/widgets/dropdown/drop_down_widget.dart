@@ -27,7 +27,9 @@ class CustomDropdownButton2<T> extends StatelessWidget {
   final T? value;
   final List<T> dropdownItems;
   final ValueChanged<T?>? onChanged;
-  final DropdownButtonBuilder? selectedItemBuilder;
+
+  /*  final DropdownButtonBuilder? selectedItemBuilder;*/
+  final Widget Function(T, int)? selectedItemBuilder;
   final Widget Function(T, int) itemBuilder;
   final double? buttonHeight, buttonWidth;
   final EdgeInsetsGeometry? buttonPadding;
@@ -104,14 +106,18 @@ class CustomDropdownButton2<T> extends StatelessWidget {
                   field.didChange(newValue);
                   onChanged?.call(newValue);
                 },
-                selectedItemBuilder:
-                    selectedItemBuilder ??
-                    (item) => List.generate(dropdownItems.length, (index) {
-                      return DropdownMenuItem<T>(
-                        value: dropdownItems[index],
-                        child: itemBuilder(dropdownItems[index], index),
-                      );
-                    }),
+                selectedItemBuilder: (context) {
+                  return List.generate(dropdownItems.length, (index) {
+                    if (selectedItemBuilder != null) {
+                      return selectedItemBuilder!(dropdownItems[index], index);
+                    }
+
+                    return DropdownMenuItem<T>(
+                      value: dropdownItems[index],
+                      child: itemBuilder(dropdownItems[index], index),
+                    );
+                  });
+                },
                 buttonStyleData: ButtonStyleData(
                   padding: EdgeInsets.symmetric(vertical: 1, horizontal: 16),
                   decoration: BoxDecoration(

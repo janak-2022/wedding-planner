@@ -17,7 +17,7 @@ class BlueAddTextButtonInfoWidget extends StatelessWidget {
       onPressed: () {},
       style: TextButton.styleFrom(
         foregroundColor: AppColors.cTextBlue,
-        padding: EdgeInsets.symmetric(horizontal: 10),
+        padding: EdgeInsets.symmetric(horizontal: 6),
         textStyle: context.textStyles.textStyle16.copyWith(
           fontWeight: FontWeight.w600,
           color: AppColors.cTextBlue,
