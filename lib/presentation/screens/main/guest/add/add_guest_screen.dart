@@ -278,7 +278,7 @@ class _GuestRelationshipWidget extends StatelessWidget {
           value: snapshot,
           hintIcon: SvgPicture.asset(AppIcons.icUsers),
           dropdownItems: [
-            context.strings.brideFamily,
+            context.strings.brideFriends,
             context.strings.brideFamily,
             context.strings.groomFriends,
             context.strings.groomFamily,
