@@ -58,10 +58,10 @@ class _LoginScreenState extends State<LoginScreen>
                   ButtonWidget(
                     text: context.strings.login,
                     autoResize: false,
-                    state: state.maybeWhen(
-                      authenticating: () => ButtonState.loading,
-                      orElse: () => ButtonState.enable,
-                    ),
+                    state:
+                        cubit.isLoading(context)
+                            ? ButtonState.loading
+                            : ButtonState.enable,
                     onPressed: () => cubit.login(context),
                   ),
                   const SizedBox(height: 30),
@@ -106,10 +106,9 @@ class _LoginScreenState extends State<LoginScreen>
                     child: TextButton(
                       child: Text(context.strings.registerNow),
                       onPressed: () {
-                        cubit.state.maybeWhen(
-                          authenticating: () => null,
-                          orElse: () => RegisterRoute().push<bool>(context),
-                        );
+                        if (!cubit.isLoading(context)) {
+                          RegisterRoute().push<bool>(context);
+                        }
                       },
                     ),
                   ),
@@ -146,20 +145,14 @@ class _ToggleButtonWidget extends StatelessWidget {
                 context: context,
                 text: context.strings.phoneNumber,
                 snapshot: snapshot,
-                enabled: cubit.state.maybeWhen(
-                  authenticating: () => false,
-                  orElse: () => true,
-                ),
+                enabled: cubit.isLoading(context) ? false : true,
                 onTap: () => cubit.isPhoneSelected.value = true,
               ),
               _buildSwitchWidget(
                 context: context,
                 text: context.strings.email,
                 snapshot: !snapshot,
-                enabled: cubit.state.maybeWhen(
-                  authenticating: () => false,
-                  orElse: () => true,
-                ),
+                enabled: cubit.isLoading(context) ? false : true,
                 onTap: () => cubit.isPhoneSelected.value = false,
               ),
             ],
@@ -216,10 +209,7 @@ class _UserDetailsWidget extends StatelessWidget {
             snapshot
                 ? MobileNumberInputWidget(
                   controller: cubit.phone,
-                  enabled: cubit.state.maybeWhen(
-                    authenticating: () => false,
-                    orElse: () => true,
-                  ),
+                  enabled: cubit.isLoading(context) ? false : true,
                   validator:
                       (value) => context.validator.validatePhoneNumber(value),
                 )
@@ -230,10 +220,7 @@ class _UserDetailsWidget extends StatelessWidget {
                   textInputAction: TextInputAction.next,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   prefixIcon: SvgPicture.asset(AppIcons.icMail),
-                  enabled: cubit.state.maybeWhen(
-                    authenticating: () => false,
-                    orElse: () => true,
-                  ),
+                  enabled: cubit.isLoading(context) ? false : true,
                   validator: (value) => context.validator.validateEmail(value),
                 ),
             SizedBox(height: 16),
@@ -249,10 +236,7 @@ class _UserDetailsWidget extends StatelessWidget {
         autoValidateMode: AutovalidateMode.onUserInteraction,
         prefixIcon: SvgPicture.asset(AppIcons.icLock),
         onSubmitted: (_) => cubit.login(context),
-        enabled: cubit.state.maybeWhen(
-          authenticating: () => false,
-          orElse: () => true,
-        ),
+        enabled: cubit.isLoading(context) ? false : true,
         validator: (value) => context.validator.validatePassword(value),
       ),
     );

@@ -75,11 +75,7 @@ class Routes {
               },
               failed: (message) {
                 if (state.matchedLocation == const SplashRoute().location) {
-                  //
                   return const LoginRoute().location;
-                }
-                if (state.matchedLocation == const LoginRoute().location) {
-                  //
                 }
                 return null;
               },
