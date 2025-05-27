@@ -4,14 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class AddGuestScreen extends StatefulWidget {
+class AddGuestScreen extends StatelessWidget {
   const AddGuestScreen({super.key});
 
-  @override
-  State<AddGuestScreen> createState() => _AddGuestScreenState();
-}
-
-class _AddGuestScreenState extends State<AddGuestScreen> {
   @override
   Widget build(BuildContext context) {
     return ScaffoldWidget(
@@ -26,7 +21,6 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Name fields
                   _GuestNameWidget(),
                   SizedBox(height: 16),
                   GuestInvitationTabsWidget(),
@@ -129,11 +123,6 @@ class _AddGuestScreenState extends State<AddGuestScreen> {
         ),
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
   }
 }
 
