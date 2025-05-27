@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'onboarding_questions_cubit.freezed.dart';
+
 part 'onboarding_questions_state.dart';
 
 class RoleItem {
@@ -42,6 +43,7 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
 
   final date = ValueNotifier<DateTime?>(null);
   final year = TextEditingController();
+  final otherYear = TextEditingController();
   final season = TextEditingController();
   final day = TextEditingController();
   final budget = TextEditingController();
@@ -61,34 +63,82 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
     }
   }
 
+  void _initDate({DateTime? value}) {
+    date.value = value;
+    params.value = WeddingParams(weddingDate: value);
+  }
+
+  void _initYear(BuildContext context, {String? value, String? otherYear}) {
+    year.text = value ?? '';
+    this.otherYear.text = otherYear ?? '';
+
+    if (value == context.strings.other) {
+      params.value = WeddingParams(marriageYear: int.tryParse(otherYear ?? ''));
+    } else {
+      params.value = WeddingParams(marriageYear: int.tryParse(value ?? ''));
+    }
+  }
+
+  void _initSeason({String? value}) {
+    season.text = value ?? '';
+    params.value = params.value.copyWith(season: value?.toLowerCase());
+  }
+
+  void _initDay(BuildContext context, {String? value}) {
+    day.text = value ?? '';
+    if (context.strings.monToThurs == value) {
+      params.value = params.value.copyWith(days: 'mon-thurs');
+    } else if (context.strings.friToSun == value) {
+      params.value = params.value.copyWith(days: 'fri-sun');
+    } else {
+      params.value = params.value.copyWith(days: null);
+    }
+  }
+
+  void _initPartner({
+    RoleItem? type1,
+    RoleItem? type2,
+    String? name1,
+    String? name2,
+  }) {
+    partnerType1.value = type1;
+    partnerType2.value = type2;
+    partnerName1.text = name1 ?? '';
+    partnerName2.text = name2 ?? '';
+
+    params.value = params.value.copyWith(
+      partner1: type1?.label.toLowerCase(),
+      partner2: type2?.label.toLowerCase(),
+      partner1Name: name1,
+      partner2Name: name2,
+    );
+  }
+
+  void _initBudget({String? value}) {
+    budget.text = value ?? '';
+    params.value = params.value.copyWith(budget: int.tryParse(value ?? ''));
+  }
+
   void onSkipPressed(BuildContext context) {
     final page = controller.page?.round() ?? 0;
 
     if (page == 0) {
-      params.value = WeddingParams();
+      _initDate();
+      _initYear(context);
     } else if (page == 1 && date.value == null) {
-      params.value = WeddingParams();
+      _initYear(context);
+      _initSeason();
     } else if (page == 2 && date.value == null) {
-      season.text = '';
-      params.value = params.value.copyWith(season: null);
+      _initSeason();
+      _initDay(context);
     } else if ((page == 1 && date.value != null) || page == 4) {
-      partnerType1.value = null;
-      partnerType2.value = null;
-      partnerName1.text = '';
-      partnerName2.text = '';
-
-      params.value = params.value.copyWith(
-        partner1: null,
-        partner2: null,
-        partner1Name: null,
-        partner2Name: null,
-      );
+      _initPartner();
+      _initBudget();
     } else if ((page == 2 && date.value != null) || page == 5) {
-      budget.text = '';
-      params.value = params.value.copyWith(budget: null);
+      _initBudget();
     } else if (page == 3) {
-      day.text = '';
-      params.value = params.value.copyWith(days: null);
+      _initDay(context);
+      _initPartner();
     }
 
     if (page < (date.value != null ? 2 : 5)) {
@@ -105,46 +155,48 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
     final page = controller.page?.round() ?? 0;
 
     if (page == 0) {
-      params.value = WeddingParams(weddingDate: date.value);
+      _initYear(context);
+      _initPartner();
+      _initDate(value: date.value);
     } else if (page == 1 && date.value == null) {
       if (year.text.isEmpty) {
         context.strings.erMarriageYearEmpty.showSnackBar();
         return;
       }
-      params.value = WeddingParams(marriageYear: int.tryParse(year.text));
+      _initSeason();
+      _initYear(context, value: year.text, otherYear: otherYear.text);
     } else if (page == 2 && date.value == null) {
       if (season.text.isEmpty) {
         context.strings.erMarriageSeasonEmpty.showSnackBar();
         return;
       }
-      params.value = params.value.copyWith(season: season.text.toLowerCase());
+      _initDay(context);
+      _initSeason(value: season.text);
     } else if ((page == 1 && date.value != null) || page == 4) {
       if (partnerType1.value == null || partnerType2.value == null) {
         context.strings.erPartnerTypeEmpty.showSnackBar();
         return;
       }
-      params.value = params.value.copyWith(
-        partner1: partnerType1.value?.label.toLowerCase(),
-        partner2: partnerType2.value?.label.toLowerCase(),
-        partner1Name: partnerName1.text,
-        partner2Name: partnerName2.text,
+      _initBudget();
+      _initPartner(
+        type1: partnerType1.value,
+        type2: partnerType2.value,
+        name1: partnerName1.text,
+        name2: partnerName2.text,
       );
     } else if ((page == 2 && date.value != null) || page == 5) {
       if (budget.text.isEmpty) {
         context.strings.erWeddingBudgetEmpty.showSnackBar();
         return;
       }
-      params.value = params.value.copyWith(budget: int.tryParse(budget.text));
+      _initBudget(value: budget.text);
     } else if (page == 3) {
       if (day.text.isEmpty) {
         context.strings.erMarriageDayEmpty.showSnackBar();
         return;
       }
-      if (context.strings.monToThurs == day.text) {
-        params.value = params.value.copyWith(days: 'mon-thurs');
-      } else {
-        params.value = params.value.copyWith(days: 'fri-sun');
-      }
+      _initPartner();
+      _initDay(context, value: day.text);
     }
 
     if (page < (date.value != null ? 2 : 5)) {

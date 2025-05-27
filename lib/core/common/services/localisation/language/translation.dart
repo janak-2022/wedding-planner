@@ -287,7 +287,11 @@ abstract interface class Translation {
 
   String get friToSun;
 
+  String get enterWeddingYear;
+
   String get erMarriageYearEmpty;
+
+  String get erMarriageYearOtherEmpty;
 
   String get erPartnerTypeEmpty;
 

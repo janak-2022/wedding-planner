@@ -456,7 +456,13 @@ class German implements Translation {
   String get friToSun => 'Fri - Sun';
 
   @override
+  String get enterWeddingYear => 'Enter Wedding Year';
+
+  @override
   String get erMarriageYearEmpty => 'Please select your Wedding Year';
+
+  @override
+  String get erMarriageYearOtherEmpty => 'Please enter your Wedding Year';
 
   @override
   String get erPartnerTypeEmpty => 'Please select from Groom or Bride';
