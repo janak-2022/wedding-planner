@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -20,12 +22,16 @@ class _SplashScreenContent extends StatefulWidget {
 class _SplashScreenContentState extends State<_SplashScreenContent> {
   @override
   Widget build(BuildContext context) {
-    final height = (MediaQuery.sizeOf(context).height + 170) / 2;
+    final size = Platform.isAndroid ? 192.0 : 170.0;
+
+    final height = (MediaQuery.sizeOf(context).height + size) / 2;
 
     return Stack(
       alignment: Alignment.center,
       children: [
-        Center(child: Image.asset(AppIcons.icAppLogo, width: 170, height: 170)),
+        Center(
+          child: Image.asset(AppIcons.icAppLogo, width: size, height: size),
+        ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
