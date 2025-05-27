@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
+import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class AddGuestScreen extends StatelessWidget {
@@ -45,77 +47,19 @@ class AddGuestScreen extends StatelessWidget {
                   _GuestNotesWidget(),
                   SizedBox(height: 10),
                   _GuestAccommodation(),
-                  SizedBox(height: 12),
-                  // Add New Field (dotted border)
-                  _DashedBorderButton(
-                    onTap: () {},
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(Icons.add_circle, color: AppColors.cTextBlue),
-                        SizedBox(width: 8),
-                        Text(
-                          context.strings.addNewField,
-                          style: context.textStyles.textStyle16.copyWith(
-                            color: AppColors.cTextBlue,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: 16),
-                  // Gifts Section
-                  Row(
-                    children: [
-                      Text(
-                        context.strings.gifts,
-                        style: context.textStyles.textStyle16.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      Icon(Icons.expand_less, size: 18),
-                    ],
-                  ),
                   SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: InputTextWidget(
-                          controller: TextEditingController(),
-                          hintText: context.strings.description,
-                          prefixIcon: Icon(Icons.card_giftcard_outlined),
-                        ),
-                      ),
-                      SizedBox(width: 8),
-                      Expanded(
-                        child: InputTextWidget(
-                          controller: TextEditingController(),
-                          hintText: context.strings.value,
-                          prefixIcon: Icon(Icons.euro),
-                        ),
-                      ),
-                    ],
-                  ),
+                  _GuestAddNewFieldButton(),
                   SizedBox(height: 10),
-                  TextButton.icon(
-                    onPressed: () {},
-                    icon: Icon(Icons.add_circle_outline, size: 25),
-                    label: Text(
-                      context.strings.addAttachment,
-                      style: context.textStyles.textStyle16.copyWith(
-                        color: AppColors.cTextBlue,
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 18),
-                  // Add Button
+                  _GuestGiftWidget(),
+                  SizedBox(height: 10),
+                  _AddAttachmentWidget(),
+                  SizedBox(height: 32),
                   ButtonWidget.elevated(
                     text: context.strings.add,
                     onPressed: () {},
                     autoResize: false,
                   ),
-                  SizedBox(height: 16),
+                  SizedBox(height: 10),
                 ],
               ),
             ),
@@ -241,11 +185,15 @@ class _GuestTableWidget extends StatelessWidget {
         return CustomDropdownButton2<String>(
           hint: context.strings.table,
           value: snapshot,
+          hintIcon: SvgPicture.asset(AppIcons.icTable),
           dropdownItems: ['Table 1', 'Table 2', 'Table 3'],
           onChanged: (value) => cubit.table.value = value,
           itemBuilder: (item) {
             return Row(
-              children: [Text(item, style: context.textStyles.textStyle16)],
+              children: [
+                SvgPicture.asset(AppIcons.icTable),
+                const SizedBox(width: 10),
+                Text(item, style: context.textStyles.textStyle16)],
             );
           },
         );
@@ -267,11 +215,15 @@ class _GuestMenuWidget extends StatelessWidget {
         return CustomDropdownButton2<String>(
           hint: context.strings.menu,
           value: snapshot,
+          hintIcon: SvgPicture.asset(AppIcons.icMenu),
           dropdownItems: ['Menu 1', 'Menu 2', 'Menu 3'],
           onChanged: (value) => cubit.menu.value = value,
           itemBuilder: (item) {
             return Row(
-              children: [Text(item, style: context.textStyles.textStyle16)],
+              children: [
+                SvgPicture.asset(AppIcons.icMenu),
+                const SizedBox(width: 10),
+                Text(item, style: context.textStyles.textStyle16)],
             );
           },
         );
@@ -293,11 +245,15 @@ class _GuestEventWidget extends StatelessWidget {
         return CustomDropdownButton2<String>(
           hint: context.strings.additionalEvent,
           value: snapshot,
+          hintIcon: SvgPicture.asset(AppIcons.icEvent),
           dropdownItems: ['Event 1', 'Event 2', 'Event 3'],
           onChanged: (value) => cubit.event.value = value,
           itemBuilder: (item) {
             return Row(
-              children: [Text(item, style: context.textStyles.textStyle16)],
+              children: [
+                SvgPicture.asset(AppIcons.icEvent),
+                const SizedBox(width: 10),
+                Text(item, style: context.textStyles.textStyle16)],
             );
           },
         );
@@ -319,11 +275,15 @@ class _GuestRelationshipWidget extends StatelessWidget {
         return CustomDropdownButton2<String>(
           hint: context.strings.relationship,
           value: snapshot,
+          hintIcon: SvgPicture.asset(AppIcons.icUsers),
           dropdownItems: ['Relation 1', 'Relation 2', 'Relation 3'],
           onChanged: (value) => cubit.relation.value = value,
           itemBuilder: (item) {
             return Row(
-              children: [Text(item, style: context.textStyles.textStyle16)],
+              children: [
+                SvgPicture.asset(AppIcons.icUsers),
+                const SizedBox(width: 10),
+                Text(item, style: context.textStyles.textStyle16)],
             );
           },
         );
@@ -357,7 +317,7 @@ class _GuestNotesWidget extends StatelessWidget {
     return InputTextWidget(
       controller: cubit.notes,
       hintText: context.strings.notes,
-      prefixIcon: Icon(Icons.edit_outlined),
+      prefixIcon: SvgPicture.asset(AppIcons.icNote),
     );
   }
 }
@@ -374,6 +334,7 @@ class _GuestAccommodation extends StatelessWidget {
       builder: (context, snapshot, _) {
         return CustomDropdownButton2<String>(
           hint: context.strings.accommodation,
+          hintIcon: SvgPicture.asset(AppIcons.icUsers),
           value: snapshot,
           dropdownItems: [
             'Accommodation 1',
@@ -383,7 +344,10 @@ class _GuestAccommodation extends StatelessWidget {
           onChanged: (value) => cubit.accommodation.value = value,
           itemBuilder: (item) {
             return Row(
-              children: [Text(item, style: context.textStyles.textStyle16)],
+              children: [
+                SvgPicture.asset(AppIcons.icUsers),
+                const SizedBox(width: 10),
+                Text(item, style: context.textStyles.textStyle16)],
             );
           },
         );
@@ -392,107 +356,116 @@ class _GuestAccommodation extends StatelessWidget {
   }
 }
 
-class _DashedBorderButton extends StatelessWidget {
-  final Widget child;
-  final VoidCallback? onTap;
-
-  const _DashedBorderButton({required this.child, this.onTap});
+class _GuestAddNewFieldButton extends StatelessWidget {
+  const _GuestAddNewFieldButton();
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(
-      painter: _DashedBorderPainter(),
+    return DottedBorder(
+      dashPattern: [10, 5],
+      radius: Radius.circular(10),
+      borderType: BorderType.RRect,
+      color: AppColors.bluePrimary,
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
-        onTap: onTap,
+        onTap: () {},
         child: Container(
           width: double.infinity,
           padding: EdgeInsets.symmetric(vertical: 16),
           alignment: Alignment.center,
-          child: child,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.add_circle, color: AppColors.cTextBlue),
+              SizedBox(width: 8),
+              Text(
+                context.strings.addNewField,
+                style: context.textStyles.textStyle16.copyWith(
+                  color: AppColors.cTextBlue,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _DashedBorderPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final Paint paint =
-        Paint()
-          ..color = AppColors.bluePrimary
-          ..strokeWidth = 1
-          ..style = PaintingStyle.stroke;
-    const dashWidth = 6.0;
-    const dashSpace = 4.0;
-    final double x = 0;
-    final double y = 0;
-    final double w = size.width;
-    final double h = size.height;
-    // Top
-    _drawDashedLine(
-      canvas,
-      Offset(x, y),
-      Offset(x + w, y),
-      paint,
-      dashWidth,
-      dashSpace,
-    );
-    // Right
-    _drawDashedLine(
-      canvas,
-      Offset(x + w, y),
-      Offset(x + w, y + h),
-      paint,
-      dashWidth,
-      dashSpace,
-    );
-    // Bottom
-    _drawDashedLine(
-      canvas,
-      Offset(x + w, y + h),
-      Offset(x, y + h),
-      paint,
-      dashWidth,
-      dashSpace,
-    );
-    // Left
-    _drawDashedLine(
-      canvas,
-      Offset(x, y + h),
-      Offset(x, y),
-      paint,
-      dashWidth,
-      dashSpace,
-    );
-  }
-
-  void _drawDashedLine(
-    Canvas canvas,
-    Offset start,
-    Offset end,
-    Paint paint,
-    double dashWidth,
-    double dashSpace,
-  ) {
-    double dx = end.dx - start.dx;
-    double dy = end.dy - start.dy;
-    double distance = math.sqrt(dx * dx + dy * dy);
-    double dashCount = distance / (dashWidth + dashSpace);
-    double x = start.dx;
-    double y = start.dy;
-    double stepX = dx / dashCount;
-    double stepY = dy / dashCount;
-    for (int i = 0; i < dashCount; i++) {
-      final x2 = x + stepX * (dashWidth / (dashWidth + dashSpace));
-      final y2 = y + stepY * (dashWidth / (dashWidth + dashSpace));
-      canvas.drawLine(Offset(x, y), Offset(x2, y2), paint);
-      x += stepX;
-      y += stepY;
-    }
-  }
+class _GuestGiftWidget extends StatelessWidget {
+  const _GuestGiftWidget({super.key});
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  Widget build(BuildContext context) {
+    final cubit = context.read<AddGuestCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.giftDetails,
+      builder: (BuildContext context, snapshot, Widget? child) {
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextButton.icon(
+              onPressed: () => cubit.giftDetails.value = !snapshot,
+              label: Text(context.strings.gifts),
+              iconAlignment: IconAlignment.end,
+              icon: Icon(snapshot ? Icons.expand_less : Icons.expand_more),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.cTextBlue,
+                textStyle: context.textStyles.textStyle14.copyWith(
+                  color: AppColors.cTextBlue,
+                  fontWeight: FontWeight.w700,
+                ),
+                padding: EdgeInsets.symmetric(vertical: 5),
+              ),
+            ),
+            SizedBox(height: 10),
+            ...snapshot
+                ? [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: InputTextWidget(
+                          controller: TextEditingController(),
+                          hintText: context.strings.description,
+                          prefixIcon: Icon(Icons.card_giftcard_outlined),
+                        ),
+                      ),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: InputTextWidget(
+                          controller: TextEditingController(),
+                          hintText: context.strings.value,
+                          prefixIcon: Icon(Icons.euro),
+                        ),
+                      ),
+                    ],
+                  ),
+                ]
+                : [],
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _AddAttachmentWidget extends StatelessWidget {
+  const _AddAttachmentWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton.icon(
+      onPressed: () {},
+      icon: Icon(Icons.add_circle_outline, size: 25),
+      label: Text(
+        context.strings.addAttachment,
+        style: context.textStyles.textStyle16.copyWith(
+          color: AppColors.cTextBlue,
+        ),
+      ),
+    );
+  }
 }

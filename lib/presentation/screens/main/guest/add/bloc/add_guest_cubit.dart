@@ -24,4 +24,6 @@ class AddGuestCubit extends Cubit<AddGuestState> {
   final address = TextEditingController();
   final notes = TextEditingController();
   final accommodation = ValueNotifier<String?>(null);
+  final giftDetails = ValueNotifier(false);
+
 }

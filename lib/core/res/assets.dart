@@ -35,6 +35,11 @@ class AppIcons {
   static const icGenderMale = 'assets/icons/ic_gender_male.svg';
   static const icGenderFemale = 'assets/icons/ic_gender_female.svg';
   static const icGenderOther = 'assets/icons/ic_gender_other.svg';
+  static const icEvent = 'assets/icons/ic_event.svg';
+  static const icMenu = 'assets/icons/ic_menu.svg';
+  static const icTable = 'assets/icons/ic_table.svg';
+  static const icUsers = 'assets/icons/ic_users.svg';
+  static const icNote = 'assets/icons/ic_note.svg';
 }
 
 class AppImages {
