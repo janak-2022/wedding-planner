@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class OnboardingQuestionDateWidget extends StatelessWidget {
@@ -42,20 +43,43 @@ class OnboardingQuestionYearWidget extends StatelessWidget {
 
     final years = List.generate(5, (index) {
       return (DateTime.now().year + index).toString();
-    });
+    })..add(context.strings.other);
 
     return WeddingQuestionWidget(
       title: context.strings.weddingYearTitle,
       description: context.strings.weddingYearSubtitle,
       child: ValueListenableBuilder(
         valueListenable: cubit.year,
-        builder: (context, snapshot, _) {
-          return ItemSelectionListWidget(
-            value: snapshot.text,
-            items: years..add(context.strings.other),
-            onChanged: (value, index) => cubit.year.text = value,
+        builder: (context, snapshot, child) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ItemSelectionListWidget(
+                value: snapshot.text,
+                items: years,
+                onChanged: (value, index) => cubit.year.text = value,
+              ),
+              ...snapshot.text == context.strings.other
+                  ? [SizedBox(height: 10), child ?? const SizedBox()]
+                  : [],
+            ],
           );
         },
+        child: InputTextWidget(
+          controller: cubit.otherYear,
+          hintText: context.strings.enterWeddingYear,
+          keyboardType: TextInputType.number,
+          prefixIcon: SvgPicture.asset(AppIcons.icCalendar),
+          maxLength: 4,
+          textInputAction: TextInputAction.done,
+          autoValidateMode: AutovalidateMode.onUserInteraction,
+          validator: (value) {
+            return context.validator.validateEmptyField(
+              value,
+              context.strings.erMarriageYearOtherEmpty,
+            );
+          },
+        ),
       ),
     );
   }

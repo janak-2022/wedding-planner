@@ -24,6 +24,16 @@ class AuthCubit extends Cubit<AuthState> {
 
   final isPhoneSelected = ValueNotifier<bool>(true);
 
+  bool isLoading(BuildContext context) {
+    return state.maybeWhen(
+      authenticating: () => true,
+      orElse: () {
+        final cubit = context.read<ProfileCubit>();
+        return cubit.state.maybeWhen(loading: () => true, orElse: () => false);
+      },
+    );
+  }
+
   void init() => _onCheckAuthentication();
 
   Future<void> _onCheckAuthentication() async {

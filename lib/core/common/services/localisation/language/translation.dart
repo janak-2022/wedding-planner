@@ -187,6 +187,8 @@ abstract interface class Translation {
 
   String get erAmountEmpty;
 
+  String get erAmountInvalid;
+
   String get erVerificationCodeEmpty;
 
   String get erVerificationCodeInvalid;
@@ -287,7 +289,11 @@ abstract interface class Translation {
 
   String get friToSun;
 
+  String get enterWeddingYear;
+
   String get erMarriageYearEmpty;
+
+  String get erMarriageYearOtherEmpty;
 
   String get erPartnerTypeEmpty;
 

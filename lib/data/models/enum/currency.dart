@@ -1,20 +1,14 @@
 enum Currency {
-  ars(symbol: '\$', currencyCode: 'ARS', countryCode: 'AR'),
-  eur(symbol: '€', currencyCode: 'EURO', countryCode: 'EU'),
-  syp(symbol: '£', currencyCode: 'SYP', countryCode: 'SY'),
-  usd(symbol: '\$', currencyCode: 'USD', countryCode: 'US'),
-  cad(symbol: '\$', currencyCode: 'CAD', countryCode: 'CA'),
-  cop(symbol: '\$', currencyCode: 'COP', countryCode: 'CO');
+  eur(symbol: '€', currencyCode: 'EUR'),
+  gbp(symbol: '£', currencyCode: 'GBP'),
+  usd(symbol: '\$', currencyCode: 'USD'),
+  cad(symbol: '\$', currencyCode: 'CAD'),
+  rub(symbol: '₽', currencyCode: 'RUB');
 
   final String symbol;
   final String currencyCode;
-  final String countryCode;
 
-  const Currency({
-    required this.symbol,
-    required this.currencyCode,
-    required this.countryCode,
-  });
+  const Currency({required this.symbol, required this.currencyCode});
 
   String get key => name;
 

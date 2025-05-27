@@ -68,6 +68,7 @@ class _LanguageDropDownWidget extends StatelessWidget {
           valueListenable: cubit.language,
           builder: (context, snapshot, _) {
             return CustomDropdownButton2<Language>(
+              key: ValueKey(snapshot),
               value: snapshot,
               hint: context.strings.selectLanguage,
               dropdownItems: List<Language>.from(Language.values.map((e) => e)),
@@ -98,6 +99,16 @@ class _LanguageDropDownWidget extends StatelessWidget {
               onChanged: (item) {
                 if (item != null) {
                   cubit.language.value = item;
+
+                  logger.fine(item);
+
+                  if (item == Language.english) {
+                    cubit.currency.value = Currency.usd;
+                  } else if (item == Language.russian) {
+                    cubit.currency.value = Currency.rub;
+                  } else {
+                    cubit.currency.value = Currency.eur;
+                  }
                 }
               },
             );
@@ -129,6 +140,7 @@ class _CurrencyDropDownWidget extends StatelessWidget {
           valueListenable: cubit.currency,
           builder: (context, snapshot, _) {
             return CustomDropdownButton2<Currency>(
+              key: ValueKey(snapshot),
               value: snapshot,
               hint: context.strings.selectCurrency,
               dropdownItems: List<Currency>.from(Currency.values.map((e) => e)),

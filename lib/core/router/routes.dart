@@ -33,8 +33,6 @@ class Routes {
         '${RoutesNames.root}${RoutesNames.profile}',
       ];
 
-      /*     return SplashRoute().location;*/
-
       return aCubit.state.maybeWhen(
         unauthenticated: (initial) {
           if (initial != null) {
@@ -77,11 +75,7 @@ class Routes {
               },
               failed: (message) {
                 if (state.matchedLocation == const SplashRoute().location) {
-                  //
                   return const LoginRoute().location;
-                }
-                if (state.matchedLocation == const LoginRoute().location) {
-                  //
                 }
                 return null;
               },
