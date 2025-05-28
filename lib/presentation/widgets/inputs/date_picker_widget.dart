@@ -8,8 +8,9 @@ class DatePickerWidget extends StatelessWidget {
   const DatePickerWidget({
     super.key,
     this.selected,
-    this.enabled = true,
     this.validator,
+    this.enabled = true,
+    this.enablePastDates = false,
     required this.hintText,
     required this.onDateChange,
   });
@@ -17,6 +18,7 @@ class DatePickerWidget extends StatelessWidget {
   final bool enabled;
   final String hintText;
   final DateTime? selected;
+  final bool enablePastDates;
   final FormFieldValidator<String>? validator;
   final ValueChanged<DateTime> onDateChange;
 
@@ -42,7 +44,7 @@ class DatePickerWidget extends StatelessWidget {
     final date = await showDatePicker(
       context: context,
       initialDate: DateTime.now(),
-      firstDate: DateTime.now(),
+      firstDate: enablePastDates ? DateTime(20000) : DateTime.now(),
       lastDate: DateTime(DateTime.now().year + 20),
     );
 
