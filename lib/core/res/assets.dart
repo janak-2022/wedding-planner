@@ -40,6 +40,13 @@ class AppIcons {
   static const icTable = 'assets/icons/ic_table.svg';
   static const icUsers = 'assets/icons/ic_users.svg';
   static const icNote = 'assets/icons/ic_note.svg';
+  static const icBottomMenu = 'assets/icons/ic_bottom_menu.svg';
+  static const icClose = 'assets/icons/ic_close.svg';
+  static const icSortFilter = 'assets/icons/ic_sort_filter.svg';
+  static const icAnalytics = 'assets/icons/ic_analytics.svg';
+  static const icSelect = 'assets/icons/ic_select.svg';
+  static const icSearch = 'assets/icons/ic_search.svg';
+  static const icExport = 'assets/icons/ic_export.svg';
 }
 
 class AppImages {

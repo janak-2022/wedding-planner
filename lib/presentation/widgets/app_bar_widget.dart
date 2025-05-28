@@ -7,11 +7,13 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     this.title,
     this.onBack,
     this.automaticallyBackButton = true,
+    this.actions
   });
 
   final String? title;
   final VoidCallback? onBack;
   final bool automaticallyBackButton;
+  final List<Widget>? actions;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +27,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
         () => null,
       ),
       title: title != null ? Text(title ?? context.strings.appName) : null,
+      actions: actions,
     );
   }
 

@@ -326,4 +326,28 @@ abstract interface class Translation {
   String get child;
 
   String get baby;
+
+  String get sortAndFilter;
+
+  String get analytics;
+
+  String get search;
+
+  String get export;
+
+  String get newestGuestsAdded;
+
+  String get sortBy;
+
+  String get filter;
+
+  String get notInvited;
+
+  String get mandatory;
+
+  String get optional;
+
+  String get apply;
+
+  String get reset;
 }

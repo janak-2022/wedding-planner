@@ -513,4 +513,40 @@ class English implements Translation {
 
   @override
   String get baby => 'Baby';
+
+  @override
+  String get sortAndFilter => "Sort & Filter";
+
+  @override
+  String get analytics => "Analytics";
+
+  @override
+  String get search => "Search";
+
+  @override
+  String get export => "Export";
+
+  @override
+  String get newestGuestsAdded => "Newest Guests added";
+
+  @override
+  String get sortBy => "Sort By";
+
+  @override
+  String get filter => "Filter";
+
+  @override
+  String get notInvited => "Not Invited";
+
+  @override
+  String get mandatory => "Mandatory";
+
+  @override
+  String get optional => "Optional";
+
+  @override
+  String get apply => "Apply";
+
+  @override
+  String get reset => "Reset";
 }

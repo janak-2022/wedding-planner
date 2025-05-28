@@ -125,3 +125,39 @@ Future<bool?> showInvitationInformationDialog(
     positiveLabel: context.strings.okay,
   );
 }
+
+Future<T?> showBottomSheetDialog<T>(
+  BuildContext context, {
+  required Widget child,
+  bool isScrollControlled = true,
+  bool isDismissible = true,
+  bool isDraggable = true,
+}) async {
+  return await showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: isScrollControlled,
+    isDismissible: isDismissible,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.only(
+        topRight: Radius.circular(20),
+        topLeft: Radius.circular(20),
+      ),
+    ),
+    backgroundColor: Colors.white,
+    builder: (BuildContext context) {
+      return isDraggable
+          ? Builder(
+            builder: (context) {
+              return DraggableScrollableSheet(
+                initialChildSize: 0.7,
+                minChildSize: 0.3,
+                maxChildSize: 0.74,
+                expand: false,
+                builder: (context, _) => child,
+              );
+            },
+          )
+          : child;
+    },
+  );
+}
