@@ -370,8 +370,4 @@ abstract interface class Translation {
   String get tableName;
 
   String get tableCapacity;
-
-  String get tableName;
-
-  String get tableCapacity;
 }

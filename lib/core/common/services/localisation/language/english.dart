@@ -580,10 +580,4 @@ class English implements Translation {
 
   @override
   String get tableCapacity => 'Table Capacity';
-
-  @override
-  String get tableName => 'Table Name';
-
-  @override
-  String get tableCapacity => 'Table Capacity';
 }
