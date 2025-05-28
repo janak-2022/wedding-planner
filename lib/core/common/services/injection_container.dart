@@ -48,6 +48,9 @@ void _diDataSources() {
     )
     ..registerLazySingleton<WeddingDataSource>(
       () => WeddingDataSourceImpl(sl(), sl(), sl()),
+    )
+    ..registerLazySingleton<DropDownDataSource>(
+      () => DropDownDataSourceImpl(sl(), sl(), sl()),
     );
 }
 
@@ -62,6 +65,9 @@ void _diRepositories() {
     )
     ..registerLazySingleton<WeddingRepository>(
       () => WeddingRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<DropdownRepository>(
+      () => DropdownRepositoryImpl(sl()),
     );
 }
 
@@ -80,7 +86,13 @@ void _diUseCases() {
     ..registerLazySingleton(() => ValidateCodeUC(sl()))
     ..registerLazySingleton(() => ForgotPasswordUC(sl()))
     ..registerLazySingleton(() => ResetPasswordUC(sl()))
-    ..registerLazySingleton(() => CreateWeddingUC(sl()));
+    ..registerLazySingleton(() => CreateWeddingUC(sl()))
+    ..registerLazySingleton(() => GetTablesUseCase(sl()))
+    ..registerLazySingleton(() => GetTagsUseCase(sl()))
+    ..registerLazySingleton(() => GetAccommodationsUseCase(sl()))
+    ..registerLazySingleton(() => GetEventsUseCase(sl()))
+    ..registerLazySingleton(() => GetMenusUseCase(sl()))
+    ..registerLazySingleton(() => GetRelationshipsUseCase(sl()));
 }
 
 void _diPresentations() {
@@ -97,6 +109,8 @@ void _diPresentations() {
     ..registerFactory(() => GuestsCubit())
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => SupplierCubit())
+    ..registerLazySingleton(() => DropDownCubit(sl()))
+
     ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
 
   sl
@@ -113,7 +127,7 @@ void _diPresentations() {
     ..registerLazySingleton(ChecklistScreen.new)
     ..registerLazySingleton(GuestsScreen.new)
     ..registerLazySingleton(() => AddGuestScreen())
-    ..registerLazySingleton(AddGuestCubit.new)
+    ..registerLazySingleton(() => AddGuestCubit())
     ..registerLazySingleton(BudgetScreen.new)
     ..registerLazySingleton(SupplierScreen.new)
     ..registerLazySingleton(ProfileScreen.new);

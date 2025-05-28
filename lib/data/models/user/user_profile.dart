@@ -22,6 +22,13 @@ abstract class UserProfile with _$UserProfile {
 
   factory UserProfile.fromJson(Map<String, dynamic> json) =>
       _$UserProfileFromJson(json);
+
+  Wedding? get wedding {
+    if (weddings.isNotEmpty) {
+      return weddings.first;
+    }
+    return null;
+  }
 }
 
 @freezed

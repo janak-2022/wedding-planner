@@ -78,9 +78,11 @@ class _GuestListScreenState extends State<GuestsScreen>
 
   Future<void> _showMenuDialog(BuildContext context) async {
     final result = await showBottomSheetDialog<MenuType>(
-        context, child: MenuBottomSheet(),
-        isDraggable: false,
-        isDismissible: false);
+      context,
+      child: MenuBottomSheet(),
+      isDraggable: false,
+      isDismissible: false,
+    );
 
     switch (result) {
       case MenuType.sortFilter:

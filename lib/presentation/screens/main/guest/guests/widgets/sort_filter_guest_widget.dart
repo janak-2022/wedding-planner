@@ -33,11 +33,16 @@ class SortFilterGuestWidget extends StatelessWidget {
   }
 }
 
-class _GuestSortByWidget extends StatelessWidget {
+class _GuestSortByWidget extends StatefulWidget {
+  @override
+  State<_GuestSortByWidget> createState() => _GuestSortByWidgetState();
+}
+
+class _GuestSortByWidgetState extends State<_GuestSortByWidget> {
+  final sortByValue = ValueNotifier<String?>(null);
+
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<GuestsCubit>();
-
     final List<String> guests = [
       "Sophie Weber",
       "Hannah Klein",
@@ -45,7 +50,7 @@ class _GuestSortByWidget extends StatelessWidget {
     ];
 
     return ValueListenableBuilder(
-      valueListenable: cubit.sortByValue,
+      valueListenable: sortByValue,
       builder: (context, snapshot, _) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,7 +67,7 @@ class _GuestSortByWidget extends StatelessWidget {
               value: snapshot,
               dropdownItems: guests,
               hint: context.strings.newestGuestsAdded,
-              onChanged: (value) => cubit.sortByValue.value = value,
+              onChanged: (value) => sortByValue.value = value,
               itemBuilder: (item, index) {
                 return Row(
                   children: [
@@ -84,11 +89,16 @@ class _GuestSortByWidget extends StatelessWidget {
   }
 }
 
-class _GuestFilterWidget extends StatelessWidget {
+class _GuestFilterWidget extends StatefulWidget {
+  @override
+  State<_GuestFilterWidget> createState() => _GuestFilterWidgetState();
+}
+
+class _GuestFilterWidgetState extends State<_GuestFilterWidget> {
+  final filterValue = ValueNotifier<String?>(null);
+
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<GuestsCubit>();
-
     final tabs = [
       context.strings.notInvited,
       context.strings.invited,
@@ -97,7 +107,7 @@ class _GuestFilterWidget extends StatelessWidget {
     ];
 
     return ValueListenableBuilder(
-      valueListenable: cubit.filterValue,
+      valueListenable: filterValue,
       builder: (context, snapshot, _) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,7 +123,7 @@ class _GuestFilterWidget extends StatelessWidget {
             GuestTabsWidget(
               selected: snapshot,
               tabs: tabs,
-              onTabSelected: (value, index) => cubit.filterValue.value = value,
+              onTabSelected: (value, index) => filterValue.value = value,
             ),
           ],
         );
@@ -122,15 +132,20 @@ class _GuestFilterWidget extends StatelessWidget {
   }
 }
 
-class _GuestTypeWidget extends StatelessWidget {
+class _GuestTypeWidget extends StatefulWidget {
   const _GuestTypeWidget();
 
   @override
-  Widget build(BuildContext context) {
-    final cubit = context.read<GuestsCubit>();
+  State<_GuestTypeWidget> createState() => _GuestTypeWidgetState();
+}
 
+class _GuestTypeWidgetState extends State<_GuestTypeWidget> {
+  final guestType = ValueNotifier<String?>(null);
+
+  @override
+  Widget build(BuildContext context) {
     return ValueListenableBuilder(
-      valueListenable: cubit.guestType,
+      valueListenable: guestType,
       builder: (context, snapshot, _) {
         return GuestTabsWidget(
           selected: snapshot,
@@ -139,7 +154,7 @@ class _GuestTypeWidget extends StatelessWidget {
             context.strings.child,
             context.strings.baby,
           ],
-          onTabSelected: (value, index) => cubit.guestType.value = value,
+          onTabSelected: (value, index) => guestType.value = value,
         );
       },
     );

@@ -99,7 +99,7 @@ class PreferenceManager {
     return _getStringPref(_prefCurrency);
   }
 
-  Future<void> setUserProfile(UserProfile data) {
+  Future<void> setUserProfile(UserProfile data) async {
     return _setPref(_prefUser, jsonEncode(data.toJson()), _prefTypeString);
   }
 
@@ -110,6 +110,14 @@ class PreferenceManager {
     } else {
       return null;
     }
+  }
+
+  Future<Wedding?> getWedding() async {
+    final profile = await getUserProfile();
+    if (profile != null && profile.wedding != null) {
+      return profile.wedding!;
+    }
+    return null;
   }
 
   Future<String> getToken() async {

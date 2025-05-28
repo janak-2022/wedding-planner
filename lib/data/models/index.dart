@@ -6,3 +6,4 @@ export 'mobile/index.dart';
 export 'pagination/index.dart';
 export 'user/index.dart';
 export 'wedding/index.dart';
+export 'dropdown/index.dart';

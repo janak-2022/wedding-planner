@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -23,6 +25,7 @@ class Routes {
 
       final aCubit = sl<AuthCubit>();
       final pCubit = sl<ProfileCubit>();
+      final dCubit = sl<DropDownCubit>();
 
       final protectedRoutes = [
         '${RoutesNames.root}${RoutesNames.home}',
@@ -67,6 +70,7 @@ class Routes {
               if (!data.weddingCreated && data.weddings.isEmpty) {
                 return OnboardingQuestionsRoute().location;
               }
+              unawaited(dCubit.init());
               return const HomeRoute().location;
             }
 

@@ -47,4 +47,39 @@ abstract class RetrofitService {
   Future<HttpResponse<BaseResponse>> createWedding(
     @Body() WeddingParams params,
   );
+
+  @POST(epTables)
+  Future<HttpResponse<GenericResponse<PaginationData<Dropdown>>>> getTables(
+    @Path(pkId) String id,
+    @Body() PaginationParams params,
+  );
+
+  @POST(epMenu)
+  Future<HttpResponse<GenericResponse<PaginationData<Dropdown>>>> getMenus(
+    @Path(pkId) String id,
+    @Body() PaginationParams params,
+  );
+
+  @POST(epAccommodation)
+  Future<HttpResponse<GenericResponse<PaginationData<Dropdown>>>> getAccommodation(
+    @Path(pkId) String id,
+    @Body() PaginationParams params,
+  );
+
+  @POST(epRelationship)
+  Future<HttpResponse<GenericResponse<PaginationData<Dropdown>>>> getRelationship(
+    @Path(pkId) String id,
+    @Body() PaginationParams params,
+  );
+
+  @POST(epTag)
+  Future<HttpResponse<GenericResponse<PaginationData<Dropdown>>>> getTag(
+    @Path(pkId) String id,
+    @Body() PaginationParams params,
+  );
+  @POST(epEvent)
+  Future<HttpResponse<GenericResponse<PaginationData<Dropdown>>>> getEvent(
+    @Path(pkId) String id,
+    @Body() PaginationParams params,
+  );
 }

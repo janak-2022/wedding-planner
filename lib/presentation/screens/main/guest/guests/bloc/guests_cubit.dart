@@ -8,7 +8,4 @@ part 'guests_state.dart';
 class GuestsCubit extends Cubit<GuestsState> {
   GuestsCubit() : super(const GuestsState.initial());
 
-  final sortByValue = ValueNotifier<String?>(null);
-  final filterValue = ValueNotifier<String?>(null);
-  final guestType = ValueNotifier<String?>(null);
 }
