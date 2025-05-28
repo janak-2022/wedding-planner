@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -7,13 +8,13 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     this.title,
     this.onBack,
     this.automaticallyBackButton = true,
-    this.actions
+    this.onFilterMenuTap,
   });
 
   final String? title;
   final VoidCallback? onBack;
   final bool automaticallyBackButton;
-  final List<Widget>? actions;
+  final VoidCallback? onFilterMenuTap;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +28,13 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
         () => null,
       ),
       title: title != null ? Text(title ?? context.strings.appName) : null,
-      actions: actions,
+      actions: [
+        if (onFilterMenuTap != null)
+          IconButton(
+            onPressed: onFilterMenuTap,
+            icon: SvgPicture.asset(AppIcons.icBottomMenu),
+          ),
+      ],
     );
   }
 
