@@ -1,0 +1,1 @@
+export 'get_accommodations_use_case.dart';
