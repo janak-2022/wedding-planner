@@ -27,8 +27,6 @@ class CustomDropdownButton2<T> extends StatefulWidget {
   final T? value;
   final List<T> dropdownItems;
   final ValueChanged<T?>? onChanged;
-
-  /*  final DropdownButtonBuilder? selectedItemBuilder;*/
   final Widget Function(T, int)? selectedItemBuilder;
   final Widget Function(T, int) itemBuilder;
   final double? buttonHeight, buttonWidth;
@@ -43,15 +41,6 @@ class CustomDropdownButton2<T> extends StatefulWidget {
 }
 
 class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
-
-  @override
-  void didUpdateWidget(covariant CustomDropdownButton2<T> oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.value != widget.value) {
-      setState(() {});
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return FormField(
@@ -155,11 +144,12 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
                   iconDisabledColor: AppColors.cInputIcon,
                 ),
                 dropdownStyleData: DropdownStyleData(
+                  elevation: 8,
+                  maxHeight: 300,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  elevation: 8,
                 ),
                 menuItemStyleData: MenuItemStyleData(
                   padding: const EdgeInsets.only(left: 0, right: 0),
