@@ -7,7 +7,7 @@ class GuestInvitationTabsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
+    final cubit = context.read<CreateGuestCubit>();
 
     final tabs = [
       context.strings.toInvite,

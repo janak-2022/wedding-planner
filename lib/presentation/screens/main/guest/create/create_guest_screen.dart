@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class AddGuestScreen extends StatelessWidget {
-  const AddGuestScreen({super.key});
+class CreateGuestScreen extends StatelessWidget {
+  const CreateGuestScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +64,7 @@ class AddGuestScreen extends StatelessWidget {
                   SizedBox(height: 10),
                   GuestGiftWidget(),
                   SizedBox(height: 10),
-                  _AddAttachmentWidget(),
+                  _AttachmentWidget(),
                   SizedBox(height: 32),
                   ButtonWidget.elevated(
                     text: context.strings.add,
@@ -87,7 +87,7 @@ class _GuestNameWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
+    final cubit = context.read<CreateGuestCubit>();
 
     return Row(
       children: [
@@ -116,7 +116,7 @@ class _GuestAddressWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
+    final cubit = context.read<CreateGuestCubit>();
 
     return InputTextWidget(
       controller: cubit.address,
@@ -131,7 +131,7 @@ class _GuestNotesWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
+    final cubit = context.read<CreateGuestCubit>();
 
     return InputTextWidget(
       controller: cubit.notes,
@@ -141,8 +141,8 @@ class _GuestNotesWidget extends StatelessWidget {
   }
 }
 
-class _AddAttachmentWidget extends StatelessWidget {
-  const _AddAttachmentWidget();
+class _AttachmentWidget extends StatelessWidget {
+  const _AttachmentWidget();
 
   @override
   Widget build(BuildContext context) {

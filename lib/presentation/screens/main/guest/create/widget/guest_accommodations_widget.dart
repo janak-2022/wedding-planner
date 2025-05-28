@@ -3,30 +3,35 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class GuestEventWidget extends StatelessWidget {
-  const GuestEventWidget();
+class GuestAccommodationsWidget extends StatelessWidget {
+  const GuestAccommodationsWidget();
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
+    final cubit = context.read<CreateGuestCubit>();
 
     return ValueListenableBuilder(
-      valueListenable: context.read<DropDownCubit>().events,
+      valueListenable: context.read<DropDownCubit>().accommodations,
       builder: (context, items, _) {
         return ValueListenableBuilder(
-          valueListenable: cubit.event,
+          valueListenable: cubit.accommodation,
           builder: (context, snapshot, _) {
             return CustomDropdownButton2<DropDown>(
-              hint: context.strings.additionalEvent,
+              hint: context.strings.accommodation,
+              hintIcon: SvgPicture.asset(AppIcons.icUsers),
               value: snapshot,
-              hintIcon: SvgPicture.asset(AppIcons.icEvent),
               dropdownItems: items,
-              onChanged: (value) => cubit.event.value = value,
+              onChanged: (value) => cubit.accommodation.value = value,
               itemBuilder: (item, index) {
                 return Row(
                   children: [
                     Text(item.name, style: context.textStyles.textStyle16),
                     Spacer(),
+                    Text(
+                      '${item.allocated}/${item.capacity}',
+                      style: context.textStyles.textStyle16,
+                    ),
+                    SizedBox(width: 30),
                     InkWell(
                       child: SvgPicture.asset(
                         AppIcons.icEditDropdown,
@@ -41,14 +46,14 @@ class GuestEventWidget extends StatelessWidget {
               selectedItemBuilder: (item, index) {
                 return Row(
                   children: [
-                    SvgPicture.asset(AppIcons.icEvent),
+                    SvgPicture.asset(AppIcons.icUsers),
                     const SizedBox(width: 10),
                     Text(item.name, style: context.textStyles.textStyle16),
                   ],
                 );
               },
               bottomWidget: BlueAddTextButtonInfoWidget(
-                text: context.strings.addNewEvent,
+                text: context.strings.addNewAccommodation,
                 onPressed: () {},
               ),
             );

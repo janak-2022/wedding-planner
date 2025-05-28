@@ -8,7 +8,7 @@ class GuestAgeGenderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
+    final cubit = context.read<CreateGuestCubit>();
 
     return _GenderSelector();
   }
@@ -22,7 +22,7 @@ class _GenderSelector extends StatefulWidget {
 class _GenderSelectorState extends State<_GenderSelector> {
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
+    final cubit = context.read<CreateGuestCubit>();
 
     return ValueListenableBuilder(
       valueListenable: cubit.gender,

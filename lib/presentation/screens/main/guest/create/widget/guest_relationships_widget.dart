@@ -3,43 +3,29 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class GuestAccommodationsWidget extends StatelessWidget {
-  const GuestAccommodationsWidget();
+class GuestRelationshipsWidget extends StatelessWidget {
+  const GuestRelationshipsWidget();
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
+    final cubit = context.read<CreateGuestCubit>();
 
     return ValueListenableBuilder(
-      valueListenable: context.read<DropDownCubit>().accommodations,
+      valueListenable: context.read<DropDownCubit>().relationships,
       builder: (context, items, _) {
         return ValueListenableBuilder(
-          valueListenable: cubit.accommodation,
+          valueListenable: cubit.relation,
           builder: (context, snapshot, _) {
             return CustomDropdownButton2<DropDown>(
-              hint: context.strings.accommodation,
-              hintIcon: SvgPicture.asset(AppIcons.icUsers),
+              hint: context.strings.relationship,
               value: snapshot,
+              hintIcon: SvgPicture.asset(AppIcons.icUsers),
               dropdownItems: items,
-              onChanged: (value) => cubit.accommodation.value = value,
+              onChanged: (value) => cubit.relation.value = value,
               itemBuilder: (item, index) {
                 return Row(
                   children: [
                     Text(item.name, style: context.textStyles.textStyle16),
-                    Spacer(),
-                    Text(
-                      '${item.allocated}/${item.capacity}',
-                      style: context.textStyles.textStyle16,
-                    ),
-                    SizedBox(width: 30),
-                    InkWell(
-                      child: SvgPicture.asset(
-                        AppIcons.icEditDropdown,
-                        width: 18,
-                        height: 18,
-                      ),
-                      onTap: () {},
-                    ),
                   ],
                 );
               },
@@ -53,7 +39,7 @@ class GuestAccommodationsWidget extends StatelessWidget {
                 );
               },
               bottomWidget: BlueAddTextButtonInfoWidget(
-                text: context.strings.addNewAccommodation,
+                text: context.strings.addNewRelationship,
                 onPressed: () {},
               ),
             );

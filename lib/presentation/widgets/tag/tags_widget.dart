@@ -11,7 +11,7 @@ class TagsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
+    final cubit = context.read<CreateGuestCubit>();
 
     return ValueListenableBuilder(
       valueListenable: context.read<DropDownCubit>().tags,

@@ -3,26 +3,25 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class GuestMenusWidget extends StatelessWidget {
-  const GuestMenusWidget();
+class GuestEventWidget extends StatelessWidget {
+  const GuestEventWidget();
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
+    final cubit = context.read<CreateGuestCubit>();
 
     return ValueListenableBuilder(
-      valueListenable: context.read<DropDownCubit>().menus,
-
+      valueListenable: context.read<DropDownCubit>().events,
       builder: (context, items, _) {
         return ValueListenableBuilder(
-          valueListenable: cubit.menu,
+          valueListenable: cubit.event,
           builder: (context, snapshot, _) {
             return CustomDropdownButton2<DropDown>(
-              hint: context.strings.menu,
+              hint: context.strings.additionalEvent,
               value: snapshot,
-              hintIcon: SvgPicture.asset(AppIcons.icMenu),
+              hintIcon: SvgPicture.asset(AppIcons.icEvent),
               dropdownItems: items,
-              onChanged: (value) => cubit.menu.value = value,
+              onChanged: (value) => cubit.event.value = value,
               itemBuilder: (item, index) {
                 return Row(
                   children: [
@@ -42,14 +41,14 @@ class GuestMenusWidget extends StatelessWidget {
               selectedItemBuilder: (item, index) {
                 return Row(
                   children: [
-                    SvgPicture.asset(AppIcons.icMenu),
+                    SvgPicture.asset(AppIcons.icEvent),
                     const SizedBox(width: 10),
                     Text(item.name, style: context.textStyles.textStyle16),
                   ],
                 );
               },
               bottomWidget: BlueAddTextButtonInfoWidget(
-                text: context.strings.addNewMenu,
+                text: context.strings.addNewEvent,
                 onPressed: () {},
               ),
             );

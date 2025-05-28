@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-part 'add_guest_cubit.freezed.dart';
+part 'create_guest_cubit.freezed.dart';
 
-part 'add_guest_state.dart';
+part 'create_guest_state.dart';
 
-class AddGuestCubit extends Cubit<AddGuestState> {
-  AddGuestCubit() : super(const AddGuestState.initial());
+class CreateGuestCubit extends Cubit<CreateGuestState> {
+  CreateGuestCubit() : super(const CreateGuestState.initial());
 
   final firstname = TextEditingController();
   final lastname = TextEditingController();
@@ -27,8 +27,4 @@ class AddGuestCubit extends Cubit<AddGuestState> {
   final notes = TextEditingController();
   final accommodation = ValueNotifier<DropDown?>(null);
   final giftDetails = ValueNotifier(false);
-
-
-
-
 }

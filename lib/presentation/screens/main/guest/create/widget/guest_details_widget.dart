@@ -7,7 +7,7 @@ class GuestDetailsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
+    final cubit = context.read<CreateGuestCubit>();
 
     return ValueListenableBuilder(
       valueListenable: cubit.guestDetails,
@@ -63,7 +63,7 @@ class _GuestTypeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
+    final cubit = context.read<CreateGuestCubit>();
 
     return ValueListenableBuilder(
       valueListenable: cubit.guestType,

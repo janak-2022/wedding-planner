@@ -182,8 +182,8 @@ class AddGuestRoutes extends GoRouteData {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => sl<AddGuestCubit>(),
-      child: sl<AddGuestScreen>(),
+      create: (context) => sl<CreateGuestCubit>(),
+      child: sl<CreateGuestScreen>(),
     );
   }
 }

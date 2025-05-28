@@ -127,8 +127,8 @@ void _diPresentations() {
     ..registerLazySingleton(HomeScreen.new)
     ..registerLazySingleton(ChecklistScreen.new)
     ..registerLazySingleton(GuestsScreen.new)
-    ..registerLazySingleton(() => AddGuestScreen())
-    ..registerLazySingleton(() => AddGuestCubit())
+    ..registerLazySingleton(() => CreateGuestScreen())
+    ..registerLazySingleton(() => CreateGuestCubit())
     ..registerLazySingleton(BudgetScreen.new)
     ..registerLazySingleton(SupplierScreen.new)
     ..registerLazySingleton(ProfileScreen.new);
