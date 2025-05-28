@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class GuestTableWidget extends StatelessWidget {
-  const GuestTableWidget();
+class GuestTablesWidget extends StatelessWidget {
+  const GuestTablesWidget();
 
   @override
   Widget build(BuildContext context) {
