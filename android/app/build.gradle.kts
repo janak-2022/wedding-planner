@@ -59,15 +59,15 @@ android {
     productFlavors {
         create("dev") {
             dimension = "flavour"
-            resValue("string", "app_name", "Perfect Wedding Planner")
+            resValue("string", "app_name", "Wedding")
         }
         create("uat") {
             dimension = "flavour"
-            resValue("string", "app_name", "Perfect Wedding Planner")
+            resValue("string", "app_name", "Wedding")
         }
         create("prod") {
             dimension = "flavour"
-            resValue("string", "app_name", "Perfect Wedding Planner")
+            resValue("string", "app_name", "Wedding")
         }
     }
 }
