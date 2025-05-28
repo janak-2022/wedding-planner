@@ -164,7 +164,6 @@ mixin ThemeMixin {
           minimumSize: Size.zero,
         ),
       ),
-      indicatorColor: primaryColor,
       progressIndicatorTheme: ProgressIndicatorThemeData(color: primaryColor),
       textSelectionTheme: TextSelectionThemeData(
         selectionColor: primarySwatch.shade200,
@@ -200,6 +199,7 @@ mixin ThemeMixin {
       ),
       tabBarTheme: TabBarThemeData(
         indicator: BoxDecoration(color: primaryColor),
+        indicatorColor: primaryColor,
         dividerColor: Colors.transparent,
         indicatorSize: TabBarIndicatorSize.tab,
         labelPadding: EdgeInsets.symmetric(horizontal: 23),

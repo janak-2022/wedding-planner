@@ -1,4 +1,3 @@
-import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -46,7 +45,16 @@ class AddGuestScreen extends StatelessWidget {
                   SizedBox(height: 10),
                   _GuestAccommodation(),
                   SizedBox(height: 10),
-                  _GuestAddNewFieldButton(),
+                  DashButtonWidget(
+                    autoResize: false,
+                    text: context.strings.addNewField,
+                    prefixIcon: Icon(
+                      Icons.add_circle_outline_rounded,
+                      size: 24,
+                    ),
+                    foregroundColor: AppColors.cTextBlue,
+                    onPressed: () {},
+                  ),
                   SizedBox(height: 10),
                   _GuestGiftWidget(),
                   SizedBox(height: 10),
@@ -452,47 +460,6 @@ class _GuestAccommodation extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-}
-
-class _GuestAddNewFieldButton extends StatelessWidget {
-  const _GuestAddNewFieldButton();
-
-  @override
-  Widget build(BuildContext context) {
-    return DottedBorder(
-      options: RoundedRectDottedBorderOptions(
-        radius: Radius.circular(10),
-        borderPadding: EdgeInsets.zero,
-        padding: EdgeInsets.zero,
-        strokeWidth: 1.5,
-        color: Theme.of(context).primaryColor,
-        dashPattern: [10, 5],
-      ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10),
-        onTap: () {},
-        child: Container(
-          width: double.infinity,
-          padding: EdgeInsets.symmetric(vertical: 16),
-          alignment: Alignment.center,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.add_circle, color: AppColors.cTextBlue),
-              SizedBox(width: 8),
-              Text(
-                context.strings.addNewField,
-                style: context.textStyles.textStyle16.copyWith(
-                  color: AppColors.cTextBlue,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
