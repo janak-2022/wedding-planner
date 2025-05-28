@@ -12,7 +12,6 @@ abstract class PaginationParams with _$PaginationParams {
     @JsonKey(includeToJson: false) @Default(1) int page,
     @JsonKey(includeToJson: false) @Default(10) int pageSize,
     @Default(true) bool pagination,
-    @Default('') String search,
     @Default('') String fields,
     @Default(-1) int sort,
     @Default('updatedAt') String sortBy,
