@@ -1,4 +1,3 @@
-import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -46,7 +45,16 @@ class AddGuestScreen extends StatelessWidget {
                   SizedBox(height: 10),
                   _GuestAccommodation(),
                   SizedBox(height: 10),
-                  _GuestAddNewFieldButton(),
+                  DashButtonWidget(
+                    autoResize: false,
+                    text: context.strings.addNewField,
+                    prefixIcon: Icon(
+                      Icons.add_circle_outline_rounded,
+                      size: 24,
+                    ),
+                    foregroundColor: AppColors.cTextBlue,
+                    onPressed: () {},
+                  ),
                   SizedBox(height: 10),
                   _GuestGiftWidget(),
                   SizedBox(height: 10),
@@ -128,16 +136,16 @@ class _GuestDetailsWidget extends StatelessWidget {
             ),
             ...snapshot
                 ? [
-                  GuestAgeGenderWidget(),
-                  SizedBox(height: 10),
-                  _GuestTypeWidget(),
-                  SizedBox(height: 10),
-                  _GuestTableWidget(),
-                  SizedBox(height: 10),
-                  _GuestMenuWidget(),
-                  SizedBox(height: 10),
-                  _GuestEventWidget(),
-                ]
+                    GuestAgeGenderWidget(),
+                    SizedBox(height: 10),
+                    _GuestTypeWidget(),
+                    SizedBox(height: 10),
+                    _GuestTableWidget(),
+                    SizedBox(height: 10),
+                    _GuestMenuWidget(),
+                    SizedBox(height: 10),
+                    _GuestEventWidget(),
+                  ]
                 : [],
           ],
         );
@@ -189,12 +197,37 @@ class _GuestTableWidget extends StatelessWidget {
           itemBuilder: (item, index) {
             return Row(
               children: [
-                SvgPicture.asset(AppIcons.icTable),
-                const SizedBox(width: 10),
                 Text(item, style: context.textStyles.textStyle16),
+                Spacer(),
+                Text('4/8', style: context.textStyles.textStyle16),
+                SizedBox(width: 30),
+                InkWell(
+                  child: SvgPicture.asset(
+                    AppIcons.icEditDropdown,
+                    width: 18,
+                    height: 18,
+                  ),
+                  onTap: () {},
+                ),
               ],
             );
           },
+          selectedItemBuilder: (item, index) {
+            return Row(
+              children: [
+                SvgPicture.asset(AppIcons.icTable),
+                const SizedBox(width: 10),
+                Text(item, style: context.textStyles.textStyle16),
+                Spacer(),
+                Text('4/8', style: context.textStyles.textStyle16),
+                SizedBox(width: 10),
+              ],
+            );
+          },
+          bottomWidget: BlueAddTextButtonInfoWidget(
+            text: context.strings.addNewTable,
+            onPressed: () {},
+          ),
         );
       },
     );
@@ -220,12 +253,32 @@ class _GuestMenuWidget extends StatelessWidget {
           itemBuilder: (item, index) {
             return Row(
               children: [
+                Text(item, style: context.textStyles.textStyle16),
+                Spacer(),
+                InkWell(
+                  child: SvgPicture.asset(
+                    AppIcons.icEditDropdown,
+                    width: 18,
+                    height: 18,
+                  ),
+                  onTap: () {},
+                ),
+              ],
+            );
+          },
+          selectedItemBuilder: (item, index) {
+            return Row(
+              children: [
                 SvgPicture.asset(AppIcons.icMenu),
                 const SizedBox(width: 10),
                 Text(item, style: context.textStyles.textStyle16),
               ],
             );
           },
+          bottomWidget: BlueAddTextButtonInfoWidget(
+            text: context.strings.addNewMenu,
+            onPressed: () {},
+          ),
         );
       },
     );
@@ -251,12 +304,32 @@ class _GuestEventWidget extends StatelessWidget {
           itemBuilder: (item, index) {
             return Row(
               children: [
+                Text(item, style: context.textStyles.textStyle16),
+                Spacer(),
+                InkWell(
+                  child: SvgPicture.asset(
+                    AppIcons.icEditDropdown,
+                    width: 18,
+                    height: 18,
+                  ),
+                  onTap: () {},
+                ),
+              ],
+            );
+          },
+          selectedItemBuilder: (item, index) {
+            return Row(
+              children: [
                 SvgPicture.asset(AppIcons.icEvent),
                 const SizedBox(width: 10),
                 Text(item, style: context.textStyles.textStyle16),
               ],
             );
           },
+          bottomWidget: BlueAddTextButtonInfoWidget(
+            text: context.strings.addNewEvent,
+            onPressed: () {},
+          ),
         );
       },
     );
@@ -278,13 +351,18 @@ class _GuestRelationshipWidget extends StatelessWidget {
           value: snapshot,
           hintIcon: SvgPicture.asset(AppIcons.icUsers),
           dropdownItems: [
-            context.strings.brideFamily,
+            context.strings.brideFriends,
             context.strings.brideFamily,
             context.strings.groomFriends,
             context.strings.groomFamily,
           ],
           onChanged: (value) => cubit.relation.value = value,
           itemBuilder: (item, index) {
+            return Row(
+              children: [Text(item, style: context.textStyles.textStyle16)],
+            );
+          },
+          selectedItemBuilder: (item, index) {
             return Row(
               children: [
                 SvgPicture.asset(AppIcons.icUsers),
@@ -293,6 +371,10 @@ class _GuestRelationshipWidget extends StatelessWidget {
               ],
             );
           },
+          bottomWidget: BlueAddTextButtonInfoWidget(
+            text: context.strings.addNewRelationship,
+            onPressed: () {},
+          ),
         );
       },
     );
@@ -348,57 +430,42 @@ class _GuestAccommodation extends StatelessWidget {
           itemBuilder: (item, index) {
             return Row(
               children: [
+                Text(item, style: context.textStyles.textStyle16),
+                Spacer(),
+                Text('4/8', style: context.textStyles.textStyle16),
+                SizedBox(width: 30),
+                InkWell(
+                  child: SvgPicture.asset(
+                    AppIcons.icEditDropdown,
+                    width: 18,
+                    height: 18,
+                  ),
+                  onTap: () {},
+                ),
+              ],
+            );
+          },
+          selectedItemBuilder: (item, index) {
+            return Row(
+              children: [
                 SvgPicture.asset(AppIcons.icUsers),
                 const SizedBox(width: 10),
                 Text(item, style: context.textStyles.textStyle16),
               ],
             );
           },
+          bottomWidget: BlueAddTextButtonInfoWidget(
+            text: context.strings.addNewAccommodation,
+            onPressed: () {},
+          ),
         );
       },
     );
   }
 }
 
-class _GuestAddNewFieldButton extends StatelessWidget {
-  const _GuestAddNewFieldButton();
-
-  @override
-  Widget build(BuildContext context) {
-    return DottedBorder(
-      dashPattern: [10, 5],
-      radius: Radius.circular(10),
-      borderType: BorderType.RRect,
-      color: AppColors.bluePrimary,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(10),
-        onTap: () {},
-        child: Container(
-          width: double.infinity,
-          padding: EdgeInsets.symmetric(vertical: 16),
-          alignment: Alignment.center,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.add_circle, color: AppColors.cTextBlue),
-              SizedBox(width: 8),
-              Text(
-                context.strings.addNewField,
-                style: context.textStyles.textStyle16.copyWith(
-                  color: AppColors.cTextBlue,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _GuestGiftWidget extends StatelessWidget {
-  const _GuestGiftWidget({super.key});
+  const _GuestGiftWidget();
 
   @override
   Widget build(BuildContext context) {
@@ -428,26 +495,26 @@ class _GuestGiftWidget extends StatelessWidget {
             SizedBox(height: 10),
             ...snapshot
                 ? [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: InputTextWidget(
-                          controller: TextEditingController(),
-                          hintText: context.strings.description,
-                          prefixIcon: Icon(Icons.card_giftcard_outlined),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: InputTextWidget(
+                            controller: TextEditingController(),
+                            hintText: context.strings.description,
+                            prefixIcon: Icon(Icons.card_giftcard_outlined),
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 10),
-                      Expanded(
-                        child: InputTextWidget(
-                          controller: TextEditingController(),
-                          hintText: context.strings.value,
-                          prefixIcon: Icon(Icons.euro),
+                        SizedBox(width: 10),
+                        Expanded(
+                          child: InputTextWidget(
+                            controller: TextEditingController(),
+                            hintText: context.strings.value,
+                            prefixIcon: Icon(Icons.euro),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ]
+                      ],
+                    ),
+                  ]
                 : [],
           ],
         );
@@ -457,7 +524,7 @@ class _GuestGiftWidget extends StatelessWidget {
 }
 
 class _AddAttachmentWidget extends StatelessWidget {
-  const _AddAttachmentWidget({super.key});
+  const _AddAttachmentWidget();
 
   @override
   Widget build(BuildContext context) {

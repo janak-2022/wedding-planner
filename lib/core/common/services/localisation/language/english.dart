@@ -467,6 +467,16 @@ class English implements Translation {
   String get erMarriageYearOtherEmpty => 'Please enter your Wedding Year';
 
   @override
+  String get erMarriageYearLengthInvalid => 'Please enter a valid 4-digit year';
+
+  @override
+  String get erMarriageYearInvalid =>
+      'Year cannot be more than 10 years from now';
+
+  @override
+  String get erMarriageYearPast => 'Year cannot be in the past';
+
+  @override
   String get erPartnerTypeEmpty => 'Please select from Groom or Bride';
 
   @override
@@ -513,6 +523,21 @@ class English implements Translation {
 
   @override
   String get baby => 'Baby';
+
+  @override
+  String get addNewAccommodation => 'Add New Accommodation';
+
+  @override
+  String get addNewRelationship => 'Add New Relationship';
+
+  @override
+  String get addNewTable => 'Add New Table';
+
+  @override
+  String get addNewMenu => 'Add New Menu';
+
+  @override
+  String get addNewEvent => 'Add New Event';
 
   @override
   String get sortAndFilter => "Sort & Filter";

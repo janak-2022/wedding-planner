@@ -15,8 +15,8 @@ class QuestionsBottomButtonWidget extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              TextButtonWidget(
-                text: context.strings.iDoNotKnowYet,
+              TextButton(
+                child: Text(context.strings.iDoNotKnowYet),
                 onPressed: () => cubit.onSkipPressed(context),
               ),
               SizedBox(height: 16),

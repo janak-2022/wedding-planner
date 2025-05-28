@@ -295,6 +295,12 @@ abstract interface class Translation {
 
   String get erMarriageYearOtherEmpty;
 
+  String get erMarriageYearLengthInvalid;
+
+  String get erMarriageYearInvalid;
+
+  String get erMarriageYearPast;
+
   String get erPartnerTypeEmpty;
 
   String get erMarriageSeasonEmpty;
@@ -326,6 +332,16 @@ abstract interface class Translation {
   String get child;
 
   String get baby;
+
+  String get addNewAccommodation;
+
+  String get addNewRelationship;
+
+  String get addNewTable;
+
+  String get addNewMenu;
+
+  String get addNewEvent;
 
   String get sortAndFilter;
 

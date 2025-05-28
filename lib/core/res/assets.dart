@@ -40,6 +40,7 @@ class AppIcons {
   static const icTable = 'assets/icons/ic_table.svg';
   static const icUsers = 'assets/icons/ic_users.svg';
   static const icNote = 'assets/icons/ic_note.svg';
+  static const icEditDropdown = 'assets/icons/ic_edit_dropdown.svg';
   static const icBottomMenu = 'assets/icons/ic_bottom_menu.svg';
   static const icClose = 'assets/icons/ic_close.svg';
   static const icSortFilter = 'assets/icons/ic_sort_filter.svg';

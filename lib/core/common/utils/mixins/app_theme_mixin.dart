@@ -156,7 +156,14 @@ mixin ThemeMixin {
           ),
         ),
       ),
-      indicatorColor: primaryColor,
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          iconSize: 24,
+          foregroundColor: primaryColor,
+          padding: EdgeInsets.zero,
+          minimumSize: Size.zero,
+        ),
+      ),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: primaryColor),
       textSelectionTheme: TextSelectionThemeData(
         selectionColor: primarySwatch.shade200,
@@ -190,8 +197,9 @@ mixin ThemeMixin {
         context,
         primaryColor: primaryColor,
       ),
-      tabBarTheme: TabBarTheme(
+      tabBarTheme: TabBarThemeData(
         indicator: BoxDecoration(color: primaryColor),
+        indicatorColor: primaryColor,
         dividerColor: Colors.transparent,
         indicatorSize: TabBarIndicatorSize.tab,
         labelPadding: EdgeInsets.symmetric(horizontal: 23),

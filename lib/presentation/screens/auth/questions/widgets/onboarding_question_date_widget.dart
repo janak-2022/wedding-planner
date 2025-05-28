@@ -73,12 +73,7 @@ class OnboardingQuestionYearWidget extends StatelessWidget {
           maxLength: 4,
           textInputAction: TextInputAction.done,
           autoValidateMode: AutovalidateMode.onUserInteraction,
-          validator: (value) {
-            return context.validator.validateEmptyField(
-              value,
-              context.strings.erMarriageYearOtherEmpty,
-            );
-          },
+          validator: (value) => context.validator.validateWeddingYear(value),
         ),
       ),
     );
