@@ -140,7 +140,7 @@ class _GuestDetailsWidget extends StatelessWidget {
                     SizedBox(height: 10),
                     _GuestTypeWidget(),
                     SizedBox(height: 10),
-                    _GuestTableWidget(),
+                    GuestTableWidget(),
                     SizedBox(height: 10),
                     _GuestMenuWidget(),
                     SizedBox(height: 10),
@@ -172,62 +172,6 @@ class _GuestTypeWidget extends StatelessWidget {
             context.strings.baby,
           ],
           onTabSelected: (value, index) => cubit.guestType.value = value,
-        );
-      },
-    );
-  }
-}
-
-class _GuestTableWidget extends StatelessWidget {
-  const _GuestTableWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
-
-    return ValueListenableBuilder(
-      valueListenable: cubit.table,
-      builder: (context, snapshot, _) {
-        return CustomDropdownButton2<String>(
-          hint: context.strings.table,
-          value: snapshot,
-          hintIcon: SvgPicture.asset(AppIcons.icTable),
-          dropdownItems: ['Table 1', 'Table 2', 'Table 3'],
-          onChanged: (value) => cubit.table.value = value,
-          itemBuilder: (item, index) {
-            return Row(
-              children: [
-                Text(item, style: context.textStyles.textStyle16),
-                Spacer(),
-                Text('4/8', style: context.textStyles.textStyle16),
-                SizedBox(width: 30),
-                InkWell(
-                  child: SvgPicture.asset(
-                    AppIcons.icEditDropdown,
-                    width: 18,
-                    height: 18,
-                  ),
-                  onTap: () {},
-                ),
-              ],
-            );
-          },
-          selectedItemBuilder: (item, index) {
-            return Row(
-              children: [
-                SvgPicture.asset(AppIcons.icTable),
-                const SizedBox(width: 10),
-                Text(item, style: context.textStyles.textStyle16),
-                Spacer(),
-                Text('4/8', style: context.textStyles.textStyle16),
-                SizedBox(width: 10),
-              ],
-            );
-          },
-          bottomWidget: BlueAddTextButtonInfoWidget(
-            text: context.strings.addNewTable,
-            onPressed: () {},
-          ),
         );
       },
     );

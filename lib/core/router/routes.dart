@@ -53,34 +53,33 @@ class Routes {
 
           return null;
         },
-        authenticated:
-            () => pCubit.state.maybeWhen(
-              initial: () {
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  pCubit.getProfile();
-                });
-                return null;
-              },
-              loading: () => null,
-              success: (data) {
-                logger.fine(data);
-                if (_isInitialRoute(state.matchedLocation)) {
-                  if (!data.weddingCreated && data.weddings.isEmpty) {
-                    return OnboardingQuestionsRoute().location;
-                  }
-                  return const HomeRoute().location;
-                }
+        authenticated: () => pCubit.state.maybeWhen(
+          initial: () {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              pCubit.getProfile();
+            });
+            return null;
+          },
+          loading: () => null,
+          success: (data) {
+            logger.fine(data);
+            if (_isInitialRoute(state.matchedLocation)) {
+              if (!data.weddingCreated && data.weddings.isEmpty) {
+                return OnboardingQuestionsRoute().location;
+              }
+              return const HomeRoute().location;
+            }
 
-                return null;
-              },
-              failed: (message) {
-                if (state.matchedLocation == const SplashRoute().location) {
-                  return const LoginRoute().location;
-                }
-                return null;
-              },
-              orElse: () => null,
-            ),
+            return null;
+          },
+          failed: (message) {
+            if (state.matchedLocation == const SplashRoute().location) {
+              return const LoginRoute().location;
+            }
+            return null;
+          },
+          orElse: () => null,
+        ),
         orElse: () => null,
       );
     },

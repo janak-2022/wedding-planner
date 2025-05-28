@@ -1,0 +1,118 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+class GuestTableWidget extends StatelessWidget {
+  const GuestTableWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AddGuestCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.table,
+      builder: (context, snapshot, _) {
+        return CustomDropdownButton2<String>(
+          hint: context.strings.table,
+          value: snapshot,
+          hintIcon: SvgPicture.asset(AppIcons.icTable),
+          dropdownItems: ['Table 1', 'Table 2', 'Table 3'],
+          onChanged: (value) => cubit.table.value = value,
+          itemBuilder: (item, index) {
+            return Row(
+              children: [
+                Text(item, style: context.textStyles.textStyle16),
+                Spacer(),
+                Text('4/8', style: context.textStyles.textStyle16),
+                SizedBox(width: 30),
+                InkWell(
+                  child: SvgPicture.asset(
+                    AppIcons.icEditDropdown,
+                    width: 18,
+                    height: 18,
+                  ),
+                  onTap: () {},
+                ),
+              ],
+            );
+          },
+          selectedItemBuilder: (item, index) {
+            return Row(
+              children: [
+                SvgPicture.asset(AppIcons.icTable),
+                const SizedBox(width: 10),
+                Text(item, style: context.textStyles.textStyle16),
+                Spacer(),
+                Text('4/8', style: context.textStyles.textStyle16),
+                SizedBox(width: 10),
+              ],
+            );
+          },
+          bottomWidget: BlueAddTextButtonInfoWidget(
+            text: context.strings.addNewTable,
+            onPressed: () => _showTableBottomSheetDialog(context),
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _showTableBottomSheetDialog(BuildContext context) async {
+    final result = await showBottomSheetDialog<String>(
+      context,
+      isScrollControlled: false,
+      initialChildSize: 0.5,
+      child: _TableAddWidget(),
+    );
+  }
+}
+
+class _TableAddWidget extends StatelessWidget {
+  const _TableAddWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.strings.addNewTable,
+            style: context.textStyles.textStyle22.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          SizedBox(height: 20),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: InputTextWidget(
+                  controller: TextEditingController(),
+                  hintText: context.strings.tableName,
+                  prefixIcon: SvgPicture.asset(AppIcons.icTable),
+                ),
+              ),
+              SizedBox(width: 10),
+              Expanded(
+                child: InputTextWidget(
+                  controller: TextEditingController(),
+                  hintText: context.strings.tableCapacity,
+                  prefixIcon: SvgPicture.asset(AppIcons.icTable),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 20),
+          ButtonWidget(
+            text: context.strings.add,
+            autoResize: false,
+            onPressed: () {},
+          ),
+        ],
+      ),
+    );
+  }
+}

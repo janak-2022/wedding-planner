@@ -366,4 +366,12 @@ abstract interface class Translation {
   String get apply;
 
   String get reset;
+
+  String get tableName;
+
+  String get tableCapacity;
+
+  String get tableName;
+
+  String get tableCapacity;
 }

@@ -50,6 +50,7 @@ mixin ThemeMixin {
         borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide(color: AppColors.cDivider, width: 1),
       ),
+      prefixIconConstraints: BoxConstraints(minWidth: 46, maxWidth: 46),
       contentPadding: EdgeInsets.symmetric(vertical: 14, horizontal: 14),
       hintStyle: context.textStyles.textStyle16.copyWith(
         fontWeight: FontWeight.w500,

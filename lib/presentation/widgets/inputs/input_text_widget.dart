@@ -84,28 +84,26 @@ class _InputTextWidgetState extends State<InputTextWidget> {
       decoration: InputDecoration(
         counterText: '',
         hintText: widget.hintText,
-        prefixIcon:
-            widget.prefixIcon != null
-                ? Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: widget.prefixIcon,
-                )
-                : null,
-        suffixIcon:
-            widget.isPassword
-                ? IconButton(
-                  icon: SvgPicture.asset(
-                    _obscureText
-                        ? AppIcons.icPassword
-                        : AppIcons.icPasswordVisible,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      _obscureText = !_obscureText;
-                    });
-                  },
-                )
-                : widget.suffixIcon ?? null,
+        prefixIcon: widget.prefixIcon != null
+            ? Padding(
+                padding: const EdgeInsets.only(left: 8, right: 0),
+                child: widget.prefixIcon,
+              )
+            : null,
+        suffixIcon: widget.isPassword
+            ? IconButton(
+                icon: SvgPicture.asset(
+                  _obscureText
+                      ? AppIcons.icPassword
+                      : AppIcons.icPasswordVisible,
+                ),
+                onPressed: () {
+                  setState(() {
+                    _obscureText = !_obscureText;
+                  });
+                },
+              )
+            : widget.suffixIcon ?? null,
       ),
     );
   }

@@ -14,7 +14,7 @@ class BlueAddTextButtonInfoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextButton(
-      onPressed: () {},
+      onPressed: onPressed,
       style: TextButton.styleFrom(
         foregroundColor: AppColors.cTextBlue,
         padding: EdgeInsets.symmetric(horizontal: 6),

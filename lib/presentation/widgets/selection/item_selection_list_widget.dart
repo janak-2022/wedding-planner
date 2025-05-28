@@ -41,17 +41,15 @@ class _ItemSelectionListWidgetState extends State<ItemSelectionListWidget> {
             final year = widget.items[index];
             return Container(
               decoration: BoxDecoration(
-                color:
-                    snapshot == widget.items[index]
-                        ? Theme.of(context).primaryColor.withValues(alpha: 0.1)
-                        : Colors.white,
+                color: snapshot == widget.items[index]
+                    ? Theme.of(context).primaryColor.withValues(alpha: 0.1)
+                    : Colors.white,
                 border: Border.all(
-                  color:
-                      snapshot == widget.items[index]
-                          ? Theme.of(context).primaryColor
-                          : AppColors.cDivider,
+                  color: snapshot == widget.items[index]
+                      ? Theme.of(context).primaryColor
+                      : AppColors.cDivider,
                 ),
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(10),
               ),
               child: ListTile(
                 splashColor: Colors.transparent,
@@ -61,10 +59,9 @@ class _ItemSelectionListWidgetState extends State<ItemSelectionListWidget> {
                   fontWeight: FontWeight.w500,
                 ),
                 iconColor: Theme.of(context).primaryColor,
-                trailing:
-                    snapshot == widget.items[index]
-                        ? Icon(Icons.radio_button_checked_rounded)
-                        : null,
+                trailing: snapshot == widget.items[index]
+                    ? Icon(Icons.radio_button_checked_rounded)
+                    : null,
                 onTap: () {
                   selected.value = widget.items[index];
                   widget.onChanged.call(widget.items[index], index);
