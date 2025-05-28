@@ -1,7 +1,7 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class GetTagsUseCase extends UseCaseWithoutParams<List<DropDown>> {
-  const GetTagsUseCase(this._repository);
+class GetTagsUC extends UseCaseWithoutParams<List<DropDown>> {
+  const GetTagsUC(this._repository);
 
   final TagRepository _repository;
 

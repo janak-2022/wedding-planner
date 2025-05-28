@@ -70,61 +70,115 @@ class GuestTablesWidget extends StatelessWidget {
   }
 
   Future<void> _showTableBottomSheetDialog(BuildContext context) async {
-    final result = await showBottomSheetDialog<String>(
+    final cubit = context.read<CreateGuestCubit>();
+
+    final result = await showBottomSheetDialog<DropDown>(
       context,
       isScrollControlled: false,
       initialChildSize: 0.5,
-      child: _TableAddWidget(),
+      child: _TableCreateWidget(cubit),
     );
+
+    if (result != null) {
+      final cubit = context.read<DropDownCubit>();
+      cubit.tables.value = [result, ...cubit.tables.value];
+      logger.fine(result);
+    }
   }
 }
 
-class _TableAddWidget extends StatelessWidget {
-  const _TableAddWidget();
+class _TableCreateWidget extends StatefulWidget {
+  const _TableCreateWidget(this.cubit);
+
+  final CreateGuestCubit cubit;
+
+  @override
+  State<_TableCreateWidget> createState() => _TableCreateWidgetState();
+}
+
+class _TableCreateWidgetState extends State<_TableCreateWidget> {
+  final formKey = GlobalKey<FormState>();
+
+  final name = TextEditingController();
+  final capacity = TextEditingController();
+
+  @override
+  void dispose() {
+    name.dispose();
+    capacity.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            context.strings.addNewTable,
-            style: context.textStyles.textStyle22.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          SizedBox(height: 20),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: InputTextWidget(
-                  controller: TextEditingController(),
-                  hintText: context.strings.tableName,
-                  prefixIcon: SvgPicture.asset(AppIcons.icTable),
+      child: Form(
+        key: formKey,
+        child: ValueListenableBuilder(
+          valueListenable: widget.cubit.isLoading,
+          builder: (context, snapshot, _) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.strings.addNewTable,
+                  style: context.textStyles.textStyle22.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-              SizedBox(width: 10),
-              Expanded(
-                child: InputTextWidget(
-                  controller: TextEditingController(),
-                  hintText: context.strings.tableCapacity,
-                  prefixIcon: SvgPicture.asset(AppIcons.icTable),
+                SizedBox(height: 16),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: InputTextWidget(
+                        controller: name,
+                        hintText: context.strings.tableName,
+                        prefixIcon: SvgPicture.asset(AppIcons.icTable),
+                        enabled: !snapshot,
+                        validator: (value) =>
+                            context.validator.validateEmptyField(
+                              value,
+                              context.strings.erTableName,
+                            ),
+                      ),
+                    ),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: InputTextWidget(
+                        controller: capacity,
+                        hintText: context.strings.tableCapacity,
+                        prefixIcon: SvgPicture.asset(AppIcons.icCapacity),
+                        enabled: !snapshot,
+                        validator: (value) =>
+                            context.validator.validateEmptyField(
+                              value,
+                              context.strings.erTableCapacity,
+                            ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-            ],
-          ),
-          SizedBox(height: 20),
-          ButtonWidget(
-            text: context.strings.add,
-            autoResize: false,
-            onPressed: () {
-
-            },
-          ),
-        ],
+                SizedBox(height: 30),
+                ButtonWidget(
+                  text: context.strings.add,
+                  autoResize: false,
+                  state: snapshot ? ButtonState.loading : ButtonState.enable,
+                  onPressed: () {
+                    if (formKey.currentState?.validate() ?? false) {
+                      widget.cubit.createTable(
+                        context,
+                        name: name.text,
+                        capacity: capacity.text,
+                      );
+                    }
+                  },
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

@@ -26,9 +26,21 @@ const epForgotPassword = '$_prefixAppAuth/forgot-password';
 const epResetPassword = '$_prefixAppAuth/reset-password';
 const epWeddingCreate = '$_prefixWedding/create';
 
+// Table API
 const epTables = '$_prefixWeddingGuest/table';
+const epTableCreate = '$_prefixWeddingGuest/table/create';
+
+// Menu API
 const epMenu = '$_prefixWeddingGuest/menu';
+
+// Accommodation API
 const epAccommodation = '$_prefixWeddingGuest/accommodation';
+
+// Relationship API
 const epRelationship = '$_prefixWeddingGuest/relationship';
+
+// Tag API
 const epTag = '$_prefixWeddingGuest/tag';
+
+// Event API
 const epEvent = '$_prefixWeddingGuest/event';

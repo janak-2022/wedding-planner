@@ -4,7 +4,7 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class CustomDropdownButton2<T> extends StatelessWidget {
+class CustomDropdownButton2<T> extends StatefulWidget {
   const CustomDropdownButton2({
     super.key,
     required this.hint,
@@ -38,37 +38,51 @@ class CustomDropdownButton2<T> extends StatelessWidget {
   final FormFieldValidator<T>? validator;
 
   @override
+  State<CustomDropdownButton2<T>> createState() =>
+      _CustomDropdownButton2State<T>();
+}
+
+class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
+
+  @override
+  void didUpdateWidget(covariant CustomDropdownButton2<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.value != widget.value) {
+      setState(() {});
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return FormField(
-      validator: validator,
+      validator: widget.validator,
       autovalidateMode: AutovalidateMode.onUserInteraction,
-      initialValue: value,
+      initialValue: widget.value,
       builder: (FormFieldState<T> field) {
-        final items = List.generate(dropdownItems.length, (index) {
+        final items = List.generate(widget.dropdownItems.length, (index) {
           return DropdownMenuItem<T>(
-            value: dropdownItems[index],
+            value: widget.dropdownItems[index],
             child: Container(
               padding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
               margin: EdgeInsets.symmetric(horizontal: 10),
               decoration: BoxDecoration(
-                color:
-                    dropdownItems[index] == field.value
-                        ? AppColors.bluePrimary.withAlpha(25)
-                        : Colors.transparent,
+                color: widget.dropdownItems[index] == field.value
+                    ? AppColors.bluePrimary.withAlpha(25)
+                    : Colors.transparent,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: itemBuilder(dropdownItems[index], index),
+              child: widget.itemBuilder(widget.dropdownItems[index], index),
             ),
           );
         });
 
-        if (bottomWidget != null) {
+        if (widget.bottomWidget != null) {
           items.add(
             DropdownMenuItem<T>(
               enabled: false,
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 10),
-                child: bottomWidget!,
+                child: widget.bottomWidget!,
               ),
             ),
           );
@@ -82,14 +96,14 @@ class CustomDropdownButton2<T> extends StatelessWidget {
                 isExpanded: true,
                 hint: Row(
                   children: [
-                    ...hintIcon != null
+                    ...widget.hintIcon != null
                         ? [
-                          hintIcon ?? const SizedBox.shrink(),
-                          const SizedBox(width: 10),
-                        ]
+                            widget.hintIcon ?? const SizedBox.shrink(),
+                            const SizedBox(width: 10),
+                          ]
                         : [],
                     Text(
-                      hint,
+                      widget.hint,
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
                       style: context.textStyles.textStyle16.copyWith(
@@ -104,17 +118,23 @@ class CustomDropdownButton2<T> extends StatelessWidget {
                 items: items,
                 onChanged: (T? newValue) {
                   field.didChange(newValue);
-                  onChanged?.call(newValue);
+                  widget.onChanged?.call(newValue);
                 },
                 selectedItemBuilder: (context) {
-                  return List.generate(dropdownItems.length, (index) {
-                    if (selectedItemBuilder != null) {
-                      return selectedItemBuilder!(dropdownItems[index], index);
+                  return List.generate(widget.dropdownItems.length, (index) {
+                    if (widget.selectedItemBuilder != null) {
+                      return widget.selectedItemBuilder!(
+                        widget.dropdownItems[index],
+                        index,
+                      );
                     }
 
                     return DropdownMenuItem<T>(
-                      value: dropdownItems[index],
-                      child: itemBuilder(dropdownItems[index], index),
+                      value: widget.dropdownItems[index],
+                      child: widget.itemBuilder(
+                        widget.dropdownItems[index],
+                        index,
+                      ),
                     );
                   });
                 },

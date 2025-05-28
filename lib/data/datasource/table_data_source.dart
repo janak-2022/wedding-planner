@@ -4,6 +4,8 @@ abstract interface class TableDataSource {
   const TableDataSource();
 
   Future<List<DropDown>> getTables();
+
+  Future<GenericResponse<DropDown>> createTable(DropDownParams params);
 }
 
 class TableDataSourceImpl implements TableDataSource {
@@ -22,15 +24,36 @@ class TableDataSourceImpl implements TableDataSource {
     try {
       final weddingId = (await _preference.getWedding())?.id;
 
-      final response = await request(
-        _networkInfo,
-        () => _retrofitService.getTables(
+      final response = await request(_networkInfo, () {
+        return _retrofitService.getTables(
           weddingId ?? '',
           PaginationParams(pagination: false),
-        ),
-      );
+        );
+      });
 
       return response.data?.docs ?? [];
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<DropDown>> createTable(DropDownParams params) async {
+    try {
+      final weddingId = (await _preference.getWedding())?.id;
+
+      final response = await request(_networkInfo, () {
+        return _retrofitService.createTable(weddingId ?? '', params);
+      });
+
+      final data = DropDown(
+        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        name: params.name,
+        capacity: params.capacity ?? 0,
+      );
+      return response.copyWith(data: data);
     } on ApiException {
       rethrow;
     } on NetworkException {

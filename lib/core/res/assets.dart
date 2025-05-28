@@ -48,6 +48,7 @@ class AppIcons {
   static const icSelect = 'assets/icons/ic_select.svg';
   static const icSearch = 'assets/icons/ic_search.svg';
   static const icExport = 'assets/icons/ic_export.svg';
+  static const icCapacity = 'assets/icons/ic_capacity.svg';
 }
 
 class AppImages {

@@ -17,4 +17,18 @@ class TableRepositoryImpl implements TableRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<GenericResponse<DropDown>> createTable(
+    DropDownParams params,
+  ) async {
+    try {
+      final result = await _dataSource.createTable(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }

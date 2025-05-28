@@ -1,8 +1,7 @@
-
 import 'package:perfect_wedding_planner/index.dart';
 
-class GetTablesUseCase extends UseCaseWithoutParams<List<DropDown>> {
-  const GetTablesUseCase(this._repository);
+class GetTablesUC extends UseCaseWithoutParams<List<DropDown>> {
+  const GetTablesUC(this._repository);
 
   final TableRepository _repository;
 

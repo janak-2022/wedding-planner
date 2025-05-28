@@ -584,4 +584,10 @@ class German implements Translation {
 
   @override
   String get addGuest => 'Add Guest';
+
+  @override
+  String get erTableName => 'Enter Table Name';
+
+  @override
+  String get erTableCapacity => 'Enter Table Capacity';
 }

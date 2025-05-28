@@ -372,4 +372,8 @@ abstract interface class Translation {
   String get tableCapacity;
 
   String get addGuest;
+
+  String get erTableName;
+
+  String get erTableCapacity;
 }

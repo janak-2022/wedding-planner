@@ -25,7 +25,7 @@ class LandingCubit extends Cubit<LandingState> {
   LandingCubit(this._setIntroductionUseCase)
     : super(const LandingState.initial());
 
-  final SetIntroductionUseCase _setIntroductionUseCase;
+  final SetIntroductionUC _setIntroductionUseCase;
 
   final pageController = PageController(initialPage: 0);
   final pages = ValueNotifier<List<PageData>>([]);

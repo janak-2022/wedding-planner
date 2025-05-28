@@ -1,7 +1,7 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class GetMenusUseCase extends UseCaseWithoutParams<List<DropDown>> {
-  const GetMenusUseCase(this._repository);
+class GetMenusUC extends UseCaseWithoutParams<List<DropDown>> {
+  const GetMenusUC(this._repository);
 
   final MenuRepository _repository;
 

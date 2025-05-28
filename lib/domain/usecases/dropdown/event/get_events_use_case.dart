@@ -1,7 +1,7 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class GetEventsUseCase extends UseCaseWithoutParams<List<DropDown>> {
-  const GetEventsUseCase(this._repository);
+class GetEventsUC extends UseCaseWithoutParams<List<DropDown>> {
+  const GetEventsUC(this._repository);
 
   final EventRepository _repository;
 

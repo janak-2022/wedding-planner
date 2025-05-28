@@ -1,7 +1,7 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class GetAccommodationsUseCase extends UseCaseWithoutParams<List<DropDown>> {
-  const GetAccommodationsUseCase(this._repository);
+class GetAccommodationsUC extends UseCaseWithoutParams<List<DropDown>> {
+  const GetAccommodationsUC(this._repository);
 
   final AccommodationRepository _repository;
 

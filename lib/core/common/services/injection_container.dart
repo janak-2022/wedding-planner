@@ -102,19 +102,20 @@ void _diUseCases() {
     ..registerLazySingleton(() => GetLocalProfileUC(sl()))
     ..registerLazySingleton(() => LogoutUC(sl()))
     ..registerLazySingleton(() => SetLanguageCurrencyUC(sl()))
-    ..registerLazySingleton(() => SetIntroductionUseCase(sl()))
+    ..registerLazySingleton(() => SetIntroductionUC(sl()))
     ..registerLazySingleton(() => ResendCodeUC(sl()))
     ..registerLazySingleton(() => VerifyCodeUC(sl()))
     ..registerLazySingleton(() => ValidateCodeUC(sl()))
     ..registerLazySingleton(() => ForgotPasswordUC(sl()))
     ..registerLazySingleton(() => ResetPasswordUC(sl()))
     ..registerLazySingleton(() => CreateWeddingUC(sl()))
-    ..registerLazySingleton(() => GetTablesUseCase(sl()))
-    ..registerLazySingleton(() => GetTagsUseCase(sl()))
-    ..registerLazySingleton(() => GetAccommodationsUseCase(sl()))
-    ..registerLazySingleton(() => GetEventsUseCase(sl()))
-    ..registerLazySingleton(() => GetMenusUseCase(sl()))
-    ..registerLazySingleton(() => GetRelationshipsUseCase(sl()));
+    ..registerLazySingleton(() => GetTablesUC(sl()))
+    ..registerLazySingleton(() => CreateTableUC(sl()))
+    ..registerLazySingleton(() => GetTagsUC(sl()))
+    ..registerLazySingleton(() => GetAccommodationsUC(sl()))
+    ..registerLazySingleton(() => GetEventsUC(sl()))
+    ..registerLazySingleton(() => GetMenusUC(sl()))
+    ..registerLazySingleton(() => GetRelationshipsUC(sl()));
 }
 
 void _diPresentations() {
@@ -150,7 +151,7 @@ void _diPresentations() {
     ..registerLazySingleton(ChecklistScreen.new)
     ..registerLazySingleton(GuestsScreen.new)
     ..registerLazySingleton(() => CreateGuestScreen())
-    ..registerLazySingleton(() => CreateGuestCubit())
+    ..registerLazySingleton(() => CreateGuestCubit(sl()))
     ..registerLazySingleton(BudgetScreen.new)
     ..registerLazySingleton(SupplierScreen.new)
     ..registerLazySingleton(ProfileScreen.new);

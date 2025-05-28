@@ -17,12 +17,12 @@ class DropDownCubit extends Cubit<DropDownState> {
     this._getAccommodationsUseCase,
   ) : super(const DropDownState.initial());
 
-  final GetTagsUseCase _getTagsUseCase;
-  final GetMenusUseCase _getMenusUseCase;
-  final GetTablesUseCase _getTablesUseCase;
-  final GetEventsUseCase _getEventsUseCase;
-  final GetRelationshipsUseCase _getRelationshipsUseCase;
-  final GetAccommodationsUseCase _getAccommodationsUseCase;
+  final GetTagsUC _getTagsUseCase;
+  final GetMenusUC _getMenusUseCase;
+  final GetTablesUC _getTablesUseCase;
+  final GetEventsUC _getEventsUseCase;
+  final GetRelationshipsUC _getRelationshipsUseCase;
+  final GetAccommodationsUC _getAccommodationsUseCase;
 
   final tables = ValueNotifier<List<DropDown>>([]);
   final menus = ValueNotifier<List<DropDown>>([]);
