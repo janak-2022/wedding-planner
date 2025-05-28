@@ -80,11 +80,6 @@ class _GuestInfoWidget extends StatelessWidget {
                   height: 1,
                 ),
               ),
-              SizedBox(height: 8),
-              Text(
-                'Bride Family',
-                style: context.textStyles.textStyle12.copyWith(height: 1),
-              ),
             ],
           ),
           Spacer(),
