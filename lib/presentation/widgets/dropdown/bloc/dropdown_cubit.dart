@@ -1,28 +1,28 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:perfect_wedding_planner/domain/index.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-part 'dropdown_state.dart';
 part 'dropdown_cubit.freezed.dart';
+
+part 'dropdown_state.dart';
 
 class DropDownCubit extends Cubit<DropDownState> {
   DropDownCubit(
+    this._getTagsUseCase,
+    this._getMenusUseCase,
     this._getTablesUseCase,
     this._getEventsUseCase,
-    this._getTagsUseCase,
-    this._getAccommodationsUseCase,
-    this._getMenusUseCase,
     this._getRelationshipsUseCase,
+    this._getAccommodationsUseCase,
   ) : super(const DropDownState.initial());
 
-  final GetTablesUseCase _getTablesUseCase;
-  final GetMenusUseCase _getMenusUseCase;
-  final GetAccommodationsUseCase _getAccommodationsUseCase;
-  final GetRelationshipsUseCase _getRelationshipsUseCase;
-  final GetEventsUseCase _getEventsUseCase;
   final GetTagsUseCase _getTagsUseCase;
+  final GetMenusUseCase _getMenusUseCase;
+  final GetTablesUseCase _getTablesUseCase;
+  final GetEventsUseCase _getEventsUseCase;
+  final GetRelationshipsUseCase _getRelationshipsUseCase;
+  final GetAccommodationsUseCase _getAccommodationsUseCase;
 
   final tables = ValueNotifier<List<DropDown>>([]);
   final menus = ValueNotifier<List<DropDown>>([]);
@@ -32,12 +32,12 @@ class DropDownCubit extends Cubit<DropDownState> {
   final tags = ValueNotifier<List<DropDown>>([]);
 
   Future<void> init() async {
-    await _getTables();
-    await _getTags();
-    await _getAccommodations();
-    await _getEvents();
-    await _getRelationships();
-    await _getMenus();
+    _getTables();
+    _getTags();
+    _getAccommodations();
+    _getEvents();
+    _getRelationships();
+    _getMenus();
   }
 
   Future<void> _getTables() async {

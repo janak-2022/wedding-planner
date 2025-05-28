@@ -1,0 +1,20 @@
+import 'package:dartz/dartz.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+class TableRepositoryImpl implements TableRepository {
+  final TableDataSource _dataSource;
+
+  TableRepositoryImpl(this._dataSource);
+
+  @override
+  ResultFuture<List<DropDown>> getTables() async {
+    try {
+      final result = await _dataSource.getTables();
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+}

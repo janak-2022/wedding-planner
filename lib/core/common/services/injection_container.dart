@@ -49,8 +49,23 @@ void _diDataSources() {
     ..registerLazySingleton<WeddingDataSource>(
       () => WeddingDataSourceImpl(sl(), sl(), sl()),
     )
-    ..registerLazySingleton<DropDownDataSource>(
-      () => DropDownDataSourceImpl(sl(), sl(), sl()),
+    ..registerLazySingleton<AccommodationDataSource>(
+      () => AccommodationDataSourceImpl(sl(), sl(), sl()),
+    )
+    ..registerLazySingleton<EventDataSource>(
+      () => EventDataSourceImpl(sl(), sl(), sl()),
+    )
+    ..registerLazySingleton<MenuDataSource>(
+      () => MenuDataSourceImpl(sl(), sl(), sl()),
+    )
+    ..registerLazySingleton<RelationshipDataSource>(
+      () => RelationshipDataSourceImpl(sl(), sl(), sl()),
+    )
+    ..registerLazySingleton<TableDataSource>(
+      () => TableDataSourceImpl(sl(), sl(), sl()),
+    )
+    ..registerLazySingleton<TagDataSource>(
+      () => TagDataSourceImpl(sl(), sl(), sl()),
     );
 }
 
@@ -66,9 +81,16 @@ void _diRepositories() {
     ..registerLazySingleton<WeddingRepository>(
       () => WeddingRepositoryImpl(sl()),
     )
-    ..registerLazySingleton<DropdownRepository>(
-      () => DropdownRepositoryImpl(sl()),
-    );
+    ..registerLazySingleton<AccommodationRepository>(
+      () => AccommodationRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<EventRepository>(() => EventRepositoryImpl(sl()))
+    ..registerLazySingleton<MenuRepository>(() => MenuRepositoryImpl(sl()))
+    ..registerLazySingleton<RelationshipRepository>(
+      () => RelationshipRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<TableRepository>(() => TableRepositoryImpl(sl()))
+    ..registerLazySingleton<TagRepository>(() => TagRepositoryImpl(sl()));
 }
 
 void _diUseCases() {

@@ -1,5 +1,10 @@
+export 'accommodation_repository.dart';
 export 'auth_repository.dart';
+export 'event_repository.dart';
+export 'menu_repository.dart';
 export 'password_repository.dart';
 export 'profile_repository.dart';
+export 'relationship_repository.dart';
+export 'table_repository.dart';
+export 'tag_repository.dart';
 export 'wedding_repository.dart';
-export 'dropdown_repository.dart';
