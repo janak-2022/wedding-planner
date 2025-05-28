@@ -12,10 +12,10 @@ class RegisterCubit extends Cubit<RegisterState> {
 
   final formKey = GlobalKey<FormState>();
 
-  final name = TextEditingController(text: 'Janak Khimsuriya');
-  final email = TextEditingController(text: 'janak@gmail.com');
-  final password = TextEditingController(text: 'Admin@1234');
-  final conPassword = TextEditingController(text: 'Admin@1234');
+  final name = TextEditingController();
+  final email = TextEditingController();
+  final password = TextEditingController();
+  final conPassword = TextEditingController();
   final invitationCode = TextEditingController();
 
   void onRegisterUser(BuildContext context) {

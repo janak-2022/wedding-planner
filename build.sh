@@ -37,9 +37,9 @@ else
     fi
 fi
 
-# Step 3: Prompt user to select flavor (dev/prod)
-echo "Step 3: Select flavor (dev/prod)"
-flavor_options=("dev" "prod")
+# Step 3: Prompt user to select flavor (dev/uat/prod)
+echo "Step 3: Select flavor (dev/uat/prod)"
+flavor_options=("dev" "uat" "prod")
 selected_flavor=$(select_option "${flavor_options[@]}")
 
 # Step 4: Prompt user to select build mode (debug/release)

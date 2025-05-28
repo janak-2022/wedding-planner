@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestsScreen extends StatefulWidget {
@@ -31,14 +30,9 @@ class _GuestListScreenState extends State<GuestsScreen>
     return ScaffoldWidget(
       appBar: AppBarWidget(
         title: context.strings.guestList,
-        actions: [
-          IconButton(
-            onPressed: () {
-              _showMenuDialog(context);
-            },
-            icon: SvgPicture.asset(AppIcons.icBottomMenu),
-          ),
-        ],
+        onFilterMenuTap: () {
+          //_showMenuDialog(context);
+        },
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
