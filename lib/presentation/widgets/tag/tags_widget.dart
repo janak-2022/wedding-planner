@@ -33,7 +33,7 @@ class TagsWidget extends StatelessWidget {
                     SizedBox(width: 4),
                     Icon(
                       Icons.info_outline,
-                      size: 16,
+                      size: 18,
                       color: borderColor ?? Theme.of(context).primaryColor,
                     ),
                   ],

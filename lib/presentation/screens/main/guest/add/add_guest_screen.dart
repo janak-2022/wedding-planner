@@ -27,7 +27,7 @@ class AddGuestScreen extends StatelessWidget {
                   SizedBox(height: 16),
                   GuestInvitationTabsWidget(),
                   SizedBox(height: 10),
-                  _GuestDetailsWidget(),
+                  GuestDetailsWidget(),
                   SizedBox(height: 10),
                   TagsWidget(
                     borderColor: AppColors.bluePrimary,
@@ -62,7 +62,7 @@ class AddGuestScreen extends StatelessWidget {
                     onPressed: () {},
                   ),
                   SizedBox(height: 10),
-                  _GuestGiftWidget(),
+                  GuestGiftWidget(),
                   SizedBox(height: 10),
                   _AddAttachmentWidget(),
                   SizedBox(height: 32),
@@ -111,79 +111,6 @@ class _GuestNameWidget extends StatelessWidget {
   }
 }
 
-class _GuestDetailsWidget extends StatelessWidget {
-  const _GuestDetailsWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
-
-    return ValueListenableBuilder(
-      valueListenable: cubit.guestDetails,
-      builder: (context, snapshot, _) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TextButton.icon(
-              onPressed: () => cubit.guestDetails.value = !snapshot,
-              label: Text(
-                snapshot ? context.strings.less : context.strings.more,
-              ),
-              iconAlignment: IconAlignment.end,
-              icon: Icon(snapshot ? Icons.expand_less : Icons.expand_more),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.cTextBlue,
-                textStyle: context.textStyles.textStyle14.copyWith(
-                  color: AppColors.cTextBlue,
-                  fontWeight: FontWeight.w700,
-                ),
-                padding: EdgeInsets.symmetric(vertical: 5),
-              ),
-            ),
-            ...snapshot
-                ? [
-                    GuestAgeGenderWidget(),
-                    SizedBox(height: 10),
-                    _GuestTypeWidget(),
-                    SizedBox(height: 10),
-                    GuestTablesWidget(),
-                    SizedBox(height: 10),
-                    GuestMenusWidget(),
-                    SizedBox(height: 10),
-                    GuestEventWidget(),
-                  ]
-                : [],
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _GuestTypeWidget extends StatelessWidget {
-  const _GuestTypeWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
-
-    return ValueListenableBuilder(
-      valueListenable: cubit.guestType,
-      builder: (context, snapshot, _) {
-        return GuestTabsWidget(
-          selected: snapshot,
-          tabs: [
-            context.strings.adult,
-            context.strings.child,
-            context.strings.baby,
-          ],
-          onTabSelected: (value, index) => cubit.guestType.value = value,
-        );
-      },
-    );
-  }
-}
-
 class _GuestAddressWidget extends StatelessWidget {
   const _GuestAddressWidget();
 
@@ -210,65 +137,6 @@ class _GuestNotesWidget extends StatelessWidget {
       controller: cubit.notes,
       hintText: context.strings.notes,
       prefixIcon: SvgPicture.asset(AppIcons.icNote),
-    );
-  }
-}
-
-class _GuestGiftWidget extends StatelessWidget {
-  const _GuestGiftWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    final cubit = context.read<AddGuestCubit>();
-
-    return ValueListenableBuilder(
-      valueListenable: cubit.giftDetails,
-      builder: (BuildContext context, snapshot, Widget? child) {
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TextButton.icon(
-              onPressed: () => cubit.giftDetails.value = !snapshot,
-              label: Text(context.strings.gifts),
-              iconAlignment: IconAlignment.end,
-              icon: Icon(snapshot ? Icons.expand_less : Icons.expand_more),
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.cTextBlue,
-                textStyle: context.textStyles.textStyle14.copyWith(
-                  color: AppColors.cTextBlue,
-                  fontWeight: FontWeight.w700,
-                ),
-                padding: EdgeInsets.symmetric(vertical: 5),
-              ),
-            ),
-            SizedBox(height: 10),
-            ...snapshot
-                ? [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: InputTextWidget(
-                            controller: TextEditingController(),
-                            hintText: context.strings.description,
-                            prefixIcon: Icon(Icons.card_giftcard_outlined),
-                          ),
-                        ),
-                        SizedBox(width: 10),
-                        Expanded(
-                          child: InputTextWidget(
-                            controller: TextEditingController(),
-                            hintText: context.strings.value,
-                            prefixIcon: Icon(Icons.euro),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ]
-                : [],
-          ],
-        );
-      },
     );
   }
 }
