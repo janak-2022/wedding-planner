@@ -1,4 +1,4 @@
 {
-  "env": "dev",
+  "env": "prod",
   "base_url": "https://wedding-planner-backend.apps.openxcell.dev/"
 }
