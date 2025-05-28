@@ -42,7 +42,7 @@ class DatePickerWidget extends StatelessWidget {
     final date = await showDatePicker(
       context: context,
       initialDate: DateTime.now(),
-      firstDate: DateTime(2000),
+      firstDate: DateTime.now(),
       lastDate: DateTime(DateTime.now().year + 20),
     );
 
