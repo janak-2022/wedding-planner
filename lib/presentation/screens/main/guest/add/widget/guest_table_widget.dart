@@ -16,7 +16,7 @@ class GuestTableWidget extends StatelessWidget {
         return ValueListenableBuilder(
           valueListenable: cubit.table,
           builder: (context, snapshot, _) {
-            return CustomDropdownButton2<Dropdown>(
+            return CustomDropdownButton2<DropDown>(
               hint: context.strings.table,
               value: snapshot,
               hintIcon: SvgPicture.asset(AppIcons.icTable),
@@ -28,7 +28,7 @@ class GuestTableWidget extends StatelessWidget {
                     Text(item.name, style: context.textStyles.textStyle16),
                     Spacer(),
                     Text(
-                      '4/${item.capacity}',
+                      '${item.allocated}/${item.capacity}',
                       style: context.textStyles.textStyle16,
                     ),
                     SizedBox(width: 30),
@@ -50,7 +50,10 @@ class GuestTableWidget extends StatelessWidget {
                     const SizedBox(width: 10),
                     Text(item.name, style: context.textStyles.textStyle16),
                     Spacer(),
-                    Text('4/${item.capacity}', style: context.textStyles.textStyle16),
+                    Text(
+                      '${item.allocated}/${item.capacity}',
+                      style: context.textStyles.textStyle16,
+                    ),
                     SizedBox(width: 10),
                   ],
                 );
@@ -62,7 +65,7 @@ class GuestTableWidget extends StatelessWidget {
             );
           },
         );
-      }
+      },
     );
   }
 
@@ -117,7 +120,9 @@ class _TableAddWidget extends StatelessWidget {
           ButtonWidget(
             text: context.strings.add,
             autoResize: false,
-            onPressed: () {},
+            onPressed: () {
+
+            },
           ),
         ],
       ),

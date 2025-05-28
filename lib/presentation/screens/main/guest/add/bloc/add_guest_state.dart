@@ -8,7 +8,7 @@ class AddGuestState with _$AddGuestState {
 
  const factory AddGuestState.tableLoading() = _TableLoading;
 
- const factory AddGuestState.tableSuccess(List<Dropdown> response) = _TableSuccess;
+ const factory AddGuestState.tableSuccess(List<DropDown> response) = _TableSuccess;
 
  const factory AddGuestState.tableFailed(String message) = _TableFailed;
 }

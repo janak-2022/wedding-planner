@@ -3,13 +3,13 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class DropdownRepository {
   const DropdownRepository();
 
-  ResultFuture<List<Dropdown>> getMenus();
-  ResultFuture<List<Dropdown>> getTables();
-  ResultFuture<List<Dropdown>> getTags();
+  ResultFuture<List<DropDown>> getMenus();
+  ResultFuture<List<DropDown>> getTables();
+  ResultFuture<List<DropDown>> getTags();
 
-  ResultFuture<List<Dropdown>> getEvents();
+  ResultFuture<List<DropDown>> getEvents();
 
-  ResultFuture<List<Dropdown>> getRelationships();
+  ResultFuture<List<DropDown>> getRelationships();
 
-  ResultFuture<List<Dropdown>> getAccommodations();
+  ResultFuture<List<DropDown>> getAccommodations();
 }

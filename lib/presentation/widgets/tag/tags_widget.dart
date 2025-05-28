@@ -1,42 +1,53 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class TagsWidget extends StatelessWidget {
-  const TagsWidget({super.key, required this.items});
-
-  final List<String> items;
+  const TagsWidget({super.key, });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Text(
-              context.strings.tags,
-              style: context.textStyles.textStyle16.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            SizedBox(width: 4),
-            Icon(
-              Icons.info_outline,
-              size: 16,
-              color: Theme.of(context).primaryColorDark,
-            ),
-          ],
-        ),
-        SizedBox(height: 6),
-        Wrap(
-          spacing: 10,
-          children: List.generate(items.length, (index) {
-            final tag = items[index];
-            return _TagChip(label: tag, onRemove: () {});
-          })..add(_AddTagButton()),
-        ),
-      ],
+    final cubit = context.read<AddGuestCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: context.read<DropDownCubit>().tags,
+      builder: (context,item, _) {
+        return ValueListenableBuilder(
+            valueListenable: cubit.tags,
+          builder: (context,snapshot, _) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      context.strings.tags,
+                      style: context.textStyles.textStyle16.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    SizedBox(width: 4),
+                    Icon(
+                      Icons.info_outline,
+                      size: 16,
+                      color: Theme.of(context).primaryColorDark,
+                    ),
+                  ],
+                ),
+                SizedBox(height: 6),
+                Wrap(
+                  spacing: 10,
+                  children: List.generate(item.length, (index) {
+                    final tag = item[index];
+                    return _TagChip(label: tag.name, onRemove: () {});
+                  })..add(_AddTagButton()),
+                ),
+              ],
+            );
+          }
+        );
+      }
     );
   }
 }

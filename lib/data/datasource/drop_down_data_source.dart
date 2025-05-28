@@ -3,13 +3,13 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class DropDownDataSource {
   const DropDownDataSource();
 
-  Future<List<Dropdown>> getTables();
+  Future<List<DropDown>> getTables();
 
-  Future<List<Dropdown>> getMenus();
-  Future<List<Dropdown>> getEvents();
-  Future<List<Dropdown>> getRelationships();
-  Future<List<Dropdown>> getAccommodations();
-  Future<List<Dropdown>> getTags();
+  Future<List<DropDown>> getMenus();
+  Future<List<DropDown>> getEvents();
+  Future<List<DropDown>> getRelationships();
+  Future<List<DropDown>> getAccommodations();
+  Future<List<DropDown>> getTags();
 }
 
 class DropDownDataSourceImpl implements DropDownDataSource {
@@ -24,7 +24,7 @@ class DropDownDataSourceImpl implements DropDownDataSource {
   final RetrofitService _retrofitService;
 
   @override
-  Future<List<Dropdown>> getTables() async {
+  Future<List<DropDown>> getTables() async {
     try {
       final weddingId = (await _preference.getWedding())?.id;
 
@@ -45,7 +45,7 @@ class DropDownDataSourceImpl implements DropDownDataSource {
   }
 
   @override
-  Future<List<Dropdown>> getAccommodations() async {
+  Future<List<DropDown>> getAccommodations() async {
     try {
       final weddingId = (await _preference.getWedding())?.id;
 
@@ -66,7 +66,7 @@ class DropDownDataSourceImpl implements DropDownDataSource {
   }
 
   @override
-  Future<List<Dropdown>> getEvents() async {
+  Future<List<DropDown>> getEvents() async {
     try {
       final weddingId = (await _preference.getWedding())?.id;
 
@@ -87,7 +87,7 @@ class DropDownDataSourceImpl implements DropDownDataSource {
   }
 
   @override
-  Future<List<Dropdown>> getMenus() async {
+  Future<List<DropDown>> getMenus() async {
     try {
       final weddingId = (await _preference.getWedding())?.id;
 
@@ -108,7 +108,7 @@ class DropDownDataSourceImpl implements DropDownDataSource {
   }
 
   @override
-  Future<List<Dropdown>> getRelationships() async {
+  Future<List<DropDown>> getRelationships() async {
     try {
       final weddingId = (await _preference.getWedding())?.id;
 
@@ -129,7 +129,7 @@ class DropDownDataSourceImpl implements DropDownDataSource {
   }
 
   @override
-  Future<List<Dropdown>> getTags() async {
+  Future<List<DropDown>> getTags() async {
     try {
       final weddingId = (await _preference.getWedding())?.id;
 

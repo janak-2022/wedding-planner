@@ -7,7 +7,7 @@ class DropdownRepositoryImpl implements DropdownRepository {
   DropdownRepositoryImpl(this.dropDownDataSource);
 
   @override
-  ResultFuture<List<Dropdown>> getAccommodations() async {
+  ResultFuture<List<DropDown>> getAccommodations() async {
     try {
       final result = await dropDownDataSource.getAccommodations();
       return Right(result);
@@ -19,7 +19,7 @@ class DropdownRepositoryImpl implements DropdownRepository {
   }
 
   @override
-  ResultFuture<List<Dropdown>> getEvents() async {
+  ResultFuture<List<DropDown>> getEvents() async {
     try {
       final result = await dropDownDataSource.getEvents();
       return Right(result);
@@ -31,7 +31,7 @@ class DropdownRepositoryImpl implements DropdownRepository {
   }
 
   @override
-  ResultFuture<List<Dropdown>> getMenus() async {
+  ResultFuture<List<DropDown>> getMenus() async {
     try {
       final result = await dropDownDataSource.getMenus();
       return Right(result);
@@ -43,7 +43,7 @@ class DropdownRepositoryImpl implements DropdownRepository {
   }
 
   @override
-  ResultFuture<List<Dropdown>> getRelationships() async {
+  ResultFuture<List<DropDown>> getRelationships() async {
     try {
       final result = await dropDownDataSource.getRelationships();
       return Right(result);
@@ -55,7 +55,7 @@ class DropdownRepositoryImpl implements DropdownRepository {
   }
 
   @override
-  ResultFuture<List<Dropdown>> getTables() async {
+  ResultFuture<List<DropDown>> getTables() async {
     try {
       final result = await dropDownDataSource.getTables();
       return Right(result);
@@ -67,7 +67,7 @@ class DropdownRepositoryImpl implements DropdownRepository {
   }
 
   @override
-  ResultFuture<List<Dropdown>> getTags() async {
+  ResultFuture<List<DropDown>> getTags() async {
     try {
       final result = await dropDownDataSource.getTags();
       return Right(result);

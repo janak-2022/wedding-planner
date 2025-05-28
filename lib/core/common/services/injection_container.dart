@@ -109,8 +109,9 @@ void _diPresentations() {
     ..registerFactory(() => GuestsCubit())
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => SupplierCubit())
-    ..registerLazySingleton(() => DropDownCubit(sl()))
-
+    ..registerLazySingleton(
+      () => DropDownCubit(sl(), sl(), sl(), sl(), sl(), sl()),
+    )
     ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
 
   sl

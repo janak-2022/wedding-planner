@@ -26,7 +26,7 @@ class AddGuestScreen extends StatelessWidget {
                   SizedBox(height: 10),
                   _GuestDetailsWidget(),
                   SizedBox(height: 10),
-                  TagsWidget(items: ['Mandatory', 'Optional']),
+                  TagsWidget(),
                   SizedBox(height: 10),
                   ButtonWidget.elevated(
                     prefixIcon: Icon(
@@ -186,43 +186,49 @@ class _GuestMenuWidget extends StatelessWidget {
     final cubit = context.read<AddGuestCubit>();
 
     return ValueListenableBuilder(
-      valueListenable: cubit.menu,
-      builder: (context, snapshot, _) {
-        return CustomDropdownButton2<String>(
-          hint: context.strings.menu,
-          value: snapshot,
-          hintIcon: SvgPicture.asset(AppIcons.icMenu),
-          dropdownItems: [context.strings.nonVeg, context.strings.veg],
-          onChanged: (value) => cubit.menu.value = value,
-          itemBuilder: (item, index) {
-            return Row(
-              children: [
-                Text(item, style: context.textStyles.textStyle16),
-                Spacer(),
-                InkWell(
-                  child: SvgPicture.asset(
-                    AppIcons.icEditDropdown,
-                    width: 18,
-                    height: 18,
-                  ),
-                  onTap: () {},
-                ),
-              ],
+      valueListenable: context.read<DropDownCubit>().menus,
+
+      builder: (context, items, _) {
+        return ValueListenableBuilder(
+          valueListenable: cubit.menu,
+          builder: (context, snapshot, _) {
+            return CustomDropdownButton2<DropDown>(
+              hint: context.strings.menu,
+              value: snapshot,
+              hintIcon: SvgPicture.asset(AppIcons.icMenu),
+              dropdownItems: items,
+              onChanged: (value) => cubit.menu.value = value,
+              itemBuilder: (item, index) {
+                return Row(
+                  children: [
+                    Text(item.name, style: context.textStyles.textStyle16),
+                    Spacer(),
+                    InkWell(
+                      child: SvgPicture.asset(
+                        AppIcons.icEditDropdown,
+                        width: 18,
+                        height: 18,
+                      ),
+                      onTap: () {},
+                    ),
+                  ],
+                );
+              },
+              selectedItemBuilder: (item, index) {
+                return Row(
+                  children: [
+                    SvgPicture.asset(AppIcons.icMenu),
+                    const SizedBox(width: 10),
+                    Text(item.name, style: context.textStyles.textStyle16),
+                  ],
+                );
+              },
+              bottomWidget: BlueAddTextButtonInfoWidget(
+                text: context.strings.addNewMenu,
+                onPressed: () {},
+              ),
             );
           },
-          selectedItemBuilder: (item, index) {
-            return Row(
-              children: [
-                SvgPicture.asset(AppIcons.icMenu),
-                const SizedBox(width: 10),
-                Text(item, style: context.textStyles.textStyle16),
-              ],
-            );
-          },
-          bottomWidget: BlueAddTextButtonInfoWidget(
-            text: context.strings.addNewMenu,
-            onPressed: () {},
-          ),
         );
       },
     );
@@ -237,43 +243,48 @@ class _GuestEventWidget extends StatelessWidget {
     final cubit = context.read<AddGuestCubit>();
 
     return ValueListenableBuilder(
-      valueListenable: cubit.event,
-      builder: (context, snapshot, _) {
-        return CustomDropdownButton2<String>(
-          hint: context.strings.additionalEvent,
-          value: snapshot,
-          hintIcon: SvgPicture.asset(AppIcons.icEvent),
-          dropdownItems: ['Event 1', 'Event 2', 'Event 3'],
-          onChanged: (value) => cubit.event.value = value,
-          itemBuilder: (item, index) {
-            return Row(
-              children: [
-                Text(item, style: context.textStyles.textStyle16),
-                Spacer(),
-                InkWell(
-                  child: SvgPicture.asset(
-                    AppIcons.icEditDropdown,
-                    width: 18,
-                    height: 18,
-                  ),
-                  onTap: () {},
-                ),
-              ],
+      valueListenable: context.read<DropDownCubit>().events,
+      builder: (context, items, _) {
+        return ValueListenableBuilder(
+          valueListenable: cubit.event,
+          builder: (context, snapshot, _) {
+            return CustomDropdownButton2<DropDown>(
+              hint: context.strings.additionalEvent,
+              value: snapshot,
+              hintIcon: SvgPicture.asset(AppIcons.icEvent),
+              dropdownItems: items,
+              onChanged: (value) => cubit.event.value = value,
+              itemBuilder: (item, index) {
+                return Row(
+                  children: [
+                    Text(item.name, style: context.textStyles.textStyle16),
+                    Spacer(),
+                    InkWell(
+                      child: SvgPicture.asset(
+                        AppIcons.icEditDropdown,
+                        width: 18,
+                        height: 18,
+                      ),
+                      onTap: () {},
+                    ),
+                  ],
+                );
+              },
+              selectedItemBuilder: (item, index) {
+                return Row(
+                  children: [
+                    SvgPicture.asset(AppIcons.icEvent),
+                    const SizedBox(width: 10),
+                    Text(item.name, style: context.textStyles.textStyle16),
+                  ],
+                );
+              },
+              bottomWidget: BlueAddTextButtonInfoWidget(
+                text: context.strings.addNewEvent,
+                onPressed: () {},
+              ),
             );
           },
-          selectedItemBuilder: (item, index) {
-            return Row(
-              children: [
-                SvgPicture.asset(AppIcons.icEvent),
-                const SizedBox(width: 10),
-                Text(item, style: context.textStyles.textStyle16),
-              ],
-            );
-          },
-          bottomWidget: BlueAddTextButtonInfoWidget(
-            text: context.strings.addNewEvent,
-            onPressed: () {},
-          ),
         );
       },
     );
@@ -288,37 +299,39 @@ class _GuestRelationshipWidget extends StatelessWidget {
     final cubit = context.read<AddGuestCubit>();
 
     return ValueListenableBuilder(
-      valueListenable: cubit.relation,
-      builder: (context, snapshot, _) {
-        return CustomDropdownButton2<String>(
-          hint: context.strings.relationship,
-          value: snapshot,
-          hintIcon: SvgPicture.asset(AppIcons.icUsers),
-          dropdownItems: [
-            context.strings.brideFriends,
-            context.strings.brideFamily,
-            context.strings.groomFriends,
-            context.strings.groomFamily,
-          ],
-          onChanged: (value) => cubit.relation.value = value,
-          itemBuilder: (item, index) {
-            return Row(
-              children: [Text(item, style: context.textStyles.textStyle16)],
+      valueListenable: context.read<DropDownCubit>().relationships,
+      builder: (context, items, _) {
+        return ValueListenableBuilder(
+          valueListenable: cubit.relation,
+          builder: (context, snapshot, _) {
+            return CustomDropdownButton2<DropDown>(
+              hint: context.strings.relationship,
+              value: snapshot,
+              hintIcon: SvgPicture.asset(AppIcons.icUsers),
+              dropdownItems: items,
+              onChanged: (value) => cubit.relation.value = value,
+              itemBuilder: (item, index) {
+                return Row(
+                  children: [
+                    Text(item.name, style: context.textStyles.textStyle16),
+                  ],
+                );
+              },
+              selectedItemBuilder: (item, index) {
+                return Row(
+                  children: [
+                    SvgPicture.asset(AppIcons.icUsers),
+                    const SizedBox(width: 10),
+                    Text(item.name, style: context.textStyles.textStyle16),
+                  ],
+                );
+              },
+              bottomWidget: BlueAddTextButtonInfoWidget(
+                text: context.strings.addNewRelationship,
+                onPressed: () {},
+              ),
             );
           },
-          selectedItemBuilder: (item, index) {
-            return Row(
-              children: [
-                SvgPicture.asset(AppIcons.icUsers),
-                const SizedBox(width: 10),
-                Text(item, style: context.textStyles.textStyle16),
-              ],
-            );
-          },
-          bottomWidget: BlueAddTextButtonInfoWidget(
-            text: context.strings.addNewRelationship,
-            onPressed: () {},
-          ),
         );
       },
     );
@@ -363,45 +376,53 @@ class _GuestAccommodation extends StatelessWidget {
     final cubit = context.read<AddGuestCubit>();
 
     return ValueListenableBuilder(
-      valueListenable: cubit.accommodation,
-      builder: (context, snapshot, _) {
-        return CustomDropdownButton2<String>(
-          hint: context.strings.accommodation,
-          hintIcon: SvgPicture.asset(AppIcons.icUsers),
-          value: snapshot,
-          dropdownItems: ['Room No. 1', 'Room No. 2', 'Room No. 3'],
-          onChanged: (value) => cubit.accommodation.value = value,
-          itemBuilder: (item, index) {
-            return Row(
-              children: [
-                Text(item, style: context.textStyles.textStyle16),
-                Spacer(),
-                Text('4/8', style: context.textStyles.textStyle16),
-                SizedBox(width: 30),
-                InkWell(
-                  child: SvgPicture.asset(
-                    AppIcons.icEditDropdown,
-                    width: 18,
-                    height: 18,
-                  ),
-                  onTap: () {},
-                ),
-              ],
+      valueListenable: context.read<DropDownCubit>().accommodations,
+      builder: (context, items, _) {
+        return ValueListenableBuilder(
+          valueListenable: cubit.accommodation,
+          builder: (context, snapshot, _) {
+            return CustomDropdownButton2<DropDown>(
+              hint: context.strings.accommodation,
+              hintIcon: SvgPicture.asset(AppIcons.icUsers),
+              value: snapshot,
+              dropdownItems: items,
+              onChanged: (value) => cubit.accommodation.value = value,
+              itemBuilder: (item, index) {
+                return Row(
+                  children: [
+                    Text(item.name, style: context.textStyles.textStyle16),
+                    Spacer(),
+                    Text(
+                      '${item.allocated}/${item.capacity}',
+                      style: context.textStyles.textStyle16,
+                    ),
+                    SizedBox(width: 30),
+                    InkWell(
+                      child: SvgPicture.asset(
+                        AppIcons.icEditDropdown,
+                        width: 18,
+                        height: 18,
+                      ),
+                      onTap: () {},
+                    ),
+                  ],
+                );
+              },
+              selectedItemBuilder: (item, index) {
+                return Row(
+                  children: [
+                    SvgPicture.asset(AppIcons.icUsers),
+                    const SizedBox(width: 10),
+                    Text(item.name, style: context.textStyles.textStyle16),
+                  ],
+                );
+              },
+              bottomWidget: BlueAddTextButtonInfoWidget(
+                text: context.strings.addNewAccommodation,
+                onPressed: () {},
+              ),
             );
           },
-          selectedItemBuilder: (item, index) {
-            return Row(
-              children: [
-                SvgPicture.asset(AppIcons.icUsers),
-                const SizedBox(width: 10),
-                Text(item, style: context.textStyles.textStyle16),
-              ],
-            );
-          },
-          bottomWidget: BlueAddTextButtonInfoWidget(
-            text: context.strings.addNewAccommodation,
-            onPressed: () {},
-          ),
         );
       },
     );

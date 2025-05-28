@@ -18,12 +18,17 @@ class AddGuestCubit extends Cubit<AddGuestState> {
   final status = ValueNotifier<String?>(null);
   final guestDetails = ValueNotifier(false);
   final guestType = ValueNotifier<String?>(null);
-  final table = ValueNotifier<Dropdown?>(null);
-  final menu = ValueNotifier<String?>(null);
-  final event = ValueNotifier<String?>(null);
-  final relation = ValueNotifier<String?>(null);
+  final table = ValueNotifier<DropDown?>(null);
+  final menu = ValueNotifier<DropDown?>(null);
+  final event = ValueNotifier<DropDown?>(null);
+  final relation = ValueNotifier<DropDown?>(null);
+  final tags = ValueNotifier<DropDown?>(null);
   final address = TextEditingController();
   final notes = TextEditingController();
-  final accommodation = ValueNotifier<String?>(null);
+  final accommodation = ValueNotifier<DropDown?>(null);
   final giftDetails = ValueNotifier(false);
+
+
+
+
 }

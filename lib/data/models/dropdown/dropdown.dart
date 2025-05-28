@@ -7,16 +7,17 @@ part 'dropdown.freezed.dart';
 part 'dropdown.g.dart';
 
 @freezed
-abstract class Dropdown with _$Dropdown {
-  const Dropdown._();
+abstract class DropDown with _$DropDown {
+  const DropDown._();
 
-  const factory Dropdown({
+  const factory DropDown({
     @JsonKey(name: '_id') @Default('') String id,
     @Default(0) int capacity,
+    @Default(0) int allocated,
     @Default('') String name,
 
-  }) = _Dropdown;
+  }) = _DropDown;
 
-  factory Dropdown.fromJson(Map<String, dynamic> json) =>
-      _$DropdownFromJson(json);
+  factory DropDown.fromJson(Map<String, dynamic> json) =>
+      _$DropDownFromJson(json);
 }
