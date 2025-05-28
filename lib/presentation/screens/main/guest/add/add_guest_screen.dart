@@ -9,7 +9,10 @@ class AddGuestScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScaffoldWidget(
-      appBar: AppBarWidget(title: 'Add Guest'),
+      appBar: AppBarWidget(
+        title: context.strings.addGuest,
+        onFilterMenuTap: () {},
+      ),
       backgroundColor: Colors.white,
       body: SafeArea(
         child: Center(

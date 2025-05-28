@@ -581,4 +581,7 @@ class German implements Translation {
 
   @override
   String get tableCapacity => 'Table Capacity';
+
+  @override
+  String get addGuest => 'Add Guest';
 }
