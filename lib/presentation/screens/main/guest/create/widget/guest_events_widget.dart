@@ -66,7 +66,7 @@ class GuestEventWidget extends StatelessWidget {
   }) async {
     await showBottomSheetDialog<DropDown>(
       context,
-      initialChildSize: 0.6,
+      fixedHeight: 250,
       child: _EventCreateWidget(item: item),
     );
   }
@@ -126,7 +126,6 @@ class _EventCreateWidgetState extends State<_EventCreateWidget> {
                   hintText: context.strings.enterEventName,
                   prefixIcon: SvgPicture.asset(AppIcons.icEvent),
                   enabled: !snapshot,
-                  autoFocus: true,
                   textInputAction: TextInputAction.done,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) => context.validator.validateEmptyField(

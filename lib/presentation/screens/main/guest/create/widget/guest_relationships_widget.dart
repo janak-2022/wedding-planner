@@ -66,7 +66,7 @@ class GuestRelationshipsWidget extends StatelessWidget {
   }) async {
     await showBottomSheetDialog<DropDown>(
       context,
-      initialChildSize: 0.6,
+      fixedHeight: 250,
       child: _RelationshipCreateWidget(item: item),
     );
   }
@@ -127,7 +127,6 @@ class _RelationshipCreateWidgetState extends State<_RelationshipCreateWidget> {
                   hintText: context.strings.enterRelationship,
                   prefixIcon: SvgPicture.asset(AppIcons.icUsers),
                   enabled: !snapshot,
-                  autoFocus: true,
                   textInputAction: TextInputAction.done,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) => context.validator.validateEmptyField(

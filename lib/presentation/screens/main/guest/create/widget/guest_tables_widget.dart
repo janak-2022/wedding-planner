@@ -77,6 +77,7 @@ class GuestTablesWidget extends StatelessWidget {
   }) async {
     await showBottomSheetDialog<DropDown>(
       context,
+      fixedHeight: 320,
       child: _TableCreateWidget(item: item),
     );
   }
@@ -139,7 +140,6 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
                   hintText: context.strings.enterTableName,
                   prefixIcon: SvgPicture.asset(AppIcons.icTable),
                   enabled: !snapshot,
-                  autoFocus: true,
                   textInputAction: TextInputAction.next,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) => context.validator.validateEmptyField(
