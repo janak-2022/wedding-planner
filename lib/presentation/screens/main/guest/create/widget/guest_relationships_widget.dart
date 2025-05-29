@@ -105,7 +105,7 @@ class _RelationshipCreateWidgetState extends State<_RelationshipCreateWidget> {
     final cubit = context.read<RelationshipCubit>();
 
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       child: Form(
         key: formKey,
         child: ValueListenableBuilder(
@@ -134,7 +134,7 @@ class _RelationshipCreateWidgetState extends State<_RelationshipCreateWidget> {
                     context.strings.erRelationshipNameEmpty,
                   ),
                 ),
-                SizedBox(height: 30),
+                Spacer(),
                 ButtonWidget(
                   text: widget.item != null
                       ? context.strings.update
@@ -155,6 +155,7 @@ class _RelationshipCreateWidgetState extends State<_RelationshipCreateWidget> {
                     }
                   },
                 ),
+                SizedBox(height: 10),
               ],
             );
           },

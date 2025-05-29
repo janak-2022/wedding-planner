@@ -377,9 +377,9 @@ abstract interface class Translation {
 
   String get reset;
 
-  String get tableName;
+  String get enterTableName;
 
-  String get tableCapacity;
+  String get enterTableCapacity;
 
   String get addGuest;
 

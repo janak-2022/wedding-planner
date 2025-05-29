@@ -592,19 +592,19 @@ class German implements Translation {
   String get reset => "Reset";
 
   @override
-  String get tableName => 'Table Name';
+  String get enterTableName => 'Enter Table Name';
 
   @override
-  String get tableCapacity => 'Table Capacity';
+  String get enterTableCapacity => 'Enter Table Capacity';
 
   @override
   String get addGuest => 'Add Guest';
 
   @override
-  String get erTableNameEmpty => 'Enter Table Name';
+  String get erTableNameEmpty => 'Table name cannot be empty.';
 
   @override
-  String get erTableCapacityEmpty => 'Enter Table Capacity';
+  String get erTableCapacityEmpty => 'Table capacity cannot be empty.';
 
   @override
   String get enterMenu => 'Enter Menu';

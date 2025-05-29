@@ -78,7 +78,7 @@ class GuestTablesWidget extends StatelessWidget {
     await showBottomSheetDialog<DropDown>(
       context,
       isScrollControlled: false,
-      initialChildSize: 0.5,
+      initialChildSize: 0.7,
       child: _TableCreateWidget(item: item),
     );
   }
@@ -118,7 +118,7 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
     final cubit = context.read<TableCubit>();
 
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       child: Form(
         key: formKey,
         child: ValueListenableBuilder(
@@ -136,39 +136,30 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
                   ),
                 ),
                 SizedBox(height: 16),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: InputTextWidget(
-                        controller: name,
-                        hintText: context.strings.tableName,
-                        prefixIcon: SvgPicture.asset(AppIcons.icTable),
-                        enabled: !snapshot,
-                        validator: (value) =>
-                            context.validator.validateEmptyField(
-                              value,
-                              context.strings.erTableNameEmpty,
-                            ),
-                      ),
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: InputTextWidget(
-                        controller: capacity,
-                        hintText: context.strings.tableCapacity,
-                        prefixIcon: SvgPicture.asset(AppIcons.icCapacity),
-                        enabled: !snapshot,
-                        validator: (value) =>
-                            context.validator.validateEmptyField(
-                              value,
-                              context.strings.erTableCapacityEmpty,
-                            ),
-                      ),
-                    ),
-                  ],
+                InputTextWidget(
+                  controller: name,
+                  hintText: context.strings.enterTableName,
+                  prefixIcon: SvgPicture.asset(AppIcons.icTable),
+                  enabled: !snapshot,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) => context.validator.validateEmptyField(
+                    value,
+                    context.strings.erTableNameEmpty,
+                  ),
                 ),
-                SizedBox(height: 30),
+                SizedBox(height: 16),
+                InputTextWidget(
+                  controller: capacity,
+                  hintText: context.strings.enterTableCapacity,
+                  prefixIcon: SvgPicture.asset(AppIcons.icCapacity),
+                  enabled: !snapshot,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) => context.validator.validateEmptyField(
+                    value,
+                    context.strings.erTableCapacityEmpty,
+                  ),
+                ),
+                Spacer(),
                 ButtonWidget(
                   text: widget.item != null
                       ? context.strings.update
@@ -194,6 +185,7 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
                     }
                   },
                 ),
+                SizedBox(height: 10),
               ],
             );
           },

@@ -104,7 +104,7 @@ class _EventCreateWidgetState extends State<_EventCreateWidget> {
     final cubit = context.read<EventCubit>();
 
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       child: Form(
         key: formKey,
         child: ValueListenableBuilder(
@@ -133,7 +133,7 @@ class _EventCreateWidgetState extends State<_EventCreateWidget> {
                     context.strings.erEventNameEmpty,
                   ),
                 ),
-                SizedBox(height: 30),
+                Spacer(),
                 ButtonWidget(
                   text: widget.item != null
                       ? context.strings.update
@@ -154,6 +154,7 @@ class _EventCreateWidgetState extends State<_EventCreateWidget> {
                     }
                   },
                 ),
+                SizedBox(height: 10),
               ],
             );
           },
