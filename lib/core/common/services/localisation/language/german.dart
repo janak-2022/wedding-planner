@@ -550,6 +550,9 @@ class German implements Translation {
   String get addNewEvent => 'Add New Event';
 
   @override
+  String get updateEvent => 'Update Event';
+
+  @override
   String get sortAndFilter => "Sort & Filter";
 
   @override
@@ -595,14 +598,20 @@ class German implements Translation {
   String get addGuest => 'Add Guest';
 
   @override
-  String get erTableName => 'Enter Table Name';
+  String get erTableNameEmpty => 'Enter Table Name';
 
   @override
-  String get erTableCapacity => 'Enter Table Capacity';
+  String get erTableCapacityEmpty => 'Enter Table Capacity';
 
   @override
   String get enterMenu => 'Enter Menu';
 
   @override
-  String get erMenuName => 'Menu name cannot be empty.';
+  String get erMenuNameEmpty => 'Menu name cannot be empty.';
+
+  @override
+  String get enterEventName => 'Enter Event Name';
+
+  @override
+  String get erEventNameEmpty => 'Event name cannot be empty.';
 }

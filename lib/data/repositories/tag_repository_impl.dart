@@ -17,4 +17,32 @@ class TagRepositoryImpl implements TagRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<GenericResponse<DropDown>> createTag(
+    DropDownParams params,
+  ) async {
+    try {
+      final result = await _dataSource.createTag(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<GenericResponse<DropDown>> updateTag(
+    DropDownParams params,
+  ) async {
+    try {
+      final result = await _dataSource.updateTag(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }

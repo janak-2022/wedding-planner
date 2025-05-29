@@ -33,7 +33,9 @@ class GuestEventWidget extends StatelessWidget {
                         width: 18,
                         height: 18,
                       ),
-                      onTap: () {},
+                      onTap: () {
+                        _showEventBottomSheetDialog(context, item: item);
+                      },
                     ),
                   ],
                 );
@@ -49,12 +51,114 @@ class GuestEventWidget extends StatelessWidget {
               },
               bottomWidget: BlueAddTextButtonInfoWidget(
                 text: context.strings.addNewEvent,
-                onPressed: () {},
+                onPressed: () => _showEventBottomSheetDialog(context),
               ),
             );
           },
         );
       },
+    );
+  }
+
+  Future<void> _showEventBottomSheetDialog(
+    BuildContext context, {
+    DropDown? item,
+  }) async {
+    await showBottomSheetDialog<DropDown>(
+      context,
+      isScrollControlled: false,
+      initialChildSize: 0.5,
+      child: _EventCreateWidget(item: item),
+    );
+  }
+}
+
+class _EventCreateWidget extends StatefulWidget {
+  const _EventCreateWidget({this.item});
+
+  final DropDown? item;
+
+  @override
+  State<_EventCreateWidget> createState() => _EventCreateWidgetState();
+}
+
+class _EventCreateWidgetState extends State<_EventCreateWidget> {
+  final formKey = GlobalKey<FormState>();
+
+  final name = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    name.text = widget.item?.name ?? '';
+  }
+
+  @override
+  void dispose() {
+    name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<EventCubit>();
+
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+      child: Form(
+        key: formKey,
+        child: ValueListenableBuilder(
+          valueListenable: cubit.isLoading,
+          builder: (context, snapshot, _) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.item != null
+                      ? context.strings.updateEvent
+                      : context.strings.addNewEvent,
+                  style: context.textStyles.textStyle22.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                SizedBox(height: 16),
+                InputTextWidget(
+                  controller: name,
+                  hintText: context.strings.enterEventName,
+                  prefixIcon: SvgPicture.asset(AppIcons.icEvent),
+                  enabled: !snapshot,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) => context.validator.validateEmptyField(
+                    value,
+                    context.strings.erEventNameEmpty,
+                  ),
+                ),
+                SizedBox(height: 30),
+                ButtonWidget(
+                  text: widget.item != null
+                      ? context.strings.update
+                      : context.strings.add,
+                  autoResize: false,
+                  state: snapshot ? ButtonState.loading : ButtonState.enable,
+                  onPressed: () {
+                    if (formKey.currentState?.validate() ?? false) {
+                      if (widget.item == null) {
+                        cubit.onCreateEvent(context, name: name.text);
+                      } else {
+                        cubit.onUpdateEvent(
+                          context,
+                          id: widget.item?.id ?? '',
+                          name: name.text,
+                        );
+                      }
+                    }
+                  },
+                ),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }

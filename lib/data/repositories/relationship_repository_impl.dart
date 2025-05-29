@@ -17,4 +17,32 @@ class RelationshipRepositoryImpl implements RelationshipRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<GenericResponse<DropDown>> createRelationship(
+    DropDownParams params,
+  ) async {
+    try {
+      final result = await _dataSource.createRelationship(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<GenericResponse<DropDown>> updateRelationship(
+    DropDownParams params,
+  ) async {
+    try {
+      final result = await _dataSource.updateRelationship(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }

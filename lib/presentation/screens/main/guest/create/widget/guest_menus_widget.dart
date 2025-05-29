@@ -130,7 +130,7 @@ class _MenuCreateWidgetState extends State<_MenuCreateWidget> {
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) => context.validator.validateEmptyField(
                     value,
-                    context.strings.erMenuName,
+                    context.strings.erMenuNameEmpty,
                   ),
                 ),
                 SizedBox(height: 30),

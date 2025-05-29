@@ -8,10 +8,15 @@ part 'accommodation_cubit.freezed.dart';
 part 'accommodation_state.dart';
 
 class AccommodationCubit extends Cubit<AccommodationState> {
-  AccommodationCubit(this._getAccommodationsUC)
-    : super(const AccommodationState.initial());
+  AccommodationCubit(
+    this._getAccommodationsUC,
+    this._createAccommodationUC,
+    this._updateAccommodationUC,
+  ) : super(const AccommodationState.initial());
 
   final GetAccommodationsUC _getAccommodationsUC;
+  final CreateAccommodationUC _createAccommodationUC;
+  final UpdateAccommodationUC _updateAccommodationUC;
 
   final items = ValueNotifier<List<DropDown>>([]);
 

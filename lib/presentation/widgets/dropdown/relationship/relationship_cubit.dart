@@ -8,10 +8,15 @@ part 'relationship_cubit.freezed.dart';
 part 'relationship_state.dart';
 
 class RelationshipCubit extends Cubit<RelationshipState> {
-  RelationshipCubit(this._getRelationshipsUC)
-    : super(const RelationshipState.initial());
+  RelationshipCubit(
+    this._getRelationshipsUC,
+    this._createRelationshipUC,
+    this._updateRelationshipUC,
+  ) : super(const RelationshipState.initial());
 
   final GetRelationshipsUC _getRelationshipsUC;
+  final CreateRelationshipUC _createRelationshipUC;
+  final UpdateRelationshipUC _updateRelationshipUC;
 
   final isLoading = ValueNotifier(false);
 

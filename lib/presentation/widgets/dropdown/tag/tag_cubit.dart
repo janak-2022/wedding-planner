@@ -8,9 +8,12 @@ part 'tag_cubit.freezed.dart';
 part 'tag_state.dart';
 
 class TagCubit extends Cubit<TagState> {
-  TagCubit(this._getTagsUC) : super(const TagState.initial());
+  TagCubit(this._getTagsUC, this._createTagUC, this._updateTagUC)
+    : super(const TagState.initial());
 
   final GetTagsUC _getTagsUC;
+  final CreateTagUC _createTagUC;
+  final UpdateTagUC _updateTagUC;
 
   final items = ValueNotifier<List<DropDown>>([]);
 

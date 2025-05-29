@@ -37,14 +37,22 @@ const epMenu = '$_prefixWeddingGuest/menu';
 const epMenuCreate = '$_prefixWeddingGuest/menu/create';
 const epMenuUpdate = '$_prefixWeddingGuest/menu/{${pkId}}';
 
-// Accommodation API
-const epAccommodation = '$_prefixWeddingGuest/accommodation';
+// Event API
+const epEvent = '$_prefixWeddingGuest/event';
+const epEventCreate = '$_prefixWeddingGuest/event/create';
+const epEventUpdate = '$_prefixWeddingGuest/event/{${pkId}}';
 
 // Relationship API
 const epRelationship = '$_prefixWeddingGuest/relationship';
+const epRelationshipCreate = '$_prefixWeddingGuest/relationship/create';
+const epRelationshipUpdate = '$_prefixWeddingGuest/relationship/{${pkId}}';
+
+// Accommodation API
+const epAccommodation = '$_prefixWeddingGuest/accommodation';
+const epAccommodationCreate = '$_prefixWeddingGuest/accommodation/create';
+const epAccommodationUpdate = '$_prefixWeddingGuest/accommodation/{${pkId}}';
 
 // Tag API
 const epTag = '$_prefixWeddingGuest/tag';
-
-// Event API
-const epEvent = '$_prefixWeddingGuest/event';
+const epTagCreate = '$_prefixWeddingGuest/tag/create';
+const epTagUpdate = '$_prefixWeddingGuest/tag/{${pkId}}';

@@ -118,10 +118,18 @@ void _diUseCases() {
     ..registerLazySingleton(() => GetMenusUC(sl()))
     ..registerLazySingleton(() => CreateMenuUC(sl()))
     ..registerLazySingleton(() => UpdateMenuUC(sl()))
-    ..registerLazySingleton(() => GetTagsUC(sl()))
-    ..registerLazySingleton(() => GetAccommodationsUC(sl()))
     ..registerLazySingleton(() => GetEventsUC(sl()))
-    ..registerLazySingleton(() => GetRelationshipsUC(sl()));
+    ..registerLazySingleton(() => CreateEventUC(sl()))
+    ..registerLazySingleton(() => UpdateEventUC(sl()))
+    ..registerLazySingleton(() => GetRelationshipsUC(sl()))
+    ..registerLazySingleton(() => CreateRelationshipUC(sl()))
+    ..registerLazySingleton(() => UpdateRelationshipUC(sl()))
+    ..registerLazySingleton(() => GetAccommodationsUC(sl()))
+    ..registerLazySingleton(() => CreateAccommodationUC(sl()))
+    ..registerLazySingleton(() => UpdateAccommodationUC(sl()))
+    ..registerLazySingleton(() => GetTagsUC(sl()))
+    ..registerLazySingleton(() => CreateTagUC(sl()))
+    ..registerLazySingleton(() => UpdateTagUC(sl()));
 }
 
 void _diPresentations() {
@@ -140,10 +148,10 @@ void _diPresentations() {
     ..registerFactory(() => SupplierCubit())
     ..registerLazySingleton(() => TableCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => MenuCubit(sl(), sl(), sl()))
-    ..registerLazySingleton(() => TagCubit(sl()))
-    ..registerLazySingleton(() => EventCubit(sl()))
-    ..registerLazySingleton(() => RelationshipCubit(sl()))
-    ..registerLazySingleton(() => AccommodationCubit(sl()))
+    ..registerLazySingleton(() => EventCubit(sl(), sl(), sl()))
+    ..registerLazySingleton(() => RelationshipCubit(sl(), sl(), sl()))
+    ..registerLazySingleton(() => AccommodationCubit(sl(), sl(), sl()))
+    ..registerLazySingleton(() => TagCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
 
   sl

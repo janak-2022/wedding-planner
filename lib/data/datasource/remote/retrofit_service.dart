@@ -86,13 +86,58 @@ abstract class RetrofitService {
     @Body() DropDownParams params,
   );
 
-  @POST(epAccommodation)
-  Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>>
-  getAccommodation(@Path(pkWId) String wId, @Body() PaginationParams params);
+  @POST(epEvent)
+  Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>> getEvent(
+    @Path(pkWId) String wId,
+    @Body() PaginationParams params,
+  );
+
+  @POST(epEventCreate)
+  Future<HttpResponse<GenericResponse<DropDown>>> createEvent(
+    @Path(pkWId) String wId,
+    @Body() DropDownParams params,
+  );
+
+  @PUT(epEventUpdate)
+  Future<HttpResponse<GenericResponse<DropDown>>> updateEvent(
+    @Path(pkWId) String wId,
+    @Path(pkId) String id,
+    @Body() DropDownParams params,
+  );
 
   @POST(epRelationship)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>>
   getRelationship(@Path(pkWId) String wId, @Body() PaginationParams params);
+
+  @POST(epRelationshipCreate)
+  Future<HttpResponse<GenericResponse<DropDown>>> createRelationship(
+    @Path(pkWId) String wId,
+    @Body() DropDownParams params,
+  );
+
+  @PUT(epRelationshipUpdate)
+  Future<HttpResponse<GenericResponse<DropDown>>> updateRelationship(
+    @Path(pkWId) String wId,
+    @Path(pkId) String id,
+    @Body() DropDownParams params,
+  );
+
+  @POST(epAccommodation)
+  Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>>
+  getAccommodation(@Path(pkWId) String wId, @Body() PaginationParams params);
+
+  @POST(epAccommodationCreate)
+  Future<HttpResponse<GenericResponse<DropDown>>> createAccommodation(
+    @Path(pkWId) String wId,
+    @Body() DropDownParams params,
+  );
+
+  @PUT(epAccommodationUpdate)
+  Future<HttpResponse<GenericResponse<DropDown>>> updateAccommodation(
+    @Path(pkWId) String wId,
+    @Path(pkId) String id,
+    @Body() DropDownParams params,
+  );
 
   @POST(epTag)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>> getTag(
@@ -100,9 +145,16 @@ abstract class RetrofitService {
     @Body() PaginationParams params,
   );
 
-  @POST(epEvent)
-  Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>> getEvent(
+  @POST(epTagCreate)
+  Future<HttpResponse<GenericResponse<DropDown>>> createTag(
     @Path(pkWId) String wId,
-    @Body() PaginationParams params,
+    @Body() DropDownParams params,
+  );
+
+  @PUT(epTagUpdate)
+  Future<HttpResponse<GenericResponse<DropDown>>> updateTag(
+    @Path(pkWId) String wId,
+    @Path(pkId) String id,
+    @Body() DropDownParams params,
   );
 }

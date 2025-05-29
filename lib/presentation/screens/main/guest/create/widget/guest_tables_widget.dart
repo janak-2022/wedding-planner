@@ -148,7 +148,7 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
                         validator: (value) =>
                             context.validator.validateEmptyField(
                               value,
-                              context.strings.erTableName,
+                              context.strings.erTableNameEmpty,
                             ),
                       ),
                     ),
@@ -162,7 +162,7 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
                         validator: (value) =>
                             context.validator.validateEmptyField(
                               value,
-                              context.strings.erTableCapacity,
+                              context.strings.erTableCapacityEmpty,
                             ),
                       ),
                     ),
