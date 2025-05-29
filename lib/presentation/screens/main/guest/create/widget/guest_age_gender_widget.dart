@@ -15,11 +15,15 @@ class GuestAgeGenderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
           child: InputTextWidget(
             controller: age,
             hintText: context.strings.age,
+            keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.next,
+            autoValidateMode: AutovalidateMode.onUserInteraction,
             prefixIcon: SvgPicture.asset(AppIcons.icPersonMale),
           ),
         ),

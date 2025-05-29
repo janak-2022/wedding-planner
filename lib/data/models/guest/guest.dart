@@ -64,6 +64,9 @@ abstract class DynamicField with _$DynamicField {
   const DynamicField._();
 
   const factory DynamicField({
+    @JsonKey(name: '_id', includeFromJson: false, includeToJson: false)
+    @Default('')
+    String id,
     @Default('') String key,
     @Default('') String value,
   }) = _DynamicField;

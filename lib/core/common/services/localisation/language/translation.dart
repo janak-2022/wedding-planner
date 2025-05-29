@@ -275,8 +275,6 @@ abstract interface class Translation {
 
   String get addAttachment;
 
-  String get add;
-
   String get update;
 
   String get summer;
@@ -409,4 +407,19 @@ abstract interface class Translation {
 
   String get erRoomCapacityEmpty;
 
+  String get bookedVehicle;
+
+  String get newMenu;
+
+  String get enterFieldName;
+
+  String get erFieldNameEmpty;
+
+  String get save;
+
+  String get erFieldNameSelect;
+
+  String get erFirsNameEmpty;
+
+  String get erLastNameEmpty;
 }

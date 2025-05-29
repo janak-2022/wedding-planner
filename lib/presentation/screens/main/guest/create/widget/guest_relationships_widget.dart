@@ -138,7 +138,7 @@ class _RelationshipCreateWidgetState extends State<_RelationshipCreateWidget> {
                 ButtonWidget(
                   text: widget.item != null
                       ? context.strings.update
-                      : context.strings.add,
+                      : context.strings.save,
                   autoResize: false,
                   state: snapshot ? ButtonState.loading : ButtonState.enable,
                   onPressed: () {

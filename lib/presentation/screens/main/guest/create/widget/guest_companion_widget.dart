@@ -6,8 +6,9 @@ class GuestCompanionWidget extends StatelessWidget {
     super.key,
     required this.firstname,
     required this.lastname,
-    required this.age,
     required this.status,
+    required this.details,
+    required this.age,
     required this.gender,
     required this.ageGroup,
     required this.table,
@@ -17,8 +18,9 @@ class GuestCompanionWidget extends StatelessWidget {
 
   final TextEditingController firstname;
   final TextEditingController lastname;
-  final TextEditingController age;
   final ValueNotifier<Status> status;
+  final ValueNotifier<bool> details;
+  final TextEditingController age;
   final ValueNotifier<Gender> gender;
   final ValueNotifier<AgeGroup> ageGroup;
   final ValueNotifier<DropDown?> table;
@@ -35,6 +37,7 @@ class GuestCompanionWidget extends StatelessWidget {
         _GuestInvitationTabsWidget(status: status),
         SizedBox(height: 16),
         _GuestDetailsWidget(
+          details: details,
           age: age,
           gender: gender,
           ageGroup: ageGroup,
@@ -56,12 +59,18 @@ class _GuestNameWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Expanded(
           child: InputTextWidget(
             controller: firstname,
             hintText: context.strings.firstName,
+            textInputAction: TextInputAction.next,
             autoValidateMode: AutovalidateMode.onUserInteraction,
+            validator: (value) => context.validator.validateEmptyField(
+              value,
+              context.strings.erFirsNameEmpty,
+            ),
           ),
         ),
         SizedBox(width: 10),
@@ -69,7 +78,12 @@ class _GuestNameWidget extends StatelessWidget {
           child: InputTextWidget(
             controller: lastname,
             hintText: context.strings.lastName,
+            textInputAction: TextInputAction.next,
             autoValidateMode: AutovalidateMode.onUserInteraction,
+            validator: (value) => context.validator.validateEmptyField(
+              value,
+              context.strings.erLastNameEmpty,
+            ),
           ),
         ),
       ],
@@ -112,8 +126,9 @@ class _GuestInvitationTabsWidget extends StatelessWidget {
   }
 }
 
-class _GuestDetailsWidget extends StatefulWidget {
+class _GuestDetailsWidget extends StatelessWidget {
   const _GuestDetailsWidget({
+    required this.details,
     required this.age,
     required this.gender,
     required this.ageGroup,
@@ -122,6 +137,7 @@ class _GuestDetailsWidget extends StatefulWidget {
     required this.event,
   });
 
+  final ValueNotifier<bool> details;
   final TextEditingController age;
   final ValueNotifier<Gender> gender;
   final ValueNotifier<AgeGroup> ageGroup;
@@ -130,22 +146,15 @@ class _GuestDetailsWidget extends StatefulWidget {
   final ValueNotifier<DropDown?> event;
 
   @override
-  State<_GuestDetailsWidget> createState() => _GuestDetailsWidgetState();
-}
-
-class _GuestDetailsWidgetState extends State<_GuestDetailsWidget> {
-  final guestDetails = ValueNotifier(false);
-
-  @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder(
-      valueListenable: guestDetails,
+      valueListenable: details,
       builder: (context, snapshot, _) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             TextButton(
-              onPressed: () => guestDetails.value = !snapshot,
+              onPressed: () => details.value = !snapshot,
               style: TextButton.styleFrom(
                 foregroundColor: AppColors.cTextBlue,
                 textStyle: context.textStyles.textStyle16.copyWith(
@@ -169,18 +178,15 @@ class _GuestDetailsWidgetState extends State<_GuestDetailsWidget> {
             ),
             ...snapshot
                 ? [
-                    GuestAgeGenderWidget(
-                      age: widget.age,
-                      gender: widget.gender,
-                    ),
+                    GuestAgeGenderWidget(age: age, gender: gender),
                     SizedBox(height: 16),
-                    _GuestTypeWidget(ageGroup: widget.ageGroup),
+                    _GuestTypeWidget(ageGroup: ageGroup),
                     SizedBox(height: 16),
-                    GuestTablesWidget(table: widget.table),
+                    GuestTablesWidget(table: table),
                     SizedBox(height: 16),
-                    GuestMenusWidget(menu: widget.menu),
+                    GuestMenusWidget(menu: menu),
                     SizedBox(height: 16),
-                    GuestEventWidget(event: widget.event),
+                    GuestEventWidget(event: event),
                     SizedBox(height: 16),
                     TagsWidget(
                       borderColor: AppColors.bluePrimary,

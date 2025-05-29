@@ -132,7 +132,10 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
                   padding: EdgeInsets.symmetric(vertical: 1, horizontal: 16),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: AppColors.cDivider, width: 1),
+                    border: Border.all(
+                      color: field.hasError ? Colors.red : AppColors.cDivider,
+                      width: 1,
+                    ),
                   ),
                 ),
                 iconStyleData: IconStyleData(

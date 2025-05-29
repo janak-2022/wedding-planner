@@ -146,6 +146,7 @@ void _diPresentations() {
     ..registerFactory(() => GuestsCubit())
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => SupplierCubit())
+    ..registerFactory(() => CreateGuestCubit(sl(), sl()))
     ..registerLazySingleton(() => TableCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => MenuCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => EventCubit(sl(), sl(), sl()))
@@ -168,7 +169,6 @@ void _diPresentations() {
     ..registerLazySingleton(ChecklistScreen.new)
     ..registerLazySingleton(GuestsScreen.new)
     ..registerLazySingleton(() => CreateGuestScreen())
-    ..registerLazySingleton(() => CreateGuestCubit(sl(), sl()))
     ..registerLazySingleton(BudgetScreen.new)
     ..registerLazySingleton(SupplierScreen.new)
     ..registerLazySingleton(ProfileScreen.new);

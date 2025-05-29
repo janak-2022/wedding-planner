@@ -14,9 +14,12 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   final CreateTableUC _createTableUC;
   final UpdateTableUC _updateTableUC;
 
+  final formKey = GlobalKey<FormState>();
+
   final firstname = TextEditingController();
   final lastname = TextEditingController();
   final status = ValueNotifier(Status.none);
+  final details = ValueNotifier(false);
   final age = TextEditingController();
   final gender = ValueNotifier(Gender.none);
   final ageGroup = ValueNotifier(AgeGroup.none);
@@ -29,4 +32,18 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   final notes = TextEditingController();
   final accommodation = ValueNotifier<DropDown?>(null);
   final giftDetails = ValueNotifier(false);
+  final fields = ValueNotifier<List<DynamicField>>([]);
+  final fieldControllers = List<TextEditingController>.empty(growable: true);
+
+  Future<void> onCreateGuest(BuildContext context) async {
+    if (formKey.currentState?.validate() ?? false) {
+      'Create Guest'.showToast();
+    }
+  }
+
+  @override
+  Future<void> close() {
+    fields.dispose();
+    return super.close();
+  }
 }

@@ -137,7 +137,7 @@ class _EventCreateWidgetState extends State<_EventCreateWidget> {
                 ButtonWidget(
                   text: widget.item != null
                       ? context.strings.update
-                      : context.strings.add,
+                      : context.strings.save,
                   autoResize: false,
                   state: snapshot ? ButtonState.loading : ButtonState.enable,
                   onPressed: () {

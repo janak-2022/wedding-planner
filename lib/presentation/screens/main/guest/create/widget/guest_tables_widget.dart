@@ -164,7 +164,7 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
                 ButtonWidget(
                   text: widget.item != null
                       ? context.strings.update
-                      : context.strings.add,
+                      : context.strings.save,
                   autoResize: false,
                   state: snapshot ? ButtonState.loading : ButtonState.enable,
                   onPressed: () {

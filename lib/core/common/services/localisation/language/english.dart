@@ -389,9 +389,6 @@ class English implements Translation {
   String get accommodation => "Accommodation";
 
   @override
-  String get add => 'Add';
-
-  @override
   String get update => 'Update';
 
   @override
@@ -419,7 +416,7 @@ class English implements Translation {
   String get description => 'Description';
 
   @override
-  String get firstName => 'FirstName';
+  String get firstName => 'First Name';
 
   @override
   String get gifts => 'Gifts';
@@ -637,4 +634,28 @@ class English implements Translation {
 
   @override
   String get erRoomCapacityEmpty => 'Room capacity cannot be empty.';
+
+  @override
+  String get bookedVehicle => 'Booked Vehicle';
+
+  @override
+  String get newMenu => 'New Menu';
+
+  @override
+  String get enterFieldName => 'Enter Field Name';
+
+  @override
+  String get erFieldNameEmpty => 'Field name cannot be empty.';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get erFieldNameSelect => 'Please select field name.';
+
+  @override
+  String get erFirsNameEmpty => 'Please enter first name.';
+
+  @override
+  String get erLastNameEmpty => 'Please enter last name.';
 }

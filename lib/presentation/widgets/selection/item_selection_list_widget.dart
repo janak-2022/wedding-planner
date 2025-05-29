@@ -37,35 +37,48 @@ class _ItemSelectionListWidgetState extends State<ItemSelectionListWidget> {
           shrinkWrap: true,
           physics: NeverScrollableScrollPhysics(),
           separatorBuilder: (_, __) => const SizedBox(height: 10),
+          padding: EdgeInsets.zero,
           itemBuilder: (context, index) {
-            final year = widget.items[index];
+            final item = widget.items[index];
             return Container(
               decoration: BoxDecoration(
-                color: snapshot == widget.items[index]
+                color: snapshot == item
                     ? Theme.of(context).primaryColor.withValues(alpha: 0.1)
                     : Colors.white,
                 border: Border.all(
-                  color: snapshot == widget.items[index]
+                  color: snapshot == item
                       ? Theme.of(context).primaryColor
                       : AppColors.cDivider,
                 ),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: ListTile(
-                splashColor: Colors.transparent,
-                contentPadding: const EdgeInsets.only(left: 16, right: 10),
-                title: Text(year.toString()),
-                titleTextStyle: context.textStyles.textStyle16.copyWith(
-                  fontWeight: FontWeight.w500,
-                ),
-                iconColor: Theme.of(context).primaryColor,
-                trailing: snapshot == widget.items[index]
-                    ? Icon(Icons.radio_button_checked_rounded)
-                    : null,
-                onTap: () {
+              child: TextButton(
+                onPressed: () {
                   selected.value = widget.items[index];
                   widget.onChanged.call(widget.items[index], index);
                 },
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.symmetric(vertical: 14, horizontal: 14),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  iconColor: Theme.of(context).primaryColor,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      item,
+                      style: context.textStyles.textStyle16.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.cTextDark,
+                      ),
+                    ),
+                    snapshot == item
+                        ? Icon(Icons.radio_button_checked_rounded)
+                        : SizedBox.shrink(),
+                  ],
+                ),
               ),
             );
           },
