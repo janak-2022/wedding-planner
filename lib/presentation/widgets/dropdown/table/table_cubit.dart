@@ -51,7 +51,7 @@ class TableCubit extends Cubit<TableState> {
         return isLoading.value = false;
       },
       (response) {
-        items.value = [...items.value, response.data!];
+        items.value = [response.data!, ...items.value];
         isLoading.value = false;
         context.pop(response.data);
       },

@@ -50,10 +50,7 @@ class MenuDataSourceImpl implements MenuDataSource {
         return _retrofitService.createMenu(wId ?? '', params);
       });
 
-      final data = DropDown(
-        id: DateTime.now().microsecondsSinceEpoch.toString(),
-        name: params.name,
-      );
+      final data = DropDown(id: response.data?.id ?? '', name: params.name);
 
       return response.copyWith(data: data);
     } on ApiException {

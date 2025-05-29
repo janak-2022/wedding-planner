@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'menu_cubit.freezed.dart';
+
 part 'menu_state.dart';
 
 class MenuCubit extends Cubit<MenuState> {
@@ -49,7 +50,7 @@ class MenuCubit extends Cubit<MenuState> {
         return isLoading.value = false;
       },
       (response) {
-        items.value = [...items.value, response.data!];
+        items.value = [response.data!, ...items.value];
         isLoading.value = false;
         context.pop(response.data);
       },

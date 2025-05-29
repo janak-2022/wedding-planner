@@ -51,7 +51,7 @@ class TableDataSourceImpl implements TableDataSource {
       });
 
       final data = DropDown(
-        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        id: response.data?.id ?? '',
         name: params.name,
         capacity: params.capacity ?? 0,
       );
