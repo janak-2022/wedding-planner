@@ -23,17 +23,8 @@ class CreateGuestScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _GuestNameWidget(),
+                  GuestCompanionWidget(),
                   SizedBox(height: 16),
-                  GuestInvitationTabsWidget(),
-                  SizedBox(height: 10),
-                  GuestDetailsWidget(),
-                  SizedBox(height: 10),
-                  TagsWidget(
-                    borderColor: AppColors.bluePrimary,
-                    foregroundColor: AppColors.cTextBlue,
-                  ),
-                  SizedBox(height: 10),
                   ButtonWidget.elevated(
                     prefixIcon: Icon(
                       Icons.add_circle_outline_rounded,
@@ -42,15 +33,15 @@ class CreateGuestScreen extends StatelessWidget {
                     text: context.strings.addCompanion,
                     onPressed: () {},
                   ),
-                  SizedBox(height: 10),
+                  SizedBox(height: 16),
                   GuestRelationshipsWidget(),
-                  SizedBox(height: 10),
+                  SizedBox(height: 16),
                   _GuestAddressWidget(),
-                  SizedBox(height: 10),
+                  SizedBox(height: 16),
                   _GuestNotesWidget(),
-                  SizedBox(height: 10),
+                  SizedBox(height: 16),
                   GuestAccommodationsWidget(),
-                  SizedBox(height: 10),
+                  SizedBox(height: 16),
                   DashButtonWidget(
                     autoResize: false,
                     text: context.strings.addNewField,
@@ -61,9 +52,9 @@ class CreateGuestScreen extends StatelessWidget {
                     foregroundColor: AppColors.cTextBlue,
                     onPressed: () {},
                   ),
-                  SizedBox(height: 10),
+                  SizedBox(height: 16),
                   GuestGiftWidget(),
-                  SizedBox(height: 10),
+                  SizedBox(height: 16),
                   _AttachmentWidget(),
                   SizedBox(height: 32),
                   ButtonWidget.elevated(
@@ -71,7 +62,7 @@ class CreateGuestScreen extends StatelessWidget {
                     onPressed: () {},
                     autoResize: false,
                   ),
-                  SizedBox(height: 10),
+                  SizedBox(height: 16),
                 ],
               ),
             ),
@@ -82,34 +73,6 @@ class CreateGuestScreen extends StatelessWidget {
   }
 }
 
-class _GuestNameWidget extends StatelessWidget {
-  const _GuestNameWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
-
-    return Row(
-      children: [
-        Expanded(
-          child: InputTextWidget(
-            controller: cubit.firstname,
-            hintText: context.strings.firstName,
-            autoValidateMode: AutovalidateMode.onUserInteraction,
-          ),
-        ),
-        SizedBox(width: 10),
-        Expanded(
-          child: InputTextWidget(
-            controller: cubit.lastname,
-            hintText: context.strings.lastName,
-            autoValidateMode: AutovalidateMode.onUserInteraction,
-          ),
-        ),
-      ],
-    );
-  }
-}
 
 class _GuestAddressWidget extends StatelessWidget {
   const _GuestAddressWidget();
