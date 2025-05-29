@@ -34,6 +34,8 @@ const epTableUpdate = '$_prefixWeddingGuest/table/{${pkId}}';
 
 // Menu API
 const epMenu = '$_prefixWeddingGuest/menu';
+const epMenuCreate = '$_prefixWeddingGuest/menu/create';
+const epMenuUpdate = '$_prefixWeddingGuest/menu/{${pkId}}';
 
 // Accommodation API
 const epAccommodation = '$_prefixWeddingGuest/accommodation';

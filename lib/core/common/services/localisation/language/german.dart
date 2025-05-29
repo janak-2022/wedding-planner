@@ -538,7 +538,13 @@ class German implements Translation {
   String get addNewTable => 'Add New Table';
 
   @override
+  String get updateTable => 'Update Table';
+
+  @override
   String get addNewMenu => 'Add New Menu';
+
+  @override
+  String get updateMenu => 'Update Menu';
 
   @override
   String get addNewEvent => 'Add New Event';
@@ -593,4 +599,10 @@ class German implements Translation {
 
   @override
   String get erTableCapacity => 'Enter Table Capacity';
+
+  @override
+  String get enterMenu => 'Enter Menu';
+
+  @override
+  String get erMenuName => 'Menu name cannot be empty.';
 }

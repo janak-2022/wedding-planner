@@ -73,6 +73,19 @@ abstract class RetrofitService {
     @Body() PaginationParams params,
   );
 
+  @POST(epMenuCreate)
+  Future<HttpResponse<GenericResponse<DropDown>>> createMenu(
+    @Path(pkWId) String wId,
+    @Body() DropDownParams params,
+  );
+
+  @PUT(epMenuUpdate)
+  Future<HttpResponse<GenericResponse<DropDown>>> updateMenu(
+    @Path(pkWId) String wId,
+    @Path(pkId) String id,
+    @Body() DropDownParams params,
+  );
+
   @POST(epAccommodation)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>>
   getAccommodation(@Path(pkWId) String wId, @Body() PaginationParams params);

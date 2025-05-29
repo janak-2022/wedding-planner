@@ -12,7 +12,6 @@ class GuestMenusWidget extends StatelessWidget {
 
     return ValueListenableBuilder(
       valueListenable: context.read<MenuCubit>().items,
-
       builder: (context, items, _) {
         return ValueListenableBuilder(
           valueListenable: cubit.menu,
@@ -34,7 +33,9 @@ class GuestMenusWidget extends StatelessWidget {
                         width: 18,
                         height: 18,
                       ),
-                      onTap: () {},
+                      onTap: () {
+                        _showMenuBottomSheetDialog(context, item: item);
+                      },
                     ),
                   ],
                 );
@@ -50,12 +51,114 @@ class GuestMenusWidget extends StatelessWidget {
               },
               bottomWidget: BlueAddTextButtonInfoWidget(
                 text: context.strings.addNewMenu,
-                onPressed: () {},
+                onPressed: () => _showMenuBottomSheetDialog(context),
               ),
             );
           },
         );
       },
+    );
+  }
+
+  Future<void> _showMenuBottomSheetDialog(
+    BuildContext context, {
+    DropDown? item,
+  }) async {
+    await showBottomSheetDialog<DropDown>(
+      context,
+      isScrollControlled: false,
+      initialChildSize: 0.5,
+      child: _MenuCreateWidget(item: item),
+    );
+  }
+}
+
+class _MenuCreateWidget extends StatefulWidget {
+  const _MenuCreateWidget({this.item});
+
+  final DropDown? item;
+
+  @override
+  State<_MenuCreateWidget> createState() => _MenuCreateWidgetState();
+}
+
+class _MenuCreateWidgetState extends State<_MenuCreateWidget> {
+  final formKey = GlobalKey<FormState>();
+
+  final name = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    name.text = widget.item?.name ?? '';
+  }
+
+  @override
+  void dispose() {
+    name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<MenuCubit>();
+
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+      child: Form(
+        key: formKey,
+        child: ValueListenableBuilder(
+          valueListenable: cubit.isLoading,
+          builder: (context, snapshot, _) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.item != null
+                      ? context.strings.updateMenu
+                      : context.strings.addNewMenu,
+                  style: context.textStyles.textStyle22.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                SizedBox(height: 16),
+                InputTextWidget(
+                  controller: name,
+                  hintText: context.strings.enterMenu,
+                  prefixIcon: SvgPicture.asset(AppIcons.icMenu),
+                  enabled: !snapshot,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) => context.validator.validateEmptyField(
+                    value,
+                    context.strings.erMenuName,
+                  ),
+                ),
+                SizedBox(height: 30),
+                ButtonWidget(
+                  text: widget.item != null
+                      ? context.strings.update
+                      : context.strings.add,
+                  autoResize: false,
+                  state: snapshot ? ButtonState.loading : ButtonState.enable,
+                  onPressed: () {
+                    if (formKey.currentState?.validate() ?? false) {
+                      if (widget.item == null) {
+                        cubit.onCreateMenu(context, name: name.text);
+                      } else {
+                        cubit.onUpdateMenu(
+                          context,
+                          id: widget.item?.id ?? '',
+                          name: name.text,
+                        );
+                      }
+                    }
+                  },
+                ),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }

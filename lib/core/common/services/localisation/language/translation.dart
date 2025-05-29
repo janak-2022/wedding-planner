@@ -341,7 +341,11 @@ abstract interface class Translation {
 
   String get addNewTable;
 
+  String get updateTable;
+
   String get addNewMenu;
+
+  String get updateMenu;
 
   String get addNewEvent;
 
@@ -378,4 +382,8 @@ abstract interface class Translation {
   String get erTableName;
 
   String get erTableCapacity;
+
+  String get enterMenu;
+
+  String get erMenuName;
 }

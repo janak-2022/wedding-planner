@@ -128,7 +128,9 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  context.strings.addNewTable,
+                  widget.item != null
+                      ? context.strings.updateTable
+                      : context.strings.addNewTable,
                   style: context.textStyles.textStyle22.copyWith(
                     fontWeight: FontWeight.w700,
                   ),

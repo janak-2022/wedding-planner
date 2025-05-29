@@ -24,12 +24,12 @@ class TableDataSourceImpl implements TableDataSource {
   @override
   Future<List<DropDown>> getTables() async {
     try {
-      final weddingId = (await _preference.getWedding())?.id;
+      final wId = (await _preference.getWedding())?.id;
 
       final response = await request(_networkInfo, () {
         return _retrofitService.getTables(
-          weddingId ?? '',
-          PaginationParams(pagination: false, sort: 1),
+          wId ?? '',
+          PaginationParams(pagination: false),
         );
       });
 
@@ -44,10 +44,10 @@ class TableDataSourceImpl implements TableDataSource {
   @override
   Future<GenericResponse<DropDown>> createTable(DropDownParams params) async {
     try {
-      final weddingId = (await _preference.getWedding())?.id;
+      final wId = (await _preference.getWedding())?.id;
 
       final response = await request(_networkInfo, () {
-        return _retrofitService.createTable(weddingId ?? '', params);
+        return _retrofitService.createTable(wId ?? '', params);
       });
 
       final data = DropDown(
