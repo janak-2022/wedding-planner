@@ -337,6 +337,8 @@ abstract interface class Translation {
 
   String get addNewAccommodation;
 
+  String get updateAccommodation;
+
   String get addNewRelationship;
 
   String get updateRelationship;
@@ -398,4 +400,13 @@ abstract interface class Translation {
   String get enterRelationship;
 
   String get erRelationshipNameEmpty;
+
+  String get enterRoomName;
+
+  String get enterRoomCapacity;
+
+  String get erRoomNameEmpty;
+
+  String get erRoomCapacityEmpty;
+
 }

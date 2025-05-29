@@ -38,7 +38,9 @@ class GuestAccommodationsWidget extends StatelessWidget {
                         width: 18,
                         height: 18,
                       ),
-                      onTap: () {},
+                      onTap: () {
+                        _showAccommodationDialog(context, item: item);
+                      },
                     ),
                   ],
                 );
@@ -54,12 +56,138 @@ class GuestAccommodationsWidget extends StatelessWidget {
               },
               bottomWidget: BlueAddTextButtonInfoWidget(
                 text: context.strings.addNewAccommodation,
-                onPressed: () {},
+                onPressed: () => _showAccommodationDialog(context),
               ),
             );
           },
         );
       },
+    );
+  }
+
+  Future<void> _showAccommodationDialog(
+    BuildContext context, {
+    DropDown? item,
+  }) async {
+    await showBottomSheetDialog<DropDown>(
+      context,
+      fixedHeight: 320,
+      child: _AccommodationCreateWidget(item: item),
+    );
+  }
+}
+
+class _AccommodationCreateWidget extends StatefulWidget {
+  const _AccommodationCreateWidget({this.item});
+
+  final DropDown? item;
+
+  @override
+  State<_AccommodationCreateWidget> createState() =>
+      _AccommodationCreateWidgetState();
+}
+
+class _AccommodationCreateWidgetState
+    extends State<_AccommodationCreateWidget> {
+  final formKey = GlobalKey<FormState>();
+
+  final name = TextEditingController();
+  final capacity = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    name.text = widget.item?.name ?? '';
+    capacity.text = widget.item?.capacity.toString() ?? '';
+  }
+
+  @override
+  void dispose() {
+    name.dispose();
+    capacity.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AccommodationCubit>();
+
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+      child: Form(
+        key: formKey,
+        child: ValueListenableBuilder(
+          valueListenable: cubit.isLoading,
+          builder: (context, snapshot, _) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.item != null
+                      ? context.strings.updateAccommodation
+                      : context.strings.addNewAccommodation,
+                  style: context.textStyles.textStyle22.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                SizedBox(height: 16),
+                InputTextWidget(
+                  controller: name,
+                  hintText: context.strings.enterRoomName,
+                  prefixIcon: SvgPicture.asset(AppIcons.icUsers),
+                  enabled: !snapshot,
+                  textInputAction: TextInputAction.next,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) => context.validator.validateEmptyField(
+                    value,
+                    context.strings.erRoomNameEmpty,
+                  ),
+                ),
+                SizedBox(height: 16),
+                InputTextWidget(
+                  controller: capacity,
+                  hintText: context.strings.enterRoomCapacity,
+                  prefixIcon: SvgPicture.asset(AppIcons.icCapacity),
+                  enabled: !snapshot,
+                  textInputAction: TextInputAction.done,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) => context.validator.validateEmptyField(
+                    value,
+                    context.strings.erRoomCapacityEmpty,
+                  ),
+                ),
+                Spacer(),
+                ButtonWidget(
+                  text: widget.item != null
+                      ? context.strings.update
+                      : context.strings.add,
+                  autoResize: false,
+                  state: snapshot ? ButtonState.loading : ButtonState.enable,
+                  onPressed: () {
+                    if (formKey.currentState?.validate() ?? false) {
+                      if (widget.item == null) {
+                        cubit.onCreateAccommodation(
+                          context,
+                          name: name.text,
+                          capacity: capacity.text,
+                        );
+                      } else {
+                        cubit.onUpdateAccommodation(
+                          context,
+                          id: widget.item?.id ?? '',
+                          name: name.text,
+                          capacity: capacity.text,
+                        );
+                      }
+                    }
+                  },
+                ),
+                SizedBox(height: 10),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }

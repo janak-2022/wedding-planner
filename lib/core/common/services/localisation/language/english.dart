@@ -531,6 +531,9 @@ class English implements Translation {
   String get addNewAccommodation => 'Add New Accommodation';
 
   @override
+  String get updateAccommodation => 'Update Accommodation';
+
+  @override
   String get addNewRelationship => 'Add New Relationship';
 
   @override
@@ -622,4 +625,16 @@ class English implements Translation {
 
   @override
   String get erRelationshipNameEmpty => 'Relationship cannot be empty.';
+
+  @override
+  String get enterRoomName => 'Enter Room Name';
+
+  @override
+  String get enterRoomCapacity => 'Enter Room Capacity';
+
+  @override
+  String get erRoomNameEmpty => 'Room name cannot be empty.';
+
+  @override
+  String get erRoomCapacityEmpty => 'Room capacity cannot be empty.';
 }
