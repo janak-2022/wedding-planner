@@ -72,18 +72,12 @@ class GuestTablesWidget extends StatelessWidget {
   Future<void> _showTableBottomSheetDialog(BuildContext context) async {
     final cubit = context.read<CreateGuestCubit>();
 
-    final result = await showBottomSheetDialog<DropDown>(
+    await showBottomSheetDialog<DropDown>(
       context,
       isScrollControlled: false,
       initialChildSize: 0.5,
       child: _TableCreateWidget(cubit),
     );
-
-    if (result != null) {
-      final cubit = context.read<DropDownCubit>();
-      cubit.tables.value = [result, ...cubit.tables.value];
-      logger.fine(result);
-    }
   }
 }
 

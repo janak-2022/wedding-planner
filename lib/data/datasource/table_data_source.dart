@@ -27,7 +27,7 @@ class TableDataSourceImpl implements TableDataSource {
       final response = await request(_networkInfo, () {
         return _retrofitService.getTables(
           weddingId ?? '',
-          PaginationParams(pagination: false),
+          PaginationParams(pagination: false, sort: 1),
         );
       });
 
@@ -53,6 +53,7 @@ class TableDataSourceImpl implements TableDataSource {
         name: params.name,
         capacity: params.capacity ?? 0,
       );
+
       return response.copyWith(data: data);
     } on ApiException {
       rethrow;

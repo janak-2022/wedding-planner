@@ -44,6 +44,7 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
   @override
   Widget build(BuildContext context) {
     return FormField(
+      key: ValueKey(widget.dropdownItems.hashCode),
       validator: widget.validator,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       initialValue: widget.value,

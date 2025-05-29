@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -47,6 +48,8 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         return isLoading.value = false;
       },
       (response) {
+        final cubit = context.read<DropDownCubit>();
+        cubit.tables.value = [...cubit.tables.value, response.data!];
         isLoading.value = false;
         context.pop(response.data);
       },
