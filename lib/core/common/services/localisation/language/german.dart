@@ -535,6 +535,9 @@ class German implements Translation {
   String get addNewRelationship => 'Add New Relationship';
 
   @override
+  String get updateRelationship => 'Update Relationship';
+
+  @override
   String get addNewTable => 'Add New Table';
 
   @override
@@ -614,4 +617,10 @@ class German implements Translation {
 
   @override
   String get erEventNameEmpty => 'Event name cannot be empty.';
+
+  @override
+  String get enterRelationship => 'Enter Relationship';
+
+  @override
+  String get erRelationshipNameEmpty => 'Relationship cannot be empty.';
 }

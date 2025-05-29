@@ -339,6 +339,8 @@ abstract interface class Translation {
 
   String get addNewRelationship;
 
+  String get updateRelationship;
+
   String get addNewTable;
 
   String get updateTable;
@@ -392,4 +394,8 @@ abstract interface class Translation {
   String get enterEventName;
 
   String get erEventNameEmpty;
+
+  String get enterRelationship;
+
+  String get erRelationshipNameEmpty;
 }
