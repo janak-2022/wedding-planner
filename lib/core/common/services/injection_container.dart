@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,8 +32,10 @@ void _diCore() {
     ..registerLazySingleton<LocaleCubit>(() => LocaleCubit(sl()));
 }
 
-void registerThemeCubit(ThemeCubit cubit) {
+ThemeCubit registerThemeCubit(BuildContext context) {
+  final cubit = ThemeCubit(context);
   sl.registerLazySingleton(() => cubit);
+  return cubit;
 }
 
 void _diDataSources() {
@@ -133,8 +136,12 @@ void _diPresentations() {
     ..registerFactory(() => GuestsCubit())
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => SupplierCubit())
-    ..registerLazySingleton(() => DropDownCubit(sl(), sl(), sl(), sl(), sl()))
+    ..registerLazySingleton(() => TagCubit(sl()))
     ..registerLazySingleton(() => TableCubit(sl(), sl(), sl()))
+    ..registerLazySingleton(() => MenuCubit(sl()))
+    ..registerLazySingleton(() => EventCubit(sl()))
+    ..registerLazySingleton(() => RelationshipCubit(sl()))
+    ..registerLazySingleton(() => AccommodationCubit(sl()))
     ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
 
   sl

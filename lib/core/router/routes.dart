@@ -26,7 +26,6 @@ class Routes {
 
       final aCubit = sl<AuthCubit>();
       final pCubit = sl<ProfileCubit>();
-      final dCubit = sl<DropDownCubit>();
 
       final protectedRoutes = [
         '${RoutesNames.root}${RoutesNames.home}',
@@ -72,7 +71,11 @@ class Routes {
                 return OnboardingQuestionsRoute().location;
               }
               unawaited(context.read<TableCubit>().init());
-              unawaited(dCubit.init());
+              unawaited(context.read<MenuCubit>().init());
+              unawaited(context.read<EventCubit>().init());
+              unawaited(context.read<RelationshipCubit>().init());
+              unawaited(context.read<AccommodationCubit>().init());
+              unawaited(context.read<TagCubit>().init());
               return const HomeRoute().location;
             }
 

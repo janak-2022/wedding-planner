@@ -11,7 +11,7 @@ class GuestTablesWidget extends StatelessWidget {
     final cubit = context.read<CreateGuestCubit>();
 
     return ValueListenableBuilder(
-      valueListenable: context.read<TableCubit>().tables,
+      valueListenable: context.read<TableCubit>().items,
       builder: (context, items, _) {
         return ValueListenableBuilder(
           valueListenable: cubit.table,

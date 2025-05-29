@@ -11,7 +11,7 @@ class GuestMenusWidget extends StatelessWidget {
     final cubit = context.read<CreateGuestCubit>();
 
     return ValueListenableBuilder(
-      valueListenable: context.read<DropDownCubit>().menus,
+      valueListenable: context.read<MenuCubit>().items,
 
       builder: (context, items, _) {
         return ValueListenableBuilder(

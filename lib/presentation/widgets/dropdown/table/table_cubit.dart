@@ -18,7 +18,7 @@ class TableCubit extends Cubit<TableState> {
 
   final isLoading = ValueNotifier(false);
 
-  final tables = ValueNotifier<List<DropDown>>([]);
+  final items = ValueNotifier<List<DropDown>>([]);
 
   Future<void> init() async {
     _getTables();
@@ -31,7 +31,7 @@ class TableCubit extends Cubit<TableState> {
         emit(TableState.failed());
       },
       (response) {
-        tables.value = response;
+        items.value = response;
         emit(TableState.success());
       },
     );
@@ -51,7 +51,7 @@ class TableCubit extends Cubit<TableState> {
         return isLoading.value = false;
       },
       (response) {
-        tables.value = [...tables.value, response.data!];
+        items.value = [...items.value, response.data!];
         isLoading.value = false;
         context.pop(response.data);
       },
@@ -77,9 +77,8 @@ class TableCubit extends Cubit<TableState> {
         return isLoading.value = false;
       },
       (response) {
-        List<DropDown> items = List<DropDown>.from(tables.value);
-        items = items.updateWhere((e) => e.id == id, response.data!);
-        tables.value = [...items];
+        List<DropDown> items = List<DropDown>.from(this.items.value);
+        this.items.value = items.updateWhere((e) => e.id == id, response.data!);
         isLoading.value = false;
         context.pop(response.data);
       },

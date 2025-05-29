@@ -11,7 +11,7 @@ class GuestRelationshipsWidget extends StatelessWidget {
     final cubit = context.read<CreateGuestCubit>();
 
     return ValueListenableBuilder(
-      valueListenable: context.read<DropDownCubit>().relationships,
+      valueListenable: context.read<RelationshipCubit>().items,
       builder: (context, items, _) {
         return ValueListenableBuilder(
           valueListenable: cubit.relation,
