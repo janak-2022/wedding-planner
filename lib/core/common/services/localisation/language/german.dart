@@ -393,6 +393,9 @@ class German implements Translation {
   String get add => 'Add';
 
   @override
+  String get update => 'Update';
+
+  @override
   String get addAttachment => 'Add Attachment';
 
   @override

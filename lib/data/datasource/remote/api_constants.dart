@@ -1,6 +1,7 @@
 import 'package:perfect_wedding_planner/index.dart';
 
 const pkId = 'id';
+const pkWId = 'w-id';
 
 const pkFCMToken = 'fcm-token';
 
@@ -13,7 +14,7 @@ const _prefixUser = '$_prefixApiApp/user';
 const _prefixWedding = '$_prefixApiApp/wedding';
 
 const _prefixUserProfile = '$_prefixUser/profile';
-const _prefixWeddingGuest = '$_prefixWedding/{${pkId}}/guest';
+const _prefixWeddingGuest = '$_prefixWedding/{${pkWId}}/guest';
 
 // Api EndPoints
 const epLogin = '$_prefixAppAuth/login';
@@ -29,6 +30,7 @@ const epWeddingCreate = '$_prefixWedding/create';
 // Table API
 const epTables = '$_prefixWeddingGuest/table';
 const epTableCreate = '$_prefixWeddingGuest/table/create';
+const epTableUpdate = '$_prefixWeddingGuest/table/{${pkId}}';
 
 // Menu API
 const epMenu = '$_prefixWeddingGuest/menu';

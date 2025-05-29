@@ -6,6 +6,8 @@ abstract interface class TableDataSource {
   Future<List<DropDown>> getTables();
 
   Future<GenericResponse<DropDown>> createTable(DropDownParams params);
+
+  Future<GenericResponse<DropDown>> updateTable(DropDownParams params);
 }
 
 class TableDataSourceImpl implements TableDataSource {
@@ -50,6 +52,29 @@ class TableDataSourceImpl implements TableDataSource {
 
       final data = DropDown(
         id: DateTime.now().microsecondsSinceEpoch.toString(),
+        name: params.name,
+        capacity: params.capacity ?? 0,
+      );
+
+      return response.copyWith(data: data);
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<DropDown>> updateTable(DropDownParams params) async {
+    try {
+      final wId = (await _preference.getWedding())?.id;
+
+      final response = await request(_networkInfo, () {
+        return _retrofitService.updateTable(wId ?? '', params.id ?? '', params);
+      });
+
+      final data = DropDown(
+        id: params.id ?? '',
         name: params.name,
         capacity: params.capacity ?? 0,
       );

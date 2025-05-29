@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -70,6 +71,7 @@ class Routes {
               if (!data.weddingCreated && data.weddings.isEmpty) {
                 return OnboardingQuestionsRoute().location;
               }
+              unawaited(context.read<TableCubit>().init());
               unawaited(dCubit.init());
               return const HomeRoute().location;
             }

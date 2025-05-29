@@ -11,7 +11,7 @@ class GuestTablesWidget extends StatelessWidget {
     final cubit = context.read<CreateGuestCubit>();
 
     return ValueListenableBuilder(
-      valueListenable: context.read<DropDownCubit>().tables,
+      valueListenable: context.read<TableCubit>().tables,
       builder: (context, items, _) {
         return ValueListenableBuilder(
           valueListenable: cubit.table,
@@ -38,7 +38,9 @@ class GuestTablesWidget extends StatelessWidget {
                         width: 18,
                         height: 18,
                       ),
-                      onTap: () {},
+                      onTap: () {
+                        _showTableBottomSheetDialog(context, item: item);
+                      },
                     ),
                   ],
                 );
@@ -69,22 +71,23 @@ class GuestTablesWidget extends StatelessWidget {
     );
   }
 
-  Future<void> _showTableBottomSheetDialog(BuildContext context) async {
-    final cubit = context.read<CreateGuestCubit>();
-
+  Future<void> _showTableBottomSheetDialog(
+    BuildContext context, {
+    DropDown? item,
+  }) async {
     await showBottomSheetDialog<DropDown>(
       context,
       isScrollControlled: false,
       initialChildSize: 0.5,
-      child: _TableCreateWidget(cubit),
+      child: _TableCreateWidget(item: item),
     );
   }
 }
 
 class _TableCreateWidget extends StatefulWidget {
-  const _TableCreateWidget(this.cubit);
+  const _TableCreateWidget({this.item});
 
-  final CreateGuestCubit cubit;
+  final DropDown? item;
 
   @override
   State<_TableCreateWidget> createState() => _TableCreateWidgetState();
@@ -97,6 +100,13 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
   final capacity = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    name.text = widget.item?.name ?? '';
+    capacity.text = widget.item?.capacity.toString() ?? '';
+  }
+
+  @override
   void dispose() {
     name.dispose();
     capacity.dispose();
@@ -105,12 +115,14 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<TableCubit>();
+
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 16),
       child: Form(
         key: formKey,
         child: ValueListenableBuilder(
-          valueListenable: widget.cubit.isLoading,
+          valueListenable: cubit.isLoading,
           builder: (context, snapshot, _) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,16 +168,27 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
                 ),
                 SizedBox(height: 30),
                 ButtonWidget(
-                  text: context.strings.add,
+                  text: widget.item != null
+                      ? context.strings.update
+                      : context.strings.add,
                   autoResize: false,
                   state: snapshot ? ButtonState.loading : ButtonState.enable,
                   onPressed: () {
                     if (formKey.currentState?.validate() ?? false) {
-                      widget.cubit.createTable(
-                        context,
-                        name: name.text,
-                        capacity: capacity.text,
-                      );
+                      if (widget.item == null) {
+                        cubit.onCreateTable(
+                          context,
+                          name: name.text,
+                          capacity: capacity.text,
+                        );
+                      } else {
+                        cubit.onUpdateTable(
+                          context,
+                          id: widget.item?.id ?? '',
+                          name: name.text,
+                          capacity: capacity.text,
+                        );
+                      }
                     }
                   },
                 ),

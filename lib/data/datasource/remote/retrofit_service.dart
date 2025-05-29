@@ -50,39 +50,46 @@ abstract class RetrofitService {
 
   @POST(epTables)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>> getTables(
-    @Path(pkId) String id,
+    @Path(pkWId) String wId,
     @Body() PaginationParams params,
   );
 
   @POST(epTableCreate)
   Future<HttpResponse<GenericResponse<DropDown>>> createTable(
+    @Path(pkWId) String wId,
+    @Body() DropDownParams params,
+  );
+
+  @PUT(epTableUpdate)
+  Future<HttpResponse<GenericResponse<DropDown>>> updateTable(
+    @Path(pkWId) String wId,
     @Path(pkId) String id,
     @Body() DropDownParams params,
   );
 
   @POST(epMenu)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>> getMenus(
-    @Path(pkId) String id,
+    @Path(pkWId) String wId,
     @Body() PaginationParams params,
   );
 
   @POST(epAccommodation)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>>
-  getAccommodation(@Path(pkId) String id, @Body() PaginationParams params);
+  getAccommodation(@Path(pkWId) String wId, @Body() PaginationParams params);
 
   @POST(epRelationship)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>>
-  getRelationship(@Path(pkId) String id, @Body() PaginationParams params);
+  getRelationship(@Path(pkWId) String wId, @Body() PaginationParams params);
 
   @POST(epTag)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>> getTag(
-    @Path(pkId) String id,
+    @Path(pkWId) String wId,
     @Body() PaginationParams params,
   );
 
   @POST(epEvent)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>> getEvent(
-    @Path(pkId) String id,
+    @Path(pkWId) String wId,
     @Body() PaginationParams params,
   );
 }

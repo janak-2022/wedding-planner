@@ -277,6 +277,8 @@ abstract interface class Translation {
 
   String get add;
 
+  String get update;
+
   String get summer;
 
   String get winter;

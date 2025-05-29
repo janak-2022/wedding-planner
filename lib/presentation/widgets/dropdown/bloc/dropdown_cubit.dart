@@ -11,7 +11,6 @@ class DropDownCubit extends Cubit<DropDownState> {
   DropDownCubit(
     this._getTagsUseCase,
     this._getMenusUseCase,
-    this._getTablesUseCase,
     this._getEventsUseCase,
     this._getRelationshipsUseCase,
     this._getAccommodationsUseCase,
@@ -19,12 +18,11 @@ class DropDownCubit extends Cubit<DropDownState> {
 
   final GetTagsUC _getTagsUseCase;
   final GetMenusUC _getMenusUseCase;
-  final GetTablesUC _getTablesUseCase;
+
   final GetEventsUC _getEventsUseCase;
   final GetRelationshipsUC _getRelationshipsUseCase;
   final GetAccommodationsUC _getAccommodationsUseCase;
 
-  final tables = ValueNotifier<List<DropDown>>([]);
   final menus = ValueNotifier<List<DropDown>>([]);
   final events = ValueNotifier<List<DropDown>>([]);
   final accommodations = ValueNotifier<List<DropDown>>([]);
@@ -32,22 +30,11 @@ class DropDownCubit extends Cubit<DropDownState> {
   final tags = ValueNotifier<List<DropDown>>([]);
 
   Future<void> init() async {
-    _getTables();
     _getTags();
     _getAccommodations();
     _getEvents();
     _getRelationships();
     _getMenus();
-  }
-
-  Future<void> _getTables() async {
-    emit(DropDownState.loading());
-    (await _getTablesUseCase()).fold((error) => emit(DropDownState.failed()), (
-      response,
-    ) {
-      tables.value = response;
-      emit(DropDownState.success());
-    });
   }
 
   Future<void> _getMenus() async {

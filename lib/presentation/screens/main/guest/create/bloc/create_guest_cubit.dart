@@ -1,4 +1,3 @@
-import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -10,12 +9,11 @@ part 'create_guest_cubit.freezed.dart';
 part 'create_guest_state.dart';
 
 class CreateGuestCubit extends Cubit<CreateGuestState> {
-  CreateGuestCubit(this._createTableUC)
+  CreateGuestCubit(this._createTableUC, this._updateTableUC)
     : super(const CreateGuestState.initial());
 
   final CreateTableUC _createTableUC;
-
-  final isLoading = ValueNotifier(false);
+  final UpdateTableUC _updateTableUC;
 
   final firstname = TextEditingController();
   final lastname = TextEditingController();
@@ -34,25 +32,4 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   final notes = TextEditingController();
   final accommodation = ValueNotifier<DropDown?>(null);
   final giftDetails = ValueNotifier(false);
-
-  Future<void> createTable(
-    BuildContext context, {
-    required String name,
-    required String capacity,
-  }) async {
-    isLoading.value = true;
-
-    final params = DropDownParams(name: name, capacity: int.tryParse(capacity));
-    (await _createTableUC(params)).fold(
-      (error) {
-        return isLoading.value = false;
-      },
-      (response) {
-        final cubit = context.read<DropDownCubit>();
-        cubit.tables.value = [...cubit.tables.value, response.data!];
-        isLoading.value = false;
-        context.pop(response.data);
-      },
-    );
-  }
 }

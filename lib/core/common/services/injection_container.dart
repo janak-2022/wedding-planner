@@ -111,6 +111,7 @@ void _diUseCases() {
     ..registerLazySingleton(() => CreateWeddingUC(sl()))
     ..registerLazySingleton(() => GetTablesUC(sl()))
     ..registerLazySingleton(() => CreateTableUC(sl()))
+    ..registerLazySingleton(() => UpdateTableUC(sl()))
     ..registerLazySingleton(() => GetTagsUC(sl()))
     ..registerLazySingleton(() => GetAccommodationsUC(sl()))
     ..registerLazySingleton(() => GetEventsUC(sl()))
@@ -132,9 +133,8 @@ void _diPresentations() {
     ..registerFactory(() => GuestsCubit())
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => SupplierCubit())
-    ..registerLazySingleton(
-      () => DropDownCubit(sl(), sl(), sl(), sl(), sl(), sl()),
-    )
+    ..registerLazySingleton(() => DropDownCubit(sl(), sl(), sl(), sl(), sl()))
+    ..registerLazySingleton(() => TableCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
 
   sl
@@ -151,7 +151,7 @@ void _diPresentations() {
     ..registerLazySingleton(ChecklistScreen.new)
     ..registerLazySingleton(GuestsScreen.new)
     ..registerLazySingleton(() => CreateGuestScreen())
-    ..registerLazySingleton(() => CreateGuestCubit(sl()))
+    ..registerLazySingleton(() => CreateGuestCubit(sl(), sl()))
     ..registerLazySingleton(BudgetScreen.new)
     ..registerLazySingleton(SupplierScreen.new)
     ..registerLazySingleton(ProfileScreen.new);
