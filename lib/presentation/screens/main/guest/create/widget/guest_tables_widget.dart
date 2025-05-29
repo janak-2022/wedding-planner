@@ -77,8 +77,6 @@ class GuestTablesWidget extends StatelessWidget {
   }) async {
     await showBottomSheetDialog<DropDown>(
       context,
-      isScrollControlled: false,
-      initialChildSize: 0.7,
       child: _TableCreateWidget(item: item),
     );
   }
@@ -141,6 +139,8 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
                   hintText: context.strings.enterTableName,
                   prefixIcon: SvgPicture.asset(AppIcons.icTable),
                   enabled: !snapshot,
+                  autoFocus: true,
+                  textInputAction: TextInputAction.next,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) => context.validator.validateEmptyField(
                     value,
@@ -153,6 +153,7 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
                   hintText: context.strings.enterTableCapacity,
                   prefixIcon: SvgPicture.asset(AppIcons.icCapacity),
                   enabled: !snapshot,
+                  textInputAction: TextInputAction.done,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) => context.validator.validateEmptyField(
                     value,

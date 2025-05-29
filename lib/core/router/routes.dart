@@ -65,7 +65,6 @@ class Routes {
           },
           loading: () => null,
           success: (data) {
-            logger.fine(data);
             if (_isInitialRoute(state.matchedLocation)) {
               if (!data.weddingCreated && data.weddings.isEmpty) {
                 return OnboardingQuestionsRoute().location;

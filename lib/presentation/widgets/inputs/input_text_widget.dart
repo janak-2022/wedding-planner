@@ -20,6 +20,7 @@ class InputTextWidget extends StatefulWidget {
     this.suffixIcon,
     this.onTap,
     this.maxLength = 48,
+    this.autoFocus = false,
     this.textAlign = TextAlign.start,
   });
 
@@ -39,6 +40,7 @@ class InputTextWidget extends StatefulWidget {
   final Function? onTap;
   final int maxLength;
   final TextAlign textAlign;
+  final bool autoFocus;
 
   @override
   _InputTextWidgetState createState() => _InputTextWidgetState();
@@ -69,6 +71,7 @@ class _InputTextWidgetState extends State<InputTextWidget> {
           widget.onTap!();
         }
       },
+      autofocus: widget.autoFocus,
       textAlign: widget.textAlign,
       readOnly: widget.onTap != null,
       maxLines: widget.maxLines,

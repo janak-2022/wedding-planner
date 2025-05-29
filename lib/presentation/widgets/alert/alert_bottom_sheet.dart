@@ -12,6 +12,7 @@ Future<T?> showBottomSheetDialog<T>(
     context: context,
     isScrollControlled: isScrollControlled,
     isDismissible: isDismissible,
+    useSafeArea: true,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.only(
         topRight: Radius.circular(20),

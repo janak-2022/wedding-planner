@@ -66,8 +66,7 @@ class GuestMenusWidget extends StatelessWidget {
   }) async {
     await showBottomSheetDialog<DropDown>(
       context,
-      isScrollControlled: false,
-      initialChildSize: 0.5,
+      initialChildSize: 0.6,
       child: _MenuCreateWidget(item: item),
     );
   }
@@ -127,6 +126,8 @@ class _MenuCreateWidgetState extends State<_MenuCreateWidget> {
                   hintText: context.strings.enterMenu,
                   prefixIcon: SvgPicture.asset(AppIcons.icMenu),
                   enabled: !snapshot,
+                  autoFocus: true,
+                  textInputAction: TextInputAction.done,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
                   validator: (value) => context.validator.validateEmptyField(
                     value,
