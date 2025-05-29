@@ -4,24 +4,24 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestTablesWidget extends StatelessWidget {
-  const GuestTablesWidget();
+  const GuestTablesWidget({required this.table});
+
+  final ValueNotifier<DropDown?> table;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
-
     return ValueListenableBuilder(
       valueListenable: context.read<TableCubit>().items,
       builder: (context, items, _) {
         return ValueListenableBuilder(
-          valueListenable: cubit.table,
+          valueListenable: table,
           builder: (context, snapshot, _) {
             return CustomDropdownButton2<DropDown>(
               hint: context.strings.table,
               value: snapshot,
               hintIcon: SvgPicture.asset(AppIcons.icTable),
               dropdownItems: items,
-              onChanged: (value) => cubit.table.value = value,
+              onChanged: (value) => table.value = value,
               itemBuilder: (item, index) {
                 return Row(
                   children: [

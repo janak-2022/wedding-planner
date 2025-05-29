@@ -1,37 +1,65 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestCompanionWidget extends StatelessWidget {
-  const GuestCompanionWidget({super.key});
+  const GuestCompanionWidget({
+    super.key,
+    required this.firstname,
+    required this.lastname,
+    required this.age,
+    required this.status,
+    required this.gender,
+    required this.ageGroup,
+    required this.table,
+    required this.menu,
+    required this.event,
+  });
+
+  final TextEditingController firstname;
+  final TextEditingController lastname;
+  final TextEditingController age;
+  final ValueNotifier<Status> status;
+  final ValueNotifier<Gender> gender;
+  final ValueNotifier<AgeGroup> ageGroup;
+  final ValueNotifier<DropDown?> table;
+  final ValueNotifier<DropDown?> menu;
+  final ValueNotifier<DropDown?> event;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _GuestNameWidget(),
+        _GuestNameWidget(firstname: firstname, lastname: lastname),
         SizedBox(height: 16),
-        _GuestInvitationTabsWidget(),
+        _GuestInvitationTabsWidget(status: status),
         SizedBox(height: 16),
-        _GuestDetailsWidget(),
+        _GuestDetailsWidget(
+          age: age,
+          gender: gender,
+          ageGroup: ageGroup,
+          table: table,
+          menu: menu,
+          event: event,
+        ),
       ],
     );
   }
 }
 
 class _GuestNameWidget extends StatelessWidget {
-  const _GuestNameWidget();
+  const _GuestNameWidget({required this.firstname, required this.lastname});
+
+  final TextEditingController firstname;
+  final TextEditingController lastname;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
-
     return Row(
       children: [
         Expanded(
           child: InputTextWidget(
-            controller: cubit.firstname,
+            controller: firstname,
             hintText: context.strings.firstName,
             autoValidateMode: AutovalidateMode.onUserInteraction,
           ),
@@ -39,7 +67,7 @@ class _GuestNameWidget extends StatelessWidget {
         SizedBox(width: 10),
         Expanded(
           child: InputTextWidget(
-            controller: cubit.lastname,
+            controller: lastname,
             hintText: context.strings.lastName,
             autoValidateMode: AutovalidateMode.onUserInteraction,
           ),
@@ -50,12 +78,12 @@ class _GuestNameWidget extends StatelessWidget {
 }
 
 class _GuestInvitationTabsWidget extends StatelessWidget {
-  const _GuestInvitationTabsWidget();
+  const _GuestInvitationTabsWidget({required this.status});
+
+  final ValueNotifier<Status> status;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
-
     final tabs = [
       context.strings.toInvite,
       context.strings.invited,
@@ -64,33 +92,60 @@ class _GuestInvitationTabsWidget extends StatelessWidget {
     ];
 
     return ValueListenableBuilder(
-      valueListenable: cubit.status,
+      valueListenable: status,
       builder: (context, snapshot, _) {
         return GuestTabsWidget(
-          selected: snapshot,
+          selected: snapshot.maybeWhen(
+            toInvite: () => context.strings.toInvite,
+            invited: () => context.strings.invited,
+            declined: () => context.strings.declined,
+            accepted: () => context.strings.attending,
+            orElse: () => null,
+          ),
           tabs: tabs,
-          onTabSelected: (value, index) => cubit.status.value = value,
+          onTabSelected: (value, index) {
+            status.value = Status.values[index];
+          },
         );
       },
     );
   }
 }
 
-class _GuestDetailsWidget extends StatelessWidget {
-  const _GuestDetailsWidget();
+class _GuestDetailsWidget extends StatefulWidget {
+  const _GuestDetailsWidget({
+    required this.age,
+    required this.gender,
+    required this.ageGroup,
+    required this.table,
+    required this.menu,
+    required this.event,
+  });
+
+  final TextEditingController age;
+  final ValueNotifier<Gender> gender;
+  final ValueNotifier<AgeGroup> ageGroup;
+  final ValueNotifier<DropDown?> table;
+  final ValueNotifier<DropDown?> menu;
+  final ValueNotifier<DropDown?> event;
+
+  @override
+  State<_GuestDetailsWidget> createState() => _GuestDetailsWidgetState();
+}
+
+class _GuestDetailsWidgetState extends State<_GuestDetailsWidget> {
+  final guestDetails = ValueNotifier(false);
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
-
     return ValueListenableBuilder(
-      valueListenable: cubit.guestDetails,
+      valueListenable: guestDetails,
       builder: (context, snapshot, _) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             TextButton(
-              onPressed: () => cubit.guestDetails.value = !snapshot,
+              onPressed: () => guestDetails.value = !snapshot,
               style: TextButton.styleFrom(
                 foregroundColor: AppColors.cTextBlue,
                 textStyle: context.textStyles.textStyle16.copyWith(
@@ -114,15 +169,18 @@ class _GuestDetailsWidget extends StatelessWidget {
             ),
             ...snapshot
                 ? [
-                    GuestAgeGenderWidget(),
+                    GuestAgeGenderWidget(
+                      age: widget.age,
+                      gender: widget.gender,
+                    ),
                     SizedBox(height: 16),
-                    _GuestTypeWidget(),
+                    _GuestTypeWidget(ageGroup: widget.ageGroup),
                     SizedBox(height: 16),
-                    GuestTablesWidget(),
+                    GuestTablesWidget(table: widget.table),
                     SizedBox(height: 16),
-                    GuestMenusWidget(),
+                    GuestMenusWidget(menu: widget.menu),
                     SizedBox(height: 16),
-                    GuestEventWidget(),
+                    GuestEventWidget(event: widget.event),
                     SizedBox(height: 16),
                     TagsWidget(
                       borderColor: AppColors.bluePrimary,
@@ -138,23 +196,32 @@ class _GuestDetailsWidget extends StatelessWidget {
 }
 
 class _GuestTypeWidget extends StatelessWidget {
-  const _GuestTypeWidget();
+  const _GuestTypeWidget({required this.ageGroup});
+
+  final ValueNotifier<AgeGroup> ageGroup;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
+    final tabs = [
+      context.strings.adult,
+      context.strings.child,
+      context.strings.baby,
+    ];
 
     return ValueListenableBuilder(
-      valueListenable: cubit.guestType,
+      valueListenable: ageGroup,
       builder: (context, snapshot, _) {
         return GuestTabsWidget(
-          selected: snapshot,
-          tabs: [
-            context.strings.adult,
-            context.strings.child,
-            context.strings.baby,
-          ],
-          onTabSelected: (value, index) => cubit.guestType.value = value,
+          selected: snapshot.when(
+            adult: () => context.strings.adult,
+            child: () => context.strings.child,
+            baby: () => context.strings.baby,
+            none: () => null,
+          ),
+          tabs: tabs,
+          onTabSelected: (value, index) {
+            ageGroup.value = AgeGroup.values[index];
+          },
         );
       },
     );

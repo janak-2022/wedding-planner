@@ -4,24 +4,24 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestMenusWidget extends StatelessWidget {
-  const GuestMenusWidget();
+  const GuestMenusWidget({required this.menu});
+
+  final ValueNotifier<DropDown?> menu;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
-
     return ValueListenableBuilder(
       valueListenable: context.read<MenuCubit>().items,
       builder: (context, items, _) {
         return ValueListenableBuilder(
-          valueListenable: cubit.menu,
+          valueListenable: menu,
           builder: (context, snapshot, _) {
             return CustomDropdownButton2<DropDown>(
               hint: context.strings.menu,
               value: snapshot,
               hintIcon: SvgPicture.asset(AppIcons.icMenu),
               dropdownItems: items,
-              onChanged: (value) => cubit.menu.value = value,
+              onChanged: (value) => menu.value = value,
               itemBuilder: (item, index) {
                 return Row(
                   children: [

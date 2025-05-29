@@ -1,43 +1,44 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestAgeGenderWidget extends StatelessWidget {
-  const GuestAgeGenderWidget({super.key});
+  const GuestAgeGenderWidget({
+    super.key,
+    required this.age,
+    required this.gender,
+  });
+
+  final TextEditingController age;
+  final ValueNotifier<Gender> gender;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
-
     return Row(
       children: [
         Expanded(
           child: InputTextWidget(
-            controller: cubit.age,
+            controller: age,
             hintText: context.strings.age,
             prefixIcon: SvgPicture.asset(AppIcons.icPersonMale),
           ),
         ),
         SizedBox(width: 10),
-        Expanded(child: _GenderSelector()),
+        Expanded(child: _GenderSelector(gender: gender)),
       ],
     );
   }
 }
 
-class _GenderSelector extends StatefulWidget {
-  @override
-  State<_GenderSelector> createState() => _GenderSelectorState();
-}
+class _GenderSelector extends StatelessWidget {
+  const _GenderSelector({required this.gender});
 
-class _GenderSelectorState extends State<_GenderSelector> {
+  final ValueNotifier<Gender> gender;
+
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
-
     return ValueListenableBuilder(
-      valueListenable: cubit.gender,
+      valueListenable: gender,
       builder: (context, snapshot, _) {
         return Container(
           decoration: BoxDecoration(
@@ -49,32 +50,23 @@ class _GenderSelectorState extends State<_GenderSelector> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(
-                child: InkWell(
-                  splashColor: Colors.transparent,
-                  onTap: () => cubit.gender.value = context.strings.m,
-                  child: _GuestMaleWidget(
-                    checked: snapshot == context.strings.m,
-                  ),
+                child: _GuestMaleWidget(
+                  checked: snapshot == Gender.male,
+                  onTap: (value) => gender.value = value,
                 ),
               ),
               SizedBox(width: 1),
               Expanded(
-                child: InkWell(
-                  splashColor: Colors.transparent,
-                  onTap: () => cubit.gender.value = context.strings.f,
-                  child: _GuestFemaleWidget(
-                    checked: snapshot == context.strings.f,
-                  ),
+                child: _GuestFemaleWidget(
+                  checked: snapshot == Gender.female,
+                  onTap: (value) => gender.value = value,
                 ),
               ),
               SizedBox(width: 1),
               Expanded(
-                child: InkWell(
-                  splashColor: Colors.transparent,
-                  onTap: () => cubit.gender.value = context.strings.d,
-                  child: _GuestOtherWidget(
-                    checked: snapshot == context.strings.d,
-                  ),
+                child: _GuestOtherWidget(
+                  checked: snapshot == Gender.trans,
+                  onTap: (value) => gender.value = value,
                 ),
               ),
             ],
@@ -86,29 +78,36 @@ class _GenderSelectorState extends State<_GenderSelector> {
 }
 
 class _GuestMaleWidget extends StatelessWidget {
-  const _GuestMaleWidget({required this.checked});
+  const _GuestMaleWidget({required this.checked, required this.onTap});
 
   final bool checked;
+  final void Function(Gender value) onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.horizontal(left: Radius.circular(10)),
-      ),
+    return InkWell(
+      splashColor: Colors.transparent,
+      onTap: () => onTap.call(Gender.male),
       child: Container(
-        margin: EdgeInsets.zero,
-        padding: EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: checked ? AppColors.bluePrimarySwatch.shade100 : Colors.white,
+          color: Colors.white,
           borderRadius: BorderRadius.horizontal(left: Radius.circular(10)),
         ),
-        alignment: Alignment.center,
-        child: _GenderTabWidget(
-          title: context.strings.m,
-          icon: AppIcons.icGenderMale,
-          checked: checked,
+        child: Container(
+          margin: EdgeInsets.zero,
+          padding: EdgeInsets.symmetric(vertical: 14),
+          decoration: BoxDecoration(
+            color: checked
+                ? AppColors.bluePrimarySwatch.shade100
+                : Colors.white,
+            borderRadius: BorderRadius.horizontal(left: Radius.circular(10)),
+          ),
+          alignment: Alignment.center,
+          child: _GenderTabWidget(
+            title: context.strings.m,
+            icon: AppIcons.icGenderMale,
+            checked: checked,
+          ),
         ),
       ),
     );
@@ -116,25 +115,32 @@ class _GuestMaleWidget extends StatelessWidget {
 }
 
 class _GuestFemaleWidget extends StatelessWidget {
-  const _GuestFemaleWidget({required this.checked});
+  const _GuestFemaleWidget({required this.checked, required this.onTap});
 
   final bool checked;
+  final void Function(Gender value) onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(color: Colors.white),
+    return InkWell(
+      splashColor: Colors.transparent,
+      onTap: () => onTap.call(Gender.female),
       child: Container(
-        margin: EdgeInsets.zero,
-        padding: EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(
-          color: checked ? AppColors.bluePrimarySwatch.shade100 : Colors.white,
-        ),
-        alignment: Alignment.center,
-        child: _GenderTabWidget(
-          title: context.strings.f,
-          icon: AppIcons.icGenderFemale,
-          checked: checked,
+        decoration: BoxDecoration(color: Colors.white),
+        child: Container(
+          margin: EdgeInsets.zero,
+          padding: EdgeInsets.symmetric(vertical: 14),
+          decoration: BoxDecoration(
+            color: checked
+                ? AppColors.bluePrimarySwatch.shade100
+                : Colors.white,
+          ),
+          alignment: Alignment.center,
+          child: _GenderTabWidget(
+            title: context.strings.f,
+            icon: AppIcons.icGenderFemale,
+            checked: checked,
+          ),
         ),
       ),
     );
@@ -142,29 +148,36 @@ class _GuestFemaleWidget extends StatelessWidget {
 }
 
 class _GuestOtherWidget extends StatelessWidget {
-  const _GuestOtherWidget({required this.checked});
+  const _GuestOtherWidget({required this.checked, required this.onTap});
 
   final bool checked;
+  final void Function(Gender) onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.horizontal(right: Radius.circular(10)),
-      ),
+    return InkWell(
+      splashColor: Colors.transparent,
+      onTap: () => onTap.call(Gender.trans),
       child: Container(
-        margin: EdgeInsets.zero,
-        padding: EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
-          color: checked ? AppColors.bluePrimarySwatch.shade100 : Colors.white,
+          color: Colors.white,
           borderRadius: BorderRadius.horizontal(right: Radius.circular(10)),
         ),
-        alignment: Alignment.center,
-        child: _GenderTabWidget(
-          title: context.strings.d,
-          icon: AppIcons.icGenderOther,
-          checked: checked,
+        child: Container(
+          margin: EdgeInsets.zero,
+          padding: EdgeInsets.symmetric(vertical: 14),
+          decoration: BoxDecoration(
+            color: checked
+                ? AppColors.bluePrimarySwatch.shade100
+                : Colors.white,
+            borderRadius: BorderRadius.horizontal(right: Radius.circular(10)),
+          ),
+          alignment: Alignment.center,
+          child: _GenderTabWidget(
+            title: context.strings.d,
+            icon: AppIcons.icGenderOther,
+            checked: checked,
+          ),
         ),
       ),
     );

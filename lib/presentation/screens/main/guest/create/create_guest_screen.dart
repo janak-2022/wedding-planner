@@ -8,6 +8,8 @@ class CreateGuestScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<CreateGuestCubit>();
+
     return ScaffoldWidget(
       appBar: AppBarWidget(
         title: context.strings.addGuest,
@@ -23,7 +25,17 @@ class CreateGuestScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  GuestCompanionWidget(),
+                  GuestCompanionWidget(
+                    firstname: cubit.firstname,
+                    lastname: cubit.lastname,
+                    status: cubit.status,
+                    age: cubit.age,
+                    gender: cubit.gender,
+                    ageGroup: cubit.ageGroup,
+                    table: cubit.table,
+                    menu: cubit.menu,
+                    event: cubit.event,
+                  ),
                   SizedBox(height: 16),
                   ButtonWidget.elevated(
                     prefixIcon: Icon(
@@ -72,7 +84,6 @@ class CreateGuestScreen extends StatelessWidget {
     );
   }
 }
-
 
 class _GuestAddressWidget extends StatelessWidget {
   const _GuestAddressWidget();

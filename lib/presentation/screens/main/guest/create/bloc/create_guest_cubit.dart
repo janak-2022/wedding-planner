@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_guest_cubit.freezed.dart';
@@ -17,12 +16,10 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
   final firstname = TextEditingController();
   final lastname = TextEditingController();
+  final status = ValueNotifier(Status.none);
   final age = TextEditingController();
-  final gender = ValueNotifier<String?>(null);
-
-  final status = ValueNotifier<String?>(null);
-  final guestDetails = ValueNotifier(false);
-  final guestType = ValueNotifier<String?>(null);
+  final gender = ValueNotifier(Gender.none);
+  final ageGroup = ValueNotifier(AgeGroup.none);
   final table = ValueNotifier<DropDown?>(null);
   final menu = ValueNotifier<DropDown?>(null);
   final event = ValueNotifier<DropDown?>(null);
