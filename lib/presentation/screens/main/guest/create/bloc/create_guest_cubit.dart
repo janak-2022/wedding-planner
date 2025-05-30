@@ -2,6 +2,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_guest_cubit.freezed.dart';
@@ -117,6 +118,24 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
           emit(CreateGuestState.success());
         },
       );
+    }
+  }
+
+  Future<void> onSelectImage(BuildContext context) async {
+    final result = await showImagePick(context);
+
+    if (result == ImageType.remove) {
+      //
+    } else if (result != ImageType.none) {
+      final file = await ImagePicker().pickImage(
+        source: result == ImageType.gallery
+            ? ImageSource.gallery
+            : ImageSource.camera,
+      );
+
+      if (file != null) {
+        //
+      }
     }
   }
 

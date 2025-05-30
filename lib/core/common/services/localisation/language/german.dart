@@ -674,4 +674,13 @@ class German implements Translation {
 
   @override
   String get erTagNameEmpty => 'Tag name cannot be empty.';
+
+  @override
+  String get selectImage => 'Select Image';
+
+  @override
+  String get camera => 'Camera';
+
+  @override
+  String get gallery => 'Gallery';
 }

@@ -105,8 +105,10 @@ class _AttachmentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<CreateGuestCubit>();
+
     return TextButton.icon(
-      onPressed: () {},
+      onPressed: () => cubit.onSelectImage(context),
       icon: Icon(Icons.add_circle_outline, size: 25),
       label: Text(
         context.strings.addAttachment,

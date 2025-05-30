@@ -432,4 +432,10 @@ abstract interface class Translation {
   String get enterTagName;
 
   String get erTagNameEmpty;
+
+  String get selectImage;
+
+  String get camera;
+
+  String get gallery;
 }
