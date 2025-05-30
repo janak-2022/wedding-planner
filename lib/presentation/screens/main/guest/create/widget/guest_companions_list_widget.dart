@@ -166,7 +166,8 @@ class _CompanionDetailsWidgetState extends State<_CompanionDetailsWidget> {
     });
 
     tags.addListener(() {
-      final items = [...widget.item.tag ?? [], ...tags.value];
+      final items = [...?widget.item.tag, ...tags.value];
+      logger.fine(items);
       _onUpdateItem(context, widget.item.copyWith(tag: items));
     });
   }
