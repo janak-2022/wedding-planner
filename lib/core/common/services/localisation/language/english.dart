@@ -682,4 +682,7 @@ class English implements Translation {
 
   @override
   String get gallery => 'Gallery';
+
+  @override
+  String get attachment => 'Attachment';
 }

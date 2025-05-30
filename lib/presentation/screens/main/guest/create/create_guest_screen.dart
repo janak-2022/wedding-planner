@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CreateGuestScreen extends StatelessWidget {
@@ -107,14 +110,113 @@ class _AttachmentWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CreateGuestCubit>();
 
-    return TextButton.icon(
-      onPressed: () => cubit.onSelectImage(context),
-      icon: Icon(Icons.add_circle_outline, size: 25),
-      label: Text(
-        context.strings.addAttachment,
-        style: context.textStyles.textStyle16.copyWith(
-          color: AppColors.cTextBlue,
+    return Column(
+      children: [
+        ValueListenableBuilder(
+          valueListenable: cubit.attachments,
+          builder: (context, snapshot, _) {
+            return snapshot.isNotEmpty
+                ? ListView.separated(
+                    itemCount: snapshot.length,
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    separatorBuilder: (_, __) => SizedBox(height: 10),
+                    padding: EdgeInsets.only(bottom: 16),
+                    itemBuilder: (context, index) {
+                      return _AttachmentItemWidget(
+                        key: ValueKey(snapshot[index]),
+                        index: index,
+                        file: snapshot[index],
+                      );
+                    },
+                  )
+                : SizedBox.shrink();
+          },
         ),
+        TextButton.icon(
+          onPressed: () => cubit.onSelectImage(context),
+          icon: Icon(Icons.add_circle_outline, size: 25),
+          label: Text(
+            context.strings.addAttachment,
+            style: context.textStyles.textStyle16.copyWith(
+              color: AppColors.cTextBlue,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _AttachmentItemWidget extends StatelessWidget {
+  const _AttachmentItemWidget({
+    super.key,
+    required this.file,
+    required this.index,
+  });
+
+  final XFile file;
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    return ContainerWidget(
+      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Image.file(
+              File(file.path),
+              width: 55,
+              height: 55,
+              fit: BoxFit.cover,
+            ),
+          ),
+          SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${context.strings.attachment} ${index + 1}',
+                  style: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w500,
+                    height: 1,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                SizedBox(height: 10),
+                Text(
+                  '200 MB',
+                  style: context.textStyles.textStyle12.copyWith(
+                    color: AppColors.cTextLight,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            icon: SvgPicture.asset(AppIcons.icPasswordVisible),
+            style: IconButton.styleFrom(
+              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            onPressed: () {},
+          ),
+          IconButton(
+            icon: SvgPicture.asset(AppIcons.icDelete),
+            style: IconButton.styleFrom(
+              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            onPressed: () {},
+          ),
+        ],
       ),
     );
   }

@@ -38,6 +38,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   final giftValue = TextEditingController();
   final fields = ValueNotifier<List<DynamicField>>([]);
   final fieldControllers = List<TextEditingController>.empty(growable: true);
+  final attachments = ValueNotifier<List<XFile>>([]);
 
   List<Companion> _getGuestCompanions() {
     return this.companions.value.map((e) {
@@ -124,9 +125,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   Future<void> onSelectImage(BuildContext context) async {
     final result = await showImagePick(context);
 
-    if (result == ImageType.remove) {
-      //
-    } else if (result != ImageType.none) {
+    if (result != ImageType.none) {
       final file = await ImagePicker().pickImage(
         source: result == ImageType.gallery
             ? ImageSource.gallery
@@ -134,7 +133,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
       );
 
       if (file != null) {
-        //
+        attachments.value = [...attachments.value, file];
       }
     }
   }

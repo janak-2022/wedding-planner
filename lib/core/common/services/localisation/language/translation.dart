@@ -438,4 +438,6 @@ abstract interface class Translation {
   String get camera;
 
   String get gallery;
+
+  String get attachment;
 }

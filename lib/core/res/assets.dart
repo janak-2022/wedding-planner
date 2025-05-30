@@ -50,6 +50,7 @@ class AppIcons {
   static const icExport = 'assets/icons/ic_export.svg';
   static const icCapacity = 'assets/icons/ic_capacity.svg';
   static const icField = 'assets/icons/ic_field.svg';
+  static const icDelete = 'assets/icons/ic_delete.svg';
 }
 
 class AppImages {

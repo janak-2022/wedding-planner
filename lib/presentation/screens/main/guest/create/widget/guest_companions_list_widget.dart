@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestCompanionsListWidget extends StatelessWidget {
@@ -166,7 +167,7 @@ class _CompanionDetailsWidgetState extends State<_CompanionDetailsWidget> {
 
     tags.addListener(() {
       final items = [...widget.item.tag ?? [], ...tags.value];
-//_onUpdateItem(context, widget.item.copyWith(tag: items));
+      //_onUpdateItem(context, widget.item.copyWith(tag: items));
     });
   }
 
@@ -258,12 +259,18 @@ class _CompanionHeaderWidget extends StatelessWidget {
         ),
         TextButton.icon(
           label: Text(context.strings.delete),
-          icon: Icon(Icons.delete_outline),
+          icon: SvgPicture.asset(
+            AppIcons.icDelete,
+            width: 14,
+            height: 14,
+            colorFilter: ColorFilter.mode(AppColors.cRed, BlendMode.srcIn),
+          ),
           style: TextButton.styleFrom(
             foregroundColor: AppColors.cRed,
             textStyle: context.textStyles.textStyle14.copyWith(
               fontWeight: FontWeight.w500,
             ),
+            iconColor: AppColors.cRed,
           ),
           onPressed: onDelete,
         ),
