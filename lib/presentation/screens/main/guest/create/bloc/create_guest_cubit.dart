@@ -107,11 +107,11 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
       emit(CreateGuestState.loading());
       (await _createGuestUC(_getGuest())).fold(
         (error) {
-          logger.fine(error);
+          error.message.showSnackBar();
           emit(CreateGuestState.failed());
         },
         (response) {
-          logger.fine(response);
+          response.message.showToast();
           emit(CreateGuestState.success());
         },
       );

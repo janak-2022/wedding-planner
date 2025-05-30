@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -23,14 +25,14 @@ class DioClient {
     );
 
     dio.interceptors.add(authInterceptor);
-    if (flavour == Flavour.dev) {
+    if (flavour == Flavour.uat) {
       dio.interceptors.add(loggingInterceptor);
       dio.interceptors.add(
         LogInterceptor(
           requestBody: true,
           responseBody: true,
           logPrint: (Object object) {
-            LoggerHelper.getLogger(WeddingPlannerApp).fine('${object}');
+            LoggerHelper.getLogger(WeddingPlannerApp).fine(json.encoder.convert(object));
           },
         ),
       );

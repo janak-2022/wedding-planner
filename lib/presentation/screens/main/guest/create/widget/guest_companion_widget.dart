@@ -112,7 +112,7 @@ class _GuestInvitationTabsWidget extends StatelessWidget {
       valueListenable: status,
       builder: (context, snapshot, _) {
         return GuestTabsWidget(
-          selected: snapshot?.maybeWhen(
+          selected: snapshot?.whenOr(
             toInvite: () => context.strings.toInvite,
             invited: () => context.strings.invited,
             declined: () => context.strings.declined,

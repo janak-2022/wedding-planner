@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:perfect_wedding_planner/index.dart';
 
 abstract interface class GuestDataSource {
@@ -21,6 +23,8 @@ class GuestDataSourceImpl implements GuestDataSource {
   Future<GenericResponse<Guest>> createGuest(Guest params) async {
     try {
       final wId = (await _preference.getWedding())?.id;
+
+      logger.fine(params.toJson().toString());
 
       final response = await request(_networkInfo, () {
         return _retrofitService.createGuest(wId ?? '', params);
