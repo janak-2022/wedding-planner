@@ -1,11 +1,10 @@
-enum Gender { male, female, trans, none }
+enum Gender { male, female, trans }
 
 extension GenderX on Gender {
   T when<T>({
     required T Function() male,
     required T Function() female,
     required T Function() trans,
-    required T Function() none,
   }) {
     switch (this) {
       case Gender.male:
@@ -14,8 +13,6 @@ extension GenderX on Gender {
         return female();
       case Gender.trans:
         return trans();
-      case Gender.none:
-        return none();
     }
   }
 
@@ -23,7 +20,6 @@ extension GenderX on Gender {
     T Function()? male,
     T Function()? female,
     T Function()? trans,
-    T Function()? none,
     required T Function() orElse,
   }) {
     switch (this) {
@@ -33,8 +29,6 @@ extension GenderX on Gender {
         return female?.call() ?? orElse();
       case Gender.trans:
         return trans?.call() ?? orElse();
-      case Gender.none:
-        return none?.call() ?? orElse();
     }
   }
 }

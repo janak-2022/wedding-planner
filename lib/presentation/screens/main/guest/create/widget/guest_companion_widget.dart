@@ -18,11 +18,11 @@ class GuestCompanionWidget extends StatelessWidget {
 
   final TextEditingController firstname;
   final TextEditingController lastname;
-  final ValueNotifier<Status> status;
+  final ValueNotifier<Status?> status;
   final ValueNotifier<bool> details;
   final TextEditingController age;
-  final ValueNotifier<Gender> gender;
-  final ValueNotifier<AgeGroup> ageGroup;
+  final ValueNotifier<Gender?> gender;
+  final ValueNotifier<AgeGroup?> ageGroup;
   final ValueNotifier<DropDown?> table;
   final ValueNotifier<DropDown?> menu;
   final ValueNotifier<DropDown?> event;
@@ -94,7 +94,7 @@ class _GuestNameWidget extends StatelessWidget {
 class _GuestInvitationTabsWidget extends StatelessWidget {
   const _GuestInvitationTabsWidget({required this.status});
 
-  final ValueNotifier<Status> status;
+  final ValueNotifier<Status?> status;
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +109,7 @@ class _GuestInvitationTabsWidget extends StatelessWidget {
       valueListenable: status,
       builder: (context, snapshot, _) {
         return GuestTabsWidget(
-          selected: snapshot.maybeWhen(
+          selected: snapshot?.maybeWhen(
             toInvite: () => context.strings.toInvite,
             invited: () => context.strings.invited,
             declined: () => context.strings.declined,
@@ -139,8 +139,8 @@ class _GuestDetailsWidget extends StatelessWidget {
 
   final ValueNotifier<bool> details;
   final TextEditingController age;
-  final ValueNotifier<Gender> gender;
-  final ValueNotifier<AgeGroup> ageGroup;
+  final ValueNotifier<Gender?> gender;
+  final ValueNotifier<AgeGroup?> ageGroup;
   final ValueNotifier<DropDown?> table;
   final ValueNotifier<DropDown?> menu;
   final ValueNotifier<DropDown?> event;
@@ -204,7 +204,7 @@ class _GuestDetailsWidget extends StatelessWidget {
 class _GuestTypeWidget extends StatelessWidget {
   const _GuestTypeWidget({required this.ageGroup});
 
-  final ValueNotifier<AgeGroup> ageGroup;
+  final ValueNotifier<AgeGroup?> ageGroup;
 
   @override
   Widget build(BuildContext context) {
@@ -218,11 +218,10 @@ class _GuestTypeWidget extends StatelessWidget {
       valueListenable: ageGroup,
       builder: (context, snapshot, _) {
         return GuestTabsWidget(
-          selected: snapshot.when(
+          selected: snapshot?.when(
             adult: () => context.strings.adult,
             child: () => context.strings.child,
             baby: () => context.strings.baby,
-            none: () => null,
           ),
           tabs: tabs,
           onTabSelected: (value, index) {

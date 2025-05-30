@@ -5,20 +5,28 @@ part 'guest.freezed.dart';
 
 part 'guest.g.dart';
 
+String? _emptyToNull(String? value) {
+  return (value == null || value.isEmpty) ? null : value;
+}
+
+int? _zeroToNull(int? value) {
+  return value != null && value > 0 ? value : null;
+}
+
 @freezed
 abstract class Guest with _$Guest {
   const Guest._();
 
   const factory Guest({
-    @Default(Companion()) Companion mainGuest,
-    @Default([]) List<Companion> companions,
-    @Default('') String relationship,
-    @Default('') String address,
-    @Default('') String notes,
-    @Default('') String accommodation,
-    @Default(Gift()) Gift gift,
-    @Default(0) int attachments,
-    @Default([]) List<DynamicField> dynamicField,
+    required Companion mainGuest,
+    List<Companion>? companions,
+    @JsonKey(toJson: _emptyToNull) String? relationship,
+    @JsonKey(toJson: _emptyToNull) String? address,
+    @JsonKey(toJson: _emptyToNull) String? notes,
+    @JsonKey(toJson: _emptyToNull) String? accommodation,
+    Gift? gift,
+    int? attachments,
+    List<DynamicField>? dynamicField,
   }) = _Guest;
 
   factory Guest.fromJson(Map<String, dynamic> json) => _$GuestFromJson(json);
@@ -29,18 +37,17 @@ abstract class Companion with _$Companion {
   const Companion._();
 
   const factory Companion({
-    @Default('') String firstName,
-    @Default('') String lastName,
-    @Default(0) int age,
-    @Default('') String table,
-    @Default('') String menu,
-    @Default('') String tag,
-    @Default('') String event,
-    @JsonKey(unknownEnumValue: Status.none) @Default(Status.none) Status status,
-    @JsonKey(unknownEnumValue: Gender.none) @Default(Gender.none) Gender gender,
-    @JsonKey(unknownEnumValue: AgeGroup.none)
-    @Default(AgeGroup.none)
-    AgeGroup ageGroup,
+    required String firstName,
+    required String lastName,
+    Status? status,
+    Gender? gender,
+    AgeGroup? ageGroup,
+    @JsonKey(toJson: _zeroToNull) int? age,
+
+    @JsonKey(toJson: _emptyToNull) String? table,
+    @JsonKey(toJson: _emptyToNull) String? menu,
+    @JsonKey(toJson: _emptyToNull) String? tag,
+    @JsonKey(toJson: _emptyToNull) String? event,
   }) = _Companion;
 
   factory Companion.fromJson(Map<String, dynamic> json) =>
@@ -52,8 +59,8 @@ abstract class Gift with _$Gift {
   const Gift._();
 
   const factory Gift({
-    @Default('') String description,
-    @Default('') String value,
+    @JsonKey(toJson: _emptyToNull) String? description,
+    @JsonKey(toJson: _emptyToNull) String? value,
   }) = _Gift;
 
   factory Gift.fromJson(Map<String, dynamic> json) => _$GiftFromJson(json);
@@ -65,10 +72,9 @@ abstract class DynamicField with _$DynamicField {
 
   const factory DynamicField({
     @JsonKey(name: '_id', includeFromJson: false, includeToJson: false)
-    @Default('')
-    String id,
-    @Default('') String key,
-    @Default('') String value,
+    String? id,
+    @JsonKey(toJson: _emptyToNull) String? key,
+    @JsonKey(toJson: _emptyToNull) String? value,
   }) = _DynamicField;
 
   factory DynamicField.fromJson(Map<String, dynamic> json) =>

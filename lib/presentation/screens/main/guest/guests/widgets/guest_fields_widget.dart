@@ -27,7 +27,7 @@ class GuestExtraFieldsWidget extends StatelessWidget {
                       return InputTextWidget(
                         key: ValueKey(snapshot[index].id),
                         controller: cubit.fieldControllers[index],
-                        hintText: snapshot[index].key,
+                        hintText: snapshot[index].key ?? '',
                         textInputAction: TextInputAction.done,
                         autoValidateMode: AutovalidateMode.onUserInteraction,
                         prefixIcon: SvgPicture.asset(AppIcons.icField),

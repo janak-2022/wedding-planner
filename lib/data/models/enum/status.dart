@@ -1,4 +1,4 @@
-enum Status { toInvite, invited, declined, accepted, none }
+enum Status { toInvite, invited, declined, accepted }
 
 extension StatusX on Status {
   T when<T>({
@@ -6,7 +6,6 @@ extension StatusX on Status {
     required T Function() toInvite,
     required T Function() accepted,
     required T Function() declined,
-    required T Function() none,
   }) {
     switch (this) {
       case Status.invited:
@@ -17,8 +16,6 @@ extension StatusX on Status {
         return accepted();
       case Status.declined:
         return declined();
-      case Status.none:
-        return none();
     }
   }
 
@@ -27,7 +24,6 @@ extension StatusX on Status {
     T Function()? toInvite,
     T Function()? accepted,
     T Function()? declined,
-    T Function()? none,
     required T Function() orElse,
   }) {
     switch (this) {
@@ -39,8 +35,6 @@ extension StatusX on Status {
         return accepted?.call() ?? orElse();
       case Status.declined:
         return declined?.call() ?? orElse();
-      case Status.none:
-        return none?.call() ?? orElse();
     }
   }
 }

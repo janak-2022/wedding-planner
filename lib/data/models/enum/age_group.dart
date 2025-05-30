@@ -1,11 +1,10 @@
-enum AgeGroup { adult, child, baby, none }
+enum AgeGroup { adult, child, baby }
 
 extension AgeGroupX on AgeGroup {
   T when<T>({
     required T Function() adult,
     required T Function() child,
     required T Function() baby,
-    required T Function() none,
   }) {
     switch (this) {
       case AgeGroup.adult:
@@ -14,8 +13,6 @@ extension AgeGroupX on AgeGroup {
         return child();
       case AgeGroup.baby:
         return baby();
-      case AgeGroup.none:
-        return none();
     }
   }
 
@@ -23,7 +20,6 @@ extension AgeGroupX on AgeGroup {
     T Function()? adult,
     T Function()? child,
     T Function()? baby,
-    T Function()? none,
     required T Function() orElse,
   }) {
     switch (this) {
@@ -33,8 +29,6 @@ extension AgeGroupX on AgeGroup {
         return child?.call() ?? orElse();
       case AgeGroup.baby:
         return baby?.call() ?? orElse();
-      case AgeGroup.none:
-        return none?.call() ?? orElse();
     }
   }
 }

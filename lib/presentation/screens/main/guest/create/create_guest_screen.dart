@@ -11,13 +11,9 @@ class CreateGuestScreen extends StatelessWidget {
     final cubit = context.read<CreateGuestCubit>();
 
     return ScaffoldWidget(
-      appBar: AppBarWidget(
-        title: context.strings.addGuest,
-        onFilterMenuTap: () {},
-      ),
-      backgroundColor: Colors.white,
+      appBar: AppBarWidget(title: context.strings.addGuest),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
         child: Form(
           key: cubit.formKey,
           child: Column(
@@ -37,9 +33,9 @@ class CreateGuestScreen extends StatelessWidget {
               ),
               SizedBox(height: 16),
               ButtonWidget.elevated(
-                prefixIcon: Icon(Icons.add_circle_outline_rounded, size: 24),
                 text: context.strings.addCompanion,
-                onPressed: () {},
+                prefixIcon: Icon(Icons.add_circle_outline_rounded, size: 24),
+                onPressed: () => cubit.onCreateCompanion(context),
               ),
               SizedBox(height: 16),
               GuestRelationshipsWidget(),

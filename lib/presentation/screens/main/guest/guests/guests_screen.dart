@@ -36,7 +36,7 @@ class _GuestListScreenState extends State<GuestsScreen>
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          AddGuestRoutes().push<bool>(context);
+          CreateGuestRoutes().push<bool>(context);
         },
         child: const Icon(Icons.add),
       ),

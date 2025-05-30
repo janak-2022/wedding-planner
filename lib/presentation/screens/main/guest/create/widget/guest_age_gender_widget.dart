@@ -10,7 +10,7 @@ class GuestAgeGenderWidget extends StatelessWidget {
   });
 
   final TextEditingController age;
-  final ValueNotifier<Gender> gender;
+  final ValueNotifier<Gender?> gender;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +37,7 @@ class GuestAgeGenderWidget extends StatelessWidget {
 class _GenderSelector extends StatelessWidget {
   const _GenderSelector({required this.gender});
 
-  final ValueNotifier<Gender> gender;
+  final ValueNotifier<Gender?> gender;
 
   @override
   Widget build(BuildContext context) {
