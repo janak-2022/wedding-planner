@@ -174,7 +174,6 @@ void _diPresentations() {
     ..registerLazySingleton(ChecklistScreen.new)
     ..registerLazySingleton(GuestsScreen.new)
     ..registerLazySingleton(CreateGuestScreen.new)
-    ..registerLazySingleton(CreateCompanionScreen.new)
     ..registerLazySingleton(BudgetScreen.new)
     ..registerLazySingleton(SupplierScreen.new)
     ..registerLazySingleton(ProfileScreen.new);

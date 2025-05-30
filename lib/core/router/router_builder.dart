@@ -24,7 +24,6 @@ class RoutesNames {
   static const String checklist = 'checklist';
   static const String guests = 'guests';
   static const String createGuest = "create-guest";
-  static const String createCompanion = 'create-companion';
   static const String budget = 'budget';
   static const String supplier = 'supplier';
 }
@@ -185,22 +184,6 @@ class CreateGuestRoutes extends GoRouteData {
     return BlocProvider(
       create: (context) => sl<CreateGuestCubit>(),
       child: sl<CreateGuestScreen>(),
-    );
-  }
-}
-
-@TypedGoRoute<CreateCompanionRoutes>(
-  name: RoutesNames.createCompanion,
-  path: '${RoutesNames.root}${RoutesNames.createCompanion}',
-)
-class CreateCompanionRoutes extends GoRouteData {
-  const CreateCompanionRoutes();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<CreateGuestCubit>(),
-      child: sl<CreateCompanionScreen>(),
     );
   }
 }

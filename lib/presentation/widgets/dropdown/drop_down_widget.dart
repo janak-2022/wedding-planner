@@ -20,6 +20,7 @@ class CustomDropdownButton2<T> extends StatefulWidget {
     this.itemHeight,
     this.validator,
     this.bottomWidget,
+    this.customButton,
   });
 
   final String hint;
@@ -33,6 +34,7 @@ class CustomDropdownButton2<T> extends StatefulWidget {
   final EdgeInsetsGeometry? buttonPadding;
   final double? itemHeight;
   final Widget? bottomWidget;
+  final Widget? customButton;
   final FormFieldValidator<T>? validator;
 
   @override
@@ -83,6 +85,7 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
           children: [
             DropdownButtonHideUnderline(
               child: DropdownButton2<T>(
+                customButton: widget.customButton,
                 isExpanded: true,
                 hint: Row(
                   children: [
@@ -150,6 +153,7 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
                 dropdownStyleData: DropdownStyleData(
                   elevation: 8,
                   maxHeight: 300,
+                  width: MediaQuery.of(context).size.width - 40,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(14),

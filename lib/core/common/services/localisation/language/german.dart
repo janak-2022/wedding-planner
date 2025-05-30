@@ -665,4 +665,7 @@ class German implements Translation {
 
   @override
   String get delete => 'Delete';
+
+  @override
+  String get addNewTag => 'Add New Tag';
 }

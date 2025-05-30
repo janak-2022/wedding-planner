@@ -4,17 +4,23 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class TagsWidget extends StatelessWidget {
-  const TagsWidget({super.key, this.borderColor, this.foregroundColor});
+  const TagsWidget({
+    super.key,
+    this.borderColor,
+    this.foregroundColor,
+    required this.tags,
+  });
 
   final Color? borderColor;
   final Color? foregroundColor;
+  final ValueNotifier<List<DropDown>> tags;
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<CreateGuestCubit>();
 
     return ValueListenableBuilder(
-      valueListenable: context.read<TagCubit>().items,
+      valueListenable: tags,
       builder: (context, item, _) {
         return ValueListenableBuilder(
           valueListenable: cubit.tags,
@@ -41,6 +47,8 @@ class TagsWidget extends StatelessWidget {
                 SizedBox(height: 6),
                 Wrap(
                   spacing: 10,
+                  runSpacing: 10,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children:
                       List.generate(item.length, (index) {
                         final tag = item[index];
@@ -48,12 +56,19 @@ class TagsWidget extends StatelessWidget {
                           label: tag.name,
                           borderColor: borderColor,
                           foregroundColor: foregroundColor,
-                          onRemove: () {},
+                          onRemove: () {
+                            tags.value = [...snapshot]..removeAt(index);
+                          },
                         );
                       })..add(
                         _AddTagButton(
                           borderColor: borderColor,
                           foregroundColor: foregroundColor,
+                          onSelect: (value) {
+                            if (value != null && !tags.value.contains(value)) {
+                              tags.value = [...snapshot, value];
+                            }
+                          },
                         ),
                       ),
                 ),
@@ -85,11 +100,13 @@ class _TagChip extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(26),
         border: Border.all(
+          width: 1.2,
           color: borderColor ?? Theme.of(context).primaryColor,
         ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           SizedBox(width: 8),
           Text(
@@ -110,7 +127,7 @@ class _TagChip extends StatelessWidget {
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            onPressed: () {},
+            onPressed: onRemove,
           ),
         ],
       ),
@@ -119,47 +136,72 @@ class _TagChip extends StatelessWidget {
 }
 
 class _AddTagButton extends StatelessWidget {
-  const _AddTagButton({this.borderColor, this.foregroundColor});
+  const _AddTagButton({
+    this.borderColor,
+    this.foregroundColor,
+    required this.onSelect,
+  });
 
   final Color? borderColor;
   final Color? foregroundColor;
+  final void Function(DropDown? item) onSelect;
 
   @override
   Widget build(BuildContext context) {
-    return DottedBorder(
-      options: RoundedRectDottedBorderOptions(
-        radius: Radius.circular(26),
-        padding: EdgeInsets.zero,
-        strokeWidth: 1.5,
-        color: borderColor ?? Theme.of(context).primaryColor,
-        dashPattern: [6, 3],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(width: 8),
-          Text(
-            context.strings.addTag,
-            style: context.textStyles.textStyle14.copyWith(
-              fontWeight: FontWeight.w600,
-              color: foregroundColor ?? Theme.of(context).primaryColorDark,
-            ),
-          ),
-          IconButton(
-            icon: Icon(Icons.add_circle),
-            style: IconButton.styleFrom(
-              iconSize: 20,
-              backgroundColor: Colors.transparent,
-              foregroundColor:
-                  foregroundColor ?? Theme.of(context).primaryColorDark,
-              padding: EdgeInsets.symmetric(vertical: 4, horizontal: 6),
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
+    return ValueListenableBuilder(
+      valueListenable: context.read<TagCubit>().items,
+      builder: (context, snapshot, _) {
+        return CustomDropdownButton2<DropDown>(
+          hint: '',
+          value: null,
+          dropdownItems: snapshot,
+          onChanged: (value) => onSelect.call(value),
+          itemBuilder: (item, index) {
+            return Row(
+              children: [
+                Text(item.name, style: context.textStyles.textStyle16),
+              ],
+            );
+          },
+          bottomWidget: BlueAddTextButtonInfoWidget(
+            text: context.strings.addNewTag,
             onPressed: () {},
           ),
-        ],
-      ),
+          customButton: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 1),
+            child: DottedBorder(
+              options: RoundedRectDottedBorderOptions(
+                radius: Radius.circular(26),
+                strokeWidth: 1.5,
+                color: borderColor ?? Theme.of(context).primaryColor,
+                dashPattern: [3, 3],
+                padding: EdgeInsets.symmetric(vertical: 4, horizontal: 6),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(width: 8),
+                  Text(
+                    context.strings.addTag,
+                    style: context.textStyles.textStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color:
+                          foregroundColor ?? Theme.of(context).primaryColorDark,
+                    ),
+                  ),
+                  SizedBox(width: 8),
+                  Icon(
+                    Icons.add_circle,
+                    size: 20,
+                    color:
+                        foregroundColor ?? Theme.of(context).primaryColorDark,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

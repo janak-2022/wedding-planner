@@ -30,6 +30,7 @@ class CreateGuestScreen extends StatelessWidget {
                 table: cubit.table,
                 menu: cubit.menu,
                 event: cubit.event,
+                tags: cubit.tags,
               ),
               SizedBox(height: 10),
               GuestCompanionsListWidget(),

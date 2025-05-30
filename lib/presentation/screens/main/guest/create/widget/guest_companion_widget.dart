@@ -14,6 +14,7 @@ class GuestCompanionWidget extends StatelessWidget {
     required this.table,
     required this.menu,
     required this.event,
+    required this.tags,
     this.expandable = true,
   });
 
@@ -27,6 +28,7 @@ class GuestCompanionWidget extends StatelessWidget {
   final ValueNotifier<DropDown?> table;
   final ValueNotifier<DropDown?> menu;
   final ValueNotifier<DropDown?> event;
+  final ValueNotifier<List<DropDown>> tags;
   final bool expandable;
 
   @override
@@ -46,6 +48,7 @@ class GuestCompanionWidget extends StatelessWidget {
           table: table,
           menu: menu,
           event: event,
+          tags: tags,
           expandable: expandable,
         ),
       ],
@@ -138,6 +141,7 @@ class _GuestDetailsWidget extends StatelessWidget {
     required this.table,
     required this.menu,
     required this.event,
+    required this.tags,
     this.expandable = true,
   });
 
@@ -149,6 +153,7 @@ class _GuestDetailsWidget extends StatelessWidget {
   final ValueNotifier<DropDown?> table;
   final ValueNotifier<DropDown?> menu;
   final ValueNotifier<DropDown?> event;
+  final ValueNotifier<List<DropDown>> tags;
 
   @override
   Widget build(BuildContext context) {
@@ -202,6 +207,7 @@ class _GuestDetailsWidget extends StatelessWidget {
                           TagsWidget(
                             borderColor: AppColors.bluePrimary,
                             foregroundColor: AppColors.cTextBlue,
+                            tags: tags,
                           ),
                           SizedBox(height: 10),
                         ]
@@ -226,6 +232,7 @@ class _GuestDetailsWidget extends StatelessWidget {
               TagsWidget(
                 borderColor: AppColors.bluePrimary,
                 foregroundColor: AppColors.cTextBlue,
+                tags: tags,
               ),
               SizedBox(height: 10),
             ],

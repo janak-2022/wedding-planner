@@ -426,4 +426,6 @@ abstract interface class Translation {
   String get guest;
 
   String get delete;
+
+  String get addNewTag;
 }

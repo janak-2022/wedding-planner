@@ -27,7 +27,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   final menu = ValueNotifier<DropDown?>(null);
   final event = ValueNotifier<DropDown?>(null);
   final relation = ValueNotifier<DropDown?>(null);
-  final tags = ValueNotifier<DropDown?>(null);
+  final tags = ValueNotifier<List<DropDown>>([]);
   final companions = ValueNotifier<List<Companion>>([]);
   final address = TextEditingController();
   final notes = TextEditingController();
@@ -40,6 +40,8 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
   List<Companion> _getGuestCompanions() {
     return this.companions.value.map((e) {
+      final tags = (e.tag?.isNotEmpty ?? false) ? e.tag : null;
+
       return Companion(
         firstName: e.firstName,
         lastName: e.lastName,
@@ -50,7 +52,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         table: e.table,
         menu: e.menu,
         event: e.event,
-        tag: e.tag,
+        tag: tags,
       );
     }).toList();
   }
@@ -90,7 +92,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         table: table.value,
         menu: menu.value,
         event: event.value,
-        tag: null,
+        tag: tags.value.isNotEmpty ? tags.value : null,
       ),
       companions: _getGuestCompanions(),
       relationship: relation.value?.id,
