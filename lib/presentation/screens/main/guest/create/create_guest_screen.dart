@@ -111,6 +111,7 @@ class _AttachmentWidget extends StatelessWidget {
     final cubit = context.read<CreateGuestCubit>();
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ValueListenableBuilder(
           valueListenable: cubit.attachments,
@@ -127,6 +128,11 @@ class _AttachmentWidget extends StatelessWidget {
                         key: ValueKey(snapshot[index]),
                         index: index,
                         file: snapshot[index],
+                        onView: () {},
+                        onDelete: () {
+                          final items = [...snapshot]..removeAt(index);
+                          cubit.attachments.value = items;
+                        },
                       );
                     },
                   )
@@ -153,10 +159,14 @@ class _AttachmentItemWidget extends StatelessWidget {
     super.key,
     required this.file,
     required this.index,
+    required this.onView,
+    required this.onDelete,
   });
 
   final XFile file;
   final int index;
+  final VoidCallback onView;
+  final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -205,7 +215,7 @@ class _AttachmentItemWidget extends StatelessWidget {
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            onPressed: () {},
+            onPressed: onView,
           ),
           IconButton(
             icon: SvgPicture.asset(AppIcons.icDelete),
@@ -214,7 +224,7 @@ class _AttachmentItemWidget extends StatelessWidget {
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            onPressed: () {},
+            onPressed: onDelete,
           ),
         ],
       ),
