@@ -389,9 +389,6 @@ class English implements Translation {
   String get accommodation => "Accommodation";
 
   @override
-  String get update => 'Update';
-
-  @override
   String get addAttachment => 'Add Attachment';
 
   @override
@@ -528,31 +525,31 @@ class English implements Translation {
   String get addNewAccommodation => 'Add New Accommodation';
 
   @override
-  String get updateAccommodation => 'Update Accommodation';
+  String get editAccommodation => 'Edit Accommodation';
 
   @override
   String get addNewRelationship => 'Add New Relationship';
 
   @override
-  String get updateRelationship => 'Update Relationship';
+  String get editRelationship => 'Edit Relationship';
 
   @override
   String get addNewTable => 'Add New Table';
 
   @override
-  String get updateTable => 'Update Table';
+  String get editTable => 'Edit Table';
 
   @override
   String get addNewMenu => 'Add New Menu';
 
   @override
-  String get updateMenu => 'Update Menu';
+  String get editMenu => 'Edit Menu';
 
   @override
   String get addNewEvent => 'Add New Event';
 
   @override
-  String get updateEvent => 'Update Event';
+  String get editEvent => 'Edit Event';
 
   @override
   String get sortAndFilter => "Sort & Filter";
@@ -667,4 +664,13 @@ class English implements Translation {
 
   @override
   String get addNewTag => 'Add New Tag';
+
+  @override
+  String get editTag => 'Edit Tag';
+
+  @override
+  String get enterTagName => 'Enter Tag Name';
+
+  @override
+  String get erTagNameEmpty => 'Tag name cannot be empty.';
 }

@@ -115,7 +115,7 @@ class _RelationshipCreateWidgetState extends State<_RelationshipCreateWidget> {
               children: [
                 Text(
                   widget.item != null
-                      ? context.strings.updateRelationship
+                      ? context.strings.editRelationship
                       : context.strings.addNewRelationship,
                   style: context.textStyles.textStyle22.copyWith(
                     fontWeight: FontWeight.w700,
@@ -136,9 +136,7 @@ class _RelationshipCreateWidgetState extends State<_RelationshipCreateWidget> {
                 ),
                 Spacer(),
                 ButtonWidget(
-                  text: widget.item != null
-                      ? context.strings.update
-                      : context.strings.save,
+                  text: context.strings.save,
                   autoResize: false,
                   state: snapshot ? ButtonState.loading : ButtonState.enable,
                   onPressed: () {

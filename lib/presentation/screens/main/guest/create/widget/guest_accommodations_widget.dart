@@ -124,7 +124,7 @@ class _AccommodationCreateWidgetState
               children: [
                 Text(
                   widget.item != null
-                      ? context.strings.updateAccommodation
+                      ? context.strings.editAccommodation
                       : context.strings.addNewAccommodation,
                   style: context.textStyles.textStyle22.copyWith(
                     fontWeight: FontWeight.w700,
@@ -158,9 +158,7 @@ class _AccommodationCreateWidgetState
                 ),
                 Spacer(),
                 ButtonWidget(
-                  text: widget.item != null
-                      ? context.strings.update
-                      : context.strings.save,
+                  text: context.strings.save,
                   autoResize: false,
                   state: snapshot ? ButtonState.loading : ButtonState.enable,
                   onPressed: () {

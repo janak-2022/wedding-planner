@@ -114,7 +114,7 @@ class _EventCreateWidgetState extends State<_EventCreateWidget> {
               children: [
                 Text(
                   widget.item != null
-                      ? context.strings.updateEvent
+                      ? context.strings.editEvent
                       : context.strings.addNewEvent,
                   style: context.textStyles.textStyle22.copyWith(
                     fontWeight: FontWeight.w700,
@@ -135,9 +135,7 @@ class _EventCreateWidgetState extends State<_EventCreateWidget> {
                 ),
                 Spacer(),
                 ButtonWidget(
-                  text: widget.item != null
-                      ? context.strings.update
-                      : context.strings.save,
+                  text: context.strings.save,
                   autoResize: false,
                   state: snapshot ? ButtonState.loading : ButtonState.enable,
                   onPressed: () {

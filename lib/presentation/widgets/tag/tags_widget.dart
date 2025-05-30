@@ -1,6 +1,7 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class TagsWidget extends StatelessWidget {
@@ -61,7 +62,7 @@ class TagsWidget extends StatelessWidget {
                           },
                         );
                       })..add(
-                        _AddTagButton(
+                        _TagsDropDownWidget(
                           borderColor: borderColor,
                           foregroundColor: foregroundColor,
                           onSelect: (value) {
@@ -135,8 +136,8 @@ class _TagChip extends StatelessWidget {
   }
 }
 
-class _AddTagButton extends StatelessWidget {
-  const _AddTagButton({
+class _TagsDropDownWidget extends StatelessWidget {
+  const _TagsDropDownWidget({
     this.borderColor,
     this.foregroundColor,
     required this.onSelect,
@@ -144,7 +145,7 @@ class _AddTagButton extends StatelessWidget {
 
   final Color? borderColor;
   final Color? foregroundColor;
-  final void Function(DropDown? item) onSelect;
+  final void Function(DropDown? value) onSelect;
 
   @override
   Widget build(BuildContext context) {
@@ -160,48 +161,171 @@ class _AddTagButton extends StatelessWidget {
             return Row(
               children: [
                 Text(item.name, style: context.textStyles.textStyle16),
+                Spacer(),
+                InkWell(
+                  child: SvgPicture.asset(
+                    AppIcons.icEditDropdown,
+                    width: 18,
+                    height: 18,
+                  ),
+                  onTap: () {
+                    _showTagBottomSheetDialog(context, item: item);
+                  },
+                ),
               ],
             );
           },
           bottomWidget: BlueAddTextButtonInfoWidget(
             text: context.strings.addNewTag,
-            onPressed: () {},
+            onPressed: () => _showTagBottomSheetDialog(context),
           ),
-          customButton: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 1),
-            child: DottedBorder(
-              options: RoundedRectDottedBorderOptions(
-                radius: Radius.circular(26),
-                strokeWidth: 1.5,
-                color: borderColor ?? Theme.of(context).primaryColor,
-                dashPattern: [3, 3],
-                padding: EdgeInsets.symmetric(vertical: 4, horizontal: 6),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SizedBox(width: 8),
-                  Text(
-                    context.strings.addTag,
-                    style: context.textStyles.textStyle14.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color:
-                          foregroundColor ?? Theme.of(context).primaryColorDark,
-                    ),
-                  ),
-                  SizedBox(width: 8),
-                  Icon(
-                    Icons.add_circle,
-                    size: 20,
-                    color:
-                        foregroundColor ?? Theme.of(context).primaryColorDark,
-                  ),
-                ],
-              ),
-            ),
+          customButton: _AddTagButton(
+            borderColor: borderColor,
+            foregroundColor: foregroundColor,
           ),
         );
       },
+    );
+  }
+
+  Future<void> _showTagBottomSheetDialog(
+    BuildContext context, {
+    DropDown? item,
+  }) async {
+    await showBottomSheetDialog<DropDown>(
+      context,
+      fixedHeight: 250,
+      child: _TagCreateWidget(item: item),
+    );
+  }
+}
+
+class _AddTagButton extends StatelessWidget {
+  const _AddTagButton({this.borderColor, this.foregroundColor});
+
+  final Color? borderColor;
+  final Color? foregroundColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 1),
+      child: DottedBorder(
+        options: RoundedRectDottedBorderOptions(
+          radius: Radius.circular(26),
+          strokeWidth: 1.5,
+          color: borderColor ?? Theme.of(context).primaryColor,
+          dashPattern: [3, 3],
+          padding: EdgeInsets.symmetric(vertical: 4, horizontal: 6),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(width: 8),
+            Text(
+              context.strings.addTag,
+              style: context.textStyles.textStyle14.copyWith(
+                fontWeight: FontWeight.w600,
+                color: foregroundColor ?? Theme.of(context).primaryColorDark,
+              ),
+            ),
+            SizedBox(width: 8),
+            Icon(
+              Icons.add_circle,
+              size: 20,
+              color: foregroundColor ?? Theme.of(context).primaryColorDark,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TagCreateWidget extends StatefulWidget {
+  const _TagCreateWidget({this.item});
+
+  final DropDown? item;
+
+  @override
+  State<_TagCreateWidget> createState() => _TagCreateWidgetState();
+}
+
+class _TagCreateWidgetState extends State<_TagCreateWidget> {
+  final formKey = GlobalKey<FormState>();
+
+  final name = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    name.text = widget.item?.name ?? '';
+  }
+
+  @override
+  void dispose() {
+    name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<TagCubit>();
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+      child: Form(
+        key: formKey,
+        child: ValueListenableBuilder(
+          valueListenable: cubit.isLoading,
+          builder: (context, snapshot, _) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.item != null
+                      ? context.strings.editTag
+                      : context.strings.addNewTag,
+                  style: context.textStyles.textStyle22.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                SizedBox(height: 16),
+                InputTextWidget(
+                  controller: name,
+                  hintText: context.strings.enterTagName,
+                  enabled: !snapshot,
+                  textInputAction: TextInputAction.done,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) => context.validator.validateEmptyField(
+                    value,
+                    context.strings.erTagNameEmpty,
+                  ),
+                ),
+                Spacer(),
+                ButtonWidget(
+                  text: context.strings.save,
+                  autoResize: false,
+                  state: snapshot ? ButtonState.loading : ButtonState.enable,
+                  onPressed: () {
+                    if (formKey.currentState?.validate() ?? false) {
+                      if (widget.item == null) {
+                        cubit.onCreateTag(context, name: name.text);
+                      } else {
+                        cubit.onUpdateTag(
+                          context,
+                          id: widget.item?.id ?? '',
+                          name: name.text,
+                        );
+                      }
+                    }
+                  },
+                ),
+                SizedBox(height: 10),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }

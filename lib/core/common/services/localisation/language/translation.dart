@@ -275,8 +275,6 @@ abstract interface class Translation {
 
   String get addAttachment;
 
-  String get update;
-
   String get summer;
 
   String get winter;
@@ -335,23 +333,23 @@ abstract interface class Translation {
 
   String get addNewAccommodation;
 
-  String get updateAccommodation;
+  String get editAccommodation;
 
   String get addNewRelationship;
 
-  String get updateRelationship;
+  String get editRelationship;
 
   String get addNewTable;
 
-  String get updateTable;
+  String get editTable;
 
   String get addNewMenu;
 
-  String get updateMenu;
+  String get editMenu;
 
   String get addNewEvent;
 
-  String get updateEvent;
+  String get editEvent;
 
   String get sortAndFilter;
 
@@ -428,4 +426,10 @@ abstract interface class Translation {
   String get delete;
 
   String get addNewTag;
+
+  String get editTag;
+
+  String get enterTagName;
+
+  String get erTagNameEmpty;
 }

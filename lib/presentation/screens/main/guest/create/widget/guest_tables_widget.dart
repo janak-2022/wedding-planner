@@ -128,7 +128,7 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
               children: [
                 Text(
                   widget.item != null
-                      ? context.strings.updateTable
+                      ? context.strings.editTable
                       : context.strings.addNewTable,
                   style: context.textStyles.textStyle22.copyWith(
                     fontWeight: FontWeight.w700,
@@ -162,9 +162,7 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
                 ),
                 Spacer(),
                 ButtonWidget(
-                  text: widget.item != null
-                      ? context.strings.update
-                      : context.strings.save,
+                  text: context.strings.save,
                   autoResize: false,
                   state: snapshot ? ButtonState.loading : ButtonState.enable,
                   onPressed: () {

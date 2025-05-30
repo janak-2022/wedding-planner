@@ -114,7 +114,7 @@ class _MenuCreateWidgetState extends State<_MenuCreateWidget> {
               children: [
                 Text(
                   widget.item != null
-                      ? context.strings.updateMenu
+                      ? context.strings.editMenu
                       : context.strings.addNewMenu,
                   style: context.textStyles.textStyle22.copyWith(
                     fontWeight: FontWeight.w700,
@@ -135,9 +135,7 @@ class _MenuCreateWidgetState extends State<_MenuCreateWidget> {
                 ),
                 Spacer(),
                 ButtonWidget(
-                  text: widget.item != null
-                      ? context.strings.update
-                      : context.strings.save,
+                  text: context.strings.save,
                   autoResize: false,
                   state: snapshot ? ButtonState.loading : ButtonState.enable,
                   onPressed: () {
