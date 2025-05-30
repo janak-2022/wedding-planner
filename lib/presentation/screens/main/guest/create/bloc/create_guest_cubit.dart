@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -8,11 +9,10 @@ part 'create_guest_cubit.freezed.dart';
 part 'create_guest_state.dart';
 
 class CreateGuestCubit extends Cubit<CreateGuestState> {
-  CreateGuestCubit(this._createTableUC, this._updateTableUC)
+  CreateGuestCubit(this._createGuestUC)
     : super(const CreateGuestState.initial());
 
-  final CreateTableUC _createTableUC;
-  final UpdateTableUC _updateTableUC;
+  final CreateGuestUC _createGuestUC;
 
   final formKey = GlobalKey<FormState>();
 
@@ -33,19 +33,88 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   final notes = TextEditingController();
   final accommodation = ValueNotifier<DropDown?>(null);
   final giftDetails = ValueNotifier(false);
+  final giftDescription = TextEditingController();
+  final giftValue = TextEditingController();
   final fields = ValueNotifier<List<DynamicField>>([]);
   final fieldControllers = List<TextEditingController>.empty(growable: true);
 
-  Future<void> onCreateCompanion(BuildContext context) async {
-    final result = await CreateCompanionRoutes().push<Companion>(context);
-    if (result != null) {
-      companions.value = [...companions.value, result];
+  List<Companion> _getGuestCompanions() {
+    return this.companions.value.map((e) {
+      return Companion(
+        firstName: e.firstName,
+        lastName: e.lastName,
+        status: e.status,
+        age: e.age,
+        gender: e.gender,
+        ageGroup: e.ageGroup,
+        table: e.table,
+        menu: e.menu,
+        event: e.event,
+        tag: e.tag,
+      );
+    }).toList();
+  }
+
+  List<DynamicField>? _getDynamicFields() {
+    final fields = this.fields.value
+        .whereIndexed((index, item) {
+          return fieldControllers[index].text.trim().isNotEmpty;
+        })
+        .mapIndexed((index, item) {
+          return item.copyWith(value: fieldControllers[index].text.trim());
+        })
+        .toList();
+
+    return fields.isNotEmpty ? fields : null;
+  }
+
+  Gift? _getGift() {
+    if (giftDescription.text.trim().isEmpty || giftValue.text.trim().isEmpty) {
+      return null;
     }
+    return Gift(
+      description: giftDescription.text.trim(),
+      value: giftValue.text.trim(),
+    );
+  }
+
+  Guest _getGuest() {
+    return Guest(
+      mainGuest: Companion(
+        firstName: firstname.text.trim(),
+        lastName: lastname.text.trim(),
+        status: status.value,
+        age: int.tryParse(age.text.trim()),
+        gender: gender.value,
+        ageGroup: ageGroup.value,
+        table: table.value,
+        menu: menu.value,
+        event: event.value,
+        tag: null,
+      ),
+      companions: _getGuestCompanions(),
+      relationship: relation.value?.id,
+      address: address.text.trim(),
+      notes: notes.text.trim(),
+      accommodation: accommodation.value?.id,
+      dynamicField: _getDynamicFields(),
+      gift: _getGift(),
+    );
   }
 
   Future<void> onCreateGuest(BuildContext context) async {
     if (formKey.currentState?.validate() ?? false) {
-      'Create Guest'.showToast();
+      emit(CreateGuestState.loading());
+      (await _createGuestUC(_getGuest())).fold(
+        (error) {
+          logger.fine(error);
+          emit(CreateGuestState.failed());
+        },
+        (response) {
+          logger.fine(response);
+          emit(CreateGuestState.success());
+        },
+      );
     }
   }
 

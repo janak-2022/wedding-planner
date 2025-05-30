@@ -6,4 +6,11 @@ extension ListExtensions<T> on List<T> {
     }
     return this;
   }
+
+  List<T> updateAt(int index, T newItem) {
+    if (index != -1) {
+      this[index] = newItem;
+    }
+    return this;
+  }
 }

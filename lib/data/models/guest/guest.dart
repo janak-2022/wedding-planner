@@ -13,6 +13,15 @@ int? _zeroToNull(int? value) {
   return value != null && value > 0 ? value : null;
 }
 
+String? _toString(DropDown? value) => value?.id;
+
+List<String>? _toStringList(List<DropDown>? values) {
+  if (values != null && values.isNotEmpty) {
+    return values.map((e) => e.id).toList();
+  }
+  return null;
+}
+
 @freezed
 abstract class Guest with _$Guest {
   const Guest._();
@@ -43,11 +52,10 @@ abstract class Companion with _$Companion {
     Gender? gender,
     AgeGroup? ageGroup,
     @JsonKey(toJson: _zeroToNull) int? age,
-
-    @JsonKey(toJson: _emptyToNull) String? table,
-    @JsonKey(toJson: _emptyToNull) String? menu,
-    @JsonKey(toJson: _emptyToNull) String? tag,
-    @JsonKey(toJson: _emptyToNull) String? event,
+    @JsonKey(toJson: _toString) DropDown? table,
+    @JsonKey(toJson: _toString) DropDown? menu,
+    @JsonKey(toJson: _toString) DropDown? event,
+    @JsonKey(toJson: _toStringList) List<DropDown>? tag,
   }) = _Companion;
 
   factory Companion.fromJson(Map<String, dynamic> json) =>

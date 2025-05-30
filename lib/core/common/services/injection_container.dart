@@ -69,6 +69,9 @@ void _diDataSources() {
     )
     ..registerLazySingleton<TagDataSource>(
       () => TagDataSourceImpl(sl(), sl(), sl()),
+    )
+    ..registerLazySingleton<GuestDataSource>(
+      () => GuestDataSourceImpl(sl(), sl(), sl()),
     );
 }
 
@@ -93,7 +96,8 @@ void _diRepositories() {
       () => RelationshipRepositoryImpl(sl()),
     )
     ..registerLazySingleton<TableRepository>(() => TableRepositoryImpl(sl()))
-    ..registerLazySingleton<TagRepository>(() => TagRepositoryImpl(sl()));
+    ..registerLazySingleton<TagRepository>(() => TagRepositoryImpl(sl()))
+    ..registerLazySingleton<GuestRepository>(() => GuestRepositoryImpl(sl()));
 }
 
 void _diUseCases() {
@@ -129,7 +133,8 @@ void _diUseCases() {
     ..registerLazySingleton(() => UpdateAccommodationUC(sl()))
     ..registerLazySingleton(() => GetTagsUC(sl()))
     ..registerLazySingleton(() => CreateTagUC(sl()))
-    ..registerLazySingleton(() => UpdateTagUC(sl()));
+    ..registerLazySingleton(() => UpdateTagUC(sl()))
+    ..registerLazySingleton(() => CreateGuestUC(sl()));
 }
 
 void _diPresentations() {
@@ -146,7 +151,7 @@ void _diPresentations() {
     ..registerFactory(() => GuestsCubit())
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => SupplierCubit())
-    ..registerFactory(() => CreateGuestCubit(sl(), sl()))
+    ..registerFactory(() => CreateGuestCubit(sl()))
     ..registerLazySingleton(() => TableCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => MenuCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => EventCubit(sl(), sl(), sl()))

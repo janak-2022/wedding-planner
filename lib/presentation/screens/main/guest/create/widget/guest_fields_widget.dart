@@ -21,7 +21,7 @@ class GuestExtraFieldsWidget extends StatelessWidget {
                     itemCount: snapshot.length,
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
-                    separatorBuilder: (_, __) => SizedBox(height: 16),
+                    separatorBuilder: (_, __) => SizedBox(height: 10),
                     padding: EdgeInsets.only(bottom: 16),
                     itemBuilder: (context, index) {
                       return InputTextWidget(

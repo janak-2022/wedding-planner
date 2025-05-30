@@ -1,7 +1,9 @@
 export 'guest_accommodations_widget.dart';
 export 'guest_age_gender_widget.dart';
 export 'guest_companion_widget.dart';
+export 'guest_companions_list_widget.dart';
 export 'guest_events_widget.dart';
+export 'guest_fields_widget.dart';
 export 'guest_gift_widget.dart';
 export 'guest_menus_widget.dart';
 export 'guest_relationships_widget.dart';

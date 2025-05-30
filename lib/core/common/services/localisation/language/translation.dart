@@ -422,4 +422,8 @@ abstract interface class Translation {
   String get erFirsNameEmpty;
 
   String get erLastNameEmpty;
+
+  String get guest;
+
+  String get delete;
 }

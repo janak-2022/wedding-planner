@@ -10,6 +10,8 @@ class AppColors {
   static const cTextLight = Color(0xFF8A8A8E);
   static const cTextBlue = Color(0xFF5778A8);
 
+  static const cRed = Color(0xFFFA6F67);
+
   static const cDivider = Color(0xFFE7EAEB);
   static const cInputIcon = Color(0xFF8A8A8E);
   static const cToggleBackground = Color(0xFFFAFAFA);

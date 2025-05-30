@@ -13,12 +13,12 @@ class CreateCompanionScreen extends StatelessWidget {
         firstName: cubit.firstname.text.trim(),
         lastName: cubit.lastname.text.trim(),
         status: cubit.status.value,
-        age: int.tryParse(cubit.age.text.trim()) ?? 0,
+        age: int.tryParse(cubit.age.text.trim()),
         gender: cubit.gender.value,
         ageGroup: cubit.ageGroup.value,
-        table: cubit.table.value?.id,
-        menu: cubit.menu.value?.id,
-        event: cubit.event.value?.id,
+        table: cubit.table.value,
+        menu: cubit.menu.value,
+        event: cubit.event.value,
       );
 
       context.pop(item);
@@ -42,23 +42,17 @@ class CreateCompanionScreen extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
         child: Form(
           key: cubit.formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              GuestCompanionWidget(
-                firstname: cubit.firstname,
-                lastname: cubit.lastname,
-                status: cubit.status,
-                details: cubit.details..value = true,
-                age: cubit.age,
-                gender: cubit.gender,
-                ageGroup: cubit.ageGroup,
-                table: cubit.table,
-                menu: cubit.menu,
-                event: cubit.event,
-              ),
-              SizedBox(height: 16),
-            ],
+          child: GuestCompanionWidget(
+            firstname: cubit.firstname,
+            lastname: cubit.lastname,
+            status: cubit.status,
+            details: cubit.details..value = true,
+            age: cubit.age,
+            gender: cubit.gender,
+            ageGroup: cubit.ageGroup,
+            table: cubit.table,
+            menu: cubit.menu,
+            event: cubit.event,
           ),
         ),
       ),

@@ -1,0 +1,20 @@
+import 'package:dartz/dartz.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+class GuestRepositoryImpl implements GuestRepository {
+  final GuestDataSource _dataSource;
+
+  GuestRepositoryImpl(this._dataSource);
+
+  @override
+  ResultFuture<GenericResponse<Guest>> createTable(Guest params) async {
+    try {
+      final result = await _dataSource.createGuest(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+}

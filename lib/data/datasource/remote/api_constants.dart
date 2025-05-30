@@ -56,3 +56,6 @@ const epAccommodationUpdate = '$_prefixWeddingGuest/accommodation/{${pkId}}';
 const epTag = '$_prefixWeddingGuest/tag';
 const epTagCreate = '$_prefixWeddingGuest/tag/create';
 const epTagUpdate = '$_prefixWeddingGuest/tag/{${pkId}}';
+
+// Guest API
+const epGuestCreate = '$_prefixWeddingGuest/create';

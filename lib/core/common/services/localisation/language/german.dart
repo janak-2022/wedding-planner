@@ -659,4 +659,10 @@ class German implements Translation {
 
   @override
   String get erLastNameEmpty => 'Please enter last name.';
+
+  @override
+  String get guest => 'Guest';
+
+  @override
+  String get delete => 'Delete';
 }

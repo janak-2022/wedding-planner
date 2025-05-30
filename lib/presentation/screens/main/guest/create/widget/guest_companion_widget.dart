@@ -14,6 +14,7 @@ class GuestCompanionWidget extends StatelessWidget {
     required this.table,
     required this.menu,
     required this.event,
+    this.expandable = true,
   });
 
   final TextEditingController firstname;
@@ -26,6 +27,7 @@ class GuestCompanionWidget extends StatelessWidget {
   final ValueNotifier<DropDown?> table;
   final ValueNotifier<DropDown?> menu;
   final ValueNotifier<DropDown?> event;
+  final bool expandable;
 
   @override
   Widget build(BuildContext context) {
@@ -33,9 +35,9 @@ class GuestCompanionWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _GuestNameWidget(firstname: firstname, lastname: lastname),
-        SizedBox(height: 16),
+        SizedBox(height: 10),
         _GuestInvitationTabsWidget(status: status),
-        SizedBox(height: 16),
+        SizedBox(height: 10),
         _GuestDetailsWidget(
           details: details,
           age: age,
@@ -44,6 +46,7 @@ class GuestCompanionWidget extends StatelessWidget {
           table: table,
           menu: menu,
           event: event,
+          expandable: expandable,
         ),
       ],
     );
@@ -135,8 +138,10 @@ class _GuestDetailsWidget extends StatelessWidget {
     required this.table,
     required this.menu,
     required this.event,
+    this.expandable = true,
   });
 
+  final bool expandable;
   final ValueNotifier<bool> details;
   final TextEditingController age;
   final ValueNotifier<Gender?> gender;
@@ -147,57 +152,84 @@ class _GuestDetailsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder(
-      valueListenable: details,
-      builder: (context, snapshot, _) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TextButton(
-              onPressed: () => details.value = !snapshot,
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.cTextBlue,
-                textStyle: context.textStyles.textStyle16.copyWith(
-                  color: AppColors.cTextBlue,
-                  fontWeight: FontWeight.w700,
-                ),
-                iconSize: 26,
-                padding: EdgeInsets.symmetric(vertical: 5),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
+    return expandable
+        ? ValueListenableBuilder(
+            valueListenable: details,
+            builder: (context, snapshot, _) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(snapshot ? context.strings.less : context.strings.more),
-                  Spacer(),
-                  Icon(
-                    snapshot ? Icons.expand_less : Icons.expand_more,
-                    size: 26,
-                  ),
-                ],
-              ),
-            ),
-            ...snapshot
-                ? [
-                    GuestAgeGenderWidget(age: age, gender: gender),
-                    SizedBox(height: 16),
-                    _GuestTypeWidget(ageGroup: ageGroup),
-                    SizedBox(height: 16),
-                    GuestTablesWidget(table: table),
-                    SizedBox(height: 16),
-                    GuestMenusWidget(menu: menu),
-                    SizedBox(height: 16),
-                    GuestEventWidget(event: event),
-                    SizedBox(height: 16),
-                    TagsWidget(
-                      borderColor: AppColors.bluePrimary,
+                  TextButton(
+                    onPressed: () =>
+                        expandable ? details.value = !snapshot : null,
+                    style: TextButton.styleFrom(
                       foregroundColor: AppColors.cTextBlue,
+                      textStyle: context.textStyles.textStyle16.copyWith(
+                        color: AppColors.cTextBlue,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      iconSize: 26,
+                      padding: EdgeInsets.symmetric(vertical: 5),
                     ),
-                  ]
-                : [],
-          ],
-        );
-      },
-    );
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          snapshot
+                              ? context.strings.less
+                              : context.strings.more,
+                        ),
+                        Spacer(),
+                        Icon(
+                          snapshot ? Icons.expand_less : Icons.expand_more,
+                          size: 26,
+                        ),
+                      ],
+                    ),
+                  ),
+                  ...snapshot
+                      ? [
+                          GuestAgeGenderWidget(age: age, gender: gender),
+                          SizedBox(height: 10),
+                          _GuestTypeWidget(ageGroup: ageGroup),
+                          SizedBox(height: 10),
+                          GuestTablesWidget(table: table),
+                          SizedBox(height: 10),
+                          GuestMenusWidget(menu: menu),
+                          SizedBox(height: 10),
+                          GuestEventWidget(event: event),
+                          SizedBox(height: 10),
+                          TagsWidget(
+                            borderColor: AppColors.bluePrimary,
+                            foregroundColor: AppColors.cTextBlue,
+                          ),
+                          SizedBox(height: 10),
+                        ]
+                      : [],
+                ],
+              );
+            },
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              GuestAgeGenderWidget(age: age, gender: gender),
+              SizedBox(height: 10),
+              _GuestTypeWidget(ageGroup: ageGroup),
+              SizedBox(height: 10),
+              GuestTablesWidget(table: table),
+              SizedBox(height: 10),
+              GuestMenusWidget(menu: menu),
+              SizedBox(height: 10),
+              GuestEventWidget(event: event),
+              SizedBox(height: 10),
+              TagsWidget(
+                borderColor: AppColors.bluePrimary,
+                foregroundColor: AppColors.cTextBlue,
+              ),
+              SizedBox(height: 10),
+            ],
+          );
   }
 }
 

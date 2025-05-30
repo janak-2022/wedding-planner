@@ -46,7 +46,7 @@ class GuestGiftWidget extends StatelessWidget {
                       children: [
                         Expanded(
                           child: InputTextWidget(
-                            controller: TextEditingController(),
+                            controller: cubit.giftDescription,
                             hintText: context.strings.description,
                             prefixIcon: Icon(Icons.card_giftcard_outlined),
                           ),
@@ -54,7 +54,7 @@ class GuestGiftWidget extends StatelessWidget {
                         SizedBox(width: 10),
                         Expanded(
                           child: InputTextWidget(
-                            controller: TextEditingController(),
+                            controller: cubit.giftValue,
                             hintText: context.strings.value,
                             prefixIcon: Icon(Icons.euro),
                           ),

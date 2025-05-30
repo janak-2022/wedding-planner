@@ -157,4 +157,10 @@ abstract class RetrofitService {
     @Path(pkId) String id,
     @Body() DropDownParams params,
   );
+
+  @POST(epGuestCreate)
+  Future<HttpResponse<GenericResponse<Guest>>> createGuest(
+    @Path(pkWId) String wId,
+    @Body() Guest params,
+  );
 }

@@ -1,4 +1,15 @@
-enum Status { toInvite, invited, declined, accepted }
+import 'package:json_annotation/json_annotation.dart';
+
+enum Status {
+  @JsonValue('to invite')
+  toInvite,
+  @JsonValue('invited')
+  invited,
+  @JsonValue('declined')
+  declined,
+  @JsonValue('accepted')
+  accepted,
+}
 
 extension StatusX on Status {
   T when<T>({

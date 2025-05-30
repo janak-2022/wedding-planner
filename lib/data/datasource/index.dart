@@ -1,6 +1,7 @@
 export 'accommodation_data_source.dart';
 export 'auth_data_source.dart';
 export 'event_data_source.dart';
+export 'guest_data_source.dart';
 export 'local/index.dart';
 export 'menu_data_source.dart';
 export 'password_data_source.dart';

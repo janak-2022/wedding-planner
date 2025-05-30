@@ -7,8 +7,10 @@ class GuestAgeGenderWidget extends StatelessWidget {
     super.key,
     required this.age,
     required this.gender,
+    this.enabled = true,
   });
 
+  final bool enabled;
   final TextEditingController age;
   final ValueNotifier<Gender?> gender;
 
@@ -23,20 +25,24 @@ class GuestAgeGenderWidget extends StatelessWidget {
             hintText: context.strings.age,
             keyboardType: TextInputType.number,
             textInputAction: TextInputAction.next,
+            enabled: enabled,
             autoValidateMode: AutovalidateMode.onUserInteraction,
             prefixIcon: SvgPicture.asset(AppIcons.icPersonMale),
           ),
         ),
         SizedBox(width: 10),
-        Expanded(child: _GenderSelector(gender: gender)),
+        Expanded(
+          child: _GenderSelector(gender: gender, enabled: enabled),
+        ),
       ],
     );
   }
 }
 
 class _GenderSelector extends StatelessWidget {
-  const _GenderSelector({required this.gender});
+  const _GenderSelector({required this.gender, this.enabled = true});
 
+  final bool enabled;
   final ValueNotifier<Gender?> gender;
 
   @override
@@ -56,21 +62,21 @@ class _GenderSelector extends StatelessWidget {
               Expanded(
                 child: _GuestMaleWidget(
                   checked: snapshot == Gender.male,
-                  onTap: (value) => gender.value = value,
+                  onTap: (value) => enabled ? gender.value = value : null,
                 ),
               ),
               SizedBox(width: 1),
               Expanded(
                 child: _GuestFemaleWidget(
                   checked: snapshot == Gender.female,
-                  onTap: (value) => gender.value = value,
+                  onTap: (value) => enabled ? gender.value = value : null,
                 ),
               ),
               SizedBox(width: 1),
               Expanded(
                 child: _GuestOtherWidget(
                   checked: snapshot == Gender.trans,
-                  onTap: (value) => gender.value = value,
+                  onTap: (value) => enabled ? gender.value = value : null,
                 ),
               ),
             ],
