@@ -16,7 +16,7 @@ class GuestRelationshipsWidget extends StatelessWidget {
         return ValueListenableBuilder(
           valueListenable: cubit.relation,
           builder: (context, snapshot, _) {
-            return CustomDropdownButton2<DropDown>(
+            return CustomFormDropdownButton2<DropDown>(
               hint: context.strings.relationship,
               value: snapshot,
               hintIcon: SvgPicture.asset(AppIcons.icUsers),

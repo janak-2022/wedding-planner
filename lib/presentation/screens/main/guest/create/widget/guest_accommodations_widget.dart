@@ -16,7 +16,7 @@ class GuestAccommodationsWidget extends StatelessWidget {
         return ValueListenableBuilder(
           valueListenable: cubit.accommodation,
           builder: (context, snapshot, _) {
-            return CustomDropdownButton2<DropDown>(
+            return CustomFormDropdownButton2<DropDown>(
               hint: context.strings.accommodation,
               hintIcon: SvgPicture.asset(AppIcons.icUsers),
               value: snapshot,

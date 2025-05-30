@@ -16,7 +16,7 @@ class GuestTablesWidget extends StatelessWidget {
         return ValueListenableBuilder(
           valueListenable: table,
           builder: (context, snapshot, _) {
-            return CustomDropdownButton2<DropDown>(
+            return CustomFormDropdownButton2<DropDown>(
               hint: context.strings.table,
               value: snapshot,
               hintIcon: SvgPicture.asset(AppIcons.icTable),

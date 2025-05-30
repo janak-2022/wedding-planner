@@ -111,7 +111,7 @@ class _PartnerTypeSelectionWidget extends StatelessWidget {
       RoleItem(context.strings.other, AppIcons.icPersonOther),
     ];
 
-    return CustomDropdownButton2<RoleItem>(
+    return CustomFormDropdownButton2<RoleItem>(
       value: value,
       dropdownItems: roles,
       hint: context.strings.select,

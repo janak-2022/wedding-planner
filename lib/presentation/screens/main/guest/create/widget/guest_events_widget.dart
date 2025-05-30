@@ -16,7 +16,7 @@ class GuestEventWidget extends StatelessWidget {
         return ValueListenableBuilder(
           valueListenable: event,
           builder: (context, snapshot, _) {
-            return CustomDropdownButton2<DropDown>(
+            return CustomFormDropdownButton2<DropDown>(
               hint: context.strings.additionalEvent,
               value: snapshot,
               hintIcon: SvgPicture.asset(AppIcons.icEvent),

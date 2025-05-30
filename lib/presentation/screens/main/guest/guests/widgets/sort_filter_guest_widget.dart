@@ -63,7 +63,7 @@ class _GuestSortByWidgetState extends State<_GuestSortByWidget> {
               ),
             ),
             SizedBox(height: 10),
-            CustomDropdownButton2<String>(
+            CustomFormDropdownButton2<String>(
               value: snapshot,
               dropdownItems: guests,
               hint: context.strings.newestGuestsAdded,

@@ -67,7 +67,7 @@ class _LanguageDropDownWidget extends StatelessWidget {
         ValueListenableBuilder(
           valueListenable: cubit.language,
           builder: (context, snapshot, _) {
-            return CustomDropdownButton2<Language>(
+            return CustomFormDropdownButton2<Language>(
               key: ValueKey(snapshot),
               value: snapshot,
               hint: context.strings.selectLanguage,
@@ -139,7 +139,7 @@ class _CurrencyDropDownWidget extends StatelessWidget {
         ValueListenableBuilder(
           valueListenable: cubit.currency,
           builder: (context, snapshot, _) {
-            return CustomDropdownButton2<Currency>(
+            return CustomFormDropdownButton2<Currency>(
               key: ValueKey(snapshot),
               value: snapshot,
               hint: context.strings.selectCurrency,
