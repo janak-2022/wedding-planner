@@ -83,6 +83,7 @@ class _GuestAddressWidget extends StatelessWidget {
       controller: cubit.address,
       hintText: context.strings.address,
       prefixIcon: Icon(Icons.location_on_outlined),
+      textInputAction: TextInputAction.next,
     );
   }
 }
@@ -98,6 +99,7 @@ class _GuestNotesWidget extends StatelessWidget {
       controller: cubit.notes,
       hintText: context.strings.notes,
       prefixIcon: SvgPicture.asset(AppIcons.icNote),
+      textInputAction: TextInputAction.next,
     );
   }
 }
