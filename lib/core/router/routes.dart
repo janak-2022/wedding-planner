@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -25,15 +26,16 @@ class Routes {
 
       final aCubit = sl<AuthCubit>();
       final pCubit = sl<ProfileCubit>();
-      final dCubit = sl<DropDownCubit>();
 
       final protectedRoutes = [
         '${RoutesNames.root}${RoutesNames.home}',
         '${RoutesNames.root}${RoutesNames.checklist}',
         '${RoutesNames.root}${RoutesNames.guests}',
+        '${RoutesNames.root}${RoutesNames.createGuest}',
         '${RoutesNames.root}${RoutesNames.budget}',
         '${RoutesNames.root}${RoutesNames.supplier}',
         '${RoutesNames.root}${RoutesNames.profile}',
+        '${RoutesNames.root}${RoutesNames.imageView}',
       ];
 
       return aCubit.state.maybeWhen(
@@ -65,12 +67,16 @@ class Routes {
           },
           loading: () => null,
           success: (data) {
-            logger.fine(data);
             if (_isInitialRoute(state.matchedLocation)) {
               if (!data.weddingCreated && data.weddings.isEmpty) {
                 return OnboardingQuestionsRoute().location;
               }
-              unawaited(dCubit.init());
+              unawaited(context.read<TableCubit>().init());
+              unawaited(context.read<MenuCubit>().init());
+              unawaited(context.read<EventCubit>().init());
+              unawaited(context.read<RelationshipCubit>().init());
+              unawaited(context.read<AccommodationCubit>().init());
+              unawaited(context.read<TagCubit>().init());
               return const HomeRoute().location;
             }
 

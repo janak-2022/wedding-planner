@@ -6,4 +6,6 @@ abstract interface class TableRepository {
   ResultFuture<List<DropDown>> getTables();
 
   ResultFuture<GenericResponse<DropDown>> createTable(DropDownParams params);
+
+  ResultFuture<GenericResponse<DropDown>> updateTable(DropDownParams params);
 }

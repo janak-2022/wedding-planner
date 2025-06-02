@@ -13,11 +13,17 @@ class AuthInterceptor extends Interceptor {
   ) async {
     if (options.uri.toString().contains(options.baseUrl)) {
       final token = await _preference.getToken();
+      final id = await (await _preference.getWedding())?.id ?? '';
+
       if (token.isNotEmpty) {
         options.headers['Authorization'] = 'Bearer $token';
       }
 
       options.contentType = Headers.jsonContentType;
+
+      if (options.path.contains(pkWId) && id.isNotEmpty) {
+        options.path = options.path.replaceAll(pkWId, id);
+      }
     }
 
     handler.next(options);

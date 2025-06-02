@@ -3,36 +3,39 @@ import 'package:flutter/material.dart';
 Future<T?> showBottomSheetDialog<T>(
   BuildContext context, {
   required Widget child,
-  bool isScrollControlled = true,
   bool isDismissible = true,
   bool isDraggable = true,
-  double initialChildSize = 0.7,
+  double fixedHeight = 400,
 }) async {
   return await showModalBottomSheet<T>(
     context: context,
-    isScrollControlled: isScrollControlled,
+    isScrollControlled: true,
     isDismissible: isDismissible,
-    shape: RoundedRectangleBorder(
+    backgroundColor: Colors.white,
+    shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.only(
-        topRight: Radius.circular(20),
         topLeft: Radius.circular(20),
+        topRight: Radius.circular(20),
       ),
     ),
-    backgroundColor: Colors.white,
-    builder: (BuildContext context) {
-      return isDraggable
-          ? Builder(
-              builder: (context) {
-                return DraggableScrollableSheet(
-                  initialChildSize: initialChildSize,
-                  minChildSize: 0.3,
-                  maxChildSize: 0.74,
-                  expand: false,
-                  builder: (context, _) => child,
-                );
-              },
-            )
-          : child;
+    builder: (context) {
+      final bottomInset = MediaQuery.of(context).viewInsets.bottom;
+
+      return Padding(
+        padding: EdgeInsets.only(bottom: bottomInset),
+        child: SizedBox(
+          height: fixedHeight,
+          child: isDraggable
+              ? DraggableScrollableSheet(
+                  initialChildSize: 1.0,
+                  minChildSize: 1.0,
+                  maxChildSize: 1.0,
+                  expand: true,
+                  builder: (context, controller) => child,
+                )
+              : child,
+        ),
+      );
     },
   );
 }

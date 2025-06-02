@@ -7,6 +7,9 @@ part 'router_builder.g.dart';
 
 const String pCode = 'code';
 const String pMobile = 'mobile';
+const String pImage = 'image';
+const String pFirstName = 'first-name';
+const String pLastName = 'last-name';
 
 class RoutesNames {
   static const String root = '/';
@@ -23,7 +26,8 @@ class RoutesNames {
   static const String home = 'home';
   static const String checklist = 'checklist';
   static const String guests = 'guests';
-  static const String addGuest = "addGuest";
+  static const String createGuest = "create-guest";
+  static const String imageView = 'image-view';
   static const String budget = 'budget';
   static const String supplier = 'supplier';
 }
@@ -172,12 +176,15 @@ class OnboardingQuestionsRoute extends GoRouteData {
   }
 }
 
-@TypedGoRoute<AddGuestRoutes>(
-  name: RoutesNames.addGuest,
-  path: '${RoutesNames.root}${RoutesNames.addGuest}',
+@TypedGoRoute<CreateGuestRoutes>(
+  name: RoutesNames.createGuest,
+  path: '${RoutesNames.root}${RoutesNames.createGuest}',
 )
-class AddGuestRoutes extends GoRouteData {
-  const AddGuestRoutes();
+class CreateGuestRoutes extends GoRouteData {
+  CreateGuestRoutes({this.firstName, this.lastName});
+
+  final String? firstName;
+  final String? lastName;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
@@ -185,6 +192,21 @@ class AddGuestRoutes extends GoRouteData {
       create: (context) => sl<CreateGuestCubit>(),
       child: sl<CreateGuestScreen>(),
     );
+  }
+}
+
+@TypedGoRoute<ImageViewRoutes>(
+  name: RoutesNames.imageView,
+  path: '${RoutesNames.root}${RoutesNames.imageView}/:${pImage}',
+)
+class ImageViewRoutes extends GoRouteData {
+  const ImageViewRoutes(this.image);
+
+  final String image;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return sl<ImageViewScreen>();
   }
 }
 

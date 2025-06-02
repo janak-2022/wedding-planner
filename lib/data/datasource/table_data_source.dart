@@ -6,29 +6,21 @@ abstract interface class TableDataSource {
   Future<List<DropDown>> getTables();
 
   Future<GenericResponse<DropDown>> createTable(DropDownParams params);
+
+  Future<GenericResponse<DropDown>> updateTable(DropDownParams params);
 }
 
 class TableDataSourceImpl implements TableDataSource {
-  TableDataSourceImpl(
-    this._networkInfo,
-    this._preference,
-    this._retrofitService,
-  );
+  TableDataSourceImpl(this._networkInfo, this._retrofitService);
 
   final NetworkInfo _networkInfo;
-  final PreferenceManager _preference;
   final RetrofitService _retrofitService;
 
   @override
   Future<List<DropDown>> getTables() async {
     try {
-      final weddingId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.getTables(
-          weddingId ?? '',
-          PaginationParams(pagination: false, sort: 1),
-        );
+        return _retrofitService.getTables(PaginationParams(pagination: false));
       });
 
       return response.data?.docs ?? [];
@@ -42,14 +34,33 @@ class TableDataSourceImpl implements TableDataSource {
   @override
   Future<GenericResponse<DropDown>> createTable(DropDownParams params) async {
     try {
-      final weddingId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.createTable(weddingId ?? '', params);
+        return _retrofitService.createTable(params);
       });
 
       final data = DropDown(
-        id: DateTime.now().microsecondsSinceEpoch.toString(),
+        id: response.data?.id ?? '',
+        name: params.name,
+        capacity: params.capacity ?? 0,
+      );
+
+      return response.copyWith(data: data);
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<DropDown>> updateTable(DropDownParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.updateTable(params.id ?? '', params);
+      });
+
+      final data = DropDown(
+        id: params.id ?? '',
         name: params.name,
         capacity: params.capacity ?? 0,
       );

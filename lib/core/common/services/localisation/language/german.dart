@@ -390,9 +390,6 @@ class German implements Translation {
   String get accommodation => "Accommodation";
 
   @override
-  String get add => 'Add';
-
-  @override
   String get addAttachment => 'Add Attachment';
 
   @override
@@ -417,7 +414,7 @@ class German implements Translation {
   String get description => 'Description';
 
   @override
-  String get firstName => 'FirstName';
+  String get firstName => 'First Name';
 
   @override
   String get gifts => 'Gifts';
@@ -529,16 +526,31 @@ class German implements Translation {
   String get addNewAccommodation => 'Add New Accommodation';
 
   @override
+  String get editAccommodation => 'Edit Accommodation';
+
+  @override
   String get addNewRelationship => 'Add New Relationship';
+
+  @override
+  String get editRelationship => 'Edit Relationship';
 
   @override
   String get addNewTable => 'Add New Table';
 
   @override
+  String get editTable => 'Edit Table';
+
+  @override
   String get addNewMenu => 'Add New Menu';
 
   @override
+  String get editMenu => 'Edit Menu';
+
+  @override
   String get addNewEvent => 'Add New Event';
+
+  @override
+  String get editEvent => 'Edit Event';
 
   @override
   String get sortAndFilter => "Sort & Filter";
@@ -577,16 +589,28 @@ class German implements Translation {
   String get reset => "Reset";
 
   @override
-  String get tableName => 'Table Name';
+  String get enterTableName => 'Enter Table Name';
 
   @override
-  String get tableCapacity => 'Table Capacity';
+  String get enterTableCapacity => 'Enter Table Capacity';
 
   @override
   String get addGuest => 'Add Guest';
 
   @override
-  String get erTableName => 'Enter Table Name';
+  String get erTableNameEmpty => 'Table name cannot be empty.';
+
+  @override
+  String get erTableCapacityEmpty => 'Table capacity cannot be empty.';
+
+  @override
+  String get enterMenu => 'Enter Menu';
+
+  @override
+  String get erMenuNameEmpty => 'Menu name cannot be empty.';
+
+  @override
+  String get enterEventName => 'Enter Event Name';
 
   @override
   String get erTableCapacity => 'Enter Table Capacity';
@@ -641,4 +665,80 @@ class German implements Translation {
   @override
   String get totalTasks => 'Total Tasks';
 
+  String get erEventNameEmpty => 'Event name cannot be empty.';
+
+  @override
+  String get enterRelationship => 'Enter Relationship';
+
+  @override
+  String get erRelationshipNameEmpty => 'Relationship cannot be empty.';
+
+  @override
+  String get enterRoomName => 'Enter Room Name';
+
+  @override
+  String get enterRoomCapacity => 'Enter Room Capacity';
+
+  @override
+  String get erRoomNameEmpty => 'Room name cannot be empty.';
+
+  @override
+  String get erRoomCapacityEmpty => 'Room capacity cannot be empty.';
+
+  @override
+  String get bookedVehicle => 'Booked Vehicle';
+
+  @override
+  String get newMenu => 'New Menu';
+
+  @override
+  String get enterFieldName => 'Enter Field Name';
+
+  @override
+  String get erFieldNameEmpty => 'Field name cannot be empty.';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get erFieldNameSelect => 'Please select field name.';
+
+  @override
+  String get erFirsNameEmpty => 'Please enter first name.';
+
+  @override
+  String get erLastNameEmpty => 'Please enter last name.';
+
+  @override
+  String get guest => 'Guest';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get addNewTag => 'Add New Tag';
+
+  @override
+  String get editTag => 'Edit Tag';
+
+  @override
+  String get enterTagName => 'Enter Tag Name';
+
+  @override
+  String get erTagNameEmpty => 'Tag name cannot be empty.';
+
+  @override
+  String get selectImage => 'Select Image';
+
+  @override
+  String get takePhoto => 'Take Photo';
+
+  @override
+  String get photoLibrary => 'Photo Library';
+
+  @override
+  String get attachment => 'Attachment';
+
+  @override
+  String get erInvitationStatusEmpty => 'Please select invitation status.';
 }

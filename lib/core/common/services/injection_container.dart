@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -31,8 +32,10 @@ void _diCore() {
     ..registerLazySingleton<LocaleCubit>(() => LocaleCubit(sl()));
 }
 
-void registerThemeCubit(ThemeCubit cubit) {
+ThemeCubit registerThemeCubit(BuildContext context) {
+  final cubit = ThemeCubit(context);
   sl.registerLazySingleton(() => cubit);
+  return cubit;
 }
 
 void _diDataSources() {
@@ -50,22 +53,23 @@ void _diDataSources() {
       () => WeddingDataSourceImpl(sl(), sl(), sl()),
     )
     ..registerLazySingleton<AccommodationDataSource>(
-      () => AccommodationDataSourceImpl(sl(), sl(), sl()),
+      () => AccommodationDataSourceImpl(sl(), sl()),
     )
     ..registerLazySingleton<EventDataSource>(
-      () => EventDataSourceImpl(sl(), sl(), sl()),
+      () => EventDataSourceImpl(sl(), sl()),
     )
     ..registerLazySingleton<MenuDataSource>(
-      () => MenuDataSourceImpl(sl(), sl(), sl()),
+      () => MenuDataSourceImpl(sl(), sl()),
     )
     ..registerLazySingleton<RelationshipDataSource>(
-      () => RelationshipDataSourceImpl(sl(), sl(), sl()),
+      () => RelationshipDataSourceImpl(sl(), sl()),
     )
     ..registerLazySingleton<TableDataSource>(
-      () => TableDataSourceImpl(sl(), sl(), sl()),
+      () => TableDataSourceImpl(sl(), sl()),
     )
-    ..registerLazySingleton<TagDataSource>(
-      () => TagDataSourceImpl(sl(), sl(), sl()),
+    ..registerLazySingleton<TagDataSource>(() => TagDataSourceImpl(sl(), sl()))
+    ..registerLazySingleton<GuestDataSource>(
+      () => GuestDataSourceImpl(sl(), sl()),
     );
 }
 
@@ -90,7 +94,8 @@ void _diRepositories() {
       () => RelationshipRepositoryImpl(sl()),
     )
     ..registerLazySingleton<TableRepository>(() => TableRepositoryImpl(sl()))
-    ..registerLazySingleton<TagRepository>(() => TagRepositoryImpl(sl()));
+    ..registerLazySingleton<TagRepository>(() => TagRepositoryImpl(sl()))
+    ..registerLazySingleton<GuestRepository>(() => GuestRepositoryImpl(sl()));
 }
 
 void _diUseCases() {
@@ -111,11 +116,23 @@ void _diUseCases() {
     ..registerLazySingleton(() => CreateWeddingUC(sl()))
     ..registerLazySingleton(() => GetTablesUC(sl()))
     ..registerLazySingleton(() => CreateTableUC(sl()))
-    ..registerLazySingleton(() => GetTagsUC(sl()))
-    ..registerLazySingleton(() => GetAccommodationsUC(sl()))
-    ..registerLazySingleton(() => GetEventsUC(sl()))
+    ..registerLazySingleton(() => UpdateTableUC(sl()))
     ..registerLazySingleton(() => GetMenusUC(sl()))
-    ..registerLazySingleton(() => GetRelationshipsUC(sl()));
+    ..registerLazySingleton(() => CreateMenuUC(sl()))
+    ..registerLazySingleton(() => UpdateMenuUC(sl()))
+    ..registerLazySingleton(() => GetEventsUC(sl()))
+    ..registerLazySingleton(() => CreateEventUC(sl()))
+    ..registerLazySingleton(() => UpdateEventUC(sl()))
+    ..registerLazySingleton(() => GetRelationshipsUC(sl()))
+    ..registerLazySingleton(() => CreateRelationshipUC(sl()))
+    ..registerLazySingleton(() => UpdateRelationshipUC(sl()))
+    ..registerLazySingleton(() => GetAccommodationsUC(sl()))
+    ..registerLazySingleton(() => CreateAccommodationUC(sl()))
+    ..registerLazySingleton(() => UpdateAccommodationUC(sl()))
+    ..registerLazySingleton(() => GetTagsUC(sl()))
+    ..registerLazySingleton(() => CreateTagUC(sl()))
+    ..registerLazySingleton(() => UpdateTagUC(sl()))
+    ..registerLazySingleton(() => CreateGuestUC(sl()));
 }
 
 void _diPresentations() {
@@ -132,9 +149,13 @@ void _diPresentations() {
     ..registerFactory(() => GuestsCubit())
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => SupplierCubit())
-    ..registerLazySingleton(
-      () => DropDownCubit(sl(), sl(), sl(), sl(), sl(), sl()),
-    )
+    ..registerFactory(() => CreateGuestCubit(sl()))
+    ..registerLazySingleton(() => TableCubit(sl(), sl(), sl()))
+    ..registerLazySingleton(() => MenuCubit(sl(), sl(), sl()))
+    ..registerLazySingleton(() => EventCubit(sl(), sl(), sl()))
+    ..registerLazySingleton(() => RelationshipCubit(sl(), sl(), sl()))
+    ..registerLazySingleton(() => AccommodationCubit(sl(), sl(), sl()))
+    ..registerLazySingleton(() => TagCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
 
   sl
@@ -150,9 +171,9 @@ void _diPresentations() {
     ..registerLazySingleton(HomeScreen.new)
     ..registerLazySingleton(ChecklistScreen.new)
     ..registerLazySingleton(GuestsScreen.new)
-    ..registerLazySingleton(() => CreateGuestScreen())
-    ..registerLazySingleton(() => CreateGuestCubit(sl()))
+    ..registerLazySingleton(CreateGuestScreen.new)
     ..registerLazySingleton(BudgetScreen.new)
     ..registerLazySingleton(SupplierScreen.new)
-    ..registerLazySingleton(ProfileScreen.new);
+    ..registerLazySingleton(ProfileScreen.new)
+    ..registerLazySingleton(ImageViewScreen.new);
 }

@@ -24,6 +24,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
         () => IconButton(
           icon: Icon(Icons.arrow_back_ios_new_rounded),
           onPressed: onBack ?? context.pop,
+          style: IconButton.styleFrom(minimumSize: Size(40, 40)),
         ),
         () => null,
       ),
@@ -33,6 +34,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
           IconButton(
             onPressed: onFilterMenuTap,
             icon: SvgPicture.asset(AppIcons.icBottomMenu),
+            style: IconButton.styleFrom(minimumSize: Size(40, 40)),
           ),
       ],
     );

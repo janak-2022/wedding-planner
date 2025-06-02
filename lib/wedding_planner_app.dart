@@ -17,15 +17,19 @@ class WeddingPlannerApp extends StatelessWidget {
         ),
         BlocProvider(
           lazy: false,
-          create: (context) {
-            final themeCubit = ThemeCubit(context);
-            registerThemeCubit(themeCubit);
-            return themeCubit;
-          },
+          create: (context) => registerThemeCubit(context),
         ),
         BlocProvider(lazy: false, create: (context) => sl<AuthCubit>()..init()),
         BlocProvider(lazy: false, create: (context) => sl<ProfileCubit>()),
-        BlocProvider(lazy: false, create: (context) => sl<DropDownCubit>()),
+        BlocProvider(lazy: false, create: (context) => sl<TagCubit>()),
+        BlocProvider(lazy: false, create: (context) => sl<TableCubit>()),
+        BlocProvider(lazy: false, create: (context) => sl<MenuCubit>()),
+        BlocProvider(lazy: false, create: (context) => sl<EventCubit>()),
+        BlocProvider(lazy: false, create: (context) => sl<RelationshipCubit>()),
+        BlocProvider(
+          lazy: false,
+          create: (context) => sl<AccommodationCubit>(),
+        ),
       ],
       child: Builder(
         builder: (context) {

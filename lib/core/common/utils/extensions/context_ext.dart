@@ -24,4 +24,13 @@ extension BuildContextExt on BuildContext {
     final params = getPathParams();
     return params.containsKey(key) ? params[key] ?? '' : '';
   }
+
+  Map<String, String> getQueryParams() {
+    return GoRouter.of(this).state.uri.queryParameters;
+  }
+
+  String getQueryParam(String key) {
+    final params = getQueryParams();
+    return params.containsKey(key) ? params[key] ?? '' : '';
+  }
 }

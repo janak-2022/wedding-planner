@@ -1,6 +1,7 @@
 export 'accommodation_repository.dart';
 export 'auth_repository.dart';
 export 'event_repository.dart';
+export 'guest_repository.dart';
 export 'menu_repository.dart';
 export 'password_repository.dart';
 export 'profile_repository.dart';

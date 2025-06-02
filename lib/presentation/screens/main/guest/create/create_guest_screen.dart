@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -8,105 +10,64 @@ class CreateGuestScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<CreateGuestCubit>()..init(context);
+
     return ScaffoldWidget(
-      appBar: AppBarWidget(
-        title: context.strings.addGuest,
-        onFilterMenuTap: () {},
-      ),
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: 400),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _GuestNameWidget(),
-                  SizedBox(height: 16),
-                  GuestInvitationTabsWidget(),
-                  SizedBox(height: 10),
-                  GuestDetailsWidget(),
-                  SizedBox(height: 10),
-                  TagsWidget(
-                    borderColor: AppColors.bluePrimary,
-                    foregroundColor: AppColors.cTextBlue,
-                  ),
-                  SizedBox(height: 10),
-                  ButtonWidget.elevated(
-                    prefixIcon: Icon(
-                      Icons.add_circle_outline_rounded,
-                      size: 24,
-                    ),
-                    text: context.strings.addCompanion,
-                    onPressed: () {},
-                  ),
-                  SizedBox(height: 10),
-                  GuestRelationshipsWidget(),
-                  SizedBox(height: 10),
-                  _GuestAddressWidget(),
-                  SizedBox(height: 10),
-                  _GuestNotesWidget(),
-                  SizedBox(height: 10),
-                  GuestAccommodationsWidget(),
-                  SizedBox(height: 10),
-                  DashButtonWidget(
-                    autoResize: false,
-                    text: context.strings.addNewField,
-                    prefixIcon: Icon(
-                      Icons.add_circle_outline_rounded,
-                      size: 24,
-                    ),
-                    foregroundColor: AppColors.cTextBlue,
-                    onPressed: () {},
-                  ),
-                  SizedBox(height: 10),
-                  GuestGiftWidget(),
-                  SizedBox(height: 10),
-                  _AttachmentWidget(),
-                  SizedBox(height: 32),
-                  ButtonWidget.elevated(
-                    text: context.strings.add,
-                    onPressed: () {},
-                    autoResize: false,
-                  ),
-                  SizedBox(height: 10),
-                ],
+      appBar: AppBarWidget(title: context.strings.addGuest),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+        child: Form(
+          key: cubit.formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              GuestCompanionWidget(
+                firstname: cubit.firstname,
+                lastname: cubit.lastname,
+                status: cubit.status,
+                details: cubit.details,
+                age: cubit.age,
+                gender: cubit.gender,
+                ageGroup: cubit.ageGroup,
+                table: cubit.table,
+                menu: cubit.menu,
+                event: cubit.event,
+                tags: cubit.tags,
               ),
-            ),
+              SizedBox(height: 10),
+              GuestCompanionsListWidget(),
+              SizedBox(height: 10),
+              GuestRelationshipsWidget(),
+              SizedBox(height: 10),
+              _GuestAddressWidget(),
+              SizedBox(height: 10),
+              _GuestNotesWidget(),
+              SizedBox(height: 10),
+              GuestAccommodationsWidget(),
+              SizedBox(height: 10),
+              GuestExtraFieldsWidget(),
+              SizedBox(height: 10),
+              GuestGiftWidget(),
+              SizedBox(height: 10),
+              _AttachmentWidget(),
+              SizedBox(height: 32),
+              BlocBuilder<CreateGuestCubit, CreateGuestState>(
+                builder: (context, state) {
+                  return ButtonWidget.elevated(
+                    text: context.strings.save,
+                    autoResize: false,
+                    state: state.maybeWhen(
+                      loading: () => ButtonState.loading,
+                      orElse: () => ButtonState.enable,
+                    ),
+                    onPressed: () => cubit.onCreateGuest(context),
+                  );
+                },
+              ),
+            ],
           ),
         ),
       ),
-    );
-  }
-}
-
-class _GuestNameWidget extends StatelessWidget {
-  const _GuestNameWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
-
-    return Row(
-      children: [
-        Expanded(
-          child: InputTextWidget(
-            controller: cubit.firstname,
-            hintText: context.strings.firstName,
-            autoValidateMode: AutovalidateMode.onUserInteraction,
-          ),
-        ),
-        SizedBox(width: 10),
-        Expanded(
-          child: InputTextWidget(
-            controller: cubit.lastname,
-            hintText: context.strings.lastName,
-            autoValidateMode: AutovalidateMode.onUserInteraction,
-          ),
-        ),
-      ],
     );
   }
 }
@@ -122,6 +83,7 @@ class _GuestAddressWidget extends StatelessWidget {
       controller: cubit.address,
       hintText: context.strings.address,
       prefixIcon: Icon(Icons.location_on_outlined),
+      textInputAction: TextInputAction.next,
     );
   }
 }
@@ -137,6 +99,7 @@ class _GuestNotesWidget extends StatelessWidget {
       controller: cubit.notes,
       hintText: context.strings.notes,
       prefixIcon: SvgPicture.asset(AppIcons.icNote),
+      textInputAction: TextInputAction.next,
     );
   }
 }
@@ -146,14 +109,127 @@ class _AttachmentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextButton.icon(
-      onPressed: () {},
-      icon: Icon(Icons.add_circle_outline, size: 25),
-      label: Text(
-        context.strings.addAttachment,
-        style: context.textStyles.textStyle16.copyWith(
-          color: AppColors.cTextBlue,
+    final cubit = context.read<CreateGuestCubit>();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ValueListenableBuilder(
+          valueListenable: cubit.attachments,
+          builder: (context, snapshot, _) {
+            return snapshot.isNotEmpty
+                ? ListView.separated(
+                    itemCount: snapshot.length,
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    separatorBuilder: (_, __) => SizedBox(height: 10),
+                    padding: EdgeInsets.only(bottom: 16),
+                    itemBuilder: (context, index) {
+                      final item = snapshot[index];
+
+                      return _AttachmentItemWidget(
+                        key: ValueKey(item),
+                        index: index,
+                        filePath: item,
+                        onView: () => ImageViewRoutes(item).push<void>(context),
+                        onDelete: () {
+                          final items = [...snapshot]..removeAt(index);
+                          cubit.attachments.value = items;
+                        },
+                      );
+                    },
+                  )
+                : SizedBox.shrink();
+          },
         ),
+        TextButton.icon(
+          onPressed: () => cubit.onSelectImage(context),
+          icon: Icon(Icons.add_circle_outline, size: 25),
+          label: Text(
+            context.strings.addAttachment,
+            style: context.textStyles.textStyle16.copyWith(
+              color: AppColors.cTextBlue,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _AttachmentItemWidget extends StatelessWidget {
+  const _AttachmentItemWidget({
+    super.key,
+    required this.filePath,
+    required this.index,
+    required this.onView,
+    required this.onDelete,
+  });
+
+  final String filePath;
+  final int index;
+  final VoidCallback onView;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    return ContainerWidget(
+      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Image.file(
+              File(filePath),
+              width: 55,
+              height: 55,
+              fit: BoxFit.cover,
+            ),
+          ),
+          SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${context.strings.attachment} ${index + 1}',
+                  style: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w500,
+                    height: 1,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                SizedBox(height: 10),
+                Text(
+                  '200 MB',
+                  style: context.textStyles.textStyle12.copyWith(
+                    color: AppColors.cTextLight,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            icon: SvgPicture.asset(AppIcons.icPasswordVisible),
+            style: IconButton.styleFrom(
+              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 6),
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            onPressed: onView,
+          ),
+          IconButton(
+            icon: SvgPicture.asset(AppIcons.icDelete),
+            style: IconButton.styleFrom(
+              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            onPressed: onDelete,
+          ),
+        ],
       ),
     );
   }

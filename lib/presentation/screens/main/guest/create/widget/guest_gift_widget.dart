@@ -43,20 +43,23 @@ class GuestGiftWidget extends StatelessWidget {
             ...snapshot
                 ? [
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Expanded(
                           child: InputTextWidget(
-                            controller: TextEditingController(),
+                            controller: cubit.giftDescription,
                             hintText: context.strings.description,
                             prefixIcon: Icon(Icons.card_giftcard_outlined),
+                            textInputAction: TextInputAction.next,
                           ),
                         ),
                         SizedBox(width: 10),
                         Expanded(
                           child: InputTextWidget(
-                            controller: TextEditingController(),
+                            controller: cubit.giftValue,
                             hintText: context.strings.value,
                             prefixIcon: Icon(Icons.euro),
+                            textInputAction: TextInputAction.done,
                           ),
                         ),
                       ],

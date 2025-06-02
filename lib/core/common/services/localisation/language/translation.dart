@@ -275,8 +275,6 @@ abstract interface class Translation {
 
   String get addAttachment;
 
-  String get add;
-
   String get summer;
 
   String get winter;
@@ -335,13 +333,23 @@ abstract interface class Translation {
 
   String get addNewAccommodation;
 
+  String get editAccommodation;
+
   String get addNewRelationship;
+
+  String get editRelationship;
 
   String get addNewTable;
 
+  String get editTable;
+
   String get addNewMenu;
 
+  String get editMenu;
+
   String get addNewEvent;
+
+  String get editEvent;
 
   String get sortAndFilter;
 
@@ -367,13 +375,27 @@ abstract interface class Translation {
 
   String get reset;
 
-  String get tableName;
+  String get enterTableName;
 
-  String get tableCapacity;
+  String get enterTableCapacity;
 
   String get addGuest;
 
-  String get erTableName;
+  String get erTableNameEmpty;
+
+  String get erTableCapacityEmpty;
+
+  String get enterMenu;
+
+  String get erMenuNameEmpty;
+
+  String get enterEventName;
+
+  String get erEventNameEmpty;
+
+  String get enterRelationship;
+
+  String get erRelationshipNameEmpty;
 
   String get erTableCapacity;
 
@@ -406,4 +428,49 @@ abstract interface class Translation {
   String get todo;
 
   String get totalTasks;
+  String get enterRoomName;
+
+  String get enterRoomCapacity;
+
+  String get erRoomNameEmpty;
+
+  String get erRoomCapacityEmpty;
+
+  String get bookedVehicle;
+
+  String get newMenu;
+
+  String get enterFieldName;
+
+  String get erFieldNameEmpty;
+
+  String get save;
+
+  String get erFieldNameSelect;
+
+  String get erFirsNameEmpty;
+
+  String get erLastNameEmpty;
+
+  String get guest;
+
+  String get delete;
+
+  String get addNewTag;
+
+  String get editTag;
+
+  String get enterTagName;
+
+  String get erTagNameEmpty;
+
+  String get selectImage;
+
+  String get takePhoto;
+
+  String get photoLibrary;
+
+  String get attachment;
+
+  String get erInvitationStatusEmpty;
 }

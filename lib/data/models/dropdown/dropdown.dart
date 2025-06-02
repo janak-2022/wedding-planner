@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'dropdown.freezed.dart';
+
 part 'dropdown.g.dart';
 
 @freezed
@@ -23,7 +24,7 @@ abstract class DropDownParams with _$DropDownParams {
   const DropDownParams._();
 
   const factory DropDownParams({
-    @JsonKey(includeIfNull: false) String? id,
+    @JsonKey(includeToJson: false, includeFromJson: false) String? id,
     @Default('') String name,
     @JsonKey(includeIfNull: false) int? capacity,
   }) = _DropDownParams;

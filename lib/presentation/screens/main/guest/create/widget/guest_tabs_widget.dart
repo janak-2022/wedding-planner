@@ -7,40 +7,71 @@ class GuestTabsWidget extends StatelessWidget {
     this.selected,
     required this.tabs,
     this.onTabSelected,
+    this.validator,
   });
 
   final String? selected;
   final List<String> tabs;
+  final FormFieldValidator<String>? validator;
   final void Function(String, int)? onTabSelected;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 50,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.cDivider),
-      ),
-      child: Row(
-        children: List.generate(tabs.length * 2 - 1, (i) {
-          if (i.isOdd) {
-            return SizedBox(height: 28, child: VerticalDivider());
-          }
-          final index = i ~/ 2;
+    return FormField(
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      validator: validator,
+      builder: (field) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              height: 50,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: field.hasError
+                      ? Theme.of(context).colorScheme.error
+                      : AppColors.cDivider,
+                ),
+              ),
+              child: Row(
+                children: List.generate(tabs.length * 2 - 1, (i) {
+                  if (i.isOdd) {
+                    return SizedBox(height: 28, child: VerticalDivider());
+                  }
+                  final index = i ~/ 2;
 
-          return Expanded(
-            child: InkWell(
-              splashColor: Colors.transparent,
-              onTap: () => onTabSelected?.call(tabs[index], index),
-              child: _TabWidget(
-                title: tabs[index],
-                checked: selected == tabs[index],
+                  return Expanded(
+                    child: InkWell(
+                      splashColor: Colors.transparent,
+                      onTap: () {
+                        field.didChange(tabs[index]);
+                        onTabSelected?.call(tabs[index], index);
+                      },
+                      child: _TabWidget(
+                        title: tabs[index],
+                        checked: selected == tabs[index],
+                      ),
+                    ),
+                  );
+                }),
               ),
             ),
-          );
-        }),
-      ),
+            if (field.hasError)
+              Padding(
+                padding: const EdgeInsets.only(left: 14, top: 3),
+                child: Text(
+                  field.errorText!,
+                  style: context.textStyles.textStyle12.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

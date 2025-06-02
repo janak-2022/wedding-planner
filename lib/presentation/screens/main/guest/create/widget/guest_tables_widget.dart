@@ -4,24 +4,24 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestTablesWidget extends StatelessWidget {
-  const GuestTablesWidget();
+  const GuestTablesWidget({required this.table});
+
+  final ValueNotifier<DropDown?> table;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
-
     return ValueListenableBuilder(
-      valueListenable: context.read<DropDownCubit>().tables,
+      valueListenable: context.read<TableCubit>().items,
       builder: (context, items, _) {
         return ValueListenableBuilder(
-          valueListenable: cubit.table,
+          valueListenable: table,
           builder: (context, snapshot, _) {
-            return CustomDropdownButton2<DropDown>(
+            return CustomFormDropdownButton2<DropDown>(
               hint: context.strings.table,
               value: snapshot,
               hintIcon: SvgPicture.asset(AppIcons.icTable),
               dropdownItems: items,
-              onChanged: (value) => cubit.table.value = value,
+              onChanged: (value) => table.value = value,
               itemBuilder: (item, index) {
                 return Row(
                   children: [
@@ -38,7 +38,9 @@ class GuestTablesWidget extends StatelessWidget {
                         width: 18,
                         height: 18,
                       ),
-                      onTap: () {},
+                      onTap: () {
+                        _showTableBottomSheetDialog(context, item: item);
+                      },
                     ),
                   ],
                 );
@@ -69,22 +71,22 @@ class GuestTablesWidget extends StatelessWidget {
     );
   }
 
-  Future<void> _showTableBottomSheetDialog(BuildContext context) async {
-    final cubit = context.read<CreateGuestCubit>();
-
+  Future<void> _showTableBottomSheetDialog(
+    BuildContext context, {
+    DropDown? item,
+  }) async {
     await showBottomSheetDialog<DropDown>(
       context,
-      isScrollControlled: false,
-      initialChildSize: 0.5,
-      child: _TableCreateWidget(cubit),
+      fixedHeight: 320,
+      child: _TableCreateWidget(item: item),
     );
   }
 }
 
 class _TableCreateWidget extends StatefulWidget {
-  const _TableCreateWidget(this.cubit);
+  const _TableCreateWidget({this.item});
 
-  final CreateGuestCubit cubit;
+  final DropDown? item;
 
   @override
   State<_TableCreateWidget> createState() => _TableCreateWidgetState();
@@ -97,6 +99,13 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
   final capacity = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    name.text = widget.item?.name ?? '';
+    capacity.text = widget.item?.capacity.toString() ?? '';
+  }
+
+  @override
   void dispose() {
     name.dispose();
     capacity.dispose();
@@ -105,70 +114,77 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<TableCubit>();
+
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       child: Form(
         key: formKey,
         child: ValueListenableBuilder(
-          valueListenable: widget.cubit.isLoading,
+          valueListenable: cubit.isLoading,
           builder: (context, snapshot, _) {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  context.strings.addNewTable,
+                  widget.item != null
+                      ? context.strings.editTable
+                      : context.strings.addNewTable,
                   style: context.textStyles.textStyle22.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 SizedBox(height: 16),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: InputTextWidget(
-                        controller: name,
-                        hintText: context.strings.tableName,
-                        prefixIcon: SvgPicture.asset(AppIcons.icTable),
-                        enabled: !snapshot,
-                        validator: (value) =>
-                            context.validator.validateEmptyField(
-                              value,
-                              context.strings.erTableName,
-                            ),
-                      ),
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: InputTextWidget(
-                        controller: capacity,
-                        hintText: context.strings.tableCapacity,
-                        prefixIcon: SvgPicture.asset(AppIcons.icCapacity),
-                        enabled: !snapshot,
-                        validator: (value) =>
-                            context.validator.validateEmptyField(
-                              value,
-                              context.strings.erTableCapacity,
-                            ),
-                      ),
-                    ),
-                  ],
+                InputTextWidget(
+                  controller: name,
+                  hintText: context.strings.enterTableName,
+                  prefixIcon: SvgPicture.asset(AppIcons.icTable),
+                  enabled: !snapshot,
+                  textInputAction: TextInputAction.next,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) => context.validator.validateEmptyField(
+                    value,
+                    context.strings.erTableNameEmpty,
+                  ),
                 ),
-                SizedBox(height: 30),
+                SizedBox(height: 16),
+                InputTextWidget(
+                  controller: capacity,
+                  hintText: context.strings.enterTableCapacity,
+                  prefixIcon: SvgPicture.asset(AppIcons.icCapacity),
+                  enabled: !snapshot,
+                  textInputAction: TextInputAction.done,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) => context.validator.validateEmptyField(
+                    value,
+                    context.strings.erTableCapacityEmpty,
+                  ),
+                ),
+                Spacer(),
                 ButtonWidget(
-                  text: context.strings.add,
+                  text: context.strings.save,
                   autoResize: false,
                   state: snapshot ? ButtonState.loading : ButtonState.enable,
                   onPressed: () {
                     if (formKey.currentState?.validate() ?? false) {
-                      widget.cubit.createTable(
-                        context,
-                        name: name.text,
-                        capacity: capacity.text,
-                      );
+                      if (widget.item == null) {
+                        cubit.onCreateTable(
+                          context,
+                          name: name.text,
+                          capacity: capacity.text,
+                        );
+                      } else {
+                        cubit.onUpdateTable(
+                          context,
+                          id: widget.item?.id ?? '',
+                          name: name.text,
+                          capacity: capacity.text,
+                        );
+                      }
                     }
                   },
                 ),
+                SizedBox(height: 10),
               ],
             );
           },
