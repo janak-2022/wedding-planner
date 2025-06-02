@@ -678,10 +678,10 @@ class English implements Translation {
   String get selectImage => 'Select Image';
 
   @override
-  String get camera => 'Camera';
+  String get takePhoto => 'Take Photo';
 
   @override
-  String get gallery => 'Gallery';
+  String get photoLibrary => 'Photo Library';
 
   @override
   String get attachment => 'Attachment';

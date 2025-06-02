@@ -435,9 +435,9 @@ abstract interface class Translation {
 
   String get selectImage;
 
-  String get camera;
+  String get takePhoto;
 
-  String get gallery;
+  String get photoLibrary;
 
   String get attachment;
 }
