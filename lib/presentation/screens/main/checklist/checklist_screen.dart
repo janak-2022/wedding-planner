@@ -1,11 +1,68 @@
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class ChecklistScreen extends StatelessWidget {
+class ChecklistScreen extends StatefulWidget {
   const ChecklistScreen({super.key});
 
   @override
+  State<ChecklistScreen> createState() => _ChecklistScreenState();
+}
+
+class _ChecklistScreenState extends State<ChecklistScreen>
+    with SingleTickerProviderStateMixin {
+  TabController? tabController;
+
+  @override
+  void initState() {
+    super.initState();
+    tabController = TabController(length: 4, vsync: this);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return ScaffoldWidget(body: ConstructionWidget());
+    final tabs = [
+      context.strings.status,
+      context.strings.date,
+      context.strings.category,
+      context.strings.others,
+    ];
+
+    return ScaffoldWidget(
+      appBar: AppBarWidget(
+        title: context.strings.checklist,
+        onFilterMenuTap: () {},
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        child: const Icon(Icons.add),
+      ),
+      body: Column(
+        children: [
+          Container(
+            height: kToolbarHeight - 15,
+            decoration: BoxDecoration(color: AppColors.cTabBackground),
+            child: TabBar(
+              controller: tabController,
+              isScrollable: true,
+              physics: ClampingScrollPhysics(),
+              tabs: List.generate(tabs.length, (index) {
+                return Center(child: Tab(text: tabs[index]));
+              }),
+            ),
+          ),
+          Expanded(
+            child: TabBarView(
+              controller: tabController,
+              children: [
+                TabStatusCheckListWidget(),
+                TabDateWidget(),
+                TabCategoryWidget(),
+                TabOtherWidget(),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

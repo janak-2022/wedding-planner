@@ -590,4 +590,55 @@ class German implements Translation {
 
   @override
   String get erTableCapacity => 'Enter Table Capacity';
+
+  @override
+  String get noGuestDescription =>
+      'You don’t have any Guestss added.\nPlease chick + to add a new Guests.';
+
+  @override
+  String get noGuestTitle => 'There are no Guestss';
+
+  @override
+  String get noEventDescription =>
+      'You don’t have any task added.\nPlease click + to add a new task.';
+
+  @override
+  String get noEventTitle => 'There are no Task';
+
+  @override
+  String get noResults => 'No Results';
+
+  @override
+  String get noResultsDescription =>
+      'Sorry, there are no results for this search.\nPlease try another';
+
+  @override
+  String get noBudgetDescription =>
+      'If you have a budget in mind, click on "+" \nsign to add.';
+
+  @override
+  String get noBudgetTitle => 'No Budget Added';
+
+  @override
+  String get noSupplierDescription =>
+      'Do you want any Supplier added \njust click + to add a supplier.';
+
+  @override
+  String get noSupplierTitle => 'No supplier added';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get inProgress =>'In Progress';
+
+  @override
+  String get todo => 'To Do';
+
+  @override
+  String get totalTasks => 'Total Tasks';
+
 }

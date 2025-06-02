@@ -376,4 +376,34 @@ abstract interface class Translation {
   String get erTableName;
 
   String get erTableCapacity;
+
+  String get noGuestTitle;
+
+  String get noGuestDescription;
+
+  String get noEventTitle;
+
+  String get noEventDescription;
+
+  String get noResults;
+
+  String get noResultsDescription;
+
+  String get noBudgetTitle;
+
+  String get noBudgetDescription;
+
+  String get noSupplierTitle;
+
+  String get noSupplierDescription;
+
+  String get date;
+
+  String get category;
+
+  String get inProgress;
+
+  String get todo;
+
+  String get totalTasks;
 }

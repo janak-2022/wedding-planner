@@ -49,6 +49,14 @@ class AppIcons {
   static const icSearch = 'assets/icons/ic_search.svg';
   static const icExport = 'assets/icons/ic_export.svg';
   static const icCapacity = 'assets/icons/ic_capacity.svg';
+  static const icNoGuestData = 'assets/icons/ic_no_guest_found.svg';
+  static const icNoEventData = 'assets/icons/ic_no_event_found.svg';
+  static const icNoBudgetData = 'assets/icons/ic_no_budget_found.svg';
+  static const icNoSupplierData = 'assets/icons/ic_no_supplier_found.svg';
+  static const icNoResultData = 'assets/icons/ic_no_result_found.svg';
+  static const icCamera = 'assets/icons/ic_camera.svg';
+  static const icCalender_Category = 'assets/icons/ic_calender.svg';
+  static const icFlag = 'assets/icons/ic_flag.svg';
 }
 
 class AppImages {
