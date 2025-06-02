@@ -159,8 +159,15 @@ abstract class RetrofitService {
   );
 
   @POST(epGuestCreate)
-  Future<HttpResponse<GenericResponse<Guest>>> createGuest(
+  Future<HttpResponse<GenericResponse<FileUploadData>>> createGuest(
     @Path(pkWId) String wId,
-    @Body() Guest params,
+    @Body() GuestParams params,
+  );
+
+  @POST("{${fullPath}}")
+  @MultiPart()
+  Future<HttpResponse<dynamic>> fileUpload(
+    @Path(fullPath) String path,
+    @Body() FormData params,
   );
 }

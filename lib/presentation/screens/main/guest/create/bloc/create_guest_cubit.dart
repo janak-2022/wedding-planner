@@ -29,22 +29,22 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   final event = ValueNotifier<DropDown?>(null);
   final relation = ValueNotifier<DropDown?>(null);
   final tags = ValueNotifier<List<DropDown>>([]);
-  final companions = ValueNotifier<List<Companion>>([]);
+  final companions = ValueNotifier<List<CompanionParams>>([]);
   final address = TextEditingController();
   final notes = TextEditingController();
   final accommodation = ValueNotifier<DropDown?>(null);
   final giftDetails = ValueNotifier(false);
   final giftDescription = TextEditingController();
   final giftValue = TextEditingController();
-  final fields = ValueNotifier<List<DynamicField>>([]);
+  final fields = ValueNotifier<List<DynamicFieldParams>>([]);
   final fieldControllers = List<TextEditingController>.empty(growable: true);
-  final attachments = ValueNotifier<List<XFile>>([]);
+  final attachments = ValueNotifier<List<String>>([]);
 
-  List<Companion> _getGuestCompanions() {
+  List<CompanionParams> _getGuestCompanions() {
     return this.companions.value.map((e) {
       final tags = (e.tag?.isNotEmpty ?? false) ? e.tag : null;
 
-      return Companion(
+      return CompanionParams(
         firstName: e.firstName,
         lastName: e.lastName,
         status: e.status,
@@ -59,7 +59,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     }).toList();
   }
 
-  List<DynamicField>? _getDynamicFields() {
+  List<DynamicFieldParams>? _getDynamicFields() {
     final fields = this.fields.value
         .whereIndexed((index, item) {
           return fieldControllers[index].text.trim().isNotEmpty;
@@ -72,19 +72,24 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     return fields.isNotEmpty ? fields : null;
   }
 
-  Gift? _getGift() {
+  GiftParams? _getGift() {
     if (giftDescription.text.trim().isEmpty || giftValue.text.trim().isEmpty) {
       return null;
     }
-    return Gift(
+    return GiftParams(
       description: giftDescription.text.trim(),
       value: giftValue.text.trim(),
     );
   }
 
-  Guest _getGuest() {
-    return Guest(
-      mainGuest: Companion(
+  List<String>? _getAttachments() {
+    final items = attachments.value.map((e) => e).toList();
+    return items.isNotEmpty ? items : null;
+  }
+
+  GuestParams _getGuest() {
+    return GuestParams(
+      mainGuest: CompanionParams(
         firstName: firstname.text.trim(),
         lastName: lastname.text.trim(),
         status: status.value,
@@ -103,6 +108,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
       accommodation: accommodation.value?.id,
       dynamicField: _getDynamicFields(),
       gift: _getGift(),
+      attachments: _getAttachments(),
     );
   }
 
@@ -125,7 +131,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   Future<void> onSelectImage(BuildContext context) async {
     final result = await showImagePick(context);
 
-    if (result != ImageType.none) {
+    if ([ImageType.camera, ImageType.gallery].contains(result)) {
       final file = await ImagePicker().pickImage(
         source: result == ImageType.gallery
             ? ImageSource.gallery
@@ -133,8 +139,10 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
       );
 
       if (file != null) {
-        attachments.value = [...attachments.value, file];
+        attachments.value = [...attachments.value, file.path];
       }
+    } else if (result == ImageType.files) {
+      // File Picker
     }
   }
 

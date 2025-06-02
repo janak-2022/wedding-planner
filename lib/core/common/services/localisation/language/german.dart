@@ -686,4 +686,7 @@ class German implements Translation {
 
   @override
   String get attachment => 'Attachment';
+
+  @override
+  String get erInvitationStatusEmpty => 'Please select invitation status.';
 }

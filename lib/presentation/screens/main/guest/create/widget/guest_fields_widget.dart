@@ -53,7 +53,7 @@ class GuestExtraFieldsWidget extends StatelessWidget {
           prefixIcon: Icon(Icons.add_circle_outline_rounded, size: 24),
           foregroundColor: AppColors.cTextBlue,
           onPressed: () async {
-            final result = await showBottomSheetDialog<DynamicField>(
+            final result = await showBottomSheetDialog<DynamicFieldParams>(
               context,
               fixedHeight: 400,
               child: _FieldCreateWidget(),
@@ -142,7 +142,7 @@ class _FieldCreateWidgetState extends State<_FieldCreateWidget> {
               onPressed: () {
                 if (formKey.currentState?.validate() ?? false) {
                   if (name.text.trim().isNotEmpty) {
-                    context.pop(DynamicField(key: name.text.trim()));
+                    context.pop(DynamicFieldParams(key: name.text.trim()));
                   } else {
                     context.strings.erFieldNameSelect.showToast();
                   }

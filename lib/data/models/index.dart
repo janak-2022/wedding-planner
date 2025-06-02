@@ -6,5 +6,6 @@ export 'generic/index.dart';
 export 'guest/index.dart';
 export 'mobile/index.dart';
 export 'pagination/index.dart';
+export 'upload/index.dart';
 export 'user/index.dart';
 export 'wedding/index.dart';

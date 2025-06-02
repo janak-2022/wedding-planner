@@ -52,7 +52,7 @@ class GuestCompanionsListWidget extends StatelessWidget {
             onPressed: () {
               final items = [
                 ...cubit.companions.value,
-                Companion(firstName: '', lastName: ''),
+                CompanionParams(firstName: '', lastName: ''),
               ];
               cubit.companions.value = items;
             },
@@ -72,7 +72,7 @@ class _CompanionDetailsWidget extends StatefulWidget {
   });
 
   final int index;
-  final Companion item;
+  final CompanionParams item;
   final VoidCallback onDelete;
 
   @override
@@ -113,7 +113,7 @@ class _CompanionDetailsWidgetState extends State<_CompanionDetailsWidget> {
     _initDataChanged(context);
   }
 
-  void _onUpdateItem(BuildContext context, Companion item) {
+  void _onUpdateItem(BuildContext context, CompanionParams item) {
     final cubit = context.read<CreateGuestCubit>();
     final items = [...cubit.companions.value].updateAt(widget.index, item);
     cubit.companions.value = items;

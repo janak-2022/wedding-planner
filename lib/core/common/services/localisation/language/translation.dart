@@ -440,4 +440,6 @@ abstract interface class Translation {
   String get photoLibrary;
 
   String get attachment;
+
+  String get erInvitationStatusEmpty;
 }

@@ -1,9 +1,10 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-part 'guest.freezed.dart';
+part 'guest_params.freezed.dart';
 
-part 'guest.g.dart';
+part 'guest_params.g.dart';
 
 String? _emptyToNull(String? value) {
   return (value == null || value.isEmpty) ? null : value;
@@ -22,30 +23,33 @@ List<String>? _toStringList(List<DropDown>? values) {
   return null;
 }
 
-@freezed
-abstract class Guest with _$Guest {
-  const Guest._();
+int? _toLength(List<String>? values) => values?.length;
 
-  const factory Guest({
-    required Companion mainGuest,
-    List<Companion>? companions,
+@freezed
+abstract class GuestParams with _$GuestParams {
+  const GuestParams._();
+
+  const factory GuestParams({
+    required CompanionParams mainGuest,
+    List<CompanionParams>? companions,
     @JsonKey(toJson: _emptyToNull) String? relationship,
     @JsonKey(toJson: _emptyToNull) String? address,
     @JsonKey(toJson: _emptyToNull) String? notes,
     @JsonKey(toJson: _emptyToNull) String? accommodation,
-    Gift? gift,
-    int? attachments,
-    List<DynamicField>? dynamicField,
-  }) = _Guest;
+    GiftParams? gift,
+    @JsonKey(toJson: _toLength) List<String>? attachments,
+    List<DynamicFieldParams>? dynamicField,
+  }) = _GuestParams;
 
-  factory Guest.fromJson(Map<String, dynamic> json) => _$GuestFromJson(json);
+  factory GuestParams.fromJson(Map<String, dynamic> json) =>
+      _$GuestParamsFromJson(json);
 }
 
 @freezed
-abstract class Companion with _$Companion {
-  const Companion._();
+abstract class CompanionParams with _$CompanionParams {
+  const CompanionParams._();
 
-  const factory Companion({
+  const factory CompanionParams({
     required String firstName,
     required String lastName,
     Status? status,
@@ -56,35 +60,36 @@ abstract class Companion with _$Companion {
     @JsonKey(toJson: _toString) DropDown? menu,
     @JsonKey(toJson: _toString) DropDown? event,
     @JsonKey(toJson: _toStringList) List<DropDown>? tag,
-  }) = _Companion;
+  }) = _CompanionParams;
 
-  factory Companion.fromJson(Map<String, dynamic> json) =>
-      _$CompanionFromJson(json);
+  factory CompanionParams.fromJson(Map<String, dynamic> json) =>
+      _$CompanionParamsFromJson(json);
 }
 
 @freezed
-abstract class Gift with _$Gift {
-  const Gift._();
+abstract class GiftParams with _$GiftParams {
+  const GiftParams._();
 
-  const factory Gift({
+  const factory GiftParams({
     @JsonKey(toJson: _emptyToNull) String? description,
     @JsonKey(toJson: _emptyToNull) String? value,
-  }) = _Gift;
+  }) = _GiftParams;
 
-  factory Gift.fromJson(Map<String, dynamic> json) => _$GiftFromJson(json);
+  factory GiftParams.fromJson(Map<String, dynamic> json) =>
+      _$GiftParamsFromJson(json);
 }
 
 @freezed
-abstract class DynamicField with _$DynamicField {
-  const DynamicField._();
+abstract class DynamicFieldParams with _$DynamicFieldParams {
+  const DynamicFieldParams._();
 
-  const factory DynamicField({
+  const factory DynamicFieldParams({
     @JsonKey(name: '_id', includeFromJson: false, includeToJson: false)
     String? id,
     @JsonKey(toJson: _emptyToNull) String? key,
     @JsonKey(toJson: _emptyToNull) String? value,
-  }) = _DynamicField;
+  }) = _DynamicFieldParams;
 
-  factory DynamicField.fromJson(Map<String, dynamic> json) =>
-      _$DynamicFieldFromJson(json);
+  factory DynamicFieldParams.fromJson(Map<String, dynamic> json) =>
+      _$DynamicFieldParamsFromJson(json);
 }

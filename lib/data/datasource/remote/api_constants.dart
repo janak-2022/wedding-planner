@@ -5,6 +5,9 @@ const pkWId = 'w-id';
 
 const pkFCMToken = 'fcm-token';
 
+/*Custom URL*/
+const fullPath = "full-path";
+
 const String baseUrl = String.fromEnvironment(ekBaseUrl);
 
 const _prefixApiApp = 'api/app';

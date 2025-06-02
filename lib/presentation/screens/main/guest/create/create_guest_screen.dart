@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CreateGuestScreen extends StatelessWidget {
@@ -129,9 +128,8 @@ class _AttachmentWidget extends StatelessWidget {
                       return _AttachmentItemWidget(
                         key: ValueKey(item),
                         index: index,
-                        file: item,
-                        onView: () =>
-                            ImageViewRoutes(item.path).push<void>(context),
+                        filePath: item,
+                        onView: () => ImageViewRoutes(item).push<void>(context),
                         onDelete: () {
                           final items = [...snapshot]..removeAt(index);
                           cubit.attachments.value = items;
@@ -160,13 +158,13 @@ class _AttachmentWidget extends StatelessWidget {
 class _AttachmentItemWidget extends StatelessWidget {
   const _AttachmentItemWidget({
     super.key,
-    required this.file,
+    required this.filePath,
     required this.index,
     required this.onView,
     required this.onDelete,
   });
 
-  final XFile file;
+  final String filePath;
   final int index;
   final VoidCallback onView;
   final VoidCallback onDelete;
@@ -181,7 +179,7 @@ class _AttachmentItemWidget extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: Image.file(
-              File(file.path),
+              File(filePath),
               width: 55,
               height: 55,
               fit: BoxFit.cover,

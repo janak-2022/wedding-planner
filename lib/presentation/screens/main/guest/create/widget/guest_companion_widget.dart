@@ -123,6 +123,10 @@ class _GuestInvitationTabsWidget extends StatelessWidget {
             orElse: () => null,
           ),
           tabs: tabs,
+          validator: (value) => context.validator.validateEmptyField(
+            value,
+            context.strings.erInvitationStatusEmpty,
+          ),
           onTabSelected: (value, index) {
             status.value = Status.values[index];
           },

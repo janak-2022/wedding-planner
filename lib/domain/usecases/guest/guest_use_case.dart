@@ -1,11 +1,11 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class CreateGuestUC extends UseCaseWithParams<GenericResponse<Guest>, Guest> {
+class CreateGuestUC extends UseCaseWithParams<BaseResponse, GuestParams> {
   const CreateGuestUC(this._repository);
 
   final GuestRepository _repository;
 
   @override
-  ResultFuture<GenericResponse<Guest>> call(Guest params) =>
+  ResultFuture<BaseResponse> call(GuestParams params) =>
       _repository.createTable(params);
 }

@@ -25,14 +25,16 @@ class DioClient {
     );
 
     dio.interceptors.add(authInterceptor);
-    if (flavour == Flavour.uat) {
+    if (flavour != Flavour.prod) {
       dio.interceptors.add(loggingInterceptor);
       dio.interceptors.add(
         LogInterceptor(
           requestBody: true,
           responseBody: true,
           logPrint: (Object object) {
-            LoggerHelper.getLogger(WeddingPlannerApp).fine(json.encoder.convert(object));
+            LoggerHelper.getLogger(
+              WeddingPlannerApp,
+            ).fine(json.encoder.convert(object));
           },
         ),
       );

@@ -1,11 +1,10 @@
-import 'dart:convert';
-
+import 'package:collection/collection.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 abstract interface class GuestDataSource {
   const GuestDataSource();
 
-  Future<GenericResponse<Guest>> createGuest(Guest params);
+  Future<BaseResponse> createGuest(GuestParams params);
 }
 
 class GuestDataSourceImpl implements GuestDataSource {
@@ -20,17 +19,31 @@ class GuestDataSourceImpl implements GuestDataSource {
   final RetrofitService _retrofitService;
 
   @override
-  Future<GenericResponse<Guest>> createGuest(Guest params) async {
+  Future<BaseResponse> createGuest(GuestParams params) async {
     try {
       final wId = (await _preference.getWedding())?.id;
-
-      logger.fine(params.toJson().toString());
 
       final response = await request(_networkInfo, () {
         return _retrofitService.createGuest(wId ?? '', params);
       });
 
-      return response.copyWith(data: params);
+      final items = response.data?.details ?? [];
+
+      if (items.isNotEmpty) {
+        await Future.wait(
+          items.mapIndexed((index, item) {
+            return requestUpload(
+              _networkInfo,
+              _retrofitService,
+              endpoint: item.data.url,
+              filePath: params.attachments?[index] ?? '',
+              fields: item.data.fields,
+            );
+          }).toList(),
+        );
+        return BaseResponse(status: response.status, message: response.message);
+      }
+      return BaseResponse(status: response.status, message: response.message);
     } on ApiException {
       rethrow;
     } on NetworkException {
