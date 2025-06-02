@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:primer_progress_bar/primer_progress_bar.dart';
 
 class TabDateWidget extends StatelessWidget {
   const TabDateWidget({super.key});
@@ -132,17 +133,19 @@ class _DateCollapsibleSectionWidgetState
                           ),
 
                           const SizedBox(height: 8),
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: LinearProgressIndicator(
-                              value: 0.5,
-                              minHeight: 8,
-                              backgroundColor:
-                                  AppColors.greenPrimarySwatch.shade100,
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                AppColors.greenPrimary,
-                              ),
-                            ),
+                          PrimerProgressBar(
+                            showLegend: false,
+                            maxTotalValue: 2,
+                            barStyle: SegmentedBarStyle(gap: 0.1, padding: EdgeInsets.zero),
+                            segments: List.generate(2, (index) {
+                              return Segment(
+                                value: 1,
+                                color: Theme.of(context).primaryColor.getColorShade(
+                                  index + 1,
+                                  totalShades: 2,
+                                ),
+                              );
+                            }),
                           ),
 
                           const SizedBox(height: 8),
