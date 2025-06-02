@@ -10,7 +10,7 @@ class CreateGuestScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
+    final cubit = context.read<CreateGuestCubit>()..init(context);
 
     return ScaffoldWidget(
       appBar: AppBarWidget(title: context.strings.addGuest),

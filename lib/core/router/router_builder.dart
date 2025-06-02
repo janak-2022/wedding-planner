@@ -8,6 +8,8 @@ part 'router_builder.g.dart';
 const String pCode = 'code';
 const String pMobile = 'mobile';
 const String pImage = 'image';
+const String pFirstName = 'first-name';
+const String pLastName = 'last-name';
 
 class RoutesNames {
   static const String root = '/';
@@ -179,7 +181,10 @@ class OnboardingQuestionsRoute extends GoRouteData {
   path: '${RoutesNames.root}${RoutesNames.createGuest}',
 )
 class CreateGuestRoutes extends GoRouteData {
-  const CreateGuestRoutes();
+  CreateGuestRoutes({this.firstName, this.lastName});
+
+  final String? firstName;
+  final String? lastName;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {

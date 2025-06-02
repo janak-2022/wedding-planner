@@ -40,6 +40,11 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   final fieldControllers = List<TextEditingController>.empty(growable: true);
   final attachments = ValueNotifier<List<String>>([]);
 
+  void init(BuildContext context) {
+    firstname.text = context.getQueryParam(pFirstName);
+    lastname.text = context.getQueryParam(pLastName);
+  }
+
   List<CompanionParams> _getGuestCompanions() {
     return this.companions.value.map((e) {
       final tags = (e.tag?.isNotEmpty ?? false) ? e.tag : null;

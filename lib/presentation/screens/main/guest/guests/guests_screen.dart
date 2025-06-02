@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestsScreen extends StatefulWidget {
@@ -20,6 +21,8 @@ class _GuestListScreenState extends State<GuestsScreen>
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
     final tabs = [
       context.strings.status,
       context.strings.table,
@@ -35,9 +38,7 @@ class _GuestListScreenState extends State<GuestsScreen>
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          CreateGuestRoutes().push<bool>(context);
-        },
+        onPressed: () => cubit.pickContact(context),
         child: const Icon(Icons.add),
       ),
       body: Column(
