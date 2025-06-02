@@ -18,64 +18,57 @@ class TagsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
-
     return ValueListenableBuilder(
       valueListenable: tags,
-      builder: (context, item, _) {
-        return ValueListenableBuilder(
-          valueListenable: cubit.tags,
-          builder: (context, snapshot, _) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      builder: (context, snapshot, _) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Row(
-                  children: [
-                    Text(
-                      context.strings.tags,
-                      style: context.textStyles.textStyle16.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    SizedBox(width: 4),
-                    Icon(
-                      Icons.info_outline,
-                      size: 18,
-                      color: borderColor ?? Theme.of(context).primaryColor,
-                    ),
-                  ],
+                Text(
+                  context.strings.tags,
+                  style: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-                SizedBox(height: 6),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children:
-                      List.generate(item.length, (index) {
-                        final tag = item[index];
-                        return _TagChip(
-                          label: tag.name,
-                          borderColor: borderColor,
-                          foregroundColor: foregroundColor,
-                          onRemove: () {
-                            tags.value = [...snapshot]..removeAt(index);
-                          },
-                        );
-                      })..add(
-                        _TagsDropDownWidget(
-                          borderColor: borderColor,
-                          foregroundColor: foregroundColor,
-                          onSelect: (value) {
-                            if (value != null && !tags.value.contains(value)) {
-                              tags.value = [...snapshot, value];
-                            }
-                          },
-                        ),
-                      ),
+                SizedBox(width: 4),
+                Icon(
+                  Icons.info_outline,
+                  size: 18,
+                  color: borderColor ?? Theme.of(context).primaryColor,
                 ),
               ],
-            );
-          },
+            ),
+            SizedBox(height: 6),
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children:
+                  List.generate(snapshot.length, (index) {
+                    final tag = snapshot[index];
+                    return _TagChip(
+                      label: tag.name,
+                      borderColor: borderColor,
+                      foregroundColor: foregroundColor,
+                      onRemove: () {
+                        tags.value = [...snapshot]..removeAt(index);
+                      },
+                    );
+                  })..add(
+                    _TagsDropDownWidget(
+                      borderColor: borderColor,
+                      foregroundColor: foregroundColor,
+                      onSelect: (value) {
+                        if (value != null && !tags.value.contains(value)) {
+                          tags.value = [...snapshot, value];
+                        }
+                      },
+                    ),
+                  ),
+            ),
+          ],
         );
       },
     );
