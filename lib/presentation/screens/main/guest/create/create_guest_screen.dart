@@ -124,11 +124,14 @@ class _AttachmentWidget extends StatelessWidget {
                     separatorBuilder: (_, __) => SizedBox(height: 10),
                     padding: EdgeInsets.only(bottom: 16),
                     itemBuilder: (context, index) {
+                      final item = snapshot[index];
+
                       return _AttachmentItemWidget(
-                        key: ValueKey(snapshot[index]),
+                        key: ValueKey(item),
                         index: index,
-                        file: snapshot[index],
-                        onView: () {},
+                        file: item,
+                        onView: () =>
+                            ImageViewRoutes(item.path).push<void>(context),
                         onDelete: () {
                           final items = [...snapshot]..removeAt(index);
                           cubit.attachments.value = items;

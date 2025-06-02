@@ -176,5 +176,6 @@ void _diPresentations() {
     ..registerLazySingleton(CreateGuestScreen.new)
     ..registerLazySingleton(BudgetScreen.new)
     ..registerLazySingleton(SupplierScreen.new)
-    ..registerLazySingleton(ProfileScreen.new);
+    ..registerLazySingleton(ProfileScreen.new)
+    ..registerLazySingleton(ImageViewScreen.new);
 }

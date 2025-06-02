@@ -35,6 +35,7 @@ class Routes {
         '${RoutesNames.root}${RoutesNames.budget}',
         '${RoutesNames.root}${RoutesNames.supplier}',
         '${RoutesNames.root}${RoutesNames.profile}',
+        '${RoutesNames.root}${RoutesNames.imageView}',
       ];
 
       return aCubit.state.maybeWhen(
