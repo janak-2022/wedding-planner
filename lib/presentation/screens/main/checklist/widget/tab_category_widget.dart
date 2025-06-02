@@ -125,14 +125,15 @@ class _CategoryCollapsibleSectionWidget
                           PrimerProgressBar(
                             showLegend: false,
                             maxTotalValue: 2,
-                            barStyle: SegmentedBarStyle(gap: 0.1, padding: EdgeInsets.zero),
+                            barStyle: SegmentedBarStyle(
+                              gap: 0.1,
+                              padding: EdgeInsets.zero,
+                            ),
                             segments: List.generate(2, (index) {
                               return Segment(
                                 value: 1,
-                                color: Theme.of(context).primaryColor.getColorShade(
-                                  index + 1,
-                                  totalShades: 2,
-                                ),
+                                color: Theme.of(context).primaryColor
+                                    .getColorShade(index + 1, totalShades: 2),
                               );
                             }),
                           ),
