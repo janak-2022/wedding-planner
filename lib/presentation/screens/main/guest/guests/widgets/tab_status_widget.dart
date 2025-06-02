@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class TabStatusWidget extends StatelessWidget {
@@ -8,56 +9,82 @@ class TabStatusWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-      children: [
-        GuestCounterWidget(
-          baseColor: AppColors.bluePrimary,
-          items: [
-            CountData(guestCount: 8, statusName: context.strings.attending),
-            CountData(guestCount: 8, statusName: context.strings.declined),
-            CountData(guestCount: 9, statusName: context.strings.invited),
-            CountData(guestCount: 8, statusName: context.strings.toInvite),
-          ],
-        ),
-        SizedBox(height: 16),
-        CollapsibleSectionWidget(
-          title: context.strings.toInvite,
-          count: 8,
-          content: _GuestListWidget(count: 8),
-        ),
-        SizedBox(height: 16),
-        CollapsibleSectionWidget(
-          title: context.strings.invited,
-          count: 9,
-          content: _GuestListWidget(count: 9),
-        ),
-        SizedBox(height: 16),
-        CollapsibleSectionWidget(
-          title: context.strings.declined,
-          count: 8,
-          content: _GuestListWidget(count: 8),
-        ),
-        SizedBox(height: 16),
-        CollapsibleSectionWidget(
-          title: context.strings.attending,
-          count: 8,
-          content: _GuestListWidget(count: 8),
-        ),
-      ],
+    return BlocBuilder<GuestsCubit, GuestsState>(
+      builder: (context, state) {
+        return state.maybeWhen(
+          success: (items) {
+            final toInvited = items.where((e) => e.status == Status.toInvite);
+            final invited = items.where((e) => e.status == Status.invited);
+            final attending = items.where((e) => e.status == Status.accepted);
+            final declined = items.where((e) => e.status == Status.declined);
+
+            return ListView(
+              padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+              children: [
+                GuestCounterWidget(
+                  baseColor: AppColors.bluePrimary,
+                  items: [
+                    CountData(
+                      guestCount: attending.length,
+                      statusName: context.strings.attending,
+                    ),
+                    CountData(
+                      guestCount: declined.length,
+                      statusName: context.strings.declined,
+                    ),
+                    CountData(
+                      guestCount: invited.length,
+                      statusName: context.strings.invited,
+                    ),
+                    CountData(
+                      guestCount: toInvited.length,
+                      statusName: context.strings.toInvite,
+                    ),
+                  ],
+                ),
+                SizedBox(height: 16),
+                CollapsibleSectionWidget(
+                  title: context.strings.toInvite,
+                  count: toInvited.length,
+                  content: _GuestListWidget(items: toInvited.toList()),
+                ),
+                SizedBox(height: 16),
+                CollapsibleSectionWidget(
+                  title: context.strings.invited,
+                  count: invited.length,
+                  content: _GuestListWidget(items: invited.toList()),
+                ),
+                SizedBox(height: 16),
+                CollapsibleSectionWidget(
+                  title: context.strings.declined,
+                  count: declined.length,
+                  content: _GuestListWidget(items: declined.toList()),
+                ),
+                SizedBox(height: 16),
+                CollapsibleSectionWidget(
+                  title: context.strings.attending,
+                  count: attending.length,
+                  content: _GuestListWidget(items: attending.toList()),
+                ),
+              ],
+            );
+          },
+          orElse: () => Center(child: LoadingWidget()),
+        );
+      },
     );
   }
 }
 
 class _GuestListWidget extends StatelessWidget {
-  const _GuestListWidget({required this.count});
+  const _GuestListWidget({required this.items});
 
-  final int count;
+  final List<Guest> items;
 
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      itemCount: count,
+      itemCount: items.length,
       shrinkWrap: true,
       padding: EdgeInsets.only(top: 10),
       physics: NeverScrollableScrollPhysics(),
@@ -65,22 +92,34 @@ class _GuestListWidget extends StatelessWidget {
         return Divider(height: 10, color: Colors.transparent);
       },
       itemBuilder: (context, index) {
-        return CollapsibleWidget(
-          title: (snapshot) => _GuestInfoWidget(expanded: snapshot),
-          content: _GuestMemberList(),
-        );
+        return (items[index].companions?.isNotEmpty ?? false)
+            ? CollapsibleWidget(
+                title: (snapshot) {
+                  return _GuestInfoWidget(
+                    item: items[index],
+                    expanded: snapshot,
+                  );
+                },
+                content: _GuestMemberList(items: items[index].companions ?? []),
+              )
+            : _GuestInfoWidget(item: items[index], expanded: false);
       },
     );
   }
 }
 
 class _GuestInfoWidget extends StatelessWidget {
-  const _GuestInfoWidget({required this.expanded});
+  const _GuestInfoWidget({required this.item, required this.expanded});
 
+  final Guest item;
   final bool expanded;
 
   @override
   Widget build(BuildContext context) {
+    final companion = (item.companionCount ?? 0) > 0
+        ? '+${item.companionCount ?? 0}'
+        : '';
+
     return ContainerWidget(
       child: Row(
         children: [
@@ -88,22 +127,13 @@ class _GuestInfoWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Marie Carter +1',
+                '${item.fullName} ${companion}',
                 style: context.textStyles.textStyle14.copyWith(
                   fontWeight: FontWeight.w500,
                   height: 1,
                 ),
               ),
-              SizedBox(height: 8),
-              Row(
-                children: [
-                  _MemberShortNameWidget(),
-                  SizedBox(width: 5),
-                  _MemberShortNameWidget(),
-                  SizedBox(width: 5),
-                  _MemberShortNameWidget(),
-                ],
-              ),
+              _ShortCompanionsWidget(items: item.companions ?? []),
             ],
           ),
           Spacer(),
@@ -125,7 +155,9 @@ class _GuestInfoWidget extends StatelessWidget {
             child: Icon(
               Icons.arrow_back_ios_new_rounded,
               size: 16,
-              color: AppColors.cInputIcon,
+              color: (item.companions?.isNotEmpty ?? false)
+                  ? AppColors.cInputIcon
+                  : Colors.transparent,
             ),
           ),
         ],
@@ -134,72 +166,75 @@ class _GuestInfoWidget extends StatelessWidget {
   }
 }
 
-class _MemberShortNameWidget extends StatelessWidget {
-  const _MemberShortNameWidget();
+class _ShortCompanionsWidget extends StatelessWidget {
+  const _ShortCompanionsWidget({required this.items});
+
+  final List<Companion> items;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 20,
-      width: 20,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.bluePrimarySwatch.shade200,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        'MC',
-        style: context.textStyles.textStyle8.copyWith(
-          fontWeight: FontWeight.w500,
-          height: 1,
+    return items.isNotEmpty.when(() {
+      return Padding(
+        padding: EdgeInsets.only(top: 8),
+        child: Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: List.generate(items.length, (index) {
+            final name = items[index].fullName;
+            return ShortNameWidget(name: name ?? '');
+          }),
         ),
-      ),
-    );
+      );
+    }, () => SizedBox.shrink());
   }
 }
 
 class _GuestMemberList extends StatelessWidget {
-  const _GuestMemberList();
+  const _GuestMemberList({required this.items});
+
+  final List<Companion> items;
 
   @override
   Widget build(BuildContext context) {
-    return BorderedContainerWidget(
-      child: ListView.separated(
-        itemCount: 2,
-        shrinkWrap: true,
-        physics: NeverScrollableScrollPhysics(),
-        separatorBuilder: (context, index) {
-          return Divider(height: 10, color: Colors.transparent);
-        },
-        itemBuilder: (context, index) {
-          return ContainerWidget(
-            background: AppColors.cTabBackground,
-            padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  'Mahesh Cill',
-                  style: context.textStyles.textStyle14.copyWith(
-                    fontWeight: FontWeight.w500,
-                    height: 1,
+    return items.isEmpty
+        ? SizedBox.shrink()
+        : BorderedContainerWidget(
+            child: ListView.separated(
+              itemCount: items.length,
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              separatorBuilder: (context, index) {
+                return Divider(height: 10, color: Colors.transparent);
+              },
+              itemBuilder: (context, index) {
+                return ContainerWidget(
+                  background: AppColors.cTabBackground,
+                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        items[index].fullName ?? '',
+                        style: context.textStyles.textStyle14.copyWith(
+                          fontWeight: FontWeight.w500,
+                          height: 1,
+                        ),
+                      ),
+                      TextButton(
+                        child: Text(
+                          items[index].ageGroup?.name.capitalize() ?? '',
+                          style: context.textStyles.textStyle12.copyWith(
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.cTextBlue,
+                          ),
+                        ),
+                        onPressed: () {},
+                      ),
+                    ],
                   ),
-                ),
-                TextButton(
-                  child: Text(
-                    'Adult',
-                    style: context.textStyles.textStyle12.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.cTextBlue,
-                    ),
-                  ),
-                  onPressed: () {},
-                ),
-              ],
+                );
+              },
             ),
           );
-        },
-      ),
-    );
   }
 }

@@ -4,6 +4,8 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class GuestDataSource {
   const GuestDataSource();
 
+  Future<GenericResponse<List<Guest>>> getGuests(PaginationParams params);
+
   Future<GenericResponse<String>> createGuest(GuestParams params);
 }
 
@@ -43,6 +45,26 @@ class GuestDataSourceImpl implements GuestDataSource {
       return GenericResponse.success(
         message: response.message,
         data: response.data?.id,
+      );
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<List<Guest>>> getGuests(
+    PaginationParams params,
+  ) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.getGuests(params);
+      });
+
+      return GenericResponse.success(
+        message: response.message,
+        data: response.data?.docs,
       );
     } on ApiException {
       rethrow;

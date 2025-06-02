@@ -47,4 +47,15 @@ extension StringExt on String? {
     if (value.isEmpty) return value;
     return value[0].toUpperCase() + value.substring(1);
   }
+
+  String getShortName() {
+    final parts = (this ?? '').trim().split(' ');
+    if (parts.length >= 2) {
+      return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
+    } else if (parts.isNotEmpty && parts[0].isNotEmpty) {
+      return parts[0].substring(0, 2).toUpperCase();
+    } else {
+      return '';
+    }
+  }
 }

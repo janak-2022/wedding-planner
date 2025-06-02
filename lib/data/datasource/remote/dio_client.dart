@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -32,9 +30,7 @@ class DioClient {
           requestBody: true,
           responseBody: true,
           logPrint: (Object object) {
-            LoggerHelper.getLogger(
-              WeddingPlannerApp,
-            ).fine(json.encoder.convert(object));
+            LoggerHelper.getLogger(WeddingPlannerApp).fine(object);
           },
         ),
       );

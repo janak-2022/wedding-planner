@@ -21,7 +21,7 @@ class _GuestListScreenState extends State<GuestsScreen>
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<GuestsCubit>();
+    final cubit = context.read<GuestsCubit>()..getGuests(context, 0);
 
     final tabs = [
       context.strings.status,
@@ -49,6 +49,7 @@ class _GuestListScreenState extends State<GuestsScreen>
             child: TabBar(
               controller: tabController,
               isScrollable: true,
+              onTap: (index) => cubit.getGuests(context, index),
               physics: ClampingScrollPhysics(),
               tabs: List.generate(tabs.length, (index) {
                 return Center(child: Tab(text: tabs[index]));

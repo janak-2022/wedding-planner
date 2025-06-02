@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class ShortNameWidget extends StatelessWidget {
-  const ShortNameWidget(this.backgroundColor, this.title);
-  final String title;
-  final Color backgroundColor;
+  const ShortNameWidget({required this.name});
+
+  final String name;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -12,11 +13,11 @@ class ShortNameWidget extends StatelessWidget {
       width: 20,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: backgroundColor,
+        color: Theme.of(context).primaryColor.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Text(
-        title,
+        name.getShortName(),
         style: context.textStyles.textStyle8.copyWith(
           fontWeight: FontWeight.w500,
           height: 1,

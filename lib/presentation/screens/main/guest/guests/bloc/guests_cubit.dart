@@ -9,7 +9,9 @@ part 'guests_cubit.freezed.dart';
 part 'guests_state.dart';
 
 class GuestsCubit extends Cubit<GuestsState> {
-  GuestsCubit() : super(const GuestsState.initial());
+  GuestsCubit(this._getGuestsUC) : super(const GuestsState.initial());
+
+  final GetGuestsUC _getGuestsUC;
 
   Future<void> pickContact(BuildContext context) async {
     final picker = FlutterNativeContactPicker();
@@ -36,5 +38,17 @@ class GuestsCubit extends Cubit<GuestsState> {
       return parts.last;
     }
     return '';
+  }
+
+  Future<void> getGuests(BuildContext context, int index) async {
+    emit(const GuestsState.loading());
+    (await _getGuestsUC(PaginationParams(pagination: false))).fold(
+      (error) {
+        emit(GuestsState.failed());
+      },
+      (response) {
+        emit(GuestsState.success(response.data ?? []));
+      },
+    );
   }
 }

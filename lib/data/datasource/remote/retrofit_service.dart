@@ -64,7 +64,7 @@ abstract class RetrofitService {
     @Body() DropDownParams params,
   );
 
-  @POST(epMenu)
+  @POST(epMenus)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>> getMenus(
     @Body() PaginationParams params,
   );
@@ -80,7 +80,7 @@ abstract class RetrofitService {
     @Body() DropDownParams params,
   );
 
-  @POST(epEvent)
+  @POST(epEvents)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>> getEvent(
     @Body() PaginationParams params,
   );
@@ -96,7 +96,7 @@ abstract class RetrofitService {
     @Body() DropDownParams params,
   );
 
-  @POST(epRelationship)
+  @POST(epRelationships)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>>
   getRelationship(@Body() PaginationParams params);
 
@@ -111,7 +111,7 @@ abstract class RetrofitService {
     @Body() DropDownParams params,
   );
 
-  @POST(epAccommodation)
+  @POST(epAccommodations)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>>
   getAccommodation(@Body() PaginationParams params);
 
@@ -126,7 +126,7 @@ abstract class RetrofitService {
     @Body() DropDownParams params,
   );
 
-  @POST(epTag)
+  @POST(epTags)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>> getTag(
     @Body() PaginationParams params,
   );
@@ -142,14 +142,14 @@ abstract class RetrofitService {
     @Body() DropDownParams params,
   );
 
-  @POST(epGuestCreate)
-  Future<HttpResponse<GenericResponse<FileUploadData>>> createGuest(
-    @Body() GuestParams params,
+  @POST(epGuests)
+  Future<HttpResponse<GenericResponse<PaginationData<Guest>>>> getGuests(
+    @Body() PaginationParams params,
   );
 
   @POST(epGuestCreate)
-  Future<HttpResponse<GenericResponse<FileUploadData>>> getQuests(
-    @Body() PaginationParams params,
+  Future<HttpResponse<GenericResponse<FileUploadData>>> createGuest(
+    @Body() GuestParams params,
   );
 
   @POST("{${fullPath}}")

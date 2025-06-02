@@ -2,11 +2,11 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_guest_cubit.freezed.dart';
-
 part 'create_guest_state.dart';
 
 class CreateGuestCubit extends Cubit<CreateGuestState> {
@@ -59,7 +59,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         table: e.table,
         menu: e.menu,
         event: e.event,
-        tag: tags,
+        // tag: tags,
       );
     }).toList();
   }
@@ -128,6 +128,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         (response) {
           response.message.showToast();
           emit(CreateGuestState.success());
+          context.pop();
         },
       );
     }

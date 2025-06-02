@@ -41,8 +41,10 @@ class DateCollapsibleSectionWidget extends StatefulWidget {
     this.initiallyExpanded = false,
     required this.content,
   });
+
   final bool initiallyExpanded;
   final Widget content;
+
   @override
   State<DateCollapsibleSectionWidget> createState() =>
       _DateCollapsibleSectionWidgetState();
@@ -136,14 +138,15 @@ class _DateCollapsibleSectionWidgetState
                           PrimerProgressBar(
                             showLegend: false,
                             maxTotalValue: 2,
-                            barStyle: SegmentedBarStyle(gap: 0.1, padding: EdgeInsets.zero),
+                            barStyle: SegmentedBarStyle(
+                              gap: 0.1,
+                              padding: EdgeInsets.zero,
+                            ),
                             segments: List.generate(2, (index) {
                               return Segment(
                                 value: 1,
-                                color: Theme.of(context).primaryColor.getColorShade(
-                                  index + 1,
-                                  totalShades: 2,
-                                ),
+                                color: Theme.of(context).primaryColor
+                                    .getColorShade(index + 1, totalShades: 2),
                               );
                             }),
                           ),
@@ -251,7 +254,7 @@ class _CheckDateWidget extends StatelessWidget {
                 ),
               ),
               SizedBox(width: 5),
-              ShortNameWidget(AppColors.greenPrimarySwatch.shade200, 'MC'),
+              ShortNameWidget(name: 'MC'),
               Spacer(),
               SvgPicture.asset(AppIcons.icFlag, height: 24, width: 24),
             ],

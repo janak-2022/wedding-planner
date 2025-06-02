@@ -46,8 +46,10 @@ class CategoryCollapsibleSectionWidget extends StatefulWidget {
     this.initiallyExpanded = false,
     required this.content,
   });
+
   final bool initiallyExpanded;
   final Widget content;
+
   @override
   State<CategoryCollapsibleSectionWidget> createState() =>
       _CategoryCollapsibleSectionWidget();
@@ -239,7 +241,7 @@ class _CheckDateWidget extends StatelessWidget {
                 ),
               ),
               SizedBox(width: 5),
-              ShortNameWidget(AppColors.greenPrimarySwatch.shade200, 'MC'),
+              ShortNameWidget(name: 'MC'),
               Spacer(),
               SvgPicture.asset(AppIcons.icFlag, height: 24, width: 24),
             ],

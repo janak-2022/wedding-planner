@@ -95,7 +95,7 @@ class _CheckInfoWidget extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: 5),
-                  ShortNameWidget(AppColors.greenPrimarySwatch.shade200, 'MC'),
+                  ShortNameWidget(name: 'MC'),
                 ],
               ),
             ],
