@@ -4,7 +4,7 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class GuestDataSource {
   const GuestDataSource();
 
-  Future<BaseResponse> createGuest(GuestParams params);
+  Future<GenericResponse<String>> createGuest(GuestParams params);
 }
 
 class GuestDataSourceImpl implements GuestDataSource {
@@ -19,7 +19,7 @@ class GuestDataSourceImpl implements GuestDataSource {
   final RetrofitService _retrofitService;
 
   @override
-  Future<BaseResponse> createGuest(GuestParams params) async {
+  Future<GenericResponse<String>> createGuest(GuestParams params) async {
     try {
       final wId = (await _preference.getWedding())?.id;
 
@@ -40,10 +40,17 @@ class GuestDataSourceImpl implements GuestDataSource {
               fields: item.data.fields,
             );
           }).toList(),
+          eagerError: true,
         );
-        return BaseResponse(status: response.status, message: response.message);
+        return GenericResponse.success(
+          message: response.message,
+          data: response.data?.id,
+        );
       }
-      return BaseResponse(status: response.status, message: response.message);
+      return GenericResponse.success(
+        message: response.message,
+        data: response.data?.id,
+      );
     } on ApiException {
       rethrow;
     } on NetworkException {

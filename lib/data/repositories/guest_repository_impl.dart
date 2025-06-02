@@ -7,7 +7,7 @@ class GuestRepositoryImpl implements GuestRepository {
   GuestRepositoryImpl(this._dataSource);
 
   @override
-  ResultFuture<BaseResponse> createTable(GuestParams params) async {
+  ResultFuture<GenericResponse<String>> createTable(GuestParams params) async {
     try {
       final result = await _dataSource.createGuest(params);
       return Right(result);
