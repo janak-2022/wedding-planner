@@ -11,26 +11,16 @@ abstract interface class TableDataSource {
 }
 
 class TableDataSourceImpl implements TableDataSource {
-  TableDataSourceImpl(
-    this._networkInfo,
-    this._preference,
-    this._retrofitService,
-  );
+  TableDataSourceImpl(this._networkInfo, this._retrofitService);
 
   final NetworkInfo _networkInfo;
-  final PreferenceManager _preference;
   final RetrofitService _retrofitService;
 
   @override
   Future<List<DropDown>> getTables() async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.getTables(
-          wId ?? '',
-          PaginationParams(pagination: false),
-        );
+        return _retrofitService.getTables(PaginationParams(pagination: false));
       });
 
       return response.data?.docs ?? [];
@@ -44,10 +34,8 @@ class TableDataSourceImpl implements TableDataSource {
   @override
   Future<GenericResponse<DropDown>> createTable(DropDownParams params) async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.createTable(wId ?? '', params);
+        return _retrofitService.createTable(params);
       });
 
       final data = DropDown(
@@ -67,10 +55,8 @@ class TableDataSourceImpl implements TableDataSource {
   @override
   Future<GenericResponse<DropDown>> updateTable(DropDownParams params) async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateTable(wId ?? '', params.id ?? '', params);
+        return _retrofitService.updateTable(params.id ?? '', params);
       });
 
       final data = DropDown(

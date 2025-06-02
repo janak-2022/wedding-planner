@@ -17,7 +17,7 @@ const _prefixUser = '$_prefixApiApp/user';
 const _prefixWedding = '$_prefixApiApp/wedding';
 
 const _prefixUserProfile = '$_prefixUser/profile';
-const _prefixWeddingGuest = '$_prefixWedding/{${pkWId}}/guest';
+const _prefixWeddingGuest = '$_prefixWedding/${pkWId}/guest';
 
 // Api EndPoints
 const epLogin = '$_prefixAppAuth/login';

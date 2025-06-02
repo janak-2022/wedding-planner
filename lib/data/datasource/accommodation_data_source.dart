@@ -11,28 +11,19 @@ abstract interface class AccommodationDataSource {
 }
 
 class AccommodationDataSourceImpl implements AccommodationDataSource {
-  AccommodationDataSourceImpl(
-    this._networkInfo,
-    this._preference,
-    this._retrofitService,
-  );
+  AccommodationDataSourceImpl(this._networkInfo, this._retrofitService);
 
   final NetworkInfo _networkInfo;
-  final PreferenceManager _preference;
   final RetrofitService _retrofitService;
 
   @override
   Future<List<DropDown>> getAccommodations() async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
-      final response = await request(
-        _networkInfo,
-        () => _retrofitService.getAccommodation(
-          wId ?? '',
+      final response = await request(_networkInfo, () {
+        return _retrofitService.getAccommodation(
           PaginationParams(pagination: false),
-        ),
-      );
+        );
+      });
 
       return response.data?.docs ?? [];
     } on ApiException {
@@ -47,10 +38,8 @@ class AccommodationDataSourceImpl implements AccommodationDataSource {
     DropDownParams params,
   ) async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.createAccommodation(wId ?? '', params);
+        return _retrofitService.createAccommodation(params);
       });
 
       final data = DropDown(
@@ -72,14 +61,8 @@ class AccommodationDataSourceImpl implements AccommodationDataSource {
     DropDownParams params,
   ) async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateAccommodation(
-          wId ?? '',
-          params.id ?? '',
-          params,
-        );
+        return _retrofitService.updateAccommodation(params.id ?? '', params);
       });
 
       final data = DropDown(

@@ -11,24 +11,17 @@ abstract interface class TagDataSource {
 }
 
 class TagDataSourceImpl implements TagDataSource {
-  TagDataSourceImpl(this._networkInfo, this._preference, this._retrofitService);
+  TagDataSourceImpl(this._networkInfo, this._retrofitService);
 
   final NetworkInfo _networkInfo;
-  final PreferenceManager _preference;
   final RetrofitService _retrofitService;
 
   @override
   Future<List<DropDown>> getTags() async {
     try {
-      final weddingId = (await _preference.getWedding())?.id;
-
-      final response = await request(
-        _networkInfo,
-        () => _retrofitService.getTag(
-          weddingId ?? '',
-          PaginationParams(pagination: false),
-        ),
-      );
+      final response = await request(_networkInfo, () {
+        return _retrofitService.getTag(PaginationParams(pagination: false));
+      });
 
       return response.data?.docs ?? [];
     } on ApiException {
@@ -41,10 +34,8 @@ class TagDataSourceImpl implements TagDataSource {
   @override
   Future<GenericResponse<DropDown>> createTag(DropDownParams params) async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.createTag(wId ?? '', params);
+        return _retrofitService.createTag(params);
       });
 
       final data = DropDown(id: response.data?.id ?? '', name: params.name);
@@ -60,10 +51,8 @@ class TagDataSourceImpl implements TagDataSource {
   @override
   Future<GenericResponse<DropDown>> updateTag(DropDownParams params) async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateTag(wId ?? '', params.id ?? '', params);
+        return _retrofitService.updateTag(params.id ?? '', params);
       });
 
       final data = DropDown(id: params.id ?? '', name: params.name);

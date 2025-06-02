@@ -53,25 +53,23 @@ void _diDataSources() {
       () => WeddingDataSourceImpl(sl(), sl(), sl()),
     )
     ..registerLazySingleton<AccommodationDataSource>(
-      () => AccommodationDataSourceImpl(sl(), sl(), sl()),
+      () => AccommodationDataSourceImpl(sl(), sl()),
     )
     ..registerLazySingleton<EventDataSource>(
-      () => EventDataSourceImpl(sl(), sl(), sl()),
+      () => EventDataSourceImpl(sl(), sl()),
     )
     ..registerLazySingleton<MenuDataSource>(
-      () => MenuDataSourceImpl(sl(), sl(), sl()),
+      () => MenuDataSourceImpl(sl(), sl()),
     )
     ..registerLazySingleton<RelationshipDataSource>(
-      () => RelationshipDataSourceImpl(sl(), sl(), sl()),
+      () => RelationshipDataSourceImpl(sl(), sl()),
     )
     ..registerLazySingleton<TableDataSource>(
-      () => TableDataSourceImpl(sl(), sl(), sl()),
+      () => TableDataSourceImpl(sl(), sl()),
     )
-    ..registerLazySingleton<TagDataSource>(
-      () => TagDataSourceImpl(sl(), sl(), sl()),
-    )
+    ..registerLazySingleton<TagDataSource>(() => TagDataSourceImpl(sl(), sl()))
     ..registerLazySingleton<GuestDataSource>(
-      () => GuestDataSourceImpl(sl(), sl(), sl()),
+      () => GuestDataSourceImpl(sl(), sl()),
     );
 }
 

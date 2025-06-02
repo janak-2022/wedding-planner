@@ -8,23 +8,16 @@ abstract interface class GuestDataSource {
 }
 
 class GuestDataSourceImpl implements GuestDataSource {
-  GuestDataSourceImpl(
-    this._networkInfo,
-    this._preference,
-    this._retrofitService,
-  );
+  GuestDataSourceImpl(this._networkInfo, this._retrofitService);
 
   final NetworkInfo _networkInfo;
-  final PreferenceManager _preference;
   final RetrofitService _retrofitService;
 
   @override
   Future<GenericResponse<String>> createGuest(GuestParams params) async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.createGuest(wId ?? '', params);
+        return _retrofitService.createGuest(params);
       });
 
       final items = response.data?.details ?? [];

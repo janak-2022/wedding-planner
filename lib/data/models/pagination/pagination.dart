@@ -9,16 +9,36 @@ abstract class PaginationParams with _$PaginationParams {
   const PaginationParams._();
 
   const factory PaginationParams({
-    @JsonKey(includeToJson: false) @Default(1) int page,
-    @JsonKey(includeToJson: false) @Default(10) int pageSize,
-    @Default(true) bool pagination,
-    @Default('') String fields,
-    @Default(-1) int sort,
-    @Default('updatedAt') String sortBy,
+    @JsonKey(includeIfNull: false) String? groupBy,
+    @JsonKey(includeIfNull: false) String? search,
+    @JsonKey(includeIfNull: false) String? fields,
+    @JsonKey(includeIfNull: false) bool? pagination,
+    @JsonKey(includeIfNull: false) int? sort,
+    @JsonKey(includeIfNull: false) String? sortBy,
+    @JsonKey(includeIfNull: false) String? dateField,
+    @JsonKey(includeIfNull: false) String? startDate,
+    @JsonKey(includeIfNull: false) String? endDate,
+    @JsonKey(includeIfNull: false) AgeRange? age,
+    @JsonKey(includeIfNull: false) String? status,
+    @JsonKey(includeIfNull: false) String? ageGroup,
+    @JsonKey(includeIfNull: false) String? table,
+    @JsonKey(includeIfNull: false) String? menu,
+    @JsonKey(includeIfNull: false) String? gender,
+    @JsonKey(includeIfNull: false) String? tag,
   }) = _PaginationParams;
 
   factory PaginationParams.fromJson(Map<String, Object?> json) =>
       _$PaginationParamsFromJson(json);
+}
+
+@freezed
+abstract class AgeRange with _$AgeRange {
+  const AgeRange._();
+
+  const factory AgeRange({required int min, required int max}) = _AgeRange;
+
+  factory AgeRange.fromJson(Map<String, dynamic> json) =>
+      _$AgeRangeFromJson(json);
 }
 
 @Freezed(genericArgumentFactories: true)

@@ -11,28 +11,17 @@ abstract interface class EventDataSource {
 }
 
 class EventDataSourceImpl implements EventDataSource {
-  EventDataSourceImpl(
-    this._networkInfo,
-    this._preference,
-    this._retrofitService,
-  );
+  EventDataSourceImpl(this._networkInfo, this._retrofitService);
 
   final NetworkInfo _networkInfo;
-  final PreferenceManager _preference;
   final RetrofitService _retrofitService;
 
   @override
   Future<List<DropDown>> getEvents() async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
-      final response = await request(
-        _networkInfo,
-        () => _retrofitService.getEvent(
-          wId ?? '',
-          PaginationParams(pagination: false),
-        ),
-      );
+      final response = await request(_networkInfo, () {
+        return _retrofitService.getEvent(PaginationParams(pagination: false));
+      });
 
       return response.data?.docs ?? [];
     } on ApiException {
@@ -45,10 +34,8 @@ class EventDataSourceImpl implements EventDataSource {
   @override
   Future<GenericResponse<DropDown>> createEvent(DropDownParams params) async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.createEvent(wId ?? '', params);
+        return _retrofitService.createEvent(params);
       });
 
       final data = DropDown(id: response.data?.id ?? '', name: params.name);
@@ -64,10 +51,8 @@ class EventDataSourceImpl implements EventDataSource {
   @override
   Future<GenericResponse<DropDown>> updateEvent(DropDownParams params) async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateEvent(wId ?? '', params.id ?? '', params);
+        return _retrofitService.updateEvent(params.id ?? '', params);
       });
 
       final data = DropDown(id: params.id ?? '', name: params.name);

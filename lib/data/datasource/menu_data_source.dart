@@ -11,26 +11,16 @@ abstract interface class MenuDataSource {
 }
 
 class MenuDataSourceImpl implements MenuDataSource {
-  MenuDataSourceImpl(
-    this._networkInfo,
-    this._preference,
-    this._retrofitService,
-  );
+  MenuDataSourceImpl(this._networkInfo, this._retrofitService);
 
   final NetworkInfo _networkInfo;
-  final PreferenceManager _preference;
   final RetrofitService _retrofitService;
 
   @override
   Future<List<DropDown>> getMenus() async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.getMenus(
-          wId ?? '',
-          PaginationParams(pagination: false),
-        );
+        return _retrofitService.getMenus(PaginationParams(pagination: false));
       });
 
       return response.data?.docs ?? [];
@@ -44,10 +34,8 @@ class MenuDataSourceImpl implements MenuDataSource {
   @override
   Future<GenericResponse<DropDown>> createMenu(DropDownParams params) async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.createMenu(wId ?? '', params);
+        return _retrofitService.createMenu(params);
       });
 
       final data = DropDown(id: response.data?.id ?? '', name: params.name);
@@ -63,10 +51,8 @@ class MenuDataSourceImpl implements MenuDataSource {
   @override
   Future<GenericResponse<DropDown>> updateMenu(DropDownParams params) async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateMenu(wId ?? '', params.id ?? '', params);
+        return _retrofitService.updateMenu(params.id ?? '', params);
       });
 
       final data = DropDown(id: params.id ?? '', name: params.name);

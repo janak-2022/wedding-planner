@@ -11,28 +11,19 @@ abstract interface class RelationshipDataSource {
 }
 
 class RelationshipDataSourceImpl implements RelationshipDataSource {
-  RelationshipDataSourceImpl(
-    this._networkInfo,
-    this._preference,
-    this._retrofitService,
-  );
+  RelationshipDataSourceImpl(this._networkInfo, this._retrofitService);
 
   final NetworkInfo _networkInfo;
-  final PreferenceManager _preference;
   final RetrofitService _retrofitService;
 
   @override
   Future<List<DropDown>> getRelationships() async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
-      final response = await request(
-        _networkInfo,
-        () => _retrofitService.getRelationship(
-          wId ?? '',
+      final response = await request(_networkInfo, () {
+        return _retrofitService.getRelationship(
           PaginationParams(pagination: false),
-        ),
-      );
+        );
+      });
 
       return response.data?.docs ?? [];
     } on ApiException {
@@ -47,10 +38,8 @@ class RelationshipDataSourceImpl implements RelationshipDataSource {
     DropDownParams params,
   ) async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.createRelationship(wId ?? '', params);
+        return _retrofitService.createRelationship(params);
       });
 
       final data = DropDown(id: response.data?.id ?? '', name: params.name);
@@ -68,14 +57,8 @@ class RelationshipDataSourceImpl implements RelationshipDataSource {
     DropDownParams params,
   ) async {
     try {
-      final wId = (await _preference.getWedding())?.id;
-
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateRelationship(
-          wId ?? '',
-          params.id ?? '',
-          params,
-        );
+        return _retrofitService.updateRelationship(params.id ?? '', params);
       });
 
       final data = DropDown(id: params.id ?? '', name: params.name);
