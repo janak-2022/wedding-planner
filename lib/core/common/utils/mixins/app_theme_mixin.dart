@@ -203,7 +203,7 @@ mixin ThemeMixin {
         indicatorColor: primaryColor,
         dividerColor: Colors.transparent,
         indicatorSize: TabBarIndicatorSize.tab,
-        labelPadding: EdgeInsets.symmetric(horizontal: 23),
+        labelPadding: EdgeInsets.symmetric(horizontal: 26),
         labelColor: Colors.white,
         unselectedLabelColor: AppColors.cTextLight,
         tabAlignment: TabAlignment.center,
