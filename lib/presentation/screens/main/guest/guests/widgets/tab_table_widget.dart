@@ -10,22 +10,39 @@ class TabTableWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<GuestsCubit>();
+
     return cubit.state.maybeWhen(
       success: () {
         return ValueListenableBuilder(
           valueListenable: cubit.table,
           builder: (context, snapshot, child) {
+            final counts = snapshot.reversed.toList();
+
             return ListView(
               padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
               children: [
                 GuestCounterWidget(
                   baseColor: AppColors.bluePrimary,
-                  items: List.generate(snapshot.length, (index) {
+                  items: List.generate(counts.length, (index) {
                     return CountData(
-                      guestCount: snapshot[index].count,
-                      statusName: snapshot[index].groupValue.capitalizeFirst(),
+                      guestCount: counts[index].count,
+                      statusName: counts[index].groupValue,
                     );
                   }),
+                ),
+                SizedBox(height: 16),
+                ListView.separated(
+                  itemCount: snapshot.length,
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  separatorBuilder: (_, __) => SizedBox(height: 16),
+                  itemBuilder: (context, index) {
+                    return CollapsibleSectionWidget(
+                      title: snapshot[index].groupValue,
+                      count: snapshot[index].count,
+                      content: _TableListWidget(items: snapshot[index].tables),
+                    );
+                  },
                 ),
               ],
             );
@@ -34,88 +51,44 @@ class TabTableWidget extends StatelessWidget {
       },
       orElse: () => Center(child: LoadingWidget()),
     );
-    /*return BlocBuilder<GuestsCubit, GuestsState>(
-      builder: (context, state) {
-        return state.maybeWhen(
-          success: (items) {
-            return ListView(
-              padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-              children: [
-                GuestCounterWidget(
-                  baseColor: AppColors.bluePrimary,
-                  items: [
-                    CountData(
-                      guestCount: 20,
-                      statusName: context.strings.allocatedFully,
-                    ),
-                    CountData(
-                      guestCount: 13,
-                      statusName: context.strings.partiallyFilled,
-                    ),
-                    CountData(
-                      guestCount: 0,
-                      statusName: context.strings.notAllocated,
-                    ),
-                  ],
-                ),
-                SizedBox(height: 16),
-                CollapsibleSectionWidget(
-                  title: context.strings.notAllocated,
-                  count: 0,
-                  content: _TableListWidget(count: 0),
-                ),
-                SizedBox(height: 16),
-                CollapsibleSectionWidget(
-                  title: context.strings.partiallyFilled,
-                  count: 13,
-                  content: _TableListWidget(count: 13),
-                ),
-                SizedBox(height: 16),
-                CollapsibleSectionWidget(
-                  title: context.strings.allocatedFully,
-                  count: 20,
-                  content: _TableListWidget(count: 20),
-                ),
-              ],
-            );
-          },
-          orElse: () => Center(child: LoadingWidget()),
-        );
-      },
-    );*/
   }
 }
 
 class _TableListWidget extends StatelessWidget {
-  const _TableListWidget({required this.count});
+  const _TableListWidget({required this.items});
 
-  final int count;
+  final List<GuestTable> items;
 
   @override
   Widget build(BuildContext context) {
-    return count > 0
-        ? ListView.separated(
-            itemCount: count,
-            shrinkWrap: true,
-            padding: EdgeInsets.only(top: 10),
-            physics: NeverScrollableScrollPhysics(),
-            separatorBuilder: (context, inex) {
-              return Divider(height: 10, color: Colors.transparent);
+    return ListView.separated(
+      itemCount: items.length,
+      shrinkWrap: true,
+      padding: EdgeInsets.only(top: 10),
+      physics: NeverScrollableScrollPhysics(),
+      separatorBuilder: (context, inex) {
+        return Divider(height: 10, color: Colors.transparent);
+      },
+      itemBuilder: (context, index) {
+        if (items[index].tableName.isNotEmpty) {
+          return CollapsibleWidget(
+            title: (snapshot) {
+              return _TableInfoWidget(item: items[index], expanded: snapshot);
             },
-            itemBuilder: (context, index) {
-              return CollapsibleWidget(
-                title: (snapshot) => _TableInfoWidget(expanded: snapshot),
-                content: _TableContentWidget(),
-              );
-            },
-          )
-        : SizedBox.shrink();
+            content: _TableContentWidget(items: items[index].guests),
+          );
+        } else {
+          return _TableContentWidget(items: items[index].guests);
+        }
+      },
+    );
   }
 }
 
 class _TableInfoWidget extends StatelessWidget {
-  const _TableInfoWidget({required this.expanded});
+  const _TableInfoWidget({required this.item, required this.expanded});
 
+  final GuestTable item;
   final bool expanded;
 
   @override
@@ -127,7 +100,7 @@ class _TableInfoWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Table 20',
+                item.tableName,
                 style: context.textStyles.textStyle14.copyWith(
                   fontWeight: FontWeight.w500,
                   height: 1,
@@ -135,7 +108,7 @@ class _TableInfoWidget extends StatelessWidget {
               ),
               SizedBox(height: 8),
               Text(
-                '02/24',
+                '${item.tableAllocated}/${item.tableCapacity}',
                 style: context.textStyles.textStyle12.copyWith(
                   fontWeight: FontWeight.w500,
                   color: AppColors.cTextBlue,
@@ -160,47 +133,58 @@ class _TableInfoWidget extends StatelessWidget {
 }
 
 class _TableContentWidget extends StatelessWidget {
-  const _TableContentWidget();
+  const _TableContentWidget({required this.items});
+
+  final List<Guest> items;
 
   @override
   Widget build(BuildContext context) {
     return BorderedContainerWidget(
-      child: Column(
-        children: [
-          _TableDetailWidget(),
-          SizedBox(height: 10),
-          _TableDetailWidget(),
-          SizedBox(height: 10),
-          _TableDetailWidget(),
-        ],
+      child: ListView.separated(
+        itemCount: items.length,
+        shrinkWrap: true,
+        physics: NeverScrollableScrollPhysics(),
+        separatorBuilder: (_, __) => SizedBox(height: 16),
+        itemBuilder: (context, index) {
+          return _TableDetailWidget(item: items[index]);
+        },
       ),
     );
   }
 }
 
 class _TableDetailWidget extends StatelessWidget {
-  const _TableDetailWidget();
+  const _TableDetailWidget({required this.item});
+
+  final Guest item;
 
   @override
   Widget build(BuildContext context) {
     return ContainerWidget(
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Thomas Fischer',
+                item.fullName,
                 style: context.textStyles.textStyle14.copyWith(
                   fontWeight: FontWeight.w500,
                   height: 1,
                 ),
               ),
-              SizedBox(height: 8),
-              Text(
-                'Bride Family',
-                style: context.textStyles.textStyle12.copyWith(height: 1),
-              ),
+              ...item.relationship != null
+                  ? [
+                      SizedBox(height: 8),
+                      Text(
+                        item.relationship?.name ?? '',
+                        style: context.textStyles.textStyle12.copyWith(
+                          height: 1,
+                        ),
+                      ),
+                    ]
+                  : [],
             ],
           ),
           Spacer(),
@@ -208,7 +192,7 @@ class _TableDetailWidget extends StatelessWidget {
             background: AppColors.bluePrimary,
             padding: EdgeInsets.symmetric(vertical: 4, horizontal: 10),
             child: Text(
-              'Attending',
+              item.status?.localizedValue(context) ?? '',
               style: context.textStyles.textStyle10.copyWith(
                 fontWeight: FontWeight.w500,
                 color: Colors.white,

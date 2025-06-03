@@ -5,6 +5,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'guests_cubit.freezed.dart';
+
 part 'guests_state.dart';
 
 class GuestsCubit extends Cubit<GuestsState> {
@@ -64,6 +65,8 @@ class GuestsCubit extends Cubit<GuestsState> {
       (response) {
         if (index == 0) {
           _onUpdateStatusData(context, response.data ?? []);
+        } else if (index == 1) {
+          _onUpdateTableData(context, response.data ?? []);
         }
         emit(GuestsState.success());
       },
@@ -79,6 +82,34 @@ class GuestsCubit extends Cubit<GuestsState> {
     }).toList();
 
     status.value = guestGroups.map((defaultItem) {
+      final item = items.firstWhere(
+        (e) => e.groupName == defaultItem.groupName,
+        orElse: () => defaultItem,
+      );
+
+      return item.groupName == defaultItem.groupName
+          ? item.copyWith(groupValue: defaultItem.groupValue)
+          : defaultItem;
+    }).toList();
+  }
+
+  void _onUpdateTableData(BuildContext context, List<GuestGroup> items) {
+    final guestTables = [
+      GuestGroup(
+        groupName: 'notAllocated',
+        groupValue: context.strings.notAllocated,
+      ),
+      GuestGroup(
+        groupName: 'partiallyFilled',
+        groupValue: context.strings.partiallyFilled,
+      ),
+      GuestGroup(
+        groupName: 'allocatedFully',
+        groupValue: context.strings.allocatedFully,
+      ),
+    ];
+
+    table.value = guestTables.map((defaultItem) {
       final item = items.firstWhere(
         (e) => e.groupName == defaultItem.groupName,
         orElse: () => defaultItem,

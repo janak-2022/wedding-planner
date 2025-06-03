@@ -14,8 +14,26 @@ abstract class GuestGroup with _$GuestGroup {
     @Default('') String groupName,
     @Default('') String groupValue,
     @Default([]) List<Guest> guests,
+    @Default([]) List<GuestTable> tables,
   }) = _GuestGroup;
 
   factory GuestGroup.fromJson(Map<String, dynamic> json) =>
       _$GuestGroupFromJson(json);
+}
+
+@freezed
+abstract class GuestTable with _$GuestTable {
+  const GuestTable._();
+
+  const factory GuestTable({
+    @Default('') String tableId,
+    @Default('') String tableName,
+    @Default(0) int count,
+    @Default([]) List<Guest> guests,
+    @Default(0) int tableAllocated,
+    @Default(0) int tableCapacity,
+  }) = _GuestTable;
+
+  factory GuestTable.fromJson(Map<String, dynamic> json) =>
+      _$GuestTableFromJson(json);
 }
