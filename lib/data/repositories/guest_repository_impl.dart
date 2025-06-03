@@ -7,7 +7,7 @@ class GuestRepositoryImpl implements GuestRepository {
   GuestRepositoryImpl(this._dataSource);
 
   @override
-  ResultFuture<GenericResponse<List<Guest>>> getGuests(
+  ResultFuture<GenericResponse<List<GuestGroup>>> getGuests(
     PaginationParams params,
   ) async {
     try {

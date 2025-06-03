@@ -5,13 +5,17 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'guests_cubit.freezed.dart';
-
 part 'guests_state.dart';
 
 class GuestsCubit extends Cubit<GuestsState> {
   GuestsCubit(this._getGuestsUC) : super(const GuestsState.initial());
 
   final GetGuestsUC _getGuestsUC;
+
+  final status = ValueNotifier<List<GuestGroup>>([]);
+  final table = ValueNotifier<List<GuestGroup>>([]);
+  final menu = ValueNotifier<List<GuestGroup>>([]);
+  final relationship = ValueNotifier<List<GuestGroup>>([]);
 
   Future<void> pickContact(BuildContext context) async {
     final picker = FlutterNativeContactPicker();
@@ -40,15 +44,49 @@ class GuestsCubit extends Cubit<GuestsState> {
     return '';
   }
 
+  String getGroupName(int index) {
+    const groupNames = ['status', 'table', 'menu', 'relationship'];
+    return (index >= 0 && index < groupNames.length) ? groupNames[index] : '';
+  }
+
   Future<void> getGuests(BuildContext context, int index) async {
     emit(const GuestsState.loading());
-    (await _getGuestsUC(PaginationParams(pagination: false))).fold(
+
+    final params = PaginationParams(
+      pagination: false,
+      groupBy: getGroupName(index),
+    );
+
+    (await _getGuestsUC(params)).fold(
       (error) {
         emit(GuestsState.failed());
       },
       (response) {
-        emit(GuestsState.success(response.data ?? []));
+        if (index == 0) {
+          _onUpdateStatusData(context, response.data ?? []);
+        }
+        emit(GuestsState.success());
       },
     );
+  }
+
+  void _onUpdateStatusData(BuildContext context, List<GuestGroup> items) {
+    final guestGroups = Status.values.map((status) {
+      return GuestGroup(
+        groupName: status.toJson(),
+        groupValue: status.localizedValue(context),
+      );
+    }).toList();
+
+    status.value = guestGroups.map((defaultItem) {
+      final item = items.firstWhere(
+        (e) => e.groupName == defaultItem.groupName,
+        orElse: () => defaultItem,
+      );
+
+      return item.groupName == defaultItem.groupName
+          ? item.copyWith(groupValue: defaultItem.groupValue)
+          : defaultItem;
+    }).toList();
   }
 }

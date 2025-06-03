@@ -143,7 +143,7 @@ abstract class RetrofitService {
   );
 
   @POST(epGuests)
-  Future<HttpResponse<GenericResponse<PaginationData<Guest>>>> getGuests(
+  Future<HttpResponse<GenericResponse<PaginationData<GuestGroup>>>> getGuests(
     @Body() PaginationParams params,
   );
 

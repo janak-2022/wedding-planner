@@ -11,17 +11,24 @@ class GuestsScreen extends StatefulWidget {
 
 class _GuestListScreenState extends State<GuestsScreen>
     with SingleTickerProviderStateMixin {
-  TabController? tabController;
+  TabController? _tabController;
 
   @override
   void initState() {
     super.initState();
-    tabController = TabController(length: 4, vsync: this);
+    _tabController = TabController(length: 4, vsync: this);
+    context.read<GuestsCubit>().getGuests(context, _tabController?.index ?? 0);
+  }
+
+  @override
+  void dispose() {
+    _tabController?.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<GuestsCubit>()..getGuests(context, 0);
+    final cubit = context.read<GuestsCubit>();
 
     final tabs = [
       context.strings.status,
@@ -41,33 +48,45 @@ class _GuestListScreenState extends State<GuestsScreen>
         onPressed: () => cubit.pickContact(context),
         child: const Icon(Icons.add),
       ),
-      body: Column(
-        children: [
-          Container(
-            height: kToolbarHeight - 15,
-            decoration: BoxDecoration(color: AppColors.cTabBackground),
-            child: TabBar(
-              controller: tabController,
-              isScrollable: true,
-              onTap: (index) => cubit.getGuests(context, index),
-              physics: ClampingScrollPhysics(),
-              tabs: List.generate(tabs.length, (index) {
-                return Center(child: Tab(text: tabs[index]));
-              }),
-            ),
-          ),
-          Expanded(
-            child: TabBarView(
-              controller: tabController,
-              children: [
-                TabStatusWidget(),
-                TabTableWidget(),
-                TabMenuWidget(),
-                TabRelationshipWidget(),
-              ],
-            ),
-          ),
-        ],
+      body: BlocBuilder<GuestsCubit, GuestsState>(
+        builder: (context, state) {
+          return Column(
+            children: [
+              Container(
+                height: kToolbarHeight - 15,
+                decoration: BoxDecoration(color: AppColors.cTabBackground),
+                child: TabBar(
+                  controller: _tabController,
+                  isScrollable: true,
+                  physics: ClampingScrollPhysics(),
+                  tabs: List.generate(tabs.length, (index) {
+                    return Center(child: Tab(text: tabs[index]));
+                  }),
+                  onTap: (index) {
+                    if (state.isLoading) {
+                      _tabController?.index =
+                          _tabController?.previousIndex ?? 0;
+                    } else {
+                      cubit.getGuests(context, index);
+                    }
+                  },
+                ),
+              ),
+              Expanded(
+                child: TabBarView(
+                  controller: _tabController,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [
+                    TabStatusWidget(),
+                    TabTableWidget(),
+                    TabMenuWidget(),
+                    TabRelationshipWidget(),
+                  ],
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

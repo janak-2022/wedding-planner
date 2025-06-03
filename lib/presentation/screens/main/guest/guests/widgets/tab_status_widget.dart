@@ -9,69 +9,46 @@ class TabStatusWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<GuestsCubit, GuestsState>(
-      builder: (context, state) {
-        return state.maybeWhen(
-          success: (items) {
-            final toInvited = items.where((e) => e.status == Status.toInvite);
-            final invited = items.where((e) => e.status == Status.invited);
-            final attending = items.where((e) => e.status == Status.accepted);
-            final declined = items.where((e) => e.status == Status.declined);
+    final cubit = context.read<GuestsCubit>();
 
+    return cubit.state.maybeWhen(
+      success: () {
+        return ValueListenableBuilder(
+          valueListenable: cubit.status,
+          builder: (context, snapshot, child) {
             return ListView(
               padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
               children: [
                 GuestCounterWidget(
                   baseColor: AppColors.bluePrimary,
-                  items: [
-                    CountData(
-                      guestCount: attending.length,
-                      statusName: context.strings.attending,
-                    ),
-                    CountData(
-                      guestCount: declined.length,
-                      statusName: context.strings.declined,
-                    ),
-                    CountData(
-                      guestCount: invited.length,
-                      statusName: context.strings.invited,
-                    ),
-                    CountData(
-                      guestCount: toInvited.length,
-                      statusName: context.strings.toInvite,
-                    ),
-                  ],
+                  items: List.generate(snapshot.length, (index) {
+                    final item = snapshot[index];
+                    return CountData(
+                      guestCount: snapshot[index].count,
+                      statusName: snapshot[index].groupValue,
+                    );
+                  }),
                 ),
                 SizedBox(height: 16),
-                CollapsibleSectionWidget(
-                  title: context.strings.toInvite,
-                  count: toInvited.length,
-                  content: _GuestListWidget(items: toInvited.toList()),
-                ),
-                SizedBox(height: 16),
-                CollapsibleSectionWidget(
-                  title: context.strings.invited,
-                  count: invited.length,
-                  content: _GuestListWidget(items: invited.toList()),
-                ),
-                SizedBox(height: 16),
-                CollapsibleSectionWidget(
-                  title: context.strings.declined,
-                  count: declined.length,
-                  content: _GuestListWidget(items: declined.toList()),
-                ),
-                SizedBox(height: 16),
-                CollapsibleSectionWidget(
-                  title: context.strings.attending,
-                  count: attending.length,
-                  content: _GuestListWidget(items: attending.toList()),
+                ListView.separated(
+                  itemCount: snapshot.length,
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  separatorBuilder: (_, __) => SizedBox(height: 16),
+                  itemBuilder: (context, index) {
+                    return CollapsibleSectionWidget(
+                      title: snapshot[index].groupValue,
+                      count: snapshot[index].count,
+                      content: _GuestListWidget(items: snapshot[index].guests),
+                    );
+                  },
                 ),
               ],
             );
           },
-          orElse: () => Center(child: LoadingWidget()),
         );
       },
+      orElse: () => Center(child: LoadingWidget()),
     );
   }
 }
@@ -92,7 +69,7 @@ class _GuestListWidget extends StatelessWidget {
         return Divider(height: 10, color: Colors.transparent);
       },
       itemBuilder: (context, index) {
-        return (items[index].companions?.isNotEmpty ?? false)
+        return items[index].companions.isNotEmpty
             ? CollapsibleWidget(
                 title: (snapshot) {
                   return _GuestInfoWidget(
@@ -155,7 +132,7 @@ class _GuestInfoWidget extends StatelessWidget {
             child: Icon(
               Icons.arrow_back_ios_new_rounded,
               size: 16,
-              color: (item.companions?.isNotEmpty ?? false)
+              color: (item.companions.isNotEmpty ?? false)
                   ? AppColors.cInputIcon
                   : Colors.transparent,
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class TabMenuWidget extends StatelessWidget {
@@ -6,30 +7,67 @@ class TabMenuWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-      children: [
-        GuestCounterWidget(
-          baseColor: AppColors.bluePrimary,
-          items: [
-            CountData(guestCount: 29, statusName: context.strings.nonVeg),
-            CountData(guestCount: 4, statusName: context.strings.veg),
-          ],
-        ),
-        SizedBox(height: 16),
-        CollapsibleSectionWidget(
-          title: context.strings.nonVeg,
-          count: 29,
-          content: _MenuListWidget(count: 29),
-        ),
-        SizedBox(height: 16),
-        CollapsibleSectionWidget(
-          title: context.strings.veg,
-          count: 4,
-          content: _MenuListWidget(count: 13),
-        ),
-      ],
+    final cubit = context.read<GuestsCubit>();
+    return cubit.state.maybeWhen(
+      success: () {
+        return ValueListenableBuilder(
+          valueListenable: cubit.menu,
+          builder: (context, snapshot, child) {
+            return ListView(
+              padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+              children: [
+                GuestCounterWidget(
+                  baseColor: AppColors.bluePrimary,
+                  items: List.generate(snapshot.length, (index) {
+                    return CountData(
+                      guestCount: snapshot[index].count,
+                      statusName: snapshot[index].groupValue.capitalizeFirst(),
+                    );
+                  }),
+                ),
+              ],
+            );
+          },
+        );
+      },
+      orElse: () => Center(child: LoadingWidget()),
     );
+    /*return BlocBuilder<GuestsCubit, GuestsState>(
+      builder: (context, state) {
+        return state.maybeWhen(
+          success: (items) {
+            return ListView(
+              padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+              children: [
+                GuestCounterWidget(
+                  baseColor: AppColors.bluePrimary,
+                  items: [
+                    CountData(
+                      guestCount: 29,
+                      statusName: context.strings.nonVeg,
+                    ),
+                    CountData(guestCount: 4, statusName: context.strings.veg),
+                  ],
+                ),
+                SizedBox(height: 16),
+                CollapsibleSectionWidget(
+                  title: context.strings.nonVeg,
+                  count: 29,
+                  content: _MenuListWidget(count: 29),
+                ),
+                SizedBox(height: 16),
+                CollapsibleSectionWidget(
+                  title: context.strings.veg,
+                  count: 4,
+                  content: _MenuListWidget(count: 13),
+                ),
+              ],
+            );
+          },
+          orElse: () => Center(child: LoadingWidget()),
+        );
+      },
+    );*/
   }
 }
 

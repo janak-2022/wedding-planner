@@ -48,6 +48,24 @@ extension StringExt on String? {
     return value[0].toUpperCase() + value.substring(1);
   }
 
+  String capitalizeFirst() {
+    final value = this ?? '';
+    if (value.isEmpty) return value;
+    return value[0].toUpperCase() + value.substring(1);
+  }
+
+  String capitalizeEachWord() {
+    final value = this ?? '';
+    return value
+        .split(' ')
+        .map(
+          (word) => word.isNotEmpty
+              ? word[0].toUpperCase() + word.substring(1).toLowerCase()
+              : '',
+        )
+        .join(' ');
+  }
+
   String getShortName() {
     final parts = (this ?? '').trim().split(' ');
     if (parts.length >= 2) {

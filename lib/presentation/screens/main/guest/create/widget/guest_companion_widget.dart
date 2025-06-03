@@ -119,7 +119,7 @@ class _GuestInvitationTabsWidget extends StatelessWidget {
             toInvite: () => context.strings.toInvite,
             invited: () => context.strings.invited,
             declined: () => context.strings.declined,
-            accepted: () => context.strings.attending,
+            attending: () => context.strings.attending,
             orElse: () => null,
           ),
           tabs: tabs,

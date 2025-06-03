@@ -4,7 +4,7 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class GuestDataSource {
   const GuestDataSource();
 
-  Future<GenericResponse<List<Guest>>> getGuests(PaginationParams params);
+  Future<GenericResponse<List<GuestGroup>>> getGuests(PaginationParams params);
 
   Future<GenericResponse<String>> createGuest(GuestParams params);
 }
@@ -54,7 +54,7 @@ class GuestDataSourceImpl implements GuestDataSource {
   }
 
   @override
-  Future<GenericResponse<List<Guest>>> getGuests(
+  Future<GenericResponse<List<GuestGroup>>> getGuests(
     PaginationParams params,
   ) async {
     try {
