@@ -40,8 +40,11 @@ class TabRelationshipWidget extends StatelessWidget {
                           ? snapshot[index].groupValue
                           : context.strings.others,
                       count: snapshot[index].count,
-                      content: _RelationshipListWidget(
-                        items: snapshot[index].guests,
+                      content: Padding(
+                        padding: const EdgeInsets.only(top: 10),
+                        child: _RelationshipListWidget(
+                          items: snapshot[index].guests,
+                        ),
                       ),
                     );
                   },
@@ -63,17 +66,18 @@ class _RelationshipListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      itemCount: items.length,
-      shrinkWrap: true,
-      padding: EdgeInsets.only(top: 10),
-      physics: NeverScrollableScrollPhysics(),
-      separatorBuilder: (context, inex) {
-        return Divider(height: 10, color: Colors.transparent);
-      },
-      itemBuilder: (context, index) {
-        return _GuestInfoWidget(item: items[index]);
-      },
+    return BorderedContainerWidget(
+      child: ListView.separated(
+        itemCount: items.length,
+        shrinkWrap: true,
+        physics: NeverScrollableScrollPhysics(),
+        separatorBuilder: (context, inex) {
+          return Divider(height: 10, color: Colors.transparent);
+        },
+        itemBuilder: (context, index) {
+          return _GuestInfoWidget(item: items[index]);
+        },
+      ),
     );
   }
 }

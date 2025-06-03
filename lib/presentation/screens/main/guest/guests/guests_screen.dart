@@ -17,7 +17,7 @@ class _GuestListScreenState extends State<GuestsScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 4, vsync: this);
+    _tabController = TabController(length: 5, vsync: this);
     context.read<GuestsCubit>().getGuests(context, _tabController?.index ?? 0);
   }
 
@@ -68,6 +68,7 @@ class _GuestListScreenState extends State<GuestsScreen>
       context.strings.table,
       context.strings.menu,
       context.strings.relationship,
+      context.strings.accommodation,
     ];
 
     return ScaffoldWidget(
@@ -114,6 +115,7 @@ class _GuestListScreenState extends State<GuestsScreen>
                     TabTableWidget(),
                     TabMenuWidget(),
                     TabRelationshipWidget(),
+                    TabAccommodationWidget(),
                   ],
                 ),
               ),

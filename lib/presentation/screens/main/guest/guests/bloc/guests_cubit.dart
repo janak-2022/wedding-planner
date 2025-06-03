@@ -1,6 +1,5 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -17,10 +16,11 @@ class GuestsCubit extends Cubit<GuestsState> {
   final table = ValueNotifier<List<GuestGroup>>([]);
   final menu = ValueNotifier<List<GuestGroup>>([]);
   final relationship = ValueNotifier<List<GuestGroup>>([]);
+  final accommodation = ValueNotifier<List<GuestGroup>>([]);
 
   String getGroupName(int index) {
-    const groupNames = ['status', 'table', 'menu', 'relationship'];
-    return (index >= 0 && index < groupNames.length) ? groupNames[index] : '';
+    const items = ['status', 'table', 'menu', 'relationship', 'accommodation'];
+    return (index >= 0 && index < items.length) ? items[index] : '';
   }
 
   Future<void> getGuests(BuildContext context, int index) async {
@@ -34,20 +34,22 @@ class GuestsCubit extends Cubit<GuestsState> {
       },
       (response) {
         if (index == 0) {
-          _onUpdateStatusData(context, response.data ?? []);
+          _onUpdateStatus(context, response.data ?? []);
         } else if (index == 1) {
-          _onUpdateTableData(context, response.data ?? []);
+          _onUpdateTable(context, response.data ?? []);
         } else if (index == 2) {
-          _onUpdateMenuData(context, response.data ?? []);
+          _onUpdateMenu(context, response.data ?? []);
         } else if (index == 3) {
-          _onUpdateRelationshipData(context, response.data ?? []);
+          _onUpdateRelationship(context, response.data ?? []);
+        } else if (index == 4) {
+          _onUpdateAccommodation(context, response.data ?? []);
         }
         emit(GuestsState.success());
       },
     );
   }
 
-  void _onUpdateStatusData(BuildContext context, List<GuestGroup> items) {
+  void _onUpdateStatus(BuildContext context, List<GuestGroup> items) {
     final guestGroups = Status.values.map((status) {
       return GuestGroup(
         groupName: status.toJson(),
@@ -67,7 +69,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     }).toList();
   }
 
-  void _onUpdateTableData(BuildContext context, List<GuestGroup> items) {
+  void _onUpdateTable(BuildContext context, List<GuestGroup> items) {
     final guestTables = [
       GuestGroup(
         groupName: 'notAllocated',
@@ -95,7 +97,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     }).toList();
   }
 
-  void _onUpdateMenuData(BuildContext context, List<GuestGroup> items) {
+  void _onUpdateMenu(BuildContext context, List<GuestGroup> items) {
     final groupMenu = List<GuestGroup>.from(items, growable: true);
 
     groupMenu.sort((a, b) {
@@ -111,7 +113,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     menu.value = groupMenu;
   }
 
-  void _onUpdateRelationshipData(BuildContext context, List<GuestGroup> items) {
+  void _onUpdateRelationship(BuildContext context, List<GuestGroup> items) {
     final groupRelationship = List<GuestGroup>.from(items, growable: true);
 
     groupRelationship.sort((a, b) {
@@ -125,5 +127,21 @@ class GuestsCubit extends Cubit<GuestsState> {
     });
 
     relationship.value = groupRelationship;
+  }
+
+  void _onUpdateAccommodation(BuildContext context, List<GuestGroup> items) {
+    final groupAccommodation = List<GuestGroup>.from(items, growable: true);
+
+    groupAccommodation.sort((a, b) {
+      final aIsEmpty = a.groupValue.isEmpty;
+      final bIsEmpty = b.groupValue.isEmpty;
+
+      if (aIsEmpty && !bIsEmpty) return 1;
+      if (!aIsEmpty && bIsEmpty) return -1;
+
+      return 0;
+    });
+
+    accommodation.value = groupAccommodation;
   }
 }
