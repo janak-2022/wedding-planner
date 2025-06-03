@@ -8,4 +8,6 @@ abstract interface class GuestRepository {
   );
 
   ResultFuture<GenericResponse<String>> createTable(GuestParams params);
+
+  ResultFuture<GenericResponse<Guest>> getGuestDetails(String params);
 }

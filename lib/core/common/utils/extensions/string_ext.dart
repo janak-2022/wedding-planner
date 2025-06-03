@@ -76,4 +76,17 @@ extension StringExt on String? {
       return '';
     }
   }
+
+  String get firstName {
+    final parts = (this ?? '').trim().split(RegExp(r'\s+'));
+    return parts.isNotEmpty ? parts.first : '';
+  }
+
+  String get lastName {
+    final parts = (this ?? '').trim().split(RegExp(r'\s+'));
+    if (parts.length >= 2) {
+      return parts.last;
+    }
+    return '';
+  }
 }

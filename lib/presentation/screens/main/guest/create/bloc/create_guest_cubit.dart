@@ -7,13 +7,15 @@ import 'package:image_picker/image_picker.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_guest_cubit.freezed.dart';
+
 part 'create_guest_state.dart';
 
 class CreateGuestCubit extends Cubit<CreateGuestState> {
-  CreateGuestCubit(this._createGuestUC)
+  CreateGuestCubit(this._createGuestUC, this._getGuestDetailsUC)
     : super(const CreateGuestState.initial());
 
   final CreateGuestUC _createGuestUC;
+  final GetGuestDetailsUC _getGuestDetailsUC;
 
   final formKey = GlobalKey<FormState>();
 
@@ -43,6 +45,78 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   void init(BuildContext context) {
     firstname.text = context.getQueryParam(pFirstName);
     lastname.text = context.getQueryParam(pLastName);
+
+    final id = context.getQueryParam(pId);
+    if (id.isNotEmpty) {
+      _getGuestDetails(id);
+    }
+  }
+
+  Future<void> _getGuestDetails(String id) async {
+    emit(CreateGuestState.loading());
+    (await _getGuestDetailsUC(id)).fold(
+      (error) {
+        error.message.showSnackBar();
+        emit(CreateGuestState.failed());
+      },
+      (response) {
+        firstname.text = response.data?.firstName ?? '';
+        lastname.text = response.data?.lastName ?? '';
+        status.value = response.data?.status;
+        age.text = response.data?.age.toString() ?? '';
+        gender.value = response.data?.gender;
+        ageGroup.value = response.data?.ageGroup;
+        table.value = response.data?.table;
+        menu.value = response.data?.menu;
+        event.value = response.data?.event;
+        tags.value = response.data?.tag ?? [];
+
+        final companions = response.data?.companions.map((e) {
+          return CompanionParams(
+            id: e.id,
+            firstName: e.firstName,
+            lastName: e.lastName,
+            status: e.status,
+            age: e.age,
+            gender: e.gender,
+            ageGroup: e.ageGroup,
+            table: e.table,
+            menu: e.menu,
+            event: response.data?.event,
+            tag: response.data?.tag ?? [],
+          );
+        }).toList();
+
+        this.companions.value = companions ?? [];
+
+        relation.value = response.data?.relationship;
+        address.text = response.data?.address ?? '';
+        notes.text = response.data?.notes ?? '';
+        accommodation.value = response.data?.accommodation;
+
+        final fields = response.data?.dynamicField.map((e) {
+          return DynamicFieldParams(id: e.id, key: e.key, value: e.value);
+        }).toList();
+
+        final controller = fields?.map((e) {
+          return TextEditingController(text: e.value);
+        }).toList();
+
+        fieldControllers.addAll(controller ?? []);
+        this.fields.value = fields ?? [];
+
+        giftDescription.text = response.data?.gift?.description ?? '';
+        giftValue.text = response.data?.gift?.value ?? '';
+
+        final attachments = response.data?.attachments.map((e) {
+          return '$baseUrl$e';
+        }).toList();
+
+        this.attachments.value = attachments ?? [];
+
+        emit(CreateGuestState.success());
+      },
+    );
   }
 
   List<CompanionParams> _getGuestCompanions() {
@@ -50,6 +124,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
       final tags = (e.tag?.isNotEmpty ?? false) ? e.tag : null;
 
       return CompanionParams(
+        id: e.id,
         firstName: e.firstName,
         lastName: e.lastName,
         status: e.status,
@@ -59,7 +134,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         table: e.table,
         menu: e.menu,
         event: e.event,
-        // tag: tags,
+        tag: tags,
       );
     }).toList();
   }
@@ -119,7 +194,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
   Future<void> onCreateGuest(BuildContext context) async {
     if (formKey.currentState?.validate() ?? false) {
-      emit(CreateGuestState.loading());
+      emit(CreateGuestState.submit());
       (await _createGuestUC(_getGuest())).fold(
         (error) {
           error.message.showSnackBar();

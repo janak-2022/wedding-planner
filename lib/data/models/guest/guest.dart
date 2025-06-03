@@ -19,10 +19,19 @@ abstract class Guest with _$Guest {
     Status? status,
     DropDown? table,
     DropDown? menu,
+    DropDown? event,
     DropDown? relationship,
+    DropDown? accommodation,
+    Gift? gift,
+    @Default(0) int age,
+    @Default('') String address,
+    @Default('') String notes,
     @Default(0) int companionCount,
     @Default([]) List<Companion> companions,
+    @Default([]) List<DropDown> tag,
     @Default([]) List<DynamicField> dynamicField,
+    @Default([]) List<String> attachments,
+    DateTime? createdAt,
   }) = _Guest;
 
   factory Guest.fromJson(Map<String, dynamic> json) => _$GuestFromJson(json);
@@ -37,16 +46,30 @@ abstract class Companion with _$Companion {
     @Default('') String firstName,
     @Default('') String lastName,
     @Default('') String fullName,
+    int? age,
     Gender? gender,
     AgeGroup? ageGroup,
     Status? status,
     DropDown? table,
     DropDown? menu,
+    @Default([]) List<DropDown> tag,
     @Default([]) List<DynamicField> dynamicField,
   }) = _Companion;
 
   factory Companion.fromJson(Map<String, dynamic> json) =>
       _$CompanionFromJson(json);
+}
+
+@freezed
+abstract class Gift with _$Gift {
+  const Gift._();
+
+  const factory Gift({
+    @Default('') String description,
+    @Default('') String value,
+  }) = _Gift;
+
+  factory Gift.fromJson(Map<String, dynamic> json) => _$GiftFromJson(json);
 }
 
 @freezed

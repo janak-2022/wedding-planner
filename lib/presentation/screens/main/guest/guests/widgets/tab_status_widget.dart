@@ -60,6 +60,8 @@ class _GuestListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
     return ListView.separated(
       itemCount: items.length,
       shrinkWrap: true,
@@ -75,21 +77,35 @@ class _GuestListWidget extends StatelessWidget {
                   return _GuestInfoWidget(
                     item: items[index],
                     expanded: snapshot,
+                    onTap: () {
+                      cubit.onGuestDetails(context, index, id: items[index].id);
+                    },
                   );
                 },
                 content: _GuestMemberList(items: items[index].companions),
               )
-            : _GuestInfoWidget(item: items[index], expanded: false);
+            : _GuestInfoWidget(
+                item: items[index],
+                expanded: false,
+                onTap: () {
+                  cubit.onGuestDetails(context, index, id: items[index].id);
+                },
+              );
       },
     );
   }
 }
 
 class _GuestInfoWidget extends StatelessWidget {
-  const _GuestInfoWidget({required this.item, required this.expanded});
+  const _GuestInfoWidget({
+    required this.item,
+    required this.expanded,
+    required this.onTap,
+  });
 
   final Guest item;
   final bool expanded;
+  final void Function() onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -98,20 +114,24 @@ class _GuestInfoWidget extends StatelessWidget {
     return ContainerWidget(
       child: Row(
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${item.fullName} ${companion}',
-                style: context.textStyles.textStyle14.copyWith(
-                  fontWeight: FontWeight.w500,
-                  height: 1,
-                ),
+          Expanded(
+            child: InkWell(
+              onTap: onTap,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${item.fullName} ${companion}',
+                    style: context.textStyles.textStyle14.copyWith(
+                      fontWeight: FontWeight.w500,
+                      height: 1,
+                    ),
+                  ),
+                  _ShortCompanionsWidget(items: item.companions),
+                ],
               ),
-              _ShortCompanionsWidget(items: item.companions),
-            ],
+            ),
           ),
-          Spacer(),
           item.relationship != null
               ? ContainerWidget(
                   background: AppColors.bluePrimarySwatch.shade200,

@@ -7,6 +7,8 @@ abstract interface class GuestDataSource {
   Future<GenericResponse<List<GuestGroup>>> getGuests(PaginationParams params);
 
   Future<GenericResponse<String>> createGuest(GuestParams params);
+
+  Future<GenericResponse<Guest>> getGuestDetails(String params);
 }
 
 class GuestDataSourceImpl implements GuestDataSource {
@@ -66,6 +68,21 @@ class GuestDataSourceImpl implements GuestDataSource {
         message: response.message,
         data: response.data?.docs,
       );
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<Guest>> getGuestDetails(String params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.getGuestDetails(params);
+      });
+
+      return response;
     } on ApiException {
       rethrow;
     } on NetworkException {

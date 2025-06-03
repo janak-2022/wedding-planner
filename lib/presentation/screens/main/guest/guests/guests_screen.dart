@@ -31,8 +31,8 @@ class _GuestListScreenState extends State<GuestsScreen>
     final picker = FlutterNativeContactPicker();
     final contact = await picker.selectContact();
     if (contact != null) {
-      final firstName = _getFirstName(contact.fullName ?? '');
-      final lastName = _getLastName(contact.fullName ?? '');
+      final firstName = contact.fullName.firstName;
+      final lastName = contact.fullName.lastName;
 
       final result = await CreateGuestRoutes(
         firstName: firstName,
@@ -44,19 +44,6 @@ class _GuestListScreenState extends State<GuestsScreen>
         context.read<GuestsCubit>().getGuests(context, index);
       }
     }
-  }
-
-  String _getFirstName(String fullName) {
-    final parts = fullName.trim().split(RegExp(r'\s+'));
-    return parts.isNotEmpty ? parts.first : '';
-  }
-
-  String _getLastName(String fullName) {
-    final parts = fullName.trim().split(RegExp(r'\s+'));
-    if (parts.length >= 2) {
-      return parts.last;
-    }
-    return '';
   }
 
   @override
@@ -79,7 +66,10 @@ class _GuestListScreenState extends State<GuestsScreen>
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => _pickContact(context),
+        onPressed: () {
+          final index = _tabController?.index ?? 0;
+          cubit.onCreateGuestTap(context, index);
+        },
         child: const Icon(Icons.add),
       ),
       body: BlocBuilder<GuestsCubit, GuestsState>(

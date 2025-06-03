@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -14,59 +15,69 @@ class CreateGuestScreen extends StatelessWidget {
 
     return ScaffoldWidget(
       appBar: AppBarWidget(title: context.strings.addGuest),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-        child: Form(
-          key: cubit.formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              GuestCompanionWidget(
-                firstname: cubit.firstname,
-                lastname: cubit.lastname,
-                status: cubit.status,
-                details: cubit.details,
-                age: cubit.age,
-                gender: cubit.gender,
-                ageGroup: cubit.ageGroup,
-                table: cubit.table,
-                menu: cubit.menu,
-                event: cubit.event,
-                tags: cubit.tags,
-              ),
-              SizedBox(height: 10),
-              GuestCompanionsListWidget(),
-              SizedBox(height: 10),
-              GuestRelationshipsWidget(),
-              SizedBox(height: 10),
-              _GuestAddressWidget(),
-              SizedBox(height: 10),
-              _GuestNotesWidget(),
-              SizedBox(height: 10),
-              GuestAccommodationsWidget(),
-              SizedBox(height: 10),
-              GuestExtraFieldsWidget(),
-              SizedBox(height: 10),
-              GuestGiftWidget(),
-              SizedBox(height: 10),
-              _AttachmentWidget(),
-              SizedBox(height: 32),
-              BlocBuilder<CreateGuestCubit, CreateGuestState>(
-                builder: (context, state) {
-                  return ButtonWidget.elevated(
-                    text: context.strings.save,
-                    autoResize: false,
-                    state: state.maybeWhen(
-                      loading: () => ButtonState.loading,
-                      orElse: () => ButtonState.enable,
+      body: BlocBuilder<CreateGuestCubit, CreateGuestState>(
+        buildWhen: (_, state) {
+          return state.maybeWhen(submit: () => false, orElse: () => true);
+        },
+        builder: (context, state) {
+          return state.maybeWhen(
+            loading: () => Center(child: LoadingWidget()),
+            orElse: () => SingleChildScrollView(
+              padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+              child: Form(
+                key: cubit.formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    GuestCompanionWidget(
+                      firstname: cubit.firstname,
+                      lastname: cubit.lastname,
+                      status: cubit.status,
+                      details: cubit.details,
+                      age: cubit.age,
+                      gender: cubit.gender,
+                      ageGroup: cubit.ageGroup,
+                      table: cubit.table,
+                      menu: cubit.menu,
+                      event: cubit.event,
+                      tags: cubit.tags,
                     ),
-                    onPressed: () => cubit.onCreateGuest(context),
-                  );
-                },
+                    SizedBox(height: 10),
+                    GuestCompanionsListWidget(),
+                    SizedBox(height: 10),
+                    GuestRelationshipsWidget(),
+                    SizedBox(height: 10),
+                    _GuestAddressWidget(),
+                    SizedBox(height: 10),
+                    _GuestNotesWidget(),
+                    SizedBox(height: 10),
+                    GuestAccommodationsWidget(),
+                    SizedBox(height: 10),
+                    GuestExtraFieldsWidget(),
+                    SizedBox(height: 10),
+                    GuestGiftWidget(),
+                    SizedBox(height: 10),
+                    _AttachmentWidget(),
+                    SizedBox(height: 32),
+                    BlocBuilder<CreateGuestCubit, CreateGuestState>(
+                      builder: (context, state) {
+                        return ButtonWidget.elevated(
+                          text: context.strings.save,
+                          autoResize: false,
+                          state: state.maybeWhen(
+                            submit: () => ButtonState.loading,
+                            orElse: () => ButtonState.enable,
+                          ),
+                          onPressed: () => cubit.onCreateGuest(context),
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -180,11 +191,9 @@ class _AttachmentItemWidget extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
-            child: Image.file(
-              File(filePath),
-              width: 55,
-              height: 55,
-              fit: BoxFit.cover,
+            child: Container(
+              color: AppColors.cDivider,
+              child: _AttachmentImageWidget(filePath: filePath),
             ),
           ),
           SizedBox(width: 10),
@@ -232,5 +241,34 @@ class _AttachmentItemWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+class _AttachmentImageWidget extends StatelessWidget {
+  const _AttachmentImageWidget({required this.filePath});
+
+  final String filePath;
+
+  @override
+  Widget build(BuildContext context) {
+    if (filePath.startsWith('http') || filePath.startsWith('https')) {
+      return CachedNetworkImage(
+        imageUrl: filePath,
+        fit: BoxFit.cover,
+        height: 55,
+        width: 55,
+        cacheManager: CachedNetworkImageProvider.defaultCacheManager,
+        progressIndicatorBuilder: (context, url, downloadProgress) {
+          return Center(child: LoadingWidget());
+        },
+        errorWidget: (context, url, error) {
+          return const Center(
+            child: Icon(Icons.error, size: 26, color: Colors.red),
+          );
+        },
+      );
+    }
+
+    return Image.file(File(filePath), width: 55, height: 55, fit: BoxFit.cover);
   }
 }

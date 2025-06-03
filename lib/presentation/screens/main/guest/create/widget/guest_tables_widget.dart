@@ -51,12 +51,12 @@ class GuestTablesWidget extends StatelessWidget {
                     SvgPicture.asset(AppIcons.icTable),
                     const SizedBox(width: 10),
                     Text(item.name, style: context.textStyles.textStyle16),
-                    Spacer(),
+                    /*Spacer(),
                     Text(
                       '${item.allocated}/${item.capacity}',
                       style: context.textStyles.textStyle16,
                     ),
-                    SizedBox(width: 10),
+                    SizedBox(width: 10),*/
                   ],
                 );
               },

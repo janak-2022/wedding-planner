@@ -5,6 +5,7 @@ import 'package:perfect_wedding_planner/index.dart';
 
 part 'router_builder.g.dart';
 
+const String pId = 'id';
 const String pCode = 'code';
 const String pMobile = 'mobile';
 const String pImage = 'image';
@@ -181,8 +182,9 @@ class OnboardingQuestionsRoute extends GoRouteData {
   path: '${RoutesNames.root}${RoutesNames.createGuest}',
 )
 class CreateGuestRoutes extends GoRouteData {
-  CreateGuestRoutes({this.firstName, this.lastName});
+  CreateGuestRoutes({this.id, this.firstName, this.lastName});
 
+  final String? id;
   final String? firstName;
   final String? lastName;
 

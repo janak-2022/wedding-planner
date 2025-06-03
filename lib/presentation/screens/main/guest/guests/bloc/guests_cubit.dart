@@ -1,10 +1,10 @@
-import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'guests_cubit.freezed.dart';
-
 part 'guests_state.dart';
 
 class GuestsCubit extends Cubit<GuestsState> {
@@ -17,6 +17,34 @@ class GuestsCubit extends Cubit<GuestsState> {
   final menu = ValueNotifier<List<GuestGroup>>([]);
   final relationship = ValueNotifier<List<GuestGroup>>([]);
   final accommodation = ValueNotifier<List<GuestGroup>>([]);
+
+  Future<void> onCreateGuestTap(BuildContext context, int index) async {
+    final picker = FlutterNativeContactPicker();
+    final contact = await picker.selectContact();
+    if (contact != null) {
+      final firstName = contact.fullName.firstName;
+      final lastName = contact.fullName.lastName;
+      onGuestDetails(context, index, firstName: firstName, lastName: lastName);
+    }
+  }
+
+  Future<void> onGuestDetails(
+    BuildContext context,
+    int index, {
+    String? id,
+    String? firstName,
+    String? lastName,
+  }) async {
+    final result = await CreateGuestRoutes(
+      id: id,
+      firstName: firstName,
+      lastName: lastName,
+    ).push<bool>(context);
+
+    if (result == true) {
+      context.read<GuestsCubit>().getGuests(context, index);
+    }
+  }
 
   String getGroupName(int index) {
     const items = ['status', 'table', 'menu', 'relationship', 'accommodation'];

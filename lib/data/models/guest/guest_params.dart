@@ -2,7 +2,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'guest_params.freezed.dart';
-
 part 'guest_params.g.dart';
 
 String? _emptyToNull(String? value) {
@@ -49,6 +48,7 @@ abstract class CompanionParams with _$CompanionParams {
   const CompanionParams._();
 
   const factory CompanionParams({
+    @JsonKey(name: '_id', includeIfNull: false) String? id,
     required String firstName,
     required String lastName,
     Status? status,
@@ -83,8 +83,7 @@ abstract class DynamicFieldParams with _$DynamicFieldParams {
   const DynamicFieldParams._();
 
   const factory DynamicFieldParams({
-    @JsonKey(name: '_id', includeFromJson: false, includeToJson: false)
-    String? id,
+    @JsonKey(name: '_id', includeIfNull: false) String? id,
     @JsonKey(toJson: _emptyToNull) String? key,
     @JsonKey(toJson: _emptyToNull) String? value,
   }) = _DynamicFieldParams;
