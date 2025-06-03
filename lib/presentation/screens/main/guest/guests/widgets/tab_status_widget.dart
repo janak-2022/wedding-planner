@@ -16,15 +16,16 @@ class TabStatusWidget extends StatelessWidget {
         return ValueListenableBuilder(
           valueListenable: cubit.status,
           builder: (context, snapshot, child) {
+            final counts = snapshot.reversed.toList();
             return ListView(
               padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
               children: [
                 GuestCounterWidget(
                   baseColor: AppColors.bluePrimary,
-                  items: List.generate(snapshot.length, (index) {
+                  items: List.generate(counts.length, (index) {
                     return CountData(
-                      guestCount: snapshot[index].count,
-                      statusName: snapshot[index].groupValue,
+                      guestCount: counts[index].count,
+                      statusName: counts[index].groupValue,
                     );
                   }),
                 ),
@@ -111,18 +112,20 @@ class _GuestInfoWidget extends StatelessWidget {
             ],
           ),
           Spacer(),
-          ContainerWidget(
-            background: AppColors.bluePrimarySwatch.shade200,
-            padding: EdgeInsets.symmetric(vertical: 4, horizontal: 10),
-            child: Text(
-              'Bride Family',
-              style: context.textStyles.textStyle12.copyWith(
-                fontWeight: FontWeight.w500,
-                color: AppColors.cTextBlue,
-                height: 1,
-              ),
-            ),
-          ),
+          item.relationship != null
+              ? ContainerWidget(
+                  background: AppColors.bluePrimarySwatch.shade200,
+                  padding: EdgeInsets.symmetric(vertical: 4, horizontal: 10),
+                  child: Text(
+                    item.relationship?.name ?? '',
+                    style: context.textStyles.textStyle12.copyWith(
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.cTextBlue,
+                      height: 1,
+                    ),
+                  ),
+                )
+              : SizedBox.shrink(),
           SizedBox(width: 8),
           Transform.rotate(
             angle: expanded ? math.pi / 2 : -math.pi / 2,
