@@ -22,7 +22,6 @@ class TabStatusWidget extends StatelessWidget {
                 GuestCounterWidget(
                   baseColor: AppColors.bluePrimary,
                   items: List.generate(snapshot.length, (index) {
-                    final item = snapshot[index];
                     return CountData(
                       guestCount: snapshot[index].count,
                       statusName: snapshot[index].groupValue,
@@ -77,7 +76,7 @@ class _GuestListWidget extends StatelessWidget {
                     expanded: snapshot,
                   );
                 },
-                content: _GuestMemberList(items: items[index].companions ?? []),
+                content: _GuestMemberList(items: items[index].companions),
               )
             : _GuestInfoWidget(item: items[index], expanded: false);
       },
@@ -93,9 +92,7 @@ class _GuestInfoWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final companion = (item.companionCount ?? 0) > 0
-        ? '+${item.companionCount ?? 0}'
-        : '';
+    final companion = item.companionCount > 0 ? '+${item.companionCount}' : '';
 
     return ContainerWidget(
       child: Row(
@@ -110,7 +107,7 @@ class _GuestInfoWidget extends StatelessWidget {
                   height: 1,
                 ),
               ),
-              _ShortCompanionsWidget(items: item.companions ?? []),
+              _ShortCompanionsWidget(items: item.companions),
             ],
           ),
           Spacer(),
@@ -132,7 +129,7 @@ class _GuestInfoWidget extends StatelessWidget {
             child: Icon(
               Icons.arrow_back_ios_new_rounded,
               size: 16,
-              color: (item.companions.isNotEmpty ?? false)
+              color: item.companions.isNotEmpty
                   ? AppColors.cInputIcon
                   : Colors.transparent,
             ),
@@ -158,7 +155,7 @@ class _ShortCompanionsWidget extends StatelessWidget {
           runSpacing: 6,
           children: List.generate(items.length, (index) {
             final name = items[index].fullName;
-            return ShortNameWidget(name: name ?? '');
+            return ShortNameWidget(name: name);
           }),
         ),
       );
@@ -191,7 +188,7 @@ class _GuestMemberList extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        items[index].fullName ?? '',
+                        items[index].fullName,
                         style: context.textStyles.textStyle14.copyWith(
                           fontWeight: FontWeight.w500,
                           height: 1,

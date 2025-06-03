@@ -23,7 +23,7 @@ class ImageViewScreen extends StatelessWidget {
 class _ImageSelectorWidget extends StatelessWidget {
   final String? imagePath;
 
-  const _ImageSelectorWidget({super.key, required this.imagePath});
+  const _ImageSelectorWidget({required this.imagePath});
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +49,7 @@ class _ImageSelectorWidget extends StatelessWidget {
 class _RemoteImageWidget extends StatelessWidget {
   final String imageUrl;
 
-  const _RemoteImageWidget({super.key, required this.imageUrl});
+  const _RemoteImageWidget({required this.imageUrl});
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +74,7 @@ class _RemoteImageWidget extends StatelessWidget {
 class _LocalImageWidget extends StatelessWidget {
   final String filePath;
 
-  const _LocalImageWidget({super.key, required this.filePath});
+  const _LocalImageWidget({required this.filePath});
 
   @override
   Widget build(BuildContext context) {
