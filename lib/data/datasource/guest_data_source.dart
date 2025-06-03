@@ -6,7 +6,9 @@ abstract interface class GuestDataSource {
 
   Future<GenericResponse<List<GuestGroup>>> getGuests(PaginationParams params);
 
-  Future<GenericResponse<String>> createGuest(GuestParams params);
+  Future<GenericResponse<Guest>> createGuest(GuestParams params);
+
+  Future<GenericResponse<Guest>> updateGuest(GuestParams params);
 
   Future<GenericResponse<Guest>> getGuestDetails(String params);
 }
@@ -18,7 +20,7 @@ class GuestDataSourceImpl implements GuestDataSource {
   final RetrofitService _retrofitService;
 
   @override
-  Future<GenericResponse<String>> createGuest(GuestParams params) async {
+  Future<GenericResponse<Guest>> createGuest(GuestParams params) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.createGuest(params);
@@ -39,14 +41,13 @@ class GuestDataSourceImpl implements GuestDataSource {
           }).toList(),
           eagerError: true,
         );
-        return GenericResponse.success(
-          message: response.message,
-          data: response.data?.id,
-        );
       }
+
+      final details = await getGuestDetails(response.data?.id ?? '');
+
       return GenericResponse.success(
         message: response.message,
-        data: response.data?.id,
+        data: details.data,
       );
     } on ApiException {
       rethrow;
@@ -67,6 +68,43 @@ class GuestDataSourceImpl implements GuestDataSource {
       return GenericResponse.success(
         message: response.message,
         data: response.data?.docs,
+      );
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<Guest>> updateGuest(GuestParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.updateGuest(params.id ?? '', params);
+      });
+
+      final items = response.data?.details ?? [];
+
+      if (items.isNotEmpty) {
+        await Future.wait(
+          items.mapIndexed((index, item) {
+            return requestUpload(
+              _networkInfo,
+              _retrofitService,
+              endpoint: item.data.url,
+              filePath: params.attachments?[index] ?? '',
+              fields: item.data.fields,
+            );
+          }).toList(),
+          eagerError: true,
+        );
+      }
+
+      final details = await getGuestDetails(params.id ?? '');
+
+      return GenericResponse.success(
+        message: response.message,
+        data: details.data,
       );
     } on ApiException {
       rethrow;

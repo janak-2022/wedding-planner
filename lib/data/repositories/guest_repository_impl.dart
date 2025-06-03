@@ -21,9 +21,21 @@ class GuestRepositoryImpl implements GuestRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<String>> createTable(GuestParams params) async {
+  ResultFuture<GenericResponse<Guest>> createTable(GuestParams params) async {
     try {
       final result = await _dataSource.createGuest(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<GenericResponse<Guest>> updateGuest(GuestParams params) async {
+    try {
+      final result = await _dataSource.updateGuest(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));

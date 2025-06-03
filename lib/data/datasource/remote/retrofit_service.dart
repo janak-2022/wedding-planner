@@ -153,6 +153,12 @@ abstract class RetrofitService {
   );
 
   @GET(epGuestDetails)
+  Future<HttpResponse<GenericResponse<FileUploadData>>> updateGuest(
+    @Path(pkId) String id,
+    @Body() GuestParams params,
+  );
+
+  @GET(epGuestDetails)
   Future<HttpResponse<GenericResponse<Guest>>> getGuestDetails(
     @Path(pkId) String id,
   );

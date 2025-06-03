@@ -5,6 +5,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'guests_cubit.freezed.dart';
+
 part 'guests_state.dart';
 
 class GuestsCubit extends Cubit<GuestsState> {
@@ -17,20 +18,20 @@ class GuestsCubit extends Cubit<GuestsState> {
   final menu = ValueNotifier<List<GuestGroup>>([]);
   final relationship = ValueNotifier<List<GuestGroup>>([]);
   final accommodation = ValueNotifier<List<GuestGroup>>([]);
+  final currentPage = ValueNotifier(0);
 
-  Future<void> onCreateGuestTap(BuildContext context, int index) async {
+  Future<void> onCreateGuestTap(BuildContext context) async {
     final picker = FlutterNativeContactPicker();
     final contact = await picker.selectContact();
     if (contact != null) {
       final firstName = contact.fullName.firstName;
       final lastName = contact.fullName.lastName;
-      onGuestDetails(context, index, firstName: firstName, lastName: lastName);
+      onGuestDetails(context, firstName: firstName, lastName: lastName);
     }
   }
 
   Future<void> onGuestDetails(
-    BuildContext context,
-    int index, {
+    BuildContext context, {
     String? id,
     String? firstName,
     String? lastName,
@@ -39,10 +40,10 @@ class GuestsCubit extends Cubit<GuestsState> {
       id: id,
       firstName: firstName,
       lastName: lastName,
-    ).push<bool>(context);
+    ).push<Guest>(context);
 
-    if (result == true) {
-      context.read<GuestsCubit>().getGuests(context, index);
+    if (result != null) {
+      Future.microtask(() => getGuests(context));
     }
   }
 
@@ -51,25 +52,25 @@ class GuestsCubit extends Cubit<GuestsState> {
     return (index >= 0 && index < items.length) ? items[index] : '';
   }
 
-  Future<void> getGuests(BuildContext context, int index) async {
+  Future<void> getGuests(BuildContext context) async {
     emit(const GuestsState.loading());
 
-    final params = PaginationParams(groupBy: getGroupName(index));
+    final params = PaginationParams(groupBy: getGroupName(currentPage.value));
 
     (await _getGuestsUC(params)).fold(
       (error) {
         emit(GuestsState.failed());
       },
       (response) {
-        if (index == 0) {
+        if (currentPage.value == 0) {
           _onUpdateStatus(context, response.data ?? []);
-        } else if (index == 1) {
+        } else if (currentPage.value == 1) {
           _onUpdateTable(context, response.data ?? []);
-        } else if (index == 2) {
+        } else if (currentPage.value == 2) {
           _onUpdateMenu(context, response.data ?? []);
-        } else if (index == 3) {
+        } else if (currentPage.value == 3) {
           _onUpdateRelationship(context, response.data ?? []);
-        } else if (index == 4) {
+        } else if (currentPage.value == 4) {
           _onUpdateAccommodation(context, response.data ?? []);
         }
         emit(GuestsState.success());

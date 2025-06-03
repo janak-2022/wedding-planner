@@ -277,6 +277,20 @@ class _AttachmentImageWidget extends StatelessWidget {
       );
     }
 
-    return Image.file(File(filePath), width: 40, height: 40, fit: BoxFit.cover);
+    return Image.file(
+      File(filePath),
+      width: 40,
+      height: 40,
+      fit: BoxFit.cover,
+      errorBuilder: (context, url, error) {
+        return SizedBox(
+          width: 40,
+          height: 40,
+          child: const Center(
+            child: Icon(Icons.error, size: 26, color: Colors.red),
+          ),
+        );
+      },
+    );
   }
 }

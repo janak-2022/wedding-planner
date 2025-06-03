@@ -15,7 +15,7 @@ class TabStatusWidget extends StatelessWidget {
       success: () {
         return ValueListenableBuilder(
           valueListenable: cubit.status,
-          builder: (context, snapshot, child) {
+          builder: (_, snapshot, child) {
             final counts = snapshot.reversed.toList();
             return ListView(
               padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
@@ -35,7 +35,7 @@ class TabStatusWidget extends StatelessWidget {
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
                   separatorBuilder: (_, __) => SizedBox(height: 16),
-                  itemBuilder: (context, index) {
+                  itemBuilder: (_, index) {
                     return CollapsibleSectionWidget(
                       title: snapshot[index].groupValue,
                       count: snapshot[index].count,
@@ -78,7 +78,7 @@ class _GuestListWidget extends StatelessWidget {
                     item: items[index],
                     expanded: snapshot,
                     onTap: () {
-                      cubit.onGuestDetails(context, index, id: items[index].id);
+                      cubit.onGuestDetails(context, id: items[index].id);
                     },
                   );
                 },
@@ -88,7 +88,7 @@ class _GuestListWidget extends StatelessWidget {
                 item: items[index],
                 expanded: false,
                 onTap: () {
-                  cubit.onGuestDetails(context, index, id: items[index].id);
+                  cubit.onGuestDetails(context, id: items[index].id);
                 },
               );
       },

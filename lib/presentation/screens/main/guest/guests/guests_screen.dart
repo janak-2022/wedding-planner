@@ -18,32 +18,13 @@ class _GuestListScreenState extends State<GuestsScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 5, vsync: this);
-    context.read<GuestsCubit>().getGuests(context, _tabController?.index ?? 0);
+    context.read<GuestsCubit>().getGuests(context);
   }
 
   @override
   void dispose() {
     _tabController?.dispose();
     super.dispose();
-  }
-
-  Future<void> _pickContact(BuildContext context) async {
-    final picker = FlutterNativeContactPicker();
-    final contact = await picker.selectContact();
-    if (contact != null) {
-      final firstName = contact.fullName.firstName;
-      final lastName = contact.fullName.lastName;
-
-      final result = await CreateGuestRoutes(
-        firstName: firstName,
-        lastName: lastName,
-      ).push<bool>(context);
-
-      if (result == true) {
-        final index = _tabController?.index ?? 0;
-        context.read<GuestsCubit>().getGuests(context, index);
-      }
-    }
   }
 
   @override
@@ -66,10 +47,7 @@ class _GuestListScreenState extends State<GuestsScreen>
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          final index = _tabController?.index ?? 0;
-          cubit.onCreateGuestTap(context, index);
-        },
+        onPressed: () => cubit.onCreateGuestTap(context),
         child: const Icon(Icons.add),
       ),
       body: BlocBuilder<GuestsCubit, GuestsState>(
@@ -91,7 +69,8 @@ class _GuestListScreenState extends State<GuestsScreen>
                       _tabController?.index =
                           _tabController?.previousIndex ?? 0;
                     } else {
-                      cubit.getGuests(context, index);
+                      cubit.currentPage.value = index;
+                      cubit.getGuests(context);
                     }
                   },
                 ),

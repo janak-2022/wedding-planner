@@ -20,6 +20,7 @@ class GuestTabsWidget extends StatelessWidget {
     return FormField(
       autovalidateMode: AutovalidateMode.onUserInteraction,
       validator: validator,
+      initialValue: selected,
       builder: (field) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,

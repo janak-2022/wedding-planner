@@ -7,7 +7,9 @@ abstract interface class GuestRepository {
     PaginationParams params,
   );
 
-  ResultFuture<GenericResponse<String>> createTable(GuestParams params);
+  ResultFuture<GenericResponse<Guest>> createTable(GuestParams params);
+
+  ResultFuture<GenericResponse<Guest>> updateGuest(GuestParams params);
 
   ResultFuture<GenericResponse<Guest>> getGuestDetails(String params);
 }

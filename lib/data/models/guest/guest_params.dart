@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'guest_params.freezed.dart';
+
 part 'guest_params.g.dart';
 
 String? _emptyToNull(String? value) {
@@ -28,6 +29,7 @@ abstract class GuestParams with _$GuestParams {
   const GuestParams._();
 
   const factory GuestParams({
+    @JsonKey(includeFromJson: false, includeToJson: false) String? id,
     required CompanionParams mainGuest,
     List<CompanionParams>? companions,
     @JsonKey(toJson: _emptyToNull) String? relationship,

@@ -11,10 +11,14 @@ part 'create_guest_cubit.freezed.dart';
 part 'create_guest_state.dart';
 
 class CreateGuestCubit extends Cubit<CreateGuestState> {
-  CreateGuestCubit(this._createGuestUC, this._getGuestDetailsUC)
-    : super(const CreateGuestState.initial());
+  CreateGuestCubit(
+    this._createGuestUC,
+    this._updateGuestUC,
+    this._getGuestDetailsUC,
+  ) : super(const CreateGuestState.initial());
 
   final CreateGuestUC _createGuestUC;
+  final UpdateGuestUC _updateGuestUC;
   final GetGuestDetailsUC _getGuestDetailsUC;
 
   final formKey = GlobalKey<FormState>();
@@ -127,11 +131,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         giftDescription.text = response.data?.gift?.description ?? '';
         giftValue.text = response.data?.gift?.value ?? '';
 
-        final attachments = response.data?.attachments.map((e) {
-          return '$baseUrl$e';
-        }).toList();
-
-        this.attachments.value = attachments ?? [];
+        this.attachments.value = response.data?.attachments ?? [];
 
         emit(CreateGuestState.success());
       },
@@ -182,7 +182,11 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   }
 
   List<String>? _getAttachments() {
-    final items = attachments.value.map((e) => e).toList();
+    final items = attachments.value
+        .where((e) => !e.startsWith('http') && !e.startsWith('https'))
+        .map((e) => e)
+        .toList();
+
     return items.isNotEmpty ? items : null;
   }
 
@@ -213,18 +217,34 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
   Future<void> onCreateGuest(BuildContext context) async {
     if (formKey.currentState?.validate() ?? false) {
-      emit(CreateGuestState.submit());
-      (await _createGuestUC(_getGuest())).fold(
-        (error) {
-          error.message.showSnackBar();
-          emit(CreateGuestState.failed());
-        },
-        (response) {
-          response.message.showToast();
-          emit(CreateGuestState.success());
-          context.pop(true);
-        },
-      );
+      if (guest.value?.id.isNotEmpty ?? false) {
+        emit(CreateGuestState.submit());
+        final params = _getGuest().copyWith(id: guest.value?.id);
+        (await _updateGuestUC(params)).fold(
+          (error) {
+            error.message.showSnackBar();
+            emit(CreateGuestState.failed());
+          },
+          (response) {
+            response.message.showToast();
+            emit(CreateGuestState.success());
+            context.pop(response.data);
+          },
+        );
+      } else {
+        emit(CreateGuestState.submit());
+        (await _createGuestUC(_getGuest())).fold(
+          (error) {
+            error.message.showSnackBar();
+            emit(CreateGuestState.failed());
+          },
+          (response) {
+            response.message.showToast();
+            emit(CreateGuestState.success());
+            context.pop(response.data);
+          },
+        );
+      }
     }
   }
 
