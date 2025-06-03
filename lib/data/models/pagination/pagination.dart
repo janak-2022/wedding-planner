@@ -9,12 +9,12 @@ abstract class PaginationParams with _$PaginationParams {
   const PaginationParams._();
 
   const factory PaginationParams({
+    @Default(false) bool pagination,
+    @Default(-1) int sort,
+    @Default('createdAt') String sortBy,
     @JsonKey(includeIfNull: false) String? groupBy,
     @JsonKey(includeIfNull: false) String? search,
     @JsonKey(includeIfNull: false) String? fields,
-    @JsonKey(includeIfNull: false) bool? pagination,
-    @JsonKey(includeIfNull: false) int? sort,
-    @JsonKey(includeIfNull: false) String? sortBy,
     @JsonKey(includeIfNull: false) String? dateField,
     @JsonKey(includeIfNull: false) String? startDate,
     @JsonKey(includeIfNull: false) String? endDate,

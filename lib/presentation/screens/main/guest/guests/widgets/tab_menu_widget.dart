@@ -24,7 +24,7 @@ class TabMenuWidget extends StatelessWidget {
                       guestCount: snapshot[index].count,
                       statusName: snapshot[index].groupValue.isNotEmpty
                           ? snapshot[index].groupValue
-                          : context.strings.other,
+                          : context.strings.others,
                     );
                   }),
                 ),
@@ -38,7 +38,7 @@ class TabMenuWidget extends StatelessWidget {
                     return CollapsibleSectionWidget(
                       title: snapshot[index].groupValue.isNotEmpty
                           ? snapshot[index].groupValue
-                          : context.strings.other,
+                          : context.strings.others,
                       count: snapshot[index].count,
                       content: _MenuListWidget(items: snapshot[index].guests),
                     );

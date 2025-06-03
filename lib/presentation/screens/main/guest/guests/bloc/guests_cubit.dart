@@ -53,10 +53,7 @@ class GuestsCubit extends Cubit<GuestsState> {
   Future<void> getGuests(BuildContext context, int index) async {
     emit(const GuestsState.loading());
 
-    final params = PaginationParams(
-      pagination: false,
-      groupBy: getGroupName(index),
-    );
+    final params = PaginationParams(groupBy: getGroupName(index));
 
     (await _getGuestsUC(params)).fold(
       (error) {
@@ -68,7 +65,9 @@ class GuestsCubit extends Cubit<GuestsState> {
         } else if (index == 1) {
           _onUpdateTableData(context, response.data ?? []);
         } else if (index == 2) {
-          menu.value = response.data ?? [];
+          _onUpdateMenuData(context, response.data ?? []);
+        } else if (index == 3) {
+          _onUpdateRelationshipData(context, response.data ?? []);
         }
         emit(GuestsState.success());
       },
@@ -121,5 +120,37 @@ class GuestsCubit extends Cubit<GuestsState> {
           ? item.copyWith(groupValue: defaultItem.groupValue)
           : defaultItem;
     }).toList();
+  }
+
+  void _onUpdateMenuData(BuildContext context, List<GuestGroup> items) {
+    final groupMenu = List<GuestGroup>.from(items, growable: true);
+
+    groupMenu.sort((a, b) {
+      final aIsEmpty = a.groupValue.isEmpty;
+      final bIsEmpty = b.groupValue.isEmpty;
+
+      if (aIsEmpty && !bIsEmpty) return 1;
+      if (!aIsEmpty && bIsEmpty) return -1;
+
+      return 0;
+    });
+
+    menu.value = groupMenu;
+  }
+
+  void _onUpdateRelationshipData(BuildContext context, List<GuestGroup> items) {
+    final groupRelationship = List<GuestGroup>.from(items, growable: true);
+
+    groupRelationship.sort((a, b) {
+      final aIsEmpty = a.groupValue.isEmpty;
+      final bIsEmpty = b.groupValue.isEmpty;
+
+      if (aIsEmpty && !bIsEmpty) return 1;
+      if (!aIsEmpty && bIsEmpty) return -1;
+
+      return 0;
+    });
+
+    relationship.value = groupRelationship;
   }
 }
