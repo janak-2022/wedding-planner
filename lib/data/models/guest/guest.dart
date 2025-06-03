@@ -52,6 +52,7 @@ abstract class Companion with _$Companion {
     Status? status,
     DropDown? table,
     DropDown? menu,
+    DropDown? event,
     @Default([]) List<DropDown> tag,
     @Default([]) List<DynamicField> dynamicField,
   }) = _Companion;

@@ -101,8 +101,8 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
             ageGroup: e.ageGroup,
             table: e.table,
             menu: e.menu,
-            event: response.data?.event,
-            tag: response.data?.tag ?? [],
+            event: e.event,
+            tag: e.tag,
           );
         }).toList();
 
