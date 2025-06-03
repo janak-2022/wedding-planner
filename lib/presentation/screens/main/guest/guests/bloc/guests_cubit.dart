@@ -130,18 +130,30 @@ class GuestsCubit extends Cubit<GuestsState> {
   }
 
   void _onUpdateAccommodation(BuildContext context, List<GuestGroup> items) {
-    final groupAccommodation = List<GuestGroup>.from(items, growable: true);
+    final groupAccommodation = [
+      GuestGroup(
+        groupName: 'notAllocated',
+        groupValue: context.strings.notAllocated,
+      ),
+      GuestGroup(
+        groupName: 'partiallyFilled',
+        groupValue: context.strings.partiallyFilled,
+      ),
+      GuestGroup(
+        groupName: 'allocatedFully',
+        groupValue: context.strings.allocatedFully,
+      ),
+    ];
 
-    groupAccommodation.sort((a, b) {
-      final aIsEmpty = a.groupValue.isEmpty;
-      final bIsEmpty = b.groupValue.isEmpty;
+    accommodation.value = groupAccommodation.map((defaultItem) {
+      final item = items.firstWhere(
+        (e) => e.groupName == defaultItem.groupName,
+        orElse: () => defaultItem,
+      );
 
-      if (aIsEmpty && !bIsEmpty) return 1;
-      if (!aIsEmpty && bIsEmpty) return -1;
-
-      return 0;
-    });
-
-    accommodation.value = groupAccommodation;
+      return item.groupName == defaultItem.groupName
+          ? item.copyWith(groupValue: defaultItem.groupValue)
+          : defaultItem;
+    }).toList();
   }
 }

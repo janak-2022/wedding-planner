@@ -1,10 +1,212 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:perfect_wedding_planner/index.dart';
 
 class TabAccommodationWidget extends StatelessWidget {
   const TabAccommodationWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    final cubit = context.read<GuestsCubit>();
+
+    return cubit.state.maybeWhen(
+      success: () {
+        return ValueListenableBuilder(
+          valueListenable: cubit.accommodation,
+          builder: (context, snapshot, _) {
+            final counts = snapshot.reversed.toList();
+
+            return ListView(
+              padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+              children: [
+                GuestCounterWidget(
+                  baseColor: AppColors.bluePrimary,
+                  items: List.generate(counts.length, (index) {
+                    return CountData(
+                      guestCount: counts[index].count,
+                      statusName: counts[index].groupValue,
+                    );
+                  }),
+                ),
+                SizedBox(height: 16),
+                ListView.separated(
+                  itemCount: snapshot.length,
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  separatorBuilder: (_, __) => SizedBox(height: 16),
+                  itemBuilder: (context, index) {
+                    return CollapsibleSectionWidget(
+                      title: snapshot[index].groupValue,
+                      count: snapshot[index].count,
+                      content: _AccommodationListWidget(
+                        items: snapshot[index].accommodations,
+                      ),
+                    );
+                  },
+                ),
+              ],
+            );
+          },
+        );
+      },
+      orElse: () => Center(child: LoadingWidget()),
+    );
+  }
+}
+
+class _AccommodationListWidget extends StatelessWidget {
+  const _AccommodationListWidget({required this.items});
+
+  final List<GuestAccommodation> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      itemCount: items.length,
+      shrinkWrap: true,
+      padding: EdgeInsets.only(top: 10),
+      physics: NeverScrollableScrollPhysics(),
+      separatorBuilder: (context, inex) {
+        return Divider(height: 10, color: Colors.transparent);
+      },
+      itemBuilder: (context, index) {
+        if (items[index].accommodationName.isNotEmpty) {
+          return CollapsibleWidget(
+            title: (snapshot) {
+              return _AccommodationInfoWidget(
+                item: items[index],
+                expanded: snapshot,
+              );
+            },
+            content: _AccommodationContentWidget(items: items[index].guests),
+          );
+        } else {
+          return _AccommodationContentWidget(items: items[index].guests);
+        }
+      },
+    );
+  }
+}
+
+class _AccommodationInfoWidget extends StatelessWidget {
+  const _AccommodationInfoWidget({required this.item, required this.expanded});
+
+  final GuestAccommodation item;
+  final bool expanded;
+
+  @override
+  Widget build(BuildContext context) {
+    return ContainerWidget(
+      child: Row(
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                item.accommodationName,
+                style: context.textStyles.textStyle14.copyWith(
+                  fontWeight: FontWeight.w500,
+                  height: 1,
+                ),
+              ),
+              SizedBox(height: 8),
+              Text(
+                '${item.accommodationAllocated}/${item.accommodationCapacity}',
+                style: context.textStyles.textStyle12.copyWith(
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.cTextBlue,
+                  height: 1,
+                ),
+              ),
+            ],
+          ),
+          Spacer(),
+          Transform.rotate(
+            angle: expanded ? math.pi / 2 : -math.pi / 2,
+            child: Icon(
+              Icons.arrow_back_ios_new_rounded,
+              size: 16,
+              color: AppColors.cInputIcon,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AccommodationContentWidget extends StatelessWidget {
+  const _AccommodationContentWidget({required this.items});
+
+  final List<Guest> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return BorderedContainerWidget(
+      child: ListView.separated(
+        itemCount: items.length,
+        shrinkWrap: true,
+        physics: NeverScrollableScrollPhysics(),
+        separatorBuilder: (_, __) => SizedBox(height: 16),
+        itemBuilder: (context, index) {
+          return _AccommodationDetailWidget(item: items[index]);
+        },
+      ),
+    );
+  }
+}
+
+class _AccommodationDetailWidget extends StatelessWidget {
+  const _AccommodationDetailWidget({required this.item});
+
+  final Guest item;
+
+  @override
+  Widget build(BuildContext context) {
+    return ContainerWidget(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                item.fullName,
+                style: context.textStyles.textStyle14.copyWith(
+                  fontWeight: FontWeight.w500,
+                  height: 1,
+                ),
+              ),
+              ...item.relationship != null
+                  ? [
+                      SizedBox(height: 8),
+                      Text(
+                        item.relationship?.name ?? '',
+                        style: context.textStyles.textStyle12.copyWith(
+                          height: 1,
+                        ),
+                      ),
+                    ]
+                  : [],
+            ],
+          ),
+          Spacer(),
+          ContainerWidget(
+            background: AppColors.bluePrimary,
+            padding: EdgeInsets.symmetric(vertical: 4, horizontal: 10),
+            child: Text(
+              item.status?.localizedValue(context) ?? '',
+              style: context.textStyles.textStyle10.copyWith(
+                fontWeight: FontWeight.w500,
+                color: Colors.white,
+                height: 1,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
