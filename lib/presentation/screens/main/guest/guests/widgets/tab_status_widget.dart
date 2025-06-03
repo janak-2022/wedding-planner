@@ -39,7 +39,12 @@ class TabStatusWidget extends StatelessWidget {
                     return CollapsibleSectionWidget(
                       title: snapshot[index].groupValue,
                       count: snapshot[index].count,
-                      content: _GuestListWidget(items: snapshot[index].guests),
+                      content: _GuestListWidget(
+                        items: snapshot[index].guests,
+                        onTap: (item) {
+                          cubit.onGuestDetails(context, id: item.id);
+                        },
+                      ),
                     );
                   },
                 ),
@@ -54,14 +59,13 @@ class TabStatusWidget extends StatelessWidget {
 }
 
 class _GuestListWidget extends StatelessWidget {
-  const _GuestListWidget({required this.items});
+  const _GuestListWidget({required this.items, required this.onTap});
 
   final List<Guest> items;
+  final void Function(Guest item) onTap;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<GuestsCubit>();
-
     return ListView.separated(
       itemCount: items.length,
       shrinkWrap: true,
@@ -77,9 +81,7 @@ class _GuestListWidget extends StatelessWidget {
                   return _GuestInfoWidget(
                     item: items[index],
                     expanded: snapshot,
-                    onTap: () {
-                      cubit.onGuestDetails(context, id: items[index].id);
-                    },
+                    onTap: () => onTap.call(items[index]),
                   );
                 },
                 content: _GuestMemberList(items: items[index].companions),
@@ -87,9 +89,7 @@ class _GuestListWidget extends StatelessWidget {
             : _GuestInfoWidget(
                 item: items[index],
                 expanded: false,
-                onTap: () {
-                  cubit.onGuestDetails(context, id: items[index].id);
-                },
+                onTap: () => onTap.call(items[index]),
               );
       },
     );
