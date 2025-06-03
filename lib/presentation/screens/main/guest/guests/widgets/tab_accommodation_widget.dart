@@ -15,7 +15,7 @@ class TabAccommodationWidget extends StatelessWidget {
       success: () {
         return ValueListenableBuilder(
           valueListenable: cubit.accommodation,
-          builder: (context, snapshot, _) {
+          builder: (_, snapshot, _) {
             final counts = snapshot.reversed.toList();
 
             return ListView(
@@ -36,12 +36,15 @@ class TabAccommodationWidget extends StatelessWidget {
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
                   separatorBuilder: (_, __) => SizedBox(height: 16),
-                  itemBuilder: (context, index) {
+                  itemBuilder: (_, index) {
                     return CollapsibleSectionWidget(
                       title: snapshot[index].groupValue,
                       count: snapshot[index].count,
                       content: _AccommodationListWidget(
                         items: snapshot[index].accommodations,
+                        onTap: (item) {
+                          cubit.onGuestDetails(context, id: item.id);
+                        },
                       ),
                     );
                   },
@@ -57,9 +60,10 @@ class TabAccommodationWidget extends StatelessWidget {
 }
 
 class _AccommodationListWidget extends StatelessWidget {
-  const _AccommodationListWidget({required this.items});
+  const _AccommodationListWidget({required this.items, required this.onTap});
 
   final List<GuestAccommodation> items;
+  final void Function(Guest item) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -80,10 +84,16 @@ class _AccommodationListWidget extends StatelessWidget {
                 expanded: snapshot,
               );
             },
-            content: _AccommodationContentWidget(items: items[index].guests),
+            content: _AccommodationContentWidget(
+              items: items[index].guests,
+              onTap: onTap,
+            ),
           );
         } else {
-          return _AccommodationContentWidget(items: items[index].guests);
+          return _AccommodationContentWidget(
+            items: items[index].guests,
+            onTap: onTap,
+          );
         }
       },
     );
@@ -138,9 +148,10 @@ class _AccommodationInfoWidget extends StatelessWidget {
 }
 
 class _AccommodationContentWidget extends StatelessWidget {
-  const _AccommodationContentWidget({required this.items});
+  const _AccommodationContentWidget({required this.items, required this.onTap});
 
   final List<Guest> items;
+  final void Function(Guest item) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -151,7 +162,11 @@ class _AccommodationContentWidget extends StatelessWidget {
         physics: NeverScrollableScrollPhysics(),
         separatorBuilder: (_, __) => SizedBox(height: 16),
         itemBuilder: (context, index) {
-          return _AccommodationDetailWidget(item: items[index]);
+          return InkWell(
+            splashColor: Colors.transparent,
+            onTap: () => onTap.call(items[index]),
+            child: _AccommodationDetailWidget(item: items[index]),
+          );
         },
       ),
     );

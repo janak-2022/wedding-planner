@@ -13,7 +13,7 @@ class TabMenuWidget extends StatelessWidget {
       success: () {
         return ValueListenableBuilder(
           valueListenable: cubit.menu,
-          builder: (context, snapshot, child) {
+          builder: (_, snapshot, child) {
             return ListView(
               padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
               children: [
@@ -34,7 +34,7 @@ class TabMenuWidget extends StatelessWidget {
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
                   separatorBuilder: (_, __) => SizedBox(height: 16),
-                  itemBuilder: (context, index) {
+                  itemBuilder: (_, index) {
                     return CollapsibleSectionWidget(
                       title: snapshot[index].groupValue.isNotEmpty
                           ? snapshot[index].groupValue
@@ -42,7 +42,12 @@ class TabMenuWidget extends StatelessWidget {
                       count: snapshot[index].count,
                       content: Padding(
                         padding: const EdgeInsets.only(top: 10),
-                        child: _MenuListWidget(items: snapshot[index].guests),
+                        child: _MenuListWidget(
+                          items: snapshot[index].guests,
+                          onTap: (item) {
+                            cubit.onGuestDetails(context, id: item.id);
+                          },
+                        ),
                       ),
                     );
                   },
@@ -58,9 +63,10 @@ class TabMenuWidget extends StatelessWidget {
 }
 
 class _MenuListWidget extends StatelessWidget {
-  const _MenuListWidget({required this.items});
+  const _MenuListWidget({required this.items, required this.onTap});
 
   final List<Guest> items;
+  final void Function(Guest item) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +79,11 @@ class _MenuListWidget extends StatelessWidget {
           return Divider(height: 10, color: Colors.transparent);
         },
         itemBuilder: (context, index) {
-          return _GuestInfoWidget(item: items[index]);
+          return InkWell(
+            splashColor: Colors.transparent,
+            onTap: () => onTap.call(items[index]),
+            child: _GuestInfoWidget(item: items[index]),
+          );
         },
       ),
     );

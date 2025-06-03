@@ -15,7 +15,7 @@ class TabTableWidget extends StatelessWidget {
       success: () {
         return ValueListenableBuilder(
           valueListenable: cubit.table,
-          builder: (context, snapshot, child) {
+          builder: (_, snapshot, _) {
             final counts = snapshot.reversed.toList();
 
             return ListView(
@@ -35,12 +35,17 @@ class TabTableWidget extends StatelessWidget {
                   itemCount: snapshot.length,
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
-                  separatorBuilder: (_, __) => SizedBox(height: 16),
-                  itemBuilder: (context, index) {
+                  separatorBuilder: (_, _) => SizedBox(height: 16),
+                  itemBuilder: (_, index) {
                     return CollapsibleSectionWidget(
                       title: snapshot[index].groupValue,
                       count: snapshot[index].count,
-                      content: _TableListWidget(items: snapshot[index].tables),
+                      content: _TableListWidget(
+                        items: snapshot[index].tables,
+                        onTap: (item) {
+                          cubit.onGuestDetails(context, id: item.id);
+                        },
+                      ),
                     );
                   },
                 ),
@@ -55,9 +60,10 @@ class TabTableWidget extends StatelessWidget {
 }
 
 class _TableListWidget extends StatelessWidget {
-  const _TableListWidget({required this.items});
+  const _TableListWidget({required this.items, required this.onTap});
 
   final List<GuestTable> items;
+  final void Function(Guest item) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -66,19 +72,22 @@ class _TableListWidget extends StatelessWidget {
       shrinkWrap: true,
       padding: EdgeInsets.only(top: 10),
       physics: NeverScrollableScrollPhysics(),
-      separatorBuilder: (context, inex) {
+      separatorBuilder: (_, inex) {
         return Divider(height: 10, color: Colors.transparent);
       },
-      itemBuilder: (context, index) {
+      itemBuilder: (_, index) {
         if (items[index].tableName.isNotEmpty) {
           return CollapsibleWidget(
             title: (snapshot) {
               return _TableInfoWidget(item: items[index], expanded: snapshot);
             },
-            content: _TableContentWidget(items: items[index].guests),
+            content: _TableContentWidget(
+              items: items[index].guests,
+              onTap: onTap,
+            ),
           );
         } else {
-          return _TableContentWidget(items: items[index].guests);
+          return _TableContentWidget(items: items[index].guests, onTap: onTap);
         }
       },
     );
@@ -133,9 +142,10 @@ class _TableInfoWidget extends StatelessWidget {
 }
 
 class _TableContentWidget extends StatelessWidget {
-  const _TableContentWidget({required this.items});
+  const _TableContentWidget({required this.items, required this.onTap});
 
   final List<Guest> items;
+  final void Function(Guest item) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -146,7 +156,11 @@ class _TableContentWidget extends StatelessWidget {
         physics: NeverScrollableScrollPhysics(),
         separatorBuilder: (_, __) => SizedBox(height: 16),
         itemBuilder: (context, index) {
-          return _TableDetailWidget(item: items[index]);
+          return InkWell(
+            splashColor: Colors.transparent,
+            onTap: () => onTap.call(items[index]),
+            child: _TableDetailWidget(item: items[index]),
+          );
         },
       ),
     );

@@ -13,7 +13,7 @@ class TabRelationshipWidget extends StatelessWidget {
       success: () {
         return ValueListenableBuilder(
           valueListenable: cubit.relationship,
-          builder: (context, snapshot, _) {
+          builder: (_, snapshot, _) {
             return ListView(
               padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
               children: [
@@ -34,7 +34,7 @@ class TabRelationshipWidget extends StatelessWidget {
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
                   separatorBuilder: (_, __) => SizedBox(height: 16),
-                  itemBuilder: (context, index) {
+                  itemBuilder: (_, index) {
                     return CollapsibleSectionWidget(
                       title: snapshot[index].groupValue.isNotEmpty
                           ? snapshot[index].groupValue
@@ -44,6 +44,9 @@ class TabRelationshipWidget extends StatelessWidget {
                         padding: const EdgeInsets.only(top: 10),
                         child: _RelationshipListWidget(
                           items: snapshot[index].guests,
+                          onTap: (item) {
+                            cubit.onGuestDetails(context, id: item.id);
+                          },
                         ),
                       ),
                     );
@@ -60,9 +63,10 @@ class TabRelationshipWidget extends StatelessWidget {
 }
 
 class _RelationshipListWidget extends StatelessWidget {
-  const _RelationshipListWidget({required this.items});
+  const _RelationshipListWidget({required this.items, required this.onTap});
 
   final List<Guest> items;
+  final void Function(Guest item) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +79,11 @@ class _RelationshipListWidget extends StatelessWidget {
           return Divider(height: 10, color: Colors.transparent);
         },
         itemBuilder: (context, index) {
-          return _GuestInfoWidget(item: items[index]);
+          return InkWell(
+            splashColor: Colors.transparent,
+            onTap: () => onTap.call(items[index]),
+            child: _GuestInfoWidget(item: items[index]),
+          );
         },
       ),
     );
