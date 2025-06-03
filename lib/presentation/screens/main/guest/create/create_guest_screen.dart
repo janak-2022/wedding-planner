@@ -13,9 +13,19 @@ class CreateGuestScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CreateGuestCubit>()..init(context);
 
-    return ScaffoldWidget(
-      appBar: AppBarWidget(title: context.strings.addGuest),
-      body: BlocBuilder<CreateGuestCubit, CreateGuestState>(
+    return ValueListenableBuilder(
+      valueListenable: cubit.guest,
+      builder: (context, snapshot, child) {
+        return ScaffoldWidget(
+          appBar: AppBarWidget(
+            title: snapshot != null
+                ? context.strings.guestSummary
+                : context.strings.addGuest,
+          ),
+          body: child ?? SizedBox.shrink(),
+        );
+      },
+      child: BlocBuilder<CreateGuestCubit, CreateGuestState>(
         buildWhen: (_, state) {
           return state.maybeWhen(submit: () => false, orElse: () => true);
         },
@@ -190,36 +200,23 @@ class _AttachmentItemWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(6),
             child: Container(
               color: AppColors.cDivider,
               child: _AttachmentImageWidget(filePath: filePath),
             ),
           ),
-          SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${context.strings.attachment} ${index + 1}',
-                  style: context.textStyles.textStyle16.copyWith(
-                    fontWeight: FontWeight.w500,
-                    height: 1,
-                  ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                SizedBox(height: 10),
-                Text(
-                  '200 MB',
-                  style: context.textStyles.textStyle12.copyWith(
-                    color: AppColors.cTextLight,
-                  ),
-                ),
-              ],
+          SizedBox(width: 14),
+          Text(
+            '${context.strings.attachment} ${index + 1}',
+            style: context.textStyles.textStyle16.copyWith(
+              fontWeight: FontWeight.w500,
+              height: 1,
             ),
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
           ),
+          Spacer(),
           IconButton(
             icon: SvgPicture.asset(AppIcons.icPasswordVisible),
             style: IconButton.styleFrom(
@@ -255,8 +252,8 @@ class _AttachmentImageWidget extends StatelessWidget {
       return CachedNetworkImage(
         imageUrl: filePath,
         fit: BoxFit.cover,
-        height: 55,
-        width: 55,
+        height: 40,
+        width: 40,
         cacheManager: CachedNetworkImageProvider.defaultCacheManager,
         progressIndicatorBuilder: (context, url, downloadProgress) {
           return Center(child: LoadingWidget());
@@ -269,6 +266,6 @@ class _AttachmentImageWidget extends StatelessWidget {
       );
     }
 
-    return Image.file(File(filePath), width: 55, height: 55, fit: BoxFit.cover);
+    return Image.file(File(filePath), width: 40, height: 40, fit: BoxFit.cover);
   }
 }

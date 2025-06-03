@@ -597,6 +597,9 @@ class English implements Translation {
   String get addGuest => 'Add Guest';
 
   @override
+  String get guestSummary => 'Guest Summary';
+
+  @override
   String get erTableNameEmpty => 'Table name cannot be empty.';
 
   @override

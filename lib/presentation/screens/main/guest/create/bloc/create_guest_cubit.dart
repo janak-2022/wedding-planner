@@ -7,7 +7,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_guest_cubit.freezed.dart';
-
 part 'create_guest_state.dart';
 
 class CreateGuestCubit extends Cubit<CreateGuestState> {
@@ -18,6 +17,8 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   final GetGuestDetailsUC _getGuestDetailsUC;
 
   final formKey = GlobalKey<FormState>();
+
+  final guest = ValueNotifier<Guest?>(null);
 
   final firstname = TextEditingController();
   final lastname = TextEditingController();
@@ -48,6 +49,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
     final id = context.getQueryParam(pId);
     if (id.isNotEmpty) {
+      guest.value = Guest(id: id);
       _getGuestDetails(id);
     }
   }
@@ -60,6 +62,8 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         emit(CreateGuestState.failed());
       },
       (response) {
+        guest.value = response.data;
+
         firstname.text = response.data?.firstName ?? '';
         lastname.text = response.data?.lastName ?? '';
         status.value = response.data?.status;

@@ -17,6 +17,14 @@ abstract class DropDown with _$DropDown {
 
   factory DropDown.fromJson(Map<String, dynamic> json) =>
       _$DropDownFromJson(json);
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DropDown && other.id == id && other.name == name);
+
+  @override
+  int get hashCode => Object.hash(id, name);
 }
 
 @freezed
