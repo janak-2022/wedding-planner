@@ -137,6 +137,17 @@ class _CompanionDetailsWidgetState extends State<_CompanionDetailsWidget> {
 
     age.addListener(() {
       final item = widget.item.copyWith(age: int.tryParse(age.text));
+
+      if ((item.age ?? 0) > 0 && (item.age ?? 0) <= 2) {
+        ageGroup.value = AgeGroup.baby;
+      } else if ((item.age ?? 0) > 2 && (item.age ?? 0) <= 17) {
+        ageGroup.value = AgeGroup.child;
+      } else if ((item.age ?? 0) > 17) {
+        ageGroup.value = AgeGroup.adult;
+      } else {
+        ageGroup.value = null;
+      }
+
       _onUpdateItem(context, item);
     });
 

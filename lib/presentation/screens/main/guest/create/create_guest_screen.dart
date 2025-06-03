@@ -6,12 +6,23 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class CreateGuestScreen extends StatelessWidget {
+class CreateGuestScreen extends StatefulWidget {
   const CreateGuestScreen({super.key});
 
   @override
+  State<CreateGuestScreen> createState() => _CreateGuestScreenState();
+}
+
+class _CreateGuestScreenState extends State<CreateGuestScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<CreateGuestCubit>().init(context);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>()..init(context);
+    final cubit = context.read<CreateGuestCubit>();
 
     return ValueListenableBuilder(
       valueListenable: cubit.guest,

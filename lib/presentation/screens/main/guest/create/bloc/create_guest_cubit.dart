@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_guest_cubit.freezed.dart';
+
 part 'create_guest_state.dart';
 
 class CreateGuestCubit extends Cubit<CreateGuestState> {
@@ -46,6 +47,20 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   void init(BuildContext context) {
     firstname.text = context.getQueryParam(pFirstName);
     lastname.text = context.getQueryParam(pLastName);
+
+    age.addListener(() {
+      final age = int.tryParse(this.age.text.trim());
+
+      if ((age ?? 0) > 0 && (age ?? 0) <= 2) {
+        ageGroup.value = AgeGroup.baby;
+      } else if ((age ?? 0) > 2 && (age ?? 0) <= 17) {
+        ageGroup.value = AgeGroup.child;
+      } else if ((age ?? 0) > 17) {
+        ageGroup.value = AgeGroup.adult;
+      } else {
+        ageGroup.value = null;
+      }
+    });
 
     final id = context.getQueryParam(pId);
     if (id.isNotEmpty) {
