@@ -67,6 +67,8 @@ class GuestsCubit extends Cubit<GuestsState> {
           _onUpdateStatusData(context, response.data ?? []);
         } else if (index == 1) {
           _onUpdateTableData(context, response.data ?? []);
+        } else if (index == 2) {
+          menu.value = response.data ?? [];
         }
         emit(GuestsState.success());
       },
