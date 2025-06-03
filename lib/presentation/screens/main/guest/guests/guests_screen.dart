@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestsScreen extends StatefulWidget {
@@ -26,6 +27,38 @@ class _GuestListScreenState extends State<GuestsScreen>
     super.dispose();
   }
 
+  Future<void> _pickContact(BuildContext context) async {
+    final picker = FlutterNativeContactPicker();
+    final contact = await picker.selectContact();
+    if (contact != null) {
+      final firstName = _getFirstName(contact.fullName ?? '');
+      final lastName = _getLastName(contact.fullName ?? '');
+
+      final result = await CreateGuestRoutes(
+        firstName: firstName,
+        lastName: lastName,
+      ).push<bool>(context);
+
+      if (result == true) {
+        final index = _tabController?.index ?? 0;
+        context.read<GuestsCubit>().getGuests(context, index);
+      }
+    }
+  }
+
+  String _getFirstName(String fullName) {
+    final parts = fullName.trim().split(RegExp(r'\s+'));
+    return parts.isNotEmpty ? parts.first : '';
+  }
+
+  String _getLastName(String fullName) {
+    final parts = fullName.trim().split(RegExp(r'\s+'));
+    if (parts.length >= 2) {
+      return parts.last;
+    }
+    return '';
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<GuestsCubit>();
@@ -45,7 +78,7 @@ class _GuestListScreenState extends State<GuestsScreen>
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => cubit.pickContact(context),
+        onPressed: () => _pickContact(context),
         child: const Icon(Icons.add),
       ),
       body: BlocBuilder<GuestsCubit, GuestsState>(

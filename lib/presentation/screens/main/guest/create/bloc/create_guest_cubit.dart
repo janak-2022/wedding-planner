@@ -128,7 +128,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         (response) {
           response.message.showToast();
           emit(CreateGuestState.success());
-          context.pop();
+          context.pop(true);
         },
       );
     }

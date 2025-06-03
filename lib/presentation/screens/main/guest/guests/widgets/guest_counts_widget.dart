@@ -85,7 +85,7 @@ class StatusTextWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: context.textStyles.textStyle12.copyWith(
+      style: context.textStyles.textStyle10.copyWith(
         color: AppColors.cTextLight,
       ),
     );

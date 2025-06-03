@@ -18,33 +18,6 @@ class GuestsCubit extends Cubit<GuestsState> {
   final menu = ValueNotifier<List<GuestGroup>>([]);
   final relationship = ValueNotifier<List<GuestGroup>>([]);
 
-  Future<void> pickContact(BuildContext context) async {
-    final picker = FlutterNativeContactPicker();
-    final contact = await picker.selectContact();
-    if (contact != null) {
-      final firstName = _getFirstName(contact.fullName ?? '');
-      final lastName = _getLastName(contact.fullName ?? '');
-
-      CreateGuestRoutes(
-        firstName: firstName,
-        lastName: lastName,
-      ).push<bool>(context);
-    }
-  }
-
-  String _getFirstName(String fullName) {
-    final parts = fullName.trim().split(RegExp(r'\s+'));
-    return parts.isNotEmpty ? parts.first : '';
-  }
-
-  String _getLastName(String fullName) {
-    final parts = fullName.trim().split(RegExp(r'\s+'));
-    if (parts.length >= 2) {
-      return parts.last;
-    }
-    return '';
-  }
-
   String getGroupName(int index) {
     const groupNames = ['status', 'table', 'menu', 'relationship'];
     return (index >= 0 && index < groupNames.length) ? groupNames[index] : '';
