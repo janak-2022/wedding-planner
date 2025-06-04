@@ -208,18 +208,7 @@ class _TableDetailWidget extends StatelessWidget {
             ],
           ),
           Spacer(),
-          ContainerWidget(
-            background: AppColors.bluePrimary,
-            padding: EdgeInsets.symmetric(vertical: 4, horizontal: 10),
-            child: Text(
-              item.status?.localizedValue(context) ?? '',
-              style: context.textStyles.textStyle10.copyWith(
-                fontWeight: FontWeight.w500,
-                color: Colors.white,
-                height: 1,
-              ),
-            ),
-          ),
+          ColoredLabelWidget(text: item.status?.localizedValue(context) ?? ''),
         ],
       ),
     );

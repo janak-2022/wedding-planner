@@ -140,17 +140,10 @@ class _GuestInfoWidget extends StatelessWidget {
             ),
           ),
           item.relationship != null
-              ? ContainerWidget(
-                  background: AppColors.bluePrimarySwatch.shade200,
-                  padding: EdgeInsets.symmetric(vertical: 4, horizontal: 10),
-                  child: Text(
-                    item.relationship?.name ?? '',
-                    style: context.textStyles.textStyle12.copyWith(
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.cTextBlue,
-                      height: 1,
-                    ),
-                  ),
+              ? ColoredLabelWidget(
+                  text: item.relationship?.name ?? '',
+                  backgroundColor: AppColors.bluePrimarySwatch.shade200,
+                  foregroundColor: AppColors.cTextBlue,
                 )
               : SizedBox.shrink(),
           SizedBox(width: 8),
