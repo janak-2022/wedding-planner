@@ -4,6 +4,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CreateGuestScreen extends StatefulWidget {
@@ -32,6 +33,7 @@ class _CreateGuestScreenState extends State<CreateGuestScreen> {
             title: snapshot != null
                 ? context.strings.guestSummary
                 : context.strings.addGuest,
+            onBack: () => context.pop(snapshot),
           ),
           body: child ?? SizedBox.shrink(),
         );
@@ -130,7 +132,7 @@ class _ButtonContainerWidget extends StatelessWidget {
                         foregroundColor: AppColors.cRed,
                         textStyle: context.textStyles.textStyle16.copyWith(
                           fontWeight: FontWeight.w500,
-                          height: 1.5
+                          height: 1.5,
                         ),
                         iconColor: AppColors.cRed,
                       ),
