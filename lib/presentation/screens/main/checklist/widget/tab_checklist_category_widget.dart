@@ -5,8 +5,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:primer_progress_bar/primer_progress_bar.dart';
 
-class TabDateWidget extends StatelessWidget {
-  const TabDateWidget({super.key});
+class TabChecklistCategoryWidget extends StatelessWidget {
+  const TabChecklistCategoryWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,18 +22,24 @@ class TabDateWidget extends StatelessWidget {
           ],
         ),
         SizedBox(height: 16),
-        DateCollapsibleSectionWidget(content: _CheckDateRowWidget(count: 2)),
+        CategoryCollapsibleSectionWidget(
+          content: _CheckCategoryRowWidget(count: 2),
+        ),
         SizedBox(height: 16),
-        DateCollapsibleSectionWidget(content: _CheckDateRowWidget(count: 2)),
+        CategoryCollapsibleSectionWidget(
+          content: _CheckCategoryRowWidget(count: 2),
+        ),
         SizedBox(height: 16),
-        DateCollapsibleSectionWidget(content: _CheckDateRowWidget(count: 2)),
+        CategoryCollapsibleSectionWidget(
+          content: _CheckCategoryRowWidget(count: 2),
+        ),
       ],
     );
   }
 }
 
-class DateCollapsibleSectionWidget extends StatefulWidget {
-  const DateCollapsibleSectionWidget({
+class CategoryCollapsibleSectionWidget extends StatefulWidget {
+  const CategoryCollapsibleSectionWidget({
     super.key,
     this.initiallyExpanded = false,
     required this.content,
@@ -43,12 +49,12 @@ class DateCollapsibleSectionWidget extends StatefulWidget {
   final Widget content;
 
   @override
-  State<DateCollapsibleSectionWidget> createState() =>
-      _DateCollapsibleSectionWidgetState();
+  State<CategoryCollapsibleSectionWidget> createState() =>
+      _CategoryCollapsibleSectionWidget();
 }
 
-class _DateCollapsibleSectionWidgetState
-    extends State<DateCollapsibleSectionWidget> {
+class _CategoryCollapsibleSectionWidget
+    extends State<CategoryCollapsibleSectionWidget> {
   late ValueNotifier<bool> _isExpanded;
 
   @override
@@ -88,12 +94,7 @@ class _DateCollapsibleSectionWidgetState
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     const SizedBox(width: 8),
-                    SvgPicture.asset(
-                      AppIcons.icCalender_Category,
-                      alignment: Alignment.center,
-                      height: 24,
-                      width: 24,
-                    ),
+                    SvgPicture.asset(AppIcons.icCamera, width: 24, height: 24),
                     const SizedBox(width: 16),
                     Expanded(
                       child: Column(
@@ -102,23 +103,12 @@ class _DateCollapsibleSectionWidgetState
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Row(
-                                children: [
-                                  Text(
-                                    'April 2024',
-                                    style: context.textStyles.textStyle16
-                                        .copyWith(
-                                          fontWeight: FontWeight.w600,
-                                          color: AppColors.cTextDark,
-                                        ),
-                                  ),
-                                  const SizedBox(width: 4),
-                                  Icon(
-                                    Icons.info_outline,
-                                    size: 16,
-                                    color: AppColors.greenPrimary,
-                                  ),
-                                ],
+                              Text(
+                                'Photo & Video',
+                                style: context.textStyles.textStyle16.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.cTextDark,
+                                ),
                               ),
                               Transform.rotate(
                                 angle: snapshot ? math.pi / 2 : -math.pi / 2,
@@ -147,7 +137,6 @@ class _DateCollapsibleSectionWidgetState
                               );
                             }),
                           ),
-
                           const SizedBox(height: 8),
                           Text(
                             '1/2 Tasks Done',
@@ -176,8 +165,8 @@ class _DateCollapsibleSectionWidgetState
   }
 }
 
-class _CheckDateRowWidget extends StatelessWidget {
-  const _CheckDateRowWidget({required this.count});
+class _CheckCategoryRowWidget extends StatelessWidget {
+  const _CheckCategoryRowWidget({required this.count});
 
   final int count;
 
@@ -224,9 +213,7 @@ class _CheckDateWidget extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: 8),
-                  count == 2
-                      ? ColoredLabelWidget(text: "Overdue")
-                      : Container(),
+                  ColoredLabelWidget(text: "Overdue"),
                 ],
               ),
               ColoredLabelWidget(

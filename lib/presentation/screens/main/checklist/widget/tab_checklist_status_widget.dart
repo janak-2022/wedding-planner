@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class TabStatusCheckListWidget extends StatelessWidget {
-  const TabStatusCheckListWidget({super.key});
+class TabChecklistStatusWidget extends StatelessWidget {
+  const TabChecklistStatusWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

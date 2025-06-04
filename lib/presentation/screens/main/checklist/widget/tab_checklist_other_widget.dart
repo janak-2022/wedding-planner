@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class TabOtherWidget extends StatelessWidget {
-  const TabOtherWidget({super.key});
+class TabChecklistOtherWidget extends StatelessWidget {
+  const TabChecklistOtherWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
