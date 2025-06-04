@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class TabAccommodationWidget extends StatelessWidget {
-  const TabAccommodationWidget({super.key});
+class TabGuestTableWidget extends StatelessWidget {
+  const TabGuestTableWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -14,16 +14,15 @@ class TabAccommodationWidget extends StatelessWidget {
     return cubit.state.maybeWhen(
       success: () {
         return ValueListenableBuilder(
-          valueListenable: cubit.accommodation,
+          valueListenable: cubit.table,
           builder: (_, snapshot, _) {
             final counts = snapshot.reversed.toList();
-
             return ListView(
               padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
               children: [
                 CountHeaderWidget(
                   title: context.strings.totalGuests,
-                  items: List.generate(snapshot.length, (index) {
+                  items: List.generate(counts.length, (index) {
                     return CountData(
                       count: counts[index].count,
                       name: counts[index].groupValue,
@@ -35,13 +34,13 @@ class TabAccommodationWidget extends StatelessWidget {
                   itemCount: snapshot.length,
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
-                  separatorBuilder: (_, __) => SizedBox(height: 16),
+                  separatorBuilder: (_, _) => SizedBox(height: 16),
                   itemBuilder: (_, index) {
                     return CollapsibleSectionWidget(
                       title: snapshot[index].groupValue,
                       count: snapshot[index].count,
-                      content: _AccommodationListWidget(
-                        items: snapshot[index].accommodations,
+                      content: _TableListWidget(
+                        items: snapshot[index].tables,
                         onTap: (item) {
                           cubit.onGuestDetails(context, id: item.id);
                         },
@@ -66,10 +65,10 @@ class TabAccommodationWidget extends StatelessWidget {
   }
 }
 
-class _AccommodationListWidget extends StatelessWidget {
-  const _AccommodationListWidget({required this.items, required this.onTap});
+class _TableListWidget extends StatelessWidget {
+  const _TableListWidget({required this.items, required this.onTap});
 
-  final List<GuestAccommodation> items;
+  final List<GuestTable> items;
   final void Function(Guest item) onTap;
 
   @override
@@ -79,38 +78,32 @@ class _AccommodationListWidget extends StatelessWidget {
       shrinkWrap: true,
       padding: EdgeInsets.only(top: 10),
       physics: NeverScrollableScrollPhysics(),
-      separatorBuilder: (context, inex) {
+      separatorBuilder: (_, inex) {
         return Divider(height: 10, color: Colors.transparent);
       },
-      itemBuilder: (context, index) {
-        if (items[index].accommodationName.isNotEmpty) {
+      itemBuilder: (_, index) {
+        if (items[index].tableName.isNotEmpty) {
           return CollapsibleWidget(
             title: (snapshot) {
-              return _AccommodationInfoWidget(
-                item: items[index],
-                expanded: snapshot,
-              );
+              return _TableInfoWidget(item: items[index], expanded: snapshot);
             },
-            content: _AccommodationContentWidget(
+            content: _TableContentWidget(
               items: items[index].guests,
               onTap: onTap,
             ),
           );
         } else {
-          return _AccommodationContentWidget(
-            items: items[index].guests,
-            onTap: onTap,
-          );
+          return _TableContentWidget(items: items[index].guests, onTap: onTap);
         }
       },
     );
   }
 }
 
-class _AccommodationInfoWidget extends StatelessWidget {
-  const _AccommodationInfoWidget({required this.item, required this.expanded});
+class _TableInfoWidget extends StatelessWidget {
+  const _TableInfoWidget({required this.item, required this.expanded});
 
-  final GuestAccommodation item;
+  final GuestTable item;
   final bool expanded;
 
   @override
@@ -122,7 +115,7 @@ class _AccommodationInfoWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                item.accommodationName,
+                item.tableName,
                 style: context.textStyles.textStyle14.copyWith(
                   fontWeight: FontWeight.w500,
                   height: 1,
@@ -130,7 +123,7 @@ class _AccommodationInfoWidget extends StatelessWidget {
               ),
               SizedBox(height: 8),
               Text(
-                '${item.accommodationAllocated}/${item.accommodationCapacity}',
+                '${item.tableAllocated}/${item.tableCapacity}',
                 style: context.textStyles.textStyle12.copyWith(
                   fontWeight: FontWeight.w500,
                   color: AppColors.cTextBlue,
@@ -154,8 +147,8 @@ class _AccommodationInfoWidget extends StatelessWidget {
   }
 }
 
-class _AccommodationContentWidget extends StatelessWidget {
-  const _AccommodationContentWidget({required this.items, required this.onTap});
+class _TableContentWidget extends StatelessWidget {
+  const _TableContentWidget({required this.items, required this.onTap});
 
   final List<Guest> items;
   final void Function(Guest item) onTap;
@@ -172,7 +165,7 @@ class _AccommodationContentWidget extends StatelessWidget {
           return InkWell(
             splashColor: Colors.transparent,
             onTap: () => onTap.call(items[index]),
-            child: _AccommodationDetailWidget(item: items[index]),
+            child: _TableDetailWidget(item: items[index]),
           );
         },
       ),
@@ -180,8 +173,8 @@ class _AccommodationContentWidget extends StatelessWidget {
   }
 }
 
-class _AccommodationDetailWidget extends StatelessWidget {
-  const _AccommodationDetailWidget({required this.item});
+class _TableDetailWidget extends StatelessWidget {
+  const _TableDetailWidget({required this.item});
 
   final Guest item;
 

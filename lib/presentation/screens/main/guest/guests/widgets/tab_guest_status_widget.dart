@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class TabStatusWidget extends StatelessWidget {
-  const TabStatusWidget({super.key});
+class TabGuestStatusWidget extends StatelessWidget {
+  const TabGuestStatusWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
