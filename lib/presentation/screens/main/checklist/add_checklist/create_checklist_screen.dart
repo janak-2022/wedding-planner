@@ -14,7 +14,7 @@ class CreateChecklistScreen extends StatelessWidget {
 
     return ScaffoldWidget(
       appBar: AppBarWidget(
-        title: context.strings.addChecklist,
+        title: context.strings.addTask,
         onBack: () => context.pop(),
       ),
       body: SingleChildScrollView(

@@ -786,4 +786,7 @@ class English implements Translation {
 
   @override
   String get add => 'Add';
+
+  @override
+  String get addTask => 'Add Task';
 }

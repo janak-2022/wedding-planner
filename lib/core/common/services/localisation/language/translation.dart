@@ -505,4 +505,6 @@ abstract interface class Translation {
 
   String get add;
 
+  String get addTask;
+
 }
