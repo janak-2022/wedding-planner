@@ -51,7 +51,7 @@ class _CheckListWidget extends StatelessWidget {
     return ListView.separated(
       itemCount: count,
       shrinkWrap: true,
-      padding: EdgeInsets.only(top: 10),
+      padding: EdgeInsets.only(left: 16,top: 10),
       physics: NeverScrollableScrollPhysics(),
       separatorBuilder: (context, inex) {
         return Divider(height: 10, color: Colors.transparent);
@@ -69,36 +69,32 @@ class _CheckInfoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ContainerWidget(
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          Text(
+            'Wedding Shower',
+            style: context.textStyles.textStyle14.copyWith(
+              fontWeight: FontWeight.w500,
+              height: 1,
+            ),
+          ),
+          SizedBox(height: 8),
+          Row(
             children: [
               Text(
-                'Wedding Shower',
+                '18 Nov 23',
                 style: context.textStyles.textStyle14.copyWith(
-                  fontWeight: FontWeight.w500,
+                  color: AppColors.cTextLight,
                   height: 1,
                 ),
               ),
-              SizedBox(height: 8),
-              Row(
-                children: [
-                  Text(
-                    '18 Nov 23',
-                    style: context.textStyles.textStyle14.copyWith(
-                      color: AppColors.cTextLight,
-                      height: 1,
-                    ),
-                  ),
-                  SizedBox(width: 5),
-                  ShortNameWidget(name: 'MC'),
-                ],
-              ),
+              SizedBox(width: 5),
+              ShortNameWidget(name: 'MC'),
+              Spacer(),
+              SvgPicture.asset(AppIcons.icFlag, height: 20, width: 20),
             ],
           ),
-          Spacer(),
-          SvgPicture.asset(AppIcons.icFlag, height: 24, width: 24),
         ],
       ),
     );

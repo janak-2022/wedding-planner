@@ -13,7 +13,7 @@ class ShortNameWidget extends StatelessWidget {
       width: 20,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: Theme.of(context).primaryColor.withValues(alpha: 0.4),
+        color: Theme.of(context).primaryColor.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Text(
