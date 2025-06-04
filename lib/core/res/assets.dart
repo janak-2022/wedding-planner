@@ -60,6 +60,10 @@ class AppIcons {
   static const icField = 'assets/icons/ic_field.svg';
   static const icDelete = 'assets/icons/ic_delete.svg';
   static const icDeleteDialog = 'assets/icons/ic_delete_dialog.svg';
+  static const icTaskTitle = 'assets/icons/ic_task_title.svg';
+  static const icCategory = 'assets/icons/ic_category.svg';
+  static const icAssignTask = 'assets/icons/ic_assign_task.svg';
+
 }
 
 class AppImages {

@@ -60,7 +60,7 @@ class GuestTablesWidget extends StatelessWidget {
                   ],
                 );
               },
-              bottomWidget: BlueAddTextButtonInfoWidget(
+              bottomWidget: AddTextButtonInfoWidget(
                 text: context.strings.addNewTable,
                 onPressed: () => _showTableBottomSheetDialog(context),
               ),

@@ -9,6 +9,7 @@ class AppColors {
   static const cTextDark = Color(0xFF181818);
   static const cTextLight = Color(0xFF8A8A8E);
   static const cTextBlue = Color(0xFF5778A8);
+  static const cTextGreen = Color(0xFF6E8880);
 
   static const cRed = Color(0xFFFA6F67);
 

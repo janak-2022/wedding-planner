@@ -757,4 +757,35 @@ class German implements Translation {
 
   @override
   String get addManually => 'Add Manually';
+
+  @override
+  String get addChecklist => 'Add Checklist';
+
+  @override
+  String get taskTitle => 'Task Title';
+
+  @override
+  String get erTaskStatusEmpty => 'Please select task status.';
+
+  @override
+  String get dueDate => 'Due Date';
+
+  @override
+  String get high => 'High';
+
+  @override
+  String get low => 'Low';
+
+  @override
+  String get medium => 'Medium';
+
+  @override
+  String get erPriorityEmpty => 'Please select priority level.';
+
+  @override
+  String get assignTask => 'Assign This Task';
+
+  @override
+  String get add => 'Add';
+
 }

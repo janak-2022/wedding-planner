@@ -33,7 +33,9 @@ class _ChecklistScreenState extends State<ChecklistScreen>
         onFilterMenuTap: () {},
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () async {
+          await CreateChecklistRoute().push<bool>(context);
+        },
         child: const Icon(Icons.add),
       ),
       body: Column(

@@ -49,7 +49,7 @@ class GuestRelationshipsWidget extends StatelessWidget {
                   ],
                 );
               },
-              bottomWidget: BlueAddTextButtonInfoWidget(
+              bottomWidget: AddTextButtonInfoWidget(
                 text: context.strings.addNewRelationship,
                 onPressed: () => _showRelationshipBottomSheetDialog(context),
               ),

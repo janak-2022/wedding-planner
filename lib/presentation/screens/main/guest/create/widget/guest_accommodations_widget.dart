@@ -54,7 +54,7 @@ class GuestAccommodationsWidget extends StatelessWidget {
                   ],
                 );
               },
-              bottomWidget: BlueAddTextButtonInfoWidget(
+              bottomWidget: AddTextButtonInfoWidget(
                 text: context.strings.addNewAccommodation,
                 onPressed: () => _showAccommodationDialog(context),
               ),

@@ -49,7 +49,7 @@ class GuestEventWidget extends StatelessWidget {
                   ],
                 );
               },
-              bottomWidget: BlueAddTextButtonInfoWidget(
+              bottomWidget: AddTextButtonInfoWidget(
                 text: context.strings.addNewEvent,
                 onPressed: () => _showEventBottomSheetDialog(context),
               ),

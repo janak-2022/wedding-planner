@@ -49,7 +49,7 @@ class GuestMenusWidget extends StatelessWidget {
                   ],
                 );
               },
-              bottomWidget: BlueAddTextButtonInfoWidget(
+              bottomWidget: AddTextButtonInfoWidget(
                 text: context.strings.addNewMenu,
                 onPressed: () => _showMenuBottomSheetDialog(context),
               ),

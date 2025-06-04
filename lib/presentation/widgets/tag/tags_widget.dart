@@ -164,7 +164,7 @@ class _TagsDropDownWidget extends StatelessWidget {
               ],
             );
           },
-          bottomWidget: BlueAddTextButtonInfoWidget(
+          bottomWidget: AddTextButtonInfoWidget(
             text: context.strings.addNewTag,
             onPressed: () => _showTagBottomSheetDialog(context),
           ),

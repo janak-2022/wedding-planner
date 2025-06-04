@@ -484,4 +484,25 @@ abstract interface class Translation {
   String get addFromContact;
 
   String get addManually;
+
+  String get addChecklist;
+
+  String get taskTitle;
+
+  String get erTaskStatusEmpty;
+
+  String get dueDate;
+
+  String get low;
+
+  String get high;
+
+  String get medium;
+
+  String get erPriorityEmpty;
+
+  String get assignTask;
+
+  String get add;
+
 }

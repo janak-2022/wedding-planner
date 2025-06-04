@@ -160,7 +160,8 @@ void _diPresentations() {
     ..registerLazySingleton(() => RelationshipCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => AccommodationCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => TagCubit(sl(), sl(), sl()))
-    ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
+    ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()))
+    ..registerLazySingleton(() => CreateChecklistCubit());
 
   sl
     ..registerLazySingleton(SplashScreen.new)
@@ -179,5 +180,6 @@ void _diPresentations() {
     ..registerLazySingleton(BudgetScreen.new)
     ..registerLazySingleton(SupplierScreen.new)
     ..registerLazySingleton(ProfileScreen.new)
-    ..registerLazySingleton(ImageViewScreen.new);
+    ..registerLazySingleton(ImageViewScreen.new)
+    ..registerLazySingleton(CreateChecklistScreen.new);
 }

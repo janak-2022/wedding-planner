@@ -26,6 +26,7 @@ class RoutesNames {
   static const String onboardingQuestions = "onboarding-questions";
   static const String home = 'home';
   static const String checklist = 'checklist';
+  static const String createChecklist = 'create-checklist';
   static const String guests = 'guests';
   static const String createGuest = "create-guest";
   static const String imageView = 'image-view';
@@ -334,6 +335,22 @@ class SupplierRoute extends GoRouteData {
     return BlocProvider(
       create: (context) => sl<SupplierCubit>(),
       child: sl<SupplierScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<CreateChecklistRoute>(
+  name: RoutesNames.createChecklist,
+  path: '${RoutesNames.root}${RoutesNames.createChecklist}',
+)
+class CreateChecklistRoute extends GoRouteData {
+  const CreateChecklistRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CreateChecklistCubit>(),
+      child: sl<CreateChecklistScreen>(),
     );
   }
 }
