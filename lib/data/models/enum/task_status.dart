@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 @JsonEnum(alwaysCreate: true)
-enum TaskGroup {
+enum TaskStatus {
   @JsonValue('toDo')
   toDo,
   @JsonValue('inProgress')
@@ -15,11 +15,11 @@ enum TaskGroup {
     required T Function() done,
   }) {
     switch (this) {
-      case TaskGroup.toDo:
+      case TaskStatus.toDo:
         return toDo();
-      case TaskGroup.inProgress:
+      case TaskStatus.inProgress:
         return inProgress();
-      case TaskGroup.done:
+      case TaskStatus.done:
         return done();
     }
   }

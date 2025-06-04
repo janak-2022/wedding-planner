@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:perfect_wedding_planner/data/models/enum/priority_group.dart';
+import 'package:perfect_wedding_planner/data/models/enum/task_priority.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CreateChecklistScreen extends StatelessWidget {
@@ -88,7 +88,7 @@ class _CheckListCategoryWidget extends StatelessWidget {
 class _GuestTaskTabsWidget extends StatelessWidget {
   const _GuestTaskTabsWidget({required this.task});
 
-  final ValueNotifier<TaskGroup?> task;
+  final ValueNotifier<TaskStatus?> task;
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +113,7 @@ class _GuestTaskTabsWidget extends StatelessWidget {
             context.strings.erTaskStatusEmpty,
           ),
           onTabSelected: (value, index) {
-            task.value = TaskGroup.values[index];
+            task.value = TaskStatus.values[index];
           },
         );
       },
@@ -140,7 +140,7 @@ class _CheckListDueDateWidget extends StatelessWidget {
 class _CheckListPriorityWidget extends StatelessWidget {
   const _CheckListPriorityWidget({required this.priority});
 
-  final ValueNotifier<PriorityGroup?> priority;
+  final ValueNotifier<TaskPriority?> priority;
 
   @override
   Widget build(BuildContext context) {
@@ -165,7 +165,7 @@ class _CheckListPriorityWidget extends StatelessWidget {
             context.strings.erPriorityEmpty,
           ),
           onTabSelected: (value, index) {
-            priority.value = PriorityGroup.values[index];
+            priority.value = TaskPriority.values[index];
           },
         );
       },

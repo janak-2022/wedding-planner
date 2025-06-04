@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 @JsonEnum(alwaysCreate: true)
-enum PriorityGroup {
+enum TaskPriority {
   @JsonValue('low')
   low,
   @JsonValue('medium')
@@ -15,11 +15,11 @@ enum PriorityGroup {
     required T Function() high,
   }) {
     switch (this) {
-      case PriorityGroup.low:
+      case TaskPriority.low:
         return low();
-      case PriorityGroup.medium:
+      case TaskPriority.medium:
         return medium();
-      case PriorityGroup.high:
+      case TaskPriority.high:
         return high();
     }
   }
