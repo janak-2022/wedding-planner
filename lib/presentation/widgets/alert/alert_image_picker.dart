@@ -13,14 +13,14 @@ Future<ImageType?> showImagePick(BuildContext context) {
           onPressed: () => context.pop(ImageType.gallery),
           child: Text(
             context.strings.photoLibrary,
-            style: context.textStyles.textStyle18.copyWith(),
+            style: context.textStyles.textStyle18,
           ),
         ),
         CupertinoActionSheetAction(
           onPressed: () => context.pop(ImageType.camera),
           child: Text(
             context.strings.takePhoto,
-            style: context.textStyles.textStyle18.copyWith(),
+            style: context.textStyles.textStyle18,
           ),
         ),
       ],

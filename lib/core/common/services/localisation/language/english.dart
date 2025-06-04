@@ -750,4 +750,10 @@ class English implements Translation {
   @override
   String get deleteGuestMessage =>
       'Are you sure you want to delete this Guests? This action cannot be undone.';
+
+  @override
+  String get addFromContact => 'Add from Contacts';
+
+  @override
+  String get addManually => 'Add Manually';
 }

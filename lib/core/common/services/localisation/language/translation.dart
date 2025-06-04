@@ -430,6 +430,7 @@ abstract interface class Translation {
   String get todo;
 
   String get totalTasks;
+
   String get enterRoomName;
 
   String get enterRoomCapacity;
@@ -479,4 +480,8 @@ abstract interface class Translation {
   String get erInvitationStatusEmpty;
 
   String get deleteGuestMessage;
+
+  String get addFromContact;
+
+  String get addManually;
 }

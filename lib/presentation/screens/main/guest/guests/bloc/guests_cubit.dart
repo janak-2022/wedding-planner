@@ -21,12 +21,17 @@ class GuestsCubit extends Cubit<GuestsState> {
   final currentPage = ValueNotifier(0);
 
   Future<void> onCreateGuestTap(BuildContext context) async {
-    final picker = FlutterNativeContactPicker();
-    final contact = await picker.selectContact();
-    if (contact != null) {
-      final firstName = contact.fullName.firstName;
-      final lastName = contact.fullName.lastName;
-      onGuestDetails(context, firstName: firstName, lastName: lastName);
+    final result = await showContactAlert(context);
+    if (result == ContactType.contact) {
+      final picker = FlutterNativeContactPicker();
+      final contact = await picker.selectContact();
+      if (contact != null) {
+        final firstName = contact.fullName.firstName;
+        final lastName = contact.fullName.lastName;
+        onGuestDetails(context, firstName: firstName, lastName: lastName);
+      }
+    } else if (result == ContactType.manually) {
+      onGuestDetails(context);
     }
   }
 
