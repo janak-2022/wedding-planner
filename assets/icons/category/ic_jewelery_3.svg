@@ -1,0 +1,14 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="path-1-inside-1_6036_15126" fill="white">
+<path d="M16.5309 5.56128C16.5309 7.89065 14.6425 9.89148 12.3132 9.89148C9.9838 9.89148 8.09546 7.89065 8.09546 5.56128"/>
+</mask>
+<path d="M17.5309 5.56128C17.5309 5.00899 17.0832 4.56128 16.5309 4.56128C15.9786 4.56128 15.5309 5.00899 15.5309 5.56128H17.5309ZM9.09546 5.56128C9.09546 5.00899 8.64774 4.56128 8.09546 4.56128C7.54317 4.56128 7.09546 5.00899 7.09546 5.56128H9.09546ZM15.5309 5.56128C15.5309 7.37278 14.0565 8.89148 12.3132 8.89148V10.8915C15.2286 10.8915 17.5309 8.40852 17.5309 5.56128H15.5309ZM12.3132 8.89148C10.5699 8.89148 9.09546 7.37278 9.09546 5.56128H7.09546C7.09546 8.40852 9.39771 10.8915 12.3132 10.8915V8.89148Z" fill="#7DA89B" mask="url(#path-1-inside-1_6036_15126)"/>
+<path d="M12.3135 11.2973V9.89136" stroke="#7DA89B" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.4229 8.83667L14.7743 9.5396" stroke="#7DA89B" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.204 8.83667L9.85254 9.5396" stroke="#7DA89B" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.4229 22.5879V18.6777" stroke="#8A8A8E" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M10.2048 18.6777V22.5879" stroke="#8A8A8E" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.2737 1.91187V5.05444C14.2737 5.24936 14.3863 5.42468 14.5579 5.50659L14.635 5.53491L21.2922 7.45288C21.1872 9.41835 20.2801 12.105 18.7532 14.3552C17.1235 16.7568 14.8832 18.5299 12.3137 18.53C9.7441 18.53 7.50302 16.7569 5.87329 14.3552C4.34639 12.105 3.43825 9.41831 3.33325 7.45288L9.99146 5.53491C10.2055 5.47317 10.3528 5.27722 10.3528 5.05444V1.91187H14.2737Z" stroke="#8A8A8E" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.44702 22.5881H16.1795" stroke="#8A8A8E" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.2188 12.3093V13.448L12.3125 13.9011L11.4072 13.448V12.3093L12.3125 11.8562L13.2188 12.3093Z" stroke="#7DA89B" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -55,7 +55,7 @@ class AppIcons {
   static const icNoSupplierData = 'assets/icons/ic_no_supplier_found.svg';
   static const icNoResultData = 'assets/icons/ic_no_result_found.svg';
   static const icCamera = 'assets/icons/ic_camera.svg';
-  static const icCalender_Category = 'assets/icons/ic_calender.svg';
+  static const icCalenderFill = 'assets/icons/ic_calendar_fill.svg';
   static const icFlag = 'assets/icons/ic_flag.svg';
   static const icField = 'assets/icons/ic_field.svg';
   static const icDelete = 'assets/icons/ic_delete.svg';
