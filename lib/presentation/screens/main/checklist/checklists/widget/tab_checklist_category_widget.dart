@@ -83,12 +83,7 @@ class _CategoryCollapsibleSectionWidget
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    SvgPicture.asset(
-                      AppIcons.icCamera,
-                      alignment: Alignment.center,
-                      height: 24,
-                      width: 24,
-                    ),
+                    CategoryIconWidget(icon: CategoryIcon.photographer3),
                     const SizedBox(width: 16),
                     Expanded(
                       child: Column(
