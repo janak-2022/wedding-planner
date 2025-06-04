@@ -45,6 +45,18 @@ class GuestRepositoryImpl implements GuestRepository {
   }
 
   @override
+  ResultFuture<BaseResponse> deleteGuest(String params) async {
+    try {
+      final result = await _dataSource.deleteGuest(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
   ResultFuture<GenericResponse<Guest>> getGuestDetails(String params) async {
     try {
       final result = await _dataSource.getGuestDetails(params);

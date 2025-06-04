@@ -188,6 +188,23 @@ mixin ThemeMixin {
           padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
         ),
       ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          backgroundColor: Colors.white,
+          foregroundColor: primaryColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          side: BorderSide(color: primaryColor),
+          textStyle: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w700,
+            color: primaryColor,
+          ),
+          alignment: Alignment.center,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+        ),
+      ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: primaryColor,
         foregroundColor: Colors.white,

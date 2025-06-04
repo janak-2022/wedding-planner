@@ -11,5 +11,7 @@ abstract interface class GuestRepository {
 
   ResultFuture<GenericResponse<Guest>> updateGuest(GuestParams params);
 
+  ResultFuture<BaseResponse> deleteGuest(String params);
+
   ResultFuture<GenericResponse<Guest>> getGuestDetails(String params);
 }

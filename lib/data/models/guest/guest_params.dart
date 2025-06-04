@@ -50,7 +50,7 @@ abstract class CompanionParams with _$CompanionParams {
   const CompanionParams._();
 
   const factory CompanionParams({
-    @JsonKey(name: '_id', includeIfNull: false) String? id,
+    @JsonKey(includeToJson: false, includeFromJson: false) String? id,
     required String firstName,
     required String lastName,
     Status? status,

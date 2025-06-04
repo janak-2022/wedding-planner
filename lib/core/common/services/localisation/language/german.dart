@@ -719,6 +719,9 @@ class German implements Translation {
   String get delete => 'Delete';
 
   @override
+  String get deleteMainGuest => 'Delete Main Guest';
+
+  @override
   String get addNewTag => 'Add New Tag';
 
   @override
@@ -744,4 +747,8 @@ class German implements Translation {
 
   @override
   String get erInvitationStatusEmpty => 'Please select invitation status.';
+
+  @override
+  String get deleteGuestMessage =>
+      'Are you sure you want to delete this Guests? This action cannot be undone.';
 }

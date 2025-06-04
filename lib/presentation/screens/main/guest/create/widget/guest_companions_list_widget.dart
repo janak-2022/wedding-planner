@@ -34,8 +34,12 @@ class GuestCompanionsListWidget extends StatelessWidget {
                             index: index,
                             item: snapshot[index],
                             onDelete: () {
-                              final items = [...snapshot]..removeAt(index);
-                              cubit.companions.value = items;
+                              if (snapshot[index].id?.isNotEmpty ?? false) {
+                                cubit.onDeleteGuest(context, snapshot[index].id);
+                              } else {
+                                final items = [...snapshot]..removeAt(index);
+                                cubit.companions.value = items;
+                              }
                             },
                           );
                         },

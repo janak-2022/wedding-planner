@@ -158,6 +158,9 @@ abstract class RetrofitService {
     @Body() GuestParams params,
   );
 
+  @DELETE(epGuestDetails)
+  Future<HttpResponse<BaseResponse>> deleteGuest(@Path(pkId) String id);
+
   @GET(epGuestDetails)
   Future<HttpResponse<GenericResponse<Guest>>> getGuestDetails(
     @Path(pkId) String id,

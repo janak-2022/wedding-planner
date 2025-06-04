@@ -14,12 +14,14 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   CreateGuestCubit(
     this._createGuestUC,
     this._updateGuestUC,
+    this._deleteGuestUC,
     this._getGuestDetailsUC,
   ) : super(const CreateGuestState.initial());
 
   final CreateGuestUC _createGuestUC;
   final UpdateGuestUC _updateGuestUC;
-  final GetGuestDetailsUC _getGuestDetailsUC;
+  final DeleteGuestUC _deleteGuestUC;
+  final GetGuestUC _getGuestDetailsUC;
 
   final formKey = GlobalKey<FormState>();
 
@@ -143,7 +145,6 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
       final tags = (e.tag?.isNotEmpty ?? false) ? e.tag : null;
 
       return CompanionParams(
-        id: e.id,
         firstName: e.firstName,
         lastName: e.lastName,
         status: e.status,
@@ -263,6 +264,29 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
       }
     } else if (result == ImageType.files) {
       // File Picker
+    }
+  }
+
+  Future<void> onDeleteGuest(BuildContext context, String? id) async {
+    final result = await showDeleteConfirmationDialog(
+      context,
+      message: context.strings.deleteGuestMessage,
+    );
+
+    if (result == true) {
+      LoadingDialog(context).show();
+      (await _deleteGuestUC(id ?? '')).fold(
+        (error) => LoadingDialog(context).hide(),
+        (response) {
+          LoadingDialog(context).hide();
+          final item = companions.value.firstWhereOrNull((e) => e.id == id);
+          if (item != null && item.id == id) {
+            companions.value = [...companions.value]..remove(item);
+          } else if (id == guest.value?.id) {
+            context.pop(guest.value);
+          }
+        },
+      );
     }
   }
 

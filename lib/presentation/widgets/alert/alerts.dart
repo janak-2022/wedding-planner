@@ -20,46 +20,42 @@ Future<bool?> showConfirmationDialog(
   required String message,
   String? positiveLabel,
   String? negativeLabel,
-  bool negative = true,
 }) {
   return _showAlert<bool>(
     context: context,
     child: AlertDialog(
-      title: Text(
-        title ?? context.strings.appName,
-        style: context.textStyles.textStyle20.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
+      title: Text(title ?? context.strings.appName),
+      content: Text(message),
+      titleTextStyle: context.textStyles.textStyle22.copyWith(
+        fontWeight: FontWeight.w700,
       ),
-      content: Text(
-        message,
-        style: context.textStyles.textStyle16.copyWith(
-          fontWeight: FontWeight.w500,
-          color: Colors.black87,
-          height: 1,
-        ),
+      contentTextStyle: context.textStyles.textStyle14.copyWith(
+        color: AppColors.cTextLight,
       ),
       backgroundColor: Colors.white,
       titlePadding: EdgeInsets.symmetric(vertical: 16, horizontal: 22),
       contentPadding: EdgeInsets.only(left: 22, right: 22, bottom: 20),
       actionsPadding: EdgeInsets.symmetric(vertical: 14, horizontal: 16),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      actions: <Widget>[
-        ...negative
-            ? [
-                ButtonWidget(
-                  text: negativeLabel ?? context.strings.no,
-                  onPressed: () {
-                    context.pop(false);
-                  },
-                ),
-              ]
-            : [],
-        ButtonWidget(
-          text: positiveLabel ?? context.strings.yes,
-          onPressed: () {
-            context.pop(true);
-          },
+      actions: [
+        Row(
+          children: [
+            Expanded(
+              child: ButtonWidget.outline(
+                text: negativeLabel ?? context.strings.no,
+                autoResize: false,
+                onPressed: () => context.pop(false),
+              ),
+            ),
+            SizedBox(width: 16),
+            Expanded(
+              child: ButtonWidget.elevated(
+                text: positiveLabel ?? context.strings.yes,
+                autoResize: false,
+                onPressed: () => context.pop(true),
+              ),
+            ),
+          ],
         ),
       ],
     ),
@@ -92,7 +88,7 @@ Future<bool?> showInformationDialog(
         color: AppColors.cTextLight,
       ),
       actions: <Widget>[
-        ButtonWidget(
+        ButtonWidget.elevated(
           text: positiveLabel ?? context.strings.yes,
           autoResize: false,
           onPressed: () {
@@ -100,6 +96,65 @@ Future<bool?> showInformationDialog(
           },
         ),
       ],
+    ),
+  );
+}
+
+Future<bool?> showCustomDialog(
+  BuildContext context, {
+  required String icon,
+  required String title,
+  required String message,
+  required Widget actions,
+}) {
+  return _showAlert<bool>(
+    context: context,
+    child: Dialog(
+      backgroundColor: Colors.white,
+      insetPadding: EdgeInsets.symmetric(horizontal: 20),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SvgPicture.asset(icon, width: 56, height: 56),
+                IconButton(
+                  icon: Icon(Icons.close, color: AppColors.cTextLight),
+                  style: IconButton.styleFrom(
+                    iconSize: 26,
+                    padding: EdgeInsets.symmetric(vertical: 6, horizontal: 6),
+                    minimumSize: Size.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  onPressed: () => context.pop(),
+                ),
+              ],
+            ),
+            SizedBox(height: 10),
+            Text(
+              title,
+              style: context.textStyles.textStyle22.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            SizedBox(height: 6),
+            Text(
+              message,
+              style: context.textStyles.textStyle14.copyWith(
+                color: AppColors.cTextLight,
+              ),
+            ),
+            SizedBox(height: 20),
+            actions,
+          ],
+        ),
+      ),
     ),
   );
 }
@@ -123,5 +178,36 @@ Future<bool?> showInvitationInformationDialog(
     title: context.strings.information,
     message: message,
     positiveLabel: context.strings.okay,
+  );
+}
+
+Future<bool?> showDeleteConfirmationDialog(
+  BuildContext context, {
+  required String message,
+}) {
+  return showCustomDialog(
+    context,
+    icon: AppIcons.icDeleteDialog,
+    title: context.strings.delete,
+    message: message,
+    actions: Row(
+      children: [
+        Expanded(
+          child: ButtonWidget.outline(
+            text: context.strings.cancel,
+            autoResize: false,
+            onPressed: () => context.pop(false),
+          ),
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          child: ButtonWidget.elevated(
+            text: context.strings.delete,
+            autoResize: false,
+            onPressed: () => context.pop(true),
+          ),
+        ),
+      ],
+    ),
   );
 }

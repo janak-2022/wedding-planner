@@ -80,19 +80,7 @@ class _CreateGuestScreenState extends State<CreateGuestScreen> {
                     SizedBox(height: 10),
                     _AttachmentWidget(),
                     SizedBox(height: 32),
-                    BlocBuilder<CreateGuestCubit, CreateGuestState>(
-                      builder: (context, state) {
-                        return ButtonWidget.elevated(
-                          text: context.strings.save,
-                          autoResize: false,
-                          state: state.maybeWhen(
-                            submit: () => ButtonState.loading,
-                            orElse: () => ButtonState.enable,
-                          ),
-                          onPressed: () => cubit.onCreateGuest(context),
-                        );
-                      },
-                    ),
+                    _ButtonContainerWidget(),
                   ],
                 ),
               ),
@@ -100,6 +88,61 @@ class _CreateGuestScreenState extends State<CreateGuestScreen> {
           );
         },
       ),
+    );
+  }
+}
+
+class _ButtonContainerWidget extends StatelessWidget {
+  const _ButtonContainerWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<CreateGuestCubit>();
+
+    return BlocBuilder<CreateGuestCubit, CreateGuestState>(
+      builder: (context, state) {
+        return Column(
+          children: [
+            ButtonWidget.elevated(
+              text: context.strings.save,
+              autoResize: false,
+              state: state.maybeWhen(
+                submit: () => ButtonState.loading,
+                orElse: () => ButtonState.enable,
+              ),
+              onPressed: () => cubit.onCreateGuest(context),
+            ),
+            ...cubit.guest.value != null
+                ? [
+                    SizedBox(height: 16),
+                    TextButton.icon(
+                      label: Text(context.strings.deleteMainGuest),
+                      icon: SvgPicture.asset(
+                        AppIcons.icDelete,
+                        width: 18,
+                        height: 18,
+                        colorFilter: ColorFilter.mode(
+                          AppColors.cRed,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.cRed,
+                        textStyle: context.textStyles.textStyle16.copyWith(
+                          fontWeight: FontWeight.w500,
+                          height: 1.5
+                        ),
+                        iconColor: AppColors.cRed,
+                      ),
+                      onPressed: () {
+                        cubit.onDeleteGuest(context, cubit.guest.value?.id);
+                      },
+                    ),
+                  ]
+                : [],
+          ],
+        );
+      },
     );
   }
 }

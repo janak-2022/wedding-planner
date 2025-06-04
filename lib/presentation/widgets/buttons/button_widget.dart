@@ -64,24 +64,23 @@ class ButtonWidget extends StatelessWidget {
     return SizedBox(
       width: autoResize ? null : double.infinity,
       height: 50,
-      child:
-          type == ButtonType.elevated
-              ? ElevatedButton(
-                onPressed: onPressedButton,
-                child: _ButtonContentWidget(
-                  text: text,
-                  state: state,
-                  prefixIcon: prefixIcon,
-                ),
-              )
-              : OutlinedButton(
-                onPressed: onPressedButton,
-                child: _ButtonContentWidget(
-                  text: text,
-                  state: state,
-                  prefixIcon: prefixIcon,
-                ),
+      child: type == ButtonType.elevated
+          ? ElevatedButton(
+              onPressed: onPressedButton,
+              child: _ButtonContentWidget(
+                text: text,
+                state: state,
+                prefixIcon: prefixIcon,
               ),
+            )
+          : OutlinedButton(
+              onPressed: onPressedButton,
+              child: _ButtonContentWidget(
+                text: text,
+                state: state,
+                prefixIcon: prefixIcon,
+              ),
+            ),
     );
   }
 }
@@ -106,10 +105,7 @@ class _ButtonContentWidget extends StatelessWidget {
       children: [
         _ButtonLoadingWidget(state: state),
         ...(prefixIcon != null).when(
-          () => [
-            SizedBox(child: prefixIcon!),
-            const SizedBox(width: 8),
-          ],
+          () => [SizedBox(child: prefixIcon!), const SizedBox(width: 8)],
           () => [],
         ),
         _ButtonNameWidget(text: text),
@@ -152,10 +148,6 @@ class _ButtonNameWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      text,
-      textAlign: TextAlign.center,
-      style: const TextStyle(color: Colors.white, fontSize: 16),
-    );
+    return Text(text, textAlign: TextAlign.center);
   }
 }

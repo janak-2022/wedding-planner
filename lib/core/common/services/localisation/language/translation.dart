@@ -458,6 +458,8 @@ abstract interface class Translation {
 
   String get delete;
 
+  String get deleteMainGuest;
+
   String get addNewTag;
 
   String get editTag;
@@ -475,4 +477,6 @@ abstract interface class Translation {
   String get attachment;
 
   String get erInvitationStatusEmpty;
+
+  String get deleteGuestMessage;
 }

@@ -1,8 +1,8 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class GetGuestDetailsUC
+class GetGuestUC
     extends UseCaseWithParams<GenericResponse<Guest>, String> {
-  const GetGuestDetailsUC(this._repository);
+  const GetGuestUC(this._repository);
 
   final GuestRepository _repository;
 

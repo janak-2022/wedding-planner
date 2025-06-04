@@ -59,6 +59,7 @@ class AppIcons {
   static const icFlag = 'assets/icons/ic_flag.svg';
   static const icField = 'assets/icons/ic_field.svg';
   static const icDelete = 'assets/icons/ic_delete.svg';
+  static const icDeleteDialog = 'assets/icons/ic_delete_dialog.svg';
 }
 
 class AppImages {

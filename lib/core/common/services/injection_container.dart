@@ -135,7 +135,8 @@ void _diUseCases() {
     ..registerLazySingleton(() => GetGuestsUC(sl()))
     ..registerLazySingleton(() => CreateGuestUC(sl()))
     ..registerLazySingleton(() => UpdateGuestUC(sl()))
-    ..registerLazySingleton(() => GetGuestDetailsUC(sl()));
+    ..registerLazySingleton(() => DeleteGuestUC(sl()))
+    ..registerLazySingleton(() => GetGuestUC(sl()));
 }
 
 void _diPresentations() {
@@ -152,7 +153,7 @@ void _diPresentations() {
     ..registerFactory(() => GuestsCubit(sl()))
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => SupplierCubit())
-    ..registerFactory(() => CreateGuestCubit(sl(), sl(), sl()))
+    ..registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl()))
     ..registerLazySingleton(() => TableCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => MenuCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => EventCubit(sl(), sl(), sl()))
