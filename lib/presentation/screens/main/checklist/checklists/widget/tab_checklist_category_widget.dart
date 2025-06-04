@@ -79,37 +79,32 @@ class _CategoryCollapsibleSectionWidget
             InkWell(
               onTap: () => _isExpanded.value = !snapshot,
               splashColor: Colors.transparent,
-              child: Container(
-                padding: const EdgeInsets.only(
-                  left: 12,
-                  right: 12,
-                  top: 12,
-                  bottom: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.cTabBackground,
-                  borderRadius: BorderRadius.circular(12),
-                ),
+              child: ContainerWidget(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    const SizedBox(width: 8),
-                    SvgPicture.asset(AppIcons.icCamera, width: 24, height: 24),
+                    SvgPicture.asset(
+                      AppIcons.icCamera,
+                      alignment: Alignment.center,
+                      height: 24,
+                      width: 24,
+                    ),
                     const SizedBox(width: 16),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
                                 'Photo & Video',
                                 style: context.textStyles.textStyle16.copyWith(
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.cTextDark,
+                                  height: 1,
                                 ),
                               ),
+                              Spacer(),
                               Transform.rotate(
                                 angle: snapshot ? math.pi / 2 : -math.pi / 2,
                                 child: Icon(
@@ -120,7 +115,6 @@ class _CategoryCollapsibleSectionWidget
                               ),
                             ],
                           ),
-
                           const SizedBox(height: 8),
                           PrimerProgressBar(
                             showLegend: false,
@@ -141,8 +135,8 @@ class _CategoryCollapsibleSectionWidget
                           Text(
                             '1/2 Tasks Done',
                             style: context.textStyles.textStyle14.copyWith(
-                              fontWeight: FontWeight.w500,
                               color: AppColors.cTextLight,
+                              height: 1,
                             ),
                           ),
                         ],
@@ -175,22 +169,20 @@ class _CheckCategoryRowWidget extends StatelessWidget {
     return ListView.separated(
       itemCount: count,
       shrinkWrap: true,
-      padding: EdgeInsets.only(top: 10),
+      padding: EdgeInsets.only(left: 16, top: 10),
       physics: NeverScrollableScrollPhysics(),
       separatorBuilder: (context, inex) {
         return Divider(height: 10, color: Colors.transparent);
       },
       itemBuilder: (context, index) {
-        return _CheckDateWidget(count);
+        return _CheckDateWidget();
       },
     );
   }
 }
 
 class _CheckDateWidget extends StatelessWidget {
-  const _CheckDateWidget(this.count);
-
-  final int count;
+  const _CheckDateWidget();
 
   @override
   Widget build(BuildContext context) {
@@ -199,23 +191,17 @@ class _CheckDateWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
-                children: [
-                  Text(
-                    'Wedding Shower',
-                    style: context.textStyles.textStyle14.copyWith(
-                      fontWeight: FontWeight.w500,
-                      height: 1,
-                    ),
-                  ),
-                  SizedBox(width: 8),
-                  ColoredLabelWidget(text: "Overdue"),
-                ],
+              Text(
+                'Wedding Shower',
+                style: context.textStyles.textStyle14.copyWith(
+                  fontWeight: FontWeight.w500,
+                  height: 1,
+                ),
               ),
+              SizedBox(width: 8),
+              ColoredLabelWidget(text: "Overdue"),
+              Spacer(),
               ColoredLabelWidget(
                 text: "To Do",
                 backgroundColor: AppColors.greenPrimarySwatch.shade100,
@@ -223,8 +209,8 @@ class _CheckDateWidget extends StatelessWidget {
               ),
             ],
           ),
+          SizedBox(height: 8),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
                 '18 Nov 23',
@@ -236,7 +222,7 @@ class _CheckDateWidget extends StatelessWidget {
               SizedBox(width: 5),
               ShortNameWidget(name: 'MC'),
               Spacer(),
-              SvgPicture.asset(AppIcons.icFlag, height: 24, width: 24),
+              SvgPicture.asset(AppIcons.icFlag, height: 20, width: 20),
             ],
           ),
         ],

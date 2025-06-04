@@ -78,7 +78,7 @@ class _DateCollapsibleSectionWidgetState
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     SvgPicture.asset(
-                      AppIcons.icCalender_Category,
+                      AppIcons.icCalenderFill,
                       alignment: Alignment.center,
                       height: 24,
                       width: 24,
@@ -92,14 +92,14 @@ class _DateCollapsibleSectionWidgetState
                             children: [
                               Text(
                                 'April 2024',
-                                style: context.textStyles.textStyle16
-                                    .copyWith(
+                                style: context.textStyles.textStyle16.copyWith(
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.cTextDark,
+                                  height: 1
                                 ),
                               ),
-                              const SizedBox(width: 4),
-                              InfoIconWidget(size: 16, onTap: (){}),
+                              const SizedBox(width: 6),
+                              InfoIconWidget(size: 16, onTap: () {}),
                               Spacer(),
                               Transform.rotate(
                                 angle: snapshot ? math.pi / 2 : -math.pi / 2,
@@ -209,7 +209,7 @@ class _CheckDateWidget extends StatelessWidget {
           Row(
             children: [
               Text(
-                '18 Nov 23',
+                '18 Apr',
                 style: context.textStyles.textStyle14.copyWith(
                   color: AppColors.cTextLight,
                   height: 1,

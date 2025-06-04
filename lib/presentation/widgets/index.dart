@@ -5,6 +5,7 @@ export 'construction_widget.dart';
 export 'container/index.dart';
 export 'dropdown/index.dart';
 export 'header/index.dart';
+export 'icon/index.dart';
 export 'info/index.dart';
 export 'inputs/index.dart';
 export 'label/index.dart';
