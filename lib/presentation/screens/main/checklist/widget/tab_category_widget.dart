@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -215,18 +216,13 @@ class _CheckDateWidget extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: 8),
-                  ChipWidget(
-                    "Overdue",
-                    AppColors.greenPrimarySwatch.shade900,
-                    Colors.white,
-                  ),
-                  // : Container(),
+                  ColoredLabelWidget(text: "Overdue"),
                 ],
               ),
-              ChipWidget(
-                "To Do",
-                AppColors.greenPrimarySwatch.shade100,
-                AppColors.greenPrimary,
+              ColoredLabelWidget(
+                text: "To Do",
+                backgroundColor: AppColors.greenPrimarySwatch.shade100,
+                foregroundColor: AppColors.greenPrimary,
               ),
             ],
           ),

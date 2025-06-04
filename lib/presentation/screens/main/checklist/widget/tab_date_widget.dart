@@ -228,18 +228,14 @@ class _CheckDateWidget extends StatelessWidget {
                   ),
                   SizedBox(width: 8),
                   count == 2
-                      ? ChipWidget(
-                          "Overdue",
-                          AppColors.greenPrimarySwatch.shade900,
-                          Colors.white,
-                        )
+                      ? ColoredLabelWidget(text: "Overdue")
                       : Container(),
                 ],
               ),
-              ChipWidget(
-                "To Do",
-                AppColors.greenPrimarySwatch.shade100,
-                AppColors.greenPrimary,
+              ColoredLabelWidget(
+                text: "To Do",
+                backgroundColor: AppColors.greenPrimarySwatch.shade100,
+                foregroundColor: AppColors.greenPrimary,
               ),
             ],
           ),

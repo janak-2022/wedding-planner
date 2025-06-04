@@ -20,7 +20,7 @@ class ColoredLabelWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 4, horizontal: 10),
       child: Text(
         text,
-        style: context.textStyles.textStyle12.copyWith(
+        style: context.textStyles.textStyle10.copyWith(
           fontWeight: FontWeight.w500,
           color: foregroundColor ?? Colors.white,
           height: 1,
