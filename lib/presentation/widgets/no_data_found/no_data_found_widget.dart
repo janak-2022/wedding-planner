@@ -16,27 +16,27 @@ class NoDataFoundWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          SvgPicture.asset(image),
-          const SizedBox(height: 10),
-          Text(
-            title,
-            style: context.textStyles.textStyle20.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        SvgPicture.asset(image),
+        const SizedBox(height: 10),
+        Text(
+          title,
+          style: context.textStyles.textStyle20.copyWith(
+            fontWeight: FontWeight.w700,
           ),
-          Text(
-            description,
-            style: context.textStyles.textStyle16.copyWith(
-              color: AppColors.cTextLight,
-            ),
-            textAlign: TextAlign.center,
+          textAlign: TextAlign.center,
+        ),
+        Text(
+          description,
+          style: context.textStyles.textStyle12.copyWith(
+            color: AppColors.cTextLight,
           ),
-        ],
-      ),
+          textAlign: TextAlign.center,
+        ),
+      ],
     );
   }
 }

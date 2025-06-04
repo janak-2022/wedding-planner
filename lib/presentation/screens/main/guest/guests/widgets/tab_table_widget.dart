@@ -17,7 +17,6 @@ class TabTableWidget extends StatelessWidget {
           valueListenable: cubit.table,
           builder: (_, snapshot, _) {
             final counts = snapshot.reversed.toList();
-
             return ListView(
               padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
               children: [
@@ -52,6 +51,13 @@ class TabTableWidget extends StatelessWidget {
               ],
             );
           },
+        );
+      },
+      failed: (error) {
+        return NoDataFoundWidget(
+          image: AppIcons.icNoGuestData,
+          title: context.strings.noGuestTitle,
+          description: context.strings.noGuestDescription,
         );
       },
       orElse: () => Center(child: LoadingWidget()),

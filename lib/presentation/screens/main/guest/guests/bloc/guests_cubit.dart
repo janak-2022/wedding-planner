@@ -58,9 +58,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     final params = PaginationParams(groupBy: getGroupName(currentPage.value));
 
     (await _getGuestsUC(params)).fold(
-      (error) {
-        emit(GuestsState.failed());
-      },
+      (error) => emit(GuestsState.failed(error.message)),
       (response) {
         if (currentPage.value == 0) {
           _onUpdateStatus(context, response.data ?? []);

@@ -620,10 +620,10 @@ class German implements Translation {
 
   @override
   String get noGuestDescription =>
-      'You don’t have any Guestss added.\nPlease chick + to add a new Guests.';
+      'You don’t have any Guests added.\nPlease chick + to add a new Guests.';
 
   @override
-  String get noGuestTitle => 'There are no Guestss';
+  String get noGuestTitle => 'There are no Guests';
 
   @override
   String get noEventDescription =>

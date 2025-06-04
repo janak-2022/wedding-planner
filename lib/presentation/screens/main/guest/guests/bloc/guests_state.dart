@@ -8,7 +8,7 @@ class GuestsState with _$GuestsState {
 
   const factory GuestsState.success() = _Success;
 
-  const factory GuestsState.failed() = _Failed;
+  const factory GuestsState.failed(String message) = _Failed;
 }
 
 extension GuestsStateX on GuestsState {
@@ -16,13 +16,13 @@ extension GuestsStateX on GuestsState {
     required R Function() initial,
     required R Function() loading,
     required R Function() success,
-    required R Function() failed,
+    required R Function(String message) failed,
   }) {
     return switch (this) {
       _Initial() => initial(),
       _Loading() => loading(),
       _Success() => success(),
-      _Failed() => failed(),
+      _Failed(:final message) => failed(message),
       GuestsState() => initial(),
     };
   }
@@ -31,14 +31,14 @@ extension GuestsStateX on GuestsState {
     R Function()? initial,
     R Function()? loading,
     R Function()? success,
-    R Function()? failed,
+    R Function(String message)? failed,
     required R Function() orElse,
   }) {
     return switch (this) {
       _Initial() => initial?.call() ?? orElse(),
       _Loading() => loading?.call() ?? orElse(),
       _Success() => success?.call() ?? orElse(),
-      _Failed() => failed?.call() ?? orElse(),
+      _Failed(:final message) => failed?.call(message) ?? orElse(),
       GuestsState() => initial?.call() ?? orElse(),
     };
   }

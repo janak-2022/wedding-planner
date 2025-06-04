@@ -306,13 +306,13 @@ class _AttachmentImageWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     if (filePath.startsWith('http') || filePath.startsWith('https')) {
       return CachedNetworkImage(
-        imageUrl: filePath,
+        imageUrl: filePath + '122',
         fit: BoxFit.cover,
         height: 40,
         width: 40,
         cacheManager: CachedNetworkImageProvider.defaultCacheManager,
         progressIndicatorBuilder: (context, url, downloadProgress) {
-          return Center(child: LoadingWidget());
+          return Center(child: LoadingWidget(size: ProgressSize.small));
         },
         errorWidget: (context, url, error) {
           return const Center(

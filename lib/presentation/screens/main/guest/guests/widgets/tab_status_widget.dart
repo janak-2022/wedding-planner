@@ -53,6 +53,13 @@ class TabStatusWidget extends StatelessWidget {
           },
         );
       },
+      failed: (error) {
+        return NoDataFoundWidget(
+          image: AppIcons.icNoGuestData,
+          title: context.strings.noGuestTitle,
+          description: context.strings.noGuestDescription,
+        );
+      },
       orElse: () => Center(child: LoadingWidget()),
     );
   }
