@@ -17,12 +17,12 @@ class TabRelationshipWidget extends StatelessWidget {
             return ListView(
               padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
               children: [
-                GuestCounterWidget(
-                  baseColor: AppColors.bluePrimary,
+                CountHeaderWidget(
+                  title: context.strings.totalGuests,
                   items: List.generate(snapshot.length, (index) {
                     return CountData(
-                      guestCount: snapshot[index].count,
-                      statusName: snapshot[index].groupValue.isNotEmpty
+                      count: snapshot[index].count,
+                      name: snapshot[index].groupValue.isNotEmpty
                           ? snapshot[index].groupValue
                           : context.strings.others,
                     );

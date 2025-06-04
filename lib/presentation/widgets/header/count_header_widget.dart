@@ -3,33 +3,33 @@ import 'package:perfect_wedding_planner/index.dart';
 import 'package:primer_progress_bar/primer_progress_bar.dart';
 
 class CountData {
-  CountData({required this.guestCount, required this.statusName});
+  CountData({required this.count, required this.name});
 
-  final int guestCount;
-  final String statusName;
+  final int count;
+  final String name;
 }
 
-class GuestCounterWidget extends StatelessWidget {
-  const GuestCounterWidget({
+class CountHeaderWidget extends StatelessWidget {
+  const CountHeaderWidget({
     super.key,
+    required this.title,
     required this.items,
-    required this.baseColor,
   });
 
-  final Color baseColor;
+  final String title;
   final List<CountData> items;
 
   @override
   Widget build(BuildContext context) {
     final total = items.fold(0, (previousValue, element) {
-      return previousValue + element.guestCount;
+      return previousValue + element.count;
     });
 
     return ContainerWidget(
       child: Column(
         children: [
           Text(
-            '${context.strings.totalGuests}: ${total}',
+            '${title}: ${total}',
             style: context.textStyles.textStyle16.copyWith(
               fontWeight: FontWeight.w600,
             ),
@@ -42,8 +42,8 @@ class GuestCounterWidget extends StatelessWidget {
             barStyle: SegmentedBarStyle(gap: 0.1, padding: EdgeInsets.zero),
             segments: List.generate(items.length, (index) {
               return Segment(
-                value: items[index].guestCount,
-                color: baseColor.getColorShade(
+                value: items[index].count,
+                color: Theme.of(context).primaryColor.getColorShade(
                   index + 1,
                   totalShades: items.length,
                 ),
@@ -51,15 +51,15 @@ class GuestCounterWidget extends StatelessWidget {
             }),
           ),
           const SizedBox(height: 10),
-          GuestStatusCountWidget(items: items),
+          _StatusCountWidget(items: items),
         ],
       ),
     );
   }
 }
 
-class GuestStatusCountWidget extends StatelessWidget {
-  const GuestStatusCountWidget({super.key, required this.items});
+class _StatusCountWidget extends StatelessWidget {
+  const _StatusCountWidget({required this.items});
 
   final List<CountData> items;
 
@@ -68,18 +68,18 @@ class GuestStatusCountWidget extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: List.generate(items.length, (index) {
-        return StatusTextWidget(
-          text: '${items[index].statusName} ${items[index].guestCount}',
+        return _StatusTextWidget(
+          text: '${items[index].name} ${items[index].count}',
         );
       }),
     );
   }
 }
 
-class StatusTextWidget extends StatelessWidget {
+class _StatusTextWidget extends StatelessWidget {
   final String text;
 
-  const StatusTextWidget({super.key, required this.text});
+  const _StatusTextWidget({super.key, required this.text});
 
   @override
   Widget build(BuildContext context) {

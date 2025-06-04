@@ -13,15 +13,12 @@ class TabCategoryWidget extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       children: [
-        CheckCountsWidget(
-          baseColor: AppColors.greenPrimary,
+        CountHeaderWidget(
+          title: context.strings.totalTasks,
           items: [
-            CheckCountData(checkCount: 3, statusName: context.strings.done),
-            CheckCountData(
-              checkCount: 3,
-              statusName: context.strings.inProgress,
-            ),
-            CheckCountData(checkCount: 3, statusName: context.strings.todo),
+            CountData(count: 3, name: context.strings.done),
+            CountData(count: 3, name: context.strings.inProgress),
+            CountData(count: 3, name: context.strings.todo),
           ],
         ),
         SizedBox(height: 16),

@@ -20,12 +20,12 @@ class TabTableWidget extends StatelessWidget {
             return ListView(
               padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
               children: [
-                GuestCounterWidget(
-                  baseColor: AppColors.bluePrimary,
+                CountHeaderWidget(
+                  title: context.strings.totalGuests,
                   items: List.generate(counts.length, (index) {
                     return CountData(
-                      guestCount: counts[index].count,
-                      statusName: counts[index].groupValue,
+                      count: counts[index].count,
+                      name: counts[index].groupValue,
                     );
                   }),
                 ),

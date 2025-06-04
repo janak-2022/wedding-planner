@@ -53,6 +53,7 @@ class _ChecklistScreenState extends State<ChecklistScreen>
           Expanded(
             child: TabBarView(
               controller: tabController,
+              physics: const NeverScrollableScrollPhysics(),
               children: [
                 TabStatusCheckListWidget(),
                 TabDateWidget(),
