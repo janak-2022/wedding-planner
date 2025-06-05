@@ -136,6 +136,7 @@ class _GuestFilterWidget extends StatelessWidget {
                 child: Row(
                   children: [
                     _GuestFilterIconWidget(),
+                    SizedBox(width: 10),
                     Expanded(child: _GuestFiltersWidget(data: snapshot)),
                   ],
                 ),
@@ -234,8 +235,12 @@ class _GuestFiltersWidget extends StatelessWidget {
 
     if (data.tags.isNotEmpty) {
       filters.addAll(
-        data.tags.map((tag) {
-          return _GuestFilterItems(text: tag.name, onRemove: () {});
+        List.generate(data.tags.length, (index) {
+          return _GuestFilterItems(
+            text: data.tags[index].name,
+            onRemove: () {},
+            space: index < data.tags.length - 1 ? 10 : 0,
+          );
         }),
       );
     }
@@ -250,9 +255,14 @@ class _GuestFiltersWidget extends StatelessWidget {
 }
 
 class _GuestFilterItems extends StatelessWidget {
-  const _GuestFilterItems({required this.text, required this.onRemove});
+  const _GuestFilterItems({
+    required this.text,
+    this.space = 10,
+    required this.onRemove,
+  });
 
   final String text;
+  final double space;
   final VoidCallback onRemove;
 
   @override
@@ -262,7 +272,7 @@ class _GuestFilterItems extends StatelessWidget {
         color: AppColors.bluePrimarySwatch.shade50,
         borderRadius: BorderRadius.circular(26),
       ),
-      margin: EdgeInsets.only(left: 10),
+      margin: EdgeInsets.only(right: space),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -288,19 +298,6 @@ class _GuestFilterItems extends StatelessWidget {
             ),
             onPressed: onRemove,
           ),
-        ],
-      ),
-    );
-
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.bluePrimarySwatch.shade200,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      padding: EdgeInsets.symmetric(vertical: 5, horizontal: 16),
-      child: Row(
-        children: [
-          Text(text, style: context.textStyles.textStyle12.copyWith()),
         ],
       ),
     );
