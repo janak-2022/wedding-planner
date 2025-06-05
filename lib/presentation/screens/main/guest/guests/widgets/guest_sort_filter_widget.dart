@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestSortFilterWidget extends StatefulWidget {
@@ -20,71 +21,72 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox(height: 20),
-        Text(
-          context.strings.sortAndFilter,
-          style: context.textStyles.textStyle24.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        SizedBox(height: 20),
-        Expanded(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: 20),
-            child: Column(
-              children: [
-                _GuestSortByWidget(notifier: sortByValue),
-                SizedBox(height: 10),
-                _StatusFilterWidget(notifier: status),
-                SizedBox(height: 10),
-                _AgeRangeWidget(valueNotifier: ageRange),
-                SizedBox(height: 16),
-                _AgeGroupFilterWidget(notifier: ageGroup),
-                SizedBox(height: 10),
-                GenderSelector(gender: gender),
-                SizedBox(height: 10),
-                GuestTablesWidget(table: table),
-                SizedBox(height: 10),
-                GuestMenusWidget(menu: menu),
-                SizedBox(height: 10),
-                GuestRelationshipsWidget(notifier: relationship),
-                SizedBox(height: 10),
-                GuestAccommodationsWidget(notifier: accommodation),
-                SizedBox(height: 10),
-                TagsWidget(
-                  borderColor: AppColors.bluePrimary,
-                  foregroundColor: AppColors.cTextBlue,
-                  tags: tags,
-                ),
-                SizedBox(height: 20),
-                Row(
-                  children: [
-                    Expanded(
-                      child: ButtonWidget.outline(
-                        text: context.strings.reset,
-                        autoResize: false,
-                        onPressed: () {},
-                      ),
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: ButtonWidget.elevated(
-                        text: context.strings.apply,
-                        autoResize: false,
-                        onPressed: () {},
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+    return SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(height: 20),
+          Text(
+            context.strings.sortAndFilter,
+            style: context.textStyles.textStyle24.copyWith(
+              fontWeight: FontWeight.w600,
             ),
           ),
-        ),
-        SizedBox(height: 50),
-      ],
+          SizedBox(height: 20),
+          Expanded(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                children: [
+                  _GuestSortByWidget(notifier: sortByValue),
+                  SizedBox(height: 10),
+                  _StatusFilterWidget(notifier: status),
+                  SizedBox(height: 10),
+                  _AgeRangeWidget(valueNotifier: ageRange),
+                  SizedBox(height: 16),
+                  _AgeGroupFilterWidget(notifier: ageGroup),
+                  SizedBox(height: 10),
+                  GenderSelector(gender: gender),
+                  SizedBox(height: 10),
+                  GuestTablesWidget(table: table),
+                  SizedBox(height: 10),
+                  GuestMenusWidget(menu: menu),
+                  SizedBox(height: 10),
+                  GuestRelationshipsWidget(notifier: relationship),
+                  SizedBox(height: 10),
+                  GuestAccommodationsWidget(notifier: accommodation),
+                  SizedBox(height: 10),
+                  TagsWidget(
+                    borderColor: AppColors.bluePrimary,
+                    foregroundColor: AppColors.cTextBlue,
+                    tags: tags,
+                  ),
+                  SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ButtonWidget.outline(
+                          text: context.strings.reset,
+                          autoResize: false,
+                          onPressed: () => context.pop(),
+                        ),
+                      ),
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: ButtonWidget.elevated(
+                          text: context.strings.apply,
+                          autoResize: false,
+                          onPressed: () => context.pop(),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
