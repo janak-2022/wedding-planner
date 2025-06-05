@@ -32,15 +32,15 @@ class GuestAgeGenderWidget extends StatelessWidget {
         ),
         SizedBox(width: 10),
         Expanded(
-          child: _GenderSelector(gender: gender, enabled: enabled),
+          child: GenderSelector(gender: gender, enabled: enabled),
         ),
       ],
     );
   }
 }
 
-class _GenderSelector extends StatelessWidget {
-  const _GenderSelector({required this.gender, this.enabled = true});
+class GenderSelector extends StatelessWidget {
+  const GenderSelector({required this.gender, this.enabled = true});
 
   final bool enabled;
   final ValueNotifier<Gender?> gender;

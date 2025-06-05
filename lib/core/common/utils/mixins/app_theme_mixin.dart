@@ -240,6 +240,18 @@ mixin ThemeMixin {
           ),
         ),
       ),
+      sliderTheme: SliderTheme.of(context).copyWith(
+        trackHeight: 8,
+        inactiveTrackColor: AppColors.cTabBackground,
+        thumbColor: Colors.white,
+        valueIndicatorColor: Colors.transparent,
+        showValueIndicator: ShowValueIndicator.never,
+        overlayShape: SliderComponentShape.noOverlay,
+        activeTrackColor: primaryColor,
+        year2023: false,
+        thumbShape: RoundSliderThumbShape(enabledThumbRadius: 6),
+        padding: EdgeInsets.zero,
+      ),
     );
   }
 }

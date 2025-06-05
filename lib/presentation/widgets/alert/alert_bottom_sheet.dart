@@ -12,6 +12,7 @@ Future<T?> showFixedHeightBottomSheetDialog<T>(
     isScrollControlled: true,
     isDismissible: isDismissible,
     backgroundColor: Colors.white,
+    useRootNavigator: true,
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.only(
         topLeft: Radius.circular(20),
@@ -58,6 +59,7 @@ Future<T?> showBottomSheetDialog<T>(
       ),
     ),
     backgroundColor: Colors.white,
+    useRootNavigator: true,
     builder: (BuildContext context) {
       return isDraggable
           ? Builder(

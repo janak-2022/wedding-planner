@@ -4,24 +4,24 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestRelationshipsWidget extends StatelessWidget {
-  const GuestRelationshipsWidget();
+  const GuestRelationshipsWidget({required this.notifier});
+
+  final ValueNotifier<DropDown?> notifier;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
-
     return ValueListenableBuilder(
       valueListenable: context.read<RelationshipCubit>().items,
       builder: (context, items, _) {
         return ValueListenableBuilder(
-          valueListenable: cubit.relation,
+          valueListenable: notifier,
           builder: (context, snapshot, _) {
             return CustomFormDropdownButton2<DropDown>(
               hint: context.strings.relationship,
               value: snapshot,
               hintIcon: SvgPicture.asset(AppIcons.icUsers),
               dropdownItems: items,
-              onChanged: (value) => cubit.relation.value = value,
+              onChanged: (value) => notifier.value = value,
               itemBuilder: (item, index) {
                 return Row(
                   children: [

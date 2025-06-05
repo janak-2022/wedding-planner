@@ -8,6 +8,7 @@ class MenuBottomSheetWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(height: 16),
         Row(
@@ -64,6 +65,7 @@ class MenuBottomSheetWidget extends StatelessWidget {
           menuIcon: AppIcons.icExport,
           onTap: () => context.pop(MenuType.export),
         ),
+        SizedBox(height: 30),
       ],
     );
   }

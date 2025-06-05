@@ -29,11 +29,11 @@ class _GuestListScreenState extends State<GuestsScreen>
   void _onMenuChanged(BuildContext context, MenuType type) {
     switch (type) {
       case MenuType.sortFilter:
-        showBottomSheetDialog<bool>(
+        showFixedHeightBottomSheetDialog<bool>(
           context,
           child: GuestSortFilterWidget(),
-          isDraggable: false,
-          isScrollControlled: false,
+          isDraggable: true,
+          fixedHeight: MediaQuery.of(context).size.height * 0.9
         );
         break;
       case MenuType.analytics:
