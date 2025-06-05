@@ -53,12 +53,8 @@ class AttachmentWidget extends StatelessWidget {
           text: context.strings.addAttachment,
           autoResize: false,
           borderColor: borderColor,
-          prefixIcon: Icon(
-            Icons.add_circle_outline_rounded,
-            size: 24,
-            color: foregroundColor ?? Theme.of(context).primaryColor,
-          ),
           foregroundColor: foregroundColor,
+          prefixIcon: Icon(Icons.add_circle_outline_rounded, size: 24),
           onPressed: () => onSelectImage(context),
         ),
       ],
