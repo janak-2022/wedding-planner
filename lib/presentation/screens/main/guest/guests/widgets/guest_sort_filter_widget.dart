@@ -2,13 +2,96 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
+class FilterData {
+  final DropDown? sortBy;
+  final Status? status;
+  final RangeValues? ageRange;
+  final AgeGroup? ageGroup;
+  final Gender? gender;
+  final DropDown? table;
+  final DropDown? menu;
+  final DropDown? relationship;
+  final DropDown? accommodation;
+  final List<DropDown> tags;
+
+  const FilterData({
+    this.sortBy,
+    this.status,
+    this.ageRange,
+    this.ageGroup,
+    this.gender,
+    this.table,
+    this.menu,
+    this.relationship,
+    this.accommodation,
+    this.tags = const [],
+  });
+
+  bool get filtered {
+    return sortBy != null ||
+        status != null ||
+        ageGroup != null ||
+        gender != null ||
+        table != null ||
+        menu != null ||
+        relationship != null ||
+        accommodation != null ||
+        tags.isNotEmpty ||
+        ageRange != null;
+  }
+
+  FilterData copyWith({
+    DropDown? sortBy,
+    bool forceSortBy = false,
+    Status? status,
+    bool forceStatus = false,
+    RangeValues? ageRange,
+    bool forceAgeRange = false,
+    AgeGroup? ageGroup,
+    bool forceAgeGroup = false,
+    Gender? gender,
+    bool forceGender = false,
+    DropDown? table,
+    bool forceTable = false,
+    DropDown? menu,
+    bool forceMenu = false,
+    DropDown? relationship,
+    bool forceRelationship = false,
+    DropDown? accommodation,
+    bool forceAccommodation = false,
+    List<DropDown>? tags,
+    bool forceTags = false,
+  }) {
+    return FilterData(
+      sortBy: forceSortBy ? sortBy : sortBy ?? this.sortBy,
+      status: forceStatus ? status : status ?? this.status,
+      ageRange: forceAgeRange ? ageRange : ageRange ?? this.ageRange,
+      ageGroup: forceAgeGroup ? ageGroup : ageGroup ?? this.ageGroup,
+      gender: forceGender ? gender : gender ?? this.gender,
+      table: forceTable ? table : table ?? this.table,
+      menu: forceMenu ? menu : menu ?? this.menu,
+      relationship: forceRelationship
+          ? relationship
+          : relationship ?? this.relationship,
+      accommodation: forceAccommodation
+          ? accommodation
+          : accommodation ?? this.accommodation,
+      tags: forceTags ? tags ?? const [] : tags ?? this.tags,
+    );
+  }
+}
+
 class GuestSortFilterWidget extends StatefulWidget {
+  const GuestSortFilterWidget({required this.data});
+
+  final FilterData data;
+
   @override
   State<GuestSortFilterWidget> createState() => _GuestSortFilterWidgetState();
 }
 
 class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
-  final sortByValue = ValueNotifier<String?>(null);
+  final sortBy = ValueNotifier<DropDown?>(null);
   final status = ValueNotifier<Status?>(null);
   final ageRange = ValueNotifier(const RangeValues(0, 100));
   final ageGroup = ValueNotifier<AgeGroup?>(null);
@@ -18,6 +101,51 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
   final relationship = ValueNotifier<DropDown?>(null);
   final accommodation = ValueNotifier<DropDown?>(null);
   final tags = ValueNotifier<List<DropDown>>([]);
+
+  @override
+  void initState() {
+    super.initState();
+    sortBy.value = widget.data.sortBy;
+    status.value = widget.data.status;
+    ageRange.value = widget.data.ageRange ?? RangeValues(0, 100);
+    ageGroup.value = widget.data.ageGroup;
+    gender.value = widget.data.gender;
+    table.value = widget.data.table;
+    menu.value = widget.data.menu;
+    relationship.value = widget.data.relationship;
+    accommodation.value = widget.data.accommodation;
+    tags.value = widget.data.tags;
+  }
+
+  void _onResetFilter() {
+    sortBy.value = null;
+    status.value = null;
+    ageRange.value = const RangeValues(0, 100);
+    ageGroup.value = null;
+    gender.value = null;
+    table.value = null;
+    menu.value = null;
+    relationship.value = null;
+    accommodation.value = null;
+    tags.value = [];
+  }
+
+  void onApplyFilter(BuildContext context) {
+    final data = FilterData(
+      sortBy: sortBy.value,
+      status: status.value,
+      ageRange: ageRange.value,
+      ageGroup: ageGroup.value,
+      gender: gender.value,
+      table: table.value,
+      menu: menu.value,
+      relationship: relationship.value,
+      accommodation: accommodation.value,
+      tags: tags.value,
+    );
+
+    context.pop(data);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +166,7 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
               padding: EdgeInsets.symmetric(horizontal: 20),
               child: Column(
                 children: [
-                  _GuestSortByWidget(notifier: sortByValue),
+                  _GuestSortByWidget(notifier: sortBy),
                   SizedBox(height: 10),
                   _StatusFilterWidget(notifier: status),
                   SizedBox(height: 10),
@@ -61,29 +189,31 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
                     foregroundColor: AppColors.cTextBlue,
                     tags: tags,
                   ),
-                  SizedBox(height: 20),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: ButtonWidget.outline(
-                          text: context.strings.reset,
-                          autoResize: false,
-                          onPressed: () => context.pop(),
-                        ),
-                      ),
-                      SizedBox(width: 10),
-                      Expanded(
-                        child: ButtonWidget.elevated(
-                          text: context.strings.apply,
-                          autoResize: false,
-                          onPressed: () => context.pop(),
-                        ),
-                      ),
-                    ],
-                  ),
                 ],
               ),
             ),
+          ),
+          SizedBox(height: 20),
+          Row(
+            children: [
+              SizedBox(width: 20),
+              Expanded(
+                child: ButtonWidget.outline(
+                  text: context.strings.reset,
+                  autoResize: false,
+                  onPressed: () => _onResetFilter(),
+                ),
+              ),
+              SizedBox(width: 10),
+              Expanded(
+                child: ButtonWidget.elevated(
+                  text: context.strings.apply,
+                  autoResize: false,
+                  onPressed: () => onApplyFilter(context),
+                ),
+              ),
+              SizedBox(width: 20),
+            ],
           ),
         ],
       ),
@@ -94,14 +224,14 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
 class _GuestSortByWidget extends StatelessWidget {
   const _GuestSortByWidget({required this.notifier});
 
-  final ValueNotifier<String?> notifier;
+  final ValueNotifier<DropDown?> notifier;
 
   @override
   Widget build(BuildContext context) {
-    final List<String> guests = [
-      "Sophie Weber",
-      "Hannah Klein",
-      "Anna Schmidt",
+    final List<DropDown> guests = [
+      DropDown(id: '1', name: 'Sophie Weber'),
+      DropDown(id: '2', name: 'Hannah Klein'),
+      DropDown(id: '3', name: 'Anna Schmidt'),
     ];
 
     return ValueListenableBuilder(
@@ -117,7 +247,7 @@ class _GuestSortByWidget extends StatelessWidget {
               ),
             ),
             SizedBox(height: 10),
-            CustomFormDropdownButton2<String>(
+            CustomFormDropdownButton2<DropDown>(
               value: snapshot,
               dropdownItems: guests,
               hint: context.strings.newestGuestsAdded,
@@ -125,13 +255,7 @@ class _GuestSortByWidget extends StatelessWidget {
               itemBuilder: (item, index) {
                 return Row(
                   children: [
-                    Text(
-                      item,
-                      style: context.textStyles.textStyle16.copyWith(
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.cTextLight,
-                      ),
-                    ),
+                    Text(item.name, style: context.textStyles.textStyle16),
                   ],
                 );
               },
@@ -282,51 +406,3 @@ class _AgeGroupFilterWidget extends StatelessWidget {
     );
   }
 }
-
-/*class _GenderFilterWidget extends StatelessWidget {
-  const _GenderFilterWidget({required this.notifier});
-
-  final ValueNotifier<Gender?> notifier;
-
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder(
-      valueListenable: notifier,
-      builder: (context, snapshot, _) {
-        return Container(
-          decoration: BoxDecoration(
-            color: AppColors.cDivider,
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: AppColors.cDivider),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Expanded(
-                child: _GuestMaleWidget(
-                  checked: snapshot == Gender.male,
-                  onTap: (value) => enabled ? gender.value = value : null,
-                ),
-              ),
-              SizedBox(width: 1),
-              Expanded(
-                child: _GuestFemaleWidget(
-                  checked: snapshot == Gender.female,
-                  onTap: (value) => enabled ? gender.value = value : null,
-                ),
-              ),
-              SizedBox(width: 1),
-              Expanded(
-                child: _GuestOtherWidget(
-                  checked: snapshot == Gender.trans,
-                  onTap: (value) => enabled ? gender.value = value : null,
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-  }
-}*/

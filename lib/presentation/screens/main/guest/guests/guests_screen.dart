@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestsScreen extends StatefulWidget {
@@ -26,15 +27,22 @@ class _GuestListScreenState extends State<GuestsScreen>
     super.dispose();
   }
 
-  void _onMenuChanged(BuildContext context, MenuType type) {
+  Future<void> _onMenuChanged(BuildContext context, MenuType type) async {
+    final cubit = context.read<GuestsCubit>();
+
     switch (type) {
       case MenuType.sortFilter:
-        showFixedHeightBottomSheetDialog<bool>(
+        final result = await showFixedHeightBottomSheetDialog<FilterData>(
           context,
-          child: GuestSortFilterWidget(),
+          child: GuestSortFilterWidget(data: cubit.filter.value),
           isDraggable: true,
-          fixedHeight: MediaQuery.of(context).size.height * 0.9
+          fixedHeight: MediaQuery.of(context).size.height * 0.9,
         );
+
+        if (result != null) {
+          cubit.filter.value = result;
+        }
+
         break;
       case MenuType.analytics:
         GuestAnalyticsRoutes().push<void>(context);
@@ -90,6 +98,7 @@ class _GuestListScreenState extends State<GuestsScreen>
                   },
                 ),
               ),
+              _GuestFilterWidget(),
               Expanded(
                 child: TabBarView(
                   controller: _tabController,
@@ -106,6 +115,193 @@ class _GuestListScreenState extends State<GuestsScreen>
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+class _GuestFilterWidget extends StatelessWidget {
+  const _GuestFilterWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.filter,
+      builder: (context, snapshot, _) {
+        return snapshot.filtered
+            ? Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                child: Row(
+                  children: [
+                    _GuestFilterIconWidget(),
+                    Expanded(child: _GuestFiltersWidget(data: snapshot)),
+                  ],
+                ),
+              )
+            : SizedBox.shrink();
+      },
+    );
+  }
+}
+
+class _GuestFilterIconWidget extends StatelessWidget {
+  const _GuestFilterIconWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.bluePrimarySwatch.shade50,
+        borderRadius: BorderRadius.circular(26),
+      ),
+      padding: EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+      child: SvgPicture.asset(AppIcons.icFilter),
+    );
+  }
+}
+
+class _GuestFiltersWidget extends StatelessWidget {
+  const _GuestFiltersWidget({required this.data});
+
+  final FilterData data;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
+    final List<Widget> filters = [];
+
+    if (data.sortBy != null) {
+      filters.add(
+        _GuestFilterItems(
+          text: data.sortBy!.name,
+          onRemove: () {
+            cubit.filter.value = data.copyWith(sortBy: null, forceSortBy: true);
+          },
+        ),
+      );
+    }
+
+    if (data.status != null) {
+      filters.add(
+        _GuestFilterItems(
+          text: data.status!.localizedValue(context),
+          onRemove: () {},
+        ),
+      );
+    }
+
+    if (data.ageGroup != null) {
+      filters.addAll([
+        _GuestFilterItems(
+          text: data.ageGroup!.localizedValue(context),
+          onRemove: () {},
+        ),
+        const SizedBox(width: 10),
+      ]);
+    }
+
+    if (data.gender != null) {
+      filters.add(
+        _GuestFilterItems(
+          text: data.gender!.localizedValue(context),
+          onRemove: () {},
+        ),
+      );
+    }
+
+    if (data.table != null) {
+      filters.add(_GuestFilterItems(text: data.table!.name, onRemove: () {}));
+    }
+
+    if (data.menu != null) {
+      filters.add(_GuestFilterItems(text: data.menu!.name, onRemove: () {}));
+    }
+
+    if (data.relationship != null) {
+      filters.add(
+        _GuestFilterItems(text: data.relationship!.name, onRemove: () {}),
+      );
+    }
+
+    if (data.accommodation != null) {
+      filters.add(
+        _GuestFilterItems(text: data.accommodation!.name, onRemove: () {}),
+      );
+    }
+
+    if (data.tags.isNotEmpty) {
+      filters.addAll(
+        data.tags.map((tag) {
+          return _GuestFilterItems(text: tag.name, onRemove: () {});
+        }),
+      );
+    }
+
+    return filters.isNotEmpty
+        ? SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(children: filters),
+          )
+        : const SizedBox.shrink();
+  }
+}
+
+class _GuestFilterItems extends StatelessWidget {
+  const _GuestFilterItems({required this.text, required this.onRemove});
+
+  final String text;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.bluePrimarySwatch.shade50,
+        borderRadius: BorderRadius.circular(26),
+      ),
+      margin: EdgeInsets.only(left: 10),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          SizedBox(width: 10),
+          Text(
+            text,
+            style: context.textStyles.textStyle14.copyWith(
+              fontWeight: FontWeight.w600,
+              color: Theme.of(context).primaryColor,
+              height: 0.5,
+            ),
+          ),
+          IconButton(
+            icon: Icon(Icons.cancel),
+            style: IconButton.styleFrom(
+              iconSize: 20,
+              backgroundColor: Colors.transparent,
+              foregroundColor: Theme.of(context).primaryColor,
+              padding: EdgeInsets.symmetric(vertical: 4, horizontal: 6),
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            onPressed: onRemove,
+          ),
+        ],
+      ),
+    );
+
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.bluePrimarySwatch.shade200,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      padding: EdgeInsets.symmetric(vertical: 5, horizontal: 16),
+      child: Row(
+        children: [
+          Text(text, style: context.textStyles.textStyle12.copyWith()),
+        ],
       ),
     );
   }
