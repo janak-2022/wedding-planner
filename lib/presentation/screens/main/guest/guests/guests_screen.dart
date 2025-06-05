@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestsScreen extends StatefulWidget {
@@ -42,8 +41,14 @@ class _GuestListScreenState extends State<GuestsScreen>
     return ScaffoldWidget(
       appBar: AppBarWidget(
         title: context.strings.guestList,
-        onFilterMenuTap: () {
-          //_showMenuDialog(context);
+        onFilter: (type) {
+          switch (type) {
+            case MenuType.sortFilter:
+              _showSortFilterDialog(context);
+              break;
+            default:
+              break;
+          }
         },
       ),
       floatingActionButton: FloatingActionButton(
@@ -95,41 +100,12 @@ class _GuestListScreenState extends State<GuestsScreen>
     );
   }
 
-  Future<void> _showMenuDialog(BuildContext context) async {
-    final result = await showBottomSheetDialog<MenuType>(
-      context,
-      child: MenuBottomSheet(),
-      isDraggable: false,
-      isDismissible: false,
-    );
-
-    switch (result) {
-      case MenuType.sortFilter:
-        {
-          _showSortFilterDialog(context);
-        }
-      case MenuType.analytics:
-        {
-          context.strings.analytics.showToast();
-        }
-      case MenuType.select:
-        {
-          context.strings.select.showToast();
-        }
-      case MenuType.search:
-        {
-          context.strings.search.showToast();
-        }
-      case MenuType.export:
-        {
-          context.strings.export.showToast();
-        }
-      default:
-        {}
-    }
-  }
-
   Future<void> _showSortFilterDialog(BuildContext context) async {
-    showBottomSheetDialog<bool>(context, child: SortFilterGuestWidget());
+    showBottomSheetDialog<bool>(
+      context,
+      child: GuestSortFilterWidget(),
+      isDraggable: false,
+      isScrollControlled: false,
+    );
   }
 }

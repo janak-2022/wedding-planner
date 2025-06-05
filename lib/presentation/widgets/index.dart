@@ -11,7 +11,7 @@ export 'info/index.dart';
 export 'inputs/index.dart';
 export 'label/index.dart';
 export 'loading/index.dart';
-export 'menu_bottom_sheet.dart';
+export 'menu/index.dart';
 export 'mobile/index.dart';
 export 'no_data_found/index.dart';
 export 'pin_input_widget.dart';

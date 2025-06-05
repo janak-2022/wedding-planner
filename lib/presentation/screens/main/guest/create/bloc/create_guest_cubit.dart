@@ -145,6 +145,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
       final tags = (e.tag?.isNotEmpty ?? false) ? e.tag : null;
 
       return CompanionParams(
+        id: e.id,
         firstName: e.firstName,
         lastName: e.lastName,
         status: e.status,
@@ -249,7 +250,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     }
   }
 
-/*  Future<void> onSelectImage(BuildContext context) async {
+  /*  Future<void> onSelectImage(BuildContext context) async {
     final result = await showImagePick(context);
 
     if ([ImageType.camera, ImageType.gallery].contains(result)) {

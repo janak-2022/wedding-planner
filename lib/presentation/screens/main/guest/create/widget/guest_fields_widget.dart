@@ -53,7 +53,7 @@ class GuestExtraFieldsWidget extends StatelessWidget {
           prefixIcon: Icon(Icons.add_circle_outline_rounded, size: 24),
           foregroundColor: AppColors.cTextBlue,
           onPressed: () async {
-            final result = await showBottomSheetDialog<DynamicFieldParams>(
+            final result = await showFixedHeightBottomSheetDialog<DynamicFieldParams>(
               context,
               fixedHeight: 400,
               child: _FieldCreateWidget(),

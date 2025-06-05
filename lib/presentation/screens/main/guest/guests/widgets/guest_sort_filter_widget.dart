@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class SortFilterGuestWidget extends StatelessWidget {
+class GuestSortFilterWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(

@@ -211,3 +211,12 @@ Future<bool?> showDeleteConfirmationDialog(
     ),
   );
 }
+
+Future<MenuType?> showMenuDialog(BuildContext context) async {
+  return await showBottomSheetDialog<MenuType>(
+    context,
+    child: MenuBottomSheetWidget(),
+    isScrollControlled: false,
+    isDraggable: false,
+  );
+}

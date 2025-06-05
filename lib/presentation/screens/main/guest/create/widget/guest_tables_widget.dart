@@ -75,7 +75,7 @@ class GuestTablesWidget extends StatelessWidget {
     BuildContext context, {
     DropDown? item,
   }) async {
-    await showBottomSheetDialog<DropDown>(
+    await showFixedHeightBottomSheetDialog<DropDown>(
       context,
       fixedHeight: 320,
       child: _TableCreateWidget(item: item),

@@ -30,7 +30,15 @@ class _ChecklistScreenState extends State<ChecklistScreen>
     return ScaffoldWidget(
       appBar: AppBarWidget(
         title: context.strings.checklist,
-        onFilterMenuTap: () {},
+        onFilter: (type) {
+          switch (type) {
+            case MenuType.sortFilter:
+              context.strings.sortAndFilter.showToast();
+              break;
+            default:
+              break;
+          }
+        },
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () async {

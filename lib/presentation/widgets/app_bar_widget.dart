@@ -8,13 +8,13 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     this.title,
     this.onBack,
     this.automaticallyBackButton = true,
-    this.onFilterMenuTap,
+    this.onFilter,
   });
 
   final String? title;
   final VoidCallback? onBack;
   final bool automaticallyBackButton;
-  final VoidCallback? onFilterMenuTap;
+  final void Function(MenuType type)? onFilter;
 
   @override
   Widget build(BuildContext context) {
@@ -30,9 +30,12 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
       ),
       title: title != null ? Text(title ?? context.strings.appName) : null,
       actions: [
-        if (onFilterMenuTap != null)
+        if (onFilter != null)
           IconButton(
-            onPressed: onFilterMenuTap,
+            onPressed: () async {
+              final result = await showMenuDialog(context);
+              onFilter?.call(result ?? MenuType.none);
+            },
             icon: SvgPicture.asset(AppIcons.icBottomMenu),
             style: IconButton.styleFrom(minimumSize: Size(40, 40)),
           ),

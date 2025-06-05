@@ -181,7 +181,7 @@ class _TagsDropDownWidget extends StatelessWidget {
     BuildContext context, {
     DropDown? item,
   }) async {
-    await showBottomSheetDialog<DropDown>(
+    await showFixedHeightBottomSheetDialog<DropDown>(
       context,
       fixedHeight: 250,
       child: _TagCreateWidget(item: item),
