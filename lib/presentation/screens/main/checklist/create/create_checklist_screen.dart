@@ -20,6 +20,7 @@ class CreateChecklistScreen extends StatelessWidget {
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _CheckListTaskTitleWidget(),
             SizedBox(height: 10),
@@ -35,7 +36,14 @@ class CreateChecklistScreen extends StatelessWidget {
             SizedBox(height: 10),
             _CheckListNotesWidget(),
             SizedBox(height: 10),
-            _CheckListAddAttachmentWidget(),
+            AttachmentWidget(
+              attachments: cubit.attachments,
+              foregroundColor: AppColors.cTextGreen,
+              onDelete: (String value, int index) {
+                final items = [...cubit.attachments.value];
+                cubit.attachments.value = items..removeAt(index);
+              },
+            ),
             SizedBox(height: 10),
             TagsWidget(
               borderColor: AppColors.greenPrimary,
@@ -201,20 +209,6 @@ class _CheckListNotesWidget extends StatelessWidget {
       hintText: context.strings.notes,
       prefixIcon: SvgPicture.asset(AppIcons.icNote),
       textInputAction: TextInputAction.next,
-    );
-  }
-}
-
-class _CheckListAddAttachmentWidget extends StatelessWidget {
-  const _CheckListAddAttachmentWidget({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return DashButtonWidget(
-      autoResize: false,
-      prefixIcon: Icon(Icons.add_circle_outline),
-      text: context.strings.addAttachment,
-      onPressed: () {},
     );
   }
 }

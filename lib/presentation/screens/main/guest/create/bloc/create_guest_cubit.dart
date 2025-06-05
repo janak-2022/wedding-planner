@@ -249,7 +249,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     }
   }
 
-  Future<void> onSelectImage(BuildContext context) async {
+/*  Future<void> onSelectImage(BuildContext context) async {
     final result = await showImagePick(context);
 
     if ([ImageType.camera, ImageType.gallery].contains(result)) {
@@ -265,7 +265,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     } else if (result == ImageType.files) {
       // File Picker
     }
-  }
+  }*/
 
   Future<void> onDeleteGuest(BuildContext context, String? id) async {
     final result = await showDeleteConfirmationDialog(

@@ -1,5 +1,6 @@
 export 'alert/index.dart';
 export 'app_bar_widget.dart';
+export 'attachment/index.dart';
 export 'buttons/index.dart';
 export 'construction_widget.dart';
 export 'container/index.dart';

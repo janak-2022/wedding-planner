@@ -39,7 +39,6 @@ class GuestGiftWidget extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 10),
             ...snapshot
                 ? [
                     Row(
@@ -64,6 +63,7 @@ class GuestGiftWidget extends StatelessWidget {
                         ),
                       ],
                     ),
+                    SizedBox(height: 10),
                   ]
                 : [],
           ],

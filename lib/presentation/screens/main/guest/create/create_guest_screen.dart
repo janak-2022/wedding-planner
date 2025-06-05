@@ -1,6 +1,3 @@
-import 'dart:io';
-
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -80,7 +77,14 @@ class _CreateGuestScreenState extends State<CreateGuestScreen> {
                     SizedBox(height: 10),
                     GuestGiftWidget(),
                     SizedBox(height: 10),
-                    _AttachmentWidget(),
+                    AttachmentWidget(
+                      attachments: cubit.attachments,
+                      foregroundColor: AppColors.cTextBlue,
+                      onDelete: (String value, int index) {
+                        final items = [...cubit.attachments.value];
+                        cubit.attachments.value = items..removeAt(index);
+                      },
+                    ),
                     SizedBox(height: 32),
                     _ButtonContainerWidget(),
                   ],
@@ -177,165 +181,6 @@ class _GuestNotesWidget extends StatelessWidget {
       hintText: context.strings.notes,
       prefixIcon: SvgPicture.asset(AppIcons.icNote),
       textInputAction: TextInputAction.next,
-    );
-  }
-}
-
-class _AttachmentWidget extends StatelessWidget {
-  const _AttachmentWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    final cubit = context.read<CreateGuestCubit>();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ValueListenableBuilder(
-          valueListenable: cubit.attachments,
-          builder: (context, snapshot, _) {
-            return snapshot.isNotEmpty
-                ? ListView.separated(
-                    itemCount: snapshot.length,
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    separatorBuilder: (_, __) => SizedBox(height: 10),
-                    padding: EdgeInsets.only(bottom: 16),
-                    itemBuilder: (context, index) {
-                      final item = snapshot[index];
-
-                      return _AttachmentItemWidget(
-                        key: ValueKey(item),
-                        index: index,
-                        filePath: item,
-                        onView: () => ImageViewRoutes(item).push<void>(context),
-                        onDelete: () {
-                          final items = [...snapshot]..removeAt(index);
-                          cubit.attachments.value = items;
-                        },
-                      );
-                    },
-                  )
-                : SizedBox.shrink();
-          },
-        ),
-        TextButton.icon(
-          onPressed: () => cubit.onSelectImage(context),
-          icon: Icon(Icons.add_circle_outline, size: 25),
-          label: Text(
-            context.strings.addAttachment,
-            style: context.textStyles.textStyle16.copyWith(
-              color: AppColors.cTextBlue,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _AttachmentItemWidget extends StatelessWidget {
-  const _AttachmentItemWidget({
-    super.key,
-    required this.filePath,
-    required this.index,
-    required this.onView,
-    required this.onDelete,
-  });
-
-  final String filePath;
-  final int index;
-  final VoidCallback onView;
-  final VoidCallback onDelete;
-
-  @override
-  Widget build(BuildContext context) {
-    return ContainerWidget(
-      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(6),
-            child: Container(
-              color: AppColors.cDivider,
-              child: _AttachmentImageWidget(filePath: filePath),
-            ),
-          ),
-          SizedBox(width: 14),
-          Text(
-            '${context.strings.attachment} ${index + 1}',
-            style: context.textStyles.textStyle16.copyWith(
-              fontWeight: FontWeight.w500,
-              height: 1,
-            ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          Spacer(),
-          IconButton(
-            icon: SvgPicture.asset(AppIcons.icPasswordVisible),
-            style: IconButton.styleFrom(
-              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 6),
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-            onPressed: onView,
-          ),
-          IconButton(
-            icon: SvgPicture.asset(AppIcons.icDelete),
-            style: IconButton.styleFrom(
-              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-            onPressed: onDelete,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AttachmentImageWidget extends StatelessWidget {
-  const _AttachmentImageWidget({required this.filePath});
-
-  final String filePath;
-
-  @override
-  Widget build(BuildContext context) {
-    if (filePath.startsWith('http') || filePath.startsWith('https')) {
-      return CachedNetworkImage(
-        imageUrl: filePath + '122',
-        fit: BoxFit.cover,
-        height: 40,
-        width: 40,
-        cacheManager: CachedNetworkImageProvider.defaultCacheManager,
-        progressIndicatorBuilder: (context, url, downloadProgress) {
-          return Center(child: LoadingWidget(size: ProgressSize.small));
-        },
-        errorWidget: (context, url, error) {
-          return const Center(
-            child: Icon(Icons.error, size: 26, color: Colors.red),
-          );
-        },
-      );
-    }
-
-    return Image.file(
-      File(filePath),
-      width: 40,
-      height: 40,
-      fit: BoxFit.cover,
-      errorBuilder: (context, url, error) {
-        return SizedBox(
-          width: 40,
-          height: 40,
-          child: const Center(
-            child: Icon(Icons.error, size: 26, color: Colors.red),
-          ),
-        );
-      },
     );
   }
 }

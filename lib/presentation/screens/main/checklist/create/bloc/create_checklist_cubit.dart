@@ -18,5 +18,6 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
   final task = ValueNotifier<TaskStatus?>(null);
   final priority = ValueNotifier<TaskPriority?>(null);
   final tags = ValueNotifier<List<DropDown>>([]);
+  final attachments = ValueNotifier<List<String>>([]);
 
 }
