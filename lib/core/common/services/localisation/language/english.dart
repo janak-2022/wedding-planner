@@ -786,4 +786,40 @@ class English implements Translation {
 
   @override
   String get addTask => 'Add Task';
+
+  @override
+  String get guestAnalytics => 'Guest Analytics';
+
+  @override
+  String get overview => 'Overview';
+
+  @override
+  String get inviteStatus => 'Invite Status';
+
+  @override
+  String get guestsRelationship => 'Guests Relationship';
+
+  @override
+  String get ageGroup => 'Age Group';
+
+  @override
+  String get gender => 'Gender';
+
+  @override
+  String get totalInvited => 'Total Invited';
+
+  @override
+  String get totalAttending => 'Total Attending';
+
+  @override
+  String get notSelected => 'Not Selected';
+
+  @override
+  String get male => 'Male';
+
+  @override
+  String get female => 'Female';
+
+  @override
+  String get trans => 'Trans';
 }

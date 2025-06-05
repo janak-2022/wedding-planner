@@ -64,3 +64,4 @@ const epTagUpdate = '$_prefixWedding/${pkWId}/tag/{${pkId}}';
 const epGuests = '$_prefixWeddingGuest';
 const epGuestCreate = '$_prefixWeddingGuest/create';
 const epGuestDetails = '$_prefixWeddingGuest/{${pkId}}';
+const epGuestAnalytics = '$_prefixWeddingGuest/analytics';

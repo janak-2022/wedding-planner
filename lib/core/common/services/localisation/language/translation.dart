@@ -505,4 +505,27 @@ abstract interface class Translation {
 
   String get addTask;
 
+  String get guestAnalytics;
+
+  String get overview;
+
+  String get inviteStatus;
+
+  String get guestsRelationship;
+
+  String get ageGroup;
+
+  String get gender;
+
+  String get totalInvited;
+
+  String get totalAttending;
+
+  String get notSelected;
+
+  String get male;
+
+  String get female;
+
+  String get trans;
 }

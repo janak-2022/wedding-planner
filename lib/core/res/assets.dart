@@ -62,7 +62,8 @@ class AppIcons {
   static const icTaskTitle = 'assets/icons/ic_task_title.svg';
   static const icCategory = 'assets/icons/ic_category.svg';
   static const icAssignTask = 'assets/icons/ic_assign_task.svg';
-
+  static const icTotalInvited = 'assets/icons/ic_total_invited.svg';
+  static const icTotalAttending = 'assets/icons/ic_total_attending.svg';
 }
 
 class AppImages {

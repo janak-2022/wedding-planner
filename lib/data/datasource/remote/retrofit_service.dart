@@ -166,6 +166,9 @@ abstract class RetrofitService {
     @Path(pkId) String id,
   );
 
+  @GET(epGuestAnalytics)
+  Future<HttpResponse<GenericResponse<GuestAnalytics>>> getGuestAnalytics();
+
   @POST("{${fullPath}}")
   @MultiPart()
   Future<HttpResponse<dynamic>> fileUpload(

@@ -26,6 +26,24 @@ class _GuestListScreenState extends State<GuestsScreen>
     super.dispose();
   }
 
+  void _onMenuChanged(BuildContext context, MenuType type) {
+    switch (type) {
+      case MenuType.sortFilter:
+        showBottomSheetDialog<bool>(
+          context,
+          child: GuestSortFilterWidget(),
+          isDraggable: false,
+          isScrollControlled: false,
+        );
+        break;
+      case MenuType.analytics:
+        GuestAnalyticsRoutes().push<void>(context);
+        break;
+      default:
+        break;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<GuestsCubit>();
@@ -41,15 +59,7 @@ class _GuestListScreenState extends State<GuestsScreen>
     return ScaffoldWidget(
       appBar: AppBarWidget(
         title: context.strings.guestList,
-        onFilter: (type) {
-          switch (type) {
-            case MenuType.sortFilter:
-              _showSortFilterDialog(context);
-              break;
-            default:
-              break;
-          }
-        },
+        onFilter: (type) => _onMenuChanged(context, type),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => cubit.onCreateGuestTap(context),
@@ -97,15 +107,6 @@ class _GuestListScreenState extends State<GuestsScreen>
           );
         },
       ),
-    );
-  }
-
-  Future<void> _showSortFilterDialog(BuildContext context) async {
-    showBottomSheetDialog<bool>(
-      context,
-      child: GuestSortFilterWidget(),
-      isDraggable: false,
-      isScrollControlled: false,
     );
   }
 }

@@ -7,5 +7,20 @@ enum Gender {
   @JsonValue('female')
   female,
   @JsonValue('trans')
-  trans,
+  trans;
+
+  T when<T>({
+    required T Function() male,
+    required T Function() female,
+    required T Function() trans,
+  }) {
+    switch (this) {
+      case Gender.male:
+        return male();
+      case Gender.female:
+        return female();
+      case Gender.trans:
+        return trans();
+    }
+  }
 }

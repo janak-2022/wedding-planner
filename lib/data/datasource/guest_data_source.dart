@@ -13,6 +13,8 @@ abstract interface class GuestDataSource {
   Future<BaseResponse> deleteGuest(String params);
 
   Future<GenericResponse<Guest>> getGuestDetails(String params);
+
+  Future<GenericResponse<GuestAnalytics>> getGuestAnalytics();
 }
 
 class GuestDataSourceImpl implements GuestDataSource {
@@ -138,6 +140,28 @@ class GuestDataSourceImpl implements GuestDataSource {
       });
 
       return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<GuestAnalytics>> getGuestAnalytics() async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.getGuestAnalytics();
+      });
+
+      if (response.data != null) {
+        return response;
+      }
+
+      throw ApiException(
+        statusCode: response.status,
+        message: response.message,
+      );
     } on ApiException {
       rethrow;
     } on NetworkException {
