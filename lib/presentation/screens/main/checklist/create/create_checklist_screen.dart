@@ -19,40 +19,43 @@ class CreateChecklistScreen extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _CheckListTaskTitleWidget(),
-            SizedBox(height: 10),
-            _CheckListCategoryWidget(),
-            SizedBox(height: 10),
-            _GuestTaskTabsWidget(task: cubit.task),
-            SizedBox(height: 10),
-            _CheckListDueDateWidget(),
-            SizedBox(height: 10),
-            _CheckListPriorityWidget(priority: cubit.priority),
-            SizedBox(height: 10),
-            _ChecklistAssignTaskWidget(),
-            SizedBox(height: 10),
-            _CheckListNotesWidget(),
-            SizedBox(height: 10),
-            AttachmentWidget(
-              attachments: cubit.attachments,
-              foregroundColor: AppColors.cTextGreen,
-              onDelete: (String value, int index) {
-                final items = [...cubit.attachments.value];
-                cubit.attachments.value = items..removeAt(index);
-              },
-            ),
-            SizedBox(height: 10),
-            TagsWidget(
-              borderColor: AppColors.greenPrimary,
-              foregroundColor: AppColors.cTextGreen,
-              tags: cubit.tags,
-            ),
-            SizedBox(height: 32),
-            _CheckListButtonContainerWidget(),
-          ],
+        child: Form(
+          key: cubit.formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _CheckListTaskTitleWidget(),
+              SizedBox(height: 10),
+              _CheckListCategoryWidget(),
+              SizedBox(height: 10),
+              _GuestTaskTabsWidget(task: cubit.task),
+              SizedBox(height: 10),
+              _CheckListDueDateWidget(),
+              SizedBox(height: 10),
+              _CheckListPriorityWidget(priority: cubit.priority),
+              SizedBox(height: 10),
+              _ChecklistAssignTaskWidget(),
+              SizedBox(height: 10),
+              _CheckListNotesWidget(),
+              SizedBox(height: 10),
+              AttachmentWidget(
+                attachments: cubit.attachments,
+                foregroundColor: AppColors.cTextGreen,
+                onDelete: (String value, int index) {
+                  final items = [...cubit.attachments.value];
+                  cubit.attachments.value = items..removeAt(index);
+                },
+              ),
+              SizedBox(height: 10),
+              TagsWidget(
+                borderColor: AppColors.greenPrimary,
+                foregroundColor: AppColors.cTextGreen,
+                tags: cubit.tags,
+              ),
+              SizedBox(height: 32),
+              _ButtonContainerWidget(),
+            ],
+          ),
         ),
       ),
     );
@@ -213,8 +216,8 @@ class _CheckListNotesWidget extends StatelessWidget {
   }
 }
 
-class _CheckListButtonContainerWidget extends StatelessWidget {
-  const _CheckListButtonContainerWidget();
+class _ButtonContainerWidget extends StatelessWidget {
+  const _ButtonContainerWidget();
 
   @override
   Widget build(BuildContext context) {
@@ -225,7 +228,7 @@ class _CheckListButtonContainerWidget extends StatelessWidget {
         return Column(
           children: [
             ButtonWidget.elevated(
-              text: context.strings.add,
+              text: context.strings.save,
               autoResize: false,
               // state: state.maybeWhen(
               //   submit: () => ButtonState.loading,

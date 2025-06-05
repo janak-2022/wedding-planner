@@ -5,10 +5,13 @@ import 'package:perfect_wedding_planner/data/index.dart';
 import 'package:perfect_wedding_planner/data/models/enum/task_priority.dart';
 
 part 'create_checklist_state.dart';
+
 part 'create_checklist_cubit.freezed.dart';
 
 class CreateChecklistCubit extends Cubit<CreateChecklistState> {
   CreateChecklistCubit() : super(const CreateChecklistState.initial());
+
+  final formKey = GlobalKey<FormState>();
 
   final taskTitle = TextEditingController();
   final dueDate = TextEditingController();
@@ -19,5 +22,4 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
   final priority = ValueNotifier<TaskPriority?>(null);
   final tags = ValueNotifier<List<DropDown>>([]);
   final attachments = ValueNotifier<List<String>>([]);
-
 }
