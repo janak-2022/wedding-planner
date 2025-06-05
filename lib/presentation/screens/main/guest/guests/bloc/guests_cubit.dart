@@ -13,7 +13,7 @@ class GuestsCubit extends Cubit<GuestsState> {
 
   final GetGuestsUC _getGuestsUC;
 
-  final filter = ValueNotifier<FilterData>(FilterData());
+  final filter = ValueNotifier<GuestFilterData>(GuestFilterData());
 
   final status = ValueNotifier<List<GuestGroup>>([]);
   final table = ValueNotifier<List<GuestGroup>>([]);

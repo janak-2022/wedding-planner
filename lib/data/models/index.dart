@@ -1,6 +1,7 @@
 export 'auth/index.dart';
 export 'dropdown/index.dart';
 export 'enum/index.dart';
+export 'filter/index.dart';
 export 'firebase/index.dart';
 export 'generic/index.dart';
 export 'guest/index.dart';

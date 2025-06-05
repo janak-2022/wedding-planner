@@ -2,89 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class FilterData {
-  final DropDown? sortBy;
-  final Status? status;
-  final RangeValues? ageRange;
-  final AgeGroup? ageGroup;
-  final Gender? gender;
-  final DropDown? table;
-  final DropDown? menu;
-  final DropDown? relationship;
-  final DropDown? accommodation;
-  final List<DropDown> tags;
-
-  const FilterData({
-    this.sortBy,
-    this.status,
-    this.ageRange,
-    this.ageGroup,
-    this.gender,
-    this.table,
-    this.menu,
-    this.relationship,
-    this.accommodation,
-    this.tags = const [],
-  });
-
-  bool get filtered {
-    return sortBy != null ||
-        status != null ||
-        ageGroup != null ||
-        gender != null ||
-        table != null ||
-        menu != null ||
-        relationship != null ||
-        accommodation != null ||
-        tags.isNotEmpty ||
-        ageRange != null;
-  }
-
-  FilterData copyWith({
-    DropDown? sortBy,
-    bool forceSortBy = false,
-    Status? status,
-    bool forceStatus = false,
-    RangeValues? ageRange,
-    bool forceAgeRange = false,
-    AgeGroup? ageGroup,
-    bool forceAgeGroup = false,
-    Gender? gender,
-    bool forceGender = false,
-    DropDown? table,
-    bool forceTable = false,
-    DropDown? menu,
-    bool forceMenu = false,
-    DropDown? relationship,
-    bool forceRelationship = false,
-    DropDown? accommodation,
-    bool forceAccommodation = false,
-    List<DropDown>? tags,
-    bool forceTags = false,
-  }) {
-    return FilterData(
-      sortBy: forceSortBy ? sortBy : sortBy ?? this.sortBy,
-      status: forceStatus ? status : status ?? this.status,
-      ageRange: forceAgeRange ? ageRange : ageRange ?? this.ageRange,
-      ageGroup: forceAgeGroup ? ageGroup : ageGroup ?? this.ageGroup,
-      gender: forceGender ? gender : gender ?? this.gender,
-      table: forceTable ? table : table ?? this.table,
-      menu: forceMenu ? menu : menu ?? this.menu,
-      relationship: forceRelationship
-          ? relationship
-          : relationship ?? this.relationship,
-      accommodation: forceAccommodation
-          ? accommodation
-          : accommodation ?? this.accommodation,
-      tags: forceTags ? tags ?? const [] : tags ?? this.tags,
-    );
-  }
-}
-
 class GuestSortFilterWidget extends StatefulWidget {
   const GuestSortFilterWidget({required this.data});
 
-  final FilterData data;
+  final GuestFilterData data;
 
   @override
   State<GuestSortFilterWidget> createState() => _GuestSortFilterWidgetState();
@@ -105,9 +26,13 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
   @override
   void initState() {
     super.initState();
+
     sortBy.value = widget.data.sortBy;
     status.value = widget.data.status;
-    ageRange.value = widget.data.ageRange ?? RangeValues(0, 100);
+    ageRange.value = RangeValues(
+      widget.data.minAge.toDouble(),
+      widget.data.maxAge.toDouble(),
+    );
     ageGroup.value = widget.data.ageGroup;
     gender.value = widget.data.gender;
     table.value = widget.data.table;
@@ -131,10 +56,11 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
   }
 
   void onApplyFilter(BuildContext context) {
-    final data = FilterData(
+    final data = GuestFilterData(
       sortBy: sortBy.value,
       status: status.value,
-      ageRange: ageRange.value,
+      minAge: ageRange.value.start.toInt(),
+      maxAge: ageRange.value.end.toInt(),
       ageGroup: ageGroup.value,
       gender: gender.value,
       table: table.value,
@@ -356,7 +282,7 @@ class _AgeRangeWidget extends StatelessWidget {
             ),
             SizedBox(height: 10),
             RangeSlider(
-              values: valueNotifier.value,
+              values: snapshot,
               min: 0,
               max: 100,
               divisions: 100,

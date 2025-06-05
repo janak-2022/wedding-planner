@@ -32,7 +32,7 @@ class _GuestListScreenState extends State<GuestsScreen>
 
     switch (type) {
       case MenuType.sortFilter:
-        final result = await showFixedHeightBottomSheetDialog<FilterData>(
+        final result = await showFixedHeightBottomSheetDialog<GuestFilterData>(
           context,
           child: GuestSortFilterWidget(data: cubit.filter.value),
           isDraggable: true,
@@ -166,7 +166,7 @@ class _GuestFilterIconWidget extends StatelessWidget {
 class _GuestFiltersWidget extends StatelessWidget {
   const _GuestFiltersWidget({required this.data});
 
-  final FilterData data;
+  final GuestFilterData data;
 
   @override
   Widget build(BuildContext context) {
@@ -179,7 +179,7 @@ class _GuestFiltersWidget extends StatelessWidget {
         _GuestFilterItems(
           text: data.sortBy!.name,
           onRemove: () {
-            cubit.filter.value = data.copyWith(sortBy: null, forceSortBy: true);
+            cubit.filter.value = data.copyWith(sortBy: null);
           },
         ),
       );
@@ -189,7 +189,20 @@ class _GuestFiltersWidget extends StatelessWidget {
       filters.add(
         _GuestFilterItems(
           text: data.status!.localizedValue(context),
-          onRemove: () {},
+          onRemove: () {
+            cubit.filter.value = data.copyWith(status: null);
+          },
+        ),
+      );
+    }
+
+    if (data.minAge > 0 || data.maxAge < 100) {
+      filters.add(
+        _GuestFilterItems(
+          text: '${context.strings.age}: ${data.minAge} - ${data.maxAge}',
+          onRemove: () {
+            cubit.filter.value = data.copyWith(minAge: 0, maxAge: 100);
+          },
         ),
       );
     }
@@ -198,9 +211,10 @@ class _GuestFiltersWidget extends StatelessWidget {
       filters.addAll([
         _GuestFilterItems(
           text: data.ageGroup!.localizedValue(context),
-          onRemove: () {},
+          onRemove: () {
+            cubit.filter.value = data.copyWith(ageGroup: null);
+          },
         ),
-        const SizedBox(width: 10),
       ]);
     }
 
@@ -208,28 +222,54 @@ class _GuestFiltersWidget extends StatelessWidget {
       filters.add(
         _GuestFilterItems(
           text: data.gender!.localizedValue(context),
-          onRemove: () {},
+          onRemove: () {
+            cubit.filter.value = data.copyWith(gender: null);
+          },
         ),
       );
     }
 
     if (data.table != null) {
-      filters.add(_GuestFilterItems(text: data.table!.name, onRemove: () {}));
+      filters.add(
+        _GuestFilterItems(
+          text: data.table!.name,
+          onRemove: () {
+            cubit.filter.value = data.copyWith(table: null);
+          },
+        ),
+      );
     }
 
     if (data.menu != null) {
-      filters.add(_GuestFilterItems(text: data.menu!.name, onRemove: () {}));
+      filters.add(
+        _GuestFilterItems(
+          text: data.menu!.name,
+          onRemove: () {
+            cubit.filter.value = data.copyWith(menu: null);
+          },
+        ),
+      );
     }
 
     if (data.relationship != null) {
       filters.add(
-        _GuestFilterItems(text: data.relationship!.name, onRemove: () {}),
+        _GuestFilterItems(
+          text: data.relationship!.name,
+          onRemove: () {
+            cubit.filter.value = data.copyWith(relationship: null);
+          },
+        ),
       );
     }
 
     if (data.accommodation != null) {
       filters.add(
-        _GuestFilterItems(text: data.accommodation!.name, onRemove: () {}),
+        _GuestFilterItems(
+          text: data.accommodation!.name,
+          onRemove: () {
+            cubit.filter.value = data.copyWith(accommodation: null);
+          },
+        ),
       );
     }
 
@@ -238,7 +278,10 @@ class _GuestFiltersWidget extends StatelessWidget {
         List.generate(data.tags.length, (index) {
           return _GuestFilterItems(
             text: data.tags[index].name,
-            onRemove: () {},
+            onRemove: () {
+              final items = [...data.tags]..removeAt(index);
+              cubit.filter.value = data.copyWith(tags: items);
+            },
             space: index < data.tags.length - 1 ? 10 : 0,
           );
         }),
