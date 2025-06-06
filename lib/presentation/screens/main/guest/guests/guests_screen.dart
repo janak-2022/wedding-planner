@@ -18,7 +18,7 @@ class _GuestListScreenState extends State<GuestsScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 5, vsync: this);
-    context.read<GuestsCubit>().getGuests(context);
+    context.read<GuestsCubit>().getGuests();
   }
 
   @override
@@ -83,7 +83,7 @@ class _GuestListScreenState extends State<GuestsScreen>
                           _tabController?.previousIndex ?? 0;
                     } else {
                       cubit.currentPage.value = index;
-                      cubit.getGuests(context);
+                      cubit.getGuests();
                     }
                   },
                 ),
@@ -162,6 +162,12 @@ class _GuestFiltersWidget extends StatelessWidget {
 
   final GuestFilterData data;
 
+  void _onFilterUpdated(BuildContext context, GuestFilterData data) {
+    final cubit = context.read<GuestsCubit>();
+    cubit.filter.value = data;
+    cubit.getGuests();
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<GuestsCubit>();
@@ -173,8 +179,7 @@ class _GuestFiltersWidget extends StatelessWidget {
         _GuestFilterItems(
           text: data.sortBy!.name,
           onRemove: () {
-            cubit.filter.value = data.copyWith(sortBy: null);
-            cubit.getGuests(context);
+            _onFilterUpdated(context, data.copyWith(sortBy: null));
           },
         ),
       );
@@ -185,8 +190,7 @@ class _GuestFiltersWidget extends StatelessWidget {
         _GuestFilterItems(
           text: data.status!.localizedValue(context),
           onRemove: () {
-            cubit.filter.value = data.copyWith(status: null);
-            cubit.getGuests(context);
+            _onFilterUpdated(context, data.copyWith(status: null));
           },
         ),
       );
@@ -197,8 +201,7 @@ class _GuestFiltersWidget extends StatelessWidget {
         _GuestFilterItems(
           text: '${context.strings.age}: ${data.minAge} - ${data.maxAge}',
           onRemove: () {
-            cubit.filter.value = data.copyWith(minAge: 0, maxAge: 100);
-            cubit.getGuests(context);
+            _onFilterUpdated(context, data.copyWith(minAge: 0, maxAge: 100));
           },
         ),
       );
@@ -209,8 +212,7 @@ class _GuestFiltersWidget extends StatelessWidget {
         _GuestFilterItems(
           text: data.ageGroup!.localizedValue(context),
           onRemove: () {
-            cubit.filter.value = data.copyWith(ageGroup: null);
-            cubit.getGuests(context);
+            _onFilterUpdated(context, data.copyWith(ageGroup: null));
           },
         ),
       ]);
@@ -221,8 +223,7 @@ class _GuestFiltersWidget extends StatelessWidget {
         _GuestFilterItems(
           text: data.gender!.localizedValue(context),
           onRemove: () {
-            cubit.filter.value = data.copyWith(gender: null);
-            cubit.getGuests(context);
+            _onFilterUpdated(context, data.copyWith(gender: null));
           },
         ),
       );
@@ -233,8 +234,7 @@ class _GuestFiltersWidget extends StatelessWidget {
         _GuestFilterItems(
           text: data.table!.name,
           onRemove: () {
-            cubit.filter.value = data.copyWith(table: null);
-            cubit.getGuests(context);
+            _onFilterUpdated(context, data.copyWith(table: null));
           },
         ),
       );
@@ -245,8 +245,7 @@ class _GuestFiltersWidget extends StatelessWidget {
         _GuestFilterItems(
           text: data.menu!.name,
           onRemove: () {
-            cubit.filter.value = data.copyWith(menu: null);
-            cubit.getGuests(context);
+            _onFilterUpdated(context, data.copyWith(menu: null));
           },
         ),
       );
@@ -257,8 +256,7 @@ class _GuestFiltersWidget extends StatelessWidget {
         _GuestFilterItems(
           text: data.relationship!.name,
           onRemove: () {
-            cubit.filter.value = data.copyWith(relationship: null);
-            cubit.getGuests(context);
+            _onFilterUpdated(context, data.copyWith(relationship: null));
           },
         ),
       );
@@ -269,8 +267,7 @@ class _GuestFiltersWidget extends StatelessWidget {
         _GuestFilterItems(
           text: data.accommodation!.name,
           onRemove: () {
-            cubit.filter.value = data.copyWith(accommodation: null);
-            cubit.getGuests(context);
+            _onFilterUpdated(context, data.copyWith(accommodation: null));
           },
         ),
       );
@@ -283,8 +280,7 @@ class _GuestFiltersWidget extends StatelessWidget {
             text: data.tags[index].name,
             onRemove: () {
               final items = [...data.tags]..removeAt(index);
-              cubit.filter.value = data.copyWith(tags: items);
-              cubit.getGuests(context);
+              _onFilterUpdated(context, data.copyWith(tags: items));
             },
             space: index < data.tags.length - 1 ? 10 : 0,
           );

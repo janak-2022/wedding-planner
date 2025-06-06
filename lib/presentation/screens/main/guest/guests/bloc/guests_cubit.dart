@@ -50,7 +50,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     ).push<Guest>(context);
 
     if (result != null) {
-      Future.microtask(() => getGuests(context));
+      Future.microtask(() => getGuests());
     }
   }
 
@@ -59,7 +59,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     return (index >= 0 && index < items.length) ? items[index] : '';
   }
 
-  Future<void> getGuests(BuildContext context) async {
+  Future<void> getGuests() async {
     emit(const GuestsState.loading());
 
     final params = PaginationParams(
@@ -79,26 +79,26 @@ class GuestsCubit extends Cubit<GuestsState> {
       (error) => emit(GuestsState.failed(error.message)),
       (response) {
         if (currentPage.value == 0) {
-          _onUpdateStatus(context, response.data ?? []);
+          _onUpdateStatus(response.data ?? []);
         } else if (currentPage.value == 1) {
-          _onUpdateTable(context, response.data ?? []);
+          _onUpdateTable(response.data ?? []);
         } else if (currentPage.value == 2) {
-          _onUpdateMenu(context, response.data ?? []);
+          _onUpdateMenu(response.data ?? []);
         } else if (currentPage.value == 3) {
-          _onUpdateRelationship(context, response.data ?? []);
+          _onUpdateRelationship(response.data ?? []);
         } else if (currentPage.value == 4) {
-          _onUpdateAccommodation(context, response.data ?? []);
+          _onUpdateAccommodation(response.data ?? []);
         }
         emit(GuestsState.success());
       },
     );
   }
 
-  void _onUpdateStatus(BuildContext context, List<GuestGroup> items) {
+  void _onUpdateStatus(List<GuestGroup> items) {
     final guestGroups = Status.values.map((status) {
       return GuestGroup(
         groupName: status.toJson(),
-        groupValue: status.localizedValue(context),
+        groupValue: status.toJson(),
       );
     }).toList();
 
@@ -114,20 +114,11 @@ class GuestsCubit extends Cubit<GuestsState> {
     }).toList();
   }
 
-  void _onUpdateTable(BuildContext context, List<GuestGroup> items) {
+  void _onUpdateTable(List<GuestGroup> items) {
     final guestTables = [
-      GuestGroup(
-        groupName: 'notAllocated',
-        groupValue: context.strings.notAllocated,
-      ),
-      GuestGroup(
-        groupName: 'partiallyFilled',
-        groupValue: context.strings.partiallyFilled,
-      ),
-      GuestGroup(
-        groupName: 'allocatedFully',
-        groupValue: context.strings.allocatedFully,
-      ),
+      GuestGroup(groupName: 'notAllocated', groupValue: 'notAllocated'),
+      GuestGroup(groupName: 'partiallyFilled', groupValue: 'partiallyFilled'),
+      GuestGroup(groupName: 'allocatedFully', groupValue: 'allocatedFully'),
     ];
 
     table.value = guestTables.map((defaultItem) {
@@ -142,7 +133,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     }).toList();
   }
 
-  void _onUpdateMenu(BuildContext context, List<GuestGroup> items) {
+  void _onUpdateMenu(List<GuestGroup> items) {
     final groupMenu = List<GuestGroup>.from(items, growable: true);
 
     groupMenu.sort((a, b) {
@@ -158,7 +149,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     menu.value = groupMenu;
   }
 
-  void _onUpdateRelationship(BuildContext context, List<GuestGroup> items) {
+  void _onUpdateRelationship(List<GuestGroup> items) {
     final groupRelationship = List<GuestGroup>.from(items, growable: true);
 
     groupRelationship.sort((a, b) {
@@ -174,20 +165,11 @@ class GuestsCubit extends Cubit<GuestsState> {
     relationship.value = groupRelationship;
   }
 
-  void _onUpdateAccommodation(BuildContext context, List<GuestGroup> items) {
+  void _onUpdateAccommodation(List<GuestGroup> items) {
     final groupAccommodation = [
-      GuestGroup(
-        groupName: 'notAllocated',
-        groupValue: context.strings.notAllocated,
-      ),
-      GuestGroup(
-        groupName: 'partiallyFilled',
-        groupValue: context.strings.partiallyFilled,
-      ),
-      GuestGroup(
-        groupName: 'allocatedFully',
-        groupValue: context.strings.allocatedFully,
-      ),
+      GuestGroup(groupName: 'notAllocated', groupValue: 'notAllocated'),
+      GuestGroup(groupName: 'partiallyFilled', groupValue: 'partiallyFilled'),
+      GuestGroup(groupName: 'allocatedFully', groupValue: 'allocatedFully'),
     ];
 
     accommodation.value = groupAccommodation.map((defaultItem) {
@@ -212,7 +194,7 @@ class GuestsCubit extends Cubit<GuestsState> {
 
     if (result != null) {
       filter.value = result;
-      Future.microtask(() => getGuests(context));
+      Future.microtask(() => getGuests());
     }
   }
 }

@@ -24,13 +24,13 @@ class TabChecklistStatusWidget extends StatelessWidget {
           count: 3,
           content: _CheckListWidget(count: 3),
         ),
-        SizedBox(height: 16),
+        SizedBox(height: 10),
         CollapsibleSectionWidget(
           title: context.strings.inProgress,
           count: 3,
           content: _CheckListWidget(count: 3),
         ),
-        SizedBox(height: 16),
+        SizedBox(height: 10),
         CollapsibleSectionWidget(
           title: context.strings.todo,
           count: 3,

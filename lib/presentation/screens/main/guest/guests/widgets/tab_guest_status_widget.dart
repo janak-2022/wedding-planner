@@ -31,9 +31,13 @@ class TabGuestStatusWidget extends StatelessWidget {
                     CountHeaderWidget(
                       title: context.strings.totalGuests,
                       items: List.generate(counts.length, (index) {
+                        final status = Status.fromString(
+                          counts[index].groupName,
+                        );
+
                         return CountData(
                           count: counts[index].count,
-                          name: counts[index].groupValue,
+                          name: status?.localizedValue(context) ?? '',
                         );
                       }),
                     ),
@@ -42,10 +46,14 @@ class TabGuestStatusWidget extends StatelessWidget {
                       itemCount: items.length,
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
-                      separatorBuilder: (_, __) => SizedBox(height: 16),
+                      separatorBuilder: (_, __) => SizedBox(height: 10),
                       itemBuilder: (_, index) {
+                        final status = Status.fromString(
+                          items[index].groupName,
+                        );
+
                         return CollapsibleSectionWidget(
-                          title: items[index].groupValue,
+                          title: status?.localizedValue(context) ?? '',
                           count: items[index].count,
                           content: _GuestListWidget(
                             items: items[index].guests,

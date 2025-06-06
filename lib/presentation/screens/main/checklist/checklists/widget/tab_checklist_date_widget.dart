@@ -23,9 +23,9 @@ class TabChecklistDateWidget extends StatelessWidget {
         ),
         SizedBox(height: 16),
         DateCollapsibleSectionWidget(content: _CheckDateRowWidget(count: 2)),
-        SizedBox(height: 16),
+        SizedBox(height: 10),
         DateCollapsibleSectionWidget(content: _CheckDateRowWidget(count: 2)),
-        SizedBox(height: 16),
+        SizedBox(height: 10),
         DateCollapsibleSectionWidget(content: _CheckDateRowWidget(count: 2)),
       ],
     );
