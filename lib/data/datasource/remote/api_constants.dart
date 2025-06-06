@@ -2,6 +2,7 @@ import 'package:perfect_wedding_planner/index.dart';
 
 const pkId = 'id';
 const pkWId = 'w-id';
+const pkAttachment = 'attachment';
 
 const pkFCMToken = 'fcm-token';
 
@@ -65,3 +66,4 @@ const epGuests = '$_prefixWeddingGuest';
 const epGuestCreate = '$_prefixWeddingGuest/create';
 const epGuestDetails = '$_prefixWeddingGuest/{${pkId}}';
 const epGuestAnalytics = '$_prefixWeddingGuest/analytics';
+const epGuestAttachment = '$_prefixWeddingGuest/attachment';

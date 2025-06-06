@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_guest_cubit.freezed.dart';
@@ -16,12 +15,14 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     this._updateGuestUC,
     this._deleteGuestUC,
     this._getGuestDetailsUC,
+    this._deleteAttachmentUC,
   ) : super(const CreateGuestState.initial());
 
   final CreateGuestUC _createGuestUC;
   final UpdateGuestUC _updateGuestUC;
   final DeleteGuestUC _deleteGuestUC;
   final GetGuestUC _getGuestDetailsUC;
+  final DeleteAttachmentUC _deleteAttachmentUC;
 
   final formKey = GlobalKey<FormState>();
 
@@ -185,7 +186,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
   List<String>? _getAttachments() {
     final items = attachments.value
-        .where((e) => !e.startsWith('http') && !e.startsWith('https'))
+        .where((e) => !e.isLocalFile)
         .map((e) => e)
         .toList();
 
@@ -250,24 +251,6 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     }
   }
 
-  /*  Future<void> onSelectImage(BuildContext context) async {
-    final result = await showImagePick(context);
-
-    if ([ImageType.camera, ImageType.gallery].contains(result)) {
-      final file = await ImagePicker().pickImage(
-        source: result == ImageType.gallery
-            ? ImageSource.gallery
-            : ImageSource.camera,
-      );
-
-      if (file != null) {
-        attachments.value = [...attachments.value, file.path];
-      }
-    } else if (result == ImageType.files) {
-      // File Picker
-    }
-  }*/
-
   Future<void> onDeleteGuest(BuildContext context, String? id) async {
     final result = await showDeleteConfirmationDialog(
       context,
@@ -289,6 +272,21 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         },
       );
     }
+  }
+
+  Future<void> onDeleteAttachment(BuildContext context, String value) async {
+    LoadingDialog(context).show();
+
+    (await _deleteAttachmentUC(value)).fold(
+      (error) => LoadingDialog(context).hide(),
+      (response) {
+        LoadingDialog(context).hide();
+        final item = attachments.value.firstWhereOrNull((e) => e == value);
+        if (item != null && item == value) {
+          attachments.value = [...attachments.value]..remove(item);
+        }
+      },
+    );
   }
 
   @override

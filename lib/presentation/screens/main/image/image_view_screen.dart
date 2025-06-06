@@ -31,7 +31,7 @@ class _ImageSelectorWidget extends StatelessWidget {
       return const Center(child: Text('No image provided'));
     }
 
-    if (imagePath!.startsWith('http') || imagePath!.startsWith('https')) {
+    if(!imagePath.isLocalFile){
       return _RemoteImageWidget(imageUrl: imagePath!);
     }
 

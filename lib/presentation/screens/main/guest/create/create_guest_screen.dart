@@ -81,8 +81,12 @@ class _CreateGuestScreenState extends State<CreateGuestScreen> {
                       attachments: cubit.attachments,
                       foregroundColor: Theme.of(context).primaryColorDark,
                       onDelete: (String value, int index) {
-                        final items = [...cubit.attachments.value];
-                        cubit.attachments.value = items..removeAt(index);
+                        if (value.isLocalFile) {
+                          final items = [...cubit.attachments.value];
+                          cubit.attachments.value = items..removeAt(index);
+                        } else {
+                          cubit.onDeleteAttachment(context, value);
+                        }
                       },
                     ),
                     SizedBox(height: 32),
