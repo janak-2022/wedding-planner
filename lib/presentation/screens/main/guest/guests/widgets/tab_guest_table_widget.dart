@@ -7,6 +7,17 @@ import 'package:perfect_wedding_planner/index.dart';
 class TabGuestTableWidget extends StatelessWidget {
   const TabGuestTableWidget({super.key});
 
+  String _getTitle(BuildContext context, String name) {
+    if (name == 'notAllocated') {
+      return context.strings.notAllocated;
+    } else if (name == 'partiallyFilled') {
+      return context.strings.partiallyFilled;
+    } else if (name == 'allocatedFully') {
+      return context.strings.allocatedFully;
+    }
+    return context.strings.notSelected;
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<GuestsCubit>();
@@ -25,7 +36,7 @@ class TabGuestTableWidget extends StatelessWidget {
                   items: List.generate(counts.length, (index) {
                     return CountData(
                       count: counts[index].count,
-                      name: counts[index].groupValue,
+                      name: _getTitle(context, counts[index].groupName),
                     );
                   }),
                 ),
@@ -34,10 +45,10 @@ class TabGuestTableWidget extends StatelessWidget {
                   itemCount: snapshot.length,
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
-                  separatorBuilder: (_, _) => SizedBox(height: 16),
+                  separatorBuilder: (_, _) => SizedBox(height: 10),
                   itemBuilder: (_, index) {
                     return CollapsibleSectionWidget(
-                      title: snapshot[index].groupValue,
+                      title: _getTitle(context, snapshot[index].groupName),
                       count: snapshot[index].count,
                       content: _TableListWidget(
                         items: snapshot[index].tables,
@@ -76,7 +87,7 @@ class _TableListWidget extends StatelessWidget {
     return ListView.separated(
       itemCount: items.length,
       shrinkWrap: true,
-      padding: EdgeInsets.only(top: 10),
+      padding: EdgeInsets.only(left: 16, top: items.isNotEmpty ? 10 : 0),
       physics: NeverScrollableScrollPhysics(),
       separatorBuilder: (_, inex) {
         return Divider(height: 10, color: Colors.transparent);
@@ -160,7 +171,7 @@ class _TableContentWidget extends StatelessWidget {
         itemCount: items.length,
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),
-        separatorBuilder: (_, __) => SizedBox(height: 16),
+        separatorBuilder: (_, __) => SizedBox(height: 10),
         itemBuilder: (context, index) {
           return InkWell(
             splashColor: Colors.transparent,

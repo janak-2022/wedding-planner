@@ -19,11 +19,21 @@ class CountHeaderWidget extends StatelessWidget {
   final String title;
   final List<CountData> items;
 
+  List<Segment> _getSegments(BuildContext context) {
+    return List.generate(items.length, (index) {
+      final color = Theme.of(context).primaryColor;
+      return Segment(
+        value: items[index].count,
+        color: color.getColorShade(index + 1, totalShades: items.length),
+      );
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    final total = items.fold(0, (previousValue, element) {
-      return previousValue + element.count;
-    });
+    final total = items.fold(0, (total, e) => total + e.count);
+
+    logger.fine(total);
 
     return ContainerWidget(
       child: Column(
@@ -38,17 +48,13 @@ class CountHeaderWidget extends StatelessWidget {
           const SizedBox(height: 10),
           PrimerProgressBar(
             showLegend: false,
-            maxTotalValue: total,
-            barStyle: SegmentedBarStyle(gap: 0.1, padding: EdgeInsets.zero),
-            segments: List.generate(items.length, (index) {
-              return Segment(
-                value: items[index].count,
-                color: Theme.of(context).primaryColor.getColorShade(
-                  index + 1,
-                  totalShades: items.length,
-                ),
-              );
-            }),
+            maxTotalValue: total > 0 ? total : 1,
+            barStyle: SegmentedBarStyle(
+              gap: 0.1,
+              padding: EdgeInsets.zero,
+              backgroundColor: Theme.of(context).primaryColor.getColorShade(10),
+            ),
+            segments: _getSegments(context),
           ),
           const SizedBox(height: 10),
           _StatusCountWidget(items: items),
@@ -67,6 +73,7 @@ class _StatusCountWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisSize: items.length > 1 ? MainAxisSize.max : MainAxisSize.min,
       children: List.generate(items.length, (index) {
         return _StatusTextWidget(
           text: '${items[index].name} ${items[index].count}',
@@ -79,7 +86,7 @@ class _StatusCountWidget extends StatelessWidget {
 class _StatusTextWidget extends StatelessWidget {
   final String text;
 
-  const _StatusTextWidget({super.key, required this.text});
+  const _StatusTextWidget({required this.text});
 
   @override
   Widget build(BuildContext context) {

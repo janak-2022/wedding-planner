@@ -359,7 +359,7 @@ abstract interface class Translation {
 
   String get export;
 
-  String get newestGuestsAdded;
+  String get sortByHint;
 
   String get sortBy;
 
@@ -538,4 +538,12 @@ abstract interface class Translation {
   String get editCategory;
 
   String get erCategoryIconEmpty;
+
+  String get sortOldestFirst;
+
+  String get sortNewestFirst;
+
+  String get sortNameAToZ;
+
+  String get sortNameZToA;
 }

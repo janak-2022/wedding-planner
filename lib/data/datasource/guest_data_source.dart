@@ -12,6 +12,8 @@ abstract interface class GuestDataSource {
 
   Future<BaseResponse> deleteGuest(String params);
 
+  Future<BaseResponse> deleteAttachment(String params);
+
   Future<GenericResponse<Guest>> getGuestDetails(String params);
 
   Future<GenericResponse<GuestAnalytics>> getGuestAnalytics();
@@ -65,6 +67,8 @@ class GuestDataSourceImpl implements GuestDataSource {
     PaginationParams params,
   ) async {
     try {
+      logger.fine(params.toJson());
+
       final response = await request(_networkInfo, () {
         return _retrofitService.getGuests(params);
       });
@@ -122,6 +126,21 @@ class GuestDataSourceImpl implements GuestDataSource {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.deleteGuest(params);
+      });
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaseResponse> deleteAttachment(String params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.deleteGuestAttachment(params);
       });
 
       return response;

@@ -7,6 +7,17 @@ import 'package:perfect_wedding_planner/index.dart';
 class TabGuestAccommodationWidget extends StatelessWidget {
   const TabGuestAccommodationWidget({super.key});
 
+  String _getTitle(BuildContext context, String name) {
+    if (name == 'notAllocated') {
+      return context.strings.notAllocated;
+    } else if (name == 'partiallyFilled') {
+      return context.strings.partiallyFilled;
+    } else if (name == 'allocatedFully') {
+      return context.strings.allocatedFully;
+    }
+    return context.strings.notSelected;
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<GuestsCubit>();
@@ -26,7 +37,7 @@ class TabGuestAccommodationWidget extends StatelessWidget {
                   items: List.generate(snapshot.length, (index) {
                     return CountData(
                       count: counts[index].count,
-                      name: counts[index].groupValue,
+                      name: _getTitle(context, counts[index].groupName),
                     );
                   }),
                 ),
@@ -38,20 +49,13 @@ class TabGuestAccommodationWidget extends StatelessWidget {
                   separatorBuilder: (_, __) => SizedBox(height: 16),
                   itemBuilder: (_, index) {
                     return CollapsibleSectionWidget(
-                      title: snapshot[index].groupValue,
+                      title: _getTitle(context, snapshot[index].groupName),
                       count: snapshot[index].count,
-                      content: Padding(
-                        padding: EdgeInsets.only(
-                          top: snapshot[index].accommodations.isNotEmpty
-                              ? 10
-                              : 0,
-                        ),
-                        child: _AccommodationListWidget(
-                          items: snapshot[index].accommodations,
-                          onTap: (item) {
-                            cubit.onGuestDetails(context, id: item.id);
-                          },
-                        ),
+                      content: _AccommodationListWidget(
+                        items: snapshot[index].accommodations,
+                        onTap: (item) {
+                          cubit.onGuestDetails(context, id: item.id);
+                        },
                       ),
                     );
                   },
@@ -84,6 +88,7 @@ class _AccommodationListWidget extends StatelessWidget {
     return ListView.separated(
       itemCount: items.length,
       shrinkWrap: true,
+      padding: EdgeInsets.only(left: 16, top: items.isNotEmpty ? 10 : 0),
       physics: NeverScrollableScrollPhysics(),
       separatorBuilder: (context, inex) {
         return Divider(height: 10, color: Colors.transparent);

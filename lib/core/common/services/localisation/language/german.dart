@@ -565,7 +565,7 @@ class German implements Translation {
   String get export => "Export";
 
   @override
-  String get newestGuestsAdded => "Newest Guests added";
+  String get sortByHint => "Sort by...";
 
   @override
   String get sortBy => "Sort By";
@@ -836,4 +836,16 @@ class German implements Translation {
 
   @override
   String get erCategoryIconEmpty => 'Please select category icon.';
+
+  @override
+  String get sortOldestFirst => 'Oldest First';
+
+  @override
+  String get sortNewestFirst => 'Newest First';
+
+  @override
+  String get sortNameAToZ => 'Name A → Z';
+
+  @override
+  String get sortNameZToA => 'Name Z → A';
 }

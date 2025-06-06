@@ -40,14 +40,11 @@ class TabGuestMenuWidget extends StatelessWidget {
                           ? snapshot[index].groupValue
                           : context.strings.others,
                       count: snapshot[index].count,
-                      content: Padding(
-                        padding: const EdgeInsets.only(top: 10),
-                        child: _MenuListWidget(
-                          items: snapshot[index].guests,
-                          onTap: (item) {
-                            cubit.onGuestDetails(context, id: item.id);
-                          },
-                        ),
+                      content: _MenuListWidget(
+                        items: snapshot[index].guests,
+                        onTap: (item) {
+                          cubit.onGuestDetails(context, id: item.id);
+                        },
                       ),
                     );
                   },
@@ -77,10 +74,12 @@ class _MenuListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BorderedContainerWidget(
+    return Padding(
+      padding: EdgeInsets.only(left: 16, top: items.isNotEmpty ? 10 : 0),
       child: ListView.separated(
         itemCount: items.length,
         shrinkWrap: true,
+
         physics: NeverScrollableScrollPhysics(),
         separatorBuilder: (context, inex) {
           return Divider(height: 10, color: Colors.transparent);

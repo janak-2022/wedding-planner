@@ -153,9 +153,10 @@ class _GuestSortByWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<DropDown> guests = [
-      DropDown(id: '1', name: 'Sophie Weber'),
-      DropDown(id: '2', name: 'Hannah Klein'),
-      DropDown(id: '3', name: 'Anna Schmidt'),
+      DropDown(id: '1', name: context.strings.sortNewestFirst),
+      DropDown(id: '2', name: context.strings.sortOldestFirst),
+      DropDown(id: '3', name: context.strings.sortNameAToZ),
+      DropDown(id: '4', name: context.strings.sortNameZToA),
     ];
 
     return ValueListenableBuilder(
@@ -174,7 +175,7 @@ class _GuestSortByWidget extends StatelessWidget {
             CustomFormDropdownButton2<DropDown>(
               value: snapshot,
               dropdownItems: guests,
-              hint: context.strings.newestGuestsAdded,
+              hint: context.strings.sortByHint,
               onChanged: (value) => notifier.value = value,
               itemBuilder: (item, index) {
                 return Row(

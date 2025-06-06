@@ -25,11 +25,11 @@ class TabChecklistCategoryWidget extends StatelessWidget {
         CategoryCollapsibleSectionWidget(
           content: _CheckCategoryRowWidget(count: 2),
         ),
-        SizedBox(height: 16),
+        SizedBox(height: 10),
         CategoryCollapsibleSectionWidget(
           content: _CheckCategoryRowWidget(count: 2),
         ),
-        SizedBox(height: 16),
+        SizedBox(height: 10),
         CategoryCollapsibleSectionWidget(
           content: _CheckCategoryRowWidget(count: 2),
         ),

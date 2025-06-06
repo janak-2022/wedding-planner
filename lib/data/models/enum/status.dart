@@ -13,10 +13,8 @@ enum Status {
   @JsonValue('declined')
   declined,
   @JsonValue('attending')
-  attending,
-}
+  attending;
 
-extension StatusX on Status {
   static Status? fromString(String value) {
     return Status.values.firstWhere((e) {
       return _$StatusEnumMap[e] == value;

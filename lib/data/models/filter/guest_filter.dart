@@ -34,4 +34,18 @@ abstract class GuestFilterData with _$GuestFilterData {
         accommodation != null ||
         tags.isNotEmpty;
   }
+
+  int getSort() {
+    if (sortBy?.id == '2' || sortBy?.id == '3') {
+      return 1;
+    }
+    return -1;
+  }
+
+  String getSortBy() {
+    if (sortBy?.id == '3' || sortBy?.id == '4') {
+      return 'name';
+    }
+    return 'createdAt';
+  }
 }

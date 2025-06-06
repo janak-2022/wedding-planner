@@ -40,14 +40,11 @@ class TabGuestRelationshipWidget extends StatelessWidget {
                           ? snapshot[index].groupValue
                           : context.strings.others,
                       count: snapshot[index].count,
-                      content: Padding(
-                        padding: const EdgeInsets.only(top: 10),
-                        child: _RelationshipListWidget(
-                          items: snapshot[index].guests,
-                          onTap: (item) {
-                            cubit.onGuestDetails(context, id: item.id);
-                          },
-                        ),
+                      content: _RelationshipListWidget(
+                        items: snapshot[index].guests,
+                        onTap: (item) {
+                          cubit.onGuestDetails(context, id: item.id);
+                        },
                       ),
                     );
                   },
@@ -77,7 +74,8 @@ class _RelationshipListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BorderedContainerWidget(
+    return Padding(
+      padding: EdgeInsets.only(left: 16, top: items.isNotEmpty ? 10 : 0),
       child: ListView.separated(
         itemCount: items.length,
         shrinkWrap: true,

@@ -89,4 +89,9 @@ extension StringExt on String? {
     }
     return '';
   }
+
+  bool get isLocalFile {
+    return !(this?.startsWith('http') ?? false) &&
+        !(this?.startsWith('https') ?? false);
+  }
 }

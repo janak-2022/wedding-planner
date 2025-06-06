@@ -17,38 +17,56 @@ class TabGuestStatusWidget extends StatelessWidget {
           valueListenable: cubit.status,
           builder: (_, snapshot, child) {
             final counts = snapshot.reversed.toList();
-            return ListView(
-              padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-              children: [
-                CountHeaderWidget(
-                  title: context.strings.totalGuests,
-                  items: List.generate(counts.length, (index) {
-                    return CountData(
-                      count: counts[index].count,
-                      name: counts[index].groupValue,
-                    );
-                  }),
-                ),
-                SizedBox(height: 16),
-                ListView.separated(
-                  itemCount: snapshot.length,
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  separatorBuilder: (_, __) => SizedBox(height: 16),
-                  itemBuilder: (_, index) {
-                    return CollapsibleSectionWidget(
-                      title: snapshot[index].groupValue,
-                      count: snapshot[index].count,
-                      content: _GuestListWidget(
-                        items: snapshot[index].guests,
-                        onTap: (item) {
-                          cubit.onGuestDetails(context, id: item.id);
-                        },
-                      ),
-                    );
-                  },
-                ),
-              ],
+            return ValueListenableBuilder(
+              valueListenable: cubit.filter,
+              builder: (context, filter, _) {
+                final items = snapshot.where((e) {
+                  if (filter.status == null) return true;
+                  return e.groupName == filter.status!.toJson();
+                }).toList();
+
+                return ListView(
+                  padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                  children: [
+                    CountHeaderWidget(
+                      title: context.strings.totalGuests,
+                      items: List.generate(counts.length, (index) {
+                        final status = Status.fromString(
+                          counts[index].groupName,
+                        );
+
+                        return CountData(
+                          count: counts[index].count,
+                          name: status?.localizedValue(context) ?? '',
+                        );
+                      }),
+                    ),
+                    SizedBox(height: 16),
+                    ListView.separated(
+                      itemCount: items.length,
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      separatorBuilder: (_, __) => SizedBox(height: 10),
+                      itemBuilder: (_, index) {
+                        final status = Status.fromString(
+                          items[index].groupName,
+                        );
+
+                        return CollapsibleSectionWidget(
+                          title: status?.localizedValue(context) ?? '',
+                          count: items[index].count,
+                          content: _GuestListWidget(
+                            items: items[index].guests,
+                            onTap: (item) {
+                              cubit.onGuestDetails(context, id: item.id);
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                );
+              },
             );
           },
         );
@@ -76,7 +94,7 @@ class _GuestListWidget extends StatelessWidget {
     return ListView.separated(
       itemCount: items.length,
       shrinkWrap: true,
-      padding: EdgeInsets.only(top: 10),
+      padding: EdgeInsets.only(left: 16, top: items.isNotEmpty ? 10 : 0),
       physics: NeverScrollableScrollPhysics(),
       separatorBuilder: (context, inex) {
         return Divider(height: 10, color: Colors.transparent);
