@@ -91,6 +91,7 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
             child: SingleChildScrollView(
               padding: EdgeInsets.symmetric(horizontal: 20),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   _GuestSortByWidget(notifier: sortBy),
                   SizedBox(height: 10),
@@ -110,11 +111,8 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
                   SizedBox(height: 10),
                   GuestAccommodationsWidget(notifier: accommodation),
                   SizedBox(height: 10),
-                  TagsWidget(
-                    borderColor: AppColors.bluePrimary,
-                    foregroundColor: AppColors.cTextBlue,
-                    tags: tags,
-                  ),
+                  _TagsFilterWidget(notifier: tags),
+                  SizedBox(height: 10),
                 ],
               ),
             ),
@@ -329,6 +327,44 @@ class _AgeGroupFilterWidget extends StatelessWidget {
           },
         );
       },
+    );
+  }
+}
+
+class _TagsFilterWidget extends StatelessWidget {
+  const _TagsFilterWidget({required this.notifier});
+
+  final ValueNotifier<List<DropDown>> notifier;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          context.strings.tags,
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        SizedBox(height: 6),
+        ValueListenableBuilder(
+          valueListenable: notifier,
+          builder: (context, snapshot, _) {
+            return TagsBuilderWidget(
+              selected: snapshot,
+              onTap: (value) {
+                if (snapshot.contains(value)) {
+                  notifier.value = [...snapshot]..remove(value);
+                } else {
+                  notifier.value = [...snapshot, value];
+                }
+              },
+            );
+          },
+        ),
+      ],
     );
   }
 }

@@ -318,3 +318,60 @@ class _TagCreateWidgetState extends State<_TagCreateWidget> {
     );
   }
 }
+
+class TagsBuilderWidget extends StatelessWidget {
+  const TagsBuilderWidget({
+    super.key,
+    this.borderColor,
+    this.selected = const [],
+    required this.onTap,
+  });
+
+  final Color? borderColor;
+  final List<DropDown> selected;
+  final void Function(DropDown value) onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder(
+      valueListenable: context.read<TagCubit>().items,
+      builder: (context, snapshot, _) {
+        return Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: List.generate(snapshot.length, (index) {
+            return InkWell(
+              key: ValueKey(index),
+              splashColor: Colors.transparent,
+              onTap: () => onTap.call(snapshot[index]),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: selected.contains(snapshot[index])
+                      ? Theme.of(context).primaryColor.getColorShade(4)
+                      : Colors.white,
+                  borderRadius: BorderRadius.circular(26),
+                  border: Border.all(
+                    width: 1.2,
+                    color:
+                        borderColor ??
+                        Theme.of(context).primaryColor.getColorShade(4),
+                  ),
+                ),
+                padding: EdgeInsets.symmetric(vertical: 2, horizontal: 10),
+                child: Text(
+                  snapshot[index].name,
+                  style: context.textStyles.textStyle14.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: selected.contains(snapshot[index])
+                        ? Colors.white
+                        : Theme.of(context).primaryColor,
+                  ),
+                ),
+              ),
+            );
+          }),
+        );
+      },
+    );
+  }
+}

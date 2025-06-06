@@ -32,17 +32,7 @@ class _GuestListScreenState extends State<GuestsScreen>
 
     switch (type) {
       case MenuType.sortFilter:
-        final result = await showFixedHeightBottomSheetDialog<GuestFilterData>(
-          context,
-          child: GuestSortFilterWidget(data: cubit.filter.value),
-          isDraggable: true,
-          fixedHeight: MediaQuery.of(context).size.height * 0.9,
-        );
-
-        if (result != null) {
-          cubit.filter.value = result;
-        }
-
+        cubit.openSortFilterDialog(context);
         break;
       case MenuType.analytics:
         GuestAnalyticsRoutes().push<void>(context);
@@ -135,7 +125,11 @@ class _GuestFilterWidget extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
                 child: Row(
                   children: [
-                    _GuestFilterIconWidget(),
+                    InkWell(
+                      splashColor: Colors.transparent,
+                      child: _GuestFilterIconWidget(),
+                      onTap: () => cubit.openSortFilterDialog(context),
+                    ),
                     SizedBox(width: 10),
                     Expanded(child: _GuestFiltersWidget(data: snapshot)),
                   ],

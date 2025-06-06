@@ -190,4 +190,17 @@ class GuestsCubit extends Cubit<GuestsState> {
           : defaultItem;
     }).toList();
   }
+
+  Future<void> openSortFilterDialog(BuildContext context) async {
+    final result = await showFixedHeightBottomSheetDialog<GuestFilterData>(
+      context,
+      child: GuestSortFilterWidget(data: filter.value),
+      isDraggable: true,
+      fixedHeight: MediaQuery.of(context).size.height * 0.9,
+    );
+
+    if (result != null) {
+      filter.value = result;
+    }
+  }
 }
