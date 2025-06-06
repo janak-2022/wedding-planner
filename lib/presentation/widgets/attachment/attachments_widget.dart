@@ -150,7 +150,7 @@ class _AttachmentImageWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     if (filePath.startsWith('http') || filePath.startsWith('https')) {
       return CachedNetworkImage(
-        imageUrl: filePath + '122',
+        imageUrl: filePath,
         fit: BoxFit.cover,
         height: 40,
         width: 40,
