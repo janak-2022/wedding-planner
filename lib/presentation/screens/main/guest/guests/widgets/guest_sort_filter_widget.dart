@@ -175,7 +175,7 @@ class _GuestSortByWidget extends StatelessWidget {
             CustomFormDropdownButton2<DropDown>(
               value: snapshot,
               dropdownItems: guests,
-              hint: context.strings.newestGuestsAdded,
+              hint: context.strings.sortByHint,
               onChanged: (value) => notifier.value = value,
               itemBuilder: (item, index) {
                 return Row(

@@ -564,7 +564,7 @@ class English implements Translation {
   String get export => "Export";
 
   @override
-  String get newestGuestsAdded => "Newest Guests added";
+  String get sortByHint => "Sort by...";
 
   @override
   String get sortBy => "Sort By";
