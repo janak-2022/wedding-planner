@@ -5,15 +5,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class TagsWidget extends StatelessWidget {
-  const TagsWidget({
-    super.key,
-    this.borderColor,
-    this.foregroundColor,
-    required this.tags,
-  });
+  const TagsWidget({super.key, required this.tags});
 
-  final Color? borderColor;
-  final Color? foregroundColor;
   final ValueNotifier<List<DropDown>> tags;
 
   @override
@@ -46,16 +39,16 @@ class TagsWidget extends StatelessWidget {
                     final tag = snapshot[index];
                     return _TagChip(
                       label: tag.name,
-                      borderColor: borderColor,
-                      foregroundColor: foregroundColor,
+                      borderColor: Theme.of(context).primaryColor,
+                      foregroundColor: Theme.of(context).primaryColorDark,
                       onRemove: () {
                         tags.value = [...snapshot]..removeAt(index);
                       },
                     );
                   })..add(
                     _TagsDropDownWidget(
-                      borderColor: borderColor,
-                      foregroundColor: foregroundColor,
+                      borderColor: Theme.of(context).primaryColor,
+                      foregroundColor: Theme.of(context).primaryColorDark,
                       onSelect: (value) {
                         if (value != null && !tags.value.contains(value)) {
                           tags.value = [...snapshot, value];

@@ -131,12 +131,14 @@ mixin ThemeMixin {
   ThemeData createTheme(
     BuildContext context, {
     required Color primaryColor,
+    required Color primaryDarkColor,
     required MaterialColor primarySwatch,
   }) {
     return ThemeData(
       brightness: Brightness.light,
       scaffoldBackgroundColor: Colors.white,
       primaryColor: primaryColor,
+      primaryColorDark: primaryDarkColor,
       primarySwatch: primarySwatch,
       appBarTheme: _appBarTheme(context),
       textTheme: _textTheme,

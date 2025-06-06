@@ -51,13 +51,14 @@ class GuestExtraFieldsWidget extends StatelessWidget {
           autoResize: false,
           text: context.strings.addNewField,
           prefixIcon: Icon(Icons.add_circle_outline_rounded, size: 24),
-          foregroundColor: AppColors.cTextBlue,
+          foregroundColor: Theme.of(context).primaryColorDark,
           onPressed: () async {
-            final result = await showFixedHeightBottomSheetDialog<DynamicFieldParams>(
-              context,
-              fixedHeight: 400,
-              child: _FieldCreateWidget(),
-            );
+            final result =
+                await showFixedHeightBottomSheetDialog<DynamicFieldParams>(
+                  context,
+                  fixedHeight: 400,
+                  child: _FieldCreateWidget(),
+                );
 
             if (result != null) {
               final cubit = context.read<CreateGuestCubit>();

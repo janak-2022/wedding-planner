@@ -214,7 +214,9 @@ class _GenderTabWidget extends StatelessWidget {
         Text(
           title,
           style: context.textStyles.textStyle16.copyWith(
-            color: checked ? AppColors.cTextBlue : AppColors.cTextDark,
+            color: checked
+                ? Theme.of(context).primaryColorDark
+                : AppColors.cTextDark,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -222,7 +224,7 @@ class _GenderTabWidget extends StatelessWidget {
         SvgPicture.asset(
           icon,
           colorFilter: ColorFilter.mode(
-            checked ? AppColors.cTextBlue : AppColors.cTextDark,
+            checked ? Theme.of(context).primaryColorDark : AppColors.cTextDark,
             BlendMode.srcIn,
           ),
         ),

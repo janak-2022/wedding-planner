@@ -172,9 +172,9 @@ class _GuestDetailsWidget extends StatelessWidget {
                     onPressed: () =>
                         expandable ? details.value = !snapshot : null,
                     style: TextButton.styleFrom(
-                      foregroundColor: AppColors.cTextBlue,
+                      foregroundColor: Theme.of(context).primaryColorDark,
                       textStyle: context.textStyles.textStyle16.copyWith(
-                        color: AppColors.cTextBlue,
+                        color: Theme.of(context).primaryColorDark,
                         fontWeight: FontWeight.w700,
                       ),
                       iconSize: 26,
@@ -208,11 +208,7 @@ class _GuestDetailsWidget extends StatelessWidget {
                           SizedBox(height: 10),
                           GuestEventWidget(event: event),
                           SizedBox(height: 10),
-                          TagsWidget(
-                            borderColor: AppColors.bluePrimary,
-                            foregroundColor: AppColors.cTextBlue,
-                            tags: tags,
-                          ),
+                          TagsWidget(tags: tags),
                           SizedBox(height: 10),
                         ]
                       : [],
@@ -233,11 +229,7 @@ class _GuestDetailsWidget extends StatelessWidget {
               SizedBox(height: 10),
               GuestEventWidget(event: event),
               SizedBox(height: 10),
-              TagsWidget(
-                borderColor: AppColors.bluePrimary,
-                foregroundColor: AppColors.cTextBlue,
-                tags: tags,
-              ),
+              TagsWidget(tags: tags),
               SizedBox(height: 10),
             ],
           );

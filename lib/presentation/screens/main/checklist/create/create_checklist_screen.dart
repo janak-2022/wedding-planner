@@ -40,18 +40,14 @@ class CreateChecklistScreen extends StatelessWidget {
               SizedBox(height: 10),
               AttachmentWidget(
                 attachments: cubit.attachments,
-                foregroundColor: AppColors.cTextGreen,
+                foregroundColor: Theme.of(context).primaryColorDark,
                 onDelete: (String value, int index) {
                   final items = [...cubit.attachments.value];
                   cubit.attachments.value = items..removeAt(index);
                 },
               ),
               SizedBox(height: 10),
-              TagsWidget(
-                borderColor: AppColors.greenPrimary,
-                foregroundColor: AppColors.cTextGreen,
-                tags: cubit.tags,
-              ),
+              TagsWidget(tags: cubit.tags),
               SizedBox(height: 32),
               _ButtonContainerWidget(),
             ],

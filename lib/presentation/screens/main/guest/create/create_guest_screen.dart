@@ -79,7 +79,7 @@ class _CreateGuestScreenState extends State<CreateGuestScreen> {
                     SizedBox(height: 10),
                     AttachmentWidget(
                       attachments: cubit.attachments,
-                      foregroundColor: AppColors.cTextBlue,
+                      foregroundColor: Theme.of(context).primaryColorDark,
                       onDelete: (String value, int index) {
                         final items = [...cubit.attachments.value];
                         cubit.attachments.value = items..removeAt(index);

@@ -133,7 +133,7 @@ class _AccommodationInfoWidget extends StatelessWidget {
                 '${item.accommodationAllocated}/${item.accommodationCapacity}',
                 style: context.textStyles.textStyle12.copyWith(
                   fontWeight: FontWeight.w500,
-                  color: AppColors.cTextBlue,
+                  color: Theme.of(context).primaryColorDark,
                   height: 1,
                 ),
               ),

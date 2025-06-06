@@ -11,24 +11,28 @@ class AppTheme with ThemeMixin {
   ThemeData pinkTheme(BuildContext context) => createTheme(
     context,
     primaryColor: AppColors.pinkPrimary,
+    primaryDarkColor: AppColors.pinkPrimaryDark,
     primarySwatch: AppColors.pinkPrimarySwatch,
   );
 
   ThemeData blueTheme(BuildContext context) => createTheme(
     context,
     primaryColor: AppColors.bluePrimary,
+    primaryDarkColor: AppColors.bluePrimaryDark,
     primarySwatch: AppColors.bluePrimarySwatch,
   );
 
   ThemeData greenTheme(BuildContext context) => createTheme(
     context,
     primaryColor: AppColors.greenPrimary,
+    primaryDarkColor: AppColors.greenPrimaryDark,
     primarySwatch: AppColors.greenPrimarySwatch,
   );
 
   ThemeData orangeTheme(BuildContext context) => createTheme(
     context,
     primaryColor: AppColors.orangePrimary,
+    primaryDarkColor: AppColors.orangePrimaryDark,
     primarySwatch: AppColors.orangePrimarySwatch,
   );
 }

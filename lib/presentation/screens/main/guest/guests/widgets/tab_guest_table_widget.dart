@@ -126,7 +126,7 @@ class _TableInfoWidget extends StatelessWidget {
                 '${item.tableAllocated}/${item.tableCapacity}',
                 style: context.textStyles.textStyle12.copyWith(
                   fontWeight: FontWeight.w500,
-                  color: AppColors.cTextBlue,
+                  color: Theme.of(context).primaryColorDark,
                   height: 1,
                 ),
               ),

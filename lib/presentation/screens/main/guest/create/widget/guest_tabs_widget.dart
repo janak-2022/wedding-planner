@@ -95,7 +95,9 @@ class _TabWidget extends StatelessWidget {
       child: Text(
         title,
         style: context.textStyles.textStyle14.copyWith(
-          color: checked ? AppColors.cTextBlue : AppColors.cTextDark,
+          color: checked
+              ? Theme.of(context).primaryColorDark
+              : AppColors.cTextDark,
           fontWeight: FontWeight.w500,
         ),
       ),

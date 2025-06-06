@@ -143,7 +143,7 @@ class _GuestInfoWidget extends StatelessWidget {
               ? ColoredLabelWidget(
                   text: item.relationship?.name ?? '',
                   backgroundColor: AppColors.bluePrimarySwatch.shade200,
-                  foregroundColor: AppColors.cTextBlue,
+                  foregroundColor: Theme.of(context).primaryColorDark,
                 )
               : SizedBox.shrink(),
           SizedBox(width: 8),
@@ -222,7 +222,7 @@ class _GuestMemberList extends StatelessWidget {
                           items[index].ageGroup?.name.capitalize() ?? '',
                           style: context.textStyles.textStyle12.copyWith(
                             fontWeight: FontWeight.w500,
-                            color: AppColors.cTextBlue,
+                            color: Theme.of(context).primaryColorDark,
                           ),
                         ),
                         onPressed: () {},

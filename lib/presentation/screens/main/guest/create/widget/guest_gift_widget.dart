@@ -19,9 +19,9 @@ class GuestGiftWidget extends StatelessWidget {
             TextButton(
               onPressed: () => cubit.giftDetails.value = !snapshot,
               style: TextButton.styleFrom(
-                foregroundColor: AppColors.cTextBlue,
+                foregroundColor: Theme.of(context).primaryColorDark,
                 textStyle: context.textStyles.textStyle16.copyWith(
-                  color: AppColors.cTextBlue,
+                  color: Theme.of(context).primaryColorDark,
                   fontWeight: FontWeight.w700,
                 ),
                 iconSize: 26,
