@@ -153,22 +153,10 @@ class _GuestSortByWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<DropDown> guests = [
-      DropDown(
-        id: context.strings.sortNewestFirst,
-        name: context.strings.sortNewestFirst,
-      ),
-      DropDown(
-        id: context.strings.sortOldestFirst,
-        name: context.strings.sortOldestFirst,
-      ),
-      DropDown(
-        id: context.strings.sortNameAToZ,
-        name: context.strings.sortNameAToZ,
-      ),
-      DropDown(
-        id: context.strings.sortNameZToA,
-        name: context.strings.sortNameZToA,
-      ),
+      DropDown(id: '1', name: context.strings.sortNewestFirst),
+      DropDown(id: '2', name: context.strings.sortOldestFirst),
+      DropDown(id: '3', name: context.strings.sortNameAToZ),
+      DropDown(id: '4', name: context.strings.sortNameZToA),
     ];
 
     return ValueListenableBuilder(

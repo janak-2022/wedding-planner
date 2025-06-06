@@ -51,7 +51,7 @@ class _CheckListWidget extends StatelessWidget {
     return ListView.separated(
       itemCount: count,
       shrinkWrap: true,
-      padding: EdgeInsets.only(left: 16,top: 10),
+      padding: EdgeInsets.only(left: 16, top: 10),
       physics: NeverScrollableScrollPhysics(),
       separatorBuilder: (context, inex) {
         return Divider(height: 10, color: Colors.transparent);

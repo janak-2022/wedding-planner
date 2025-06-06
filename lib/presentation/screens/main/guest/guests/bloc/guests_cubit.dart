@@ -62,7 +62,18 @@ class GuestsCubit extends Cubit<GuestsState> {
   Future<void> getGuests(BuildContext context) async {
     emit(const GuestsState.loading());
 
-    final params = PaginationParams(groupBy: getGroupName(currentPage.value));
+    final params = PaginationParams(
+      groupBy: getGroupName(currentPage.value),
+      sortBy: filter.value.getSortBy(),
+      sort: filter.value.getSort(),
+      age: AgeRange(min: filter.value.minAge, max: filter.value.maxAge),
+      ageGroup: filter.value.ageGroup?.toJson(),
+      gender: filter.value.gender?.toJson(),
+      table: filter.value.table?.id,
+      menu: filter.value.menu?.id,
+      relationship: filter.value.relationship?.id,
+      accommodation: filter.value.accommodation?.id,
+    );
 
     (await _getGuestsUC(params)).fold(
       (error) => emit(GuestsState.failed(error.message)),
@@ -201,6 +212,7 @@ class GuestsCubit extends Cubit<GuestsState> {
 
     if (result != null) {
       filter.value = result;
+      Future.microtask(() => getGuests(context));
     }
   }
 }

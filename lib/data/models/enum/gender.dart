@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
+part 'gender.g.dart';
+
 @JsonEnum(alwaysCreate: true)
 enum Gender {
   @JsonValue('male')
@@ -10,6 +12,14 @@ enum Gender {
   female,
   @JsonValue('trans')
   trans;
+
+  String toJson() => _$GenderEnumMap[this]!;
+
+  static Gender? fromString(String value) {
+    return Gender.values.firstWhere((e) {
+      return _$GenderEnumMap[e] == value;
+    });
+  }
 
   String localizedValue(BuildContext context) {
     switch (this) {

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
+part 'age_group.g.dart';
+
 @JsonEnum(alwaysCreate: true)
 enum AgeGroup {
   @JsonValue('adult')
@@ -10,6 +12,14 @@ enum AgeGroup {
   child,
   @JsonValue('baby')
   baby;
+
+  String toJson() => _$AgeGroupEnumMap[this]!;
+
+  static AgeGroup? fromString(String value) {
+    return AgeGroup.values.firstWhere((e) {
+      return _$AgeGroupEnumMap[e] == value;
+    });
+  }
 
   String localizedValue(BuildContext context) {
     switch (this) {

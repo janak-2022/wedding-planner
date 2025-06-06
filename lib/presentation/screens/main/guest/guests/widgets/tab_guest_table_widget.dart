@@ -76,7 +76,7 @@ class _TableListWidget extends StatelessWidget {
     return ListView.separated(
       itemCount: items.length,
       shrinkWrap: true,
-      padding: EdgeInsets.only(top: 10),
+      padding: EdgeInsets.only(left: 16,top: items.isNotEmpty ? 10 : 0),
       physics: NeverScrollableScrollPhysics(),
       separatorBuilder: (_, inex) {
         return Divider(height: 10, color: Colors.transparent);
@@ -160,7 +160,7 @@ class _TableContentWidget extends StatelessWidget {
         itemCount: items.length,
         shrinkWrap: true,
         physics: NeverScrollableScrollPhysics(),
-        separatorBuilder: (_, __) => SizedBox(height: 16),
+        separatorBuilder: (_, __) => SizedBox(height: 10),
         itemBuilder: (context, index) {
           return InkWell(
             splashColor: Colors.transparent,

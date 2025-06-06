@@ -24,6 +24,8 @@ abstract class PaginationParams with _$PaginationParams {
     @JsonKey(includeIfNull: false) String? table,
     @JsonKey(includeIfNull: false) String? menu,
     @JsonKey(includeIfNull: false) String? gender,
+    @JsonKey(includeIfNull: false) String? relationship,
+    @JsonKey(includeIfNull: false) String? accommodation,
     @JsonKey(includeIfNull: false) String? tag,
   }) = _PaginationParams;
 

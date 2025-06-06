@@ -38,8 +38,12 @@ class CountHeaderWidget extends StatelessWidget {
           const SizedBox(height: 10),
           PrimerProgressBar(
             showLegend: false,
-            maxTotalValue: total,
-            barStyle: SegmentedBarStyle(gap: 0.1, padding: EdgeInsets.zero),
+            maxTotalValue: total > 0 ? total : 100,
+            barStyle: SegmentedBarStyle(
+              gap: 0.1,
+              padding: EdgeInsets.zero,
+              backgroundColor: Theme.of(context).primaryColor.getColorShade(10),
+            ),
             segments: List.generate(items.length, (index) {
               return Segment(
                 value: items[index].count,

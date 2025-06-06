@@ -65,6 +65,8 @@ class GuestDataSourceImpl implements GuestDataSource {
     PaginationParams params,
   ) async {
     try {
+      logger.fine(params.toJson());
+
       final response = await request(_networkInfo, () {
         return _retrofitService.getGuests(params);
       });
