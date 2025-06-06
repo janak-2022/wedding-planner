@@ -823,4 +823,16 @@ class German implements Translation {
 
   @override
   String get trans => 'Trans';
+
+  @override
+  String get sortOldestFirst => 'Oldest First';
+
+  @override
+  String get sortNewestFirst => 'Newest First';
+
+  @override
+  String get sortNameAToZ => 'Name A → Z';
+
+  @override
+  String get sortNameZToA => 'Name Z → A';
 }

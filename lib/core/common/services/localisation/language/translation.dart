@@ -528,4 +528,12 @@ abstract interface class Translation {
   String get female;
 
   String get trans;
+
+  String get sortOldestFirst;
+
+  String get sortNewestFirst;
+
+  String get sortNameAToZ;
+
+  String get sortNameZToA;
 }

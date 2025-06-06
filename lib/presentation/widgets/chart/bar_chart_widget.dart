@@ -79,7 +79,11 @@ class BarChartWidget extends StatelessWidget {
           ),
           extraLinesData: ExtraLinesData(
             horizontalLines: [
-              HorizontalLine(y: getMaxY(data), color: AppColors.cDivider, strokeWidth: 0.5),
+              HorizontalLine(
+                y: getMaxY(data),
+                color: AppColors.cDivider,
+                strokeWidth: 0.5,
+              ),
               HorizontalLine(y: 0, color: AppColors.cDivider, strokeWidth: 0.5),
             ],
           ),
@@ -97,7 +101,7 @@ class BarChartWidget extends StatelessWidget {
                   ),
                 ),
               ],
-              showingTooltipIndicators: [0],
+              showingTooltipIndicators: data[index].value > 0 ? [0] : [],
             );
           }),
           barTouchData: BarTouchData(
