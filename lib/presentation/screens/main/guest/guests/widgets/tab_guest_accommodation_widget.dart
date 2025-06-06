@@ -40,11 +40,18 @@ class TabGuestAccommodationWidget extends StatelessWidget {
                     return CollapsibleSectionWidget(
                       title: snapshot[index].groupValue,
                       count: snapshot[index].count,
-                      content: _AccommodationListWidget(
-                        items: snapshot[index].accommodations,
-                        onTap: (item) {
-                          cubit.onGuestDetails(context, id: item.id);
-                        },
+                      content: Padding(
+                        padding: EdgeInsets.only(
+                          top: snapshot[index].accommodations.isNotEmpty
+                              ? 10
+                              : 0,
+                        ),
+                        child: _AccommodationListWidget(
+                          items: snapshot[index].accommodations,
+                          onTap: (item) {
+                            cubit.onGuestDetails(context, id: item.id);
+                          },
+                        ),
                       ),
                     );
                   },
@@ -77,7 +84,6 @@ class _AccommodationListWidget extends StatelessWidget {
     return ListView.separated(
       itemCount: items.length,
       shrinkWrap: true,
-      padding: EdgeInsets.only(top: 10),
       physics: NeverScrollableScrollPhysics(),
       separatorBuilder: (context, inex) {
         return Divider(height: 10, color: Colors.transparent);
