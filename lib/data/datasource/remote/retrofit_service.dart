@@ -175,4 +175,18 @@ abstract class RetrofitService {
     @Path(fullPath) String path,
     @Body() FormData params,
   );
+  @POST(epCategories)
+  Future<HttpResponse<GenericResponse<PaginationData<Category>>>> getCategory(
+    @Body() PaginationParams params,
+  );
+
+  @POST(epCategoriesCreate)
+  Future<HttpResponse<GenericResponse<Category>>> createCategory(
+    @Body() Category params,
+  );
+
+  @PUT(epCategoriesUpdate)
+  Future<HttpResponse<GenericResponse<Category>>> updateCategory(
+    @Body() Category params,
+  );
 }

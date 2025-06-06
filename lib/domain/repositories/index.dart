@@ -9,3 +9,4 @@ export 'relationship_repository.dart';
 export 'table_repository.dart';
 export 'tag_repository.dart';
 export 'wedding_repository.dart';
+export 'category_repository.dart';

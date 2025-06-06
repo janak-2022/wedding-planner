@@ -7,11 +7,13 @@ class ContainerWidget extends StatelessWidget {
     required this.child,
     this.background = AppColors.cToggleBackground,
     this.padding = const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+    this.borderRadius = const BorderRadius.all(Radius.circular(14)),
   });
 
   final Widget child;
   final Color background;
   final EdgeInsets? padding;
+  final BorderRadius borderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +21,7 @@ class ContainerWidget extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: borderRadius,
       ),
       child: child,
     );

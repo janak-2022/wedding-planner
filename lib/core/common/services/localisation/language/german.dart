@@ -795,6 +795,7 @@ class German implements Translation {
   String get overview => 'Overview';
 
   @override
+  String get addNewCategory => 'Add New Category';
   String get inviteStatus => 'Invite Status';
 
   @override
@@ -823,4 +824,16 @@ class German implements Translation {
 
   @override
   String get trans => 'Trans';
+
+  @override
+  String get categoryName => 'Category Name';
+
+  @override
+  String get deleteCategory => 'Delete Category';
+
+  @override
+  String get editCategory => 'Edit Category';
+
+  @override
+  String get erCategoryIconEmpty => 'Please select category icon.';
 }

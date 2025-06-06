@@ -65,6 +65,7 @@ class AppIcons {
   static const icTotalInvited = 'assets/icons/ic_total_invited.svg';
   static const icTotalAttending = 'assets/icons/ic_total_attending.svg';
   static const icFilter = 'assets/icons/ic_filter.svg';
+  static const icCategoryName = 'assets/icons/ic_category_name.svg';
 }
 
 class AppImages {

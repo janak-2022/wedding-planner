@@ -27,6 +27,8 @@ class RoutesNames {
   static const String home = 'home';
   static const String checklist = 'checklist';
   static const String createChecklist = 'create-checklist';
+  static const String categories = 'categories';
+  static const String createCategories = 'create-categories';
   static const String guests = 'guests';
   static const String createGuest = "create-guest";
   static const String guestAnalytics = "guest-analytics";
@@ -243,6 +245,55 @@ class ProfileRoute extends GoRouteData {
   }
 }
 
+@TypedGoRoute<CategoriesRoute>(
+  name: RoutesNames.categories,
+  path: '${RoutesNames.root}${RoutesNames.categories}',
+)
+class CategoriesRoute extends GoRouteData {
+  const CategoriesRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CategoriesCubit>(),
+      child: sl<CategoriesScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<CreateChecklistRoute>(
+  name: RoutesNames.createChecklist,
+  path: '${RoutesNames.root}${RoutesNames.createChecklist}',
+)
+class CreateChecklistRoute extends GoRouteData {
+  const CreateChecklistRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CreateChecklistCubit>(),
+      child: sl<CreateChecklistScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<CreateCategoryRoute>(
+  name: RoutesNames.createCategories,
+  path: '${RoutesNames.root}${RoutesNames.createCategories}',
+)
+class CreateCategoryRoute extends GoRouteData {
+  const CreateCategoryRoute({this.$extra});
+  final Category? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CreateCategoryCubit>(),
+      child: sl<CreateCategoryScreen>(),
+    );
+  }
+}
+
 @TypedStatefulShellRoute<RootShellRoute>(
   branches: [
     TypedStatefulShellBranch(
@@ -352,22 +403,6 @@ class SupplierRoute extends GoRouteData {
     return BlocProvider(
       create: (context) => sl<SupplierCubit>(),
       child: sl<SupplierScreen>(),
-    );
-  }
-}
-
-@TypedGoRoute<CreateChecklistRoute>(
-  name: RoutesNames.createChecklist,
-  path: '${RoutesNames.root}${RoutesNames.createChecklist}',
-)
-class CreateChecklistRoute extends GoRouteData {
-  const CreateChecklistRoute();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<CreateChecklistCubit>(),
-      child: sl<CreateChecklistScreen>(),
     );
   }
 }

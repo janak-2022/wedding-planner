@@ -505,6 +505,8 @@ abstract interface class Translation {
 
   String get addTask;
 
+  String get addNewCategory;
+
   String get guestAnalytics;
 
   String get overview;
@@ -528,4 +530,12 @@ abstract interface class Translation {
   String get female;
 
   String get trans;
+
+  String get categoryName;
+
+  String get deleteCategory;
+
+  String get editCategory;
+
+  String get erCategoryIconEmpty;
 }

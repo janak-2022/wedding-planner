@@ -64,4 +64,9 @@ const epTagUpdate = '$_prefixWedding/${pkWId}/tag/{${pkId}}';
 const epGuests = '$_prefixWeddingGuest';
 const epGuestCreate = '$_prefixWeddingGuest/create';
 const epGuestDetails = '$_prefixWeddingGuest/{${pkId}}';
+
+// Category API
+const epCategories = '$_prefixWedding/${pkWId}/category';
+const epCategoriesCreate = '$_prefixWedding/${pkWId}/category/create';
+const epCategoriesUpdate = '$_prefixWedding/${pkWId}/category/{${pkId}}';
 const epGuestAnalytics = '$_prefixWeddingGuest/analytics';

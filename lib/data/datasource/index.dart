@@ -11,3 +11,4 @@ export 'remote/index.dart';
 export 'table_data_source.dart';
 export 'tag_data_source.dart';
 export 'wedding_data_source.dart';
+export 'category_data_source.dart';

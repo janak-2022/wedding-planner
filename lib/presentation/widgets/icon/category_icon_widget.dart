@@ -198,4 +198,12 @@ enum CategoryIcon {
   final IconsCategory category;
 
   const CategoryIcon(this.path, this.category);
+
+  static CategoryIcon? fromName(String name) {
+    try {
+      return CategoryIcon.values.firstWhere((e) => e.name == name);
+    } catch (_) {
+      return null;
+    }
+  }
 }

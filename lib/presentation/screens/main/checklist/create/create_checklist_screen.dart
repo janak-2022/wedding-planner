@@ -87,7 +87,9 @@ class _CheckListCategoryWidget extends StatelessWidget {
       prefixIcon: SvgPicture.asset(AppIcons.icCategory),
       suffixIcon: Icon(Icons.chevron_right),
       textInputAction: TextInputAction.next,
-      onTap: () {},
+      onTap: () {
+        CategoriesRoute().push<bool>(context);
+      },
     );
   }
 }

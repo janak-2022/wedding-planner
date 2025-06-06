@@ -1,0 +1,19 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'category.freezed.dart';
+
+part 'category.g.dart';
+
+@freezed
+abstract class Category with _$Category {
+  Category._();
+
+  factory Category({
+    @JsonKey(includeIfNull: false) String? id,
+    @Default('') String icon,
+    @Default('') String name,
+  }) = _Category;
+
+  factory Category.fromJson(Map<String, Object?> json) =>
+      _$CategoryFromJson(json);
+}
