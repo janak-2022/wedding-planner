@@ -103,8 +103,7 @@ class _GuestListScreenState extends State<GuestsScreen>
                       }),
                       onTap: (index) {
                         if (state.isLoading) {
-                          _tabController?.index =
-                              _tabController?.previousIndex ?? 0;
+                          _tabController?.index = _tabController?.previousIndex ?? 0;
                         } else {
                           cubit.currentPage.value = index;
                           cubit.getGuests();
@@ -191,13 +190,11 @@ class _GuestFiltersWidget extends StatelessWidget {
   void _onFilterUpdated(BuildContext context, GuestFilterData data) {
     final cubit = context.read<GuestsCubit>();
     cubit.filter.value = data;
-    cubit.getGuests();
+    cubit.refreshKey.currentState?.show();
   }
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<GuestsCubit>();
-
     final List<Widget> filters = [];
 
     if (data.sortBy != null) {

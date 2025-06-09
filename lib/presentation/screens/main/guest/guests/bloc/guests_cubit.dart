@@ -17,6 +17,7 @@ class GuestsCubit extends Cubit<GuestsState> {
 
   final filter = ValueNotifier<GuestFilterData>(GuestFilterData());
   final selection = ValueNotifier(false);
+  final refreshKey = GlobalKey<RefreshIndicatorState>();
 
   final status = ValueNotifier<List<GuestGroup>>([]);
   final table = ValueNotifier<List<GuestGroup>>([]);
@@ -53,7 +54,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     ).push<Guest>(context);
 
     if (result != null) {
-      Future.microtask(() => getGuests());
+      refreshKey.currentState?.show();
     }
   }
 
@@ -62,19 +63,16 @@ class GuestsCubit extends Cubit<GuestsState> {
     return (index >= 0 && index < items.length) ? items[index] : '';
   }
 
-  Future<void> getGuests() async {
-    if (currentPage.value == 0 && status.value.isNotEmpty) {
-      return;
-    } else if (currentPage.value == 1 && table.value.isNotEmpty) {
-      return;
-    } else if (currentPage.value == 2 && menu.value.isNotEmpty) {
-      return;
-    } else if (currentPage.value == 3 && relationship.value.isNotEmpty) {
-      return;
-    } else if (currentPage.value == 4 && accommodation.value.isNotEmpty) {
-      return;
-    }
+  Future<void> getGuests({bool refresh = false}) async {
+    final filters = [
+      status.value,
+      table.value,
+      menu.value,
+      relationship.value,
+      accommodation.value,
+    ];
 
+    if (filters[currentPage.value].isNotEmpty && !refresh) return;
     emit(const GuestsState.loading());
 
     final params = PaginationParams(
@@ -104,6 +102,7 @@ class GuestsCubit extends Cubit<GuestsState> {
         } else if (currentPage.value == 4) {
           _onUpdateAccommodation(response.data ?? []);
         }
+
         emit(GuestsState.success());
       },
     );
@@ -209,7 +208,7 @@ class GuestsCubit extends Cubit<GuestsState> {
 
     if (result != null) {
       filter.value = result;
-      Future.microtask(() => getGuests());
+      refreshKey.currentState?.show();
     }
   }
 
@@ -249,7 +248,7 @@ class GuestsCubit extends Cubit<GuestsState> {
         (response) {
           LoadingDialog(context).hide();
           onClearSelection();
-          getGuests();
+          refreshKey.currentState?.show();
         },
       );
     }
