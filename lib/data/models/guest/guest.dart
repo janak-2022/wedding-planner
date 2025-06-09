@@ -40,6 +40,15 @@ abstract class Guest with _$Guest {
   factory Guest.fromJson(Map<String, dynamic> json) => _$GuestFromJson(json);
 
   bool get isSelected => selected;
+
+  Guest toggleSelection(bool selected) {
+    return copyWith(
+      selected: selected,
+      companions: companions
+          .map((companion) => companion.copyWith(selected: selected))
+          .toList(),
+    );
+  }
 }
 
 @freezed

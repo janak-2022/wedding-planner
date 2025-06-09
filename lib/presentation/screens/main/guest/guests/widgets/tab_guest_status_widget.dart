@@ -189,7 +189,7 @@ class _GuestInfoWidget extends StatelessWidget {
                     value: item.isSelected,
                     size: 20,
                     onChanged: (value) {
-                      onTap.call(item.copyWith(selected: value));
+                      onTap.call(item.toggleSelection(value));
                     },
                   ),
                 )
