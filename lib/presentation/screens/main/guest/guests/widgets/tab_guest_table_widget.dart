@@ -39,7 +39,7 @@ class TabGuestTableWidget extends BaseTabContainerWidget {
                 builder: (_, snapshot, _) {
                   final counts = snapshot.reversed.toList();
                   return ListView(
-                    padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                    padding: EdgeInsets.fromLTRB(20, 20, 20, 90),
                     children: [
                       CountHeaderWidget(
                         title: context.strings.totalGuests,
@@ -51,27 +51,7 @@ class TabGuestTableWidget extends BaseTabContainerWidget {
                         }),
                       ),
                       SizedBox(height: 16),
-                      ListView.separated(
-                        itemCount: snapshot.length,
-                        shrinkWrap: true,
-                        physics: NeverScrollableScrollPhysics(),
-                        separatorBuilder: (_, _) => SizedBox(height: 10),
-                        itemBuilder: (_, index) {
-                          return CollapsibleSectionWidget(
-                            title: _getTitle(
-                              context,
-                              snapshot[index].groupName,
-                            ),
-                            count: snapshot[index].count,
-                            content: _TableListWidget(
-                              items: snapshot[index].tables,
-                              onTap: (item) {
-                                cubit.onGuestDetails(context, id: item.id);
-                              },
-                            ),
-                          );
-                        },
-                      ),
+                      _GuestTableContentWidget(items: snapshot),
                     ],
                   );
                 },
@@ -92,14 +72,86 @@ class TabGuestTableWidget extends BaseTabContainerWidget {
   }
 }
 
-class _TableListWidget extends StatelessWidget {
-  const _TableListWidget({required this.items, required this.onTap});
+class _GuestTableContentWidget extends StatelessWidget {
+  const _GuestTableContentWidget({required this.items});
 
-  final List<GuestTable> items;
-  final void Function(Guest item) onTap;
+  final List<GuestGroup> items;
+
+  String _getTitle(BuildContext context, String name) {
+    if (name == 'notAllocated') {
+      return context.strings.notAllocated;
+    } else if (name == 'partiallyFilled') {
+      return context.strings.partiallyFilled;
+    } else if (name == 'allocatedFully') {
+      return context.strings.allocatedFully;
+    }
+    return context.strings.notSelected;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
+    return ListView.separated(
+      itemCount: items.length,
+      shrinkWrap: true,
+      physics: NeverScrollableScrollPhysics(),
+      separatorBuilder: (_, _) => SizedBox(height: 10),
+      itemBuilder: (_, index) {
+        final item = items[index];
+
+        return CollapsibleSectionWidget(
+          title: _getTitle(context, item.groupName),
+          count: item.count,
+          selectionWidget: cubit.selection.value
+              ? Padding(
+                  padding: EdgeInsets.only(right: 10),
+                  child: CheckboxWidget(
+                    value: item.isTableSelected,
+                    size: 20,
+                    onChanged: (value) {
+                      final t = item.toggleTableSelection(value);
+                      final items = [...this.items]..[index] = t;
+                      cubit.table.value = items;
+                    },
+                  ),
+                )
+              : SizedBox.shrink(),
+          content: _TableListWidget(
+            items: item.tables,
+            onTap: (value, i) {
+              if (cubit.selection.value) {
+                final tables = [...item.tables]..[i] = value;
+                final t = item.copyWith(tables: tables);
+                final items = [...this.items]..[index] = t;
+                cubit.table.value = items;
+              }
+            },
+            onGuestTap: (value, index) {
+              cubit.onGuestDetails(context, id: value.id);
+            },
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _TableListWidget extends StatelessWidget {
+  const _TableListWidget({
+    required this.items,
+    required this.onTap,
+    required this.onGuestTap,
+  });
+
+  final List<GuestTable> items;
+  final void Function(GuestTable item, int index) onTap;
+  final void Function(Guest item, int index) onGuestTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
     return ListView.separated(
       itemCount: items.length,
       shrinkWrap: true,
@@ -109,18 +161,41 @@ class _TableListWidget extends StatelessWidget {
         return Divider(height: 10, color: Colors.transparent);
       },
       itemBuilder: (_, index) {
-        if (items[index].tableName.isNotEmpty) {
+        final item = items[index];
+
+        if (item.tableName.isNotEmpty) {
           return CollapsibleWidget(
             title: (snapshot) {
-              return _TableInfoWidget(item: items[index], expanded: snapshot);
+              return _TableInfoWidget(
+                item: item,
+                expanded: snapshot,
+                onTap: (item) => onTap.call(item, index),
+              );
             },
             content: _TableContentWidget(
-              items: items[index].guests,
-              onTap: onTap,
+              items: item.guests,
+              onTap: (value, i) {
+                if (cubit.selection.value) {
+                  final items = [...item.guests]..[i] = value;
+                  onTap.call(item.copyWith(guests: items), index);
+                } else {
+                  onGuestTap(value, index);
+                }
+              },
             ),
           );
         } else {
-          return _TableContentWidget(items: items[index].guests, onTap: onTap);
+          return _TableContentWidget(
+            items: item.guests,
+            onTap: (value, i) {
+              if (cubit.selection.value) {
+                final items = [...item.guests]..[i] = value;
+                onTap.call(item.copyWith(guests: items), index);
+              } else {
+                onGuestTap(value, index);
+              }
+            },
+          );
         }
       },
     );
@@ -128,38 +203,58 @@ class _TableListWidget extends StatelessWidget {
 }
 
 class _TableInfoWidget extends StatelessWidget {
-  const _TableInfoWidget({required this.item, required this.expanded});
+  const _TableInfoWidget({
+    required this.item,
+    required this.expanded,
+    required this.onTap,
+  });
 
   final GuestTable item;
   final bool expanded;
+  final void Function(GuestTable item) onTap;
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
     return ContainerWidget(
       child: Row(
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                item.tableName,
-                style: context.textStyles.textStyle14.copyWith(
-                  fontWeight: FontWeight.w500,
-                  height: 1,
+          cubit.selection.value
+              ? Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: CheckboxWidget(
+                    value: item.isGuestSelected,
+                    size: 20,
+                    onChanged: (value) {
+                      onTap.call(item.toggleSelection(value));
+                    },
+                  ),
+                )
+              : SizedBox(height: 20),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.tableName,
+                  style: context.textStyles.textStyle14.copyWith(
+                    fontWeight: FontWeight.w500,
+                    height: 1,
+                  ),
                 ),
-              ),
-              SizedBox(height: 8),
-              Text(
-                '${item.tableAllocated}/${item.tableCapacity}',
-                style: context.textStyles.textStyle12.copyWith(
-                  fontWeight: FontWeight.w500,
-                  color: Theme.of(context).primaryColorDark,
-                  height: 1,
+                SizedBox(height: 8),
+                Text(
+                  '${item.tableAllocated}/${item.tableCapacity}',
+                  style: context.textStyles.textStyle12.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: Theme.of(context).primaryColorDark,
+                    height: 1,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-          Spacer(),
           Transform.rotate(
             angle: expanded ? math.pi / 2 : -math.pi / 2,
             child: Icon(
@@ -178,7 +273,7 @@ class _TableContentWidget extends StatelessWidget {
   const _TableContentWidget({required this.items, required this.onTap});
 
   final List<Guest> items;
-  final void Function(Guest item) onTap;
+  final void Function(Guest item, int index) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -191,8 +286,11 @@ class _TableContentWidget extends StatelessWidget {
         itemBuilder: (context, index) {
           return InkWell(
             splashColor: Colors.transparent,
-            onTap: () => onTap.call(items[index]),
-            child: _TableDetailWidget(item: items[index]),
+            onTap: () => onTap.call(items[index], index),
+            child: _TableDetailWidget(
+              item: items[index],
+              onTap: (value) => onTap.call(value, index),
+            ),
           );
         },
       ),
@@ -201,40 +299,56 @@ class _TableContentWidget extends StatelessWidget {
 }
 
 class _TableDetailWidget extends StatelessWidget {
-  const _TableDetailWidget({required this.item});
+  const _TableDetailWidget({required this.item, required this.onTap});
 
   final Guest item;
+  final void Function(Guest item) onTap;
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
     return ContainerWidget(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                item.fullName,
-                style: context.textStyles.textStyle14.copyWith(
-                  fontWeight: FontWeight.w500,
-                  height: 1,
+          cubit.selection.value
+              ? Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: CheckboxWidget(
+                    value: item.isSelected,
+                    size: 20,
+                    onChanged: (value) {
+                      onTap.call(item.toggleSelection(value));
+                    },
+                  ),
+                )
+              : SizedBox(height: 20),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.fullName,
+                  style: context.textStyles.textStyle14.copyWith(
+                    fontWeight: FontWeight.w500,
+                    height: 1,
+                  ),
                 ),
-              ),
-              ...item.relationship != null
-                  ? [
-                      SizedBox(height: 8),
-                      Text(
-                        item.relationship?.name ?? '',
-                        style: context.textStyles.textStyle12.copyWith(
-                          height: 1,
+                ...item.relationship != null
+                    ? [
+                        SizedBox(height: 8),
+                        Text(
+                          item.relationship?.name ?? '',
+                          style: context.textStyles.textStyle12.copyWith(
+                            height: 1,
+                          ),
                         ),
-                      ),
-                    ]
-                  : [],
-            ],
+                      ]
+                    : [],
+              ],
+            ),
           ),
-          Spacer(),
           ColoredLabelWidget(text: item.status?.localizedValue(context) ?? ''),
         ],
       ),

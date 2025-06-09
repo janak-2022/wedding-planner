@@ -21,18 +21,28 @@ abstract class GuestGroup with _$GuestGroup {
   factory GuestGroup.fromJson(Map<String, dynamic> json) =>
       _$GuestGroupFromJson(json);
 
-  bool get isSelected {
+  bool get isGuestSelected {
     if (guests.isEmpty) {
       return false;
     }
 
-    return guests.every((guest) {
-      return guest.selected &&
-          guest.companions.every((companion) => companion.selected);
+    return guests.every((e) {
+      return e.selected &&
+          e.companions.every((companion) => companion.selected);
     });
   }
 
-  bool get hasAnySelected {
+  bool get isTableSelected {
+    if (tables.isEmpty) {
+      return false;
+    }
+
+    return tables.every((e) {
+      return e.selected && e.guests.every((guest) => guest.selected);
+    });
+  }
+
+  bool get hasAnyGuestSelected {
     return guests.any(
       (guest) =>
           guest.selected ||
@@ -42,28 +52,18 @@ abstract class GuestGroup with _$GuestGroup {
 
   GuestGroup toggleGuestSelection(bool selected) {
     final updatedGuests = guests.map((guest) {
-      return guest.copyWith(
-        selected: selected,
-        companions: guest.companions
-            .map((companion) => companion.copyWith(selected: selected))
-            .toList(),
-      );
+      return guest.toggleSelection(selected);
     }).toList();
 
     return copyWith(guests: updatedGuests);
   }
 
   GuestGroup toggleTableSelection(bool selected) {
-    final updatedGuests = guests.map((guest) {
-      return guest.copyWith(
-        selected: selected,
-        companions: guest.companions
-            .map((companion) => companion.copyWith(selected: selected))
-            .toList(),
-      );
+    final updateTables = tables.map((table) {
+      return table.toggleSelection(selected);
     }).toList();
 
-    return copyWith(guests: updatedGuests);
+    return copyWith(tables: updateTables);
   }
 
   List<String> getSelectedIds() {
@@ -101,6 +101,17 @@ abstract class GuestTable with _$GuestTable {
 
   factory GuestTable.fromJson(Map<String, dynamic> json) =>
       _$GuestTableFromJson(json);
+
+  bool get isGuestSelected {
+    if (guests.isEmpty) {
+      return false;
+    }
+
+    return guests.every((e) {
+      return e.selected &&
+          e.companions.every((companion) => companion.selected);
+    });
+  }
 
   GuestTable toggleSelection(bool selected) {
     return copyWith(

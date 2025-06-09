@@ -86,7 +86,7 @@ class _GuestRelationshipContentWidget extends StatelessWidget {
               ? Padding(
                   padding: EdgeInsets.only(right: 10),
                   child: CheckboxWidget(
-                    value: item.isSelected,
+                    value: item.isGuestSelected,
                     size: 20,
                     onChanged: (value) {
                       final t = item.toggleGuestSelection(value);
