@@ -240,19 +240,27 @@ class GuestsCubit extends Cubit<GuestsState> {
     this.status.value = [...status];
   }
 
-  List<String> _getIds() {
+  List<String> _getGuestIds() {
     if (currentPage.value == 0) {
-      return status.value.expand((e) => e.getSelectedIds()).toList();
+      return status.value.expand((e) => e.getGuestSelectedIds()).toList();
+    } else if (currentPage.value == 1) {
+      return table.value.expand((e) => e.getTableGuestIds()).toList();
     } else if (currentPage.value == 2) {
-      return menu.value.expand((e) => e.getSelectedIds()).toList();
+      return menu.value.expand((e) => e.getGuestSelectedIds()).toList();
     } else if (currentPage.value == 3) {
-      return relationship.value.expand((e) => e.getSelectedIds()).toList();
+      return relationship.value.expand((e) => e.getGuestSelectedIds()).toList();
+    } else if (currentPage.value == 4) {
+      return accommodation.value
+          .expand((e) => e.getAccommodationGuestIds())
+          .toList();
     }
     return [];
   }
 
   Future<void> onMoveGuests(BuildContext context) async {
-    final ids = _getIds();
+    final ids = _getGuestIds();
+
+    logger.fine(ids);
 
     if (ids.isEmpty) {
       context.strings.erMoveGuestSelect.showToast();
