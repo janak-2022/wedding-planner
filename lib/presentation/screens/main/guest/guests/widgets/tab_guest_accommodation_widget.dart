@@ -40,7 +40,7 @@ class TabGuestAccommodationWidget extends BaseTabContainerWidget {
                   final counts = snapshot.reversed.toList();
 
                   return ListView(
-                    padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                    padding: EdgeInsets.fromLTRB(20, 20, 20, 90),
                     children: [
                       CountHeaderWidget(
                         title: context.strings.totalGuests,

@@ -87,19 +87,17 @@ abstract class GuestGroup with _$GuestGroup {
 
   List<String> getTableGuestIds() {
     return tables
-        .where((table) => table.selected)
-        .expand((table) => table.guests)
-        .where((guest) => guest.selected)
-        .map((guest) => guest.id)
+        .expand((e) => e.guests)
+        .where((e) => e.selected)
+        .map((e) => e.id)
         .toList();
   }
 
   List<String> getAccommodationGuestIds() {
     return accommodations
-        .where((accommodation) => accommodation.selected)
-        .expand((accommodation) => accommodation.guests)
-        .where((guest) => guest.selected)
-        .map((guest) => guest.id)
+        .expand((e) => e.guests)
+        .where((e) => e.selected)
+        .map((e) => e.id)
         .toList();
   }
 }
