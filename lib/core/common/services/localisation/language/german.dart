@@ -848,4 +848,8 @@ class German implements Translation {
 
   @override
   String get sortNameZToA => 'Name Z → A';
+
+  @override
+  String get deleteCategoryMessage =>
+      'Are you sure you want to delete this Category? This action cannot be undone.';
 }

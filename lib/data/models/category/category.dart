@@ -9,7 +9,7 @@ abstract class Category with _$Category {
   Category._();
 
   factory Category({
-    @JsonKey(includeIfNull: false) String? id,
+    @JsonKey(name:'_id', includeToJson: false) String? id,
     @Default('') String icon,
     @Default('') String name,
   }) = _Category;

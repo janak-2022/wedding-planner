@@ -26,11 +26,11 @@ class _CreateCategoryScreenState extends State<CreateCategoryScreen> {
       builder: (context, snapshot, _) {
         return ScaffoldWidget(
           appBar: AppBarWidget(
-            title: snapshot != null
+            title: snapshot?.id?.isNotEmpty ?? false
                 ? context.strings.editCategory
                 : context.strings.addNewCategory,
           ),
-          bottomNavigationBar: _BottomButtonWidget(),
+          bottomNavigationBar: _BottomButtonWidget(item: snapshot),
           body: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
             child: Form(
@@ -142,7 +142,8 @@ class _CategoryItemWidget extends StatelessWidget {
 }
 
 class _BottomButtonWidget extends StatelessWidget {
-  const _BottomButtonWidget();
+  const _BottomButtonWidget({this.item});
+  final Category? item;
 
   @override
   Widget build(BuildContext context) {
@@ -159,11 +160,16 @@ class _BottomButtonWidget extends StatelessWidget {
               loading: () => ButtonState.loading,
               orElse: () => ButtonState.enable,
             ),
-            onPressed: () =>
-                 cubit.onCreateCategory(context),
+            onPressed: () {
+              if (item?.id?.isNotEmpty ?? false) {
+                cubit.onUpdateCategory(context);
+              } else {
+                cubit.onCreateCategory(context);
+              }
+            },
             autoResize: false,
           ),
-          ...cubit.item.value != null
+          ...item?.id?.isNotEmpty ?? false
               ? [
                   SizedBox(height: 20),
                   TextButton.icon(
@@ -186,7 +192,7 @@ class _BottomButtonWidget extends StatelessWidget {
                       iconColor: AppColors.cRed,
                     ),
                     onPressed: () {
-                      //cubit.onDeleteGuest(context, cubit.guest.value?.id);
+                      cubit.onDeleteCategory(context, item?.id ?? '');
                     },
                   ),
                 ]

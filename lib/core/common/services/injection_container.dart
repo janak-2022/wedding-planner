@@ -147,6 +147,7 @@ void _diUseCases() {
     ..registerLazySingleton(() => GetGuestAnalyticsUC(sl()))
     ..registerLazySingleton(() => GetCategoryUC(sl()))
     ..registerLazySingleton(() => CreateCategoryUC(sl()))
+    ..registerLazySingleton(() => DeleteCategoryUC(sl()))
     ..registerLazySingleton(() => UpdateCategoryUC(sl()));
 }
 
@@ -168,7 +169,7 @@ void _diPresentations() {
     ..registerFactory(() => SupplierCubit())
     ..registerFactory(() => CreateChecklistCubit())
     ..registerFactory(() => CategoriesCubit(sl()))
-    ..registerFactory(() => CreateCategoryCubit(sl(),sl()))
+    ..registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => TableCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => MenuCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => EventCubit(sl(), sl(), sl()))

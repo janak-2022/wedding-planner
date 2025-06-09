@@ -31,9 +31,21 @@ class CategoryRepositoryImpl implements CategoryRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<Category>> updateCategory(Category param)  async {
+  ResultFuture<GenericResponse<Category>> updateCategory(Category param) async {
     try {
-      final result = await _dataSource.createCategory(param);
+      final result = await _dataSource.updateCategory(param);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<GenericResponse<Category>> deleteCategory(String param) async {
+    try {
+      final result = await _dataSource.deleteCategory(param);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));
