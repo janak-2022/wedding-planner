@@ -89,7 +89,7 @@ class _GuestRelationshipContentWidget extends StatelessWidget {
                     value: item.isSelected,
                     size: 20,
                     onChanged: (value) {
-                      final t = item.toggleSelection(value);
+                      final t = item.toggleGuestSelection(value);
                       final items = [...this.items]..[index] = t;
                       cubit.relationship.value = items;
                     },

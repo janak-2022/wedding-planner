@@ -40,7 +40,20 @@ abstract class GuestGroup with _$GuestGroup {
     );
   }
 
-  GuestGroup toggleSelection(bool selected) {
+  GuestGroup toggleGuestSelection(bool selected) {
+    final updatedGuests = guests.map((guest) {
+      return guest.copyWith(
+        selected: selected,
+        companions: guest.companions
+            .map((companion) => companion.copyWith(selected: selected))
+            .toList(),
+      );
+    }).toList();
+
+    return copyWith(guests: updatedGuests);
+  }
+
+  GuestGroup toggleTableSelection(bool selected) {
     final updatedGuests = guests.map((guest) {
       return guest.copyWith(
         selected: selected,
@@ -81,10 +94,20 @@ abstract class GuestTable with _$GuestTable {
     @Default([]) List<Guest> guests,
     @Default(0) int tableAllocated,
     @Default(0) int tableCapacity,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool selected,
   }) = _GuestTable;
 
   factory GuestTable.fromJson(Map<String, dynamic> json) =>
       _$GuestTableFromJson(json);
+
+  GuestTable toggleSelection(bool selected) {
+    return copyWith(
+      selected: selected,
+      guests: guests.map((e) => e.copyWith(selected: selected)).toList(),
+    );
+  }
 }
 
 @freezed
@@ -98,8 +121,18 @@ abstract class GuestAccommodation with _$GuestAccommodation {
     @Default([]) List<Guest> guests,
     @Default(0) int accommodationAllocated,
     @Default(0) int accommodationCapacity,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool selected,
   }) = _GuestAccommodation;
 
   factory GuestAccommodation.fromJson(Map<String, dynamic> json) =>
       _$GuestAccommodationFromJson(json);
+
+  GuestAccommodation toggleSelection(bool selected) {
+    return copyWith(
+      selected: selected,
+      guests: guests.map((e) => e.copyWith(selected: selected)).toList(),
+    );
+  }
 }

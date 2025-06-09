@@ -234,7 +234,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     selection.value = false;
 
     final status = this.status.value.map((companion) {
-      return companion.toggleSelection(false);
+      return companion.toggleGuestSelection(false);
     }).toList();
 
     this.status.value = [...status];
