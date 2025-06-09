@@ -25,7 +25,7 @@ class TabGuestRelationshipWidget extends BaseTabContainerWidget {
                 valueListenable: cubit.relationship,
                 builder: (_, snapshot, _) {
                   return ListView(
-                    padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                    padding: EdgeInsets.fromLTRB(20, 20, 20, 90),
                     children: [
                       CountHeaderWidget(
                         title: context.strings.totalGuests,
@@ -39,26 +39,7 @@ class TabGuestRelationshipWidget extends BaseTabContainerWidget {
                         }),
                       ),
                       SizedBox(height: 16),
-                      ListView.separated(
-                        itemCount: snapshot.length,
-                        shrinkWrap: true,
-                        physics: NeverScrollableScrollPhysics(),
-                        separatorBuilder: (_, __) => SizedBox(height: 16),
-                        itemBuilder: (_, index) {
-                          return CollapsibleSectionWidget(
-                            title: snapshot[index].groupValue.isNotEmpty
-                                ? snapshot[index].groupValue
-                                : context.strings.others,
-                            count: snapshot[index].count,
-                            content: _RelationshipListWidget(
-                              items: snapshot[index].guests,
-                              onTap: (item) {
-                                cubit.onGuestDetails(context, id: item.id);
-                              },
-                            ),
-                          );
-                        },
-                      ),
+                      _GuestRelationshipContentWidget(items: snapshot),
                     ],
                   );
                 },
@@ -79,11 +60,66 @@ class TabGuestRelationshipWidget extends BaseTabContainerWidget {
   }
 }
 
+class _GuestRelationshipContentWidget extends StatelessWidget {
+  const _GuestRelationshipContentWidget({required this.items});
+
+  final List<GuestGroup> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
+    return ListView.separated(
+      itemCount: items.length,
+      shrinkWrap: true,
+      physics: NeverScrollableScrollPhysics(),
+      separatorBuilder: (_, __) => SizedBox(height: 16),
+      itemBuilder: (_, index) {
+        final item = items[index];
+
+        return CollapsibleSectionWidget(
+          title: item.groupValue.isNotEmpty
+              ? item.groupValue
+              : context.strings.others,
+          count: item.count,
+          selectionWidget: cubit.selection.value
+              ? Padding(
+                  padding: EdgeInsets.only(right: 10),
+                  child: CheckboxWidget(
+                    value: item.isSelected,
+                    size: 20,
+                    onChanged: (value) {
+                      final t = item.toggleSelection(value);
+                      final items = [...this.items]..[index] = t;
+                      cubit.relationship.value = items;
+                    },
+                  ),
+                )
+              : SizedBox.shrink(),
+          content: _RelationshipListWidget(
+            items: item.guests,
+            onTap: (value, i) {
+              if (cubit.selection.value) {
+                final guests = [...item.guests]..[i] = value;
+                final t = item.copyWith(guests: guests);
+                final items = [...this.items]..[index] = t;
+                cubit.relationship.value = items;
+              } else {
+                cubit.onGuestDetails(context, id: value.id);
+              }
+            },
+          ),
+        );
+      },
+    );
+  }
+}
+
 class _RelationshipListWidget extends StatelessWidget {
   const _RelationshipListWidget({required this.items, required this.onTap});
 
   final List<Guest> items;
-  final void Function(Guest item) onTap;
+  final void Function(Guest item, int index) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -99,8 +135,11 @@ class _RelationshipListWidget extends StatelessWidget {
         itemBuilder: (context, index) {
           return InkWell(
             splashColor: Colors.transparent,
-            onTap: () => onTap.call(items[index]),
-            child: _GuestInfoWidget(item: items[index]),
+            onTap: () => onTap.call(items[index], index),
+            child: _GuestInfoWidget(
+              item: items[index],
+              onTap: (item) => onTap.call(item, index),
+            ),
           );
         },
       ),
@@ -109,39 +148,55 @@ class _RelationshipListWidget extends StatelessWidget {
 }
 
 class _GuestInfoWidget extends StatelessWidget {
-  const _GuestInfoWidget({required this.item});
+  const _GuestInfoWidget({required this.item, required this.onTap});
 
   final Guest item;
+  final void Function(Guest item) onTap;
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
     return ContainerWidget(
       child: Row(
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                item.fullName,
-                style: context.textStyles.textStyle14.copyWith(
-                  fontWeight: FontWeight.w500,
-                  height: 1,
+          cubit.selection.value
+              ? Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: CheckboxWidget(
+                    value: item.isSelected,
+                    size: 20,
+                    onChanged: (value) {
+                      onTap.call(item.toggleSelection(value));
+                    },
+                  ),
+                )
+              : SizedBox(height: 20),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.fullName,
+                  style: context.textStyles.textStyle14.copyWith(
+                    fontWeight: FontWeight.w500,
+                    height: 1,
+                  ),
                 ),
-              ),
-              ...item.relationship != null
-                  ? [
-                      SizedBox(height: 8),
-                      Text(
-                        item.relationship?.name ?? '',
-                        style: context.textStyles.textStyle12.copyWith(
-                          height: 1,
+                ...item.relationship != null
+                    ? [
+                        SizedBox(height: 8),
+                        Text(
+                          item.relationship?.name ?? '',
+                          style: context.textStyles.textStyle12.copyWith(
+                            height: 1,
+                          ),
                         ),
-                      ),
-                    ]
-                  : [],
-            ],
+                      ]
+                    : [],
+              ],
+            ),
           ),
-          Spacer(),
           ColoredLabelWidget(text: item.status?.localizedValue(context) ?? ''),
         ],
       ),
