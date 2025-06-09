@@ -16,13 +16,42 @@ abstract class GuestGroup with _$GuestGroup {
     @Default([]) List<Guest> guests,
     @Default([]) List<GuestTable> tables,
     @Default([]) List<GuestAccommodation> accommodations,
-    @JsonKey(includeFromJson: false, includeToJson: false)
-    @Default(false)
-    bool selected,
   }) = _GuestGroup;
 
   factory GuestGroup.fromJson(Map<String, dynamic> json) =>
       _$GuestGroupFromJson(json);
+
+  bool get isSelected {
+    if (guests.isEmpty) {
+      return false;
+    }
+
+    return guests.every((guest) {
+      return guest.selected &&
+          guest.companions.every((companion) => companion.selected);
+    });
+  }
+
+  bool get hasAnySelected {
+    return guests.any(
+      (guest) =>
+          guest.selected ||
+          guest.companions.any((companion) => companion.selected),
+    );
+  }
+
+  GuestGroup toggleSelection(bool selected) {
+    final updatedGuests = guests.map((guest) {
+      return guest.copyWith(
+        selected: selected,
+        companions: guest.companions
+            .map((companion) => companion.copyWith(selected: selected))
+            .toList(),
+      );
+    }).toList();
+
+    return copyWith(guests: updatedGuests);
+  }
 }
 
 String _fromJson(dynamic value) {

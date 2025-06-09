@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class TabGuestTableWidget extends StatelessWidget {
+class TabGuestTableWidget extends BaseTabContainerWidget {
   const TabGuestTableWidget({super.key});
 
   String _getTitle(BuildContext context, String name) {
@@ -22,56 +22,64 @@ class TabGuestTableWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<GuestsCubit>();
 
-    return cubit.state.maybeWhen(
-      success: () {
-        return ValueListenableBuilder(
-          valueListenable: cubit.table,
-          builder: (_, snapshot, _) {
-            final counts = snapshot.reversed.toList();
-            return ListView(
-              padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-              children: [
-                CountHeaderWidget(
-                  title: context.strings.totalGuests,
-                  items: List.generate(counts.length, (index) {
-                    return CountData(
-                      count: counts[index].count,
-                      name: _getTitle(context, counts[index].groupName),
-                    );
-                  }),
-                ),
-                SizedBox(height: 16),
-                ListView.separated(
-                  itemCount: snapshot.length,
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  separatorBuilder: (_, _) => SizedBox(height: 10),
-                  itemBuilder: (_, index) {
-                    return CollapsibleSectionWidget(
-                      title: _getTitle(context, snapshot[index].groupName),
-                      count: snapshot[index].count,
-                      content: _TableListWidget(
-                        items: snapshot[index].tables,
-                        onTap: (item) {
-                          cubit.onGuestDetails(context, id: item.id);
-                        },
-                      ),
-                    );
-                  },
-                ),
-              ],
+    return BlocBuilder<GuestsCubit, GuestsState>(
+      buildWhen: (_, state) => state.maybeWhen(
+        loading: () => cubit.table.value.isEmpty,
+        orElse: () => true,
+      ),
+      builder: (context, state) {
+        return cubit.state.maybeWhen(
+          success: () {
+            return ValueListenableBuilder(
+              valueListenable: cubit.table,
+              builder: (_, snapshot, _) {
+                final counts = snapshot.reversed.toList();
+                return ListView(
+                  padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                  children: [
+                    CountHeaderWidget(
+                      title: context.strings.totalGuests,
+                      items: List.generate(counts.length, (index) {
+                        return CountData(
+                          count: counts[index].count,
+                          name: _getTitle(context, counts[index].groupName),
+                        );
+                      }),
+                    ),
+                    SizedBox(height: 16),
+                    ListView.separated(
+                      itemCount: snapshot.length,
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      separatorBuilder: (_, _) => SizedBox(height: 10),
+                      itemBuilder: (_, index) {
+                        return CollapsibleSectionWidget(
+                          title: _getTitle(context, snapshot[index].groupName),
+                          count: snapshot[index].count,
+                          content: _TableListWidget(
+                            items: snapshot[index].tables,
+                            onTap: (item) {
+                              cubit.onGuestDetails(context, id: item.id);
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                );
+              },
             );
           },
+          failed: (error) {
+            return NoDataFoundWidget(
+              image: AppIcons.icNoGuestData,
+              title: context.strings.noGuestTitle,
+              description: context.strings.noGuestDescription,
+            );
+          },
+          orElse: () => Center(child: LoadingWidget()),
         );
       },
-      failed: (error) {
-        return NoDataFoundWidget(
-          image: AppIcons.icNoGuestData,
-          title: context.strings.noGuestTitle,
-          description: context.strings.noGuestDescription,
-        );
-      },
-      orElse: () => Center(child: LoadingWidget()),
     );
   }
 }

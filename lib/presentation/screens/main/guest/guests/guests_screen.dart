@@ -66,11 +66,11 @@ class _GuestListScreenState extends State<GuestsScreen>
         onPressed: () => cubit.onCreateGuestTap(context),
         child: const Icon(Icons.add),
       ),
-      body: BlocBuilder<GuestsCubit, GuestsState>(
-        builder: (context, state) {
-          return Column(
-            children: [
-              Container(
+      body: Column(
+        children: [
+          BlocBuilder<GuestsCubit, GuestsState>(
+            builder: (context, state) {
+              return Container(
                 height: kToolbarHeight - 15,
                 decoration: BoxDecoration(color: AppColors.cTabBackground),
                 child: TabBar(
@@ -90,29 +90,29 @@ class _GuestListScreenState extends State<GuestsScreen>
                     }
                   },
                 ),
-              ),
-              _GuestFilterWidget(),
-              Expanded(
-                child: ValueListenableBuilder(
-                  valueListenable: cubit.selection,
-                  builder: (context, snapshot, _) {
-                    return TabBarView(
-                      controller: _tabController,
-                      physics: const NeverScrollableScrollPhysics(),
-                      children: [
-                        TabGuestStatusWidget(),
-                        TabGuestTableWidget(),
-                        TabGuestMenuWidget(),
-                        TabGuestRelationshipWidget(),
-                        TabGuestAccommodationWidget(),
-                      ],
-                    );
-                  },
-                ),
-              ),
-            ],
-          );
-        },
+              );
+            },
+          ),
+          _GuestFilterWidget(),
+          Expanded(
+            child: ValueListenableBuilder(
+              valueListenable: cubit.selection,
+              builder: (context, snapshot, _) {
+                return TabBarView(
+                  controller: _tabController,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [
+                    TabGuestStatusWidget(),
+                    TabGuestTableWidget(),
+                    TabGuestMenuWidget(),
+                    TabGuestRelationshipWidget(),
+                    TabGuestAccommodationWidget(),
+                  ],
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

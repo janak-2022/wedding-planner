@@ -2,66 +2,74 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class TabGuestRelationshipWidget extends StatelessWidget {
+class TabGuestRelationshipWidget extends BaseTabContainerWidget {
   const TabGuestRelationshipWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<GuestsCubit>();
 
-    return cubit.state.maybeWhen(
-      success: () {
-        return ValueListenableBuilder(
-          valueListenable: cubit.relationship,
-          builder: (_, snapshot, _) {
-            return ListView(
-              padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-              children: [
-                CountHeaderWidget(
-                  title: context.strings.totalGuests,
-                  items: List.generate(snapshot.length, (index) {
-                    return CountData(
-                      count: snapshot[index].count,
-                      name: snapshot[index].groupValue.isNotEmpty
-                          ? snapshot[index].groupValue
-                          : context.strings.others,
-                    );
-                  }),
-                ),
-                SizedBox(height: 16),
-                ListView.separated(
-                  itemCount: snapshot.length,
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  separatorBuilder: (_, __) => SizedBox(height: 16),
-                  itemBuilder: (_, index) {
-                    return CollapsibleSectionWidget(
-                      title: snapshot[index].groupValue.isNotEmpty
-                          ? snapshot[index].groupValue
-                          : context.strings.others,
-                      count: snapshot[index].count,
-                      content: _RelationshipListWidget(
-                        items: snapshot[index].guests,
-                        onTap: (item) {
-                          cubit.onGuestDetails(context, id: item.id);
-                        },
-                      ),
-                    );
-                  },
-                ),
-              ],
+    return BlocBuilder<GuestsCubit, GuestsState>(
+      buildWhen: (_, state) => state.maybeWhen(
+        loading: () => cubit.relationship.value.isEmpty,
+        orElse: () => true,
+      ),
+      builder: (context, state) {
+        return cubit.state.maybeWhen(
+          success: () {
+            return ValueListenableBuilder(
+              valueListenable: cubit.relationship,
+              builder: (_, snapshot, _) {
+                return ListView(
+                  padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                  children: [
+                    CountHeaderWidget(
+                      title: context.strings.totalGuests,
+                      items: List.generate(snapshot.length, (index) {
+                        return CountData(
+                          count: snapshot[index].count,
+                          name: snapshot[index].groupValue.isNotEmpty
+                              ? snapshot[index].groupValue
+                              : context.strings.others,
+                        );
+                      }),
+                    ),
+                    SizedBox(height: 16),
+                    ListView.separated(
+                      itemCount: snapshot.length,
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      separatorBuilder: (_, __) => SizedBox(height: 16),
+                      itemBuilder: (_, index) {
+                        return CollapsibleSectionWidget(
+                          title: snapshot[index].groupValue.isNotEmpty
+                              ? snapshot[index].groupValue
+                              : context.strings.others,
+                          count: snapshot[index].count,
+                          content: _RelationshipListWidget(
+                            items: snapshot[index].guests,
+                            onTap: (item) {
+                              cubit.onGuestDetails(context, id: item.id);
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                );
+              },
             );
           },
+          failed: (error) {
+            return NoDataFoundWidget(
+              image: AppIcons.icNoGuestData,
+              title: context.strings.noGuestTitle,
+              description: context.strings.noGuestDescription,
+            );
+          },
+          orElse: () => Center(child: LoadingWidget()),
         );
       },
-      failed: (error) {
-        return NoDataFoundWidget(
-          image: AppIcons.icNoGuestData,
-          title: context.strings.noGuestTitle,
-          description: context.strings.noGuestDescription,
-        );
-      },
-      orElse: () => Center(child: LoadingWidget()),
     );
   }
 }
