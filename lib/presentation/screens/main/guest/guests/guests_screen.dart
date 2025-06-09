@@ -102,7 +102,7 @@ class _GuestListScreenState extends State<GuestsScreen>
                         return Center(child: Tab(text: tabs[index]));
                       }),
                       onTap: (index) {
-                        if (state.isLoading) {
+                        if (state.isLoading || state.isRefreshing) {
                           _tabController?.index = _tabController?.previousIndex ?? 0;
                         } else {
                           cubit.currentPage.value = index;

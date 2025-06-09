@@ -73,7 +73,12 @@ class GuestsCubit extends Cubit<GuestsState> {
     ];
 
     if (filters[currentPage.value].isNotEmpty && !refresh) return;
-    emit(const GuestsState.loading());
+
+    if (refresh) {
+      emit(const GuestsState.refresh());
+    } else {
+      emit(const GuestsState.loading());
+    }
 
     final params = PaginationParams(
       groupBy: getGroupName(currentPage.value),

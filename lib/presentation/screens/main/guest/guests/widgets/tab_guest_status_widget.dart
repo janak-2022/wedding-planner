@@ -17,6 +17,7 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
       child: BlocBuilder<GuestsCubit, GuestsState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.status.value.isEmpty,
+          refresh: () => false,
           orElse: () => true,
         ),
         builder: (context, state) {

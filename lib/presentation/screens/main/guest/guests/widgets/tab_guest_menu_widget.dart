@@ -9,67 +9,72 @@ class TabGuestMenuWidget extends BaseTabContainerWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<GuestsCubit>();
 
-    return BlocBuilder<GuestsCubit, GuestsState>(
-      buildWhen: (_, state) => state.maybeWhen(
-        loading: () => cubit.menu.value.isEmpty,
-        orElse: () => true,
+    return RefreshIndicator(
+      key: cubit.refreshKey,
+      onRefresh: () => cubit.getGuests(refresh: true),
+      child: BlocBuilder<GuestsCubit, GuestsState>(
+        buildWhen: (_, state) => state.maybeWhen(
+          loading: () => cubit.menu.value.isEmpty,
+          refresh: () => false,
+          orElse: () => true,
+        ),
+        builder: (context, state) {
+          return cubit.state.maybeWhen(
+            success: () {
+              return ValueListenableBuilder(
+                valueListenable: cubit.menu,
+                builder: (_, snapshot, child) {
+                  return ListView(
+                    padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                    children: [
+                      CountHeaderWidget(
+                        title: context.strings.totalGuests,
+                        items: List.generate(snapshot.length, (index) {
+                          return CountData(
+                            count: snapshot[index].count,
+                            name: snapshot[index].groupValue.isNotEmpty
+                                ? snapshot[index].groupValue
+                                : context.strings.others,
+                          );
+                        }),
+                      ),
+                      SizedBox(height: 16),
+                      ListView.separated(
+                        itemCount: snapshot.length,
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        separatorBuilder: (_, __) => SizedBox(height: 16),
+                        itemBuilder: (_, index) {
+                          return CollapsibleSectionWidget(
+                            title: snapshot[index].groupValue.isNotEmpty
+                                ? snapshot[index].groupValue
+                                : context.strings.others,
+                            count: snapshot[index].count,
+                            content: _MenuListWidget(
+                              items: snapshot[index].guests,
+                              onTap: (item) {
+                                cubit.onGuestDetails(context, id: item.id);
+                              },
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  );
+                },
+              );
+            },
+            failed: (error) {
+              return NoDataFoundWidget(
+                image: AppIcons.icNoGuestData,
+                title: context.strings.noGuestTitle,
+                description: context.strings.noGuestDescription,
+              );
+            },
+            orElse: () => Center(child: LoadingWidget()),
+          );
+        },
       ),
-      builder: (context, state) {
-        return cubit.state.maybeWhen(
-          success: () {
-            return ValueListenableBuilder(
-              valueListenable: cubit.menu,
-              builder: (_, snapshot, child) {
-                return ListView(
-                  padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                  children: [
-                    CountHeaderWidget(
-                      title: context.strings.totalGuests,
-                      items: List.generate(snapshot.length, (index) {
-                        return CountData(
-                          count: snapshot[index].count,
-                          name: snapshot[index].groupValue.isNotEmpty
-                              ? snapshot[index].groupValue
-                              : context.strings.others,
-                        );
-                      }),
-                    ),
-                    SizedBox(height: 16),
-                    ListView.separated(
-                      itemCount: snapshot.length,
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      separatorBuilder: (_, __) => SizedBox(height: 16),
-                      itemBuilder: (_, index) {
-                        return CollapsibleSectionWidget(
-                          title: snapshot[index].groupValue.isNotEmpty
-                              ? snapshot[index].groupValue
-                              : context.strings.others,
-                          count: snapshot[index].count,
-                          content: _MenuListWidget(
-                            items: snapshot[index].guests,
-                            onTap: (item) {
-                              cubit.onGuestDetails(context, id: item.id);
-                            },
-                          ),
-                        );
-                      },
-                    ),
-                  ],
-                );
-              },
-            );
-          },
-          failed: (error) {
-            return NoDataFoundWidget(
-              image: AppIcons.icNoGuestData,
-              title: context.strings.noGuestTitle,
-              description: context.strings.noGuestDescription,
-            );
-          },
-          orElse: () => Center(child: LoadingWidget()),
-        );
-      },
     );
   }
 }
