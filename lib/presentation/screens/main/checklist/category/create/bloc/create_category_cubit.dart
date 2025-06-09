@@ -43,7 +43,7 @@ class CreateCategoryCubit extends Cubit<CreateCategoryState> {
 
       emit(const CreateCategoryState.loading());
 
-      final param = Category(name: name.text, icon: icon.value?.name ?? '');
+      final param = Category(name: name.text.trim(), icon: icon.value?.name ?? '');
 
       (await _createCategoryUC(param)).fold(
         (error) => emit(CreateCategoryState.failed()),
@@ -66,7 +66,7 @@ class CreateCategoryCubit extends Cubit<CreateCategoryState> {
 
       final param = Category(
         id: item.value?.id,
-        name: name.text,
+        name: name.text.trim(),
         icon: icon.value?.name ?? '',
       );
 
@@ -92,8 +92,7 @@ class CreateCategoryCubit extends Cubit<CreateCategoryState> {
         (error) => LoadingDialog(context).hide(),
         (response) {
           LoadingDialog(context).hide();
-
-          //context.pop(response.data);
+          context.pop(item.value?.copyWith(isDeleted: true));
         },
       );
     }

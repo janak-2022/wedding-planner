@@ -60,12 +60,7 @@ class CategoryDataSourceImpl implements CategoryDataSource {
         return _retrofitService.updateCategory(params.id ?? '', params);
       });
 
-      final data = response.data?.copyWith(
-        name: params.name,
-        icon: params.icon,
-      );
-
-      return response.copyWith(data: data);
+      return response.copyWith(data: params);
     } on ApiException {
       rethrow;
     } on NetworkException {

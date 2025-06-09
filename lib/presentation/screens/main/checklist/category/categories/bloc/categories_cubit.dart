@@ -28,7 +28,9 @@ class CategoriesCubit extends Cubit<CategoriesState> {
   }
 
   Future<void> onCreateCategory(BuildContext context, {Category? item}) async {
-    final result = await CreateCategoryRoute($extra: item).push<Category>(context);
+    final result = await CreateCategoryRoute(
+      $extra: item,
+    ).push<Category>(context);
 
     if (result != null) {
       final items = state.maybeWhen(
@@ -36,7 +38,26 @@ class CategoriesCubit extends Cubit<CategoriesState> {
         orElse: () => <Category>[],
       );
 
-      emit(CategoriesState.success([...items]..add(result)));
+      if (items.any((e) => e.id == result.id)) {
+        if (result.isDeleted) {
+          emit(
+            CategoriesState.success(
+              [...items]..removeWhere((e) => e.id == result.id),
+            ),
+          );
+        } else {
+          logger.fine(result);
+          final index = items.indexWhere((e) => e.id == result.id);
+          final categories = [...items][index] = result;
+          emit(
+            CategoriesState.success(
+              [...items]..replaceRange(index, index + 1, [categories]),
+            ),
+          );
+        }
+      } else {
+        emit(CategoriesState.success([...items]..add(result)));
+      }
     }
   }
 }
