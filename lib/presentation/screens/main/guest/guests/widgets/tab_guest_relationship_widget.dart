@@ -92,6 +92,7 @@ class _GuestRelationshipContentWidget extends StatelessWidget {
                       final t = item.toggleGuestSelection(value);
                       final items = [...this.items]..[index] = t;
                       cubit.relationship.value = items;
+                      cubit.onUpdateCounter();
                     },
                   ),
                 )
@@ -104,6 +105,7 @@ class _GuestRelationshipContentWidget extends StatelessWidget {
                 final t = item.copyWith(guests: guests);
                 final items = [...this.items]..[index] = t;
                 cubit.relationship.value = items;
+                cubit.onUpdateCounter();
               } else {
                 cubit.onGuestDetails(context, id: value.id);
               }

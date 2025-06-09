@@ -114,6 +114,7 @@ class _GuestAccommodationContentWidget extends StatelessWidget {
                       final t = item.toggleAccommodationSelection(value);
                       final items = [...this.items]..[index] = t;
                       cubit.accommodation.value = items;
+                      cubit.onUpdateCounter();
                     },
                   ),
                 )
@@ -125,6 +126,7 @@ class _GuestAccommodationContentWidget extends StatelessWidget {
               final t = item.copyWith(accommodations: accommodation);
               final items = [...this.items]..[index] = t;
               cubit.accommodation.value = items;
+              cubit.onUpdateCounter();
             },
             onGuestTap: (value, index) {
               cubit.onGuestDetails(context, id: value.id);

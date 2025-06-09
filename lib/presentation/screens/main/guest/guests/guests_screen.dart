@@ -70,24 +70,34 @@ class _GuestListScreenState extends State<GuestsScreen>
     return ValueListenableBuilder(
       valueListenable: cubit.selection,
       builder: (context, snapshot, _) {
-        return ScaffoldWidget(
-          appBar: AppBarWidget(
-            title: context.strings.guestList,
-            onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
-            onClose: !snapshot
-                ? null
-                : () {
-                    MoveDeleteAlertManager.instance.close();
-                    cubit.onClearSelection();
-                  },
-          ),
-          floatingActionButton: snapshot
-              ? null
-              : FloatingActionButton(
-                  onPressed: () => cubit.onCreateGuestTap(context),
-                  child: const Icon(Icons.add),
-                ),
-          body: Column(
+        return ValueListenableBuilder(
+          valueListenable: cubit.count,
+          builder: (context, count, child) {
+            return ScaffoldWidget(
+              appBar: AppBarWidget(
+                title: snapshot
+                    ? '${context.strings.selected} ($count)'
+                    : context.strings.guestList,
+                onFilter: snapshot
+                    ? null
+                    : (type) => _onMenuChanged(context, type),
+                onClose: !snapshot
+                    ? null
+                    : () {
+                        MoveDeleteAlertManager.instance.close();
+                        cubit.onClearSelection();
+                      },
+              ),
+              floatingActionButton: snapshot
+                  ? null
+                  : FloatingActionButton(
+                      onPressed: () => cubit.onCreateGuestTap(context),
+                      child: const Icon(Icons.add),
+                    ),
+              body: child ?? SizedBox.shrink(),
+            );
+          },
+          child: Column(
             children: [
               BlocBuilder<GuestsCubit, GuestsState>(
                 builder: (context, state) {
@@ -103,11 +113,13 @@ class _GuestListScreenState extends State<GuestsScreen>
                       }),
                       onTap: (index) {
                         if (state.isLoading || state.isRefreshing) {
-                          _tabController?.index = _tabController?.previousIndex ?? 0;
+                          _tabController?.index =
+                              _tabController?.previousIndex ?? 0;
                         } else {
                           cubit.currentPage.value = index;
                           cubit.getGuests();
                         }
+                        cubit.onUpdateCounter();
                       },
                     ),
                   );

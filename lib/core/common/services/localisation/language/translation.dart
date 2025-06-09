@@ -558,4 +558,8 @@ abstract interface class Translation {
   String get erSelectStatusInvalid;
 
   String get erMoveGuestSelect;
+
+  String get erDeleteGuestSelect;
+
+  String get selected;
 }

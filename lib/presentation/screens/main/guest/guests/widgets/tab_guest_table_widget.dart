@@ -113,6 +113,7 @@ class _GuestTableContentWidget extends StatelessWidget {
                       final t = item.toggleTableSelection(value);
                       final items = [...this.items]..[index] = t;
                       cubit.table.value = items;
+                      cubit.onUpdateCounter();
                     },
                   ),
                 )
@@ -124,6 +125,7 @@ class _GuestTableContentWidget extends StatelessWidget {
               final t = item.copyWith(tables: tables);
               final items = [...this.items]..[index] = t;
               cubit.table.value = items;
+              cubit.onUpdateCounter();
             },
             onGuestTap: (value, index) {
               cubit.onGuestDetails(context, id: value.id);

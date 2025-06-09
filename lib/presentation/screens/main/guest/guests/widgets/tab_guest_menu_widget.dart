@@ -93,6 +93,7 @@ class _GuestMenuContentWidget extends StatelessWidget {
                       final t = item.toggleGuestSelection(value);
                       final items = [...this.items]..[index] = t;
                       cubit.menu.value = items;
+                      cubit.onUpdateCounter();
                     },
                   ),
                 )
@@ -105,6 +106,7 @@ class _GuestMenuContentWidget extends StatelessWidget {
                 final t = item.copyWith(guests: guests);
                 final items = [...this.items]..[index] = t;
                 cubit.menu.value = items;
+                cubit.onUpdateCounter();
               } else {
                 cubit.onGuestDetails(context, id: value.id);
               }

@@ -31,6 +31,12 @@ class GuestsCubit extends Cubit<GuestsState> {
   final accommodation = ValueNotifier<List<GuestGroup>>([]);
   final currentPage = ValueNotifier(0);
 
+  final count = ValueNotifier(0);
+
+  void onUpdateCounter() {
+    count.value = getGuestIds().length;
+  }
+
   void onRefresh() {
     statusRefreshKey.currentState?.show();
     tableRefreshKey.currentState?.show();
@@ -240,7 +246,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     this.status.value = [...status];
   }
 
-  List<String> _getGuestIds() {
+  List<String> getGuestIds() {
     if (currentPage.value == 0) {
       return status.value.expand((e) => e.getGuestSelectedIds()).toList();
     } else if (currentPage.value == 1) {
@@ -258,7 +264,7 @@ class GuestsCubit extends Cubit<GuestsState> {
   }
 
   Future<void> onMoveGuests(BuildContext context) async {
-    final ids = _getGuestIds();
+    final ids = getGuestIds();
 
     logger.fine(ids);
 
@@ -291,5 +297,14 @@ class GuestsCubit extends Cubit<GuestsState> {
     }
   }
 
-  Future<void> onDeleteGuests(BuildContext context) async {}
+  Future<void> onDeleteGuests(BuildContext context) async {
+    final ids = getGuestIds();
+
+    logger.fine(ids);
+
+    if (ids.isEmpty) {
+      context.strings.erDeleteGuestSelect.showToast();
+      return;
+    }
+  }
 }

@@ -868,4 +868,10 @@ class German implements Translation {
 
   @override
   String get erMoveGuestSelect => 'Please select guest to move.';
+
+  @override
+  String get erDeleteGuestSelect => 'Please select guest to delete.';
+
+  @override
+  String get selected => 'Selected';
 }
