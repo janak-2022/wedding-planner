@@ -80,6 +80,7 @@ class Routes {
               unawaited(context.read<RelationshipCubit>().init());
               unawaited(context.read<AccommodationCubit>().init());
               unawaited(context.read<TagCubit>().init());
+              unawaited(context.read<TaskCubit>().init());
               return const HomeRoute().location;
             }
 

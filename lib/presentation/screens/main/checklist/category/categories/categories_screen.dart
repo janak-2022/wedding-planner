@@ -48,7 +48,10 @@ class _CategoriesListWidget extends StatelessWidget {
             success: (items) => ListView.separated(
               itemCount: items.length,
               itemBuilder: (context, index) {
-                return _CategoryItemWidget(category: items[index]);
+                return InkWell(
+                  onTap: () => context.pop(items[index]),
+                  child: _CategoryItemWidget(category: items[index]),
+                );
               },
               separatorBuilder: (context, index) {
                 return SizedBox(height: 10);
@@ -67,6 +70,7 @@ class _CategoryItemWidget extends StatelessWidget {
   const _CategoryItemWidget({required this.category});
 
   final Category category;
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<CategoriesCubit>();

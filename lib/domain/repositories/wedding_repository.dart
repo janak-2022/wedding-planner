@@ -4,4 +4,6 @@ abstract interface class WeddingRepository {
   const WeddingRepository();
 
   ResultFuture<BaseResponse> createWedding(WeddingParams params);
+
+  ResultFuture<List<WeddingUsers>> getWeddingUsers();
 }

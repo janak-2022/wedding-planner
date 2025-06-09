@@ -148,8 +148,9 @@ void _diUseCases() {
     ..registerLazySingleton(() => MoveGuestsUC(sl()))
     ..registerLazySingleton(() => GetCategoryUC(sl()))
     ..registerLazySingleton(() => CreateCategoryUC(sl()))
-    ..registerLazySingleton(() => DeleteCategoryUC(sl()))
-    ..registerLazySingleton(() => UpdateCategoryUC(sl()));
+    ..registerLazySingleton(() => DeleteCategoryUC(sl()))..registerLazySingleton(() =>
+      UpdateCategoryUC(sl()))..registerLazySingleton(() =>
+      WeddingUsersUC(sl()));
 }
 
 void _diPresentations() {
@@ -176,8 +177,9 @@ void _diPresentations() {
     ..registerLazySingleton(() => EventCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => RelationshipCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => AccommodationCubit(sl(), sl(), sl()))
-    ..registerLazySingleton(() => TagCubit(sl(), sl(), sl()))
-    ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
+    ..registerLazySingleton(() => TagCubit(sl(), sl(), sl()))..registerLazySingleton(() =>
+      ProfileCubit(sl(), sl(), sl()))..registerLazySingleton(() =>
+      TaskCubit(sl()));
 
   sl
     ..registerLazySingleton(SplashScreen.new)

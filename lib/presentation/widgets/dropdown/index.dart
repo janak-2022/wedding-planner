@@ -5,3 +5,4 @@ export 'menu/index.dart';
 export 'relationship/index.dart';
 export 'table/index.dart';
 export 'tag/index.dart';
+export 'task/index.dart';

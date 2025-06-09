@@ -6,6 +6,8 @@ abstract interface class WeddingDataSource {
   const WeddingDataSource();
 
   Future<BaseResponse> createWedding(WeddingParams params);
+
+  Future<List<WeddingUsers>> getWeddingUsers();
 }
 
 class WeddingDataSourceImpl implements WeddingDataSource {
@@ -28,6 +30,21 @@ class WeddingDataSourceImpl implements WeddingDataSource {
       }
 
       return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<WeddingUsers>> getWeddingUsers() async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.getWeddingUsers();
+      });
+
+      return response.data ?? [];
     } on ApiException {
       rethrow;
     } on NetworkException {

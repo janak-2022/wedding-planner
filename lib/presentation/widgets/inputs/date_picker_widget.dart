@@ -30,10 +30,7 @@ class DatePickerWidget extends StatelessWidget {
       keyboardType: TextInputType.text,
       textInputAction: TextInputAction.done,
       enabled: enabled,
-      suffixIcon: Padding(
-        padding: EdgeInsets.all(16),
-        child: SvgPicture.asset(AppIcons.icCalendar),
-      ),
+      prefixIcon: SvgPicture.asset(AppIcons.icCalendar),
       autoValidateMode: AutovalidateMode.onUserInteraction,
       validator: validator,
       onTap: () => _showDatePickerDialog(context),

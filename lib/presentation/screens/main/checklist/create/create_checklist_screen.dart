@@ -34,7 +34,7 @@ class CreateChecklistScreen extends StatelessWidget {
               SizedBox(height: 10),
               _CheckListPriorityWidget(priority: cubit.priority),
               SizedBox(height: 10),
-              _ChecklistAssignTaskWidget(),
+              _ChecklistAssignTaskWidget(assignTask: cubit.assignTask),
               SizedBox(height: 10),
               _CheckListNotesWidget(),
               SizedBox(height: 10),
@@ -87,9 +87,7 @@ class _CheckListCategoryWidget extends StatelessWidget {
       prefixIcon: SvgPicture.asset(AppIcons.icCategory),
       suffixIcon: Icon(Icons.chevron_right),
       textInputAction: TextInputAction.next,
-      onTap: () {
-        CategoriesRoute().push<bool>(context);
-      },
+      onTap: () => cubit.navigateToCategoryScreen(context),
     );
   }
 }
@@ -137,11 +135,15 @@ class _CheckListDueDateWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CreateChecklistCubit>();
 
-    return InputTextWidget(
-      controller: cubit.dueDate,
-      hintText: context.strings.dueDate,
-      prefixIcon: SvgPicture.asset(AppIcons.icCalendar),
-      textInputAction: TextInputAction.next,
+    return ValueListenableBuilder(
+      valueListenable: cubit.dueDate,
+      builder: (context, snapshot, _) {
+        return DatePickerWidget(
+            hintText: context.strings.dueDate,
+            selected: snapshot,
+            onDateChange: (value) => cubit.dueDate.value = value
+        );
+      },
     );
   }
 }
@@ -183,18 +185,13 @@ class _CheckListPriorityWidget extends StatelessWidget {
 }
 
 class _ChecklistAssignTaskWidget extends StatelessWidget {
-  const _ChecklistAssignTaskWidget();
+  _ChecklistAssignTaskWidget({required this.assignTask});
+
+  final ValueNotifier<DropDown?> assignTask;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CreateChecklistCubit>();
-
-    return InputTextWidget(
-      controller: cubit.assignTask,
-      hintText: context.strings.assignTask,
-      prefixIcon: SvgPicture.asset(AppIcons.icAssignTask),
-      textInputAction: TextInputAction.next,
-    );
+    return AssignTaskWidget(task: assignTask);
   }
 }
 

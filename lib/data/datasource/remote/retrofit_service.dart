@@ -204,4 +204,7 @@ abstract class RetrofitService {
   Future<HttpResponse<GenericResponse<Category>>> deleteCategory(
     @Path(pkId) String id,
   );
+
+  @GET(epWeddingUsers)
+  Future<HttpResponse<GenericResponse<List<WeddingUsers>>>> getWeddingUsers();
 }
