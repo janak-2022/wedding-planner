@@ -4,95 +4,116 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class TabGuestStatusWidget extends StatelessWidget {
+class TabGuestStatusWidget extends BaseTabContainerWidget {
   const TabGuestStatusWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<GuestsCubit>();
 
-    return cubit.state.maybeWhen(
-      success: () {
-        return ValueListenableBuilder(
-          valueListenable: cubit.status,
-          builder: (_, snapshot, child) {
-            final counts = snapshot.reversed.toList();
+    return BlocBuilder<GuestsCubit, GuestsState>(
+      buildWhen: (_, state) => state.maybeWhen(
+        loading: () => cubit.status.value.isEmpty,
+        orElse: () => true,
+      ),
+      builder: (context, state) {
+        return cubit.state.maybeWhen(
+          success: () {
             return ValueListenableBuilder(
-              valueListenable: cubit.filter,
-              builder: (context, filter, _) {
-                final items = snapshot.where((e) {
-                  if (filter.status == null) return true;
-                  return e.groupName == filter.status!.toJson();
-                }).toList();
+              valueListenable: cubit.status,
+              builder: (_, snapshot, child) {
+                final counts = snapshot.reversed.toList();
+                return ValueListenableBuilder(
+                  valueListenable: cubit.filter,
+                  builder: (context, filter, _) {
+                    final items = snapshot.where((e) {
+                      if (filter.status == null) return true;
+                      return e.groupName == filter.status!.toJson();
+                    }).toList();
 
-                return ListView(
-                  padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                  children: [
-                    CountHeaderWidget(
-                      title: context.strings.totalGuests,
-                      items: List.generate(counts.length, (index) {
-                        final status = Status.fromString(
-                          counts[index].groupName,
-                        );
+                    return ListView(
+                      padding: EdgeInsets.symmetric(
+                        vertical: 20,
+                        horizontal: 20,
+                      ),
+                      children: [
+                        CountHeaderWidget(
+                          title: context.strings.totalGuests,
+                          items: List.generate(counts.length, (index) {
+                            final status = Status.fromString(
+                              counts[index].groupName,
+                            );
 
-                        return CountData(
-                          count: counts[index].count,
-                          name: status?.localizedValue(context) ?? '',
-                        );
-                      }),
-                    ),
-                    SizedBox(height: 16),
-                    ListView.separated(
-                      itemCount: items.length,
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      separatorBuilder: (_, __) => SizedBox(height: 10),
-                      itemBuilder: (_, index) {
-                        final item = items[index];
+                            return CountData(
+                              count: counts[index].count,
+                              name: status?.localizedValue(context) ?? '',
+                            );
+                          }),
+                        ),
+                        SizedBox(height: 16),
+                        ListView.separated(
+                          itemCount: items.length,
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          separatorBuilder: (_, __) => SizedBox(height: 10),
+                          itemBuilder: (_, index) {
+                            final item = items[index];
 
-                        final status = Status.fromString(item.groupName);
+                            final status = Status.fromString(item.groupName);
 
-                        return CollapsibleSectionWidget(
-                          title: status?.localizedValue(context) ?? '',
-                          count: item.count,
-                          selectionWidget: cubit.selection.value
-                              ? Padding(
-                                  padding: EdgeInsets.only(right: 10),
-                                  child: CheckboxWidget(
-                                    value: item.selected,
-                                    size: 20,
-                                    onChanged: (value) {
-                                      final t = item.copyWith(selected: value);
-                                      final items = [...snapshot]..[index] = t;
-                                      cubit.status.value = items;
-                                    },
-                                  ),
-                                )
-                              : SizedBox.shrink(),
-                          content: _GuestListWidget(
-                            items: item.guests,
-                            onTap: (item) {
-                              cubit.onGuestDetails(context, id: item.id);
-                            },
-                          ),
-                        );
-                      },
-                    ),
-                  ],
+                            return CollapsibleSectionWidget(
+                              key: ValueKey(item.groupName),
+                              title: status?.localizedValue(context) ?? '',
+                              count: item.count,
+                              selectionWidget: cubit.selection.value
+                                  ? Padding(
+                                      padding: EdgeInsets.only(right: 10),
+                                      child: CheckboxWidget(
+                                        value: item.isSelected,
+                                        size: 20,
+                                        onChanged: (value) {
+                                          final t = item.toggleSelection(value);
+                                          final items = [...snapshot]
+                                            ..[index] = t;
+                                          cubit.status.value = items;
+                                        },
+                                      ),
+                                    )
+                                  : SizedBox.shrink(),
+                              content: _GuestListWidget(
+                                items: item.guests,
+                                onTap: (value, i) {
+                                  if (cubit.selection.value) {
+                                    final guests = [...item.guests]
+                                      ..[i] = value;
+                                    final t = item.copyWith(guests: guests);
+                                    final items = [...snapshot]..[index] = t;
+                                    cubit.status.value = items;
+                                  } else {
+                                    cubit.onGuestDetails(context, id: value.id);
+                                  }
+                                },
+                              ),
+                            );
+                          },
+                        ),
+                      ],
+                    );
+                  },
                 );
               },
             );
           },
+          failed: (error) {
+            return NoDataFoundWidget(
+              image: AppIcons.icNoGuestData,
+              title: context.strings.noGuestTitle,
+              description: context.strings.noGuestDescription,
+            );
+          },
+          orElse: () => Center(child: LoadingWidget()),
         );
       },
-      failed: (error) {
-        return NoDataFoundWidget(
-          image: AppIcons.icNoGuestData,
-          title: context.strings.noGuestTitle,
-          description: context.strings.noGuestDescription,
-        );
-      },
-      orElse: () => Center(child: LoadingWidget()),
     );
   }
 }
@@ -101,7 +122,7 @@ class _GuestListWidget extends StatelessWidget {
   const _GuestListWidget({required this.items, required this.onTap});
 
   final List<Guest> items;
-  final void Function(Guest item) onTap;
+  final void Function(Guest item, int index) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -120,15 +141,21 @@ class _GuestListWidget extends StatelessWidget {
                   return _GuestInfoWidget(
                     item: items[index],
                     expanded: snapshot,
-                    onTap: () => onTap.call(items[index]),
+                    onTap: (item) => onTap.call(item, index),
                   );
                 },
-                content: _GuestMemberList(items: items[index].companions),
+                content: _GuestMemberList(
+                  items: items[index].companions,
+                  onTap: (value, i) {
+                    final t = [...items[index].companions]..[i] = value;
+                    onTap.call(items[index].copyWith(companions: t), index);
+                  },
+                ),
               )
             : _GuestInfoWidget(
                 item: items[index],
                 expanded: false,
-                onTap: () => onTap.call(items[index]),
+                onTap: (item) => onTap.call(item, index),
               );
       },
     );
@@ -144,18 +171,32 @@ class _GuestInfoWidget extends StatelessWidget {
 
   final Guest item;
   final bool expanded;
-  final void Function() onTap;
+  final void Function(Guest item) onTap;
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
     final companion = item.companionCount > 0 ? '+${item.companionCount}' : '';
 
     return ContainerWidget(
       child: Row(
         children: [
+          cubit.selection.value
+              ? Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: CheckboxWidget(
+                    value: item.isSelected,
+                    size: 20,
+                    onChanged: (value) {
+                      onTap.call(item.toggleSelection(value));
+                    },
+                  ),
+                )
+              : SizedBox.shrink(),
           Expanded(
             child: InkWell(
-              onTap: onTap,
+              onTap: () => onTap.call(item),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -219,12 +260,15 @@ class _ShortCompanionsWidget extends StatelessWidget {
 }
 
 class _GuestMemberList extends StatelessWidget {
-  const _GuestMemberList({required this.items});
+  const _GuestMemberList({required this.items, required this.onTap});
 
   final List<Companion> items;
+  final void Function(Companion value, int index) onTap;
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
     return items.isEmpty
         ? SizedBox.shrink()
         : BorderedContainerWidget(
@@ -240,8 +284,22 @@ class _GuestMemberList extends StatelessWidget {
                   background: AppColors.cTabBackground,
                   padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
+                      cubit.selection.value
+                          ? Padding(
+                              padding: const EdgeInsets.only(right: 10),
+                              child: CheckboxWidget(
+                                value: items[index].selected,
+                                size: 20,
+                                onChanged: (value) {
+                                  onTap.call(
+                                    items[index].copyWith(selected: value),
+                                    index,
+                                  );
+                                },
+                              ),
+                            )
+                          : SizedBox.shrink(),
                       Text(
                         items[index].fullName,
                         style: context.textStyles.textStyle14.copyWith(
@@ -249,6 +307,7 @@ class _GuestMemberList extends StatelessWidget {
                           height: 1,
                         ),
                       ),
+                      Spacer(),
                       TextButton(
                         child: Text(
                           items[index].ageGroup?.name.capitalize() ?? '',

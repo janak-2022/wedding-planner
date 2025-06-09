@@ -61,6 +61,18 @@ class GuestsCubit extends Cubit<GuestsState> {
   }
 
   Future<void> getGuests() async {
+    if (currentPage.value == 0 && status.value.isNotEmpty) {
+      return;
+    } else if (currentPage.value == 1 && table.value.isNotEmpty) {
+      return;
+    } else if (currentPage.value == 2 && menu.value.isNotEmpty) {
+      return;
+    } else if (currentPage.value == 3 && relationship.value.isNotEmpty) {
+      return;
+    } else if (currentPage.value == 4 && accommodation.value.isNotEmpty) {
+      return;
+    }
+
     emit(const GuestsState.loading());
 
     final params = PaginationParams(

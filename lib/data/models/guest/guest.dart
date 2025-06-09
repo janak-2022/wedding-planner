@@ -32,9 +32,23 @@ abstract class Guest with _$Guest {
     @Default([]) List<DynamicField> dynamicField,
     @Default([]) List<String> attachments,
     DateTime? createdAt,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool selected,
   }) = _Guest;
 
   factory Guest.fromJson(Map<String, dynamic> json) => _$GuestFromJson(json);
+
+  bool get isSelected => selected;
+
+  Guest toggleSelection(bool selected) {
+    return copyWith(
+      selected: selected,
+      companions: companions
+          .map((companion) => companion.copyWith(selected: selected))
+          .toList(),
+    );
+  }
 }
 
 @freezed
@@ -55,6 +69,9 @@ abstract class Companion with _$Companion {
     DropDown? event,
     @Default([]) List<DropDown> tag,
     @Default([]) List<DynamicField> dynamicField,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool selected,
   }) = _Companion;
 
   factory Companion.fromJson(Map<String, dynamic> json) =>
