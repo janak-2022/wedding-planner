@@ -42,12 +42,14 @@ abstract class GuestGroup with _$GuestGroup {
     });
   }
 
-  bool get hasAnyGuestSelected {
-    return guests.any(
-      (guest) =>
-          guest.selected ||
-          guest.companions.any((companion) => companion.selected),
-    );
+  bool get isAccommodationSelected {
+    if (accommodations.isEmpty) {
+      return false;
+    }
+
+    return accommodations.every((e) {
+      return e.selected && e.guests.every((guest) => guest.selected);
+    });
   }
 
   GuestGroup toggleGuestSelection(bool selected) {
@@ -64,6 +66,14 @@ abstract class GuestGroup with _$GuestGroup {
     }).toList();
 
     return copyWith(tables: updateTables);
+  }
+
+  GuestGroup toggleAccommodationSelection(bool selected) {
+    final updateAccommodation = accommodations.map((accommodation) {
+      return accommodation.toggleSelection(selected);
+    }).toList();
+
+    return copyWith(accommodations: updateAccommodation);
   }
 
   List<String> getGuestSelectedIds() {
@@ -157,6 +167,17 @@ abstract class GuestAccommodation with _$GuestAccommodation {
 
   factory GuestAccommodation.fromJson(Map<String, dynamic> json) =>
       _$GuestAccommodationFromJson(json);
+
+  bool get isGuestSelected {
+    if (guests.isEmpty) {
+      return false;
+    }
+
+    return guests.every((e) {
+      return e.selected &&
+          e.companions.every((companion) => companion.selected);
+    });
+  }
 
   GuestAccommodation toggleSelection(bool selected) {
     return copyWith(

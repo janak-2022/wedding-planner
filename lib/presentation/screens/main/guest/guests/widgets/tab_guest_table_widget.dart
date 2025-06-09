@@ -120,12 +120,10 @@ class _GuestTableContentWidget extends StatelessWidget {
           content: _TableListWidget(
             items: item.tables,
             onTap: (value, i) {
-              if (cubit.selection.value) {
-                final tables = [...item.tables]..[i] = value;
-                final t = item.copyWith(tables: tables);
-                final items = [...this.items]..[index] = t;
-                cubit.table.value = items;
-              }
+              final tables = [...item.tables]..[i] = value;
+              final t = item.copyWith(tables: tables);
+              final items = [...this.items]..[index] = t;
+              cubit.table.value = items;
             },
             onGuestTap: (value, index) {
               cubit.onGuestDetails(context, id: value.id);
