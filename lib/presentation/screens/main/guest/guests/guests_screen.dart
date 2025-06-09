@@ -190,7 +190,7 @@ class _GuestFiltersWidget extends StatelessWidget {
   void _onFilterUpdated(BuildContext context, GuestFilterData data) {
     final cubit = context.read<GuestsCubit>();
     cubit.filter.value = data;
-    cubit.refreshKey.currentState?.show();
+    cubit.onRefresh();
   }
 
   @override

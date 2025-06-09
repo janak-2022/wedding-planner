@@ -12,7 +12,7 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
     final cubit = context.read<GuestsCubit>();
 
     return RefreshIndicator(
-      key: cubit.refreshKey,
+      key: cubit.statusRefreshKey,
       onRefresh: () => cubit.getGuests(refresh: true),
       child: BlocBuilder<GuestsCubit, GuestsState>(
         buildWhen: (_, state) => state.maybeWhen(
@@ -35,11 +35,12 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
                         return e.groupName == filter.status!.toJson();
                       }).toList();
 
+                      if (items.isEmpty) {
+                        return SizedBox.shrink();
+                      }
+
                       return ListView(
-                        padding: EdgeInsets.symmetric(
-                          vertical: 20,
-                          horizontal: 20,
-                        ),
+                        padding: EdgeInsets.fromLTRB(20, 20, 20, 90),
                         children: [
                           CountHeaderWidget(
                             title: context.strings.totalGuests,
@@ -55,57 +56,7 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
                             }),
                           ),
                           SizedBox(height: 16),
-                          ListView.separated(
-                            itemCount: items.length,
-                            shrinkWrap: true,
-                            physics: NeverScrollableScrollPhysics(),
-                            separatorBuilder: (_, __) => SizedBox(height: 10),
-                            itemBuilder: (_, index) {
-                              final item = items[index];
-
-                              final status = Status.fromString(item.groupName);
-
-                              return CollapsibleSectionWidget(
-                                key: ValueKey(item.groupName),
-                                title: status?.localizedValue(context) ?? '',
-                                count: item.count,
-                                selectionWidget: cubit.selection.value
-                                    ? Padding(
-                                        padding: EdgeInsets.only(right: 10),
-                                        child: CheckboxWidget(
-                                          value: item.isSelected,
-                                          size: 20,
-                                          onChanged: (value) {
-                                            final t = item.toggleSelection(
-                                              value,
-                                            );
-                                            final items = [...snapshot]
-                                              ..[index] = t;
-                                            cubit.status.value = items;
-                                          },
-                                        ),
-                                      )
-                                    : SizedBox.shrink(),
-                                content: _GuestListWidget(
-                                  items: item.guests,
-                                  onTap: (value, i) {
-                                    if (cubit.selection.value) {
-                                      final guests = [...item.guests]
-                                        ..[i] = value;
-                                      final t = item.copyWith(guests: guests);
-                                      final items = [...snapshot]..[index] = t;
-                                      cubit.status.value = items;
-                                    } else {
-                                      cubit.onGuestDetails(
-                                        context,
-                                        id: value.id,
-                                      );
-                                    }
-                                  },
-                                ),
-                              );
-                            },
-                          ),
+                          _GuestStatusContentWidget(items: items),
                         ],
                       );
                     },
@@ -124,6 +75,62 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _GuestStatusContentWidget extends StatelessWidget {
+  const _GuestStatusContentWidget({required this.items});
+
+  final List<GuestGroup> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
+    return ListView.separated(
+      itemCount: items.length,
+      shrinkWrap: true,
+      physics: NeverScrollableScrollPhysics(),
+      separatorBuilder: (_, __) => SizedBox(height: 10),
+      itemBuilder: (_, index) {
+        final item = items[index];
+
+        final status = Status.fromString(item.groupName);
+
+        return CollapsibleSectionWidget(
+          key: ValueKey(item.groupName),
+          title: status?.localizedValue(context) ?? '',
+          count: item.count,
+          selectionWidget: cubit.selection.value
+              ? Padding(
+                  padding: EdgeInsets.only(right: 10),
+                  child: CheckboxWidget(
+                    value: item.isSelected,
+                    size: 20,
+                    onChanged: (value) {
+                      final t = item.toggleSelection(value);
+                      final items = [...this.items]..[index] = t;
+                      cubit.status.value = items;
+                    },
+                  ),
+                )
+              : SizedBox.shrink(),
+          content: _GuestListWidget(
+            items: item.guests,
+            onTap: (value, i) {
+              if (cubit.selection.value) {
+                final guests = [...item.guests]..[i] = value;
+                final t = item.copyWith(guests: guests);
+                final items = [...this.items]..[index] = t;
+                cubit.status.value = items;
+              } else {
+                cubit.onGuestDetails(context, id: value.id);
+              }
+            },
+          ),
+        );
+      },
     );
   }
 }

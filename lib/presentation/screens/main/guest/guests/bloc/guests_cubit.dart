@@ -17,7 +17,12 @@ class GuestsCubit extends Cubit<GuestsState> {
 
   final filter = ValueNotifier<GuestFilterData>(GuestFilterData());
   final selection = ValueNotifier(false);
-  final refreshKey = GlobalKey<RefreshIndicatorState>();
+
+  final statusRefreshKey = GlobalKey<RefreshIndicatorState>();
+  final tableRefreshKey = GlobalKey<RefreshIndicatorState>();
+  final menuRefreshKey = GlobalKey<RefreshIndicatorState>();
+  final relationRefreshKey = GlobalKey<RefreshIndicatorState>();
+  final accommodationRefreshKey = GlobalKey<RefreshIndicatorState>();
 
   final status = ValueNotifier<List<GuestGroup>>([]);
   final table = ValueNotifier<List<GuestGroup>>([]);
@@ -25,6 +30,14 @@ class GuestsCubit extends Cubit<GuestsState> {
   final relationship = ValueNotifier<List<GuestGroup>>([]);
   final accommodation = ValueNotifier<List<GuestGroup>>([]);
   final currentPage = ValueNotifier(0);
+
+  void onRefresh() {
+    statusRefreshKey.currentState?.show();
+    tableRefreshKey.currentState?.show();
+    menuRefreshKey.currentState?.show();
+    relationRefreshKey.currentState?.show();
+    accommodationRefreshKey.currentState?.show();
+  }
 
   Future<void> onCreateGuestTap(BuildContext context) async {
     final result = await showContactAlert(context);
@@ -54,7 +67,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     ).push<Guest>(context);
 
     if (result != null) {
-      refreshKey.currentState?.show();
+      onRefresh();
     }
   }
 
@@ -213,7 +226,7 @@ class GuestsCubit extends Cubit<GuestsState> {
 
     if (result != null) {
       filter.value = result;
-      refreshKey.currentState?.show();
+      onRefresh();
     }
   }
 
@@ -227,8 +240,19 @@ class GuestsCubit extends Cubit<GuestsState> {
     this.status.value = [...status];
   }
 
+  List<String> _getIds() {
+    if (currentPage.value == 0) {
+      return status.value.expand((e) => e.getSelectedIds()).toList();
+    } else if (currentPage.value == 2) {
+      return menu.value.expand((e) => e.getSelectedIds()).toList();
+    } else if (currentPage.value == 3) {
+      return relationship.value.expand((e) => e.getSelectedIds()).toList();
+    }
+    return [];
+  }
+
   Future<void> onMoveGuests(BuildContext context) async {
-    final ids = status.value.expand((e) => e.getSelectedIds()).toList();
+    final ids = _getIds();
 
     if (ids.isEmpty) {
       context.strings.erMoveGuestSelect.showToast();
@@ -253,7 +277,7 @@ class GuestsCubit extends Cubit<GuestsState> {
         (response) {
           LoadingDialog(context).hide();
           onClearSelection();
-          refreshKey.currentState?.show();
+          onRefresh();
         },
       );
     }
