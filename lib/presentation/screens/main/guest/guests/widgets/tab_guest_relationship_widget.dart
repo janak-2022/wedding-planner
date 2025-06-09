@@ -25,7 +25,12 @@ class TabGuestRelationshipWidget extends BaseTabContainerWidget {
                 valueListenable: cubit.relationship,
                 builder: (_, snapshot, _) {
                   return ListView(
-                    padding: EdgeInsets.fromLTRB(20, 20, 20, 90),
+                    padding: EdgeInsets.fromLTRB(
+                      20,
+                      20,
+                      20,
+                      cubit.selection.value ? 100 : 90,
+                    ),
                     children: [
                       CountHeaderWidget(
                         title: context.strings.totalGuests,

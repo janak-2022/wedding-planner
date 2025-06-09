@@ -139,6 +139,7 @@ class _GuestListScreenState extends State<GuestsScreen>
                   ],
                 ),
               ),
+              SizedBox(height: 0),
             ],
           ),
         );
