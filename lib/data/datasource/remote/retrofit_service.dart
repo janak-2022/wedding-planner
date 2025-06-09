@@ -196,6 +196,12 @@ abstract class RetrofitService {
 
   @PUT(epCategoriesUpdate)
   Future<HttpResponse<GenericResponse<Category>>> updateCategory(
+    @Path(pkId) String id,
     @Body() Category params,
+  );
+
+  @DELETE(epCategoriesUpdate)
+  Future<HttpResponse<GenericResponse<Category>>> deleteCategory(
+    @Path(pkId) String id,
   );
 }

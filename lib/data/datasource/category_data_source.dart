@@ -4,8 +4,10 @@ abstract interface class CategoryDataSource {
   const CategoryDataSource();
   Future<List<Category>> getCategory();
   Future<GenericResponse<Category>> createCategory(Category param);
-  
+
   Future<GenericResponse<Category>> updateCategory(Category param);
+
+  Future<GenericResponse<Category>> deleteCategory(String param);
 }
 
 class CategoryDataSourceImpl implements CategoryDataSource {
@@ -52,18 +54,28 @@ class CategoryDataSourceImpl implements CategoryDataSource {
   }
 
   @override
-  Future<GenericResponse<Category>> updateCategory(Category params)  async {
+  Future<GenericResponse<Category>> updateCategory(Category params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateCategory(params);
+        return _retrofitService.updateCategory(params.id ?? '', params);
       });
 
-      final data = response.data?.copyWith(
-        name: params.name,
-        icon: params.icon,
-      );
+      return response.copyWith(data: params);
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
 
-      return response.copyWith(data: data);
+  @override
+  Future<GenericResponse<Category>> deleteCategory(String param) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.deleteCategory(param);
+      });
+
+      return response;
     } on ApiException {
       rethrow;
     } on NetworkException {

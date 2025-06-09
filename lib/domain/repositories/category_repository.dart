@@ -8,4 +8,6 @@ abstract interface class CategoryRepository {
   ResultFuture<GenericResponse<Category>> createCategory(Category param);
 
   ResultFuture<GenericResponse<Category>> updateCategory(Category param);
+
+  ResultFuture<GenericResponse<Category>> deleteCategory(String param);
 }

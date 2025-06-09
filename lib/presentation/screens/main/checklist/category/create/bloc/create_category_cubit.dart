@@ -8,8 +8,11 @@ part 'create_category_state.dart';
 part 'create_category_cubit.freezed.dart';
 
 class CreateCategoryCubit extends Cubit<CreateCategoryState> {
-  CreateCategoryCubit(this._createCategoryUC, this._updateCategoryUC)
-    : super(const CreateCategoryState.initial());
+  CreateCategoryCubit(
+    this._createCategoryUC,
+    this._updateCategoryUC,
+    this._deleteCategoryUC,
+  ) : super(const CreateCategoryState.initial());
 
   final formKey = GlobalKey<FormState>();
 
@@ -20,6 +23,7 @@ class CreateCategoryCubit extends Cubit<CreateCategoryState> {
 
   final CreateCategoryUC _createCategoryUC;
   final UpdateCategoryUC _updateCategoryUC;
+  final DeleteCategoryUC _deleteCategoryUC;
 
   void init(BuildContext context) {
     final item = context.getExtras<Category>();
@@ -39,7 +43,7 @@ class CreateCategoryCubit extends Cubit<CreateCategoryState> {
 
       emit(const CreateCategoryState.loading());
 
-      final param = Category(name: name.text, icon: icon.value?.name ?? '');
+      final param = Category(name: name.text.trim(), icon: icon.value?.name ?? '');
 
       (await _createCategoryUC(param)).fold(
         (error) => emit(CreateCategoryState.failed()),
@@ -62,7 +66,7 @@ class CreateCategoryCubit extends Cubit<CreateCategoryState> {
 
       final param = Category(
         id: item.value?.id,
-        name: name.text,
+        name: name.text.trim(),
         icon: icon.value?.name ?? '',
       );
 
@@ -71,6 +75,24 @@ class CreateCategoryCubit extends Cubit<CreateCategoryState> {
         (response) {
           emit(CreateCategoryState.success());
           context.pop(response.data);
+        },
+      );
+    }
+  }
+
+  Future<void> onDeleteCategory(BuildContext context, String id) async {
+    final result = await showDeleteConfirmationDialog(
+      context,
+      message: context.strings.deleteCategoryMessage,
+    );
+
+    if (result == true) {
+      LoadingDialog(context).show();
+      (await _deleteCategoryUC(id)).fold(
+        (error) => LoadingDialog(context).hide(),
+        (response) {
+          LoadingDialog(context).hide();
+          context.pop(item.value?.copyWith(isDeleted: true));
         },
       );
     }

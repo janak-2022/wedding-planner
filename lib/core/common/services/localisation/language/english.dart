@@ -850,4 +850,8 @@ class English implements Translation {
 
   @override
   String get moveTo => 'Move To...';
+
+  @override
+  String get deleteCategoryMessage =>
+      'Are you sure you want to delete this Category? This action cannot be undone.';
 }
