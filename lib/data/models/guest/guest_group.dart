@@ -52,6 +52,15 @@ abstract class GuestGroup with _$GuestGroup {
 
     return copyWith(guests: updatedGuests);
   }
+
+  List<String> getSelectedIds() {
+    final guestIds = guests.where((g) => g.selected).map((g) => g.id);
+    final companionIds = guests
+        .expand((g) => g.companions)
+        .where((c) => c.selected)
+        .map((c) => c.id);
+    return [...guestIds, ...companionIds].toList();
+  }
 }
 
 String _fromJson(dynamic value) {

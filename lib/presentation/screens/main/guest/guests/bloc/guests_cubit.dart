@@ -213,26 +213,6 @@ class GuestsCubit extends Cubit<GuestsState> {
     }
   }
 
-  Future<void> onMoveGuests(BuildContext context, String id) async {
-    LoadingDialog(context).show();
-
-    final params = GuestMoveParams(
-      field: getGroupName(currentPage.value),
-      value: id,
-    );
-
-    (await _moveGuestsUC(params)).fold(
-      (error) {
-        LoadingDialog(context).hide();
-      },
-      (response) {
-        LoadingDialog(context).hide();
-        onClearSelection();
-        getGuests();
-      },
-    );
-  }
-
   void onClearSelection() {
     selection.value = false;
 
@@ -242,4 +222,38 @@ class GuestsCubit extends Cubit<GuestsState> {
 
     this.status.value = [...status];
   }
+
+  Future<void> onMoveGuests(BuildContext context) async {
+    final ids = status.value.expand((e) => e.getSelectedIds()).toList();
+
+    if (ids.isEmpty) {
+      context.strings.erMoveGuestSelect.showToast();
+      return;
+    }
+
+    final result = await showMoveStatusDialog(context);
+
+    if (result != null) {
+      LoadingDialog(context).show();
+
+      final params = GuestMoveParams(
+        guests: ids,
+        field: getGroupName(currentPage.value),
+        value: result.name,
+      );
+
+      (await _moveGuestsUC(params)).fold(
+        (error) {
+          LoadingDialog(context).hide();
+        },
+        (response) {
+          LoadingDialog(context).hide();
+          onClearSelection();
+          getGuests();
+        },
+      );
+    }
+  }
+
+  Future<void> onDeleteGuests(BuildContext context) async {}
 }

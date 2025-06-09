@@ -220,3 +220,11 @@ Future<MenuType?> showMenuDialog(BuildContext context) async {
     isDraggable: false,
   );
 }
+
+Future<Status?> showMoveStatusDialog(BuildContext context) async {
+  return await showFixedHeightBottomSheetDialog<Status>(
+    context,
+    child: StatusBottomSheetWidget(),
+    fixedHeight: 450
+  );
+}

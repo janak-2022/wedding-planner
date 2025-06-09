@@ -36,6 +36,24 @@ enum Status {
     }
   }
 
+  T when<T>({
+    required T Function() toInvite,
+    required T Function() invited,
+    required T Function() declined,
+    required T Function() attending,
+  }) {
+    switch (this) {
+      case Status.toInvite:
+        return toInvite();
+      case Status.invited:
+        return invited();
+      case Status.declined:
+        return declined();
+      case Status.attending:
+        return attending();
+    }
+  }
+
   T whenOr<T>({
     T Function()? toInvite,
     T Function()? invited,

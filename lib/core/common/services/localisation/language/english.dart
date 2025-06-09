@@ -795,6 +795,7 @@ class English implements Translation {
 
   @override
   String get addNewCategory => 'Add New Category';
+
   String get inviteStatus => 'Invite Status';
 
   @override
@@ -852,6 +853,18 @@ class English implements Translation {
   String get moveTo => 'Move To...';
 
   @override
+  String get moveToStatus => 'Move To Status';
+
+  @override
+  String get move => 'Move';
+
+  @override
   String get deleteCategoryMessage =>
       'Are you sure you want to delete this Category? This action cannot be undone.';
+
+  @override
+  String get erSelectStatusInvalid => 'Please select status where you to move.';
+
+  @override
+  String get erMoveGuestSelect => 'Please select guest to move.';
 }
