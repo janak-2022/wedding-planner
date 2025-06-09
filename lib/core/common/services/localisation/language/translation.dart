@@ -546,4 +546,6 @@ abstract interface class Translation {
   String get sortNameAToZ;
 
   String get sortNameZToA;
+
+  String get moveTo;
 }

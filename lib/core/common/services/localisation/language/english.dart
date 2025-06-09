@@ -847,4 +847,7 @@ class English implements Translation {
 
   @override
   String get erCategoryIconEmpty => 'Please select category icon.';
+
+  @override
+  String get moveTo => 'Move To...';
 }

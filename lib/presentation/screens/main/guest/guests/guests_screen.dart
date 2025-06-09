@@ -38,7 +38,17 @@ class _GuestListScreenState extends State<GuestsScreen>
         GuestAnalyticsRoutes().push<void>(context);
         break;
       case MenuType.select:
-        cubit.toggleSelection();
+        cubit.selection.value = true;
+        MoveDeleteAlertManager.instance.showMoveDeleteDialog(
+          context,
+          onActionSelected: (action) {
+            if (action == context.strings.moveTo) {
+
+            } else if (action == context.strings.delete) {
+              // Delete Guests
+            }
+          },
+        );
         break;
       default:
         break;
@@ -57,48 +67,56 @@ class _GuestListScreenState extends State<GuestsScreen>
       context.strings.accommodation,
     ];
 
-    return ScaffoldWidget(
-      appBar: AppBarWidget(
-        title: context.strings.guestList,
-        onFilter: (type) => _onMenuChanged(context, type),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => cubit.onCreateGuestTap(context),
-        child: const Icon(Icons.add),
-      ),
-      body: Column(
-        children: [
-          BlocBuilder<GuestsCubit, GuestsState>(
-            builder: (context, state) {
-              return Container(
-                height: kToolbarHeight - 15,
-                decoration: BoxDecoration(color: AppColors.cTabBackground),
-                child: TabBar(
-                  controller: _tabController,
-                  isScrollable: true,
-                  physics: ClampingScrollPhysics(),
-                  tabs: List.generate(tabs.length, (index) {
-                    return Center(child: Tab(text: tabs[index]));
-                  }),
-                  onTap: (index) {
-                    if (state.isLoading) {
-                      _tabController?.index =
-                          _tabController?.previousIndex ?? 0;
-                    } else {
-                      cubit.currentPage.value = index;
-                      cubit.getGuests();
-                    }
+    return ValueListenableBuilder(
+      valueListenable: cubit.selection,
+      builder: (context, snapshot, _) {
+        return ScaffoldWidget(
+          appBar: AppBarWidget(
+            title: context.strings.guestList,
+            onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
+            onClose: !snapshot
+                ? null
+                : () {
+                    MoveDeleteAlertManager.instance.close();
+                    cubit.onClearSelection();
                   },
-                ),
-              );
-            },
           ),
-          _GuestFilterWidget(),
-          Expanded(
-            child: ValueListenableBuilder(
-              valueListenable: cubit.selection,
-              builder: (context, snapshot, _) {
-                return TabBarView(
+          floatingActionButton: snapshot
+              ? null
+              : FloatingActionButton(
+                  onPressed: () => cubit.onCreateGuestTap(context),
+                  child: const Icon(Icons.add),
+                ),
+          body: Column(
+            children: [
+              BlocBuilder<GuestsCubit, GuestsState>(
+                builder: (context, state) {
+                  return Container(
+                    height: kToolbarHeight - 15,
+                    decoration: BoxDecoration(color: AppColors.cTabBackground),
+                    child: TabBar(
+                      controller: _tabController,
+                      isScrollable: true,
+                      physics: ClampingScrollPhysics(),
+                      tabs: List.generate(tabs.length, (index) {
+                        return Center(child: Tab(text: tabs[index]));
+                      }),
+                      onTap: (index) {
+                        if (state.isLoading) {
+                          _tabController?.index =
+                              _tabController?.previousIndex ?? 0;
+                        } else {
+                          cubit.currentPage.value = index;
+                          cubit.getGuests();
+                        }
+                      },
+                    ),
+                  );
+                },
+              ),
+              _GuestFilterWidget(),
+              Expanded(
+                child: TabBarView(
                   controller: _tabController,
                   physics: const NeverScrollableScrollPhysics(),
                   children: [
@@ -108,12 +126,12 @@ class _GuestListScreenState extends State<GuestsScreen>
                     TabGuestRelationshipWidget(),
                     TabGuestAccommodationWidget(),
                   ],
-                );
-              },
-            ),
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

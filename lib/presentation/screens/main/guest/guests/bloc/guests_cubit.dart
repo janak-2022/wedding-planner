@@ -9,9 +9,11 @@ part 'guests_cubit.freezed.dart';
 part 'guests_state.dart';
 
 class GuestsCubit extends Cubit<GuestsState> {
-  GuestsCubit(this._getGuestsUC) : super(const GuestsState.initial());
+  GuestsCubit(this._getGuestsUC, this._moveGuestsUC)
+    : super(const GuestsState.initial());
 
   final GetGuestsUC _getGuestsUC;
+  final MoveGuestsUC _moveGuestsUC;
 
   final filter = ValueNotifier<GuestFilterData>(GuestFilterData());
   final selection = ValueNotifier(false);
@@ -211,7 +213,33 @@ class GuestsCubit extends Cubit<GuestsState> {
     }
   }
 
-  Future<void> toggleSelection() async {
-    selection.value = !selection.value;
+  Future<void> onMoveGuests(BuildContext context, String id) async {
+    LoadingDialog(context).show();
+
+    final params = GuestMoveParams(
+      field: getGroupName(currentPage.value),
+      value: id,
+    );
+
+    (await _moveGuestsUC(params)).fold(
+      (error) {
+        LoadingDialog(context).hide();
+      },
+      (response) {
+        LoadingDialog(context).hide();
+        onClearSelection();
+        getGuests();
+      },
+    );
+  }
+
+  void onClearSelection() {
+    selection.value = false;
+
+    final status = this.status.value.map((companion) {
+      return companion.toggleSelection(false);
+    }).toList();
+
+    this.status.value = [...status];
   }
 }

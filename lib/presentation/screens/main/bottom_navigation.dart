@@ -15,61 +15,70 @@ class BottomNavigation extends StatelessWidget {
     final theme = context.read<ThemeCubit>();
 
     return Scaffold(
+      key: Routes().scaffoldKey,
       body: navigationShell,
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: navigationShell.currentIndex,
-        type: BottomNavigationBarType.fixed,
-        selectedIconTheme: IconThemeData(color: Theme.of(context).primaryColor),
-        unselectedIconTheme: IconThemeData(color: AppColors.cTextLight),
-        selectedItemColor: Theme.of(context).primaryColor,
-        unselectedItemColor: AppColors.cTextLight,
-        showSelectedLabels: true,
-        showUnselectedLabels: true,
-        selectedFontSize: 12,
-        unselectedFontSize: 12,
-        backgroundColor: Colors.white,
-        selectedLabelStyle: context.textStyles.textStyle,
-        unselectedLabelStyle: context.textStyles.textStyle,
-        onTap: (index) {
-          if (index == 0 || index == 1) {
-            theme.changeTheme(ThemeType.green);
-          } else {
-            theme.changeTheme(ThemeType.values[index - 1]);
-          }
-          navigationShell.goBranch(index);
+      bottomNavigationBar: ValueListenableBuilder(
+        valueListenable: Routes().isBottomNavVisible,
+        builder: (context, snapshot, child) {
+          return snapshot && child != null ? child : SizedBox.shrink();
         },
-        items: [
-          BottomMenuItem.build(
-            context: context,
-            label: context.strings.home,
-            icon: AppIcons.icHomeInactive,
-            activeIcon: AppIcons.icHomeActive,
+        child: BottomNavigationBar(
+          currentIndex: navigationShell.currentIndex,
+          type: BottomNavigationBarType.fixed,
+          selectedIconTheme: IconThemeData(
+            color: Theme.of(context).primaryColor,
           ),
-          BottomMenuItem.build(
-            context: context,
-            label: context.strings.checklist,
-            icon: AppIcons.icChecklistInactive,
-            activeIcon: AppIcons.icChecklistActive,
-          ),
-          BottomMenuItem.build(
-            context: context,
-            label: context.strings.guests,
-            icon: AppIcons.icGuestsInactive,
-            activeIcon: AppIcons.icGuestsActive,
-          ),
-          BottomMenuItem.build(
-            context: context,
-            label: context.strings.budget,
-            icon: AppIcons.icBudgetInactive,
-            activeIcon: AppIcons.icBudgetActive,
-          ),
-          BottomMenuItem.build(
-            context: context,
-            label: context.strings.supplier,
-            icon: AppIcons.icSupplierInactive,
-            activeIcon: AppIcons.icSupplierActive,
-          ),
-        ],
+          unselectedIconTheme: IconThemeData(color: AppColors.cTextLight),
+          selectedItemColor: Theme.of(context).primaryColor,
+          unselectedItemColor: AppColors.cTextLight,
+          showSelectedLabels: true,
+          showUnselectedLabels: true,
+          selectedFontSize: 12,
+          unselectedFontSize: 12,
+          backgroundColor: Colors.white,
+          selectedLabelStyle: context.textStyles.textStyle,
+          unselectedLabelStyle: context.textStyles.textStyle,
+          onTap: (index) {
+            if (index == 0 || index == 1) {
+              theme.changeTheme(ThemeType.green);
+            } else {
+              theme.changeTheme(ThemeType.values[index - 1]);
+            }
+            navigationShell.goBranch(index);
+          },
+          items: [
+            BottomMenuItem.build(
+              context: context,
+              label: context.strings.home,
+              icon: AppIcons.icHomeInactive,
+              activeIcon: AppIcons.icHomeActive,
+            ),
+            BottomMenuItem.build(
+              context: context,
+              label: context.strings.checklist,
+              icon: AppIcons.icChecklistInactive,
+              activeIcon: AppIcons.icChecklistActive,
+            ),
+            BottomMenuItem.build(
+              context: context,
+              label: context.strings.guests,
+              icon: AppIcons.icGuestsInactive,
+              activeIcon: AppIcons.icGuestsActive,
+            ),
+            BottomMenuItem.build(
+              context: context,
+              label: context.strings.budget,
+              icon: AppIcons.icBudgetInactive,
+              activeIcon: AppIcons.icBudgetActive,
+            ),
+            BottomMenuItem.build(
+              context: context,
+              label: context.strings.supplier,
+              icon: AppIcons.icSupplierInactive,
+              activeIcon: AppIcons.icSupplierActive,
+            ),
+          ],
+        ),
       ),
     );
   }

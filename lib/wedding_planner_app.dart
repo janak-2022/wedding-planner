@@ -37,7 +37,6 @@ class WeddingPlannerApp extends StatelessWidget {
           final lCubit = context.watch<LocaleCubit>();
 
           return MaterialApp.router(
-            scaffoldMessengerKey: Routes().scaffoldKey,
             scrollBehavior: const MaterialScrollBehavior().copyWith(
               dragDevices: {PointerDeviceKind.mouse, PointerDeviceKind.touch},
             ),

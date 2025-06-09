@@ -193,7 +193,7 @@ class _GuestInfoWidget extends StatelessWidget {
                     },
                   ),
                 )
-              : SizedBox.shrink(),
+              : SizedBox(height: 20),
           Expanded(
             child: InkWell(
               onTap: () => onTap.call(item),
@@ -284,6 +284,7 @@ class _GuestMemberList extends StatelessWidget {
                   background: AppColors.cTabBackground,
                   padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                   child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       cubit.selection.value
                           ? Padding(
@@ -299,7 +300,7 @@ class _GuestMemberList extends StatelessWidget {
                                 },
                               ),
                             )
-                          : SizedBox.shrink(),
+                          : SizedBox(height: 20),
                       Text(
                         items[index].fullName,
                         style: context.textStyles.textStyle14.copyWith(

@@ -174,12 +174,16 @@ abstract class RetrofitService {
     @Field(pkAttachment) String param,
   );
 
+  @POST(epGuestMove)
+  Future<HttpResponse<BaseResponse>> moveGuests(@Body() GuestMoveParams params);
+
   @POST("{${fullPath}}")
   @MultiPart()
   Future<HttpResponse<dynamic>> fileUpload(
     @Path(fullPath) String path,
     @Body() FormData params,
   );
+
   @POST(epCategories)
   Future<HttpResponse<GenericResponse<PaginationData<Category>>>> getCategory(
     @Body() PaginationParams params,

@@ -91,4 +91,16 @@ class GuestRepositoryImpl implements GuestRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<BaseResponse> moveGuests(GuestMoveParams params) async {
+    try {
+      final result = await _dataSource.moveGuests(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }

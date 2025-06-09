@@ -15,12 +15,16 @@ extension StringExt on String? {
 
   void showSnackBar({bool isError = false}) {
     if ((this ?? '').isNotEmpty) {
-      final snackBar = SnackBar(
-        content: Text(this!),
-        backgroundColor: isError ? Colors.red : Colors.black87,
-      );
+      final context = Routes().scaffoldKey.currentContext;
 
-      Routes().scaffoldKey.currentState?.showSnackBar(snackBar);
+      if (context != null) {
+        final snackBar = SnackBar(
+          content: Text(this!),
+          backgroundColor: isError ? Colors.red : Colors.black87,
+        );
+
+        ScaffoldMessenger.of(context).showSnackBar(snackBar);
+      }
     }
   }
 

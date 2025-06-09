@@ -18,4 +18,6 @@ abstract interface class GuestRepository {
   ResultFuture<GenericResponse<Guest>> getGuestDetails(String params);
 
   ResultFuture<GenericResponse<GuestAnalytics>> getGuestAnalytics();
+
+  ResultFuture<BaseResponse> moveGuests(GuestMoveParams params);
 }

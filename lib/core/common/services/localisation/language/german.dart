@@ -796,6 +796,7 @@ class German implements Translation {
 
   @override
   String get addNewCategory => 'Add New Category';
+
   String get inviteStatus => 'Invite Status';
 
   @override
@@ -848,4 +849,7 @@ class German implements Translation {
 
   @override
   String get sortNameZToA => 'Name Z → A';
+
+  @override
+  String get moveTo => 'Move To...';
 }

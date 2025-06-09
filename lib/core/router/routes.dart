@@ -12,7 +12,9 @@ class Routes {
 
   factory Routes() => _instance;
 
-  final scaffoldKey = GlobalKey<ScaffoldMessengerState>();
+  final scaffoldKey = GlobalKey<ScaffoldState>();
+
+  final isBottomNavVisible = ValueNotifier(true);
 
   late final router = GoRouter(
     initialLocation: '${RoutesNames.root}${RoutesNames.splash}',
