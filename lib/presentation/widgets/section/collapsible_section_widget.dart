@@ -10,12 +10,14 @@ class CollapsibleSectionWidget extends StatefulWidget {
     required this.count,
     required this.content,
     this.initiallyExpanded = false,
+    this.selectionWidget = const SizedBox.shrink(),
   });
 
   final String title;
   final int count;
   final Widget content;
   final bool initiallyExpanded;
+  final Widget selectionWidget;
 
   @override
   State<CollapsibleSectionWidget> createState() =>
@@ -54,12 +56,14 @@ class _CollapsibleSectionWidgetState extends State<CollapsibleSectionWidget> {
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      '${widget.title} (${widget.count})',
-                      style: context.textStyles.textStyle16.copyWith(
-                        fontWeight: FontWeight.w600,
+                    widget.selectionWidget,
+                    Expanded(
+                      child: Text(
+                        '${widget.title} (${widget.count})',
+                        style: context.textStyles.textStyle16.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                     Transform.rotate(

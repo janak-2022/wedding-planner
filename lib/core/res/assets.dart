@@ -66,6 +66,8 @@ class AppIcons {
   static const icTotalAttending = 'assets/icons/ic_total_attending.svg';
   static const icFilter = 'assets/icons/ic_filter.svg';
   static const icCategoryName = 'assets/icons/ic_category_name.svg';
+  static const icCheckboxNormal = 'assets/icons/ic_checkbox_normal.svg';
+  static const icCheckboxSelected = 'assets/icons/ic_checkbox_selected.svg';
 }
 
 class AppImages {

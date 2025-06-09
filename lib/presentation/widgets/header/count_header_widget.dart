@@ -32,9 +32,6 @@ class CountHeaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final total = items.fold(0, (total, e) => total + e.count);
-
-    logger.fine(total);
-
     return ContainerWidget(
       child: Column(
         children: [

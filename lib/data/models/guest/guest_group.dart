@@ -16,6 +16,9 @@ abstract class GuestGroup with _$GuestGroup {
     @Default([]) List<Guest> guests,
     @Default([]) List<GuestTable> tables,
     @Default([]) List<GuestAccommodation> accommodations,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool selected,
   }) = _GuestGroup;
 
   factory GuestGroup.fromJson(Map<String, dynamic> json) =>

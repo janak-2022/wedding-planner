@@ -1,44 +1,63 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class ThemeIconWidget extends StatelessWidget {
+class ThemeIconWidget extends StatefulWidget {
   const ThemeIconWidget({super.key, required this.icon, this.size = 26});
 
   final String icon;
   final double size;
 
-  Future<Widget> recolorSvg(BuildContext context, String assetPath) async {
-    String rawSvg = await rootBundle.loadString(assetPath);
+  @override
+  State<ThemeIconWidget> createState() => _ThemeIconWidgetState();
+}
 
+class _ThemeIconWidgetState extends State<ThemeIconWidget> {
+  late Future<String> _svgFuture;
+  String? _lastIconPath;
+
+  @override
+  void didUpdateWidget(covariant ThemeIconWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.icon != _lastIconPath) {
+      _loadSvg();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _loadSvg();
+  }
+
+  void _loadSvg() {
+    _lastIconPath = widget.icon;
+    _svgFuture = _loadAndRecolorSvg(widget.icon);
+  }
+
+  Future<String> _loadAndRecolorSvg(String assetPath) async {
+    String rawSvg = await DefaultAssetBundle.of(context).loadString(assetPath);
     final color = Theme.of(context).primaryColor;
-
-    rawSvg = rawSvg.replaceAll("#7DA89B", color.toHex());
-
-    return SvgPicture.string(
-      rawSvg,
-      height: size,
-      width: size,
-    ); // Use size parameter
+    return rawSvg.replaceAll("#7DA89B", color.toHex());
   }
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<Widget>(
-      future: recolorSvg(context, icon),
+    return FutureBuilder<String>(
+      future: _svgFuture,
       builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
+        if (!snapshot.hasData) {
           return SizedBox(
-            height: size,
-            width: size,
+            height: widget.size,
+            width: widget.size,
             child: LoadingWidget(size: ProgressSize.medium),
           );
-        } else if (snapshot.hasError) {
-          return const Icon(Icons.error, size: 24);
-        } else {
-          return snapshot.data!;
         }
+        return SvgPicture.string(
+          snapshot.data!,
+          height: widget.size,
+          width: widget.size,
+        );
       },
     );
   }

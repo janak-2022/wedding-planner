@@ -14,6 +14,7 @@ class GuestsCubit extends Cubit<GuestsState> {
   final GetGuestsUC _getGuestsUC;
 
   final filter = ValueNotifier<GuestFilterData>(GuestFilterData());
+  final selection = ValueNotifier(false);
 
   final status = ValueNotifier<List<GuestGroup>>([]);
   final table = ValueNotifier<List<GuestGroup>>([]);
@@ -196,5 +197,9 @@ class GuestsCubit extends Cubit<GuestsState> {
       filter.value = result;
       Future.microtask(() => getGuests());
     }
+  }
+
+  Future<void> toggleSelection() async {
+    selection.value = !selection.value;
   }
 }

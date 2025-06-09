@@ -37,6 +37,9 @@ class _GuestListScreenState extends State<GuestsScreen>
       case MenuType.analytics:
         GuestAnalyticsRoutes().push<void>(context);
         break;
+      case MenuType.select:
+        cubit.toggleSelection();
+        break;
       default:
         break;
     }
@@ -90,16 +93,21 @@ class _GuestListScreenState extends State<GuestsScreen>
               ),
               _GuestFilterWidget(),
               Expanded(
-                child: TabBarView(
-                  controller: _tabController,
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: [
-                    TabGuestStatusWidget(),
-                    TabGuestTableWidget(),
-                    TabGuestMenuWidget(),
-                    TabGuestRelationshipWidget(),
-                    TabGuestAccommodationWidget(),
-                  ],
+                child: ValueListenableBuilder(
+                  valueListenable: cubit.selection,
+                  builder: (context, snapshot, _) {
+                    return TabBarView(
+                      controller: _tabController,
+                      physics: const NeverScrollableScrollPhysics(),
+                      children: [
+                        TabGuestStatusWidget(),
+                        TabGuestTableWidget(),
+                        TabGuestMenuWidget(),
+                        TabGuestRelationshipWidget(),
+                        TabGuestAccommodationWidget(),
+                      ],
+                    );
+                  },
                 ),
               ),
             ],

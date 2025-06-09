@@ -48,15 +48,29 @@ class TabGuestStatusWidget extends StatelessWidget {
                       physics: NeverScrollableScrollPhysics(),
                       separatorBuilder: (_, __) => SizedBox(height: 10),
                       itemBuilder: (_, index) {
-                        final status = Status.fromString(
-                          items[index].groupName,
-                        );
+                        final item = items[index];
+
+                        final status = Status.fromString(item.groupName);
 
                         return CollapsibleSectionWidget(
                           title: status?.localizedValue(context) ?? '',
-                          count: items[index].count,
+                          count: item.count,
+                          selectionWidget: cubit.selection.value
+                              ? Padding(
+                                  padding: EdgeInsets.only(right: 10),
+                                  child: CheckboxWidget(
+                                    value: item.selected,
+                                    size: 20,
+                                    onChanged: (value) {
+                                      final t = item.copyWith(selected: value);
+                                      final items = [...snapshot]..[index] = t;
+                                      cubit.status.value = items;
+                                    },
+                                  ),
+                                )
+                              : SizedBox.shrink(),
                           content: _GuestListWidget(
-                            items: items[index].guests,
+                            items: item.guests,
                             onTap: (item) {
                               cubit.onGuestDetails(context, id: item.id);
                             },
