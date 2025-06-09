@@ -4,9 +4,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestTablesWidget extends StatelessWidget {
-  const GuestTablesWidget({required this.table});
+  const GuestTablesWidget({required this.table, this.editable = true});
 
   final ValueNotifier<DropDown?> table;
+  final bool editable;
 
   @override
   Widget build(BuildContext context) {
@@ -31,17 +32,24 @@ class GuestTablesWidget extends StatelessWidget {
                       '${item.allocated}/${item.capacity}',
                       style: context.textStyles.textStyle16,
                     ),
-                    SizedBox(width: 30),
-                    InkWell(
-                      child: SvgPicture.asset(
-                        AppIcons.icEditDropdown,
-                        width: 18,
-                        height: 18,
-                      ),
-                      onTap: () {
-                        _showTableBottomSheetDialog(context, item: item);
-                      },
-                    ),
+                    ...editable
+                        ? [
+                            SizedBox(width: 30),
+                            InkWell(
+                              child: SvgPicture.asset(
+                                AppIcons.icEditDropdown,
+                                width: 18,
+                                height: 18,
+                              ),
+                              onTap: () {
+                                _showTableBottomSheetDialog(
+                                  context,
+                                  item: item,
+                                );
+                              },
+                            ),
+                          ]
+                        : [],
                   ],
                 );
               },
@@ -51,19 +59,15 @@ class GuestTablesWidget extends StatelessWidget {
                     SvgPicture.asset(AppIcons.icTable),
                     const SizedBox(width: 10),
                     Text(item.name, style: context.textStyles.textStyle16),
-                    /*Spacer(),
-                    Text(
-                      '${item.allocated}/${item.capacity}',
-                      style: context.textStyles.textStyle16,
-                    ),
-                    SizedBox(width: 10),*/
                   ],
                 );
               },
-              bottomWidget: AddTextButtonInfoWidget(
-                text: context.strings.addNewTable,
-                onPressed: () => _showTableBottomSheetDialog(context),
-              ),
+              bottomWidget: editable
+                  ? AddTextButtonInfoWidget(
+                      text: context.strings.addNewTable,
+                      onPressed: () => _showTableBottomSheetDialog(context),
+                    )
+                  : null,
             );
           },
         );

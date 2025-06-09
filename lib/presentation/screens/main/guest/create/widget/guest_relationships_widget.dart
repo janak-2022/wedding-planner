@@ -4,9 +4,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestRelationshipsWidget extends StatelessWidget {
-  const GuestRelationshipsWidget({required this.notifier});
+  const GuestRelationshipsWidget({
+    required this.notifier,
+    this.editable = true,
+  });
 
   final ValueNotifier<DropDown?> notifier;
+  final bool editable;
 
   @override
   Widget build(BuildContext context) {
@@ -27,16 +31,21 @@ class GuestRelationshipsWidget extends StatelessWidget {
                   children: [
                     Text(item.name, style: context.textStyles.textStyle16),
                     Spacer(),
-                    InkWell(
-                      child: SvgPicture.asset(
-                        AppIcons.icEditDropdown,
-                        width: 18,
-                        height: 18,
-                      ),
-                      onTap: () {
-                        _showRelationshipBottomSheetDialog(context, item: item);
-                      },
-                    ),
+                    editable
+                        ? InkWell(
+                            child: SvgPicture.asset(
+                              AppIcons.icEditDropdown,
+                              width: 18,
+                              height: 18,
+                            ),
+                            onTap: () {
+                              _showRelationshipBottomSheetDialog(
+                                context,
+                                item: item,
+                              );
+                            },
+                          )
+                        : SizedBox.shrink(),
                   ],
                 );
               },
@@ -49,10 +58,13 @@ class GuestRelationshipsWidget extends StatelessWidget {
                   ],
                 );
               },
-              bottomWidget: AddTextButtonInfoWidget(
-                text: context.strings.addNewRelationship,
-                onPressed: () => _showRelationshipBottomSheetDialog(context),
-              ),
+              bottomWidget: editable
+                  ? AddTextButtonInfoWidget(
+                      text: context.strings.addNewRelationship,
+                      onPressed: () =>
+                          _showRelationshipBottomSheetDialog(context),
+                    )
+                  : null,
             );
           },
         );

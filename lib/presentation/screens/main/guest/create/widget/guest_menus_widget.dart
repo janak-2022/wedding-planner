@@ -4,9 +4,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestMenusWidget extends StatelessWidget {
-  const GuestMenusWidget({required this.menu});
+  const GuestMenusWidget({required this.menu, this.editable = true});
 
   final ValueNotifier<DropDown?> menu;
+  final bool editable;
 
   @override
   Widget build(BuildContext context) {
@@ -27,16 +28,19 @@ class GuestMenusWidget extends StatelessWidget {
                   children: [
                     Text(item.name, style: context.textStyles.textStyle16),
                     Spacer(),
-                    InkWell(
-                      child: SvgPicture.asset(
-                        AppIcons.icEditDropdown,
-                        width: 18,
-                        height: 18,
-                      ),
-                      onTap: () {
-                        _showMenuBottomSheetDialog(context, item: item);
-                      },
-                    ),
+
+                    editable
+                        ? InkWell(
+                            child: SvgPicture.asset(
+                              AppIcons.icEditDropdown,
+                              width: 18,
+                              height: 18,
+                            ),
+                            onTap: () {
+                              _showMenuBottomSheetDialog(context, item: item);
+                            },
+                          )
+                        : SizedBox.shrink(),
                   ],
                 );
               },
@@ -49,10 +53,12 @@ class GuestMenusWidget extends StatelessWidget {
                   ],
                 );
               },
-              bottomWidget: AddTextButtonInfoWidget(
-                text: context.strings.addNewMenu,
-                onPressed: () => _showMenuBottomSheetDialog(context),
-              ),
+              bottomWidget: editable
+                  ? AddTextButtonInfoWidget(
+                      text: context.strings.addNewMenu,
+                      onPressed: () => _showMenuBottomSheetDialog(context),
+                    )
+                  : null,
             );
           },
         );

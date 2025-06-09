@@ -4,9 +4,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestAccommodationsWidget extends StatelessWidget {
-  const GuestAccommodationsWidget({required this.notifier});
+  const GuestAccommodationsWidget({
+    required this.notifier,
+    this.editable = true,
+  });
 
   final ValueNotifier<DropDown?> notifier;
+  final bool editable;
 
   @override
   Widget build(BuildContext context) {
@@ -31,17 +35,21 @@ class GuestAccommodationsWidget extends StatelessWidget {
                       '${item.allocated}/${item.capacity}',
                       style: context.textStyles.textStyle16,
                     ),
-                    SizedBox(width: 30),
-                    InkWell(
-                      child: SvgPicture.asset(
-                        AppIcons.icEditDropdown,
-                        width: 18,
-                        height: 18,
-                      ),
-                      onTap: () {
-                        _showAccommodationDialog(context, item: item);
-                      },
-                    ),
+                    ...editable
+                        ? [
+                            SizedBox(width: 30),
+                            InkWell(
+                              child: SvgPicture.asset(
+                                AppIcons.icEditDropdown,
+                                width: 18,
+                                height: 18,
+                              ),
+                              onTap: () {
+                                _showAccommodationDialog(context, item: item);
+                              },
+                            ),
+                          ]
+                        : [],
                   ],
                 );
               },
@@ -54,10 +62,12 @@ class GuestAccommodationsWidget extends StatelessWidget {
                   ],
                 );
               },
-              bottomWidget: AddTextButtonInfoWidget(
-                text: context.strings.addNewAccommodation,
-                onPressed: () => _showAccommodationDialog(context),
-              ),
+              bottomWidget: editable
+                  ? AddTextButtonInfoWidget(
+                      text: context.strings.addNewAccommodation,
+                      onPressed: () => _showAccommodationDialog(context),
+                    )
+                  : null,
             );
           },
         );
