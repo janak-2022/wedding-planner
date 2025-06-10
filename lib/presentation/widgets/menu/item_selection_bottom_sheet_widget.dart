@@ -8,9 +8,11 @@ class ItemSelectionBottomSheetWidget extends StatefulWidget {
     super.key,
     required this.icon,
     required this.items,
+    required this.error,
   });
 
   final String icon;
+  final String error;
   final List<DropDown> items;
 
   @override
@@ -48,7 +50,7 @@ class _ItemSelectionBottomSheetWidgetState
         children: [
           SizedBox(height: 16),
           _TitleWidget(),
-          SizedBox(height: 20),
+          SizedBox(height: 16),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: InputTextWidget(
@@ -82,7 +84,7 @@ class _ItemSelectionBottomSheetWidgetState
               onChanged: (value) => _onSearchItems(value),
             ),
           ),
-          SizedBox(height: 10),
+          SizedBox(height: 16),
           Expanded(
             child: ValueListenableBuilder(
               valueListenable: items,
@@ -101,7 +103,7 @@ class _ItemSelectionBottomSheetWidgetState
               if (selector.value != null) {
                 context.pop(selector.value);
               } else {
-                context.strings.erSelectStatusInvalid.showToast();
+                widget.error.showToast();
               }
             },
           ),
@@ -210,7 +212,7 @@ class _StatusItemWidget extends StatelessWidget {
         textStyle: context.textStyles.textStyle16.copyWith(
           fontWeight: FontWeight.w600,
         ),
-        padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+        padding: EdgeInsets.symmetric(vertical: 14, horizontal: 14),
       ),
       child: Row(
         children: [

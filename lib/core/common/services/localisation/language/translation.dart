@@ -557,6 +557,8 @@ abstract interface class Translation {
 
   String get erSelectStatusInvalid;
 
+  String get erSelectItemEmpty;
+
   String get erMoveGuestSelect;
 
   String get erDeleteGuestSelect;
@@ -564,4 +566,12 @@ abstract interface class Translation {
   String get selected;
 
   String get erTitleEmpty;
+
+  String get erSelectTableItemEmpty;
+
+  String get erSelectMenuItemEmpty;
+
+  String get erSelectRelationshipItemEmpty;
+
+  String get erSelectAccommodationItemEmpty;
 }

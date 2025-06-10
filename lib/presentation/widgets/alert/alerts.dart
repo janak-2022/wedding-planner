@@ -239,11 +239,12 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position) async {
       child: ItemSelectionBottomSheetWidget(
         icon: AppIcons.icTable,
         items: cubit.items.value,
+        error: context.strings.erSelectTableItemEmpty,
       ),
       fixedHeight: 500,
     );
 
-    return result?.name;
+    return result?.id;
   } else if (position == 2) {
     final cubit = context.read<MenuCubit>();
 
@@ -252,11 +253,13 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position) async {
       child: ItemSelectionBottomSheetWidget(
         icon: AppIcons.icMenu,
         items: cubit.items.value,
+
+        error: context.strings.erSelectMenuItemEmpty,
       ),
       fixedHeight: 500,
     );
 
-    return result?.name;
+    return result?.id;
   } else if (position == 3) {
     final cubit = context.read<RelationshipCubit>();
 
@@ -265,11 +268,13 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position) async {
       child: ItemSelectionBottomSheetWidget(
         icon: AppIcons.icUsers,
         items: cubit.items.value,
+
+        error: context.strings.erSelectRelationshipItemEmpty,
       ),
       fixedHeight: 500,
     );
 
-    return result?.name;
+    return result?.id;
   } else if (position == 4) {
     final cubit = context.read<AccommodationCubit>();
 
@@ -278,11 +283,12 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position) async {
       child: ItemSelectionBottomSheetWidget(
         icon: AppIcons.icUsers,
         items: cubit.items.value,
+        error: context.strings.erSelectAccommodationItemEmpty,
       ),
       fixedHeight: 500,
     );
 
-    return result?.name;
+    return result?.id;
   }
   return '';
 }

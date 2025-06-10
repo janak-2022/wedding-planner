@@ -864,7 +864,10 @@ class German implements Translation {
       'Are you sure you want to delete this Category? This action cannot be undone.';
 
   @override
-  String get erSelectStatusInvalid => 'Please select status where you to move.';
+  String get erSelectStatusInvalid => 'Please select status to move.';
+
+  @override
+  String get erSelectItemEmpty => 'Please select an item to move.';
 
   @override
   String get erMoveGuestSelect => 'Please select guest to move.';
@@ -877,4 +880,18 @@ class German implements Translation {
 
   @override
   String get erTitleEmpty => "Please enter title.";
+
+  @override
+  String get erSelectTableItemEmpty => 'Please select table to move.';
+
+  @override
+  String get erSelectMenuItemEmpty => 'Please select menu to move.';
+
+  @override
+  String get erSelectRelationshipItemEmpty =>
+      'Please select relationship to move.';
+
+  @override
+  String get erSelectAccommodationItemEmpty =>
+      'Please select accommodation move.';
 }
