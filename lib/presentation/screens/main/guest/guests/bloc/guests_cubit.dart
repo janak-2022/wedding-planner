@@ -290,6 +290,7 @@ class GuestsCubit extends Cubit<GuestsState> {
         },
         (response) {
           LoadingDialog(context).hide();
+          MoveDeleteAlertManager.instance.close();
           onClearSelection();
           onRefresh();
         },

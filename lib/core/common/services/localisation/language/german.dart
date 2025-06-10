@@ -851,13 +851,13 @@ class German implements Translation {
   String get sortNameZToA => 'Name Z → A';
 
   @override
-  String get moveTo => 'Move To...';
+  String get moveToButton => 'Move To...';
 
   @override
   String get move => 'Move';
 
   @override
-  String get moveToStatus => 'Move To Status';
+  String get moveTo => 'Move To';
 
   @override
   String get deleteCategoryMessage =>

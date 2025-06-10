@@ -850,10 +850,10 @@ class English implements Translation {
   String get erCategoryIconEmpty => 'Please select category icon.';
 
   @override
-  String get moveTo => 'Move To...';
+  String get moveToButton => 'Move To...';
 
   @override
-  String get moveToStatus => 'Move To Status';
+  String get moveTo => 'Move To';
 
   @override
   String get move => 'Move';

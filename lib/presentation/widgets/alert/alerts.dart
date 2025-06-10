@@ -225,6 +225,14 @@ Future<Status?> showMoveStatusDialog(BuildContext context) async {
   return await showFixedHeightBottomSheetDialog<Status>(
     context,
     child: StatusBottomSheetWidget(),
-    fixedHeight: 450
+    fixedHeight: 450,
+  );
+}
+
+Future<DropDown?> showMoveTableDialog(BuildContext context) async {
+  return await showFixedHeightBottomSheetDialog<DropDown>(
+    context,
+    child: TableBottomSheetWidget(),
+    fixedHeight: 450,
   );
 }
