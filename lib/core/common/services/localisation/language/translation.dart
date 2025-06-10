@@ -549,7 +549,19 @@ abstract interface class Translation {
 
   String get moveTo;
 
+  String get moveToStatus;
+
+  String get move;
+
   String get deleteCategoryMessage;
+
+  String get erSelectStatusInvalid;
+
+  String get erMoveGuestSelect;
+
+  String get erDeleteGuestSelect;
+
+  String get selected;
 
   String get erTitleEmpty;
 }

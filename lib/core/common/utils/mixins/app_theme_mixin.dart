@@ -167,6 +167,7 @@ mixin ThemeMixin {
           minimumSize: Size.zero,
         ),
       ),
+      colorScheme: ColorScheme.fromSeed(seedColor: primaryColor),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: primaryColor),
       textSelectionTheme: TextSelectionThemeData(
         selectionColor: primarySwatch.shade200,

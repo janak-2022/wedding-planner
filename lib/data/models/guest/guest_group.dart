@@ -21,36 +21,84 @@ abstract class GuestGroup with _$GuestGroup {
   factory GuestGroup.fromJson(Map<String, dynamic> json) =>
       _$GuestGroupFromJson(json);
 
-  bool get isSelected {
+  bool get isGuestSelected {
     if (guests.isEmpty) {
       return false;
     }
 
-    return guests.every((guest) {
-      return guest.selected &&
-          guest.companions.every((companion) => companion.selected);
+    return guests.every((e) {
+      return e.selected &&
+          e.companions.every((companion) => companion.selected);
     });
   }
 
-  bool get hasAnySelected {
-    return guests.any(
-      (guest) =>
-          guest.selected ||
-          guest.companions.any((companion) => companion.selected),
-    );
+  bool get isTableSelected {
+    if (tables.isEmpty) {
+      return false;
+    }
+
+    return tables.every((e) {
+      return e.selected && e.guests.every((guest) => guest.selected);
+    });
   }
 
-  GuestGroup toggleSelection(bool selected) {
+  bool get isAccommodationSelected {
+    if (accommodations.isEmpty) {
+      return false;
+    }
+
+    return accommodations.every((e) {
+      return e.selected && e.guests.every((guest) => guest.selected);
+    });
+  }
+
+  GuestGroup toggleGuestSelection(bool selected) {
     final updatedGuests = guests.map((guest) {
-      return guest.copyWith(
-        selected: selected,
-        companions: guest.companions
-            .map((companion) => companion.copyWith(selected: selected))
-            .toList(),
-      );
+      return guest.toggleSelection(selected);
     }).toList();
 
     return copyWith(guests: updatedGuests);
+  }
+
+  GuestGroup toggleTableSelection(bool selected) {
+    final updateTables = tables.map((table) {
+      return table.toggleSelection(selected);
+    }).toList();
+
+    return copyWith(tables: updateTables);
+  }
+
+  GuestGroup toggleAccommodationSelection(bool selected) {
+    final updateAccommodation = accommodations.map((accommodation) {
+      return accommodation.toggleSelection(selected);
+    }).toList();
+
+    return copyWith(accommodations: updateAccommodation);
+  }
+
+  List<String> getGuestSelectedIds() {
+    final guestIds = guests.where((g) => g.selected).map((g) => g.id);
+    final companionIds = guests
+        .expand((g) => g.companions)
+        .where((c) => c.selected)
+        .map((c) => c.id);
+    return [...guestIds, ...companionIds].toList();
+  }
+
+  List<String> getTableGuestIds() {
+    return tables
+        .expand((e) => e.guests)
+        .where((e) => e.selected)
+        .map((e) => e.id)
+        .toList();
+  }
+
+  List<String> getAccommodationGuestIds() {
+    return accommodations
+        .expand((e) => e.guests)
+        .where((e) => e.selected)
+        .map((e) => e.id)
+        .toList();
   }
 }
 
@@ -72,10 +120,31 @@ abstract class GuestTable with _$GuestTable {
     @Default([]) List<Guest> guests,
     @Default(0) int tableAllocated,
     @Default(0) int tableCapacity,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool selected,
   }) = _GuestTable;
 
   factory GuestTable.fromJson(Map<String, dynamic> json) =>
       _$GuestTableFromJson(json);
+
+  bool get isGuestSelected {
+    if (guests.isEmpty) {
+      return false;
+    }
+
+    return guests.every((e) {
+      return e.selected &&
+          e.companions.every((companion) => companion.selected);
+    });
+  }
+
+  GuestTable toggleSelection(bool selected) {
+    return copyWith(
+      selected: selected,
+      guests: guests.map((e) => e.copyWith(selected: selected)).toList(),
+    );
+  }
 }
 
 @freezed
@@ -89,8 +158,29 @@ abstract class GuestAccommodation with _$GuestAccommodation {
     @Default([]) List<Guest> guests,
     @Default(0) int accommodationAllocated,
     @Default(0) int accommodationCapacity,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool selected,
   }) = _GuestAccommodation;
 
   factory GuestAccommodation.fromJson(Map<String, dynamic> json) =>
       _$GuestAccommodationFromJson(json);
+
+  bool get isGuestSelected {
+    if (guests.isEmpty) {
+      return false;
+    }
+
+    return guests.every((e) {
+      return e.selected &&
+          e.companions.every((companion) => companion.selected);
+    });
+  }
+
+  GuestAccommodation toggleSelection(bool selected) {
+    return copyWith(
+      selected: selected,
+      guests: guests.map((e) => e.copyWith(selected: selected)).toList(),
+    );
+  }
 }

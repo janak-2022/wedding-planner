@@ -18,12 +18,32 @@ class GuestsCubit extends Cubit<GuestsState> {
   final filter = ValueNotifier<GuestFilterData>(GuestFilterData());
   final selection = ValueNotifier(false);
 
+  final statusRefreshKey = GlobalKey<RefreshIndicatorState>();
+  final tableRefreshKey = GlobalKey<RefreshIndicatorState>();
+  final menuRefreshKey = GlobalKey<RefreshIndicatorState>();
+  final relationRefreshKey = GlobalKey<RefreshIndicatorState>();
+  final accommodationRefreshKey = GlobalKey<RefreshIndicatorState>();
+
   final status = ValueNotifier<List<GuestGroup>>([]);
   final table = ValueNotifier<List<GuestGroup>>([]);
   final menu = ValueNotifier<List<GuestGroup>>([]);
   final relationship = ValueNotifier<List<GuestGroup>>([]);
   final accommodation = ValueNotifier<List<GuestGroup>>([]);
   final currentPage = ValueNotifier(0);
+
+  final count = ValueNotifier(0);
+
+  void onUpdateCounter() {
+    count.value = getGuestIds().length;
+  }
+
+  void onRefresh() {
+    statusRefreshKey.currentState?.show();
+    tableRefreshKey.currentState?.show();
+    menuRefreshKey.currentState?.show();
+    relationRefreshKey.currentState?.show();
+    accommodationRefreshKey.currentState?.show();
+  }
 
   Future<void> onCreateGuestTap(BuildContext context) async {
     final result = await showContactAlert(context);
@@ -53,7 +73,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     ).push<Guest>(context);
 
     if (result != null) {
-      Future.microtask(() => getGuests());
+      onRefresh();
     }
   }
 
@@ -62,20 +82,22 @@ class GuestsCubit extends Cubit<GuestsState> {
     return (index >= 0 && index < items.length) ? items[index] : '';
   }
 
-  Future<void> getGuests() async {
-    if (currentPage.value == 0 && status.value.isNotEmpty) {
-      return;
-    } else if (currentPage.value == 1 && table.value.isNotEmpty) {
-      return;
-    } else if (currentPage.value == 2 && menu.value.isNotEmpty) {
-      return;
-    } else if (currentPage.value == 3 && relationship.value.isNotEmpty) {
-      return;
-    } else if (currentPage.value == 4 && accommodation.value.isNotEmpty) {
-      return;
-    }
+  Future<void> getGuests({bool refresh = false}) async {
+    final filters = [
+      status.value,
+      table.value,
+      menu.value,
+      relationship.value,
+      accommodation.value,
+    ];
 
-    emit(const GuestsState.loading());
+    if (filters[currentPage.value].isNotEmpty && !refresh) return;
+
+    if (refresh) {
+      emit(const GuestsState.refresh());
+    } else {
+      emit(const GuestsState.loading());
+    }
 
     final params = PaginationParams(
       groupBy: getGroupName(currentPage.value),
@@ -104,6 +126,7 @@ class GuestsCubit extends Cubit<GuestsState> {
         } else if (currentPage.value == 4) {
           _onUpdateAccommodation(response.data ?? []);
         }
+
         emit(GuestsState.success());
       },
     );
@@ -209,37 +232,79 @@ class GuestsCubit extends Cubit<GuestsState> {
 
     if (result != null) {
       filter.value = result;
-      Future.microtask(() => getGuests());
+      onRefresh();
     }
-  }
-
-  Future<void> onMoveGuests(BuildContext context, String id) async {
-    LoadingDialog(context).show();
-
-    final params = GuestMoveParams(
-      field: getGroupName(currentPage.value),
-      value: id,
-    );
-
-    (await _moveGuestsUC(params)).fold(
-      (error) {
-        LoadingDialog(context).hide();
-      },
-      (response) {
-        LoadingDialog(context).hide();
-        onClearSelection();
-        getGuests();
-      },
-    );
   }
 
   void onClearSelection() {
     selection.value = false;
 
     final status = this.status.value.map((companion) {
-      return companion.toggleSelection(false);
+      return companion.toggleGuestSelection(false);
     }).toList();
 
     this.status.value = [...status];
+  }
+
+  List<String> getGuestIds() {
+    if (currentPage.value == 0) {
+      return status.value.expand((e) => e.getGuestSelectedIds()).toList();
+    } else if (currentPage.value == 1) {
+      return table.value.expand((e) => e.getTableGuestIds()).toList();
+    } else if (currentPage.value == 2) {
+      return menu.value.expand((e) => e.getGuestSelectedIds()).toList();
+    } else if (currentPage.value == 3) {
+      return relationship.value.expand((e) => e.getGuestSelectedIds()).toList();
+    } else if (currentPage.value == 4) {
+      return accommodation.value
+          .expand((e) => e.getAccommodationGuestIds())
+          .toList();
+    }
+    return [];
+  }
+
+  Future<void> onMoveGuests(BuildContext context) async {
+    final ids = getGuestIds();
+
+    logger.fine(ids);
+
+    if (ids.isEmpty) {
+      context.strings.erMoveGuestSelect.showToast();
+      return;
+    }
+
+    final result = await showMoveStatusDialog(context);
+
+    if (result != null) {
+      LoadingDialog(context).show();
+
+      final params = GuestMoveParams(
+        guests: ids,
+        field: getGroupName(currentPage.value),
+        value: result.name,
+      );
+
+      (await _moveGuestsUC(params)).fold(
+        (error) {
+          LoadingDialog(context).hide();
+        },
+        (response) {
+          LoadingDialog(context).hide();
+          onClearSelection();
+          onRefresh();
+        },
+      );
+    }
+  }
+
+  Future<void> onDeleteGuests(BuildContext context) async {
+    final ids = getGuestIds();
+
+    logger.fine(ids);
+
+    if (ids.isEmpty) {
+      context.strings.erDeleteGuestSelect.showToast();
+      return;
+    }
   }
 }
