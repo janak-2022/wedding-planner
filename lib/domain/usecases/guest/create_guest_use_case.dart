@@ -8,5 +8,5 @@ class CreateGuestUC
 
   @override
   ResultFuture<GenericResponse<Guest>> call(GuestParams params) =>
-      _repository.createTable(params);
+      _repository.createGuest(params);
 }
