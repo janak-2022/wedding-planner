@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -221,18 +222,67 @@ Future<MenuType?> showMenuDialog(BuildContext context) async {
   );
 }
 
-Future<Status?> showMoveStatusDialog(BuildContext context) async {
-  return await showFixedHeightBottomSheetDialog<Status>(
-    context,
-    child: StatusBottomSheetWidget(),
-    fixedHeight: 450,
-  );
-}
+Future<String?> showMoveGuestDialog(BuildContext context, int position) async {
+  if (position == 0) {
+    final result = await showFixedHeightBottomSheetDialog<Status>(
+      context,
+      child: StatusBottomSheetWidget(),
+      fixedHeight: 450,
+    );
 
-Future<DropDown?> showMoveTableDialog(BuildContext context) async {
-  return await showFixedHeightBottomSheetDialog<DropDown>(
-    context,
-    child: TableBottomSheetWidget(),
-    fixedHeight: 450,
-  );
+    return result?.name;
+  } else if (position == 1) {
+    final cubit = context.read<TableCubit>();
+
+    final result = await showFixedHeightBottomSheetDialog<DropDown>(
+      context,
+      child: ItemSelectionBottomSheetWidget(
+        icon: AppIcons.icTable,
+        items: cubit.items.value,
+      ),
+      fixedHeight: 500,
+    );
+
+    return result?.name;
+  } else if (position == 2) {
+    final cubit = context.read<MenuCubit>();
+
+    final result = await showFixedHeightBottomSheetDialog<DropDown>(
+      context,
+      child: ItemSelectionBottomSheetWidget(
+        icon: AppIcons.icMenu,
+        items: cubit.items.value,
+      ),
+      fixedHeight: 500,
+    );
+
+    return result?.name;
+  } else if (position == 3) {
+    final cubit = context.read<RelationshipCubit>();
+
+    final result = await showFixedHeightBottomSheetDialog<DropDown>(
+      context,
+      child: ItemSelectionBottomSheetWidget(
+        icon: AppIcons.icUsers,
+        items: cubit.items.value,
+      ),
+      fixedHeight: 500,
+    );
+
+    return result?.name;
+  } else if (position == 4) {
+    final cubit = context.read<AccommodationCubit>();
+
+    final result = await showFixedHeightBottomSheetDialog<DropDown>(
+      context,
+      child: ItemSelectionBottomSheetWidget(
+        icon: AppIcons.icUsers,
+        items: cubit.items.value,
+      ),
+      fixedHeight: 500,
+    );
+
+    return result?.name;
+  }
+  return '';
 }
