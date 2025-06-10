@@ -46,6 +46,9 @@ abstract class GuestFilterData with _$GuestFilterData {
     if (sortBy?.id == '3' || sortBy?.id == '4') {
       return 'name';
     }
-    return 'createdAt';
+    if (sortBy?.id == '1' || sortBy?.id == '2') {
+      return 'createdAt';
+    }
+    return 'groupName';
   }
 }
