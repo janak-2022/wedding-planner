@@ -1,5 +1,7 @@
 export 'accommodation_repository.dart';
 export 'auth_repository.dart';
+export 'category_repository.dart';
+export 'checklist_repository.dart';
 export 'event_repository.dart';
 export 'guest_repository.dart';
 export 'menu_repository.dart';
@@ -9,4 +11,3 @@ export 'relationship_repository.dart';
 export 'table_repository.dart';
 export 'tag_repository.dart';
 export 'wedding_repository.dart';
-export 'category_repository.dart';

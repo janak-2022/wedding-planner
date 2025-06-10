@@ -854,4 +854,7 @@ class English implements Translation {
   @override
   String get deleteCategoryMessage =>
       'Are you sure you want to delete this Category? This action cannot be undone.';
+
+  @override
+  String get erTitleEmpty => "Please enter title.";
 }

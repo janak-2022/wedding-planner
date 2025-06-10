@@ -1,4 +1,6 @@
 export 'auth/index.dart';
+export 'category/index.dart';
+export 'checklist/index.dart';
 export 'dropdown/index.dart';
 export 'enum/index.dart';
 export 'filter/index.dart';
@@ -10,4 +12,3 @@ export 'pagination/index.dart';
 export 'upload/index.dart';
 export 'user/index.dart';
 export 'wedding/index.dart';
-export 'category/index.dart';

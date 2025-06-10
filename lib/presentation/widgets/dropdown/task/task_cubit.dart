@@ -1,11 +1,9 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'task_cubit.freezed.dart';
-
 part 'task_state.dart';
 
 class TaskCubit extends Cubit<TaskState> {
@@ -23,7 +21,7 @@ class TaskCubit extends Cubit<TaskState> {
 
   Future<void> _getTasks() async {
     emit(TaskState.loading());
-    (await _weddingUsersUC("")).fold(
+    (await _weddingUsersUC()).fold(
       (error) {
         emit(TaskState.failed());
       },

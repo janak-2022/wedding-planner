@@ -70,6 +70,12 @@ class _CheckListTaskTitleWidget extends StatelessWidget {
       hintText: context.strings.taskTitle,
       prefixIcon: SvgPicture.asset(AppIcons.icTaskTitle),
       textInputAction: TextInputAction.next,
+      validator: (value) {
+        return context.validator.validateEmptyField(
+          value,
+          context.strings.erTitleEmpty,
+        );
+      },
     );
   }
 }
@@ -171,10 +177,6 @@ class _CheckListPriorityWidget extends StatelessWidget {
             high: () => context.strings.high,
           ),
           tabs: tabs,
-          validator: (value) => context.validator.validateEmptyField(
-            value,
-            context.strings.erPriorityEmpty,
-          ),
           onTabSelected: (value, index) {
             priority.value = TaskPriority.values[index];
           },
@@ -225,11 +227,14 @@ class _ButtonContainerWidget extends StatelessWidget {
             ButtonWidget.elevated(
               text: context.strings.save,
               autoResize: false,
-              // state: state.maybeWhen(
-              //   submit: () => ButtonState.loading,
-              //   orElse: () => ButtonState.enable,
-              // ),
-              onPressed: () => {},
+              state: state.maybeWhen(
+                submit: () => ButtonState.loading,
+                orElse: () => ButtonState.enable,
+              ),
+              onPressed: () =>
+              {
+                cubit.onCreateChecklist(context)
+              },
             ),
           ],
         );

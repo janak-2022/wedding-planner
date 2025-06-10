@@ -2,9 +2,9 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 @JsonEnum(alwaysCreate: true)
 enum TaskStatus {
-  @JsonValue('toDo')
+  @JsonValue('todo')
   toDo,
-  @JsonValue('inProgress')
+  @JsonValue('in_progress')
   inProgress,
   @JsonValue('done')
   done;

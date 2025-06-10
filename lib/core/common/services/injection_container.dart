@@ -73,6 +73,9 @@ void _diDataSources() {
     )
     ..registerLazySingleton<CategoryDataSource>(
       () => CategoryDataSourceImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<ChecklistDataSource>(
+      () => ChecklistDataSourceImpl(sl(), sl()),
     );
 }
 
@@ -101,6 +104,9 @@ void _diRepositories() {
     ..registerLazySingleton<GuestRepository>(() => GuestRepositoryImpl(sl()))
     ..registerLazySingleton<CategoryRepository>(
       () => CategoryRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<ChecklistRepository>(
+      () => ChecklistRepositoryImpl(sl()),
     );
 }
 
@@ -147,10 +153,11 @@ void _diUseCases() {
     ..registerLazySingleton(() => GetGuestAnalyticsUC(sl()))
     ..registerLazySingleton(() => MoveGuestsUC(sl()))
     ..registerLazySingleton(() => GetCategoryUC(sl()))
-    ..registerLazySingleton(() => CreateCategoryUC(sl()))
-    ..registerLazySingleton(() => DeleteCategoryUC(sl()))..registerLazySingleton(() =>
+    ..registerLazySingleton(() => CreateCategoryUC(sl()))..registerLazySingleton(() =>
+      DeleteCategoryUC(sl()))..registerLazySingleton(() =>
       UpdateCategoryUC(sl()))..registerLazySingleton(() =>
-      WeddingUsersUC(sl()));
+      WeddingUsersUC(sl()))..registerLazySingleton(() =>
+      CreateChecklistUC(sl()));
 }
 
 void _diPresentations() {
@@ -169,17 +176,17 @@ void _diPresentations() {
     ..registerFactory(() => GuestAnalyticsCubit(sl()))
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => SupplierCubit())
-    ..registerFactory(() => CreateChecklistCubit())
     ..registerFactory(() => CategoriesCubit(sl()))
     ..registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => TableCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => MenuCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => EventCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => RelationshipCubit(sl(), sl(), sl()))
-    ..registerLazySingleton(() => AccommodationCubit(sl(), sl(), sl()))
-    ..registerLazySingleton(() => TagCubit(sl(), sl(), sl()))..registerLazySingleton(() =>
+    ..registerLazySingleton(() => AccommodationCubit(sl(), sl(), sl()))..registerLazySingleton(() =>
+      TagCubit(sl(), sl(), sl()))..registerLazySingleton(() =>
       ProfileCubit(sl(), sl(), sl()))..registerLazySingleton(() =>
-      TaskCubit(sl()));
+      TaskCubit(sl()))
+    ..registerFactory(() => CreateChecklistCubit(sl()));
 
   sl
     ..registerLazySingleton(SplashScreen.new)

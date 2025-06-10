@@ -550,4 +550,6 @@ abstract interface class Translation {
   String get moveTo;
 
   String get deleteCategoryMessage;
+
+  String get erTitleEmpty;
 }

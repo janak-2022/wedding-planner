@@ -19,6 +19,7 @@ const _prefixWedding = '$_prefixApiApp/wedding';
 
 const _prefixUserProfile = '$_prefixUser/profile';
 const _prefixWeddingGuest = '$_prefixWedding/${pkWId}/guest';
+const _prefixWeddingChecklist = '$_prefixWedding/${pkWId}/checklist';
 
 // Auth EndPoints
 const epLogin = '$_prefixAppAuth/login';
@@ -76,3 +77,6 @@ const epGuestAttachment = '$_prefixWeddingGuest/attachment';
 
 // Wedding API
 const epWeddingUsers = '$_prefixWedding/${pkWId}/users';
+
+//Checklist API
+const epCreateChecklist = '$_prefixWeddingChecklist/create';
