@@ -1,13 +1,13 @@
 import 'package:bloc/bloc.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-part 'create_expance_state.dart';
-part 'create_expance_cubit.freezed.dart';
+part 'create_expense_state.dart';
+part 'create_expense_cubit.freezed.dart';
 
-class CreateExpenseCubit extends Cubit<CreateExpanceState> {
-  CreateExpenseCubit() : super(const CreateExpanceState.initial());
+class CreateExpenseCubit extends Cubit<CreateExpenseState> {
+  CreateExpenseCubit() : super(const CreateExpenseState.initial());
 
   final expenseTitle = TextEditingController();
   final budgetAmount = TextEditingController();
@@ -17,8 +17,6 @@ class CreateExpenseCubit extends Cubit<CreateExpanceState> {
   final attachments = ValueNotifier<List<String>>([]);
 
   final title = TextEditingController();
-
-
 
   Future<void> navigateToCategoryScreen(BuildContext context) async {
     final result = await CategoriesRoute().push<Category?>(context);
