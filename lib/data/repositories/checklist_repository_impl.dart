@@ -7,6 +7,20 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
   final ChecklistDataSource _dataSource;
 
   @override
+  ResultFuture<List<ChecklistGroup>> getChecklists(
+    PaginationParams params,
+  ) async {
+    try {
+      final result = await _dataSource.getChecklists(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
   ResultFuture<GenericResponse<Checklist>> createChecklist(
     ChecklistParams params,
   ) async {

@@ -1,4 +1,8 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:flutter/material.dart';
+import 'package:json_annotation/json_annotation.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+part 'task_status.g.dart';
 
 @JsonEnum(alwaysCreate: true)
 enum TaskStatus {
@@ -8,6 +12,25 @@ enum TaskStatus {
   inProgress,
   @JsonValue('done')
   done;
+
+  static TaskStatus? fromString(String value) {
+    return TaskStatus.values.firstWhere((e) {
+      return _$TaskStatusEnumMap[e] == value;
+    });
+  }
+
+  String toJson() => _$TaskStatusEnumMap[this]!;
+
+  String localizedValue(BuildContext context) {
+    switch (this) {
+      case TaskStatus.toDo:
+        return context.strings.todo;
+      case TaskStatus.inProgress:
+        return context.strings.inProgress;
+      case TaskStatus.done:
+        return context.strings.done;
+    }
+  }
 
   T when<T>({
     required T Function() toDo,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -7,64 +8,122 @@ class TabChecklistStatusWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-      children: [
-        CountHeaderWidget(
-          title: context.strings.totalTasks,
-          items: [
-            CountData(count: 3, name: context.strings.done),
-            CountData(count: 3, name: context.strings.inProgress),
-            CountData(count: 3, name: context.strings.todo),
-          ],
+    final cubit = context.read<ChecklistCubit>();
+
+    return RefreshIndicator(
+      key: cubit.statusRefreshKey,
+      onRefresh: () => cubit.getChecklists(refresh: true),
+      child: BlocBuilder<ChecklistCubit, ChecklistState>(
+        buildWhen: (_, state) => state.maybeWhen(
+          loading: () => cubit.status.value.isEmpty,
+          refresh: () => false,
+          orElse: () => true,
         ),
-        SizedBox(height: 16),
-        CollapsibleSectionWidget(
-          title: context.strings.done,
-          count: 3,
-          content: _CheckListWidget(count: 3),
-        ),
-        SizedBox(height: 10),
-        CollapsibleSectionWidget(
-          title: context.strings.inProgress,
-          count: 3,
-          content: _CheckListWidget(count: 3),
-        ),
-        SizedBox(height: 10),
-        CollapsibleSectionWidget(
-          title: context.strings.todo,
-          count: 3,
-          content: _CheckListWidget(count: 3),
-        ),
-      ],
+        builder: (context, state) {
+          return state.maybeWhen(
+            success: () {
+              return ValueListenableBuilder(
+                valueListenable: cubit.status,
+                builder: (_, snapshot, _) {
+                  final counts = snapshot.reversed.toList();
+                  final items = snapshot;
+
+                  return ListView(
+                    padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                    children: [
+                      CountHeaderWidget(
+                        title: context.strings.totalGuests,
+                        items: List.generate(counts.length, (index) {
+                          final status = TaskStatus.fromString(
+                            counts[index].groupName,
+                          );
+
+                          return CountData(
+                            count: counts[index].count,
+                            name: status?.localizedValue(context) ?? '',
+                          );
+                        }),
+                      ),
+                      SizedBox(height: 16),
+                      _ChecklistContentWidget(items: items),
+                      SizedBox(height: cubit.selection.value ? 80 : 70),
+                    ],
+                  );
+                },
+              );
+            },
+            failed: (error) {
+              return Center(
+                child: NoDataFoundWidget(
+                  image: AppIcons.icNoEventData,
+                  title: context.strings.noEventTitle,
+                  description: context.strings.noEventDescription,
+                ),
+              );
+            },
+            orElse: () => Center(child: LoadingWidget()),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _ChecklistContentWidget extends StatelessWidget {
+  const _ChecklistContentWidget({required this.items});
+
+  final List<ChecklistGroup> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<ChecklistCubit>();
+
+    return ListView.separated(
+      itemCount: items.length,
+      shrinkWrap: true,
+      physics: NeverScrollableScrollPhysics(),
+      separatorBuilder: (_, __) => SizedBox(height: 10),
+      itemBuilder: (_, index) {
+        final item = items[index];
+
+        final status = TaskStatus.fromString(item.groupName);
+
+        return CollapsibleSectionWidget(
+          key: ValueKey(item.groupName),
+          title: status?.localizedValue(context) ?? '',
+          count: item.count,
+          content: _CheckListWidget(items: item.checklists),
+        );
+      },
     );
   }
 }
 
 class _CheckListWidget extends StatelessWidget {
-  const _CheckListWidget({required this.count});
+  const _CheckListWidget({required this.items});
 
-  final int count;
+  final List<Checklist> items;
 
   @override
   Widget build(BuildContext context) {
     return ListView.separated(
-      itemCount: count,
+      itemCount: items.length,
       shrinkWrap: true,
-      padding: EdgeInsets.only(left: 16, top: 10),
+      padding: EdgeInsets.only(left: 16, top: items.isNotEmpty ? 10 : 0),
       physics: NeverScrollableScrollPhysics(),
-      separatorBuilder: (context, inex) {
-        return Divider(height: 10, color: Colors.transparent);
-      },
+      separatorBuilder: (_, _) => SizedBox(height: 10),
       itemBuilder: (context, index) {
-        return _CheckInfoWidget();
+        final item = items[index];
+        return _CheckInfoWidget(item: item);
       },
     );
   }
 }
 
 class _CheckInfoWidget extends StatelessWidget {
-  const _CheckInfoWidget();
+  const _CheckInfoWidget({required this.item});
+
+  final Checklist item;
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +132,7 @@ class _CheckInfoWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Wedding Shower',
+            item.title,
             style: context.textStyles.textStyle14.copyWith(
               fontWeight: FontWeight.w500,
               height: 1,
@@ -83,16 +142,28 @@ class _CheckInfoWidget extends StatelessWidget {
           Row(
             children: [
               Text(
-                '18 Nov 23',
+                item.dueDate?.todMMMYyyy() ?? 'Date Not Assigned',
                 style: context.textStyles.textStyle14.copyWith(
                   color: AppColors.cTextLight,
                   height: 1,
                 ),
               ),
               SizedBox(width: 5),
-              ShortNameWidget(name: 'MC'),
+              item.assign != null
+                  ? ShortNameWidget(name: item.assign?.name ?? '')
+                  : SizedBox.shrink(),
               Spacer(),
-              SvgPicture.asset(AppIcons.icFlag, height: 20, width: 20),
+              item.priority.when(
+                low: () => SizedBox.shrink(),
+                medium: () => SizedBox.shrink(),
+                high: () {
+                  return SvgPicture.asset(
+                    AppIcons.icFlag,
+                    height: 20,
+                    width: 20,
+                  );
+                },
+              ),
             ],
           ),
         ],

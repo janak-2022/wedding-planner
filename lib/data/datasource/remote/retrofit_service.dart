@@ -208,6 +208,10 @@ abstract class RetrofitService {
   @GET(epWeddingUsers)
   Future<HttpResponse<GenericResponse<List<WeddingUsers>>>> getWeddingUsers();
 
+  @POST(epChecklists)
+  Future<HttpResponse<GenericResponse<PaginationData<ChecklistGroup>>>>
+  getChecklists(@Body() PaginationParams params);
+
   @POST(epCreateChecklist)
   Future<HttpResponse<GenericResponse<FileUploadData>>> createChecklist(
     @Body() ChecklistParams params,

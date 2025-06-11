@@ -21,15 +21,15 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
           orElse: () => true,
         ),
         builder: (context, state) {
-          return cubit.state.maybeWhen(
+          return state.maybeWhen(
             success: () {
               return ValueListenableBuilder(
                 valueListenable: cubit.status,
-                builder: (_, snapshot, child) {
+                builder: (_, snapshot, _) {
                   final counts = snapshot.reversed.toList();
                   return ValueListenableBuilder(
                     valueListenable: cubit.filter,
-                    builder: (context, filter, _) {
+                    builder: (_, filter, _) {
                       final items = snapshot.where((e) {
                         if (filter.status == null) return true;
                         return e.groupName == filter.status!.toJson();
@@ -163,9 +163,7 @@ class _GuestListWidget extends StatelessWidget {
       shrinkWrap: true,
       padding: EdgeInsets.only(left: 16, top: items.isNotEmpty ? 10 : 0),
       physics: NeverScrollableScrollPhysics(),
-      separatorBuilder: (context, inex) {
-        return Divider(height: 10, color: Colors.transparent);
-      },
+      separatorBuilder: (_, _) => SizedBox(height: 10),
       itemBuilder: (context, index) {
         final item = items[index];
 

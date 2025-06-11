@@ -28,7 +28,7 @@ class CreateChecklistScreen extends StatelessWidget {
               SizedBox(height: 10),
               _CheckListCategoryWidget(),
               SizedBox(height: 10),
-              _GuestTaskTabsWidget(task: cubit.task),
+              _GuestTaskTabsWidget(task: cubit.status),
               SizedBox(height: 10),
               _CheckListDueDateWidget(),
               SizedBox(height: 10),
@@ -152,6 +152,10 @@ class _CheckListDueDateWidget extends StatelessWidget {
         return DatePickerWidget(
           hintText: context.strings.dueDate,
           selected: snapshot,
+          validator: (value) => context.validator.validateEmptyField(
+            value,
+            context.strings.erTaskDueDateEmpty,
+          ),
           onDateChange: (value) => cubit.dueDate.value = value,
         );
       },

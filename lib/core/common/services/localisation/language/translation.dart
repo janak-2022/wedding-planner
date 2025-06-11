@@ -604,4 +604,10 @@ abstract interface class Translation {
   String get erSelectCategoryInvalid;
 
   String get companion;
+
+  String get personNotFound;
+
+  String get invite;
+
+  String get erTaskDueDateEmpty;
 }

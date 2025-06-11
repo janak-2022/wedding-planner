@@ -17,6 +17,8 @@ class GuestsCubit extends Cubit<GuestsState> {
 
   final filter = ValueNotifier<GuestFilterData>(GuestFilterData());
   final selection = ValueNotifier(false);
+  final currentPage = ValueNotifier(0);
+  final count = ValueNotifier(0);
 
   final statusRefreshKey = GlobalKey<RefreshIndicatorState>();
   final tableRefreshKey = GlobalKey<RefreshIndicatorState>();
@@ -29,9 +31,6 @@ class GuestsCubit extends Cubit<GuestsState> {
   final menu = ValueNotifier<List<GuestGroup>>([]);
   final relationship = ValueNotifier<List<GuestGroup>>([]);
   final accommodation = ValueNotifier<List<GuestGroup>>([]);
-  final currentPage = ValueNotifier(0);
-
-  final count = ValueNotifier(0);
 
   void onUpdateCounter() {
     count.value = getGuestIds().length;

@@ -24,8 +24,8 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
   final category = ValueNotifier<Category?>(null);
   final assignTask = ValueNotifier<DropDown?>(null);
   final notes = TextEditingController();
-  final task = ValueNotifier<TaskStatus?>(null);
-  final priority = ValueNotifier<TaskPriority?>(null);
+  final status = ValueNotifier<TaskStatus>(TaskStatus.toDo);
+  final priority = ValueNotifier<TaskPriority>(TaskPriority.low);
   final tags = ValueNotifier<List<DropDown>>([]);
   final attachments = ValueNotifier<List<String>>([]);
 
@@ -49,7 +49,7 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
 
       final param = ChecklistParams(
         title: taskTitle.text,
-        status: task.value,
+        status: status.value,
         category: category.value?.id,
         priority: priority.value,
         assign: assignTask.value?.id,
@@ -66,7 +66,7 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
         },
         (response) {
           emit(CreateChecklistState.success());
-          context.pop();
+          context.pop(response.data);
         },
       );
     }

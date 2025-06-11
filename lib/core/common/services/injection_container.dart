@@ -156,9 +156,10 @@ void _diUseCases() {
     ..registerLazySingleton(() => CreateCategoryUC(sl()))
     ..registerLazySingleton(() => DeleteCategoryUC(sl()))
     ..registerLazySingleton(() => UpdateCategoryUC(sl()))
-    ..registerLazySingleton(() => WeddingUsersUC(sl()))..registerLazySingleton(() =>
-      CreateChecklistUC(sl()))..registerLazySingleton(() =>
-      GetChecklistUC(sl()));
+    ..registerLazySingleton(() => WeddingUsersUC(sl()))
+    ..registerLazySingleton(() => CreateChecklistUC(sl()))
+    ..registerLazySingleton(() => GetChecklistUC(sl()))
+    ..registerLazySingleton(() => GetChecklistsUC(sl()));
 }
 
 void _diPresentations() {
@@ -171,7 +172,7 @@ void _diPresentations() {
     ..registerFactory(() => PasswordCubit(sl()))
     ..registerFactory(() => OnboardingQuestionsCubit(sl()))
     ..registerFactory(() => HomeCubit())
-    ..registerFactory(() => ChecklistCubit())
+    ..registerFactory(() => ChecklistCubit(sl()))
     ..registerFactory(() => GuestsCubit(sl(), sl()))
     ..registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()))
     ..registerFactory(() => GuestAnalyticsCubit(sl()))
@@ -181,15 +182,15 @@ void _diPresentations() {
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => CreateExpenseCubit())
     ..registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()))
+    ..registerFactory(() => CreateChecklistCubit(sl()))
     ..registerLazySingleton(() => TableCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => MenuCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => EventCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => RelationshipCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => AccommodationCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => TagCubit(sl(), sl(), sl()))
-    ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => TaskCubit(sl()))
-    ..registerFactory(() => CreateChecklistCubit(sl()));
+    ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
 
   sl
     ..registerLazySingleton(SplashScreen.new)

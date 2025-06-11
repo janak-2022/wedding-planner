@@ -939,4 +939,13 @@ class German implements Translation {
 
   @override
   String get companion => 'Companion';
+
+  @override
+  String get personNotFound => 'Person not found?';
+
+  @override
+  String get invite => 'Invite';
+
+  @override
+  String get erTaskDueDateEmpty => 'Please select due date of task.';
 }
