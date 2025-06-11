@@ -109,6 +109,7 @@ class GuestsCubit extends Cubit<GuestsState> {
       menu: filter.value.menu?.id,
       relationship: filter.value.relationship?.id,
       accommodation: filter.value.accommodation?.id,
+      tag: filter.value.getTags(),
     );
 
     (await _getGuestsUC(params)).fold(

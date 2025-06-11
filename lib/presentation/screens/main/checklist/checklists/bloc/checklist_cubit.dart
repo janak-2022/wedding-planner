@@ -12,6 +12,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
   final GetChecklistsUC _getChecklistsUC;
 
+  final filter = ValueNotifier<ChecklistFilterData>(ChecklistFilterData());
   final selection = ValueNotifier(false);
   final currentPage = ValueNotifier(0);
   final count = ValueNotifier(0);
@@ -23,6 +24,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   final status = ValueNotifier<List<ChecklistGroup>>([]);
   final dates = ValueNotifier<List<ChecklistGroup>>([]);
   final categories = ValueNotifier<List<ChecklistGroup>>([]);
+  final priorities = ValueNotifier<List<ChecklistGroup>>([]);
 
   void onUpdateCounter() {
     //count.value = getGuestIds().length;
@@ -47,7 +49,12 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   }
 
   Future<void> getChecklists({bool refresh = false}) async {
-    final filters = [status.value, dates.value, categories.value];
+    final filters = [
+      status.value,
+      dates.value,
+      categories.value,
+      priorities.value,
+    ];
 
     if (filters[currentPage.value].isNotEmpty && !refresh) return;
 
@@ -59,7 +66,16 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
     final params = PaginationParams(
       groupBy: getGroupName(currentPage.value),
-      sortBy: 'groupName',
+      sortBy: filter.value.getSortBy(),
+      sort: filter.value.getSort(),
+      status: filter.value.status?.toJson(),
+      priority: filter.value.priority?.toJson(),
+      startDate: filter.value.startDate?.toIso8601String(),
+      endDate: filter.value.endDate?.toIso8601String(),
+      dueDate: filter.value.dueDate,
+      category: filter.value.category?.id,
+      assign: filter.value.owner?.id,
+      tag: filter.value.getTags(),
     );
 
     (await _getChecklistsUC(params)).fold(
@@ -95,5 +111,14 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
   void onClearSelection() {
     selection.value = false;
+  }
+
+  Future<void> openSortFilterDialog(BuildContext context) async {
+    /*final result = await showFixedHeightBottomSheetDialog<GuestFilterData>(
+      context,
+      child: GuestSortFilterWidget(data: filter.value),
+      isDraggable: true,
+      fixedHeight: MediaQuery.of(context).size.height * 0.9,
+    );*/
   }
 }

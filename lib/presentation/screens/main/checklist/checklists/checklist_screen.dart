@@ -30,7 +30,7 @@ class _ChecklistScreenState extends State<ChecklistScreen>
     final cubit = context.read<ChecklistCubit>();
     switch (type) {
       case MenuType.sortFilter:
-        //cubit.openSortFilterDialog(context);
+        cubit.openSortFilterDialog(context);
         break;
       case MenuType.analytics:
         GuestAnalyticsRoutes().push<void>(context);

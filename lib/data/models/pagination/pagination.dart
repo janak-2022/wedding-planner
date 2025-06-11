@@ -15,18 +15,21 @@ abstract class PaginationParams with _$PaginationParams {
     @JsonKey(includeIfNull: false) String? groupBy,
     @JsonKey(includeIfNull: false) String? search,
     @JsonKey(includeIfNull: false) String? fields,
-    @JsonKey(includeIfNull: false) String? dateField,
+    @JsonKey(includeIfNull: false) String? dueDate,
     @JsonKey(includeIfNull: false) String? startDate,
     @JsonKey(includeIfNull: false) String? endDate,
+    @JsonKey(includeIfNull: false) String? assign,
     @JsonKey(includeIfNull: false) AgeRange? age,
     @JsonKey(includeIfNull: false) String? status,
+    @JsonKey(includeIfNull: false) String? priority,
+    @JsonKey(includeIfNull: false) String? category,
     @JsonKey(includeIfNull: false) String? ageGroup,
     @JsonKey(includeIfNull: false) String? table,
     @JsonKey(includeIfNull: false) String? menu,
     @JsonKey(includeIfNull: false) String? gender,
     @JsonKey(includeIfNull: false) String? relationship,
     @JsonKey(includeIfNull: false) String? accommodation,
-    @JsonKey(includeIfNull: false) String? tag,
+    @JsonKey(includeIfNull: false) List<String>? tag,
   }) = _PaginationParams;
 
   factory PaginationParams.fromJson(Map<String, Object?> json) =>
