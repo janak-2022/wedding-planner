@@ -47,14 +47,12 @@ class _CategoriesListWidget extends StatelessWidget {
           return state.maybeWhen(
             success: (items) => ListView.separated(
               itemCount: items.length,
+              separatorBuilder: (_, _) => SizedBox(height: 10),
               itemBuilder: (context, index) {
                 return InkWell(
                   onTap: () => context.pop(items[index]),
                   child: _CategoryItemWidget(category: items[index]),
                 );
-              },
-              separatorBuilder: (context, index) {
-                return SizedBox(height: 10);
               },
             ),
             loading: () => Center(child: LoadingWidget()),
@@ -79,6 +77,7 @@ class _CategoryItemWidget extends StatelessWidget {
 
     return ContainerWidget(
       background: AppColors.cTabBackground,
+      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 14),
       child: Row(
         children: [
           Container(
@@ -88,10 +87,9 @@ class _CategoryItemWidget extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: icon != null
-                ? CategoryIconWidget(icon: icon)
+                ? CategoryIconWidget(icon: icon, size: 24)
                 : SvgPicture.asset(AppIcons.icCategory),
           ),
-
           const SizedBox(width: 16),
           Expanded(
             child: Text(
@@ -107,7 +105,7 @@ class _CategoryItemWidget extends StatelessWidget {
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            icon: SvgPicture.asset(AppIcons.icNote, height: 25, width: 25),
+            icon: SvgPicture.asset(AppIcons.icNote, height: 24, width: 24),
             onPressed: () => cubit.onCreateCategory(context, item: category),
           ),
         ],
