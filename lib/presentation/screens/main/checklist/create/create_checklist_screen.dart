@@ -183,6 +183,7 @@ class _CheckListDueDateWidget extends StatelessWidget {
         return DatePickerWidget(
           hintText: context.strings.dueDate,
           selected: snapshot,
+          enablePastDates: true,
           validator: (value) => context.validator.validateEmptyField(
             value,
             context.strings.erTaskDueDateEmpty,

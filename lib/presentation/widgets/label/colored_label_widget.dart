@@ -5,26 +5,27 @@ class ColoredLabelWidget extends StatelessWidget {
   const ColoredLabelWidget({
     super.key,
     required this.text,
-    this.backgroundColor,
-    this.foregroundColor,
+    this.background,
+    this.foreground,
   });
 
   final String text;
-  final Color? backgroundColor;
-  final Color? foregroundColor;
+  final Color? background;
+  final Color? foreground;
 
   @override
   Widget build(BuildContext context) {
     return ContainerWidget(
-      background: backgroundColor ?? Theme.of(context).primaryColor,
+      background: background ?? Theme.of(context).primaryColor,
       padding: EdgeInsets.symmetric(vertical: 4, horizontal: 10),
       child: Text(
         text,
         style: context.textStyles.textStyle10.copyWith(
           fontWeight: FontWeight.w500,
-          color: foregroundColor ?? Colors.white,
+          color: foreground ?? Colors.white,
           height: 1,
         ),
+        textAlign: TextAlign.center,
       ),
     );
   }

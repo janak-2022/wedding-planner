@@ -17,8 +17,10 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   final count = ValueNotifier(0);
 
   final statusRefreshKey = GlobalKey<RefreshIndicatorState>();
+  final dateRefreshKey = GlobalKey<RefreshIndicatorState>();
 
   final status = ValueNotifier<List<ChecklistGroup>>([]);
+  final dates = ValueNotifier<List<ChecklistGroup>>([]);
 
   void onUpdateCounter() {
     //count.value = getGuestIds().length;
@@ -57,6 +59,8 @@ class ChecklistCubit extends Cubit<ChecklistState> {
       (response) {
         if (currentPage.value == 0) {
           _onUpdateStatus(response);
+        } else if (currentPage.value == 1) {
+          dates.value = response;
         }
 
         emit(ChecklistState.success());

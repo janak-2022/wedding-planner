@@ -40,8 +40,8 @@ class DatePickerWidget extends StatelessWidget {
   Future<void> _showDatePickerDialog(BuildContext context) async {
     final date = await showDatePicker(
       context: context,
-      initialDate: DateTime.now(),
-      firstDate: enablePastDates ? DateTime(20000) : DateTime.now(),
+      initialDate: selected ?? DateTime.now(),
+      firstDate: enablePastDates ? DateTime(2000) : DateTime.now(),
       lastDate: DateTime(DateTime.now().year + 20),
     );
 

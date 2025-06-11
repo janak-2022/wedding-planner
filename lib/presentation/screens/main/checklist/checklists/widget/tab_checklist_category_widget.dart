@@ -199,8 +199,8 @@ class _CheckDateWidget extends StatelessWidget {
               Spacer(),
               ColoredLabelWidget(
                 text: "To Do",
-                backgroundColor: AppColors.greenPrimarySwatch.shade100,
-                foregroundColor: AppColors.greenPrimary,
+                background: AppColors.greenPrimarySwatch.shade100,
+                foreground: AppColors.greenPrimary,
               ),
             ],
           ),

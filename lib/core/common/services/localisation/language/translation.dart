@@ -616,4 +616,8 @@ abstract interface class Translation {
   String get deleteCheckList;
 
   String get deleteChecklistMessage;
+
+  String get tasksDone;
+
+  String get overdue;
 }

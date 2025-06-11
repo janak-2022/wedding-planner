@@ -80,8 +80,8 @@ class _BudgetCategoryWidget extends StatelessWidget {
               Spacer(),
               ColoredLabelWidget(
                 text: "Paid",
-                backgroundColor: AppColors.pinkPrimarySwatch.shade500,
-                foregroundColor: Colors.white,
+                background: AppColors.pinkPrimarySwatch.shade500,
+                foreground: Colors.white,
               ),
             ],
           ),

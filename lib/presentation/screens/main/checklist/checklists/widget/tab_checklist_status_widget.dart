@@ -21,42 +21,40 @@ class TabChecklistStatusWidget extends StatelessWidget {
         ),
         builder: (context, state) {
           return state.maybeWhen(
-            success: () {
-              return ValueListenableBuilder(
-                valueListenable: cubit.status,
-                builder: (_, snapshot, _) {
-                  final counts = snapshot.reversed.toList();
-                  final items = snapshot;
+            success: () => ValueListenableBuilder(
+              valueListenable: cubit.status,
+              builder: (_, snapshot, _) {
+                final counts = snapshot.reversed.toList();
+                final items = snapshot;
 
-                  return ListView(
-                    padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                    children: [
-                      CountHeaderWidget(
-                        title: context.strings.totalGuests,
-                        items: List.generate(counts.length, (index) {
-                          final status = TaskStatus.fromString(
-                            counts[index].groupName,
-                          );
+                return ListView(
+                  padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                  children: [
+                    CountHeaderWidget(
+                      title: context.strings.totalGuests,
+                      items: List.generate(counts.length, (index) {
+                        final status = TaskStatus.fromString(
+                          counts[index].groupName,
+                        );
 
-                          return CountData(
-                            count: counts[index].count,
-                            name: status?.localizedValue(context) ?? '',
-                          );
-                        }),
-                      ),
-                      SizedBox(height: 16),
-                      _ChecklistContentWidget(
-                        items: items,
-                        onTap: (value) {
-                          cubit.onCreateChecklistTap(context, id: value.id);
-                        },
-                      ),
-                      SizedBox(height: cubit.selection.value ? 80 : 70),
-                    ],
-                  );
-                },
-              );
-            },
+                        return CountData(
+                          count: counts[index].count,
+                          name: status?.localizedValue(context) ?? '',
+                        );
+                      }),
+                    ),
+                    SizedBox(height: 16),
+                    _ChecklistContentWidget(
+                      items: items,
+                      onTap: (value) {
+                        cubit.onCreateChecklistTap(context, id: value.id);
+                      },
+                    ),
+                    SizedBox(height: cubit.selection.value ? 80 : 70),
+                  ],
+                );
+              },
+            ),
             failed: (error) {
               return Center(
                 child: NoDataFoundWidget(

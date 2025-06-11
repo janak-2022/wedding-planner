@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:primer_progress_bar/primer_progress_bar.dart';
@@ -8,26 +9,112 @@ import 'package:primer_progress_bar/primer_progress_bar.dart';
 class TabChecklistDateWidget extends StatelessWidget {
   const TabChecklistDateWidget({super.key});
 
+  int _countStatus(Iterable<Checklist> items, TaskStatus status) {
+    return items.where((e) => e.status == status).length;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-      children: [
-        CountHeaderWidget(
-          title: context.strings.totalTasks,
-          items: [
-            CountData(count: 3, name: context.strings.done),
-            CountData(count: 3, name: context.strings.inProgress),
-            CountData(count: 3, name: context.strings.todo),
-          ],
+    final cubit = context.read<ChecklistCubit>();
+
+    return RefreshIndicator(
+      key: cubit.dateRefreshKey,
+      onRefresh: () => cubit.getChecklists(refresh: true),
+      child: BlocBuilder<ChecklistCubit, ChecklistState>(
+        buildWhen: (_, state) => state.maybeWhen(
+          loading: () => cubit.status.value.isEmpty,
+          refresh: () => false,
+          orElse: () => true,
         ),
-        SizedBox(height: 16),
-        DateCollapsibleSectionWidget(content: _CheckDateRowWidget(count: 2)),
-        SizedBox(height: 10),
-        DateCollapsibleSectionWidget(content: _CheckDateRowWidget(count: 2)),
-        SizedBox(height: 10),
-        DateCollapsibleSectionWidget(content: _CheckDateRowWidget(count: 2)),
-      ],
+        builder: (context, state) {
+          return state.maybeWhen(
+            success: () => ValueListenableBuilder(
+              valueListenable: cubit.dates,
+              builder: (_, snapshot, _) {
+                final items = snapshot.expand((e) => e.checklists).toList();
+
+                return ListView(
+                  padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                  children: [
+                    CountHeaderWidget(
+                      title: context.strings.totalGuests,
+                      items: [
+                        CountData(
+                          count: _countStatus(items, TaskStatus.done),
+                          name: context.strings.done,
+                        ),
+                        CountData(
+                          count: _countStatus(items, TaskStatus.inProgress),
+                          name: context.strings.inProgress,
+                        ),
+                        CountData(
+                          count: _countStatus(items, TaskStatus.toDo),
+                          name: context.strings.todo,
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 16),
+                    _ChecklistContentWidget(
+                      items: snapshot,
+                      onTap: (value) {
+                        cubit.onCreateChecklistTap(context, id: value.id);
+                      },
+                    ),
+                    SizedBox(height: cubit.selection.value ? 80 : 70),
+                  ],
+                );
+              },
+            ),
+            failed: (error) {
+              return Center(
+                child: NoDataFoundWidget(
+                  image: AppIcons.icNoEventData,
+                  title: context.strings.noEventTitle,
+                  description: context.strings.noEventDescription,
+                ),
+              );
+            },
+            orElse: () => Center(child: LoadingWidget()),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _ChecklistContentWidget extends StatelessWidget {
+  const _ChecklistContentWidget({required this.items, required this.onTap});
+
+  final List<ChecklistGroup> items;
+  final void Function(Checklist item) onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      itemCount: items.length,
+      shrinkWrap: true,
+      physics: NeverScrollableScrollPhysics(),
+      separatorBuilder: (_, __) => SizedBox(height: 10),
+      itemBuilder: (_, index) {
+        final item = items[index];
+
+        return DateCollapsibleSectionWidget(
+          item: item,
+          content: ListView.separated(
+            itemCount: item.checklists.length,
+            shrinkWrap: true,
+            padding: EdgeInsets.only(left: 16, top: 10),
+            physics: NeverScrollableScrollPhysics(),
+            separatorBuilder: (_, _) => SizedBox(height: 10),
+            itemBuilder: (context, index) {
+              return _ChecklistTaskWidget(
+                item: item.checklists[index],
+                onTap: onTap,
+              );
+            },
+          ),
+        );
+      },
     );
   }
 }
@@ -35,12 +122,12 @@ class TabChecklistDateWidget extends StatelessWidget {
 class DateCollapsibleSectionWidget extends StatefulWidget {
   const DateCollapsibleSectionWidget({
     super.key,
-    this.initiallyExpanded = false,
     required this.content,
+    required this.item,
   });
 
-  final bool initiallyExpanded;
   final Widget content;
+  final ChecklistGroup item;
 
   @override
   State<DateCollapsibleSectionWidget> createState() =>
@@ -49,13 +136,7 @@ class DateCollapsibleSectionWidget extends StatefulWidget {
 
 class _DateCollapsibleSectionWidgetState
     extends State<DateCollapsibleSectionWidget> {
-  late ValueNotifier<bool> _isExpanded;
-
-  @override
-  void initState() {
-    super.initState();
-    _isExpanded = ValueNotifier<bool>(widget.initiallyExpanded);
-  }
+  final _isExpanded = ValueNotifier<bool>(false);
 
   @override
   void dispose() {
@@ -65,6 +146,12 @@ class _DateCollapsibleSectionWidgetState
 
   @override
   Widget build(BuildContext context) {
+    final completed = widget.item.checklists
+        .where((e) => e.status == TaskStatus.done)
+        .length;
+
+    final total = widget.item.checklists.length;
+
     return ValueListenableBuilder(
       valueListenable: _isExpanded,
       builder: (context, snapshot, _) {
@@ -91,11 +178,11 @@ class _DateCollapsibleSectionWidgetState
                           Row(
                             children: [
                               Text(
-                                'April 2024',
+                                widget.item.groupName,
                                 style: context.textStyles.textStyle16.copyWith(
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.cTextDark,
-                                  height: 1
+                                  height: 1,
                                 ),
                               ),
                               const SizedBox(width: 6),
@@ -114,22 +201,27 @@ class _DateCollapsibleSectionWidgetState
                           const SizedBox(height: 8),
                           PrimerProgressBar(
                             showLegend: false,
-                            maxTotalValue: 2,
+                            maxTotalValue: total,
                             barStyle: SegmentedBarStyle(
                               gap: 0.1,
                               padding: EdgeInsets.zero,
                             ),
-                            segments: List.generate(2, (index) {
-                              return Segment(
-                                value: 1,
-                                color: Theme.of(context).primaryColor
-                                    .getColorShade(index + 1, totalShades: 2),
-                              );
-                            }),
+                            segments: [
+                              Segment(
+                                value: completed,
+                                color: Theme.of(context).primaryColor,
+                              ),
+                              Segment(
+                                value: total - completed,
+                                color: Theme.of(
+                                  context,
+                                ).primaryColor.getColorShade(10),
+                              ),
+                            ],
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            '1/2 Tasks Done',
+                            '${completed}/${total} ${context.strings.tasksDone}',
                             style: context.textStyles.textStyle14.copyWith(
                               color: AppColors.cTextLight,
                               height: 1,
@@ -155,73 +247,93 @@ class _DateCollapsibleSectionWidgetState
   }
 }
 
-class _CheckDateRowWidget extends StatelessWidget {
-  const _CheckDateRowWidget({required this.count});
+class _ChecklistTaskWidget extends StatelessWidget {
+  const _ChecklistTaskWidget({required this.item, required this.onTap});
 
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView.separated(
-      itemCount: count,
-      shrinkWrap: true,
-      padding: EdgeInsets.only(left: 16, top: 10),
-      physics: NeverScrollableScrollPhysics(),
-      separatorBuilder: (context, inex) {
-        return Divider(height: 10, color: Colors.transparent);
-      },
-      itemBuilder: (context, index) {
-        return _CheckDateWidget();
-      },
-    );
-  }
-}
-
-class _CheckDateWidget extends StatelessWidget {
-  const _CheckDateWidget();
+  final Checklist item;
+  final void Function(Checklist item) onTap;
 
   @override
   Widget build(BuildContext context) {
-    return ContainerWidget(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Text(
-                'Wedding Shower',
-                style: context.textStyles.textStyle14.copyWith(
-                  fontWeight: FontWeight.w500,
-                  height: 1,
+    return InkWell(
+      splashColor: Colors.transparent,
+      onTap: () => onTap.call(item),
+      child: ContainerWidget(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(
+                  item.title,
+                  style: context.textStyles.textStyle14.copyWith(
+                    fontWeight: FontWeight.w500,
+                    height: 1,
+                  ),
                 ),
-              ),
-              SizedBox(width: 8),
-              ColoredLabelWidget(text: "Overdue"),
-              Spacer(),
-              ColoredLabelWidget(
-                text: "To Do",
-                backgroundColor: AppColors.greenPrimarySwatch.shade100,
-                foregroundColor: AppColors.greenPrimary,
-              ),
-            ],
-          ),
-          SizedBox(height: 8),
-          Row(
-            children: [
-              Text(
-                '18 Apr',
-                style: context.textStyles.textStyle14.copyWith(
-                  color: AppColors.cTextLight,
-                  height: 1,
+                SizedBox(width: 8),
+                (item.dueDate?.isBeforeToday ?? false)
+                    ? ColoredLabelWidget(text: context.strings.overdue)
+                    : SizedBox.shrink(),
+                Spacer(),
+                item.status.when(
+                  toDo: () => SizedBox(
+                    width: 80,
+                    child: ColoredLabelWidget(
+                      text: context.strings.todo,
+                      background: Theme.of(context).primaryColor.withAlpha(30),
+                      foreground: Theme.of(context).primaryColorDark,
+                    ),
+                  ),
+                  inProgress: () => SizedBox(
+                    width: 80,
+                    child: ColoredLabelWidget(
+                      text: context.strings.inProgress,
+                      background: Theme.of(context).primaryColor.withAlpha(150),
+                      foreground: Colors.white,
+                    ),
+                  ),
+                  done: () => SizedBox(
+                    width: 80,
+                    child: ColoredLabelWidget(
+                      text: context.strings.done,
+                      background: Theme.of(context).primaryColor,
+                      foreground: Colors.white,
+                    ),
+                  ),
                 ),
-              ),
-              SizedBox(width: 5),
-              ShortNameWidget(name: 'MC'),
-              Spacer(),
-              SvgPicture.asset(AppIcons.icFlag, height: 20, width: 20),
-            ],
-          ),
-        ],
+              ],
+            ),
+            SizedBox(height: 8),
+            Row(
+              children: [
+                Text(
+                  item.dueDate?.todMMM() ?? '',
+                  style: context.textStyles.textStyle14.copyWith(
+                    color: AppColors.cTextLight,
+                    height: 1,
+                  ),
+                ),
+                SizedBox(width: 5),
+                item.assign != null
+                    ? ShortNameWidget(name: item.assign?.name ?? '')
+                    : SizedBox.shrink(),
+                Spacer(),
+                item.priority.when(
+                  low: () => SizedBox.shrink(),
+                  medium: () => SizedBox.shrink(),
+                  high: () {
+                    return SvgPicture.asset(
+                      AppIcons.icFlag,
+                      height: 20,
+                      width: 20,
+                    );
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

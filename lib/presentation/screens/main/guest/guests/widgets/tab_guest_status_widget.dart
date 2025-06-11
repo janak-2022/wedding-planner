@@ -256,8 +256,8 @@ class _GuestInfoWidget extends StatelessWidget {
           item.relationship != null
               ? ColoredLabelWidget(
                   text: item.relationship?.name ?? '',
-                  backgroundColor: AppColors.bluePrimarySwatch.shade200,
-                  foregroundColor: Theme.of(context).primaryColorDark,
+                  background: AppColors.bluePrimarySwatch.shade200,
+                  foreground: Theme.of(context).primaryColorDark,
                 )
               : SizedBox.shrink(),
           SizedBox(width: 8),
@@ -398,8 +398,8 @@ class _GuestCompanionWidget extends StatelessWidget {
                             context,
                             item.mainGuest?.fullName ?? '',
                           ),
-                          backgroundColor: AppColors.bluePrimarySwatch.shade200,
-                          foregroundColor: Theme.of(context).primaryColorDark,
+                          background: AppColors.bluePrimarySwatch.shade200,
+                          foreground: Theme.of(context).primaryColorDark,
                         ),
                       ]
                     : [],

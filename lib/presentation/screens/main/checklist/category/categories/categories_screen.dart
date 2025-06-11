@@ -171,31 +171,6 @@ class _CategoryButtonWidget extends StatelessWidget {
           ),
           orElse: () => SizedBox.shrink(),
         );
-        return BottomContainerWidget(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              DashButtonWidget(
-                autoResize: false,
-                prefixIcon: Icon(Icons.add_circle_outline),
-                text: context.strings.addNewCategory,
-                onPressed: () => cubit.onCreateCategory(context),
-              ),
-              SizedBox(height: 20),
-              ButtonWidget(
-                text: context.strings.save,
-                onPressed: () {
-                  if (cubit.selected.value != null) {
-                    context.pop(cubit.selected.value);
-                  } else {
-                    context.strings.erSelectCategoryInvalid.showToast();
-                  }
-                },
-                autoResize: false,
-              ),
-            ],
-          ),
-        );
       },
     );
   }

@@ -957,4 +957,10 @@ class English implements Translation {
   @override
   String get deleteChecklistMessage =>
       'Are you sure you want to delete this Check List? This action cannot be undone.';
+
+  @override
+  String get tasksDone => 'Tasks Done';
+
+  @override
+  String get overdue => 'Overdue';
 }
