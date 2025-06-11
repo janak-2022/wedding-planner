@@ -25,7 +25,15 @@ class TabChecklistStatusWidget extends StatelessWidget {
               valueListenable: cubit.status,
               builder: (_, snapshot, _) {
                 final counts = snapshot.reversed.toList();
-                final items = snapshot;
+
+                final status = cubit.filter.value.status;
+
+                final items = snapshot.where((e) {
+                  if (status == null) return true;
+                  return e.groupName == status.toJson();
+                }).toList();
+
+                //logger.fine(items);
 
                 return ListView(
                   padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),

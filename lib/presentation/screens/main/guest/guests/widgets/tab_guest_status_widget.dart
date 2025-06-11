@@ -40,11 +40,9 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
                       }
 
                       return ListView(
-                        padding: EdgeInsets.fromLTRB(
-                          20,
-                          20,
-                          20,
-                          cubit.selection.value ? 100 : 90,
+                        padding: EdgeInsets.symmetric(
+                          vertical: 20,
+                          horizontal: 20,
                         ),
                         children: [
                           CountHeaderWidget(
@@ -62,6 +60,7 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
                           ),
                           SizedBox(height: 16),
                           _GuestStatusContentWidget(items: items),
+                          SizedBox(height: cubit.selection.value ? 80 : 70),
                         ],
                       );
                     },
