@@ -365,6 +365,8 @@ abstract interface class Translation {
 
   String get filter;
 
+  String get priority;
+
   String get notInvited;
 
   String get mandatory;
@@ -620,4 +622,14 @@ abstract interface class Translation {
   String get tasksDone;
 
   String get overdue;
+
+  String get startDate;
+
+  String get endDate;
+
+  String get dueThisMonth;
+
+  String get selectCategory;
+
+  String get selectTaskOwner;
 }

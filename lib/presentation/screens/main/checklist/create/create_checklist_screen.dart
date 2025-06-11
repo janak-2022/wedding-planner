@@ -205,7 +205,7 @@ class _CheckListPriorityWidget extends StatelessWidget {
     final segments = [
       SegmentData(title: context.strings.low),
       SegmentData(title: context.strings.medium),
-      SegmentData(title: context.strings.high),
+      SegmentData(title: context.strings.high, icon: AppIcons.icFlag),
     ];
 
     return ValueListenableBuilder(

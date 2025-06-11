@@ -26,6 +26,7 @@ class WeddingPlannerApp extends StatelessWidget {
         _createBloc(() => sl<EventCubit>()),
         _createBloc(() => sl<RelationshipCubit>()),
         _createBloc(() => sl<AccommodationCubit>()),
+        _createBloc(() => sl<CategoriesCubit>()),
       ],
       child: Builder(
         builder: (context) {

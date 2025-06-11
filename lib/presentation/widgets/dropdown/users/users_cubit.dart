@@ -4,14 +4,13 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'users_cubit.freezed.dart';
+
 part 'users_state.dart';
 
 class UsersCubit extends Cubit<UsersState> {
   UsersCubit(this._weddingUsersUC) : super(const UsersState.initial());
 
   final WeddingUsersUC _weddingUsersUC;
-
-  final isLoading = ValueNotifier(false);
 
   final items = ValueNotifier<List<DropDown>>([]);
 

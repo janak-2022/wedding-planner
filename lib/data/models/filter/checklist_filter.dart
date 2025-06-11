@@ -14,7 +14,7 @@ abstract class ChecklistFilterData with _$ChecklistFilterData {
     DateTime? startDate,
     DateTime? endDate,
     String? dueDate,
-    DropDown? category,
+    Category? category,
     DropDown? owner,
     @Default(<DropDown>[]) List<DropDown> tags,
   }) = _ChecklistFilterData;

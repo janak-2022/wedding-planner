@@ -73,6 +73,8 @@ class AppIcons {
   static const icStatusAttending = 'assets/icons/ic_status_attending.svg';
   static const icWeddingDress = 'assets/icons/ic_wedding_dress.svg';
   static const icMoney = 'assets/icons/ic_money.svg';
+  static const icFilterDueMonth = 'assets/icons/ic_filter_due_month.svg';
+  static const icFilterOverdue = 'assets/icons/ic_filter_overdue.svg';
 }
 
 class AppImages {

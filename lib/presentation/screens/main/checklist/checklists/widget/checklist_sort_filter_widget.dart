@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -50,8 +52,53 @@ class _ChecklistSortFilterWidgetState extends State<ChecklistSortFilterWidget> {
                           data.value = snapshot.copyWith(sortBy: value);
                         },
                       ),
+                      SizedBox(height: 16),
+                      _StatusFilterWidget(
+                        item: snapshot.status,
+                        onSelect: (value) {
+                          data.value = snapshot.copyWith(status: value);
+                        },
+                      ),
+                      SizedBox(height: 16),
+                      _PriorityFilterWidget(
+                        item: snapshot.priority,
+                        onSelect: (value) {
+                          data.value = snapshot.copyWith(priority: value);
+                        },
+                      ),
+                      SizedBox(height: 16),
+                      _DateFilterWidget(
+                        startDate: snapshot.startDate,
+                        endDate: snapshot.endDate,
+                        onSelect: (startDate, endDate) {
+                          data.value = snapshot.copyWith(
+                            startDate: startDate,
+                            endDate: endDate,
+                          );
+                        },
+                      ),
                       SizedBox(height: 10),
+                      _DueDateFilterWidget(
+                        item: snapshot.dueDate,
+                        onSelect: (value) {
+                          data.value = snapshot.copyWith(dueDate: value);
+                        },
+                      ),
+                      SizedBox(height: 16),
+                      _CategoryFilterWidget(
+                        item: snapshot.category,
+                        onSelect: (value) {
+                          data.value = snapshot.copyWith(category: value);
+                        },
+                      ),
                       SizedBox(height: 10),
+                      _UsersFilterWidget(
+                        item: snapshot.owner,
+                        onSelect: (value) {
+                          data.value = snapshot.copyWith(owner: value);
+                        },
+                      ),
+                      SizedBox(height: 16),
                       _TagsFilterWidget(
                         items: snapshot.tags,
                         onSelect: (value) {
@@ -66,7 +113,7 @@ class _ChecklistSortFilterWidgetState extends State<ChecklistSortFilterWidget> {
                           }
                         },
                       ),
-                      SizedBox(height: 10),
+                      SizedBox(height: 30),
                     ],
                   ),
                 );
@@ -102,7 +149,7 @@ class _ChecklistSortFilterWidgetState extends State<ChecklistSortFilterWidget> {
 }
 
 class _ChecklistSortByWidget extends StatelessWidget {
-  const _ChecklistSortByWidget({required this.data, required this.onUpdate});
+  const _ChecklistSortByWidget({this.data, required this.onUpdate});
 
   final DropDown? data;
   final void Function(DropDown? value) onUpdate;
@@ -140,6 +187,313 @@ class _ChecklistSortByWidget extends StatelessWidget {
           },
         ),
       ],
+    );
+  }
+}
+
+class _StatusFilterWidget extends StatelessWidget {
+  const _StatusFilterWidget({this.item, required this.onSelect});
+
+  final TaskStatus? item;
+  final void Function(TaskStatus value) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final segments = [
+      SegmentData(title: context.strings.todo),
+      SegmentData(title: context.strings.inProgress),
+      SegmentData(title: context.strings.done),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          context.strings.filter,
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        SizedBox(height: 10),
+        SegmentButtonsWidget(
+          selected: item?.when(
+            toDo: () => segments[0],
+            inProgress: () => segments[1],
+            done: () => segments[2],
+          ),
+          segments: segments,
+          onTabSelected: (value, index) =>
+              onSelect.call(TaskStatus.values[index]),
+        ),
+      ],
+    );
+  }
+}
+
+class _PriorityFilterWidget extends StatelessWidget {
+  const _PriorityFilterWidget({this.item, required this.onSelect});
+
+  final TaskPriority? item;
+  final void Function(TaskPriority value) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final segments = [
+      SegmentData(title: context.strings.low),
+      SegmentData(title: context.strings.medium),
+      SegmentData(title: context.strings.high, icon: AppIcons.icFlag),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          context.strings.priority,
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        SizedBox(height: 10),
+        SegmentButtonsWidget(
+          selected: item?.when(
+            low: () => segments[0],
+            medium: () => segments[1],
+            high: () => segments[2],
+          ),
+          segments: segments,
+          onTabSelected: (value, index) =>
+              onSelect.call(TaskPriority.values[index]),
+        ),
+      ],
+    );
+  }
+}
+
+class _DateFilterWidget extends StatelessWidget {
+  const _DateFilterWidget({
+    this.startDate,
+    this.endDate,
+    required this.onSelect,
+  });
+
+  final DateTime? startDate;
+  final DateTime? endDate;
+  final void Function(DateTime?, DateTime?) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          context.strings.date,
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        SizedBox(height: 10),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: DatePickerWidget(
+                selected: startDate,
+                enablePastDates: true,
+                hintText: context.strings.startDate,
+                onDateChange: (value) => onSelect.call(value, endDate),
+              ),
+            ),
+            SizedBox(width: 10),
+            Expanded(
+              child: DatePickerWidget(
+                selected: endDate,
+                enablePastDates: true,
+                hintText: context.strings.endDate,
+                onDateChange: (value) => onSelect.call(startDate, value),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _DueDateFilterWidget extends StatelessWidget {
+  const _DueDateFilterWidget({this.item, required this.onSelect});
+
+  final String? item;
+  final void Function(String value) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: filterOptionButton(
+            context: context,
+            label: context.strings.overdue,
+            icon: AppIcons.icFilterOverdue,
+            value: 'overDue',
+            selected: item == 'overDue',
+            onSelect: onSelect,
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: filterOptionButton(
+            context: context,
+            label: context.strings.dueThisMonth,
+            icon: AppIcons.icFilterDueMonth,
+            value: 'dueThisMonth',
+            selected: item == 'dueThisMonth',
+            onSelect: onSelect,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget filterOptionButton({
+    required BuildContext context,
+    required String label,
+    required String icon,
+    required String value,
+    required bool selected,
+    required void Function(String value) onSelect,
+  }) {
+    return InkWell(
+      splashColor: Colors.transparent,
+      onTap: () => onSelect.call(value),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+        decoration: BoxDecoration(
+          color: selected
+              ? Theme.of(context).primaryColor
+              : AppColors.cTabBackground,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        alignment: Alignment.center,
+        child: Row(
+          children: [
+            SvgPicture.asset(
+              icon,
+              width: 20,
+              height: 20,
+              colorFilter: ColorFilter.mode(
+                selected ? Colors.white : AppColors.cTextLight,
+                BlendMode.srcIn,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Text(
+              label,
+              style: context.textStyles.textStyle14.copyWith(
+                fontWeight: FontWeight.w600,
+                color: selected ? Colors.white : AppColors.cTextLight,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CategoryFilterWidget extends StatelessWidget {
+  const _CategoryFilterWidget({this.item, required this.onSelect});
+
+  final Category? item;
+  final void Function(Category? value) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<CategoriesCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.items,
+      builder: (context, snapshot, _) {
+        return CustomFormDropdownButton2<Category>(
+          hint: context.strings.selectCategory,
+          value: item,
+          hintIcon: SvgPicture.asset(AppIcons.icCategory),
+          dropdownItems: snapshot,
+          onChanged: (value) => onSelect.call(value),
+          itemBuilder: (item, index) {
+            final icons = CategoryIcon.fromName(item.icon);
+
+            return Row(
+              children: [
+                icons != null
+                    ? CategoryIconWidget(icon: icons, size: 24)
+                    : SvgPicture.asset(AppIcons.icCategory),
+                const SizedBox(width: 10),
+                Text(item.name, style: context.textStyles.textStyle16),
+              ],
+            );
+          },
+          selectedItemBuilder: (item, index) {
+            final icons = CategoryIcon.fromName(item.icon);
+
+            return Row(
+              children: [
+                icons != null
+                    ? CategoryIconWidget(icon: icons)
+                    : SvgPicture.asset(AppIcons.icCategory),
+                const SizedBox(width: 10),
+                Text(item.name, style: context.textStyles.textStyle16),
+              ],
+            );
+          },
+        );
+      },
+    );
+
+    return Container();
+  }
+}
+
+class _UsersFilterWidget extends StatelessWidget {
+  const _UsersFilterWidget({this.item, required this.onSelect});
+
+  final DropDown? item;
+  final void Function(DropDown? value) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<UsersCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.items,
+      builder: (context, snapshot, _) {
+        return CustomFormDropdownButton2<DropDown>(
+          hint: context.strings.selectTaskOwner,
+          value: item,
+          hintIcon: SvgPicture.asset(
+            AppIcons.icPersonMale,
+            width: 18,
+            height: 18,
+          ),
+          dropdownItems: snapshot,
+          onChanged: (value) => onSelect.call(value),
+          itemBuilder: (item, index) {
+            return Row(
+              children: [
+                Text(item.name, style: context.textStyles.textStyle16),
+              ],
+            );
+          },
+          selectedItemBuilder: (item, index) {
+            return Row(
+              children: [
+                SvgPicture.asset(AppIcons.icPersonMale, width: 18, height: 18),
+                const SizedBox(width: 10),
+                Text(item.name, style: context.textStyles.textStyle16),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 }

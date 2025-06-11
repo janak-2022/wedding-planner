@@ -47,18 +47,19 @@ class _CategoriesListWidget extends StatelessWidget {
       child: BlocBuilder<CategoriesCubit, CategoriesState>(
         builder: (context, state) {
           return state.maybeWhen(
-            success: (items) => ListView.separated(
-              itemCount: items.length,
+            loading: () => Center(child: LoadingWidget()),
+            orElse: () => ListView.separated(
+              itemCount: cubit.items.value.length,
               separatorBuilder: (_, _) => SizedBox(height: 10),
               itemBuilder: (context, index) {
+                final item = cubit.items.value[index];
+
                 return InkWell(
-                  onTap: () => cubit.selected.value = items[index],
-                  child: _CategoryItemWidget(item: items[index]),
+                  onTap: () => cubit.selected.value = item,
+                  child: _CategoryItemWidget(item: item),
                 );
               },
             ),
-            loading: () => Center(child: LoadingWidget()),
-            orElse: () => Center(child: LoadingWidget()),
           );
         },
       ),
@@ -141,7 +142,7 @@ class _CategoryButtonWidget extends StatelessWidget {
     return BlocBuilder<CategoriesCubit, CategoriesState>(
       builder: (context, state) {
         return state.maybeWhen(
-          success: (items) => BottomContainerWidget(
+          success: () => BottomContainerWidget(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -152,19 +153,24 @@ class _CategoryButtonWidget extends StatelessWidget {
                   onPressed: () => cubit.onCreateCategory(context),
                 ),
                 SizedBox(height: 20),
-                ButtonWidget(
-                  text: context.strings.save,
-                  state: items.isNotEmpty
-                      ? ButtonState.enable
-                      : ButtonState.disable,
-                  onPressed: () {
-                    if (cubit.selected.value != null) {
-                      context.pop(cubit.selected.value);
-                    } else {
-                      context.strings.erSelectCategoryInvalid.showToast();
-                    }
+                ValueListenableBuilder(
+                  valueListenable: cubit.selected,
+                  builder: (context, snapshot, _) {
+                    return ButtonWidget(
+                      text: context.strings.save,
+                      state: snapshot != null
+                          ? ButtonState.enable
+                          : ButtonState.disable,
+                      onPressed: () {
+                        if (snapshot != null) {
+                          context.pop(cubit.selected.value);
+                        } else {
+                          context.strings.erSelectCategoryInvalid.showToast();
+                        }
+                      },
+                      autoResize: false,
+                    );
                   },
-                  autoResize: false,
                 ),
               ],
             ),

@@ -573,6 +573,9 @@ class English implements Translation {
   String get filter => "Filter";
 
   @override
+  String get priority => 'Priority';
+
+  @override
   String get notInvited => "Not Invited";
 
   @override
@@ -963,4 +966,19 @@ class English implements Translation {
 
   @override
   String get overdue => 'Overdue';
+
+  @override
+  String get startDate => 'Start Date';
+
+  @override
+  String get endDate => 'End Date';
+
+  @override
+  String get dueThisMonth => 'Due this Month';
+
+  @override
+  String get selectCategory => 'Select Category';
+
+  @override
+  String get selectTaskOwner => 'Select Task Owner';
 }

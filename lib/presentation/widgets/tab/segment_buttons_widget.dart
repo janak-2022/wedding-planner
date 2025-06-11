@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class SegmentData {
@@ -101,14 +102,25 @@ class _SegmentButtonWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
       ),
       alignment: Alignment.center,
-      child: Text(
-        item.title,
-        style: context.textStyles.textStyle14.copyWith(
-          color: checked
-              ? Theme.of(context).primaryColorDark
-              : AppColors.cTextDark,
-          fontWeight: FontWeight.w500,
-        ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          ...item.icon != null
+              ? [
+                  SvgPicture.asset(item.icon!, width: 20, height: 20),
+                  const SizedBox(width: 6),
+                ]
+              : [],
+          Text(
+            item.title,
+            style: context.textStyles.textStyle14.copyWith(
+              color: checked
+                  ? Theme.of(context).primaryColorDark
+                  : AppColors.cTextDark,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
       ),
     );
   }
