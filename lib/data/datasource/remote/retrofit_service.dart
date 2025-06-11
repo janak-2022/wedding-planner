@@ -174,7 +174,7 @@ abstract class RetrofitService {
     @Field(pkAttachment) String param,
   );
 
-  @POST(epGuestMove)
+  @PATCH(epGuestMove)
   Future<HttpResponse<BaseResponse>> moveGuests(@Body() GuestMoveParams params);
 
   @POST("{${fullPath}}")

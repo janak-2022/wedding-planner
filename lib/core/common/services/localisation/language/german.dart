@@ -851,20 +851,23 @@ class German implements Translation {
   String get sortNameZToA => 'Name Z → A';
 
   @override
-  String get moveTo => 'Move To...';
+  String get moveToButton => 'Move To...';
 
   @override
   String get move => 'Move';
 
   @override
-  String get moveToStatus => 'Move To Status';
+  String get moveTo => 'Move To';
 
   @override
   String get deleteCategoryMessage =>
       'Are you sure you want to delete this Category? This action cannot be undone.';
 
   @override
-  String get erSelectStatusInvalid => 'Please select status where you to move.';
+  String get erSelectStatusInvalid => 'Please select status to move.';
+
+  @override
+  String get erSelectItemEmpty => 'Please select an item to move.';
 
   @override
   String get erMoveGuestSelect => 'Please select guest to move.';
@@ -916,4 +919,18 @@ class German implements Translation {
 
   @override
   String get title => 'Title';
+
+  @override
+  String get erSelectTableItemEmpty => 'Please select table to move.';
+
+  @override
+  String get erSelectMenuItemEmpty => 'Please select menu to move.';
+
+  @override
+  String get erSelectRelationshipItemEmpty =>
+      'Please select relationship to move.';
+
+  @override
+  String get erSelectAccommodationItemEmpty =>
+      'Please select accommodation move.';
 }

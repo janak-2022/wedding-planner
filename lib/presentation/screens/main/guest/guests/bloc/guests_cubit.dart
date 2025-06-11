@@ -273,7 +273,7 @@ class GuestsCubit extends Cubit<GuestsState> {
       return;
     }
 
-    final result = await showMoveStatusDialog(context);
+    final result = await showMoveGuestDialog(context, currentPage.value);
 
     if (result != null) {
       LoadingDialog(context).show();
@@ -281,7 +281,7 @@ class GuestsCubit extends Cubit<GuestsState> {
       final params = GuestMoveParams(
         guests: ids,
         field: getGroupName(currentPage.value),
-        value: result.name,
+        value: result,
       );
 
       (await _moveGuestsUC(params)).fold(
@@ -290,6 +290,7 @@ class GuestsCubit extends Cubit<GuestsState> {
         },
         (response) {
           LoadingDialog(context).hide();
+          MoveDeleteAlertManager.instance.close();
           onClearSelection();
           onRefresh();
         },

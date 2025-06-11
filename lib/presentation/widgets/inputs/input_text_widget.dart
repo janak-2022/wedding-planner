@@ -13,6 +13,7 @@ class InputTextWidget extends StatefulWidget {
     this.keyboardType,
     this.textInputAction,
     this.onSubmitted,
+    this.onChanged,
     this.validator,
     this.autoValidateMode,
     this.textCapitalization = TextCapitalization.none,
@@ -33,6 +34,7 @@ class InputTextWidget extends StatefulWidget {
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onSubmitted;
+  final ValueChanged<String>? onChanged;
   final TextCapitalization textCapitalization;
   final FormFieldValidator<String>? validator;
   final Widget? prefixIcon;
@@ -64,6 +66,7 @@ class _InputTextWidgetState extends State<InputTextWidget> {
       textInputAction: widget.textInputAction,
       autovalidateMode: widget.autoValidateMode,
       onFieldSubmitted: widget.onSubmitted,
+      onChanged: widget.onChanged,
       enabled: widget.enabled,
       maxLength: widget.maxLength,
       onTap: () {

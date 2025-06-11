@@ -25,7 +25,7 @@ class MoveDeleteContainerWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           TextButton(
-            child: Text(context.strings.moveTo),
+            child: Text(context.strings.moveToButton),
             style: TextButton.styleFrom(
               textStyle: context.textStyles.textStyle16.copyWith(
                 fontWeight: FontWeight.w600,
@@ -33,7 +33,7 @@ class MoveDeleteContainerWidget extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
               tapTargetSize: MaterialTapTargetSize.padded,
             ),
-            onPressed: () => onActionSelected(context.strings.moveTo),
+            onPressed: () => onActionSelected(context.strings.moveToButton),
           ),
           TextButton(
             child: Text(context.strings.delete),

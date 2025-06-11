@@ -29,7 +29,7 @@ class _StatusBottomSheetWidgetState extends State<StatusBottomSheetWidget> {
                 children: [
                   SizedBox(width: 20),
                   Text(
-                    context.strings.moveToStatus,
+                    context.strings.moveTo,
                     style: context.textStyles.textStyle22.copyWith(
                       fontWeight: FontWeight.w700,
                     ),

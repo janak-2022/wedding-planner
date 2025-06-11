@@ -42,7 +42,7 @@ class _GuestListScreenState extends State<GuestsScreen>
         MoveDeleteAlertManager.instance.showMoveDeleteDialog(
           context,
           onActionSelected: (action) {
-            if (action == context.strings.moveTo) {
+            if (action == context.strings.moveToButton) {
               cubit.onMoveGuests(context);
             } else if (action == context.strings.delete) {
               cubit.onDeleteGuests(context);
