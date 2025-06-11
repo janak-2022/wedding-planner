@@ -144,15 +144,17 @@ class _CompanionDetailsWidgetState extends State<_CompanionDetailsWidget> {
 
       if ((item.age ?? 0) > 0 && (item.age ?? 0) <= 2) {
         ageGroup.value = AgeGroup.baby;
+        _onUpdateItem(context, item.copyWith(ageGroup: AgeGroup.baby));
       } else if ((item.age ?? 0) > 2 && (item.age ?? 0) <= 17) {
         ageGroup.value = AgeGroup.child;
+        _onUpdateItem(context, item.copyWith(ageGroup: AgeGroup.child));
       } else if ((item.age ?? 0) > 17) {
         ageGroup.value = AgeGroup.adult;
+        _onUpdateItem(context, item.copyWith(ageGroup: AgeGroup.adult));
       } else {
         ageGroup.value = null;
+        _onUpdateItem(context, item.copyWith(ageGroup: null));
       }
-
-      _onUpdateItem(context, item);
     });
 
     gender.addListener(() {

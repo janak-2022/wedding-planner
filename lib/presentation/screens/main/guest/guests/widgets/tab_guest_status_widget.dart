@@ -70,10 +70,12 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
               );
             },
             failed: (error) {
-              return NoDataFoundWidget(
-                image: AppIcons.icNoGuestData,
-                title: context.strings.noGuestTitle,
-                description: context.strings.noGuestDescription,
+              return Center(
+                child: NoDataFoundWidget(
+                  image: AppIcons.icNoGuestData,
+                  title: context.strings.noGuestTitle,
+                  description: context.strings.noGuestDescription,
+                ),
               );
             },
             orElse: () => Center(child: LoadingWidget()),
@@ -134,7 +136,11 @@ class _GuestStatusContentWidget extends StatelessWidget {
                 cubit.selection.value = cubit.selection.value;
                 cubit.onUpdateCounter();
               } else {
-                cubit.onGuestDetails(context, id: value.id);
+                if (value.isCompanion) {
+                  cubit.onGuestDetails(context, id: value.mainGuest?.id);
+                } else {
+                  cubit.onGuestDetails(context, id: value.id);
+                }
               }
             },
           ),
@@ -161,25 +167,29 @@ class _GuestListWidget extends StatelessWidget {
         return Divider(height: 10, color: Colors.transparent);
       },
       itemBuilder: (context, index) {
-        return items[index].companions.isNotEmpty
+        final item = items[index];
+
+        return item.companions.isNotEmpty
             ? CollapsibleWidget(
                 title: (snapshot) {
                   return _GuestInfoWidget(
-                    item: items[index],
+                    item: item,
                     expanded: snapshot,
                     onTap: (item) => onTap.call(item, index),
                   );
                 },
                 content: _GuestMemberList(
-                  items: items[index].companions,
+                  items: item.companions,
                   onTap: (value, i) {
-                    final t = [...items[index].companions]..[i] = value;
-                    onTap.call(items[index].copyWith(companions: t), index);
+                    final t = [...item.companions]..[i] = value;
+                    onTap.call(item.copyWith(companions: t), index);
                   },
                 ),
               )
+            : item.isCompanion
+            ? _GuestCompanionWidget(item: item, index: index, onTap: onTap)
             : _GuestInfoWidget(
-                item: items[index],
+                item: item,
                 expanded: false,
                 onTap: (item) => onTap.call(item, index),
               );
@@ -222,7 +232,14 @@ class _GuestInfoWidget extends StatelessWidget {
               : SizedBox(height: 20),
           Expanded(
             child: InkWell(
-              onTap: () => onTap.call(item),
+              splashColor: Colors.transparent,
+              onTap: () {
+                if (cubit.selection.value) {
+                  onTap.call(item.toggleSelection(!item.isSelected));
+                } else {
+                  onTap.call(item);
+                }
+              },
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -265,7 +282,7 @@ class _GuestInfoWidget extends StatelessWidget {
 class _ShortCompanionsWidget extends StatelessWidget {
   const _ShortCompanionsWidget({required this.items});
 
-  final List<Companion> items;
+  final List<Guest> items;
 
   @override
   Widget build(BuildContext context) {
@@ -288,13 +305,11 @@ class _ShortCompanionsWidget extends StatelessWidget {
 class _GuestMemberList extends StatelessWidget {
   const _GuestMemberList({required this.items, required this.onTap});
 
-  final List<Companion> items;
-  final void Function(Companion value, int index) onTap;
+  final List<Guest> items;
+  final void Function(Guest value, int index) onTap;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<GuestsCubit>();
-
     return items.isEmpty
         ? SizedBox.shrink()
         : BorderedContainerWidget(
@@ -306,50 +321,106 @@ class _GuestMemberList extends StatelessWidget {
                 return Divider(height: 10, color: Colors.transparent);
               },
               itemBuilder: (context, index) {
-                return ContainerWidget(
-                  background: AppColors.cTabBackground,
-                  padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      cubit.selection.value
-                          ? Padding(
-                              padding: const EdgeInsets.only(right: 10),
-                              child: CheckboxWidget(
-                                value: items[index].selected,
-                                size: 20,
-                                onChanged: (value) {
-                                  onTap.call(
-                                    items[index].copyWith(selected: value),
-                                    index,
-                                  );
-                                },
-                              ),
-                            )
-                          : SizedBox(height: 20),
-                      Text(
-                        items[index].fullName,
-                        style: context.textStyles.textStyle14.copyWith(
-                          fontWeight: FontWeight.w500,
-                          height: 1,
-                        ),
-                      ),
-                      Spacer(),
-                      TextButton(
-                        child: Text(
-                          items[index].ageGroup?.name.capitalize() ?? '',
-                          style: context.textStyles.textStyle12.copyWith(
-                            fontWeight: FontWeight.w500,
-                            color: Theme.of(context).primaryColorDark,
-                          ),
-                        ),
-                        onPressed: () {},
-                      ),
-                    ],
-                  ),
+                return _GuestCompanionWidget(
+                  item: items[index],
+                  index: index,
+                  onTap: onTap,
                 );
               },
             ),
           );
+  }
+}
+
+class _GuestCompanionWidget extends StatelessWidget {
+  const _GuestCompanionWidget({
+    required this.item,
+    required this.index,
+    required this.onTap,
+  });
+
+  final Guest item;
+  final int index;
+  final void Function(Guest value, int index) onTap;
+
+  String getMainGuestName(BuildContext context, String name) {
+    if (name.isNotEmpty) {
+      return '${name.firstName}\'s ${context.strings.companion}';
+    }
+
+    return '';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
+    return InkWell(
+      splashColor: Colors.transparent,
+      onTap: () {
+        if (cubit.selection.value) {
+          onTap.call(item.copyWith(selected: !item.isSelected), index);
+        } else {
+          onTap.call(item, index);
+        }
+      },
+      child: ContainerWidget(
+        background: AppColors.cTabBackground,
+        padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            cubit.selection.value
+                ? Padding(
+                    padding: const EdgeInsets.only(right: 10),
+                    child: CheckboxWidget(
+                      value: item.selected,
+                      size: 20,
+                      onChanged: (value) {
+                        onTap.call(item.copyWith(selected: value), index);
+                      },
+                    ),
+                  )
+                : SizedBox(height: 20),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.fullName,
+                  style: context.textStyles.textStyle14.copyWith(
+                    fontWeight: FontWeight.w500,
+                    height: 1,
+                  ),
+                ),
+                ...item.mainGuest != null
+                    ? [
+                        SizedBox(height: 8),
+                        ColoredLabelWidget(
+                          text: getMainGuestName(
+                            context,
+                            item.mainGuest?.fullName ?? '',
+                          ),
+                          backgroundColor: AppColors.bluePrimarySwatch.shade200,
+                          foregroundColor: Theme.of(context).primaryColorDark,
+                        ),
+                      ]
+                    : [],
+              ],
+            ),
+            Spacer(),
+            TextButton(
+              child: Text(
+                item.ageGroup?.name.capitalize() ?? '',
+                style: context.textStyles.textStyle12.copyWith(
+                  fontWeight: FontWeight.w500,
+                  color: Theme.of(context).primaryColorDark,
+                ),
+              ),
+              onPressed: () {},
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
