@@ -13,7 +13,7 @@ abstract class ChecklistFilterData with _$ChecklistFilterData {
     TaskPriority? priority,
     DateTime? startDate,
     DateTime? endDate,
-    String? dueDate,
+    DueStatus? dueDate,
     Category? category,
     DropDown? owner,
     @Default(<DropDown>[]) List<DropDown> tags,

@@ -223,12 +223,13 @@ class _CheckListFiltersWidget extends StatelessWidget {
       );
     }
 
-    if (data.dueDate?.isNotEmpty ?? false) {
+    if (data.dueDate != null) {
       filters.add(
         FilterItemWidget(
-          text: data.dueDate == 'overDue'
-              ? context.strings.overdue
-              : context.strings.dueThisMonth,
+          text: data.dueDate!.when(
+            overdue: () => context.strings.overdue,
+            dueThisMonth: () => context.strings.dueThisMonth,
+          ),
           onRemove: () {
             _onFilterUpdated(context, data.copyWith(dueDate: null));
           },

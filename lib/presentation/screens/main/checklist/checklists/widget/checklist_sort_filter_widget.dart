@@ -322,80 +322,59 @@ class _DateFilterWidget extends StatelessWidget {
 class _DueDateFilterWidget extends StatelessWidget {
   const _DueDateFilterWidget({this.item, required this.onSelect});
 
-  final String? item;
-  final void Function(String value) onSelect;
+  final DueStatus? item;
+  final void Function(DueStatus value) onSelect;
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      children: [
-        Expanded(
-          child: filterOptionButton(
-            context: context,
-            label: context.strings.overdue,
-            icon: AppIcons.icFilterOverdue,
-            value: 'overDue',
-            selected: item == 'overDue',
-            onSelect: onSelect,
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: filterOptionButton(
-            context: context,
-            label: context.strings.dueThisMonth,
-            icon: AppIcons.icFilterDueMonth,
-            value: 'dueThisMonth',
-            selected: item == 'dueThisMonth',
-            onSelect: onSelect,
-          ),
-        ),
-      ],
-    );
-  }
+      children: List.generate(DueStatus.values.length, (index) {
+        final selected = item == DueStatus.values[index];
 
-  Widget filterOptionButton({
-    required BuildContext context,
-    required String label,
-    required String icon,
-    required String value,
-    required bool selected,
-    required void Function(String value) onSelect,
-  }) {
-    return InkWell(
-      splashColor: Colors.transparent,
-      onTap: () => onSelect.call(value),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-        decoration: BoxDecoration(
-          color: selected
-              ? Theme.of(context).primaryColor
-              : AppColors.cTabBackground,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        alignment: Alignment.center,
-        child: Row(
-          children: [
-            SvgPicture.asset(
-              icon,
-              width: 20,
-              height: 20,
-              colorFilter: ColorFilter.mode(
-                selected ? Colors.white : AppColors.cTextLight,
-                BlendMode.srcIn,
+        return Expanded(
+          child: InkWell(
+            splashColor: Colors.transparent,
+            onTap: () => onSelect.call(DueStatus.values[index]),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+              decoration: BoxDecoration(
+                color: selected
+                    ? Theme.of(context).primaryColor
+                    : AppColors.cTabBackground,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              alignment: Alignment.center,
+              child: Row(
+                children: [
+                  SvgPicture.asset(
+                    DueStatus.values[index].when(
+                      overdue: () => AppIcons.icFilterOverdue,
+                      dueThisMonth: () => AppIcons.icFilterDueMonth,
+                    ),
+                    width: 20,
+                    height: 20,
+                    colorFilter: ColorFilter.mode(
+                      selected ? Colors.white : AppColors.cTextLight,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(
+                    DueStatus.values[index].when(
+                      overdue: () => context.strings.overdue,
+                      dueThisMonth: () => context.strings.dueThisMonth,
+                    ),
+                    style: context.textStyles.textStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: selected ? Colors.white : AppColors.cTextLight,
+                    ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(width: 10),
-            Text(
-              label,
-              style: context.textStyles.textStyle14.copyWith(
-                fontWeight: FontWeight.w600,
-                color: selected ? Colors.white : AppColors.cTextLight,
-              ),
-            ),
-          ],
-        ),
-      ),
+          ),
+        );
+      }),
     );
   }
 }
