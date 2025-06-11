@@ -601,5 +601,5 @@ abstract interface class Translation {
 
   String get title;
 
-
+  String get erSelectCategoryInvalid;
 }

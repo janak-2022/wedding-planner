@@ -933,4 +933,7 @@ class German implements Translation {
   @override
   String get erSelectAccommodationItemEmpty =>
       'Please select accommodation move.';
+
+  @override
+  String get erSelectCategoryInvalid => 'Please select category.';
 }

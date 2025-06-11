@@ -10,6 +10,7 @@ class CategoriesCubit extends Cubit<CategoriesState> {
   CategoriesCubit(this._getCategoryUC) : super(const CategoriesState.initial());
 
   final GetCategoryUC _getCategoryUC;
+  final selected = ValueNotifier<Category?>(null);
 
   void init() {
     _getCategory();
