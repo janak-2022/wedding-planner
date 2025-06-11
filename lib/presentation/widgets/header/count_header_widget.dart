@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:primer_progress_bar/primer_progress_bar.dart';
 
@@ -14,10 +15,12 @@ class CountHeaderWidget extends StatelessWidget {
     super.key,
     required this.title,
     required this.items,
+    this.isEdit,
   });
 
   final String title;
   final List<CountData> items;
+  final bool? isEdit;
 
   List<Segment> _getSegments(BuildContext context) {
     return List.generate(items.length, (index) {
@@ -35,12 +38,25 @@ class CountHeaderWidget extends StatelessWidget {
     return ContainerWidget(
       child: Column(
         children: [
-          Text(
-            '${title}: ${total}',
-            style: context.textStyles.textStyle16.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-            textAlign: TextAlign.center,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Text(
+                  '${title}: ${total}',
+                  style: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+
+              if (isEdit == true)
+                IconButton(
+                  onPressed: () {},
+                  icon: SvgPicture.asset(AppIcons.icEditDropdown),
+                ),
+            ],
           ),
           const SizedBox(height: 10),
           PrimerProgressBar(

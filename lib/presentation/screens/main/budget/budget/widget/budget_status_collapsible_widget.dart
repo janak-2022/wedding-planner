@@ -1,0 +1,91 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+class BudgetStatusCollapsibleWidget extends StatefulWidget {
+  const BudgetStatusCollapsibleWidget({
+    super.key,
+    required this.title,
+    required this.content,
+    this.initiallyExpanded = false,
+    this.selectionWidget = const SizedBox.shrink(),
+  });
+
+  final String title;
+  final Widget content;
+  final bool initiallyExpanded;
+  final Widget selectionWidget;
+
+  @override
+  State<BudgetStatusCollapsibleWidget> createState() =>
+      _BudgetStatusCollapsibleWidgetState();
+}
+
+class _BudgetStatusCollapsibleWidgetState
+    extends State<BudgetStatusCollapsibleWidget> {
+  late ValueNotifier<bool> _isExpanded;
+
+  @override
+  void initState() {
+    super.initState();
+    _isExpanded = ValueNotifier<bool>(widget.initiallyExpanded);
+  }
+
+  @override
+  void dispose() {
+    _isExpanded.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: _isExpanded,
+      builder: (context, snapshot, _) {
+        return Column(
+          children: [
+            InkWell(
+              onTap: () => _isExpanded.value = !snapshot,
+              splashColor: Colors.transparent,
+              child: Container(
+                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                decoration: BoxDecoration(
+                  color: AppColors.cTabBackground,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Row(
+                  children: [
+                    widget.selectionWidget,
+                    Expanded(
+                      child: Text(
+                        '${widget.title}',
+                        style: context.textStyles.textStyle16.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    Transform.rotate(
+                      angle: snapshot ? math.pi / 2 : -math.pi / 2,
+                      child: Icon(
+                        Icons.arrow_back_ios_new_rounded,
+                        size: 16,
+                        color: AppColors.cInputIcon,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 100),
+              curve: Curves.easeInOut,
+              alignment: Alignment.topCenter,
+              child: snapshot ? widget.content : const SizedBox.shrink(),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}

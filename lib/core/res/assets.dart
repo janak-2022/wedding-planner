@@ -71,6 +71,8 @@ class AppIcons {
   static const icStatusPending = 'assets/icons/ic_status_pending.svg';
   static const icStatusDeclined = 'assets/icons/ic_status_declined.svg';
   static const icStatusAttending = 'assets/icons/ic_status_attending.svg';
+  static const icWeddingDress = 'assets/icons/ic_wedding_dress.svg';
+  static const icMoney = 'assets/icons/ic_money.svg';
 }
 
 class AppImages {

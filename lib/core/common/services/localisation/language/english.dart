@@ -863,6 +863,18 @@ class English implements Translation {
       'Are you sure you want to delete this Category? This action cannot be undone.';
 
   @override
+  String get totalBudget => 'Total Budget';
+
+  @override
+  String get paid => 'Paid';
+
+  @override
+  String get planned => 'Planned';
+
+  @override
+  String get remaining => 'Remaining';
+
+  @override
   String get erSelectStatusInvalid => 'Please select status where you to move.';
 
   @override
@@ -876,4 +888,31 @@ class English implements Translation {
 
   @override
   String get erTitleEmpty => "Please enter title.";
+
+  @override
+  String get addExpanse => 'Add Expanse';
+
+  @override
+  String get expenseTitle => 'Expense Title';
+
+  @override
+  String get budgetAmount => 'Budget Amount';
+
+  @override
+  String get erExpanseTitleEmpty => "Please enter Expense title.";
+
+  @override
+  String get erBudgetAmountEmpty => "Please enter Budget Amount.";
+
+  @override
+  String get erPaymentTypeEmpty => "Please select Payment Type.";
+
+  @override
+  String get payment => 'Payment';
+
+  @override
+  String get addPayment => 'Add Payment';
+
+  @override
+  String get title => 'Title';
 }

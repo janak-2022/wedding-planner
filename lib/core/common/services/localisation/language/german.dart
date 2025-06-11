@@ -877,4 +877,43 @@ class German implements Translation {
 
   @override
   String get erTitleEmpty => "Please enter title.";
+
+  @override
+  String get totalBudget => 'Total Budget';
+
+  @override
+  String get paid => 'Paid';
+
+  @override
+  String get planned => 'Planned';
+
+  @override
+  String get remaining => 'Remaining';
+
+  @override
+  String get addExpanse => 'Add Expanse';
+
+  @override
+  String get expenseTitle => 'Expense Title';
+
+  @override
+  String get budgetAmount => 'Budget Amount';
+
+  @override
+  String get erExpanseTitleEmpty => "Please enter Expense title.";
+
+  @override
+  String get erBudgetAmountEmpty => "Please enter Budget Amount.";
+
+  @override
+  String get erPaymentTypeEmpty => "Please select Payment Type.";
+
+  @override
+  String get payment => 'Payment';
+
+  @override
+  String get addPayment => 'Add Payment';
+
+  @override
+  String get title => 'Title';
 }

@@ -34,6 +34,7 @@ class RoutesNames {
   static const String guestAnalytics = "guest-analytics";
   static const String imageView = 'image-view';
   static const String budget = 'budget';
+  static const String createExpense = 'create-expense';
   static const String supplier = 'supplier';
 }
 
@@ -290,6 +291,22 @@ class CreateCategoryRoute extends GoRouteData {
     return BlocProvider(
       create: (context) => sl<CreateCategoryCubit>(),
       child: sl<CreateCategoryScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<CreateExpenseRoute>(
+  name: RoutesNames.createExpense,
+  path: '${RoutesNames.root}${RoutesNames.createExpense}',
+)
+class CreateExpenseRoute extends GoRouteData {
+  const CreateExpenseRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CreateExpenseCubit>(),
+      child: sl<CreateExpenseScreen>(),
     );
   }
 }

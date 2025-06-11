@@ -555,6 +555,14 @@ abstract interface class Translation {
 
   String get deleteCategoryMessage;
 
+  String get totalBudget;
+
+  String get remaining;
+
+  String get planned;
+
+  String get paid;
+
   String get erSelectStatusInvalid;
 
   String get erMoveGuestSelect;
@@ -564,4 +572,24 @@ abstract interface class Translation {
   String get selected;
 
   String get erTitleEmpty;
+
+  String get addExpanse;
+
+  String get expenseTitle;
+
+  String get budgetAmount;
+
+  String get erExpanseTitleEmpty;
+
+  String get erBudgetAmountEmpty;
+
+  String get erPaymentTypeEmpty;
+
+  String get payment;
+
+  String get addPayment;
+
+  String get title;
+
+
 }
