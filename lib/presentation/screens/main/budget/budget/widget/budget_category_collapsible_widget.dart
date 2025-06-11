@@ -96,6 +96,7 @@ class _BudgetCategoryCollapsibleWidgetState
                             maxTotalValue: 2,
                             barStyle: SegmentedBarStyle(
                               gap: 0.1,
+                              size: 8,
                               padding: EdgeInsets.zero,
                             ),
                             segments: List.generate(2, (index) {

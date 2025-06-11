@@ -204,6 +204,7 @@ class _DateCollapsibleSectionWidgetState
                             maxTotalValue: total,
                             barStyle: SegmentedBarStyle(
                               gap: 0.1,
+                              size: 8,
                               padding: EdgeInsets.zero,
                             ),
                             segments: [
