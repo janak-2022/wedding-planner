@@ -165,7 +165,7 @@ class _GuestFilterWidget extends StatelessWidget {
                   children: [
                     InkWell(
                       splashColor: Colors.transparent,
-                      child: _GuestFilterIconWidget(),
+                      child: FilterIconWidget(),
                       onTap: () => cubit.openSortFilterDialog(context),
                     ),
                     SizedBox(width: 10),
@@ -175,22 +175,6 @@ class _GuestFilterWidget extends StatelessWidget {
               )
             : SizedBox.shrink();
       },
-    );
-  }
-}
-
-class _GuestFilterIconWidget extends StatelessWidget {
-  const _GuestFilterIconWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.bluePrimarySwatch.shade50,
-        borderRadius: BorderRadius.circular(26),
-      ),
-      padding: EdgeInsets.symmetric(vertical: 4, horizontal: 16),
-      child: SvgPicture.asset(AppIcons.icFilter),
     );
   }
 }
@@ -212,7 +196,7 @@ class _GuestFiltersWidget extends StatelessWidget {
 
     if (data.sortBy != null) {
       filters.add(
-        _GuestFilterItems(
+        FilterItemWidget(
           text: data.sortBy!.name,
           onRemove: () {
             _onFilterUpdated(context, data.copyWith(sortBy: null));
@@ -223,7 +207,7 @@ class _GuestFiltersWidget extends StatelessWidget {
 
     if (data.status != null) {
       filters.add(
-        _GuestFilterItems(
+        FilterItemWidget(
           text: data.status!.localizedValue(context),
           onRemove: () {
             _onFilterUpdated(context, data.copyWith(status: null));
@@ -234,7 +218,7 @@ class _GuestFiltersWidget extends StatelessWidget {
 
     if (data.minAge > 0 || data.maxAge < 100) {
       filters.add(
-        _GuestFilterItems(
+        FilterItemWidget(
           text: '${context.strings.age}: ${data.minAge} - ${data.maxAge}',
           onRemove: () {
             _onFilterUpdated(context, data.copyWith(minAge: 0, maxAge: 100));
@@ -245,7 +229,7 @@ class _GuestFiltersWidget extends StatelessWidget {
 
     if (data.ageGroup != null) {
       filters.addAll([
-        _GuestFilterItems(
+        FilterItemWidget(
           text: data.ageGroup!.localizedValue(context),
           onRemove: () {
             _onFilterUpdated(context, data.copyWith(ageGroup: null));
@@ -256,7 +240,7 @@ class _GuestFiltersWidget extends StatelessWidget {
 
     if (data.gender != null) {
       filters.add(
-        _GuestFilterItems(
+        FilterItemWidget(
           text: data.gender!.localizedValue(context),
           onRemove: () {
             _onFilterUpdated(context, data.copyWith(gender: null));
@@ -267,7 +251,7 @@ class _GuestFiltersWidget extends StatelessWidget {
 
     if (data.table != null) {
       filters.add(
-        _GuestFilterItems(
+        FilterItemWidget(
           text: data.table!.name,
           onRemove: () {
             _onFilterUpdated(context, data.copyWith(table: null));
@@ -278,7 +262,7 @@ class _GuestFiltersWidget extends StatelessWidget {
 
     if (data.menu != null) {
       filters.add(
-        _GuestFilterItems(
+        FilterItemWidget(
           text: data.menu!.name,
           onRemove: () {
             _onFilterUpdated(context, data.copyWith(menu: null));
@@ -289,7 +273,7 @@ class _GuestFiltersWidget extends StatelessWidget {
 
     if (data.relationship != null) {
       filters.add(
-        _GuestFilterItems(
+        FilterItemWidget(
           text: data.relationship!.name,
           onRemove: () {
             _onFilterUpdated(context, data.copyWith(relationship: null));
@@ -300,7 +284,7 @@ class _GuestFiltersWidget extends StatelessWidget {
 
     if (data.accommodation != null) {
       filters.add(
-        _GuestFilterItems(
+        FilterItemWidget(
           text: data.accommodation!.name,
           onRemove: () {
             _onFilterUpdated(context, data.copyWith(accommodation: null));
@@ -312,7 +296,7 @@ class _GuestFiltersWidget extends StatelessWidget {
     if (data.tags.isNotEmpty) {
       filters.addAll(
         List.generate(data.tags.length, (index) {
-          return _GuestFilterItems(
+          return FilterItemWidget(
             text: data.tags[index].name,
             onRemove: () {
               final items = [...data.tags]..removeAt(index);
@@ -330,55 +314,5 @@ class _GuestFiltersWidget extends StatelessWidget {
             child: Row(children: filters),
           )
         : const SizedBox.shrink();
-  }
-}
-
-class _GuestFilterItems extends StatelessWidget {
-  const _GuestFilterItems({
-    required this.text,
-    this.space = 10,
-    required this.onRemove,
-  });
-
-  final String text;
-  final double space;
-  final VoidCallback onRemove;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.bluePrimarySwatch.shade50,
-        borderRadius: BorderRadius.circular(26),
-      ),
-      margin: EdgeInsets.only(right: space),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          SizedBox(width: 10),
-          Text(
-            text,
-            style: context.textStyles.textStyle14.copyWith(
-              fontWeight: FontWeight.w600,
-              color: Theme.of(context).primaryColor,
-              height: 0.5,
-            ),
-          ),
-          IconButton(
-            icon: Icon(Icons.cancel),
-            style: IconButton.styleFrom(
-              iconSize: 20,
-              backgroundColor: Colors.transparent,
-              foregroundColor: Theme.of(context).primaryColor,
-              padding: EdgeInsets.symmetric(vertical: 4, horizontal: 6),
-              minimumSize: Size.zero,
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-            onPressed: onRemove,
-          ),
-        ],
-      ),
-    );
   }
 }

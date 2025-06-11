@@ -7,6 +7,7 @@ export 'checkbox/index.dart';
 export 'construction_widget.dart';
 export 'container/index.dart';
 export 'dropdown/index.dart';
+export 'filter/index.dart';
 export 'header/index.dart';
 export 'icon/index.dart';
 export 'info/index.dart';

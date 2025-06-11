@@ -123,6 +123,7 @@ class _ChecklistScreenState extends State<ChecklistScreen>
                   );
                 },
               ),
+              _ChecklistFilterWidget(),
               Expanded(
                 child: TabBarView(
                   controller: _tabController,
@@ -140,5 +141,143 @@ class _ChecklistScreenState extends State<ChecklistScreen>
         );
       },
     );
+  }
+}
+
+class _ChecklistFilterWidget extends StatelessWidget {
+  const _ChecklistFilterWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<ChecklistCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.filter,
+      builder: (context, snapshot, _) {
+        return snapshot.filtered
+            ? Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                child: Row(
+                  children: [
+                    InkWell(
+                      splashColor: Colors.transparent,
+                      child: FilterIconWidget(),
+                      onTap: () => cubit.openSortFilterDialog(context),
+                    ),
+                    SizedBox(width: 10),
+                    Expanded(child: _CheckListFiltersWidget(data: snapshot)),
+                  ],
+                ),
+              )
+            : SizedBox.shrink();
+      },
+    );
+  }
+}
+
+class _CheckListFiltersWidget extends StatelessWidget {
+  const _CheckListFiltersWidget({required this.data});
+
+  final ChecklistFilterData data;
+
+  void _onFilterUpdated(BuildContext context, ChecklistFilterData data) {
+    final cubit = context.read<ChecklistCubit>();
+    cubit.filter.value = data;
+    cubit.onRefresh();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Widget> filters = [];
+
+    if (data.sortBy != null) {
+      filters.add(
+        FilterItemWidget(
+          text: data.sortBy!.name,
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(sortBy: null));
+          },
+        ),
+      );
+    }
+
+    if (data.status != null) {
+      filters.add(
+        FilterItemWidget(
+          text: data.status!.localizedValue(context),
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(status: null));
+          },
+        ),
+      );
+    }
+
+    if (data.priority != null) {
+      filters.add(
+        FilterItemWidget(
+          text: data.priority!.localizedValue(context),
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(priority: null));
+          },
+        ),
+      );
+    }
+
+    if (data.dueDate?.isNotEmpty ?? false) {
+      filters.add(
+        FilterItemWidget(
+          text: data.dueDate == 'overDue'
+              ? context.strings.overdue
+              : context.strings.dueThisMonth,
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(dueDate: null));
+          },
+        ),
+      );
+    }
+
+    if (data.category != null) {
+      filters.add(
+        FilterItemWidget(
+          text: data.category!.name,
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(category: null));
+          },
+        ),
+      );
+    }
+
+    if (data.owner != null) {
+      filters.add(
+        FilterItemWidget(
+          text: data.owner!.name,
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(owner: null));
+          },
+        ),
+      );
+    }
+
+    if (data.tags.isNotEmpty) {
+      filters.addAll(
+        List.generate(data.tags.length, (index) {
+          return FilterItemWidget(
+            text: data.tags[index].name,
+            onRemove: () {
+              final items = [...data.tags]..removeAt(index);
+              _onFilterUpdated(context, data.copyWith(tags: items));
+            },
+            space: index < data.tags.length - 1 ? 10 : 0,
+          );
+        }),
+      );
+    }
+
+    return filters.isNotEmpty
+        ? SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(children: filters),
+          )
+        : const SizedBox.shrink();
   }
 }
