@@ -14,6 +14,7 @@ abstract class Guest with _$Guest {
     @Default('') String firstName,
     @Default('') String lastName,
     @Default('') String fullName,
+    @Default(0) int age,
     Gender? gender,
     AgeGroup? ageGroup,
     Status? status,
@@ -23,15 +24,16 @@ abstract class Guest with _$Guest {
     DropDown? relationship,
     DropDown? accommodation,
     Gift? gift,
-    @Default(0) int age,
     @Default('') String address,
     @Default('') String notes,
     @Default(0) int companionCount,
-    @Default([]) List<Companion> companions,
+    @Default([]) List<Guest> companions,
     @Default([]) List<DropDown> tag,
     @Default([]) List<DynamicField> dynamicField,
     @Default([]) List<String> attachments,
     DateTime? createdAt,
+    @Default(false) bool isCompanion,
+    Guest? mainGuest,
     @JsonKey(includeFromJson: false, includeToJson: false)
     @Default(false)
     bool selected,
@@ -49,33 +51,6 @@ abstract class Guest with _$Guest {
           .toList(),
     );
   }
-}
-
-@freezed
-abstract class Companion with _$Companion {
-  const Companion._();
-
-  const factory Companion({
-    @JsonKey(name: '_id') @Default('') String id,
-    @Default('') String firstName,
-    @Default('') String lastName,
-    @Default('') String fullName,
-    int? age,
-    Gender? gender,
-    AgeGroup? ageGroup,
-    Status? status,
-    DropDown? table,
-    DropDown? menu,
-    DropDown? event,
-    @Default([]) List<DropDown> tag,
-    @Default([]) List<DynamicField> dynamicField,
-    @JsonKey(includeFromJson: false, includeToJson: false)
-    @Default(false)
-    bool selected,
-  }) = _Companion;
-
-  factory Companion.fromJson(Map<String, dynamic> json) =>
-      _$CompanionFromJson(json);
 }
 
 @freezed

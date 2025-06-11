@@ -230,7 +230,7 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position) async {
       fixedHeight: 450,
     );
 
-    return result?.name;
+    return result?.toJson();
   } else if (position == 1) {
     final cubit = context.read<TableCubit>();
 

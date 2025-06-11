@@ -935,4 +935,8 @@ class English implements Translation {
 
   @override
   String get erSelectCategoryInvalid => 'Please select category.';
+
+
+  @override
+  String get companion => 'Companion';
 }

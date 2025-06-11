@@ -52,10 +52,12 @@ class TabGuestMenuWidget extends BaseTabContainerWidget {
               );
             },
             failed: (error) {
-              return NoDataFoundWidget(
-                image: AppIcons.icNoGuestData,
-                title: context.strings.noGuestTitle,
-                description: context.strings.noGuestDescription,
+              return Center(
+                child: NoDataFoundWidget(
+                  image: AppIcons.icNoGuestData,
+                  title: context.strings.noGuestTitle,
+                  description: context.strings.noGuestDescription,
+                ),
               );
             },
             orElse: () => Center(child: LoadingWidget()),
