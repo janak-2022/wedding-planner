@@ -134,24 +134,24 @@ class _PageSkipButtonWidget extends StatelessWidget {
         return snapshot == pages.length - 1
             ? SizedBox.shrink()
             : OutlinedButton(
-              onPressed: () => cubit.onSkipIntro(context),
-              style: OutlinedButton.styleFrom(
-                backgroundColor: Colors.black.withAlpha(100),
-                foregroundColor: Colors.white,
-                side: BorderSide(color: Colors.white),
-                elevation: 10,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                onPressed: () => cubit.onSkipIntro(context),
+                style: OutlinedButton.styleFrom(
+                  backgroundColor: Colors.black.withAlpha(100),
+                  foregroundColor: Colors.white,
+                  side: BorderSide(color: Colors.white),
+                  elevation: 10,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  minimumSize: Size.zero,
+                  padding: EdgeInsets.symmetric(vertical: 0, horizontal: 12),
+                  textStyle: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w600,
+                    height: 1.5,
+                  ),
                 ),
-                minimumSize: Size.zero,
-                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 12),
-                textStyle: context.textStyles.textStyle16.copyWith(
-                  fontWeight: FontWeight.w600,
-                  height: 1.5,
-                ),
-              ),
-              child: Text(context.strings.skip),
-            );
+                child: Text(context.strings.skip),
+              );
       },
     );
   }
@@ -182,10 +182,9 @@ class _PageControlsWidget extends StatelessWidget {
                   height: 6,
                   width: snapshot == index ? 12 : 10,
                   decoration: BoxDecoration(
-                    color:
-                        snapshot == index
-                            ? AppColors.greenPrimary
-                            : Colors.white.withAlpha(102),
+                    color: snapshot == index
+                        ? AppColors.greenPrimary
+                        : Colors.white.withAlpha(102),
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -194,22 +193,22 @@ class _PageControlsWidget extends StatelessWidget {
             const SizedBox(height: 30),
             snapshot == cubit.pages.value.length - 1
                 ? BlocBuilder<LandingCubit, LandingState>(
-                  builder: (context, state) {
-                    return ButtonWidget.elevated(
-                      text: context.strings.getStarted,
-                      autoResize: false,
-                      state: state.maybeWhen(
-                        loading: () => ButtonState.loading,
-                        orElse: () => ButtonState.enable,
-                      ),
-                      onPressed: () => cubit.onNextPage(context),
-                    );
-                  },
-                )
+                    builder: (context, state) {
+                      return ButtonWidget.elevated(
+                        text: context.strings.getStarted,
+                        autoResize: false,
+                        state: state.maybeWhen(
+                          loading: () => ButtonState.loading,
+                          orElse: () => ButtonState.enable,
+                        ),
+                        onPressed: () => cubit.onNextPage(context),
+                      );
+                    },
+                  )
                 : FloatingActionButton(
-                  onPressed: () => cubit.onNextPage(context),
-                  child: const Icon(Icons.arrow_forward_rounded),
-                ),
+                    child: const Icon(Icons.arrow_forward_rounded),
+                    onPressed: () => cubit.onNextPage(context),
+                  ),
           ],
         );
       },

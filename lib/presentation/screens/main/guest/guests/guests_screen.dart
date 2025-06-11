@@ -91,8 +91,9 @@ class _GuestListScreenState extends State<GuestsScreen>
               floatingActionButton: snapshot
                   ? null
                   : FloatingActionButton(
-                      onPressed: () => cubit.onCreateGuestTap(context),
                       child: const Icon(Icons.add),
+                      heroTag: context.strings.guestList,
+                      onPressed: () => cubit.onCreateGuestTap(context),
                     ),
               body: child ?? SizedBox.shrink(),
             );

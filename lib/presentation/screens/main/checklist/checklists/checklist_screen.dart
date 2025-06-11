@@ -41,10 +41,11 @@ class _ChecklistScreenState extends State<ChecklistScreen>
         },
       ),
       floatingActionButton: FloatingActionButton(
+        child: const Icon(Icons.add),
+        heroTag: context.strings.checklist,
         onPressed: () async {
           await CreateChecklistRoute().push<bool>(context);
         },
-        child: const Icon(Icons.add),
       ),
       body: Column(
         children: [

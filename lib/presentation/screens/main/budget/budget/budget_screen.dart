@@ -31,10 +31,11 @@ class _BudgetScreenState extends State<BudgetScreen>
     return ScaffoldWidget(
       appBar: AppBarWidget(title: context.strings.budget),
       floatingActionButton: FloatingActionButton(
+        child: const Icon(Icons.add),
+        heroTag: context.strings.budget,
         onPressed: () async {
           await CreateExpenseRoute().push<bool>(context);
         },
-        child: const Icon(Icons.add),
       ),
       body: Column(
         children: [
