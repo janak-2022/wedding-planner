@@ -141,22 +141,22 @@ class _GuestTaskTabsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tabs = [
-      context.strings.todo,
-      context.strings.inProgress,
-      context.strings.done,
+    final segments = [
+      SegmentData(title: context.strings.todo),
+      SegmentData(title: context.strings.inProgress),
+      SegmentData(title: context.strings.done),
     ];
 
     return ValueListenableBuilder(
       valueListenable: task,
       builder: (context, snapshot, _) {
-        return CheckListTabsWidget(
+        return SegmentButtonsWidget(
           selected: snapshot?.when(
-            toDo: () => context.strings.todo,
-            inProgress: () => context.strings.inProgress,
-            done: () => context.strings.done,
+            toDo: () => segments[0],
+            inProgress: () => segments[1],
+            done: () => segments[2],
           ),
-          tabs: tabs,
+          segments: segments,
           validator: (value) => context.validator.validateEmptyField(
             value,
             context.strings.erTaskStatusEmpty,
@@ -202,22 +202,22 @@ class _CheckListPriorityWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tabs = [
-      context.strings.low,
-      context.strings.medium,
-      context.strings.high,
+    final segments = [
+      SegmentData(title: context.strings.low),
+      SegmentData(title: context.strings.medium),
+      SegmentData(title: context.strings.high),
     ];
 
     return ValueListenableBuilder(
       valueListenable: priority,
       builder: (context, snapshot, _) {
-        return CheckListTabsWidget(
+        return SegmentButtonsWidget(
           selected: snapshot?.when(
-            low: () => context.strings.low,
-            medium: () => context.strings.medium,
-            high: () => context.strings.high,
+            low: () => segments[0],
+            medium: () => segments[1],
+            high: () => segments[2],
           ),
-          tabs: tabs,
+          segments: segments,
           onTabSelected: (value, index) {
             priority.value = TaskPriority.values[index];
           },

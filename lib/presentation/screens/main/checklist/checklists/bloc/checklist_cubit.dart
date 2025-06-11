@@ -114,11 +114,16 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   }
 
   Future<void> openSortFilterDialog(BuildContext context) async {
-    /*final result = await showFixedHeightBottomSheetDialog<GuestFilterData>(
+    final result = await showFixedHeightBottomSheetDialog<ChecklistFilterData>(
       context,
-      child: GuestSortFilterWidget(data: filter.value),
+      child: ChecklistSortFilterWidget(data: filter.value),
       isDraggable: true,
       fixedHeight: MediaQuery.of(context).size.height * 0.9,
-    );*/
+    );
+
+    if (result != null) {
+      filter.value = result;
+      onRefresh();
+    }
   }
 }
