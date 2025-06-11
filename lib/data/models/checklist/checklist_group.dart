@@ -18,4 +18,17 @@ abstract class ChecklistGroup with _$ChecklistGroup {
 
   factory ChecklistGroup.fromJson(Map<String, dynamic> json) =>
       _$ChecklistGroupFromJson(json);
+
+  bool get selected {
+    if (checklists.isEmpty) return false;
+    return checklists.every((e) => e.selected);
+  }
+
+  ChecklistGroup toggleSelection(bool selected) {
+    final items = checklists.map((checklist) {
+      return checklist.copyWith(selected: selected);
+    }).toList();
+
+    return copyWith(checklists: items);
+  }
 }

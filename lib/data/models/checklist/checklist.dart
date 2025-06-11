@@ -27,6 +27,9 @@ abstract class Checklist with _$Checklist {
     @Default('') String note,
     @Default([]) List<String> attachments,
     @Default([]) List<DropDown> tag,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool selected,
   }) = _Checklist;
 
   factory Checklist.fromJson(Map<String, dynamic> json) =>

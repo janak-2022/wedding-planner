@@ -25,15 +25,12 @@ class TabChecklistStatusWidget extends StatelessWidget {
               valueListenable: cubit.status,
               builder: (_, snapshot, _) {
                 final counts = snapshot.reversed.toList();
-
                 final status = cubit.filter.value.status;
 
                 final items = snapshot.where((e) {
                   if (status == null) return true;
                   return e.groupName == status.toJson();
                 }).toList();
-
-                //logger.fine(items);
 
                 return ListView(
                   padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
@@ -56,6 +53,11 @@ class TabChecklistStatusWidget extends StatelessWidget {
                       items: items,
                       onTap: (value) {
                         cubit.onCreateChecklistTap(context, id: value.id);
+                      },
+                      onSelect: (value, index) {
+                        final data = [...items]..[index] = value;
+                        cubit.status.value = data;
+                        cubit.onUpdateCounter();
                       },
                     ),
                     SizedBox(height: cubit.selection.value ? 80 : 70),
@@ -81,13 +83,20 @@ class TabChecklistStatusWidget extends StatelessWidget {
 }
 
 class _ChecklistContentWidget extends StatelessWidget {
-  const _ChecklistContentWidget({required this.items, required this.onTap});
+  const _ChecklistContentWidget({
+    required this.items,
+    required this.onTap,
+    required this.onSelect,
+  });
 
   final List<ChecklistGroup> items;
   final void Function(Checklist item) onTap;
+  final void Function(ChecklistGroup item, int index) onSelect;
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<ChecklistCubit>();
+
     return ListView.separated(
       itemCount: items.length,
       shrinkWrap: true,
@@ -102,7 +111,29 @@ class _ChecklistContentWidget extends StatelessWidget {
           key: ValueKey(item.groupName),
           title: status?.localizedValue(context) ?? '',
           count: item.count,
-          content: _CheckListWidget(items: item.checklists, onTap: onTap),
+          selectionWidget: cubit.selection.value
+              ? Padding(
+                  padding: EdgeInsets.only(right: 10),
+                  child: CheckboxWidget(
+                    value: item.selected,
+                    size: 20,
+                    onChanged: (value) {
+                      onSelect.call(item.toggleSelection(value), index);
+                    },
+                  ),
+                )
+              : SizedBox.shrink(),
+          content: _CheckListWidget(
+            items: item.checklists,
+            onTap: (value, i) {
+              if (cubit.selection.value) {
+                final items = [...item.checklists]..[i] = value;
+                onSelect.call(item.copyWith(checklists: items), index);
+              } else {
+                onTap.call(value);
+              }
+            },
+          ),
         );
       },
     );
@@ -113,10 +144,12 @@ class _CheckListWidget extends StatelessWidget {
   const _CheckListWidget({required this.items, required this.onTap});
 
   final List<Checklist> items;
-  final void Function(Checklist item) onTap;
+  final void Function(Checklist item, int index) onTap;
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<ChecklistCubit>();
+
     return ListView.separated(
       itemCount: items.length,
       shrinkWrap: true,
@@ -127,8 +160,17 @@ class _CheckListWidget extends StatelessWidget {
         final item = items[index];
         return InkWell(
           splashColor: Colors.transparent,
-          onTap: () => onTap.call(item),
-          child: _CheckInfoWidget(item: item),
+          onTap: () {
+            if (cubit.selection.value) {
+              onTap.call(item.copyWith(selected: !item.selected), index);
+            } else {
+              onTap.call(item, index);
+            }
+          },
+          child: _CheckInfoWidget(
+            item: item,
+            onSelect: (item) => onTap.call(item, index),
+          ),
         );
       },
     );
@@ -136,50 +178,72 @@ class _CheckListWidget extends StatelessWidget {
 }
 
 class _CheckInfoWidget extends StatelessWidget {
-  const _CheckInfoWidget({required this.item});
+  const _CheckInfoWidget({required this.item, required this.onSelect});
 
   final Checklist item;
+  final void Function(Checklist item) onSelect;
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<ChecklistCubit>();
+
     return ContainerWidget(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
-            item.title,
-            style: context.textStyles.textStyle14.copyWith(
-              fontWeight: FontWeight.w500,
-              height: 1,
-            ),
-          ),
-          SizedBox(height: 8),
-          Row(
-            children: [
-              Text(
-                item.dueDate?.todMMMYyyy() ?? 'Date Not Assigned',
-                style: context.textStyles.textStyle14.copyWith(
-                  color: AppColors.cTextLight,
-                  height: 1,
+          cubit.selection.value
+              ? Padding(
+                  padding: EdgeInsets.only(right: 10),
+                  child: CheckboxWidget(
+                    value: item.selected,
+                    size: 20,
+                    onChanged: (value) {
+                      onSelect.call(item.copyWith(selected: value));
+                    },
+                  ),
+                )
+              : SizedBox.shrink(),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.title,
+                  style: context.textStyles.textStyle14.copyWith(
+                    fontWeight: FontWeight.w500,
+                    height: 1,
+                  ),
                 ),
-              ),
-              SizedBox(width: 5),
-              item.assign != null
-                  ? ShortNameWidget(name: item.assign?.name ?? '')
-                  : SizedBox.shrink(),
-              Spacer(),
-              item.priority.when(
-                low: () => SizedBox.shrink(),
-                medium: () => SizedBox.shrink(),
-                high: () {
-                  return SvgPicture.asset(
-                    AppIcons.icFlag,
-                    height: 20,
-                    width: 20,
-                  );
-                },
-              ),
-            ],
+                SizedBox(height: 8),
+                Row(
+                  children: [
+                    Text(
+                      item.dueDate?.todMMMYyyy() ?? '',
+                      style: context.textStyles.textStyle14.copyWith(
+                        color: AppColors.cTextLight,
+                        height: 1,
+                      ),
+                    ),
+                    SizedBox(width: 5),
+                    item.assign != null
+                        ? ShortNameWidget(name: item.assign?.name ?? '')
+                        : SizedBox.shrink(),
+                    Spacer(),
+                    item.priority.when(
+                      low: () => SizedBox.shrink(),
+                      medium: () => SizedBox.shrink(),
+                      high: () {
+                        return SvgPicture.asset(
+                          AppIcons.icFlag,
+                          height: 20,
+                          width: 20,
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ],
       ),
