@@ -28,8 +28,8 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     statusRefreshKey.currentState?.show();
   }
 
-  Future<void> onCreateChecklistTap(BuildContext context) async {
-    final result = await CreateChecklistRoute().push<Checklist>(context);
+  Future<void> onCreateChecklistTap(BuildContext context, {String? id}) async {
+    final result = await CreateChecklistRoute(id: id).push<Checklist>(context);
     if (result != null) {
       onRefresh();
     }

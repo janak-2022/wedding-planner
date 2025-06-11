@@ -9,5 +9,11 @@ abstract interface class ChecklistRepository {
     ChecklistParams params,
   );
 
+  ResultFuture<GenericResponse<Checklist>> updateChecklist(
+    ChecklistParams params,
+  );
+
   ResultFuture<GenericResponse<Checklist>> getChecklistDetails(String params);
+
+  ResultFuture<BaseResponse> deleteChecklist(String params);
 }

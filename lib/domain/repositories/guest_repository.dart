@@ -13,8 +13,6 @@ abstract interface class GuestRepository {
 
   ResultFuture<BaseResponse> deleteGuest(String params);
 
-  ResultFuture<BaseResponse> deleteAttachment(String params);
-
   ResultFuture<GenericResponse<Guest>> getGuestDetails(String params);
 
   ResultFuture<GenericResponse<GuestAnalytics>> getGuestAnalytics();

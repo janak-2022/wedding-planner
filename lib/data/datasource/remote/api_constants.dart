@@ -72,7 +72,9 @@ const epCategories = '$_prefixWedding/${pkWId}/category';
 const epCategoriesCreate = '$_prefixWedding/${pkWId}/category/create';
 const epCategoriesUpdate = '$_prefixWedding/${pkWId}/category/{${pkId}}';
 const epGuestAnalytics = '$_prefixWeddingGuest/analytics';
-const epGuestAttachment = '$_prefixWeddingGuest/attachment';
+
+// Attachment API
+const epGuestAttachment = '$_prefixWedding/${pkWId}/attachment';
 
 // Wedding API
 const epWeddingUsers = '$_prefixWedding/${pkWId}/users';

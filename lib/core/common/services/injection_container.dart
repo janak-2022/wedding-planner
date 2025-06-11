@@ -76,6 +76,9 @@ void _diDataSources() {
     )
     ..registerLazySingleton<ChecklistDataSource>(
       () => ChecklistDataSourceImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<AttachmentDataSource>(
+      () => AttachmentDataSourceImpl(sl(), sl()),
     );
 }
 
@@ -107,6 +110,9 @@ void _diRepositories() {
     )
     ..registerLazySingleton<ChecklistRepository>(
       () => ChecklistRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<AttachmentRepository>(
+      () => AttachmentRepositoryImpl(sl()),
     );
 }
 
@@ -158,7 +164,9 @@ void _diUseCases() {
     ..registerLazySingleton(() => UpdateCategoryUC(sl()))
     ..registerLazySingleton(() => WeddingUsersUC(sl()))
     ..registerLazySingleton(() => CreateChecklistUC(sl()))
+    ..registerLazySingleton(() => UpdateChecklistUC(sl()))
     ..registerLazySingleton(() => GetChecklistUC(sl()))
+    ..registerLazySingleton(() => DeleteChecklistUC(sl()))
     ..registerLazySingleton(() => GetChecklistsUC(sl()));
 }
 
@@ -182,14 +190,14 @@ void _diPresentations() {
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => CreateExpenseCubit())
     ..registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()))
-    ..registerFactory(() => CreateChecklistCubit(sl()))
+    ..registerFactory(() => CreateChecklistCubit(sl(), sl(), sl(), sl(), sl()))
     ..registerLazySingleton(() => TableCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => MenuCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => EventCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => RelationshipCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => AccommodationCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => TagCubit(sl(), sl(), sl()))
-    ..registerLazySingleton(() => TaskCubit(sl()))
+    ..registerLazySingleton(() => UsersCubit(sl()))
     ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
 
   sl

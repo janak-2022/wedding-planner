@@ -505,6 +505,8 @@ abstract interface class Translation {
 
   String get addTask;
 
+  String get editTask;
+
   String get addNewCategory;
 
   String get guestAnalytics;
@@ -610,4 +612,8 @@ abstract interface class Translation {
   String get invite;
 
   String get erTaskDueDateEmpty;
+
+  String get deleteCheckList;
+
+  String get deleteChecklistMessage;
 }

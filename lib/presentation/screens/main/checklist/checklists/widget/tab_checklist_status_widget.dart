@@ -45,7 +45,12 @@ class TabChecklistStatusWidget extends StatelessWidget {
                         }),
                       ),
                       SizedBox(height: 16),
-                      _ChecklistContentWidget(items: items),
+                      _ChecklistContentWidget(
+                        items: items,
+                        onTap: (value) {
+                          cubit.onCreateChecklistTap(context, id: value.id);
+                        },
+                      ),
                       SizedBox(height: cubit.selection.value ? 80 : 70),
                     ],
                   );
@@ -70,14 +75,13 @@ class TabChecklistStatusWidget extends StatelessWidget {
 }
 
 class _ChecklistContentWidget extends StatelessWidget {
-  const _ChecklistContentWidget({required this.items});
+  const _ChecklistContentWidget({required this.items, required this.onTap});
 
   final List<ChecklistGroup> items;
+  final void Function(Checklist item) onTap;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<ChecklistCubit>();
-
     return ListView.separated(
       itemCount: items.length,
       shrinkWrap: true,
@@ -92,7 +96,7 @@ class _ChecklistContentWidget extends StatelessWidget {
           key: ValueKey(item.groupName),
           title: status?.localizedValue(context) ?? '',
           count: item.count,
-          content: _CheckListWidget(items: item.checklists),
+          content: _CheckListWidget(items: item.checklists, onTap: onTap),
         );
       },
     );
@@ -100,9 +104,10 @@ class _ChecklistContentWidget extends StatelessWidget {
 }
 
 class _CheckListWidget extends StatelessWidget {
-  const _CheckListWidget({required this.items});
+  const _CheckListWidget({required this.items, required this.onTap});
 
   final List<Checklist> items;
+  final void Function(Checklist item) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -114,7 +119,11 @@ class _CheckListWidget extends StatelessWidget {
       separatorBuilder: (_, _) => SizedBox(height: 10),
       itemBuilder: (context, index) {
         final item = items[index];
-        return _CheckInfoWidget(item: item);
+        return InkWell(
+          splashColor: Colors.transparent,
+          onTap: () => onTap.call(item),
+          child: _CheckInfoWidget(item: item),
+        );
       },
     );
   }

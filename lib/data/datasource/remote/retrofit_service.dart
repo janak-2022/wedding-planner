@@ -152,7 +152,7 @@ abstract class RetrofitService {
     @Body() GuestParams params,
   );
 
-  @GET(epGuestDetails)
+  @PUT(epGuestDetails)
   Future<HttpResponse<GenericResponse<FileUploadData>>> updateGuest(
     @Path(pkId) String id,
     @Body() GuestParams params,
@@ -169,20 +169,8 @@ abstract class RetrofitService {
   @GET(epGuestAnalytics)
   Future<HttpResponse<GenericResponse<GuestAnalytics>>> getGuestAnalytics();
 
-  @DELETE(epGuestAttachment)
-  Future<HttpResponse<BaseResponse>> deleteGuestAttachment(
-    @Field(pkAttachment) String param,
-  );
-
   @PATCH(epGuestMove)
   Future<HttpResponse<BaseResponse>> moveGuests(@Body() GuestMoveParams params);
-
-  @POST("{${fullPath}}")
-  @MultiPart()
-  Future<HttpResponse<dynamic>> fileUpload(
-    @Path(fullPath) String path,
-    @Body() FormData params,
-  );
 
   @POST(epCategories)
   Future<HttpResponse<GenericResponse<PaginationData<Category>>>> getCategory(
@@ -217,8 +205,29 @@ abstract class RetrofitService {
     @Body() ChecklistParams params,
   );
 
+  @PUT(epChecklistDetails)
+  Future<HttpResponse<GenericResponse<FileUploadData>>> updateChecklist(
+    @Path(pkId) String id,
+    @Body() ChecklistParams params,
+  );
+
   @GET(epChecklistDetails)
   Future<HttpResponse<GenericResponse<Checklist>>> getChecklistDetails(
     @Path(pkId) String id,
+  );
+
+  @DELETE(epChecklistDetails)
+  Future<HttpResponse<BaseResponse>> deleteChecklist(@Path(pkId) String id);
+
+  @DELETE(epGuestAttachment)
+  Future<HttpResponse<BaseResponse>> deleteAttachment(
+    @Field(pkAttachment) String param,
+  );
+
+  @POST("{${fullPath}}")
+  @MultiPart()
+  Future<HttpResponse<dynamic>> fileUpload(
+    @Path(fullPath) String path,
+    @Body() FormData params,
   );
 }

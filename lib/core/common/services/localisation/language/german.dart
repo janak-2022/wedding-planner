@@ -789,6 +789,9 @@ class German implements Translation {
   String get addTask => 'Add Task';
 
   @override
+  String get editTask => 'Edit Task';
+
+  @override
   String get guestAnalytics => 'Guest Analytics';
 
   @override
@@ -948,4 +951,11 @@ class German implements Translation {
 
   @override
   String get erTaskDueDateEmpty => 'Please select due date of task.';
+
+  @override
+  String get deleteCheckList => 'Delete Check List';
+
+  @override
+  String get deleteChecklistMessage =>
+      'Are you sure you want to delete this Check List? This action cannot be undone.';
 }

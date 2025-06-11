@@ -1,5 +1,4 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:perfect_wedding_planner/data/models/enum/task_priority.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'checklist.freezed.dart';

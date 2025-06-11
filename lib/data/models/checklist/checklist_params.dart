@@ -1,5 +1,4 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:perfect_wedding_planner/data/models/enum/task_priority.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'checklist_params.freezed.dart';
@@ -16,6 +15,7 @@ abstract class ChecklistParams with _$ChecklistParams {
   const ChecklistParams._();
 
   const factory ChecklistParams({
+    @JsonKey(includeFromJson: false, includeToJson: false) String? id,
     @Default('') String title,
     TaskStatus? status,
     TaskPriority? priority,

@@ -192,7 +192,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     return items.isNotEmpty ? items : null;
   }
 
-  GuestParams _getGuest() {
+  GuestParams _getGuestParams() {
     return GuestParams(
       mainGuest: CompanionParams(
         firstName: firstname.text.trim(),
@@ -221,7 +221,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     if (formKey.currentState?.validate() ?? false) {
       if (guest.value?.id.isNotEmpty ?? false) {
         emit(CreateGuestState.submit());
-        final params = _getGuest().copyWith(id: guest.value?.id);
+        final params = _getGuestParams().copyWith(id: guest.value?.id);
         (await _updateGuestUC(params)).fold(
           (error) {
             error.message.showSnackBar();
@@ -235,7 +235,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         );
       } else {
         emit(CreateGuestState.submit());
-        (await _createGuestUC(_getGuest())).fold(
+        (await _createGuestUC(_getGuestParams())).fold(
           (error) {
             error.message.showSnackBar();
             emit(CreateGuestState.failed());

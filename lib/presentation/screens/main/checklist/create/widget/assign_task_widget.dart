@@ -12,7 +12,7 @@ class AssignTaskWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder(
-      valueListenable: context.read<TaskCubit>().items,
+      valueListenable: context.read<UsersCubit>().items,
       builder: (context, items, _) {
         return ValueListenableBuilder(
           valueListenable: task,

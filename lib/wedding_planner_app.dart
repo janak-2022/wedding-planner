@@ -7,30 +7,25 @@ import 'package:perfect_wedding_planner/index.dart';
 class WeddingPlannerApp extends StatelessWidget {
   const WeddingPlannerApp({super.key});
 
+  BlocProvider _createBloc<T extends Cubit<Object>>(T Function() create) {
+    return BlocProvider<T>(lazy: false, create: (context) => create());
+  }
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(
-          lazy: false,
-          create: (context) => sl<LocaleCubit>()..init(),
-        ),
-        BlocProvider(
-          lazy: false,
-          create: (context) => registerThemeCubit(context),
-        ),
-        BlocProvider(lazy: false, create: (context) => sl<AuthCubit>()..init()),
-        BlocProvider(lazy: false, create: (context) => sl<ProfileCubit>()),
-        BlocProvider(lazy: false, create: (context) => sl<TagCubit>()),
-        BlocProvider(lazy: false, create: (context) => sl<TableCubit>()),
-        BlocProvider(lazy: false, create: (context) => sl<TaskCubit>()),
-        BlocProvider(lazy: false, create: (context) => sl<MenuCubit>()),
-        BlocProvider(lazy: false, create: (context) => sl<EventCubit>()),
-        BlocProvider(lazy: false, create: (context) => sl<RelationshipCubit>()),
-        BlocProvider(
-          lazy: false,
-          create: (context) => sl<AccommodationCubit>(),
-        ),
+        _createBloc(() => sl<LocaleCubit>()..init()),
+        _createBloc(() => registerThemeCubit(context)),
+        _createBloc(() => sl<AuthCubit>()..init()),
+        _createBloc(() => sl<ProfileCubit>()),
+        _createBloc(() => sl<TagCubit>()),
+        _createBloc(() => sl<TableCubit>()),
+        _createBloc(() => sl<UsersCubit>()),
+        _createBloc(() => sl<MenuCubit>()),
+        _createBloc(() => sl<EventCubit>()),
+        _createBloc(() => sl<RelationshipCubit>()),
+        _createBloc(() => sl<AccommodationCubit>()),
       ],
       child: Builder(
         builder: (context) {
