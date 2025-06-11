@@ -41,25 +41,39 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
     if (formKey.currentState?.validate() ?? false) {
       emit(const CreateChecklistState.submit());
 
+      final tagList = tags.value.map((e) => e.id).toList();
+
       final param = ChecklistParams(
         title: taskTitle.text,
-        status: task.value?.name ?? "",
+        status: task.value,
         category: categoryId,
-        priority: priority.value?.name,
+        priority: priority.value,
         assign: assignTask.value?.id,
         dueDate: dueDate.value,
         note: notes.text,
-        attachments: attachments.value.length,
-        tags: tags.value.map((e) => e.id).toList(),
+        attachments: _getAttachments(),
+        tag: tagList.isNotEmpty ? tagList : null,
       );
 
       (await _createChecklistUC(param)).fold(
-        (error) => emit(CreateChecklistState.failed()),
+        (error) => {
+          emit(CreateChecklistState.failed()),
+          error.message.showSnackBar(),
+        },
         (response) {
           emit(CreateChecklistState.success());
           context.pop();
         },
       );
     }
+  }
+
+  List<String>? _getAttachments() {
+    final items = attachments.value
+        .where((e) => e.isLocalFile)
+        .map((e) => e)
+        .toList();
+
+    return items.isNotEmpty ? items : null;
   }
 }

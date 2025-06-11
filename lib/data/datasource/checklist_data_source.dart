@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:collection/collection.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 abstract interface class ChecklistDataSource {
@@ -21,7 +22,24 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
         return _retrofitService.createChecklist(params);
       });
 
-      return response;
+      final items = response.data?.details ?? [];
+
+      if (items.isNotEmpty) {
+        await Future.wait(
+          items.mapIndexed((index, item) {
+            return requestUpload(
+              _networkInfo,
+              _retrofitService,
+              endpoint: item.data.url,
+              filePath: params.attachments?[index] ?? '',
+              fields: item.data.fields,
+            );
+          }).toList(),
+          eagerError: true,
+        );
+      }
+
+      return BaseResponse(status: response.status, message: response.message);
     } on ApiException {
       rethrow;
     } on NetworkException {

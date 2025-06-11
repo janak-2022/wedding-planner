@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_guest_cubit.freezed.dart';
-
 part 'create_guest_state.dart';
 
 class CreateGuestCubit extends Cubit<CreateGuestState> {
@@ -186,7 +185,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
   List<String>? _getAttachments() {
     final items = attachments.value
-        .where((e) => !e.isLocalFile)
+        .where((e) => e.isLocalFile)
         .map((e) => e)
         .toList();
 
