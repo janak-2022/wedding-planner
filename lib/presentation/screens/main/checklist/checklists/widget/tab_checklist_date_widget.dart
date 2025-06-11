@@ -22,7 +22,7 @@ class TabChecklistDateWidget extends StatelessWidget {
       onRefresh: () => cubit.getChecklists(refresh: true),
       child: BlocBuilder<ChecklistCubit, ChecklistState>(
         buildWhen: (_, state) => state.maybeWhen(
-          loading: () => cubit.status.value.isEmpty,
+          loading: () => cubit.dates.value.isEmpty,
           refresh: () => false,
           orElse: () => true,
         ),
@@ -98,7 +98,7 @@ class _ChecklistContentWidget extends StatelessWidget {
       itemBuilder: (_, index) {
         final item = items[index];
 
-        return DateCollapsibleSectionWidget(
+        return _CollapsibleSectionWidget(
           item: item,
           content: ListView.separated(
             itemCount: item.checklists.length,
@@ -119,23 +119,18 @@ class _ChecklistContentWidget extends StatelessWidget {
   }
 }
 
-class DateCollapsibleSectionWidget extends StatefulWidget {
-  const DateCollapsibleSectionWidget({
-    super.key,
-    required this.content,
-    required this.item,
-  });
+class _CollapsibleSectionWidget extends StatefulWidget {
+  const _CollapsibleSectionWidget({required this.content, required this.item});
 
   final Widget content;
   final ChecklistGroup item;
 
   @override
-  State<DateCollapsibleSectionWidget> createState() =>
-      _DateCollapsibleSectionWidgetState();
+  State<_CollapsibleSectionWidget> createState() =>
+      _CollapsibleSectionWidgetState();
 }
 
-class _DateCollapsibleSectionWidgetState
-    extends State<DateCollapsibleSectionWidget> {
+class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
   final _isExpanded = ValueNotifier<bool>(false);
 
   @override

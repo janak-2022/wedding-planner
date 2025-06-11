@@ -112,6 +112,8 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
 
         final params = _getCheckListParams().copyWith(id: checklist.value?.id);
 
+        logger.fine(params.toJson());
+
         (await _updateChecklistUC(params)).fold(
           (error) => {
             emit(CreateChecklistState.failed()),

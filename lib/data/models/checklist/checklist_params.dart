@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'checklist_params.freezed.dart';
+
 part 'checklist_params.g.dart';
 
 String? _emptyToNull(String? value) {
@@ -21,7 +22,7 @@ abstract class ChecklistParams with _$ChecklistParams {
     TaskPriority? priority,
     @JsonKey(toJson: _emptyToNull) String? category,
     @JsonKey(toJson: _emptyToNull) String? assign,
-    DateTime? dueDate,
+    @JsonKey(toJson: _dateToString) DateTime? dueDate,
     @JsonKey(toJson: _emptyToNull) String? note,
     @JsonKey(toJson: _toLength) List<String>? attachments,
     List<String>? tag,
@@ -30,3 +31,5 @@ abstract class ChecklistParams with _$ChecklistParams {
   factory ChecklistParams.fromJson(Map<String, dynamic> json) =>
       _$ChecklistParamsFromJson(json);
 }
+
+String? _dateToString(DateTime? value) => value?.toIso8601String();

@@ -38,8 +38,8 @@ class TabGuestMenuWidget extends BaseTabContainerWidget {
                           final item = snapshot[index];
                           return CountData(
                             count: item.count,
-                            name: item.groupValue.isNotEmpty
-                                ? item.groupValue
+                            name: item.groupName.isNotEmpty
+                                ? item.groupName
                                 : context.strings.others,
                           );
                         }),
@@ -86,8 +86,8 @@ class _GuestMenuContentWidget extends StatelessWidget {
         final item = items[index];
 
         return CollapsibleSectionWidget(
-          title: item.groupValue.isNotEmpty
-              ? item.groupValue
+          title: item.groupName.isNotEmpty
+              ? item.groupName
               : context.strings.others,
           count: item.count,
           selectionWidget: cubit.selection.value

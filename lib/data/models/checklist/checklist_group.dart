@@ -12,7 +12,7 @@ abstract class ChecklistGroup with _$ChecklistGroup {
   const factory ChecklistGroup({
     @Default(0) int count,
     @Default('') String groupName,
-    @Default('') String groupValue,
+    @Default('') String groupIcon,
     @Default([]) List<Checklist> checklists,
   }) = _ChecklistGroup;
 

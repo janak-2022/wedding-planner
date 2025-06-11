@@ -18,9 +18,11 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
   final statusRefreshKey = GlobalKey<RefreshIndicatorState>();
   final dateRefreshKey = GlobalKey<RefreshIndicatorState>();
+  final categoryRefreshKey = GlobalKey<RefreshIndicatorState>();
 
   final status = ValueNotifier<List<ChecklistGroup>>([]);
   final dates = ValueNotifier<List<ChecklistGroup>>([]);
+  final categories = ValueNotifier<List<ChecklistGroup>>([]);
 
   void onUpdateCounter() {
     //count.value = getGuestIds().length;
@@ -28,6 +30,8 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
   void onRefresh() {
     statusRefreshKey.currentState?.show();
+    dateRefreshKey.currentState?.show();
+    categoryRefreshKey.currentState?.show();
   }
 
   Future<void> onCreateChecklistTap(BuildContext context, {String? id}) async {
@@ -43,6 +47,10 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   }
 
   Future<void> getChecklists({bool refresh = false}) async {
+    final filters = [status.value, dates.value, categories.value];
+
+    if (filters[currentPage.value].isNotEmpty && !refresh) return;
+
     if (refresh) {
       emit(const ChecklistState.refresh());
     } else {
@@ -61,6 +69,8 @@ class ChecklistCubit extends Cubit<ChecklistState> {
           _onUpdateStatus(response);
         } else if (currentPage.value == 1) {
           dates.value = response;
+        } else if (currentPage.value == 2) {
+          categories.value = response;
         }
 
         emit(ChecklistState.success());
@@ -70,10 +80,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
   void _onUpdateStatus(List<ChecklistGroup> items) {
     final checklists = TaskStatus.values.map((status) {
-      return ChecklistGroup(
-        groupName: status.toJson(),
-        groupValue: status.toJson(),
-      );
+      return ChecklistGroup(groupName: status.toJson());
     }).toList();
 
     status.value = checklists.map((defaultItem) {
@@ -82,9 +89,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
         orElse: () => defaultItem,
       );
 
-      return item.groupName == defaultItem.groupName
-          ? item.copyWith(groupValue: defaultItem.groupValue)
-          : defaultItem;
+      return item.groupName == defaultItem.groupName ? item : defaultItem;
     }).toList();
   }
 
