@@ -4,4 +4,6 @@ abstract interface class ChecklistRepository {
   const ChecklistRepository();
 
   ResultFuture<BaseResponse> createChecklist(ChecklistParams params);
+
+  ResultFuture<Checklist> getChecklist();
 }

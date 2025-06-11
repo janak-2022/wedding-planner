@@ -156,8 +156,9 @@ void _diUseCases() {
     ..registerLazySingleton(() => CreateCategoryUC(sl()))
     ..registerLazySingleton(() => DeleteCategoryUC(sl()))
     ..registerLazySingleton(() => UpdateCategoryUC(sl()))
-    ..registerLazySingleton(() => WeddingUsersUC(sl()))
-    ..registerLazySingleton(() => CreateChecklistUC(sl()));
+    ..registerLazySingleton(() => WeddingUsersUC(sl()))..registerLazySingleton(() =>
+      CreateChecklistUC(sl()))..registerLazySingleton(() =>
+      GetChecklistUC(sl()));
 }
 
 void _diPresentations() {

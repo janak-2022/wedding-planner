@@ -80,3 +80,4 @@ const epWeddingUsers = '$_prefixWedding/${pkWId}/users';
 
 //Checklist API
 const epCreateChecklist = '$_prefixWeddingChecklist/create';
+const epChecklist = '$_prefixWeddingChecklist/{${pkId}}';

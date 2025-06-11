@@ -19,12 +19,12 @@ abstract class ChecklistParams with _$ChecklistParams {
     @Default('') String title,
     TaskStatus? status,
     TaskPriority? priority,
-    @JsonKey(includeIfNull: false, toJson: _emptyToNull) String? category,
-    @JsonKey(includeIfNull: false, toJson: _emptyToNull) String? assign,
-    @JsonKey(includeIfNull: false) DateTime? dueDate,
-    @JsonKey(includeIfNull: false, toJson: _emptyToNull) String? note,
-    @JsonKey(includeIfNull: false, toJson: _toLength) List<String>? attachments,
-    @JsonKey(includeIfNull: false) List<String>? tag,
+    @JsonKey(toJson: _emptyToNull) String? category,
+    @JsonKey(toJson: _emptyToNull) String? assign,
+    DateTime? dueDate,
+    @JsonKey(toJson: _emptyToNull) String? note,
+    @JsonKey(toJson: _toLength) List<String>? attachments,
+    List<String>? tag,
   }) = _ChecklistParams;
 
   factory ChecklistParams.fromJson(Map<String, dynamic> json) =>

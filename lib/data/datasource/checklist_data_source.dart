@@ -7,6 +7,8 @@ abstract interface class ChecklistDataSource {
   const ChecklistDataSource();
 
   Future<BaseResponse> createChecklist(ChecklistParams params);
+
+  Future<Checklist> getChecklist();
 }
 
 class ChecklistDataSourceImpl implements ChecklistDataSource {
@@ -40,6 +42,21 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
       }
 
       return BaseResponse(status: response.status, message: response.message);
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<Checklist> getChecklist() async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.getChecklist();
+      });
+
+      return response.data ?? Checklist();
     } on ApiException {
       rethrow;
     } on NetworkException {

@@ -1,0 +1,30 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:perfect_wedding_planner/data/models/enum/task_priority.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+part 'checklist.freezed.dart';
+part 'checklist.g.dart';
+
+@freezed
+abstract class Checklist with _$Checklist {
+  const Checklist._();
+
+  const factory Checklist({
+    @JsonKey(name: '_id') @Default('') String id,
+    @Default('') String title,
+    TaskStatus? status,
+    TaskPriority? priority,
+    Category? category,
+    WeddingData? wedding,
+    WeddingUsers? assign,
+    DateTime? dueDate,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    @Default('') String note,
+    @Default([]) List<String> attachments,
+    @Default([]) List<DropDown> tag,
+  }) = _Checklist;
+
+  factory Checklist.fromJson(Map<String, dynamic> json) =>
+      _$ChecklistFromJson(json);
+}

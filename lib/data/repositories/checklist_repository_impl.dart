@@ -17,4 +17,16 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<Checklist> getChecklist() async {
+    try {
+      final result = await _dataSource.getChecklist();
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }
