@@ -210,8 +210,11 @@ abstract class RetrofitService {
 
   @POST(epCreateChecklist)
   Future<HttpResponse<GenericResponse<FileUploadData>>> createChecklist(
-      @Body() ChecklistParams params);
+    @Body() ChecklistParams params,
+  );
 
-  @GET(epChecklist)
-  Future<HttpResponse<GenericResponse<Checklist>>> getChecklist();
+  @GET(epChecklistDetails)
+  Future<HttpResponse<GenericResponse<Checklist>>> getChecklistDetails(
+    @Path(pkId) String id,
+  );
 }

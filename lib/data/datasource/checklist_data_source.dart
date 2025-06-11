@@ -6,9 +6,9 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class ChecklistDataSource {
   const ChecklistDataSource();
 
-  Future<BaseResponse> createChecklist(ChecklistParams params);
+  Future<GenericResponse<Checklist>> createChecklist(ChecklistParams params);
 
-  Future<Checklist> getChecklist();
+  Future<GenericResponse<Checklist>> getChecklistDetails(String params);
 }
 
 class ChecklistDataSourceImpl implements ChecklistDataSource {
@@ -18,7 +18,9 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   final RetrofitService _retrofitService;
 
   @override
-  Future<BaseResponse> createChecklist(ChecklistParams params) async {
+  Future<GenericResponse<Checklist>> createChecklist(
+    ChecklistParams params,
+  ) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.createChecklist(params);
@@ -41,7 +43,12 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
         );
       }
 
-      return BaseResponse(status: response.status, message: response.message);
+      final details = await getChecklistDetails(response.data?.id ?? '');
+
+      return GenericResponse.success(
+        message: response.message,
+        data: details.data,
+      );
     } on ApiException {
       rethrow;
     } on NetworkException {
@@ -50,13 +57,13 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   }
 
   @override
-  Future<Checklist> getChecklist() async {
+  Future<GenericResponse<Checklist>> getChecklistDetails(String params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getChecklist();
+        return _retrofitService.getChecklistDetails(params);
       });
 
-      return response.data ?? Checklist();
+      return response;
     } on ApiException {
       rethrow;
     } on NetworkException {

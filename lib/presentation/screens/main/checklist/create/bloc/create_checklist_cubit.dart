@@ -8,6 +8,7 @@ import 'package:perfect_wedding_planner/data/models/enum/task_priority.dart';
 import 'package:perfect_wedding_planner/domain/index.dart';
 
 part 'create_checklist_cubit.freezed.dart';
+
 part 'create_checklist_state.dart';
 
 class CreateChecklistCubit extends Cubit<CreateChecklistState> {
@@ -20,20 +21,18 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
 
   final taskTitle = TextEditingController();
   final dueDate = ValueNotifier<DateTime?>(null);
-  final category = TextEditingController();
+  final category = ValueNotifier<Category?>(null);
   final assignTask = ValueNotifier<DropDown?>(null);
   final notes = TextEditingController();
   final task = ValueNotifier<TaskStatus?>(null);
   final priority = ValueNotifier<TaskPriority?>(null);
   final tags = ValueNotifier<List<DropDown>>([]);
   final attachments = ValueNotifier<List<String>>([]);
-  String? categoryId;
 
-  Future<void> navigateToCategoryScreen(BuildContext context) async {
+  Future<void> onSelectCategory(BuildContext context) async {
     final result = await CategoriesRoute().push<Category?>(context);
     if (result != null) {
-      category.text = result.name;
-      categoryId = result.id;
+      category.value = result;
     }
   }
 
@@ -43,15 +42,20 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
 
       final tagList = tags.value.map((e) => e.id).toList();
 
+      final attachments = this.attachments.value
+          .where((e) => e.isLocalFile)
+          .map((e) => e)
+          .toList();
+
       final param = ChecklistParams(
         title: taskTitle.text,
         status: task.value,
-        category: categoryId,
+        category: category.value?.id,
         priority: priority.value,
         assign: assignTask.value?.id,
         dueDate: dueDate.value,
         note: notes.text,
-        attachments: _getAttachments(),
+        attachments: attachments.isNotEmpty ? attachments : null,
         tag: tagList.isNotEmpty ? tagList : null,
       );
 
@@ -66,14 +70,5 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
         },
       );
     }
-  }
-
-  List<String>? _getAttachments() {
-    final items = attachments.value
-        .where((e) => e.isLocalFile)
-        .map((e) => e)
-        .toList();
-
-    return items.isNotEmpty ? items : null;
   }
 }

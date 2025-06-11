@@ -7,7 +7,9 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
   final ChecklistDataSource _dataSource;
 
   @override
-  ResultFuture<BaseResponse> createChecklist(ChecklistParams params) async {
+  ResultFuture<GenericResponse<Checklist>> createChecklist(
+    ChecklistParams params,
+  ) async {
     try {
       final result = await _dataSource.createChecklist(params);
       return Right(result);
@@ -19,9 +21,11 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
   }
 
   @override
-  ResultFuture<Checklist> getChecklist() async {
+  ResultFuture<GenericResponse<Checklist>> getChecklistDetails(
+    String params,
+  ) async {
     try {
-      final result = await _dataSource.getChecklist();
+      final result = await _dataSource.getChecklistDetails(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));

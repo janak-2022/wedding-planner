@@ -87,13 +87,18 @@ class _CheckListCategoryWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CreateChecklistCubit>();
 
-    return InputTextWidget(
-      controller: cubit.category,
-      hintText: context.strings.category,
-      prefixIcon: SvgPicture.asset(AppIcons.icCategory),
-      suffixIcon: Icon(Icons.chevron_right),
-      textInputAction: TextInputAction.next,
-      onTap: () => cubit.navigateToCategoryScreen(context),
+    return ValueListenableBuilder(
+      valueListenable: cubit.category,
+      builder: (context, snapshot, _) {
+        return InputTextWidget(
+          controller: TextEditingController(text: snapshot?.name ?? ''),
+          hintText: context.strings.category,
+          prefixIcon: SvgPicture.asset(AppIcons.icCategory),
+          suffixIcon: Icon(Icons.chevron_right),
+          textInputAction: TextInputAction.next,
+          onTap: () => cubit.onSelectCategory(context),
+        );
+      },
     );
   }
 }
@@ -145,9 +150,9 @@ class _CheckListDueDateWidget extends StatelessWidget {
       valueListenable: cubit.dueDate,
       builder: (context, snapshot, _) {
         return DatePickerWidget(
-            hintText: context.strings.dueDate,
-            selected: snapshot,
-            onDateChange: (value) => cubit.dueDate.value = value
+          hintText: context.strings.dueDate,
+          selected: snapshot,
+          onDateChange: (value) => cubit.dueDate.value = value,
         );
       },
     );
@@ -231,10 +236,7 @@ class _ButtonContainerWidget extends StatelessWidget {
                 submit: () => ButtonState.loading,
                 orElse: () => ButtonState.enable,
               ),
-              onPressed: () =>
-              {
-                cubit.onCreateChecklist(context)
-              },
+              onPressed: () => {cubit.onCreateChecklist(context)},
             ),
           ],
         );

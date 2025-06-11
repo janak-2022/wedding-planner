@@ -1,10 +1,12 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class GetChecklistUC extends UseCaseWithoutParams<Checklist> {
+class GetChecklistUC
+    extends UseCaseWithParams<GenericResponse<Checklist>, String> {
   const GetChecklistUC(this._repository);
 
   final ChecklistRepository _repository;
 
   @override
-  ResultFuture<Checklist> call() => _repository.getChecklist();
+  ResultFuture<GenericResponse<Checklist>> call(String params) =>
+      _repository.getChecklistDetails(params);
 }
