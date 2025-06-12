@@ -157,7 +157,8 @@ void _diUseCases() {
     ..registerLazySingleton(() => DeleteAttachmentUC(sl()))
     ..registerLazySingleton(() => GetGuestUC(sl()))
     ..registerLazySingleton(() => GetGuestAnalyticsUC(sl()))
-    ..registerLazySingleton(() => MoveGuestsUC(sl()))
+    ..registerLazySingleton(() => MoveGuestsUC(sl()))..registerLazySingleton(() =>
+      DeleteGuestsUC(sl()))
     ..registerLazySingleton(() => GetCategoryUC(sl()))
     ..registerLazySingleton(() => CreateCategoryUC(sl()))
     ..registerLazySingleton(() => DeleteCategoryUC(sl()))
@@ -180,8 +181,8 @@ void _diPresentations() {
     ..registerFactory(() => PasswordCubit(sl()))
     ..registerFactory(() => OnboardingQuestionsCubit(sl()))
     ..registerFactory(() => HomeCubit())
-    ..registerFactory(() => ChecklistCubit(sl()))
-    ..registerFactory(() => GuestsCubit(sl(), sl()))
+    ..registerFactory(() => ChecklistCubit(sl()))..registerFactory(() =>
+      GuestsCubit(sl(), sl(), sl()))
     ..registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()))
     ..registerFactory(() => GuestAnalyticsCubit(sl()))
     ..registerFactory(() => BudgetCubit())

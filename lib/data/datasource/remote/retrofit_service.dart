@@ -170,7 +170,14 @@ abstract class RetrofitService {
   Future<HttpResponse<GenericResponse<GuestAnalytics>>> getGuestAnalytics();
 
   @PATCH(epGuestMove)
-  Future<HttpResponse<BaseResponse>> moveGuests(@Body() GuestMoveParams params);
+  Future<HttpResponse<BaseResponse>> moveGuests(
+    @Body() MoveDeleteParams params,
+  );
+
+  @PATCH(epGuestDelete)
+  Future<HttpResponse<BaseResponse>> deleteGuests(
+    @Body() MoveDeleteParams params,
+  );
 
   @POST(epCategories)
   Future<HttpResponse<GenericResponse<PaginationData<Category>>>> getCategory(

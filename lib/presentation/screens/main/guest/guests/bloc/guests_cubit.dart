@@ -5,15 +5,15 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'guests_cubit.freezed.dart';
-
 part 'guests_state.dart';
 
 class GuestsCubit extends Cubit<GuestsState> {
-  GuestsCubit(this._getGuestsUC, this._moveGuestsUC)
+  GuestsCubit(this._getGuestsUC, this._moveGuestsUC, this._deleteGuestsUC)
     : super(const GuestsState.initial());
 
   final GetGuestsUC _getGuestsUC;
   final MoveGuestsUC _moveGuestsUC;
+  final DeleteGuestsUC _deleteGuestsUC;
 
   final filter = ValueNotifier<GuestFilterData>(GuestFilterData());
   final selection = ValueNotifier(false);
@@ -326,7 +326,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     if (result != null) {
       LoadingDialog(context).show();
 
-      final params = GuestMoveParams(
+      final params = MoveDeleteParams(
         guests: ids,
         field: getGroupName(currentPage.value),
         value: result,
@@ -352,6 +352,29 @@ class GuestsCubit extends Cubit<GuestsState> {
     if (ids.isEmpty) {
       context.strings.erDeleteGuestSelect.showToast();
       return;
+    }
+
+    final result = await showDeleteConfirmationDialog(
+      context,
+      message: context.strings.deleteGuestMessage,
+    );
+
+    if (result == true) {
+      LoadingDialog(context).show();
+
+      final params = MoveDeleteParams(guests: ids);
+
+      (await _deleteGuestsUC(params)).fold(
+        (error) {
+          LoadingDialog(context).hide();
+        },
+        (response) {
+          LoadingDialog(context).hide();
+          MoveDeleteAlertManager.instance.close();
+          onClearSelection();
+          onRefresh();
+        },
+      );
     }
   }
 }
