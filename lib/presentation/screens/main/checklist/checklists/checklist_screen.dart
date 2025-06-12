@@ -69,7 +69,7 @@ class _ChecklistScreenState extends State<ChecklistScreen>
       context.strings.status,
       context.strings.date,
       context.strings.category,
-      context.strings.others,
+      context.strings.priority,
     ];
 
     return ValueListenableBuilder(
@@ -140,7 +140,7 @@ class _ChecklistScreenState extends State<ChecklistScreen>
                     TabChecklistStatusWidget(),
                     TabChecklistDateWidget(),
                     TabChecklistCategoryWidget(),
-                    TabChecklistOtherWidget(),
+                    TabChecklistPriorityWidget(),
                   ],
                 ),
               ),
@@ -223,7 +223,11 @@ class _CheckListFiltersWidget extends StatelessWidget {
     if (data.priority != null) {
       filters.add(
         FilterItemWidget(
-          text: data.priority!.localizedValue(context),
+          text: data.priority!.when(
+            low: () => context.strings.low,
+            medium: () => context.strings.medium,
+            high: () => context.strings.high,
+          ),
           onRemove: () {
             _onFilterUpdated(context, data.copyWith(priority: null));
           },

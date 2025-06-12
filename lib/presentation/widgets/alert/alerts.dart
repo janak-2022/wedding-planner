@@ -302,6 +302,14 @@ Future<String?> showMoveTaskDialog(BuildContext context, int position) async {
     );
 
     return result?.toJson();
+  } else if (position == 1) {
+    final result = await showFixedHeightBottomSheetDialog<DateTime>(
+      context,
+      child: ChecklistDateMoveWidget(),
+      fixedHeight: 280,
+    );
+
+    return result?.toIso8601String();
   } else if (position == 2) {
     final cubit = context.read<CategoriesCubit>();
 

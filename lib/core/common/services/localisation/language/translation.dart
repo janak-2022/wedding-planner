@@ -569,6 +569,8 @@ abstract interface class Translation {
 
   String get erSelectStatusInvalid;
 
+  String get erSelectPriorityInvalid;
+
   String get erSelectItemEmpty;
 
   String get erMoveGuestSelect;
@@ -617,7 +619,7 @@ abstract interface class Translation {
 
   String get deleteCheckList;
 
-  String get deleteChecklistMessage;
+  String get deleteTaskMessage;
 
   String get tasksDone;
 
@@ -684,11 +686,16 @@ abstract interface class Translation {
   String get editTotalBudget;
 
   String get amount;
+
   String get erMoveChecklistSelect;
 
   String get erDeleteChecklistSelect;
 
   String get erSelectCategoryItemEmpty;
+
+  String get selectDate;
+
+  String get erSelectDateEmpty;
 
   String get exportData;
 

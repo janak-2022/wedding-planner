@@ -884,6 +884,9 @@ class English implements Translation {
   String get erSelectStatusInvalid => 'Please select status to move.';
 
   @override
+  String get erSelectPriorityInvalid => 'Please select priority to move.';
+
+  @override
   String get erSelectItemEmpty => 'Please select an item to move.';
 
   @override
@@ -958,8 +961,8 @@ class English implements Translation {
   String get deleteCheckList => 'Delete Check List';
 
   @override
-  String get deleteChecklistMessage =>
-      'Are you sure you want to delete this Check List? This action cannot be undone.';
+  String get deleteTaskMessage =>
+      'Are you sure you want to delete this Task? This action cannot be undone.';
 
   @override
   String get tasksDone => 'Tasks Done';
@@ -1058,7 +1061,8 @@ class English implements Translation {
       'Are you sure you want to delete this Task? This action cannot be undone.';
 
   @override
-  String get confirmationPaymentMessage => 'Do you want to link this budget with any one of supplier?';
+  String get confirmationPaymentMessage =>
+      'Do you want to link this budget with any one of supplier?';
 
   @override
   String get confirmation => 'Conformation';
@@ -1080,6 +1084,12 @@ class English implements Translation {
 
   @override
   String get erSelectCategoryItemEmpty => 'Please select category to move.';
+
+  @override
+  String get selectDate => 'Select Date';
+
+  @override
+  String get erSelectDateEmpty => 'Please select date to move.';
 
   @override
   String get exportData => 'Export Data';

@@ -34,7 +34,7 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
   final assignTask = ValueNotifier<DropDown?>(null);
   final notes = TextEditingController();
   final status = ValueNotifier<TaskStatus>(TaskStatus.toDo);
-  final priority = ValueNotifier<TaskPriority>(TaskPriority.low);
+  final priority = ValueNotifier<TaskPriority?>(null);
   final tags = ValueNotifier<List<DropDown>>([]);
   final attachments = ValueNotifier<List<String>>([]);
 
@@ -68,7 +68,7 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
         category.value = response.data?.category;
         notes.text = response.data?.note ?? '';
         status.value = response.data?.status ?? TaskStatus.toDo;
-        priority.value = response.data?.priority ?? TaskPriority.low;
+        priority.value = response.data?.priority;
         attachments.value = response.data?.attachments ?? [];
         tags.value = response.data?.tag ?? [];
 
@@ -144,7 +144,7 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
   Future<void> onDeleteChecklist(BuildContext context) async {
     final result = await showDeleteConfirmationDialog(
       context,
-      message: context.strings.deleteChecklistMessage,
+      message: context.strings.deleteTaskMessage,
     );
     if (result == true) {
       LoadingDialog(context).show();

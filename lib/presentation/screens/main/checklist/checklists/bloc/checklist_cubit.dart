@@ -26,6 +26,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   final statusRefreshKey = GlobalKey<RefreshIndicatorState>();
   final dateRefreshKey = GlobalKey<RefreshIndicatorState>();
   final categoryRefreshKey = GlobalKey<RefreshIndicatorState>();
+  final priorityRefreshKey = GlobalKey<RefreshIndicatorState>();
 
   final status = ValueNotifier<List<ChecklistGroup>>([]);
   final dates = ValueNotifier<List<ChecklistGroup>>([]);
@@ -40,6 +41,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     statusRefreshKey.currentState?.show();
     dateRefreshKey.currentState?.show();
     categoryRefreshKey.currentState?.show();
+    priorityRefreshKey.currentState?.show();
   }
 
   Future<void> onCreateChecklistTap(BuildContext context, {String? id}) async {
@@ -74,7 +76,6 @@ class ChecklistCubit extends Cubit<ChecklistState> {
       groupBy: getGroupName(currentPage.value),
       sortBy: filter.value.getSortBy(),
       sort: filter.value.getSort(),
-      priority: filter.value.priority?.toJson(),
       startDate: filter.value.startDate?.toIso8601String(),
       endDate: filter.value.endDate?.toIso8601String(),
       dueDate: filter.value.dueDate?.name,
@@ -92,6 +93,8 @@ class ChecklistCubit extends Cubit<ChecklistState> {
           dates.value = response;
         } else if (currentPage.value == 2) {
           categories.value = response;
+        } else if (currentPage.value == 3) {
+          _onUpdatePriorities(response);
         }
 
         emit(ChecklistState.success());
@@ -100,11 +103,30 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   }
 
   void _onUpdateStatus(List<ChecklistGroup> items) {
-    final checklists = TaskStatus.values.map((status) {
-      return ChecklistGroup(groupName: status.toJson());
+    final checklists = TaskStatus.values.map((e) {
+      return ChecklistGroup(groupName: e.toJson());
     }).toList();
 
     status.value = checklists.map((defaultItem) {
+      final item = items.firstWhere(
+        (e) => e.groupName == defaultItem.groupName,
+        orElse: () => defaultItem,
+      );
+
+      return item.groupName == defaultItem.groupName ? item : defaultItem;
+    }).toList();
+  }
+
+  void _onUpdatePriorities(List<ChecklistGroup> items) {
+    final checklists = TaskPriority.values.map((e) {
+      return ChecklistGroup(groupName: e.toJson());
+    }).toList();
+
+    if (items.any((e) => e.groupName.isEmpty)) {
+      checklists.add(ChecklistGroup());
+    }
+
+    priorities.value = checklists.map((defaultItem) {
       final item = items.firstWhere(
         (e) => e.groupName == defaultItem.groupName,
         orElse: () => defaultItem,
@@ -167,6 +189,12 @@ class ChecklistCubit extends Cubit<ChecklistState> {
           .where((e) => e.selected)
           .map((e) => e.id)
           .toList();
+    } else if (currentPage.value == 3) {
+      return priorities.value
+          .expand((e) => e.checklists)
+          .where((e) => e.selected)
+          .map((e) => e.id)
+          .toList();
     }
     return [];
   }
@@ -175,10 +203,24 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     final result = await showMoveTaskDialog(context, currentPage.value);
 
     if (result != null) {
+      LoadingDialog(context).show();
+
       final params = MoveDeleteParams(
-        guests: getTaskIds(),
+        checklist: getTaskIds(),
         field: getGroupName(currentPage.value),
         value: result,
+      );
+
+      (await _moveChecklistsUC(params)).fold(
+        (error) {
+          LoadingDialog(context).hide();
+        },
+        (response) {
+          LoadingDialog(context).hide();
+          MoveDeleteAlertManager.instance.close();
+          onClearSelection();
+          onRefresh();
+        },
       );
     }
   }
@@ -188,7 +230,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
     final result = await showDeleteConfirmationDialog(
       context,
-      message: context.strings.deleteChecklistMessage,
+      message: context.strings.deleteTaskMessage,
     );
 
     if (result == true) {
