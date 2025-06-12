@@ -29,7 +29,6 @@ const epResendCode = '$_prefixAppAuth/verify-user/resend';
 const epValidateCode = '$_prefixAppAuth/validate-otp';
 const epForgotPassword = '$_prefixAppAuth/forgot-password';
 const epResetPassword = '$_prefixAppAuth/reset-password';
-const epWeddingCreate = '$_prefixWedding/create';
 
 // Table API
 const epTables = '$_prefixWeddingGuest/table';
@@ -67,17 +66,18 @@ const epGuestCreate = '$_prefixWeddingGuest/create';
 const epGuestDetails = '$_prefixWeddingGuest/{${pkId}}';
 const epGuestMove = '$_prefixWeddingGuest/move';
 const epGuestDelete = '$_prefixWeddingGuest/delete';
+const epGuestAnalytics = '$_prefixWeddingGuest/analytics';
 
 // Category API
 const epCategories = '$_prefixWedding/${pkWId}/category';
 const epCategoriesCreate = '$_prefixWedding/${pkWId}/category/create';
 const epCategoriesUpdate = '$_prefixWedding/${pkWId}/category/{${pkId}}';
-const epGuestAnalytics = '$_prefixWeddingGuest/analytics';
 
 // Attachment API
 const epGuestAttachment = '$_prefixWedding/${pkWId}/attachment';
 
 // Wedding API
+const epWeddingCreate = '$_prefixWedding/create';
 const epWeddingUsers = '$_prefixWedding/${pkWId}/users';
 
 //Checklist API

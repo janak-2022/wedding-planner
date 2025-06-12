@@ -174,7 +174,7 @@ abstract class RetrofitService {
     @Body() MoveDeleteParams params,
   );
 
-  @PATCH(epGuestDelete)
+  @DELETE(epGuestDelete)
   Future<HttpResponse<BaseResponse>> deleteGuests(
     @Body() MoveDeleteParams params,
   );
