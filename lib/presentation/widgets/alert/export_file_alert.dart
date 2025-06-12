@@ -13,7 +13,7 @@ Future<FileType?> showExportFileAlert(BuildContext context) {
 }
 
 class _ExportFileAlert extends StatefulWidget {
-  const _ExportFileAlert({super.key});
+  const _ExportFileAlert();
 
   @override
   State<_ExportFileAlert> createState() => _ExportFileAlertState();
