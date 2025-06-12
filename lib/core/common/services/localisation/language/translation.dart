@@ -696,4 +696,12 @@ abstract interface class Translation {
   String get selectDate;
 
   String get erSelectDateEmpty;
+
+  String get exportData;
+
+  String get exportDataDescription;
+
+  String get excel;
+
+  String get pdf;
 }

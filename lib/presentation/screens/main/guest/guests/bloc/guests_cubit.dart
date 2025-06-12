@@ -1,16 +1,24 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:http/http.dart' as http;
+import 'package:path_provider/path_provider.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 part 'guests_cubit.freezed.dart';
 part 'guests_state.dart';
 
 class GuestsCubit extends Cubit<GuestsState> {
-  GuestsCubit(this._getGuestsUC, this._moveGuestsUC, this._deleteGuestsUC,
-      this._exportGuestsUC)
-    : super(const GuestsState.initial());
+  GuestsCubit(
+    this._getGuestsUC,
+    this._moveGuestsUC,
+    this._deleteGuestsUC,
+    this._exportGuestsUC,
+  ) : super(const GuestsState.initial());
 
   final GetGuestsUC _getGuestsUC;
   final MoveGuestsUC _moveGuestsUC;
@@ -34,9 +42,6 @@ class GuestsCubit extends Cubit<GuestsState> {
   final relationship = ValueNotifier<List<GuestGroup>>([]);
   final accommodation = ValueNotifier<List<GuestGroup>>([]);
 
-  // final currentPage = ValueNotifier(0);
-
-  // final count = ValueNotifier(0);
   final GlobalKey statusKey = GlobalKey();
   final manager = TutorialManager();
   final steps = List<TutorialData>.empty(growable: true);
@@ -366,20 +371,58 @@ class GuestsCubit extends Cubit<GuestsState> {
     }
   }
 
-  Future<void> onExportGuests(BuildContext context) async {
+  Future<void> onExportGuests(BuildContext context, FileType fileType) async {
     LoadingDialog(context).show();
 
-
     final params = ExportParams(
-        exportType: ExportType.guest, fileType: FileType.excel);
+      exportType: ExportType.guest,
+      type: fileType,
+    );
 
     (await _exportGuestsUC(params)).fold(
-          (error) {
+      (error) {
         LoadingDialog(context).hide();
       },
-          (response) {
+      (response) {
         LoadingDialog(context).hide();
+
+        if(fileType == FileType.pdf){
+          _downloadAndSaveFile(response.data?.pdf ?? "", "Guest.pdf");
+        } else {
+          _downloadAndSaveFile(response.data?.excel ?? "", "Guest.xlsx");
+        }
       },
     );
+  }
+
+  Future<void> _downloadAndSaveFile(String url, String fileName) async {
+    try {
+      // Ask for storage permission
+      var status = await Permission.storage.request();
+      if (!status.isGranted) {
+        print("Storage permission denied");
+        return;
+      }
+
+      // Send HTTP request
+      final response = await http.get(Uri.parse(url));
+
+      if (response.statusCode == 200) {
+        // Get path to save file
+        final directory =
+            await getApplicationDocumentsDirectory(); // Use getExternalStorageDirectory() for Android shared folder
+        final filePath = '${directory.path}/$fileName';
+
+        // Save file
+        final file = File(filePath);
+        await file.writeAsBytes(response.bodyBytes);
+
+        print('File saved at $filePath');
+      } else {
+        print('Download failed: ${response.statusCode}');
+      }
+    } catch (e) {
+      print('Error: $e');
+    }
   }
 }

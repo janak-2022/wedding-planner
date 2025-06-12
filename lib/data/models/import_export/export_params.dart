@@ -11,7 +11,7 @@ abstract class ExportParams with _$ExportParams {
   const factory ExportParams({
     @JsonKey(includeFromJson: false, includeToJson: false)
     ExportType? exportType,
-    FileType? fileType,
+    FileType? type,
   }) = _ExportParams;
 
   factory ExportParams.fromJson(Map<String, dynamic> json) =>

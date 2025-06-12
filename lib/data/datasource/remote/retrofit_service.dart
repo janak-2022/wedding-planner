@@ -249,7 +249,7 @@ abstract class RetrofitService {
   );
 
   @POST(epExport)
-  Future<HttpResponse<BaseResponse>> export(
+  Future<HttpResponse<GenericResponse<Export>>> export(
     @Path(pkExport) String param,
     @Body() ExportParams params,
   );

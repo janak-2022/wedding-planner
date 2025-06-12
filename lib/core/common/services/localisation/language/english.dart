@@ -1090,4 +1090,16 @@ class English implements Translation {
 
   @override
   String get erSelectDateEmpty => 'Please select date to move.';
+
+  @override
+  String get exportData => 'Export Data';
+
+  @override
+  String get exportDataDescription => 'If You Want To Export Data, Please Choose Your Desired Format';
+
+  @override
+  String get excel => 'Excel';
+
+  @override
+  String get pdf => 'PDF';
 }
