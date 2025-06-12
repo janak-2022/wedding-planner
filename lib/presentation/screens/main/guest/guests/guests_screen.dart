@@ -49,9 +49,17 @@ class _GuestListScreenState extends State<GuestsScreen>
           context,
           onActionSelected: (action) {
             if (action == context.strings.moveToButton) {
-              cubit.onMoveGuests(context);
+              if (cubit.getGuestIds().isNotEmpty) {
+                cubit.onMoveGuests(context);
+              } else {
+                context.strings.erMoveGuestSelect.showToast();
+              }
             } else if (action == context.strings.delete) {
-              cubit.onDeleteGuests(context);
+              if (cubit.getGuestIds().isNotEmpty) {
+                cubit.onDeleteGuests(context);
+              } else {
+                context.strings.erDeleteGuestSelect.showToast();
+              }
             }
           },
         );

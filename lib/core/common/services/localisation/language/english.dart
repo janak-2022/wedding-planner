@@ -1015,14 +1015,26 @@ class English implements Translation {
       'Lorem Ipsum is simply dummy text of the printing and typesetting industry Lorem Ipsum .';
 
   @override
-  String get tutorialSupplierStatus => 'By simple click on the status you can directly see all the status of the supplier data.';
+  String get tutorialSupplierStatus =>
+      'By simple click on the status you can directly see all the status of the supplier data.';
 
   @override
-  String get tutorialSupplierCategory => 'By simple click on the Category you can directly see all the status of the supplier data.';
+  String get tutorialSupplierCategory =>
+      'By simple click on the Category you can directly see all the status of the supplier data.';
 
   @override
-  String get tutorialSupplierAdd => 'Lorem Ipsum is simply dummy text of the printing and typesetting industry here..';
+  String get tutorialSupplierAdd =>
+      'Lorem Ipsum is simply dummy text of the printing and typesetting industry here..';
 
   @override
   String get previous => 'Previous';
+
+  @override
+  String get erMoveChecklistSelect => 'Please select task to move.';
+
+  @override
+  String get erDeleteChecklistSelect => 'Please select task to delete.';
+
+  @override
+  String get erSelectCategoryItemEmpty => 'Please select category to move.';
 }

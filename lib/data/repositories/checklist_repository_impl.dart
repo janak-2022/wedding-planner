@@ -73,4 +73,28 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<BaseResponse> moveCheckLists(MoveDeleteParams params) async {
+    try {
+      final result = await _dataSource.moveCheckLists(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<BaseResponse> deleteCheckLists(MoveDeleteParams params) async {
+    try {
+      final result = await _dataSource.deleteCheckLists(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }

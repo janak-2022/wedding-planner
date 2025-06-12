@@ -223,6 +223,16 @@ abstract class RetrofitService {
     @Path(pkId) String id,
   );
 
+  @PATCH(epChecklistMove)
+  Future<HttpResponse<BaseResponse>> moveCheckLists(
+    @Body() MoveDeleteParams params,
+  );
+
+  @DELETE(epChecklistDelete)
+  Future<HttpResponse<BaseResponse>> deleteCheckLists(
+    @Body() MoveDeleteParams params,
+  );
+
   @DELETE(epChecklistDetails)
   Future<HttpResponse<BaseResponse>> deleteChecklist(@Path(pkId) String id);
 

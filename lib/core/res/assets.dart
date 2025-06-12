@@ -75,6 +75,8 @@ class AppIcons {
   static const icMoney = 'assets/icons/ic_money.svg';
   static const icFilterDueMonth = 'assets/icons/ic_filter_due_month.svg';
   static const icFilterOverdue = 'assets/icons/ic_filter_overdue.svg';
+  static const icStatusToDo = 'assets/icons/ic_status_todo.svg';
+  static const icStatusInProgress = 'assets/icons/ic_status_inprogress.svg';
 }
 
 class AppImages {

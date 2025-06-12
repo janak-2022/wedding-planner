@@ -216,7 +216,7 @@ class _StatusItemWidget extends StatelessWidget {
       ),
       child: Row(
         children: [
-          SvgPicture.asset(icon, width: 22, height: 22),
+          SvgPicture.asset(icon),
           SizedBox(width: 8),
           Text(name),
           Spacer(),

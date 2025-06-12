@@ -8,9 +8,15 @@ part 'checklist_cubit.freezed.dart';
 part 'checklist_state.dart';
 
 class ChecklistCubit extends Cubit<ChecklistState> {
-  ChecklistCubit(this._getChecklistsUC) : super(const ChecklistState.initial());
+  ChecklistCubit(
+    this._getChecklistsUC,
+    this._moveChecklistsUC,
+    this._deleteChecklistsUC,
+  ) : super(const ChecklistState.initial());
 
   final GetChecklistsUC _getChecklistsUC;
+  final MoveChecklistsUC _moveChecklistsUC;
+  final DeleteChecklistsUC _deleteChecklistsUC;
 
   final filter = ValueNotifier<ChecklistFilterData>(ChecklistFilterData());
   final selection = ValueNotifier(false);
@@ -163,5 +169,44 @@ class ChecklistCubit extends Cubit<ChecklistState> {
           .toList();
     }
     return [];
+  }
+
+  Future<void> onMoveTasks(BuildContext context) async {
+    final result = await showMoveTaskDialog(context, currentPage.value);
+
+    if (result != null) {
+      final params = MoveDeleteParams(
+        guests: getTaskIds(),
+        field: getGroupName(currentPage.value),
+        value: result,
+      );
+    }
+  }
+
+  Future<void> onDeleteTasks(BuildContext context) async {
+    final ids = getTaskIds();
+
+    final result = await showDeleteConfirmationDialog(
+      context,
+      message: context.strings.deleteChecklistMessage,
+    );
+
+    if (result == true) {
+      LoadingDialog(context).show();
+
+      final params = MoveDeleteParams(checklist: ids);
+
+      (await _deleteChecklistsUC(params)).fold(
+        (error) {
+          LoadingDialog(context).hide();
+        },
+        (response) {
+          LoadingDialog(context).hide();
+          MoveDeleteAlertManager.instance.close();
+          onClearSelection();
+          onRefresh();
+        },
+      );
+    }
   }
 }

@@ -657,4 +657,9 @@ abstract interface class Translation {
 
   String get previous;
 
+  String get erMoveChecklistSelect;
+
+  String get erDeleteChecklistSelect;
+
+  String get erSelectCategoryItemEmpty;
 }
