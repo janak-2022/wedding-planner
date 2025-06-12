@@ -223,7 +223,11 @@ class _CheckListFiltersWidget extends StatelessWidget {
     if (data.priority != null) {
       filters.add(
         FilterItemWidget(
-          text: data.priority!.localizedValue(context),
+          text: data.priority!.when(
+            low: () => context.strings.low,
+            medium: () => context.strings.medium,
+            high: () => context.strings.high,
+          ),
           onRemove: () {
             _onFilterUpdated(context, data.copyWith(priority: null));
           },

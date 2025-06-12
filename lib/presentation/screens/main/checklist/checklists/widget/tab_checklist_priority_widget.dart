@@ -24,7 +24,6 @@ class TabChecklistPriorityWidget extends StatelessWidget {
             success: () => ValueListenableBuilder(
               valueListenable: cubit.priorities,
               builder: (_, snapshot, _) {
-                final counts = snapshot.reversed.toList();
                 final priority = cubit.filter.value.priority;
 
                 final items = snapshot.where((e) {
@@ -37,14 +36,20 @@ class TabChecklistPriorityWidget extends StatelessWidget {
                   children: [
                     CountHeaderWidget(
                       title: context.strings.totalTasks,
-                      items: List.generate(counts.length, (index) {
+                      items: List.generate(snapshot.length, (index) {
                         final priority = TaskPriority.fromString(
-                          counts[index].groupName,
+                          snapshot[index].groupName,
                         );
 
                         return CountData(
-                          count: counts[index].count,
-                          name: priority?.localizedValue(context) ?? '',
+                          count: snapshot[index].count,
+                          name:
+                              priority?.when(
+                                low: () => context.strings.low,
+                                medium: () => context.strings.medium,
+                                high: () => context.strings.high,
+                              ) ??
+                              context.strings.others,
                         );
                       }),
                     ),
@@ -111,11 +116,15 @@ class _ChecklistContentWidget extends StatelessWidget {
       itemBuilder: (_, index) {
         final item = items[index];
 
-        final priority = TaskPriority.fromString(item.groupName);
+        final priority = TaskPriority.fromString(item.groupName)?.when(
+          low: () => context.strings.low,
+          medium: () => context.strings.medium,
+          high: () => context.strings.high,
+        );
 
         return CollapsibleSectionWidget(
           key: ValueKey(item.groupName),
-          title: priority?.localizedValue(context) ?? '',
+          title: priority ?? context.strings.others,
           count: item.count,
           selectionWidget: cubit.selection.value
               ? Padding(

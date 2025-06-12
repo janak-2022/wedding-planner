@@ -152,7 +152,14 @@ class _StatusItemWidget extends StatelessWidget {
             ),
             SizedBox(width: 8),
             Text(
-              '${context.strings.priority}: ${item.localizedValue(context)}',
+              item.when(
+                low: () =>
+                    '${context.strings.priority}: ${context.strings.low}',
+                medium: () =>
+                    '${context.strings.priority}: ${context.strings.medium}',
+                high: () =>
+                    '${context.strings.priority}: ${context.strings.high}',
+              ),
             ),
             Spacer(),
             Icon(

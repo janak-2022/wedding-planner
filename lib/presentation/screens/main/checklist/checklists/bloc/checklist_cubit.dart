@@ -122,6 +122,8 @@ class ChecklistCubit extends Cubit<ChecklistState> {
       return ChecklistGroup(groupName: e.toJson());
     }).toList();
 
+    checklists.add(ChecklistGroup());
+
     priorities.value = checklists.map((defaultItem) {
       final item = items.firstWhere(
         (e) => e.groupName == defaultItem.groupName,
