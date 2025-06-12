@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
-import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
 part 'guests_cubit.freezed.dart';
+
 part 'guests_state.dart';
 
 class GuestsCubit extends Cubit<GuestsState> {
@@ -31,6 +31,7 @@ class GuestsCubit extends Cubit<GuestsState> {
   final menu = ValueNotifier<List<GuestGroup>>([]);
   final relationship = ValueNotifier<List<GuestGroup>>([]);
   final accommodation = ValueNotifier<List<GuestGroup>>([]);
+
   // final currentPage = ValueNotifier(0);
 
   // final count = ValueNotifier(0);
@@ -38,7 +39,7 @@ class GuestsCubit extends Cubit<GuestsState> {
   final manager = TutorialManager();
   final steps = List<TutorialData>.empty(growable: true);
 
-  void initTutorials(BuildContext context){
+  void initTutorials(BuildContext context) {
     steps.addAll([
       TutorialData(
         id: context.strings.status,
@@ -274,11 +275,25 @@ class GuestsCubit extends Cubit<GuestsState> {
   void onClearSelection() {
     selection.value = false;
 
-    final status = this.status.value.map((companion) {
-      return companion.toggleGuestSelection(false);
+    this.status.value = this.status.value.map((e) {
+      return e.toggleGuestSelection(false);
     }).toList();
 
-    this.status.value = [...status];
+    this.table.value = this.table.value.map((e) {
+      return e.toggleTableSelection(false);
+    }).toList();
+
+    this.menu.value = this.menu.value.map((e) {
+      return e.toggleGuestSelection(false);
+    }).toList();
+
+    this.relationship.value = this.relationship.value.map((e) {
+      return e.toggleGuestSelection(false);
+    }).toList();
+
+    this.accommodation.value = this.accommodation.value.map((e) {
+      return e.toggleAccommodationSelection(false);
+    }).toList();
   }
 
   List<String> getGuestIds() {
