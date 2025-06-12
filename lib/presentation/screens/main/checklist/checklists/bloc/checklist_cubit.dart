@@ -122,7 +122,9 @@ class ChecklistCubit extends Cubit<ChecklistState> {
       return ChecklistGroup(groupName: e.toJson());
     }).toList();
 
-    checklists.add(ChecklistGroup());
+    if (items.any((e) => e.groupName.isEmpty)) {
+      checklists.add(ChecklistGroup());
+    }
 
     priorities.value = checklists.map((defaultItem) {
       final item = items.firstWhere(
@@ -201,10 +203,24 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     final result = await showMoveTaskDialog(context, currentPage.value);
 
     if (result != null) {
+      LoadingDialog(context).show();
+
       final params = MoveDeleteParams(
-        guests: getTaskIds(),
+        checklist: getTaskIds(),
         field: getGroupName(currentPage.value),
         value: result,
+      );
+
+      (await _moveChecklistsUC(params)).fold(
+        (error) {
+          LoadingDialog(context).hide();
+        },
+        (response) {
+          LoadingDialog(context).hide();
+          MoveDeleteAlertManager.instance.close();
+          onClearSelection();
+          onRefresh();
+        },
       );
     }
   }
