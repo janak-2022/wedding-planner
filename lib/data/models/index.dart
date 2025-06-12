@@ -8,7 +8,7 @@ export 'firebase/index.dart';
 export 'generic/index.dart';
 export 'guest/index.dart';
 export 'mobile/index.dart';
-export 'move/index.dart';
+export 'move_delete/index.dart';
 export 'pagination/index.dart';
 export 'upload/index.dart';
 export 'user/index.dart';
