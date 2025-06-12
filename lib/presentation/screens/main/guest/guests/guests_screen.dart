@@ -22,9 +22,9 @@ class _GuestListScreenState extends State<GuestsScreen>
     _tabController = TabController(length: 5, vsync: this);
     cubit.getGuests();
 
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => ShowCaseWidget.of(context).startShowCase([statusKey]),
-    );
+    // WidgetsBinding.instance.addPostFrameCallback(
+    //   (_) => ShowCaseWidget.of(context).startShowCase([statusKey]),
+    // );
   }
 
   @override
@@ -121,15 +121,21 @@ class _GuestListScreenState extends State<GuestsScreen>
                             isScrollable: true,
                             physics: ClampingScrollPhysics(),
                             tabs: List.generate(tabs.length, (index) {
-                              return Showcase(
+                              return Showcase.withWidget(
                                 key: index == 0 ? statusKey : GlobalKey(),
-                                textColor: Colors.red,
-                                title: context.strings.status,
-                                description:
-                                    context.strings.tutorialGuestStatus,
-                                targetPadding: const EdgeInsets.all(5),
-                                tooltipPadding: const EdgeInsets.all(8),
-                                showArrow: true,
+                                // textColor: Colors.red,
+                                // title: context.strings.status,
+                                // description:
+                                //     context.strings.tutorialGuestStatus,
+                                // targetPadding: const EdgeInsets.all(5),
+                                // tooltipPadding: const EdgeInsets.all(8),
+                                width: null,
+                                height: 50,
+                                container: TutorialContentWidget(
+                                  title: context.strings.status,
+                                  description:
+                                      context.strings.tutorialGuestStatus,
+                                ),
                                 child: Center(child: Tab(text: tabs[index])),
                               );
                             }),
@@ -168,7 +174,8 @@ class _GuestListScreenState extends State<GuestsScreen>
             },
           );
         },
-      ));
+      ),
+    );
     // return ValueListenableBuilder(
     //   valueListenable: cubit.selection,
     //   builder: (context, snapshot, _) {

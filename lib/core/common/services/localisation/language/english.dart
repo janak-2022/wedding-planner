@@ -983,8 +983,46 @@ class English implements Translation {
   String get selectTaskOwner => 'Select Task Owner';
 
   @override
-  String get tutorialGuestStatus => 'By simple click on the status you can \ndirectly see all the status of the Guests \ndata.';
+  String get tutorialGuestStatus =>
+      'By simple click on the status you can \ndirectly see all the status of the Guests \ndata.';
 
   @override
-  String get tutorialGuestRelationship => 'By simple click on the relationship you can directly see all the Guests relationship data.';
+  String get tutorialGuestRelationship =>
+      'By simple click on the relationship you can directly see all the Guests relationship data.';
+
+  @override
+  String get tutorialCheckListStatus =>
+      'By simple click on the status you can directly see all the status of the checklist data.';
+
+  @override
+  String get tutorialCheckListDate =>
+      'By simple click on the date you can directly see all the date wise checklist data';
+
+  @override
+  String get tutorialCheckListAddTask =>
+      'To create a checklist for your wedding, add new tasks you want to complete here.';
+
+  @override
+  String get tutorialBudgetStatus =>
+      'Lorem Ipsum is simply dummy text of the printing and typesetting industry Lorem Ipsum .';
+
+  @override
+  String get tutorialBudgetDate =>
+      'Lorem Ipsum is simply dummy text of the printing and typesetting industry Lorem Ipsum .';
+
+  @override
+  String get tutorialBudgetAdd =>
+      'Lorem Ipsum is simply dummy text of the printing and typesetting industry Lorem Ipsum .';
+
+  @override
+  String get tutorialSupplierStatus => 'By simple click on the status you can directly see all the status of the supplier data.';
+
+  @override
+  String get tutorialSupplierCategory => 'By simple click on the Category you can directly see all the status of the supplier data.';
+
+  @override
+  String get tutorialSupplierAdd => 'Lorem Ipsum is simply dummy text of the printing and typesetting industry here..';
+
+  @override
+  String get previous => 'Previous';
 }

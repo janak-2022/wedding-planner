@@ -637,5 +637,24 @@ abstract interface class Translation {
 
   String get tutorialGuestRelationship;
 
+  String get tutorialCheckListStatus;
+
+  String get tutorialCheckListDate;
+
+  String get tutorialCheckListAddTask;
+
+  String get tutorialBudgetStatus;
+
+  String get tutorialBudgetDate;
+
+  String get tutorialBudgetAdd;
+
+  String get tutorialSupplierStatus;
+
+  String get tutorialSupplierCategory;
+
+  String get tutorialSupplierAdd;
+
+  String get previous;
 
 }
