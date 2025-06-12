@@ -939,4 +939,10 @@ class English implements Translation {
 
   @override
   String get companion => 'Companion';
+
+  @override
+  String get tutorialGuestStatus => 'By simple click on the status you can \ndirectly see all the status of the Guests \ndata.';
+
+  @override
+  String get tutorialGuestRelationship => 'By simple click on the relationship you can directly see all the Guests relationship data.';
 }
