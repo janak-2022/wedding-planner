@@ -619,7 +619,7 @@ abstract interface class Translation {
 
   String get deleteCheckList;
 
-  String get deleteChecklistMessage;
+  String get deleteTaskMessage;
 
   String get tasksDone;
 

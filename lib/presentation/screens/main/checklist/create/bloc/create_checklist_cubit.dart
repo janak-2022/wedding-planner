@@ -144,7 +144,7 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
   Future<void> onDeleteChecklist(BuildContext context) async {
     final result = await showDeleteConfirmationDialog(
       context,
-      message: context.strings.deleteChecklistMessage,
+      message: context.strings.deleteTaskMessage,
     );
     if (result == true) {
       LoadingDialog(context).show();

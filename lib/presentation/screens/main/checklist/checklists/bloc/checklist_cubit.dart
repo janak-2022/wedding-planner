@@ -230,7 +230,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
     final result = await showDeleteConfirmationDialog(
       context,
-      message: context.strings.deleteChecklistMessage,
+      message: context.strings.deleteTaskMessage,
     );
 
     if (result == true) {

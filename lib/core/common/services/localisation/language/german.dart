@@ -970,8 +970,8 @@ class German implements Translation {
   String get deleteCheckList => 'Delete Check List';
 
   @override
-  String get deleteChecklistMessage =>
-      'Are you sure you want to delete this Check List? This action cannot be undone.';
+  String get deleteTaskMessage =>
+      'Are you sure you want to delete this Task? This action cannot be undone.';
 
   @override
   String get tasksDone => 'Tasks Done';
