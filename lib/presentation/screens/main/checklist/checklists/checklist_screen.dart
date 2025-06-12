@@ -33,7 +33,7 @@ class _ChecklistScreenState extends State<ChecklistScreen>
         cubit.openSortFilterDialog(context);
         break;
       case MenuType.analytics:
-        GuestAnalyticsRoutes().push<void>(context);
+        ChecklistAnalyticsRoutes().push<void>(context);
         break;
       case MenuType.select:
         cubit.selection.value = true;

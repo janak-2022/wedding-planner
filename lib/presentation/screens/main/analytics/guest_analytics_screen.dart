@@ -13,7 +13,7 @@ class _GuestAnalyticsScreenState extends State<GuestAnalyticsScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<GuestAnalyticsCubit>().init();
+    context.read<AnalyticsCubit>().initGuestAnalytics();
   }
 
   @override
@@ -21,11 +21,20 @@ class _GuestAnalyticsScreenState extends State<GuestAnalyticsScreen> {
     return ScaffoldWidget(
       appBar: AppBarWidget(title: context.strings.guestAnalytics),
       backgroundColor: AppColors.cTabBackground,
-      body: BlocBuilder<GuestAnalyticsCubit, GuestAnalyticsState>(
+      body: BlocBuilder<AnalyticsCubit, AnalyticsState>(
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
-            success: (data) => _AnalyticsContentWidget(data: data),
+            success: () {
+              return ValueListenableBuilder(
+                valueListenable: context.read<AnalyticsCubit>().guestsAnalytics,
+                builder: (context, snapshot, _) {
+                  return snapshot != null
+                      ? _AnalyticsContentWidget(data: snapshot)
+                      : SizedBox.shrink();
+                },
+              );
+            },
             orElse: () => SizedBox.shrink(),
           );
         },
