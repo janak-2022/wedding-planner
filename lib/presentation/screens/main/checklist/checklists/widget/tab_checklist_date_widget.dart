@@ -308,15 +308,15 @@ class _ChecklistTaskWidget extends StatelessWidget {
           children: [
             cubit.selection.value
                 ? Padding(
-                    padding: EdgeInsets.only(right: 10),
-                    child: CheckboxWidget(
-                      value: item.selected,
-                      size: 20,
-                      onChanged: (value) {
-                        onSelect.call(item.copyWith(selected: value));
-                      },
-                    ),
-                  )
+              padding: EdgeInsets.only(right: 10),
+              child: CheckboxWidget(
+                value: item.selected,
+                size: 20,
+                onChanged: (value) {
+                  onSelect.call(item.copyWith(selected: value));
+                },
+              ),
+            )
                 : SizedBox.shrink(),
             Expanded(
               child: Column(
@@ -331,10 +331,21 @@ class _ChecklistTaskWidget extends StatelessWidget {
                           height: 1,
                         ),
                       ),
-                      SizedBox(width: 8),
-                      (item.dueDate?.isBeforeToday ?? false)
-                          ? ColoredLabelWidget(text: context.strings.overdue)
-                          : SizedBox.shrink(),
+                      Spacer(),
+                      item.priority.when(
+                        low: () => SizedBox.shrink(),
+                        medium: () => SizedBox.shrink(),
+                        high: () {
+                          return Padding(
+                            padding: const EdgeInsets.only(left: 8),
+                            child: SvgPicture.asset(
+                              AppIcons.icFlag,
+                              height: 20,
+                              width: 20,
+                            ),
+                          );
+                        },
+                      ),
                     ],
                   ),
                   SizedBox(height: 8),
@@ -352,6 +363,11 @@ class _ChecklistTaskWidget extends StatelessWidget {
                           ? ShortNameWidget(name: item.assign?.name ?? '')
                           : SizedBox.shrink(),
                       Spacer(),
+                      (item.dueDate?.isBeforeToday ?? false) &&
+                          item.status != TaskStatus.done
+                          ? ColoredLabelWidget(text: context.strings.overdue)
+                          : SizedBox.shrink(),
+                      SizedBox(width: 5),
                       item.status.when(
                         toDo: () => ColoredLabelWidget(
                           text: context.strings.todo,
@@ -373,20 +389,6 @@ class _ChecklistTaskWidget extends StatelessWidget {
                           foreground: Colors.white,
                         ),
                       ),
-                      item.priority.when(
-                        low: () => SizedBox.shrink(),
-                        medium: () => SizedBox.shrink(),
-                        high: () {
-                          return Padding(
-                            padding: const EdgeInsets.only(left: 8),
-                            child: SvgPicture.asset(
-                              AppIcons.icFlag,
-                              height: 20,
-                              width: 20,
-                            ),
-                          );
-                        },
-                      ),
                     ],
                   ),
                 ],
@@ -398,3 +400,4 @@ class _ChecklistTaskWidget extends StatelessWidget {
     );
   }
 }
+

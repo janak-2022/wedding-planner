@@ -68,7 +68,6 @@ const epGuestDetails = '$_prefixWeddingGuest/{${pkId}}';
 const epGuestAnalytics = '$_prefixWeddingGuest/analytics';
 const epGuestMove = '$_prefixWeddingGuest/move';
 const epGuestDelete = '$_prefixWeddingGuest/delete';
-const epGuestAnalytics = '$_prefixWeddingGuest/analytics';
 
 // Category API
 const epCategories = '$_prefixWedding/${pkWId}/category';
