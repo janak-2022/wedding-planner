@@ -3,6 +3,7 @@ import 'package:perfect_wedding_planner/index.dart';
 const pkId = 'id';
 const pkWId = 'w-id';
 const pkAttachment = 'attachment';
+const pkExport = 'import_export';
 
 const pkFCMToken = 'fcm-token';
 
@@ -88,3 +89,6 @@ const epChecklistDetails = '$_prefixWeddingChecklist/{${pkId}}';
 const epChecklistAnalytics = '$_prefixWeddingChecklist/analytics';
 const epChecklistMove = '$_prefixWeddingChecklist/move';
 const epChecklistDelete = '$_prefixWeddingChecklist/delete';
+
+//import_export API
+const epExport = '$_prefixWedding/${pkWId}/{${pkExport}}/import_export';

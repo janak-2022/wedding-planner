@@ -64,6 +64,9 @@ class _GuestListScreenState extends State<GuestsScreen>
           },
         );
         break;
+      case MenuType.export:
+        cubit.onExportGuests(context);
+        break;
       default:
         break;
     }

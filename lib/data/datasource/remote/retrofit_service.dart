@@ -247,4 +247,10 @@ abstract class RetrofitService {
     @Path(fullPath) String path,
     @Body() FormData params,
   );
+
+  @POST(epExport)
+  Future<HttpResponse<BaseResponse>> export(
+    @Path(pkExport) String param,
+    @Body() ExportParams params,
+  );
 }

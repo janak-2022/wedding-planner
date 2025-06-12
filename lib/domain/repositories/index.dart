@@ -5,6 +5,7 @@ export 'category_repository.dart';
 export 'checklist_repository.dart';
 export 'event_repository.dart';
 export 'guest_repository.dart';
+export 'import_export_repository.dart';
 export 'menu_repository.dart';
 export 'password_repository.dart';
 export 'profile_repository.dart';
