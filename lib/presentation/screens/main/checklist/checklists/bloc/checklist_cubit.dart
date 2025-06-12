@@ -110,6 +110,22 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
   void onClearSelection() {
     selection.value = false;
+
+    status.value = status.value.map((e) {
+      return e.toggleSelection(false);
+    }).toList();
+
+    dates.value = dates.value.map((e) {
+      return e.toggleSelection(false);
+    }).toList();
+
+    categories.value = categories.value.map((e) {
+      return e.toggleSelection(false);
+    }).toList();
+
+    priorities.value = priorities.value.map((e) {
+      return e.toggleSelection(false);
+    }).toList();
   }
 
   Future<void> openSortFilterDialog(BuildContext context) async {
