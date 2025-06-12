@@ -160,6 +160,7 @@ void _diUseCases() {
     ..registerLazySingleton(() => CreateGuestUC(sl()))
     ..registerLazySingleton(() => UpdateGuestUC(sl()))
     ..registerLazySingleton(() => DeleteGuestUC(sl()))
+    ..registerLazySingleton(() => DeleteGuestsUC(sl()))
     ..registerLazySingleton(() => DeleteAttachmentUC(sl()))
     ..registerLazySingleton(() => GetGuestUC(sl()))
     ..registerLazySingleton(() => GetGuestAnalyticsUC(sl()))
