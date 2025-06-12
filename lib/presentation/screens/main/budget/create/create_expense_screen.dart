@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CreateExpenseScreen extends StatelessWidget {
@@ -260,9 +261,9 @@ class _BudgetPaymentList extends StatelessWidget {
   }
 
   Future<void> _showPaymentBottomSheetDialog(BuildContext context) async {
-    await showBottomSheetDialog<DropDown>(
+    await showBottomSheetDialog<dynamic>(
       context,
-      child: CreatePaymentWidget(),
+      child: CreatePaymentWidget(isEdit: false),
     );
   }
 }
@@ -317,9 +318,26 @@ class _BudgetPaymentItems extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          Icon(Icons.chevron_right, size: 20, color: AppColors.cTextLight),
+
+          GestureDetector(
+            onTap: () {
+              _showPaymentBottomSheetDialog(context);
+            },
+            child: Icon(
+              Icons.chevron_right,
+              size: 20,
+              color: AppColors.cTextLight,
+            ),
+          ),
         ],
       ),
+    );
+  }
+
+  Future<void> _showPaymentBottomSheetDialog(BuildContext context) async {
+    await showBottomSheetDialog<dynamic>(
+      context,
+      child: CreatePaymentWidget(isEdit: true),
     );
   }
 }
@@ -385,7 +403,34 @@ class _BudgetBottomBarWidget extends StatelessWidget {
     return BottomContainerWidget(
       child: ButtonWidget(
         text: context.strings.save,
-        onPressed: () {},
+        onPressed: () {
+          showCustomDialog(
+            context,
+            icon:AppIcons.icConfirmation,
+            title: context.strings.confirmation,
+            message:
+                context.strings.confirmationPaymentMessage,
+            actions: Row(
+              children: [
+                Expanded(
+                  child: ButtonWidget.elevated(
+                    text: context.strings.yes,
+                    autoResize: false,
+                    onPressed: () => context.pop(false),
+                  ),
+                ),
+                SizedBox(width: 10),
+                Expanded(
+                  child: ButtonWidget.outline(
+                    text: context.strings.no,
+                    autoResize: false,
+                    onPressed: () => context.pop(true),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
         autoResize: false,
       ),
     );

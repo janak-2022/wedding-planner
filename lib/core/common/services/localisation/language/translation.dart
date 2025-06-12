@@ -657,4 +657,31 @@ abstract interface class Translation {
 
   String get previous;
 
+  String get paymentAmount;
+
+  String get erPaymentAmountEmpty;
+
+  String get erDueDateEmpty;
+
+  String get paymentDueDate;
+
+  String get erPaymentDueDateEmpty;
+
+  String get pending;
+
+  String get deleteInstalment;
+
+  String get editPayment;
+
+  String get paymentDeleteConfirmation;
+
+  String get confirmationPaymentMessage;
+
+  String get confirmation;
+
+  String get addTotalBudget;
+
+  String get editTotalBudget;
+
+  String get amount;
 }

@@ -1015,14 +1015,60 @@ class English implements Translation {
       'Lorem Ipsum is simply dummy text of the printing and typesetting industry Lorem Ipsum .';
 
   @override
-  String get tutorialSupplierStatus => 'By simple click on the status you can directly see all the status of the supplier data.';
+  String get tutorialSupplierStatus =>
+      'By simple click on the status you can directly see all the status of the supplier data.';
 
   @override
-  String get tutorialSupplierCategory => 'By simple click on the Category you can directly see all the status of the supplier data.';
+  String get tutorialSupplierCategory =>
+      'By simple click on the Category you can directly see all the status of the supplier data.';
 
   @override
-  String get tutorialSupplierAdd => 'Lorem Ipsum is simply dummy text of the printing and typesetting industry here..';
+  String get tutorialSupplierAdd =>
+      'Lorem Ipsum is simply dummy text of the printing and typesetting industry here..';
 
   @override
   String get previous => 'Previous';
+
+  @override
+  String get paymentAmount => 'Payment Amount';
+
+  @override
+  String get erPaymentAmountEmpty => 'Please enter Payment Amount.';
+
+  @override
+  String get erDueDateEmpty => 'Please enter Due Date.';
+
+  @override
+  String get erPaymentDueDateEmpty => 'Please enter Payment Due Date.';
+
+  @override
+  String get paymentDueDate => 'Payment Due Date';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get deleteInstalment => 'Delete Instalment';
+
+  @override
+  String get editPayment => 'Edit Payment';
+
+  @override
+  String get paymentDeleteConfirmation =>
+      'Are you sure you want to delete this Task? This action cannot be undone.';
+
+  @override
+  String get confirmationPaymentMessage => 'Do you want to link this budget with any one of supplier?';
+
+  @override
+  String get confirmation => 'Conformation';
+
+  @override
+  String get addTotalBudget => 'Add Total Budget';
+
+  @override
+  String get amount => "amount";
+
+  @override
+  String get editTotalBudget => 'Edit Total Budget';
 }
