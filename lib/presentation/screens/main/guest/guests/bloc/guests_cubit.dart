@@ -5,7 +5,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'guests_cubit.freezed.dart';
-
 part 'guests_state.dart';
 
 class GuestsCubit extends Cubit<GuestsState> {
@@ -257,8 +256,6 @@ class GuestsCubit extends Cubit<GuestsState> {
   Future<void> onMoveGuests(BuildContext context) async {
     final ids = getGuestIds();
 
-    logger.fine(ids);
-
     if (ids.isEmpty) {
       context.strings.erMoveGuestSelect.showToast();
       return;
@@ -291,8 +288,6 @@ class GuestsCubit extends Cubit<GuestsState> {
 
   Future<void> onDeleteGuests(BuildContext context) async {
     final ids = getGuestIds();
-
-    logger.fine(ids);
 
     if (ids.isEmpty) {
       context.strings.erDeleteGuestSelect.showToast();

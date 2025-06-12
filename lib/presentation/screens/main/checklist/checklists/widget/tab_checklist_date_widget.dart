@@ -10,7 +10,9 @@ class TabChecklistDateWidget extends StatelessWidget {
   const TabChecklistDateWidget({super.key});
 
   int _countStatus(Iterable<Checklist> items, TaskStatus status) {
-    return items.where((e) => e.status == status).length;
+    return items
+        .where((e) => e.status == status)
+        .length;
   }
 
   @override
@@ -21,50 +23,58 @@ class TabChecklistDateWidget extends StatelessWidget {
       key: cubit.dateRefreshKey,
       onRefresh: () => cubit.getChecklists(refresh: true),
       child: BlocBuilder<ChecklistCubit, ChecklistState>(
-        buildWhen: (_, state) => state.maybeWhen(
-          loading: () => cubit.dates.value.isEmpty,
-          refresh: () => false,
-          orElse: () => true,
-        ),
+        buildWhen: (_, state) =>
+            state.maybeWhen(
+              loading: () => cubit.dates.value.isEmpty,
+              refresh: () => false,
+              orElse: () => true,
+            ),
         builder: (context, state) {
           return state.maybeWhen(
-            success: () => ValueListenableBuilder(
-              valueListenable: cubit.dates,
-              builder: (_, snapshot, _) {
-                final items = snapshot.expand((e) => e.checklists).toList();
+            success: () =>
+                ValueListenableBuilder(
+                  valueListenable: cubit.dates,
+                  builder: (_, snapshot, _) {
+                    final items = snapshot.expand((e) => e.checklists).toList();
 
-                return ListView(
-                  padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                  children: [
-                    CountHeaderWidget(
-                      title: context.strings.totalGuests,
-                      items: [
-                        CountData(
-                          count: _countStatus(items, TaskStatus.done),
-                          name: context.strings.done,
+                    return ListView(
+                      padding: EdgeInsets.symmetric(
+                          vertical: 20, horizontal: 20),
+                      children: [
+                        CountHeaderWidget(
+                          title: context.strings.totalTasks,
+                          items: [
+                            CountData(
+                              count: _countStatus(items, TaskStatus.done),
+                              name: context.strings.done,
+                            ),
+                            CountData(
+                              count: _countStatus(items, TaskStatus.inProgress),
+                              name: context.strings.inProgress,
+                            ),
+                            CountData(
+                              count: _countStatus(items, TaskStatus.toDo),
+                              name: context.strings.todo,
+                            ),
+                          ],
                         ),
-                        CountData(
-                          count: _countStatus(items, TaskStatus.inProgress),
-                          name: context.strings.inProgress,
+                        SizedBox(height: 16),
+                        _ChecklistContentWidget(
+                          items: snapshot,
+                          onTap: (value) {
+                            cubit.onCreateChecklistTap(context, id: value.id);
+                          },
+                          onSelect: (value, index) {
+                            final items = [...snapshot]..[index] = value;
+                            cubit.dates.value = items;
+                            cubit.onUpdateCounter();
+                          },
                         ),
-                        CountData(
-                          count: _countStatus(items, TaskStatus.toDo),
-                          name: context.strings.todo,
-                        ),
+                        SizedBox(height: cubit.selection.value ? 80 : 70),
                       ],
-                    ),
-                    SizedBox(height: 16),
-                    _ChecklistContentWidget(
-                      items: snapshot,
-                      onTap: (value) {
-                        cubit.onCreateChecklistTap(context, id: value.id);
-                      },
-                    ),
-                    SizedBox(height: cubit.selection.value ? 80 : 70),
-                  ],
-                );
-              },
-            ),
+                    );
+                  },
+                ),
             failed: (error) {
               return Center(
                 child: NoDataFoundWidget(
@@ -83,13 +93,20 @@ class TabChecklistDateWidget extends StatelessWidget {
 }
 
 class _ChecklistContentWidget extends StatelessWidget {
-  const _ChecklistContentWidget({required this.items, required this.onTap});
+  const _ChecklistContentWidget({
+    required this.items,
+    required this.onTap,
+    required this.onSelect,
+  });
 
   final List<ChecklistGroup> items;
   final void Function(Checklist item) onTap;
+  final void Function(ChecklistGroup item, int index) onSelect;
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<ChecklistCubit>();
+
     return ListView.separated(
       itemCount: items.length,
       shrinkWrap: true,
@@ -100,16 +117,42 @@ class _ChecklistContentWidget extends StatelessWidget {
 
         return _CollapsibleSectionWidget(
           item: item,
+          selectionWidget: cubit.selection.value
+              ? Padding(
+            padding: EdgeInsets.only(right: 10),
+            child: CheckboxWidget(
+              value: item.selected,
+              size: 20,
+              onChanged: (value) {
+                onSelect.call(item.toggleSelection(value), index);
+              },
+            ),
+          )
+              : SizedBox.shrink(),
           content: ListView.separated(
             itemCount: item.checklists.length,
             shrinkWrap: true,
             padding: EdgeInsets.only(left: 16, top: 10),
             physics: NeverScrollableScrollPhysics(),
             separatorBuilder: (_, _) => SizedBox(height: 10),
-            itemBuilder: (context, index) {
-              return _ChecklistTaskWidget(
-                item: item.checklists[index],
-                onTap: onTap,
+            itemBuilder: (context, i) {
+              return InkWell(
+                splashColor: Colors.transparent,
+                onTap: () {
+                  if (cubit.selection.value) {
+                    final t = item.checklists[index];
+
+                    /*onSelect.call(
+                      item.checklists[index].toggleSelection(
+                        !item.checklists[index].isSelected,
+                      ),
+                      index,
+                    );*/
+                  } else {
+                    onTap.call(item.checklists[i]);
+                  }
+                },
+                child: _ChecklistTaskWidget(item: item.checklists[i]),
               );
             },
           ),
@@ -120,10 +163,15 @@ class _ChecklistContentWidget extends StatelessWidget {
 }
 
 class _CollapsibleSectionWidget extends StatefulWidget {
-  const _CollapsibleSectionWidget({required this.content, required this.item});
+  const _CollapsibleSectionWidget({
+    required this.content,
+    required this.item,
+    this.selectionWidget = const SizedBox.shrink(),
+  });
 
   final Widget content;
   final ChecklistGroup item;
+  final Widget selectionWidget;
 
   @override
   State<_CollapsibleSectionWidget> createState() =>
@@ -159,6 +207,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
+                    widget.selectionWidget,
                     SvgPicture.asset(
                       AppIcons.icCalenderFill,
                       alignment: Alignment.center,
@@ -205,19 +254,25 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                             segments: [
                               Segment(
                                 value: completed,
-                                color: Theme.of(context).primaryColor,
+                                color: Theme
+                                    .of(context)
+                                    .primaryColor,
                               ),
                               Segment(
                                 value: total - completed,
-                                color: Theme.of(
+                                color: Theme
+                                    .of(
                                   context,
-                                ).primaryColor.getColorShade(10),
+                                )
+                                    .primaryColor
+                                    .getColorShade(10),
                               ),
                             ],
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            '${completed}/${total} ${context.strings.tasksDone}',
+                            '${completed}/${total} ${context.strings
+                                .tasksDone}',
                             style: context.textStyles.textStyle14.copyWith(
                               color: AppColors.cTextLight,
                               height: 1,
@@ -244,92 +299,100 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
 }
 
 class _ChecklistTaskWidget extends StatelessWidget {
-  const _ChecklistTaskWidget({required this.item, required this.onTap});
+  const _ChecklistTaskWidget({required this.item});
 
   final Checklist item;
-  final void Function(Checklist item) onTap;
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      splashColor: Colors.transparent,
-      onTap: () => onTap.call(item),
-      child: ContainerWidget(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Text(
-                  item.title,
-                  style: context.textStyles.textStyle14.copyWith(
-                    fontWeight: FontWeight.w500,
-                    height: 1,
-                  ),
+    return ContainerWidget(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(
+                item.title,
+                style: context.textStyles.textStyle14.copyWith(
+                  fontWeight: FontWeight.w500,
+                  height: 1,
                 ),
-                SizedBox(width: 8),
-                (item.dueDate?.isBeforeToday ?? false)
-                    ? ColoredLabelWidget(text: context.strings.overdue)
-                    : SizedBox.shrink(),
-                Spacer(),
-                item.status.when(
-                  toDo: () => SizedBox(
-                    width: 80,
-                    child: ColoredLabelWidget(
-                      text: context.strings.todo,
-                      background: Theme.of(context).primaryColor.withAlpha(30),
-                      foreground: Theme.of(context).primaryColorDark,
+              ),
+              SizedBox(width: 8),
+              (item.dueDate?.isBeforeToday ?? false)
+                  ? ColoredLabelWidget(text: context.strings.overdue)
+                  : SizedBox.shrink(),
+              Spacer(),
+              item.status.when(
+                toDo: () =>
+                    SizedBox(
+                      width: 80,
+                      child: ColoredLabelWidget(
+                        text: context.strings.todo,
+                        background: Theme
+                            .of(context)
+                            .primaryColor
+                            .withAlpha(30),
+                        foreground: Theme
+                            .of(context)
+                            .primaryColorDark,
+                      ),
                     ),
-                  ),
-                  inProgress: () => SizedBox(
-                    width: 80,
-                    child: ColoredLabelWidget(
-                      text: context.strings.inProgress,
-                      background: Theme.of(context).primaryColor.withAlpha(150),
-                      foreground: Colors.white,
+                inProgress: () =>
+                    SizedBox(
+                      width: 80,
+                      child: ColoredLabelWidget(
+                        text: context.strings.inProgress,
+                        background: Theme
+                            .of(context)
+                            .primaryColor
+                            .withAlpha(150),
+                        foreground: Colors.white,
+                      ),
                     ),
-                  ),
-                  done: () => SizedBox(
-                    width: 80,
-                    child: ColoredLabelWidget(
-                      text: context.strings.done,
-                      background: Theme.of(context).primaryColor,
-                      foreground: Colors.white,
+                done: () =>
+                    SizedBox(
+                      width: 80,
+                      child: ColoredLabelWidget(
+                        text: context.strings.done,
+                        background: Theme
+                            .of(context)
+                            .primaryColor,
+                        foreground: Colors.white,
+                      ),
                     ),
-                  ),
+              ),
+            ],
+          ),
+          SizedBox(height: 8),
+          Row(
+            children: [
+              Text(
+                item.dueDate?.todMMM() ?? '',
+                style: context.textStyles.textStyle14.copyWith(
+                  color: AppColors.cTextLight,
+                  height: 1,
                 ),
-              ],
-            ),
-            SizedBox(height: 8),
-            Row(
-              children: [
-                Text(
-                  item.dueDate?.todMMM() ?? '',
-                  style: context.textStyles.textStyle14.copyWith(
-                    color: AppColors.cTextLight,
-                    height: 1,
-                  ),
-                ),
-                SizedBox(width: 5),
-                item.assign != null
-                    ? ShortNameWidget(name: item.assign?.name ?? '')
-                    : SizedBox.shrink(),
-                Spacer(),
-                item.priority.when(
-                  low: () => SizedBox.shrink(),
-                  medium: () => SizedBox.shrink(),
-                  high: () {
-                    return SvgPicture.asset(
-                      AppIcons.icFlag,
-                      height: 20,
-                      width: 20,
-                    );
-                  },
-                ),
-              ],
-            ),
-          ],
-        ),
+              ),
+              SizedBox(width: 5),
+              item.assign != null
+                  ? ShortNameWidget(name: item.assign?.name ?? '')
+                  : SizedBox.shrink(),
+              Spacer(),
+              item.priority.when(
+                low: () => SizedBox.shrink(),
+                medium: () => SizedBox.shrink(),
+                high: () {
+                  return SvgPicture.asset(
+                    AppIcons.icFlag,
+                    height: 20,
+                    width: 20,
+                  );
+                },
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

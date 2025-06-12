@@ -36,7 +36,7 @@ class TabChecklistStatusWidget extends StatelessWidget {
                   padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                   children: [
                     CountHeaderWidget(
-                      title: context.strings.totalGuests,
+                      title: context.strings.totalTasks,
                       items: List.generate(counts.length, (index) {
                         final status = TaskStatus.fromString(
                           counts[index].groupName,
@@ -55,9 +55,15 @@ class TabChecklistStatusWidget extends StatelessWidget {
                         cubit.onCreateChecklistTap(context, id: value.id);
                       },
                       onSelect: (value, index) {
-                        final data = [...items]..[index] = value;
-                        cubit.status.value = data;
-                        cubit.onUpdateCounter();
+                        final index = snapshot.indexWhere(
+                          (e) => e.groupName == value.groupName,
+                        );
+
+                        if (index > 0) {
+                          final data = [...snapshot]..[index] = value;
+                          cubit.status.value = data;
+                          cubit.onUpdateCounter();
+                        }
                       },
                     ),
                     SizedBox(height: cubit.selection.value ? 80 : 70),
@@ -123,7 +129,7 @@ class _ChecklistContentWidget extends StatelessWidget {
                   ),
                 )
               : SizedBox.shrink(),
-          content: _CheckListWidget(
+          content: _ChecklistsWidget(
             items: item.checklists,
             onTap: (value, i) {
               if (cubit.selection.value) {
@@ -140,8 +146,8 @@ class _ChecklistContentWidget extends StatelessWidget {
   }
 }
 
-class _CheckListWidget extends StatelessWidget {
-  const _CheckListWidget({required this.items, required this.onTap});
+class _ChecklistsWidget extends StatelessWidget {
+  const _ChecklistsWidget({required this.items, required this.onTap});
 
   final List<Checklist> items;
   final void Function(Checklist item, int index) onTap;
@@ -167,7 +173,7 @@ class _CheckListWidget extends StatelessWidget {
               onTap.call(item, index);
             }
           },
-          child: _CheckInfoWidget(
+          child: _ChecklistTaskWidget(
             item: item,
             onSelect: (item) => onTap.call(item, index),
           ),
@@ -177,8 +183,8 @@ class _CheckListWidget extends StatelessWidget {
   }
 }
 
-class _CheckInfoWidget extends StatelessWidget {
-  const _CheckInfoWidget({required this.item, required this.onSelect});
+class _ChecklistTaskWidget extends StatelessWidget {
+  const _ChecklistTaskWidget({required this.item, required this.onSelect});
 
   final Checklist item;
   final void Function(Checklist item) onSelect;

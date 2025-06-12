@@ -74,7 +74,7 @@ class _ChecklistScreenState extends State<ChecklistScreen>
               appBar: AppBarWidget(
                 title: snapshot
                     ? '${context.strings.selected} ($count)'
-                    : context.strings.guestList,
+                    : context.strings.checklist,
                 onFilter: snapshot
                     ? null
                     : (type) => _onMenuChanged(context, type),

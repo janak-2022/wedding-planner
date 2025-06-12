@@ -37,7 +37,7 @@ class TabChecklistCategoryWidget extends StatelessWidget {
                   padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                   children: [
                     CountHeaderWidget(
-                      title: context.strings.totalGuests,
+                      title: context.strings.totalTasks,
                       items: [
                         CountData(
                           count: _countStatus(items, TaskStatus.done),

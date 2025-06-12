@@ -27,7 +27,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   final priorities = ValueNotifier<List<ChecklistGroup>>([]);
 
   void onUpdateCounter() {
-    //count.value = getGuestIds().length;
+    count.value = getTaskIds().length;
   }
 
   void onRefresh() {
@@ -124,5 +124,28 @@ class ChecklistCubit extends Cubit<ChecklistState> {
       filter.value = result;
       onRefresh();
     }
+  }
+
+  List<String> getTaskIds() {
+    if (currentPage.value == 0) {
+      return status.value
+          .expand((e) => e.checklists)
+          .where((e) => e.selected)
+          .map((e) => e.id)
+          .toList();
+    } else if (currentPage.value == 1) {
+      return dates.value
+          .expand((e) => e.checklists)
+          .where((e) => e.selected)
+          .map((e) => e.id)
+          .toList();
+    } else if (currentPage.value == 2) {
+      return categories.value
+          .expand((e) => e.checklists)
+          .where((e) => e.selected)
+          .map((e) => e.id)
+          .toList();
+    }
+    return [];
   }
 }
