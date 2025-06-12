@@ -164,9 +164,6 @@ void _diUseCases() {
     ..registerLazySingleton(() => GetGuestUC(sl()))
     ..registerLazySingleton(() => GetGuestAnalyticsUC(sl()))
     ..registerLazySingleton(() => MoveGuestsUC(sl()))
-    ..registerLazySingleton(() => DeleteGuestsUC(sl()))
-    ..registerLazySingleton(() => GetGuestAnalyticsUC(sl()))..registerLazySingleton(() =>
-      MoveGuestsUC(sl()))..registerLazySingleton(() => DeleteGuestsUC(sl()))
     ..registerLazySingleton(() => GetCategoryUC(sl()))
     ..registerLazySingleton(() => CreateCategoryUC(sl()))
     ..registerLazySingleton(() => DeleteCategoryUC(sl()))
@@ -177,9 +174,9 @@ void _diUseCases() {
     ..registerLazySingleton(() => GetChecklistUC(sl()))
     ..registerLazySingleton(() => DeleteChecklistUC(sl()))
     ..registerLazySingleton(() => GetChecklistsUC(sl()))
-    ..registerLazySingleton(() => MoveChecklistsUC(sl()))
-    ..registerLazySingleton(() => DeleteChecklistsUC(sl()));
-    ..registerLazySingleton(() => DeleteChecklistUC(sl()))..registerLazySingleton(() =>
+    ..registerLazySingleton(() => MoveChecklistsUC(sl()))..registerLazySingleton(() =>
+      DeleteChecklistsUC(sl()))..registerLazySingleton(() =>
+      DeleteChecklistUC(sl()))..registerLazySingleton(() =>
       GetChecklistsUC(sl()))..registerLazySingleton(() => ExportUC(sl()));
 }
 
@@ -192,12 +189,9 @@ void _diPresentations() {
     ..registerFactory(() => PhoneCubit(sl(), sl(), sl(), sl(), sl()))
     ..registerFactory(() => PasswordCubit(sl()))
     ..registerFactory(() => OnboardingQuestionsCubit(sl()))
-    ..registerFactory(() => HomeCubit())..registerFactory(() =>
-      ChecklistCubit(sl()))..registerFactory(() =>
-      GuestsCubit(sl(), sl(), sl(), sl()))
     ..registerFactory(() => HomeCubit())
-    ..registerFactory(() => ChecklistCubit(sl(), sl(), sl()))
-    ..registerFactory(() => GuestsCubit(sl(), sl(), sl()))
+    ..registerFactory(() => ChecklistCubit(sl(), sl(), sl()))..registerFactory(() =>
+      GuestsCubit(sl(), sl(), sl(), sl()))
     ..registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()))
     ..registerFactory(() => GuestAnalyticsCubit(sl()))
     ..registerFactory(() => BudgetCubit())
