@@ -32,9 +32,9 @@ class GuestsCubit extends Cubit<GuestsState> {
   final menu = ValueNotifier<List<GuestGroup>>([]);
   final relationship = ValueNotifier<List<GuestGroup>>([]);
   final accommodation = ValueNotifier<List<GuestGroup>>([]);
-  final currentPage = ValueNotifier(0);
+  // final currentPage = ValueNotifier(0);
 
-  final count = ValueNotifier(0);
+  // final count = ValueNotifier(0);
   final GlobalKey statusKey = GlobalKey();
   final manager = TutorialManager();
   final steps = List<TutorialData>.empty(growable: true);
