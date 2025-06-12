@@ -8,9 +8,15 @@ part 'checklist_cubit.freezed.dart';
 part 'checklist_state.dart';
 
 class ChecklistCubit extends Cubit<ChecklistState> {
-  ChecklistCubit(this._getChecklistsUC) : super(const ChecklistState.initial());
+  ChecklistCubit(
+    this._getChecklistsUC,
+    this._moveChecklistsUC,
+    this._deleteChecklistsUC,
+  ) : super(const ChecklistState.initial());
 
   final GetChecklistsUC _getChecklistsUC;
+  final MoveChecklistsUC _moveChecklistsUC;
+  final DeleteChecklistsUC _deleteChecklistsUC;
 
   final filter = ValueNotifier<ChecklistFilterData>(ChecklistFilterData());
   final selection = ValueNotifier(false);
@@ -27,7 +33,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   final priorities = ValueNotifier<List<ChecklistGroup>>([]);
 
   void onUpdateCounter() {
-    //count.value = getGuestIds().length;
+    count.value = getTaskIds().length;
   }
 
   void onRefresh() {
@@ -110,6 +116,22 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
   void onClearSelection() {
     selection.value = false;
+
+    status.value = status.value.map((e) {
+      return e.toggleSelection(false);
+    }).toList();
+
+    dates.value = dates.value.map((e) {
+      return e.toggleSelection(false);
+    }).toList();
+
+    categories.value = categories.value.map((e) {
+      return e.toggleSelection(false);
+    }).toList();
+
+    priorities.value = priorities.value.map((e) {
+      return e.toggleSelection(false);
+    }).toList();
   }
 
   Future<void> openSortFilterDialog(BuildContext context) async {
@@ -123,6 +145,68 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     if (result != null) {
       filter.value = result;
       onRefresh();
+    }
+  }
+
+  List<String> getTaskIds() {
+    if (currentPage.value == 0) {
+      return status.value
+          .expand((e) => e.checklists)
+          .where((e) => e.selected)
+          .map((e) => e.id)
+          .toList();
+    } else if (currentPage.value == 1) {
+      return dates.value
+          .expand((e) => e.checklists)
+          .where((e) => e.selected)
+          .map((e) => e.id)
+          .toList();
+    } else if (currentPage.value == 2) {
+      return categories.value
+          .expand((e) => e.checklists)
+          .where((e) => e.selected)
+          .map((e) => e.id)
+          .toList();
+    }
+    return [];
+  }
+
+  Future<void> onMoveTasks(BuildContext context) async {
+    final result = await showMoveTaskDialog(context, currentPage.value);
+
+    if (result != null) {
+      final params = MoveDeleteParams(
+        guests: getTaskIds(),
+        field: getGroupName(currentPage.value),
+        value: result,
+      );
+    }
+  }
+
+  Future<void> onDeleteTasks(BuildContext context) async {
+    final ids = getTaskIds();
+
+    final result = await showDeleteConfirmationDialog(
+      context,
+      message: context.strings.deleteChecklistMessage,
+    );
+
+    if (result == true) {
+      LoadingDialog(context).show();
+
+      final params = MoveDeleteParams(checklist: ids);
+
+      (await _deleteChecklistsUC(params)).fold(
+        (error) {
+          LoadingDialog(context).hide();
+        },
+        (response) {
+          LoadingDialog(context).hide();
+          MoveDeleteAlertManager.instance.close();
+          onClearSelection();
+          onRefresh();
+        },
+      );
     }
   }
 }

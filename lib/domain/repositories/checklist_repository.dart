@@ -16,4 +16,8 @@ abstract interface class ChecklistRepository {
   ResultFuture<GenericResponse<Checklist>> getChecklistDetails(String params);
 
   ResultFuture<BaseResponse> deleteChecklist(String params);
+
+  ResultFuture<BaseResponse> moveCheckLists(MoveDeleteParams params);
+
+  ResultFuture<BaseResponse> deleteCheckLists(MoveDeleteParams params);
 }

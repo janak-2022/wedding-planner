@@ -1072,4 +1072,13 @@ class German implements Translation {
 
   @override
   String get editTotalBudget => 'Edit Total Budget';
+
+  @override
+  String get erMoveChecklistSelect => 'Please select task to move.';
+
+  @override
+  String get erDeleteChecklistSelect => 'Please select task to delete.';
+
+  @override
+  String get erSelectCategoryItemEmpty => 'Please select category to move.';
 }

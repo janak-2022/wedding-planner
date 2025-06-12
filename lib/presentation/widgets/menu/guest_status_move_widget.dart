@@ -3,15 +3,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class StatusBottomSheetWidget extends StatefulWidget {
-  const StatusBottomSheetWidget({super.key});
+class GuestStatusMoveWidget extends StatefulWidget {
+  const GuestStatusMoveWidget({super.key});
 
   @override
-  State<StatusBottomSheetWidget> createState() =>
-      _StatusBottomSheetWidgetState();
+  State<GuestStatusMoveWidget> createState() => _GuestStatusMoveWidgetState();
 }
 
-class _StatusBottomSheetWidgetState extends State<StatusBottomSheetWidget> {
+class _GuestStatusMoveWidgetState extends State<GuestStatusMoveWidget> {
   final status = ValueNotifier<Status?>(null);
 
   @override

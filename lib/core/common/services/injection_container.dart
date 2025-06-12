@@ -158,6 +158,7 @@ void _diUseCases() {
     ..registerLazySingleton(() => GetGuestUC(sl()))
     ..registerLazySingleton(() => GetGuestAnalyticsUC(sl()))
     ..registerLazySingleton(() => MoveGuestsUC(sl()))
+    ..registerLazySingleton(() => DeleteGuestsUC(sl()))
     ..registerLazySingleton(() => GetCategoryUC(sl()))
     ..registerLazySingleton(() => CreateCategoryUC(sl()))
     ..registerLazySingleton(() => DeleteCategoryUC(sl()))
@@ -167,7 +168,9 @@ void _diUseCases() {
     ..registerLazySingleton(() => UpdateChecklistUC(sl()))
     ..registerLazySingleton(() => GetChecklistUC(sl()))
     ..registerLazySingleton(() => DeleteChecklistUC(sl()))
-    ..registerLazySingleton(() => GetChecklistsUC(sl()));
+    ..registerLazySingleton(() => GetChecklistsUC(sl()))
+    ..registerLazySingleton(() => MoveChecklistsUC(sl()))
+    ..registerLazySingleton(() => DeleteChecklistsUC(sl()));
 }
 
 void _diPresentations() {
@@ -180,8 +183,8 @@ void _diPresentations() {
     ..registerFactory(() => PasswordCubit(sl()))
     ..registerFactory(() => OnboardingQuestionsCubit(sl()))
     ..registerFactory(() => HomeCubit())
-    ..registerFactory(() => ChecklistCubit(sl()))
-    ..registerFactory(() => GuestsCubit(sl(), sl()))
+    ..registerFactory(() => ChecklistCubit(sl(), sl(), sl()))
+    ..registerFactory(() => GuestsCubit(sl(), sl(), sl()))
     ..registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()))
     ..registerFactory(() => GuestAnalyticsCubit(sl()))
     ..registerFactory(() => BudgetCubit())

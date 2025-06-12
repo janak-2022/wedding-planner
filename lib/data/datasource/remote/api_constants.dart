@@ -19,6 +19,7 @@ const _prefixWedding = '$_prefixApiApp/wedding';
 
 const _prefixUserProfile = '$_prefixUser/profile';
 const _prefixWeddingGuest = '$_prefixWedding/${pkWId}/guest';
+const _prefixWeddingChecklist = '$_prefixWedding/${pkWId}/checklist';
 
 // Auth EndPoints
 const epLogin = '$_prefixAppAuth/login';
@@ -29,7 +30,6 @@ const epResendCode = '$_prefixAppAuth/verify-user/resend';
 const epValidateCode = '$_prefixAppAuth/validate-otp';
 const epForgotPassword = '$_prefixAppAuth/forgot-password';
 const epResetPassword = '$_prefixAppAuth/reset-password';
-const epWeddingCreate = '$_prefixWedding/create';
 
 // Table API
 const epTables = '$_prefixWeddingGuest/table';
@@ -65,21 +65,27 @@ const epTagUpdate = '$_prefixWedding/${pkWId}/tag/{${pkId}}';
 const epGuests = '$_prefixWeddingGuest';
 const epGuestCreate = '$_prefixWeddingGuest/create';
 const epGuestDetails = '$_prefixWeddingGuest/{${pkId}}';
+const epGuestAnalytics = '$_prefixWeddingGuest/analytics';
 const epGuestMove = '$_prefixWeddingGuest/move';
+const epGuestDelete = '$_prefixWeddingGuest/delete';
+const epGuestAnalytics = '$_prefixWeddingGuest/analytics';
 
 // Category API
 const epCategories = '$_prefixWedding/${pkWId}/category';
 const epCategoriesCreate = '$_prefixWedding/${pkWId}/category/create';
 const epCategoriesUpdate = '$_prefixWedding/${pkWId}/category/{${pkId}}';
-const epGuestAnalytics = '$_prefixWeddingGuest/analytics';
 
 // Attachment API
 const epGuestAttachment = '$_prefixWedding/${pkWId}/attachment';
 
 // Wedding API
+const epWeddingCreate = '$_prefixWedding/create';
 const epWeddingUsers = '$_prefixWedding/${pkWId}/users';
 
 //Checklist API
-const epChecklists = '$_prefixWedding/${pkWId}/checklist';
-const epCreateChecklist = '$epChecklists/create';
-const epChecklistDetails = '$epChecklists/{${pkId}}';
+const epChecklists = '$_prefixWeddingChecklist';
+const epCreateChecklist = '$_prefixWeddingChecklist/create';
+const epChecklistDetails = '$_prefixWeddingChecklist/{${pkId}}';
+const epChecklistAnalytics = '$_prefixWeddingChecklist/analytics';
+const epChecklistMove = '$_prefixWeddingChecklist/move';
+const epChecklistDelete = '$_prefixWeddingChecklist/delete';

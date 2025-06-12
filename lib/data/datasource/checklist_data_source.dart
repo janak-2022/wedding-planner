@@ -15,6 +15,10 @@ abstract interface class ChecklistDataSource {
   Future<GenericResponse<Checklist>> getChecklistDetails(String params);
 
   Future<BaseResponse> deleteChecklist(String params);
+
+  Future<BaseResponse> moveCheckLists(MoveDeleteParams params);
+
+  Future<BaseResponse> deleteCheckLists(MoveDeleteParams params);
 }
 
 class ChecklistDataSourceImpl implements ChecklistDataSource {
@@ -136,6 +140,36 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.deleteChecklist(params);
+      });
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaseResponse> moveCheckLists(MoveDeleteParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.moveCheckLists(params);
+      });
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaseResponse> deleteCheckLists(MoveDeleteParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.deleteCheckLists(params);
       });
 
       return response;

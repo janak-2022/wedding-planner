@@ -3,18 +3,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
-import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
 part 'guests_cubit.freezed.dart';
-
 part 'guests_state.dart';
 
 class GuestsCubit extends Cubit<GuestsState> {
-  GuestsCubit(this._getGuestsUC, this._moveGuestsUC)
+  GuestsCubit(this._getGuestsUC, this._moveGuestsUC, this._deleteGuestsUC)
     : super(const GuestsState.initial());
 
   final GetGuestsUC _getGuestsUC;
   final MoveGuestsUC _moveGuestsUC;
+  final DeleteGuestsUC _deleteGuestsUC;
 
   final filter = ValueNotifier<GuestFilterData>(GuestFilterData());
   final selection = ValueNotifier(false);
@@ -32,6 +31,7 @@ class GuestsCubit extends Cubit<GuestsState> {
   final menu = ValueNotifier<List<GuestGroup>>([]);
   final relationship = ValueNotifier<List<GuestGroup>>([]);
   final accommodation = ValueNotifier<List<GuestGroup>>([]);
+
   // final currentPage = ValueNotifier(0);
 
   // final count = ValueNotifier(0);
@@ -39,7 +39,7 @@ class GuestsCubit extends Cubit<GuestsState> {
   final manager = TutorialManager();
   final steps = List<TutorialData>.empty(growable: true);
 
-  void initTutorials(BuildContext context){
+  void initTutorials(BuildContext context) {
     steps.addAll([
       TutorialData(
         id: context.strings.status,
@@ -275,11 +275,25 @@ class GuestsCubit extends Cubit<GuestsState> {
   void onClearSelection() {
     selection.value = false;
 
-    final status = this.status.value.map((companion) {
-      return companion.toggleGuestSelection(false);
+    this.status.value = this.status.value.map((e) {
+      return e.toggleGuestSelection(false);
     }).toList();
 
-    this.status.value = [...status];
+    this.table.value = this.table.value.map((e) {
+      return e.toggleTableSelection(false);
+    }).toList();
+
+    this.menu.value = this.menu.value.map((e) {
+      return e.toggleGuestSelection(false);
+    }).toList();
+
+    this.relationship.value = this.relationship.value.map((e) {
+      return e.toggleGuestSelection(false);
+    }).toList();
+
+    this.accommodation.value = this.accommodation.value.map((e) {
+      return e.toggleAccommodationSelection(false);
+    }).toList();
   }
 
   List<String> getGuestIds() {
@@ -300,22 +314,13 @@ class GuestsCubit extends Cubit<GuestsState> {
   }
 
   Future<void> onMoveGuests(BuildContext context) async {
-    final ids = getGuestIds();
-
-    logger.fine(ids);
-
-    if (ids.isEmpty) {
-      context.strings.erMoveGuestSelect.showToast();
-      return;
-    }
-
     final result = await showMoveGuestDialog(context, currentPage.value);
 
     if (result != null) {
       LoadingDialog(context).show();
 
-      final params = GuestMoveParams(
-        guests: ids,
+      final params = MoveDeleteParams(
+        guests: getGuestIds(),
         field: getGroupName(currentPage.value),
         value: result,
       );
@@ -335,13 +340,27 @@ class GuestsCubit extends Cubit<GuestsState> {
   }
 
   Future<void> onDeleteGuests(BuildContext context) async {
-    final ids = getGuestIds();
+    final result = await showDeleteConfirmationDialog(
+      context,
+      message: context.strings.deleteGuestMessage,
+    );
 
-    logger.fine(ids);
+    if (result == true) {
+      LoadingDialog(context).show();
 
-    if (ids.isEmpty) {
-      context.strings.erDeleteGuestSelect.showToast();
-      return;
+      final params = MoveDeleteParams(guests: getGuestIds());
+
+      (await _deleteGuestsUC(params)).fold(
+        (error) {
+          LoadingDialog(context).hide();
+        },
+        (response) {
+          LoadingDialog(context).hide();
+          MoveDeleteAlertManager.instance.close();
+          onClearSelection();
+          onRefresh();
+        },
+      );
     }
   }
 }

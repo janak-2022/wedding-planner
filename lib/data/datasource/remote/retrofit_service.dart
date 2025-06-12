@@ -170,7 +170,14 @@ abstract class RetrofitService {
   Future<HttpResponse<GenericResponse<GuestAnalytics>>> getGuestAnalytics();
 
   @PATCH(epGuestMove)
-  Future<HttpResponse<BaseResponse>> moveGuests(@Body() GuestMoveParams params);
+  Future<HttpResponse<BaseResponse>> moveGuests(
+    @Body() MoveDeleteParams params,
+  );
+
+  @DELETE(epGuestDelete)
+  Future<HttpResponse<BaseResponse>> deleteGuests(
+    @Body() MoveDeleteParams params,
+  );
 
   @POST(epCategories)
   Future<HttpResponse<GenericResponse<PaginationData<Category>>>> getCategory(
@@ -214,6 +221,16 @@ abstract class RetrofitService {
   @GET(epChecklistDetails)
   Future<HttpResponse<GenericResponse<Checklist>>> getChecklistDetails(
     @Path(pkId) String id,
+  );
+
+  @PATCH(epChecklistMove)
+  Future<HttpResponse<BaseResponse>> moveCheckLists(
+    @Body() MoveDeleteParams params,
+  );
+
+  @DELETE(epChecklistDelete)
+  Future<HttpResponse<BaseResponse>> deleteCheckLists(
+    @Body() MoveDeleteParams params,
   );
 
   @DELETE(epChecklistDetails)
