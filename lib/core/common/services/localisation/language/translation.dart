@@ -700,4 +700,8 @@ abstract interface class Translation {
   String get exportData;
 
   String get exportDataDescription;
+
+  String get excel;
+
+  String get pdf;
 }

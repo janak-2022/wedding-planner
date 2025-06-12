@@ -41,7 +41,7 @@ class _ExportFileAlertState extends State<_ExportFileAlert> {
                 onChanged: (value) => fileType.value = FileType.excel,
               ),
               label: Text(
-                'Excel',
+                context.strings.excel,
                 style: context.textStyles.textStyle16.copyWith(
                   fontWeight: FontWeight.w600,
                   color: AppColors.cTextDark,
@@ -59,7 +59,7 @@ class _ExportFileAlertState extends State<_ExportFileAlert> {
                 onChanged: (value) => fileType.value = FileType.pdf,
               ),
               label: Text(
-                'PDF',
+                context.strings.pdf,
                 style: context.textStyles.textStyle16.copyWith(
                   fontWeight: FontWeight.w600,
                   color: AppColors.cTextDark,
