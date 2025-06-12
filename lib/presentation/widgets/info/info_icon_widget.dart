@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 
 class InfoIconWidget extends StatelessWidget {
-  const InfoIconWidget({super.key, required this.size, required this.onTap});
+  const InfoIconWidget({
+    super.key,
+    required this.size,
+    this.color,
+    required this.onTap,
+  });
 
   final double size;
+  final Color? color;
   final VoidCallback onTap;
 
   @override
@@ -11,7 +17,7 @@ class InfoIconWidget extends StatelessWidget {
     return IconButton(
       onPressed: onTap,
       icon: Icon(Icons.info_outline),
-      color: Theme.of(context).primaryColor,
+      color: color ?? Theme.of(context).primaryColor,
       style: IconButton.styleFrom(
         iconSize: size,
         padding: EdgeInsets.zero,

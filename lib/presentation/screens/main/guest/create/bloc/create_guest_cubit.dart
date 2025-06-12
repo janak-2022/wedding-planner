@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_guest_cubit.freezed.dart';
-
 part 'create_guest_state.dart';
 
 class CreateGuestCubit extends Cubit<CreateGuestState> {
@@ -186,14 +185,14 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
   List<String>? _getAttachments() {
     final items = attachments.value
-        .where((e) => !e.isLocalFile)
+        .where((e) => e.isLocalFile)
         .map((e) => e)
         .toList();
 
     return items.isNotEmpty ? items : null;
   }
 
-  GuestParams _getGuest() {
+  GuestParams _getGuestParams() {
     return GuestParams(
       mainGuest: CompanionParams(
         firstName: firstname.text.trim(),
@@ -222,7 +221,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     if (formKey.currentState?.validate() ?? false) {
       if (guest.value?.id.isNotEmpty ?? false) {
         emit(CreateGuestState.submit());
-        final params = _getGuest().copyWith(id: guest.value?.id);
+        final params = _getGuestParams().copyWith(id: guest.value?.id);
         (await _updateGuestUC(params)).fold(
           (error) {
             error.message.showSnackBar();
@@ -236,7 +235,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         );
       } else {
         emit(CreateGuestState.submit());
-        (await _createGuestUC(_getGuest())).fold(
+        (await _createGuestUC(_getGuestParams())).fold(
           (error) {
             error.message.showSnackBar();
             emit(CreateGuestState.failed());

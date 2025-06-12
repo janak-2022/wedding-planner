@@ -75,9 +75,9 @@ class _BudgetCategoryCollapsibleWidgetState
                               Spacer(),
                               ColoredLabelWidget(
                                 text: "+3.000",
-                                backgroundColor:
+                                background:
                                     AppColors.pinkPrimarySwatch.shade500,
-                                foregroundColor: AppColors.pinkPrimaryDark,
+                                foreground: AppColors.pinkPrimaryDark,
                               ),
                               const SizedBox(width: 6),
                               Transform.rotate(
@@ -96,6 +96,7 @@ class _BudgetCategoryCollapsibleWidgetState
                             maxTotalValue: 2,
                             barStyle: SegmentedBarStyle(
                               gap: 0.1,
+                              size: 8,
                               padding: EdgeInsets.zero,
                             ),
                             segments: List.generate(2, (index) {
@@ -111,9 +112,9 @@ class _BudgetCategoryCollapsibleWidgetState
                             children: [
                               ColoredLabelWidget(
                                 text: "Overspend",
-                                backgroundColor:
+                                background:
                                     AppColors.pinkPrimarySwatch.shade500,
-                                foregroundColor: Colors.white,
+                                foreground: Colors.white,
                               ),
                               const SizedBox(width: 5),
                               Expanded(

@@ -25,12 +25,7 @@ class TabGuestMenuWidget extends BaseTabContainerWidget {
                 valueListenable: cubit.menu,
                 builder: (_, snapshot, child) {
                   return ListView(
-                    padding: EdgeInsets.fromLTRB(
-                      20,
-                      20,
-                      20,
-                      cubit.selection.value ? 100 : 90,
-                    ),
+                    padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                     children: [
                       CountHeaderWidget(
                         title: context.strings.totalGuests,
@@ -38,14 +33,15 @@ class TabGuestMenuWidget extends BaseTabContainerWidget {
                           final item = snapshot[index];
                           return CountData(
                             count: item.count,
-                            name: item.groupValue.isNotEmpty
-                                ? item.groupValue
+                            name: item.groupName.isNotEmpty
+                                ? item.groupName
                                 : context.strings.others,
                           );
                         }),
                       ),
                       SizedBox(height: 16),
                       _GuestMenuContentWidget(items: snapshot),
+                      SizedBox(height: cubit.selection.value ? 80 : 70),
                     ],
                   );
                 },
@@ -86,8 +82,8 @@ class _GuestMenuContentWidget extends StatelessWidget {
         final item = items[index];
 
         return CollapsibleSectionWidget(
-          title: item.groupValue.isNotEmpty
-              ? item.groupValue
+          title: item.groupName.isNotEmpty
+              ? item.groupName
               : context.strings.others,
           count: item.count,
           selectionWidget: cubit.selection.value

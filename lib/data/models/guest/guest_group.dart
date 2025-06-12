@@ -12,7 +12,6 @@ abstract class GuestGroup with _$GuestGroup {
   const factory GuestGroup({
     @Default(0) int count,
     @Default('') String groupName,
-    @JsonKey(fromJson: _fromJson) @Default('') String groupValue,
     @Default([]) List<Guest> guests,
     @Default([]) List<GuestTable> tables,
     @Default([]) List<GuestAccommodation> accommodations,

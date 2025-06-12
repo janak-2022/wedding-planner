@@ -365,6 +365,8 @@ abstract interface class Translation {
 
   String get filter;
 
+  String get priority;
+
   String get notInvited;
 
   String get mandatory;
@@ -505,6 +507,8 @@ abstract interface class Translation {
 
   String get addTask;
 
+  String get editTask;
+
   String get addNewCategory;
 
   String get guestAnalytics;
@@ -604,6 +608,30 @@ abstract interface class Translation {
   String get erSelectCategoryInvalid;
 
   String get companion;
+
+  String get personNotFound;
+
+  String get invite;
+
+  String get erTaskDueDateEmpty;
+
+  String get deleteCheckList;
+
+  String get deleteChecklistMessage;
+
+  String get tasksDone;
+
+  String get overdue;
+
+  String get startDate;
+
+  String get endDate;
+
+  String get dueThisMonth;
+
+  String get selectCategory;
+
+  String get selectTaskOwner;
 
   String get tutorialGuestStatus;
 

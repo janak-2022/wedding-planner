@@ -74,13 +74,16 @@ class Routes {
               if (!data.weddingCreated && data.weddings.isEmpty) {
                 return OnboardingQuestionsRoute().location;
               }
+
               unawaited(context.read<TableCubit>().init());
               unawaited(context.read<MenuCubit>().init());
               unawaited(context.read<EventCubit>().init());
               unawaited(context.read<RelationshipCubit>().init());
               unawaited(context.read<AccommodationCubit>().init());
               unawaited(context.read<TagCubit>().init());
-              unawaited(context.read<TaskCubit>().init());
+              unawaited(context.read<UsersCubit>().init());
+              unawaited(context.read<CategoriesCubit>().init());
+
               return const HomeRoute().location;
             }
 

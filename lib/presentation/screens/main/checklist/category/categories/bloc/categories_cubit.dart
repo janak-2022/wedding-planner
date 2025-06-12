@@ -3,16 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-part 'categories_state.dart';
 part 'categories_cubit.freezed.dart';
+
+part 'categories_state.dart';
 
 class CategoriesCubit extends Cubit<CategoriesState> {
   CategoriesCubit(this._getCategoryUC) : super(const CategoriesState.initial());
 
   final GetCategoryUC _getCategoryUC;
+
+  final items = ValueNotifier<List<Category>>([]);
   final selected = ValueNotifier<Category?>(null);
 
-  void init() {
+  Future<void> init() async {
     _getCategory();
   }
 
@@ -23,7 +26,8 @@ class CategoriesCubit extends Cubit<CategoriesState> {
         emit(CategoriesState.failed());
       },
       (response) {
-        emit(CategoriesState.success(response));
+        items.value = response;
+        emit(CategoriesState.success());
       },
     );
   }
@@ -34,31 +38,19 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     ).push<Category>(context);
 
     if (result != null) {
-      final items = state.maybeWhen(
-        success: (items) => items,
-        orElse: () => <Category>[],
-      );
+      final index = items.value.indexWhere((e) => e.id == result.id);
 
-      if (items.any((e) => e.id == result.id)) {
+      if (index != -1) {
         if (result.isDeleted) {
-          emit(
-            CategoriesState.success(
-              [...items]..removeWhere((e) => e.id == result.id),
-            ),
-          );
+          items.value = [...items.value]..removeAt(index);
         } else {
-          logger.fine(result);
-          final index = items.indexWhere((e) => e.id == result.id);
-          final categories = [...items][index] = result;
-          emit(
-            CategoriesState.success(
-              [...items]..replaceRange(index, index + 1, [categories]),
-            ),
-          );
+          items.value = [...items.value]..[index] = result;
         }
       } else {
-        emit(CategoriesState.success([...items]..add(result)));
+        items.value = [...items.value, result];
       }
+
+      emit(CategoriesState.success());
     }
   }
 }

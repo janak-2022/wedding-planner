@@ -1,4 +1,5 @@
 export 'accommodation_repository_impl.dart';
+export 'attachment_repository_impl.dart';
 export 'auth_repository_impl.dart';
 export 'category_repository_impl.dart';
 export 'checklist_repository_impl.dart';

@@ -573,6 +573,9 @@ class English implements Translation {
   String get filter => "Filter";
 
   @override
+  String get priority => 'Priority';
+
+  @override
   String get notInvited => "Not Invited";
 
   @override
@@ -788,6 +791,9 @@ class English implements Translation {
   String get addTask => 'Add Task';
 
   @override
+  String get editTask => 'Edit Task';
+
+  @override
   String get guestAnalytics => 'Guest Analytics';
 
   @override
@@ -936,9 +942,45 @@ class English implements Translation {
   @override
   String get erSelectCategoryInvalid => 'Please select category.';
 
-
   @override
   String get companion => 'Companion';
+
+  @override
+  String get personNotFound => 'Person not found?';
+
+  @override
+  String get invite => 'Invite';
+
+  @override
+  String get erTaskDueDateEmpty => 'Please select due date of task.';
+
+  @override
+  String get deleteCheckList => 'Delete Check List';
+
+  @override
+  String get deleteChecklistMessage =>
+      'Are you sure you want to delete this Check List? This action cannot be undone.';
+
+  @override
+  String get tasksDone => 'Tasks Done';
+
+  @override
+  String get overdue => 'Overdue';
+
+  @override
+  String get startDate => 'Start Date';
+
+  @override
+  String get endDate => 'End Date';
+
+  @override
+  String get dueThisMonth => 'Due this Month';
+
+  @override
+  String get selectCategory => 'Select Category';
+
+  @override
+  String get selectTaskOwner => 'Select Task Owner';
 
   @override
   String get tutorialGuestStatus => 'By simple click on the status you can \ndirectly see all the status of the Guests \ndata.';

@@ -76,6 +76,9 @@ void _diDataSources() {
     )
     ..registerLazySingleton<ChecklistDataSource>(
       () => ChecklistDataSourceImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<AttachmentDataSource>(
+      () => AttachmentDataSourceImpl(sl(), sl()),
     );
 }
 
@@ -107,6 +110,9 @@ void _diRepositories() {
     )
     ..registerLazySingleton<ChecklistRepository>(
       () => ChecklistRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<AttachmentRepository>(
+      () => AttachmentRepositoryImpl(sl()),
     );
 }
 
@@ -157,7 +163,11 @@ void _diUseCases() {
     ..registerLazySingleton(() => DeleteCategoryUC(sl()))
     ..registerLazySingleton(() => UpdateCategoryUC(sl()))
     ..registerLazySingleton(() => WeddingUsersUC(sl()))
-    ..registerLazySingleton(() => CreateChecklistUC(sl()));
+    ..registerLazySingleton(() => CreateChecklistUC(sl()))
+    ..registerLazySingleton(() => UpdateChecklistUC(sl()))
+    ..registerLazySingleton(() => GetChecklistUC(sl()))
+    ..registerLazySingleton(() => DeleteChecklistUC(sl()))
+    ..registerLazySingleton(() => GetChecklistsUC(sl()));
 }
 
 void _diPresentations() {
@@ -170,25 +180,25 @@ void _diPresentations() {
     ..registerFactory(() => PasswordCubit(sl()))
     ..registerFactory(() => OnboardingQuestionsCubit(sl()))
     ..registerFactory(() => HomeCubit())
-    ..registerFactory(() => ChecklistCubit())
+    ..registerFactory(() => ChecklistCubit(sl()))
     ..registerFactory(() => GuestsCubit(sl(), sl()))
     ..registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()))
     ..registerFactory(() => GuestAnalyticsCubit(sl()))
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => SupplierCubit())
-    ..registerFactory(() => CategoriesCubit(sl()))
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => CreateExpenseCubit())
     ..registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()))
+    ..registerFactory(() => CreateChecklistCubit(sl(), sl(), sl(), sl(), sl()))
+    ..registerLazySingleton(() => CategoriesCubit(sl()))
     ..registerLazySingleton(() => TableCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => MenuCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => EventCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => RelationshipCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => AccommodationCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => TagCubit(sl(), sl(), sl()))
-    ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()))
-    ..registerLazySingleton(() => TaskCubit(sl()))
-    ..registerFactory(() => CreateChecklistCubit(sl()));
+    ..registerLazySingleton(() => UsersCubit(sl()))
+    ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
 
   sl
     ..registerLazySingleton(SplashScreen.new)

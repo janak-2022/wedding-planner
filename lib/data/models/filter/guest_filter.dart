@@ -51,4 +51,8 @@ abstract class GuestFilterData with _$GuestFilterData {
     }
     return 'groupName';
   }
+
+  List<String>? getTags() {
+    return tags.isNotEmpty ? tags.map((e) => e.id).toList() : null;
+  }
 }

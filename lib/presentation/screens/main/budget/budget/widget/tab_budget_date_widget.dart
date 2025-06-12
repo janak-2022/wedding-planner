@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class TabBudgetDateWidget extends StatelessWidget {
@@ -76,8 +75,8 @@ class _BudgetDateWidget extends StatelessWidget {
               Spacer(),
               ColoredLabelWidget(
                 text: "Paid",
-                backgroundColor: AppColors.pinkPrimarySwatch.shade500,
-                foregroundColor: Colors.white,
+                background: AppColors.pinkPrimarySwatch.shade500,
+                foreground: Colors.white,
               ),
             ],
           ),

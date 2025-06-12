@@ -25,26 +25,22 @@ class TabGuestRelationshipWidget extends BaseTabContainerWidget {
                 valueListenable: cubit.relationship,
                 builder: (_, snapshot, _) {
                   return ListView(
-                    padding: EdgeInsets.fromLTRB(
-                      20,
-                      20,
-                      20,
-                      cubit.selection.value ? 100 : 90,
-                    ),
+                    padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                     children: [
                       CountHeaderWidget(
                         title: context.strings.totalGuests,
                         items: List.generate(snapshot.length, (index) {
                           return CountData(
                             count: snapshot[index].count,
-                            name: snapshot[index].groupValue.isNotEmpty
-                                ? snapshot[index].groupValue
+                            name: snapshot[index].groupName.isNotEmpty
+                                ? snapshot[index].groupName
                                 : context.strings.others,
                           );
                         }),
                       ),
                       SizedBox(height: 16),
                       _GuestRelationshipContentWidget(items: snapshot),
+                      SizedBox(height: cubit.selection.value ? 80 : 70),
                     ],
                   );
                 },
@@ -85,8 +81,8 @@ class _GuestRelationshipContentWidget extends StatelessWidget {
         final item = items[index];
 
         return CollapsibleSectionWidget(
-          title: item.groupValue.isNotEmpty
-              ? item.groupValue
+          title: item.groupName.isNotEmpty
+              ? item.groupName
               : context.strings.others,
           count: item.count,
           selectionWidget: cubit.selection.value

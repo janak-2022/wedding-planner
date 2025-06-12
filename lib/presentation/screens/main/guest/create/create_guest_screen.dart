@@ -36,9 +36,8 @@ class _CreateGuestScreenState extends State<CreateGuestScreen> {
         );
       },
       child: BlocBuilder<CreateGuestCubit, CreateGuestState>(
-        buildWhen: (_, state) {
-          return state.maybeWhen(submit: () => false, orElse: () => true);
-        },
+        buildWhen: (_, state) =>
+            state.maybeWhen(submit: () => false, orElse: () => true),
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),

@@ -12,7 +12,7 @@ class AssignTaskWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ValueListenableBuilder(
-      valueListenable: context.read<TaskCubit>().items,
+      valueListenable: context.read<UsersCubit>().items,
       builder: (context, items, _) {
         return ValueListenableBuilder(
           valueListenable: task,
@@ -24,8 +24,44 @@ class AssignTaskWidget extends StatelessWidget {
               dropdownItems: items,
               onChanged: (value) => task.value = value,
               itemBuilder: (item, index) {
-                return Text(item.name, style: context.textStyles.textStyle16);
+                return Row(
+                  children: [
+                    Text(item.name, style: context.textStyles.textStyle16),
+                  ],
+                );
               },
+              bottomWidget: TextButton(
+                style: TextButton.styleFrom(
+                  padding: EdgeInsets.symmetric(horizontal: 10),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      context.strings.personNotFound,
+                      style: context.textStyles.textStyle16.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      context.strings.invite,
+                      style: context.textStyles.textStyle16.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: Theme.of(context).primaryColorDark,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    InfoIconWidget(
+                      size: 16,
+                      color: Theme.of(context).primaryColorDark,
+                      onTap: () {},
+                    ),
+                  ],
+                ),
+                onPressed: () {},
+              ),
               selectedItemBuilder: (item, index) {
                 return Row(
                   children: [

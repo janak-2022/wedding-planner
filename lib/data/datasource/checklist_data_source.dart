@@ -1,11 +1,20 @@
 import 'dart:async';
 
+import 'package:collection/collection.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 abstract interface class ChecklistDataSource {
   const ChecklistDataSource();
 
-  Future<BaseResponse> createChecklist(ChecklistParams params);
+  Future<List<ChecklistGroup>> getChecklists(PaginationParams params);
+
+  Future<GenericResponse<Checklist>> createChecklist(ChecklistParams params);
+
+  Future<GenericResponse<Checklist>> updateChecklist(ChecklistParams params);
+
+  Future<GenericResponse<Checklist>> getChecklistDetails(String params);
+
+  Future<BaseResponse> deleteChecklist(String params);
 }
 
 class ChecklistDataSourceImpl implements ChecklistDataSource {
@@ -15,10 +24,118 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   final RetrofitService _retrofitService;
 
   @override
-  Future<BaseResponse> createChecklist(ChecklistParams params) async {
+  Future<List<ChecklistGroup>> getChecklists(PaginationParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.getChecklists(params);
+      });
+
+      return response.data?.docs ?? [];
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<Checklist>> createChecklist(
+    ChecklistParams params,
+  ) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.createChecklist(params);
+      });
+
+      final items = response.data?.details ?? [];
+
+      if (items.isNotEmpty) {
+        await Future.wait(
+          items.mapIndexed((index, item) {
+            return requestUpload(
+              _networkInfo,
+              _retrofitService,
+              endpoint: item.data.url,
+              filePath: params.attachments?[index] ?? '',
+              fields: item.data.fields,
+            );
+          }).toList(),
+          eagerError: true,
+        );
+      }
+
+      final details = await getChecklistDetails(response.data?.id ?? '');
+
+      return GenericResponse.success(
+        message: response.message,
+        data: details.data,
+      );
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<Checklist>> updateChecklist(
+    ChecklistParams params,
+  ) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.updateChecklist(params.id ?? '', params);
+      });
+
+      final items = response.data?.details ?? [];
+
+      if (items.isNotEmpty) {
+        await Future.wait(
+          items.mapIndexed((index, item) {
+            return requestUpload(
+              _networkInfo,
+              _retrofitService,
+              endpoint: item.data.url,
+              filePath: params.attachments?[index] ?? '',
+              fields: item.data.fields,
+            );
+          }).toList(),
+          eagerError: true,
+        );
+      }
+
+      final details = await getChecklistDetails(params.id ?? '');
+
+      return GenericResponse.success(
+        message: response.message,
+        data: details.data,
+      );
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<Checklist>> getChecklistDetails(String params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.getChecklistDetails(params);
+      });
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaseResponse> deleteChecklist(String params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.deleteChecklist(params);
       });
 
       return response;

@@ -19,7 +19,6 @@ const _prefixWedding = '$_prefixApiApp/wedding';
 
 const _prefixUserProfile = '$_prefixUser/profile';
 const _prefixWeddingGuest = '$_prefixWedding/${pkWId}/guest';
-const _prefixWeddingChecklist = '$_prefixWedding/${pkWId}/checklist';
 
 // Auth EndPoints
 const epLogin = '$_prefixAppAuth/login';
@@ -73,10 +72,14 @@ const epCategories = '$_prefixWedding/${pkWId}/category';
 const epCategoriesCreate = '$_prefixWedding/${pkWId}/category/create';
 const epCategoriesUpdate = '$_prefixWedding/${pkWId}/category/{${pkId}}';
 const epGuestAnalytics = '$_prefixWeddingGuest/analytics';
-const epGuestAttachment = '$_prefixWeddingGuest/attachment';
+
+// Attachment API
+const epGuestAttachment = '$_prefixWedding/${pkWId}/attachment';
 
 // Wedding API
 const epWeddingUsers = '$_prefixWedding/${pkWId}/users';
 
 //Checklist API
-const epCreateChecklist = '$_prefixWeddingChecklist/create';
+const epChecklists = '$_prefixWedding/${pkWId}/checklist';
+const epCreateChecklist = '$epChecklists/create';
+const epChecklistDetails = '$epChecklists/{${pkId}}';

@@ -2,57 +2,88 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:perfect_wedding_planner/data/models/enum/task_priority.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class CreateChecklistScreen extends StatelessWidget {
+class CreateChecklistScreen extends StatefulWidget {
   const CreateChecklistScreen({super.key});
+
+  @override
+  State<CreateChecklistScreen> createState() => _CreateChecklistScreenState();
+}
+
+class _CreateChecklistScreenState extends State<CreateChecklistScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<CreateChecklistCubit>().init(context);
+  }
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<CreateChecklistCubit>();
 
-    return ScaffoldWidget(
-      appBar: AppBarWidget(
-        title: context.strings.addTask,
-        onBack: () => context.pop(),
-      ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-        child: Form(
-          key: cubit.formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _CheckListTaskTitleWidget(),
-              SizedBox(height: 10),
-              _CheckListCategoryWidget(),
-              SizedBox(height: 10),
-              _GuestTaskTabsWidget(task: cubit.task),
-              SizedBox(height: 10),
-              _CheckListDueDateWidget(),
-              SizedBox(height: 10),
-              _CheckListPriorityWidget(priority: cubit.priority),
-              SizedBox(height: 10),
-              _ChecklistAssignTaskWidget(assignTask: cubit.assignTask),
-              SizedBox(height: 10),
-              _CheckListNotesWidget(),
-              SizedBox(height: 10),
-              AttachmentWidget(
-                attachments: cubit.attachments,
-                foregroundColor: Theme.of(context).primaryColorDark,
-                onDelete: (String value, int index) {
-                  final items = [...cubit.attachments.value];
-                  cubit.attachments.value = items..removeAt(index);
-                },
-              ),
-              SizedBox(height: 10),
-              TagsWidget(tags: cubit.tags),
-              SizedBox(height: 32),
-              _ButtonContainerWidget(),
-            ],
+    return ValueListenableBuilder(
+      valueListenable: cubit.checklist,
+      builder: (context, snapshot, child) {
+        return ScaffoldWidget(
+          appBar: AppBarWidget(
+            title: snapshot != null
+                ? context.strings.editTask
+                : context.strings.addTask,
+            onBack: () => context.pop(snapshot),
           ),
-        ),
+          body: child ?? SizedBox.shrink(),
+        );
+      },
+      child: BlocBuilder<CreateChecklistCubit, CreateChecklistState>(
+        buildWhen: (_, state) =>
+            state.maybeWhen(submit: () => false, orElse: () => true),
+        builder: (context, state) {
+          return state.maybeWhen(
+            loading: () => Center(child: LoadingWidget()),
+            orElse: () => SingleChildScrollView(
+              padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+              child: Form(
+                key: cubit.formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    _CheckListTaskTitleWidget(),
+                    SizedBox(height: 10),
+                    _CheckListCategoryWidget(),
+                    SizedBox(height: 10),
+                    _GuestTaskTabsWidget(task: cubit.status),
+                    SizedBox(height: 10),
+                    _CheckListDueDateWidget(),
+                    SizedBox(height: 10),
+                    _CheckListPriorityWidget(priority: cubit.priority),
+                    SizedBox(height: 10),
+                    _ChecklistAssignTaskWidget(assignTask: cubit.assignTask),
+                    SizedBox(height: 10),
+                    _CheckListNotesWidget(),
+                    SizedBox(height: 10),
+                    AttachmentWidget(
+                      attachments: cubit.attachments,
+                      foregroundColor: Theme.of(context).primaryColorDark,
+                      onDelete: (String value, int index) {
+                        if (value.isLocalFile) {
+                          final items = [...cubit.attachments.value];
+                          cubit.attachments.value = items..removeAt(index);
+                        } else {
+                          cubit.onDeleteAttachment(context, value);
+                        }
+                      },
+                    ),
+                    SizedBox(height: 10),
+                    TagsWidget(tags: cubit.tags),
+                    SizedBox(height: 32),
+                    _ButtonContainerWidget(),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -87,13 +118,18 @@ class _CheckListCategoryWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CreateChecklistCubit>();
 
-    return InputTextWidget(
-      controller: cubit.category,
-      hintText: context.strings.category,
-      prefixIcon: SvgPicture.asset(AppIcons.icCategory),
-      suffixIcon: Icon(Icons.chevron_right),
-      textInputAction: TextInputAction.next,
-      onTap: () => cubit.navigateToCategoryScreen(context),
+    return ValueListenableBuilder(
+      valueListenable: cubit.category,
+      builder: (context, snapshot, _) {
+        return InputTextWidget(
+          controller: TextEditingController(text: snapshot?.name ?? ''),
+          hintText: context.strings.category,
+          prefixIcon: SvgPicture.asset(AppIcons.icCategory),
+          suffixIcon: Icon(Icons.chevron_right),
+          textInputAction: TextInputAction.next,
+          onTap: () => cubit.onSelectCategory(context),
+        );
+      },
     );
   }
 }
@@ -105,22 +141,22 @@ class _GuestTaskTabsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tabs = [
-      context.strings.todo,
-      context.strings.inProgress,
-      context.strings.done,
+    final segments = [
+      SegmentData(title: context.strings.todo),
+      SegmentData(title: context.strings.inProgress),
+      SegmentData(title: context.strings.done),
     ];
 
     return ValueListenableBuilder(
       valueListenable: task,
       builder: (context, snapshot, _) {
-        return CheckListTabsWidget(
+        return SegmentButtonsWidget(
           selected: snapshot?.when(
-            toDo: () => context.strings.todo,
-            inProgress: () => context.strings.inProgress,
-            done: () => context.strings.done,
+            toDo: () => segments[0],
+            inProgress: () => segments[1],
+            done: () => segments[2],
           ),
-          tabs: tabs,
+          segments: segments,
           validator: (value) => context.validator.validateEmptyField(
             value,
             context.strings.erTaskStatusEmpty,
@@ -145,9 +181,14 @@ class _CheckListDueDateWidget extends StatelessWidget {
       valueListenable: cubit.dueDate,
       builder: (context, snapshot, _) {
         return DatePickerWidget(
-            hintText: context.strings.dueDate,
-            selected: snapshot,
-            onDateChange: (value) => cubit.dueDate.value = value
+          hintText: context.strings.dueDate,
+          selected: snapshot,
+          enablePastDates: true,
+          validator: (value) => context.validator.validateEmptyField(
+            value,
+            context.strings.erTaskDueDateEmpty,
+          ),
+          onDateChange: (value) => cubit.dueDate.value = value,
         );
       },
     );
@@ -161,22 +202,22 @@ class _CheckListPriorityWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tabs = [
-      context.strings.low,
-      context.strings.medium,
-      context.strings.high,
+    final segments = [
+      SegmentData(title: context.strings.low),
+      SegmentData(title: context.strings.medium),
+      SegmentData(title: context.strings.high, icon: AppIcons.icFlag),
     ];
 
     return ValueListenableBuilder(
       valueListenable: priority,
       builder: (context, snapshot, _) {
-        return CheckListTabsWidget(
+        return SegmentButtonsWidget(
           selected: snapshot?.when(
-            low: () => context.strings.low,
-            medium: () => context.strings.medium,
-            high: () => context.strings.high,
+            low: () => segments[0],
+            medium: () => segments[1],
+            high: () => segments[2],
           ),
-          tabs: tabs,
+          segments: segments,
           onTabSelected: (value, index) {
             priority.value = TaskPriority.values[index];
           },
@@ -231,11 +272,34 @@ class _ButtonContainerWidget extends StatelessWidget {
                 submit: () => ButtonState.loading,
                 orElse: () => ButtonState.enable,
               ),
-              onPressed: () =>
-              {
-                cubit.onCreateChecklist(context)
-              },
+              onPressed: () => cubit.onCreateChecklist(context),
             ),
+            ...cubit.checklist.value != null
+                ? [
+                    SizedBox(height: 16),
+                    TextButton.icon(
+                      label: Text(context.strings.deleteCheckList),
+                      icon: SvgPicture.asset(
+                        AppIcons.icDelete,
+                        width: 18,
+                        height: 18,
+                        colorFilter: ColorFilter.mode(
+                          AppColors.cRed,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.cRed,
+                        textStyle: context.textStyles.textStyle16.copyWith(
+                          fontWeight: FontWeight.w500,
+                          height: 1.5,
+                        ),
+                        iconColor: AppColors.cRed,
+                      ),
+                      onPressed: () => cubit.onDeleteChecklist(context),
+                    ),
+                  ]
+                : [],
           ],
         );
       },

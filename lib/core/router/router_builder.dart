@@ -267,7 +267,9 @@ class CategoriesRoute extends GoRouteData {
   path: '${RoutesNames.root}${RoutesNames.createChecklist}',
 )
 class CreateChecklistRoute extends GoRouteData {
-  const CreateChecklistRoute();
+  const CreateChecklistRoute({this.id});
+
+  final String? id;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
@@ -284,6 +286,7 @@ class CreateChecklistRoute extends GoRouteData {
 )
 class CreateCategoryRoute extends GoRouteData {
   const CreateCategoryRoute({this.$extra});
+
   final Category? $extra;
 
   @override

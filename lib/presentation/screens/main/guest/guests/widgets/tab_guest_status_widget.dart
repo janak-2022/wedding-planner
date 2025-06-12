@@ -21,15 +21,15 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
           orElse: () => true,
         ),
         builder: (context, state) {
-          return cubit.state.maybeWhen(
+          return state.maybeWhen(
             success: () {
               return ValueListenableBuilder(
                 valueListenable: cubit.status,
-                builder: (_, snapshot, child) {
+                builder: (_, snapshot, _) {
                   final counts = snapshot.reversed.toList();
                   return ValueListenableBuilder(
                     valueListenable: cubit.filter,
-                    builder: (context, filter, _) {
+                    builder: (_, filter, _) {
                       final items = snapshot.where((e) {
                         if (filter.status == null) return true;
                         return e.groupName == filter.status!.toJson();
@@ -40,11 +40,9 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
                       }
 
                       return ListView(
-                        padding: EdgeInsets.fromLTRB(
-                          20,
-                          20,
-                          20,
-                          cubit.selection.value ? 100 : 90,
+                        padding: EdgeInsets.symmetric(
+                          vertical: 20,
+                          horizontal: 20,
                         ),
                         children: [
                           CountHeaderWidget(
@@ -62,6 +60,7 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
                           ),
                           SizedBox(height: 16),
                           _GuestStatusContentWidget(items: items),
+                          SizedBox(height: cubit.selection.value ? 80 : 70),
                         ],
                       );
                     },
@@ -119,7 +118,6 @@ class _GuestStatusContentWidget extends StatelessWidget {
                       final t = item.toggleGuestSelection(value);
                       final items = [...this.items]..[index] = t;
                       cubit.status.value = items;
-                      cubit.selection.value = cubit.selection.value;
                       cubit.onUpdateCounter();
                     },
                   ),
@@ -133,7 +131,6 @@ class _GuestStatusContentWidget extends StatelessWidget {
                 final t = item.copyWith(guests: guests);
                 final items = [...this.items]..[index] = t;
                 cubit.status.value = items;
-                cubit.selection.value = cubit.selection.value;
                 cubit.onUpdateCounter();
               } else {
                 if (value.isCompanion) {
@@ -163,9 +160,7 @@ class _GuestListWidget extends StatelessWidget {
       shrinkWrap: true,
       padding: EdgeInsets.only(left: 16, top: items.isNotEmpty ? 10 : 0),
       physics: NeverScrollableScrollPhysics(),
-      separatorBuilder: (context, inex) {
-        return Divider(height: 10, color: Colors.transparent);
-      },
+      separatorBuilder: (_, _) => SizedBox(height: 10),
       itemBuilder: (context, index) {
         final item = items[index];
 
@@ -258,8 +253,8 @@ class _GuestInfoWidget extends StatelessWidget {
           item.relationship != null
               ? ColoredLabelWidget(
                   text: item.relationship?.name ?? '',
-                  backgroundColor: AppColors.bluePrimarySwatch.shade200,
-                  foregroundColor: Theme.of(context).primaryColorDark,
+                  background: AppColors.bluePrimarySwatch.shade200,
+                  foreground: Theme.of(context).primaryColorDark,
                 )
               : SizedBox.shrink(),
           SizedBox(width: 8),
@@ -400,8 +395,8 @@ class _GuestCompanionWidget extends StatelessWidget {
                             context,
                             item.mainGuest?.fullName ?? '',
                           ),
-                          backgroundColor: AppColors.bluePrimarySwatch.shade200,
-                          foregroundColor: Theme.of(context).primaryColorDark,
+                          background: AppColors.bluePrimarySwatch.shade200,
+                          foreground: Theme.of(context).primaryColorDark,
                         ),
                       ]
                     : [],

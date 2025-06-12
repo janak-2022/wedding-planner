@@ -32,6 +32,24 @@ extension DateTimeExt on DateTime {
   String todMMMYyyy() {
     return _formatDateTo('d MMM yyyy');
   }
+
+  String todMMM() {
+    return _formatDateTo('d MMM');
+  }
+
+  bool get isAfterToday {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final target = DateTime(year, month, day);
+    return target.isAfter(today);
+  }
+
+  bool get isBeforeToday {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final target = DateTime(year, month, day);
+    return target.isBefore(today);
+  }
 }
 
 extension DurationExtensions on Duration {

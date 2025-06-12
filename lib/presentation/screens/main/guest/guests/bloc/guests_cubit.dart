@@ -18,6 +18,8 @@ class GuestsCubit extends Cubit<GuestsState> {
 
   final filter = ValueNotifier<GuestFilterData>(GuestFilterData());
   final selection = ValueNotifier(false);
+  final currentPage = ValueNotifier(0);
+  final count = ValueNotifier(0);
 
   final statusRefreshKey = GlobalKey<RefreshIndicatorState>();
   final tableRefreshKey = GlobalKey<RefreshIndicatorState>();
@@ -152,6 +154,7 @@ class GuestsCubit extends Cubit<GuestsState> {
       menu: filter.value.menu?.id,
       relationship: filter.value.relationship?.id,
       accommodation: filter.value.accommodation?.id,
+      tag: filter.value.getTags(),
     );
 
     (await _getGuestsUC(params)).fold(
@@ -176,10 +179,7 @@ class GuestsCubit extends Cubit<GuestsState> {
 
   void _onUpdateStatus(List<GuestGroup> items) {
     final guestGroups = Status.values.map((status) {
-      return GuestGroup(
-        groupName: status.toJson(),
-        groupValue: status.toJson(),
-      );
+      return GuestGroup(groupName: status.toJson());
     }).toList();
 
     status.value = guestGroups.map((defaultItem) {
@@ -188,17 +188,15 @@ class GuestsCubit extends Cubit<GuestsState> {
         orElse: () => defaultItem,
       );
 
-      return item.groupName == defaultItem.groupName
-          ? item.copyWith(groupValue: defaultItem.groupValue)
-          : defaultItem;
+      return item.groupName == defaultItem.groupName ? item : defaultItem;
     }).toList();
   }
 
   void _onUpdateTable(List<GuestGroup> items) {
     final guestTables = [
-      GuestGroup(groupName: 'notAllocated', groupValue: 'notAllocated'),
-      GuestGroup(groupName: 'partiallyFilled', groupValue: 'partiallyFilled'),
-      GuestGroup(groupName: 'allocatedFully', groupValue: 'allocatedFully'),
+      GuestGroup(groupName: 'notAllocated'),
+      GuestGroup(groupName: 'partiallyFilled'),
+      GuestGroup(groupName: 'allocatedFully'),
     ];
 
     table.value = guestTables.map((defaultItem) {
@@ -207,9 +205,7 @@ class GuestsCubit extends Cubit<GuestsState> {
         orElse: () => defaultItem,
       );
 
-      return item.groupName == defaultItem.groupName
-          ? item.copyWith(groupValue: defaultItem.groupValue)
-          : defaultItem;
+      return item.groupName == defaultItem.groupName ? item : defaultItem;
     }).toList();
   }
 
@@ -217,8 +213,8 @@ class GuestsCubit extends Cubit<GuestsState> {
     final groupMenu = List<GuestGroup>.from(items, growable: true);
 
     groupMenu.sort((a, b) {
-      final aIsEmpty = a.groupValue.isEmpty;
-      final bIsEmpty = b.groupValue.isEmpty;
+      final aIsEmpty = a.groupName.isEmpty;
+      final bIsEmpty = b.groupName.isEmpty;
 
       if (aIsEmpty && !bIsEmpty) return 1;
       if (!aIsEmpty && bIsEmpty) return -1;
@@ -233,8 +229,8 @@ class GuestsCubit extends Cubit<GuestsState> {
     final groupRelationship = List<GuestGroup>.from(items, growable: true);
 
     groupRelationship.sort((a, b) {
-      final aIsEmpty = a.groupValue.isEmpty;
-      final bIsEmpty = b.groupValue.isEmpty;
+      final aIsEmpty = a.groupName.isEmpty;
+      final bIsEmpty = b.groupName.isEmpty;
 
       if (aIsEmpty && !bIsEmpty) return 1;
       if (!aIsEmpty && bIsEmpty) return -1;
@@ -247,9 +243,9 @@ class GuestsCubit extends Cubit<GuestsState> {
 
   void _onUpdateAccommodation(List<GuestGroup> items) {
     final groupAccommodation = [
-      GuestGroup(groupName: 'notAllocated', groupValue: 'notAllocated'),
-      GuestGroup(groupName: 'partiallyFilled', groupValue: 'partiallyFilled'),
-      GuestGroup(groupName: 'allocatedFully', groupValue: 'allocatedFully'),
+      GuestGroup(groupName: 'notAllocated'),
+      GuestGroup(groupName: 'partiallyFilled'),
+      GuestGroup(groupName: 'allocatedFully'),
     ];
 
     accommodation.value = groupAccommodation.map((defaultItem) {
@@ -258,9 +254,7 @@ class GuestsCubit extends Cubit<GuestsState> {
         orElse: () => defaultItem,
       );
 
-      return item.groupName == defaultItem.groupName
-          ? item.copyWith(groupValue: defaultItem.groupValue)
-          : defaultItem;
+      return item.groupName == defaultItem.groupName ? item : defaultItem;
     }).toList();
   }
 

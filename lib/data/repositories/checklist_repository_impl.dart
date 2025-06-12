@@ -7,9 +7,65 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
   final ChecklistDataSource _dataSource;
 
   @override
-  ResultFuture<BaseResponse> createChecklist(ChecklistParams params) async {
+  ResultFuture<List<ChecklistGroup>> getChecklists(
+    PaginationParams params,
+  ) async {
+    try {
+      final result = await _dataSource.getChecklists(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<GenericResponse<Checklist>> createChecklist(
+    ChecklistParams params,
+  ) async {
     try {
       final result = await _dataSource.createChecklist(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<GenericResponse<Checklist>> updateChecklist(
+    ChecklistParams params,
+  ) async {
+    try {
+      final result = await _dataSource.updateChecklist(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<GenericResponse<Checklist>> getChecklistDetails(
+    String params,
+  ) async {
+    try {
+      final result = await _dataSource.getChecklistDetails(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<BaseResponse> deleteChecklist(String params) async {
+    try {
+      final result = await _dataSource.deleteChecklist(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));

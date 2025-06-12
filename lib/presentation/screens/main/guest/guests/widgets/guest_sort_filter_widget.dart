@@ -205,11 +205,11 @@ class _StatusFilterWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tabs = [
-      context.strings.toInvite,
-      context.strings.invited,
-      context.strings.declined,
-      context.strings.attending,
+    final segments = [
+      SegmentData(title: context.strings.toInvite),
+      SegmentData(title: context.strings.invited),
+      SegmentData(title: context.strings.declined),
+      SegmentData(title: context.strings.attending),
     ];
 
     return ValueListenableBuilder(
@@ -225,15 +225,15 @@ class _StatusFilterWidget extends StatelessWidget {
               ),
             ),
             SizedBox(height: 10),
-            GuestTabsWidget(
+            SegmentButtonsWidget(
               selected: snapshot?.whenOr(
-                toInvite: () => context.strings.toInvite,
-                invited: () => context.strings.invited,
-                declined: () => context.strings.declined,
-                attending: () => context.strings.attending,
+                toInvite: () => segments[0],
+                invited: () => segments[1],
+                declined: () => segments[2],
+                attending: () => segments[3],
                 orElse: () => null,
               ),
-              tabs: tabs,
+              segments: segments,
               validator: (value) => context.validator.validateEmptyField(
                 value,
                 context.strings.erInvitationStatusEmpty,
@@ -313,22 +313,22 @@ class _AgeGroupFilterWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tabs = [
-      context.strings.adult,
-      context.strings.child,
-      context.strings.baby,
+    final segments = [
+      SegmentData(title: context.strings.adult),
+      SegmentData(title: context.strings.child),
+      SegmentData(title: context.strings.baby),
     ];
 
     return ValueListenableBuilder(
       valueListenable: notifier,
       builder: (context, snapshot, _) {
-        return GuestTabsWidget(
+        return SegmentButtonsWidget(
           selected: snapshot?.when(
-            adult: () => context.strings.adult,
-            child: () => context.strings.child,
-            baby: () => context.strings.baby,
+            adult: () => segments[0],
+            child: () => segments[1],
+            baby: () => segments[2],
           ),
-          tabs: tabs,
+          segments: segments,
           onTabSelected: (value, index) {
             notifier.value = AgeGroup.values[index];
           },

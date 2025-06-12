@@ -8,4 +8,3 @@ export 'guest_gift_widget.dart';
 export 'guest_menus_widget.dart';
 export 'guest_relationships_widget.dart';
 export 'guest_tables_widget.dart';
-export 'guest_tabs_widget.dart';
