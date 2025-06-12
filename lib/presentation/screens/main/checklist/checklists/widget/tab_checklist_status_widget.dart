@@ -59,7 +59,7 @@ class TabChecklistStatusWidget extends StatelessWidget {
                           (e) => e.groupName == value.groupName,
                         );
 
-                        if (index > 0) {
+                        if (index >= 0) {
                           final data = [...snapshot]..[index] = value;
                           cubit.status.value = data;
                           cubit.onUpdateCounter();
