@@ -16,7 +16,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   final type = ValueNotifier<PaymentType?>(null);
   final attachments = ValueNotifier<List<String>>([]);
 
-  final title = TextEditingController();
+  final titles = TextEditingController();
 
   Future<void> navigateToCategoryScreen(BuildContext context) async {
     final result = await CategoriesRoute().push<Category?>(context);

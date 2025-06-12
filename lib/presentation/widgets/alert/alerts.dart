@@ -226,7 +226,7 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position) async {
   if (position == 0) {
     final result = await showFixedHeightBottomSheetDialog<Status>(
       context,
-      child: StatusBottomSheetWidget(),
+      child: GuestStatusMoveWidget(),
       fixedHeight: 450,
     );
 
@@ -289,6 +289,40 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position) async {
     );
 
     return result?.id;
+  }
+  return '';
+}
+
+Future<String?> showMoveTaskDialog(BuildContext context, int position) async {
+  if (position == 0) {
+    final result = await showFixedHeightBottomSheetDialog<TaskStatus>(
+      context,
+      child: ChecklistStatusMoveWidget(),
+      fixedHeight: 450,
+    );
+
+    return result?.toJson();
+  } else if (position == 2) {
+    final cubit = context.read<CategoriesCubit>();
+
+    final result = await showFixedHeightBottomSheetDialog<Category>(
+      context,
+      child: CategorySelectionBottomSheetWidget(
+        items: cubit.items.value,
+        error: context.strings.erSelectCategoryItemEmpty,
+      ),
+      fixedHeight: 500,
+    );
+
+    return result?.id;
+  } else if (position == 3) {
+    final result = await showFixedHeightBottomSheetDialog<TaskPriority>(
+      context,
+      child: ChecklistPriorityMoveWidget(),
+      fixedHeight: 450,
+    );
+
+    return result?.toJson();
   }
   return '';
 }

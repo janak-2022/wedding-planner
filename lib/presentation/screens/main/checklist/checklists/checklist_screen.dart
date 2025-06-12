@@ -41,9 +41,17 @@ class _ChecklistScreenState extends State<ChecklistScreen>
           context,
           onActionSelected: (action) {
             if (action == context.strings.moveToButton) {
-              // cubit.onMoveGuests(context);
+              if (cubit.getTaskIds().isNotEmpty) {
+                cubit.onMoveTasks(context);
+              } else {
+                context.strings.erMoveGuestSelect.showToast();
+              }
             } else if (action == context.strings.delete) {
-              //cubit.onDeleteGuests(context);
+              if (cubit.getTaskIds().isNotEmpty) {
+                cubit.onDeleteTasks(context);
+              } else {
+                context.strings.erMoveGuestSelect.showToast();
+              }
             }
           },
         );

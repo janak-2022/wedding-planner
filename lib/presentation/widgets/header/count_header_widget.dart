@@ -53,7 +53,13 @@ class CountHeaderWidget extends StatelessWidget {
 
               if (isEdit == true)
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    showFixedHeightBottomSheetDialog<dynamic>(
+                      context,
+                     fixedHeight: 300,
+                      child: _AddBudgetWidget(),
+                    );
+                  },
                   icon: SvgPicture.asset(AppIcons.icEditDropdown),
                 ),
             ],
@@ -108,6 +114,74 @@ class _StatusTextWidget extends StatelessWidget {
       style: context.textStyles.textStyle10.copyWith(
         color: AppColors.cTextLight,
       ),
+    );
+  }
+}
+
+class _AddBudgetWidget extends StatelessWidget {
+  const _AddBudgetWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ContainerWidget(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: 10),
+          Text(
+            context.strings.addTotalBudget,
+            style: context.textStyles.textStyle22.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          SizedBox(height: 10),
+          _BudgetTitleWidget(),
+          SizedBox(height: 10),
+          _BudgetAmountWidget(),
+          SizedBox(height: 20),
+          ButtonWidget(text: context.strings.save, onPressed: () {},autoResize: false,),
+        ],
+      ),
+    );
+  }
+}
+
+class _BudgetTitleWidget extends StatelessWidget {
+  const _BudgetTitleWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return InputTextWidget(
+      controller: TextEditingController(),
+      hintText: context.strings.title,
+      prefixIcon: SvgPicture.asset(AppIcons.icTaskTitle),
+      textInputAction: TextInputAction.next,
+      validator: (value) {
+        return context.validator.validateEmptyField(
+          value,
+          context.strings.erTitleEmpty,
+        );
+      },
+    );
+  }
+}
+
+class _BudgetAmountWidget extends StatelessWidget {
+  const _BudgetAmountWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return InputTextWidget(
+      controller: TextEditingController(),
+      hintText: context.strings.amount,
+      prefixIcon: SvgPicture.asset(AppIcons.icCurrencyEuro),
+      textInputAction: TextInputAction.next,
+      validator: (value) {
+        return context.validator.validateEmptyField(
+          value,
+          context.strings.erTitleEmpty,
+        );
+      },
     );
   }
 }

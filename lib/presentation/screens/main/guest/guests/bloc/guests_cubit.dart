@@ -316,20 +316,13 @@ class GuestsCubit extends Cubit<GuestsState> {
   }
 
   Future<void> onMoveGuests(BuildContext context) async {
-    final ids = getGuestIds();
-
-    if (ids.isEmpty) {
-      context.strings.erMoveGuestSelect.showToast();
-      return;
-    }
-
     final result = await showMoveGuestDialog(context, currentPage.value);
 
     if (result != null) {
       LoadingDialog(context).show();
 
       final params = MoveDeleteParams(
-        guests: ids,
+        guests: getGuestIds(),
         field: getGroupName(currentPage.value),
         value: result,
       );
@@ -349,13 +342,6 @@ class GuestsCubit extends Cubit<GuestsState> {
   }
 
   Future<void> onDeleteGuests(BuildContext context) async {
-    final ids = getGuestIds();
-
-    if (ids.isEmpty) {
-      context.strings.erDeleteGuestSelect.showToast();
-      return;
-    }
-
     final result = await showDeleteConfirmationDialog(
       context,
       message: context.strings.deleteGuestMessage,
@@ -364,7 +350,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     if (result == true) {
       LoadingDialog(context).show();
 
-      final params = MoveDeleteParams(guests: ids);
+      final params = MoveDeleteParams(guests: getGuestIds());
 
       (await _deleteGuestsUC(params)).fold(
         (error) {

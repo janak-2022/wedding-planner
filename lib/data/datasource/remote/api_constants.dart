@@ -65,9 +65,9 @@ const epTagUpdate = '$_prefixWedding/${pkWId}/tag/{${pkId}}';
 const epGuests = '$_prefixWeddingGuest';
 const epGuestCreate = '$_prefixWeddingGuest/create';
 const epGuestDetails = '$_prefixWeddingGuest/{${pkId}}';
+const epGuestAnalytics = '$_prefixWeddingGuest/analytics';
 const epGuestMove = '$_prefixWeddingGuest/move';
 const epGuestDelete = '$_prefixWeddingGuest/delete';
-const epGuestAnalytics = '$_prefixWeddingGuest/analytics';
 
 // Category API
 const epCategories = '$_prefixWedding/${pkWId}/category';
@@ -82,9 +82,12 @@ const epWeddingCreate = '$_prefixWedding/create';
 const epWeddingUsers = '$_prefixWedding/${pkWId}/users';
 
 //Checklist API
-const epChecklists = '$_prefixWedding/${pkWId}/checklist';
-const epCreateChecklist = '$epChecklists/create';
-const epChecklistDetails = '$epChecklists/{${pkId}}';
+const epChecklists = '$_prefixWeddingChecklist';
+const epCreateChecklist = '$_prefixWeddingChecklist/create';
+const epChecklistDetails = '$_prefixWeddingChecklist/{${pkId}}';
+const epChecklistAnalytics = '$_prefixWeddingChecklist/analytics';
+const epChecklistMove = '$_prefixWeddingChecklist/move';
+const epChecklistDelete = '$_prefixWeddingChecklist/delete';
 
 //import_export API
 const epExport = '$_prefixWedding/${pkWId}/{${pkExport}}/import_export';
