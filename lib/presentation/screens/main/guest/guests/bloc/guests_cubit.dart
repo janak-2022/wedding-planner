@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:tutorial_coach_mark/tutorial_coach_mark.dart';
 
 part 'guests_cubit.freezed.dart';
 part 'guests_state.dart';
@@ -30,6 +31,50 @@ class GuestsCubit extends Cubit<GuestsState> {
   final menu = ValueNotifier<List<GuestGroup>>([]);
   final relationship = ValueNotifier<List<GuestGroup>>([]);
   final accommodation = ValueNotifier<List<GuestGroup>>([]);
+  // final currentPage = ValueNotifier(0);
+
+  // final count = ValueNotifier(0);
+  final GlobalKey statusKey = GlobalKey();
+  final manager = TutorialManager();
+  final steps = List<TutorialData>.empty(growable: true);
+
+  void initTutorials(BuildContext context){
+    steps.addAll([
+      TutorialData(
+        id: context.strings.status,
+        key: GlobalKey(),
+        title: context.strings.status,
+        description: context.strings.tutorialGuestStatus,
+      ),
+      TutorialData(
+        id: context.strings.table,
+        key: GlobalKey(),
+        title: context.strings.status,
+        description: context.strings.tutorialGuestStatus,
+      ),
+      TutorialData(
+        id: context.strings.menu,
+        key: GlobalKey(),
+        title: context.strings.status,
+        description: context.strings.tutorialGuestStatus,
+      ),
+      TutorialData(
+        id: context.strings.relationship,
+        key: GlobalKey(),
+        title: context.strings.status,
+        description: context.strings.tutorialGuestStatus,
+      ),
+      TutorialData(
+        id: context.strings.accommodation,
+        key: GlobalKey(),
+        title: context.strings.status,
+        description: context.strings.tutorialGuestStatus,
+      ),
+    ]);
+
+    manager.registerTutorial(context.strings.guestList, steps);
+    manager.startTutorial(context.strings.guestList, context);
+  }
 
   void onUpdateCounter() {
     count.value = getGuestIds().length;

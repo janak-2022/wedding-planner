@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:showcaseview/showcaseview.dart';
 
 class GuestsScreen extends StatefulWidget {
   const GuestsScreen({super.key});
@@ -13,12 +13,18 @@ class GuestsScreen extends StatefulWidget {
 class _GuestListScreenState extends State<GuestsScreen>
     with SingleTickerProviderStateMixin {
   TabController? _tabController;
+  final GlobalKey statusKey = GlobalKey();
 
   @override
   void initState() {
     super.initState();
+    final cubit = context.read<GuestsCubit>();
     _tabController = TabController(length: 5, vsync: this);
-    context.read<GuestsCubit>().getGuests();
+    cubit.getGuests();
+
+    // WidgetsBinding.instance.addPostFrameCallback(
+    //   (_) => ShowCaseWidget.of(context).startShowCase([statusKey]),
+    // );
   }
 
   @override
@@ -67,84 +73,187 @@ class _GuestListScreenState extends State<GuestsScreen>
       context.strings.accommodation,
     ];
 
-    return ValueListenableBuilder(
-      valueListenable: cubit.selection,
-      builder: (context, snapshot, _) {
-        return ValueListenableBuilder(
-          valueListenable: cubit.count,
-          builder: (context, count, child) {
-            return ScaffoldWidget(
-              appBar: AppBarWidget(
-                title: snapshot
-                    ? '${context.strings.selected} ($count)'
-                    : context.strings.guestList,
-                onFilter: snapshot
-                    ? null
-                    : (type) => _onMenuChanged(context, type),
-                onClose: !snapshot
-                    ? null
-                    : () {
-                        MoveDeleteAlertManager.instance.close();
-                        cubit.onClearSelection();
-                      },
-              ),
-              floatingActionButton: snapshot
-                  ? null
-                  : FloatingActionButton(
-                      child: const Icon(Icons.add),
-                      heroTag: context.strings.guestList,
-                      onPressed: () => cubit.onCreateGuestTap(context),
+    return ShowCaseWidget(
+      builder: (context) => Builder(
+        builder: (context) {
+          return ValueListenableBuilder(
+            valueListenable: cubit.selection,
+            builder: (context, snapshot, _) {
+              return ValueListenableBuilder(
+                valueListenable: cubit.count,
+                builder: (context, count, child) {
+                  return ScaffoldWidget(
+                    appBar: AppBarWidget(
+                      title: snapshot
+                          ? '${context.strings.selected} ($count)'
+                          : context.strings.guestList,
+                      onFilter: snapshot
+                          ? null
+                          : (type) => _onMenuChanged(context, type),
+                      onClose: !snapshot
+                          ? null
+                          : () {
+                              MoveDeleteAlertManager.instance.close();
+                              cubit.onClearSelection();
+                            },
                     ),
-              body: child ?? SizedBox.shrink(),
-            );
-          },
-          child: Column(
-            children: [
-              BlocBuilder<GuestsCubit, GuestsState>(
-                builder: (context, state) {
-                  return Container(
-                    height: kToolbarHeight - 15,
-                    decoration: BoxDecoration(color: AppColors.cTabBackground),
-                    child: TabBar(
-                      controller: _tabController,
-                      isScrollable: true,
-                      physics: ClampingScrollPhysics(),
-                      tabs: List.generate(tabs.length, (index) {
-                        return Center(child: Tab(text: tabs[index]));
-                      }),
-                      onTap: (index) {
-                        if (state.isLoading || state.isRefreshing) {
-                          _tabController?.index =
-                              _tabController?.previousIndex ?? 0;
-                        } else {
-                          cubit.currentPage.value = index;
-                          cubit.getGuests();
-                        }
-                        cubit.onUpdateCounter();
-                      },
-                    ),
+                    floatingActionButton: snapshot
+                        ? null
+                        : FloatingActionButton(
+                            child: const Icon(Icons.add),
+                            heroTag: context.strings.guestList,
+                            onPressed: () => cubit.onCreateGuestTap(context),
+                          ),
+                    body: child ?? SizedBox.shrink(),
                   );
                 },
-              ),
-              _GuestFilterWidget(),
-              Expanded(
-                child: TabBarView(
-                  controller: _tabController,
-                  physics: const NeverScrollableScrollPhysics(),
+                child: Column(
                   children: [
-                    TabGuestStatusWidget(),
-                    TabGuestTableWidget(),
-                    TabGuestMenuWidget(),
-                    TabGuestRelationshipWidget(),
-                    TabGuestAccommodationWidget(),
+                    BlocBuilder<GuestsCubit, GuestsState>(
+                      builder: (context, state) {
+                        return Container(
+                          height: kToolbarHeight - 15,
+                          decoration: BoxDecoration(
+                            color: AppColors.cTabBackground,
+                          ),
+                          child: TabBar(
+                            controller: _tabController,
+                            isScrollable: true,
+                            physics: ClampingScrollPhysics(),
+                            tabs: List.generate(tabs.length, (index) {
+                              return Showcase.withWidget(
+                                key: index == 0 ? statusKey : GlobalKey(),
+                                // textColor: Colors.red,
+                                // title: context.strings.status,
+                                // description:
+                                //     context.strings.tutorialGuestStatus,
+                                // targetPadding: const EdgeInsets.all(5),
+                                // tooltipPadding: const EdgeInsets.all(8),
+                                width: null,
+                                height: 50,
+                                container: TutorialContentWidget(
+                                  title: context.strings.status,
+                                  description:
+                                      context.strings.tutorialGuestStatus,
+                                ),
+                                child: Center(child: Tab(text: tabs[index])),
+                              );
+                            }),
+                            onTap: (index) {
+                              if (state.isLoading || state.isRefreshing) {
+                                _tabController?.index =
+                                    _tabController?.previousIndex ?? 0;
+                              } else {
+                                cubit.currentPage.value = index;
+                                cubit.getGuests();
+                              }
+                              cubit.onUpdateCounter();
+                            },
+                          ),
+                        );
+                      },
+                    ),
+                    _GuestFilterWidget(),
+                    Expanded(
+                      child: TabBarView(
+                        controller: _tabController,
+                        physics: const NeverScrollableScrollPhysics(),
+                        children: [
+                          TabGuestStatusWidget(),
+                          TabGuestTableWidget(),
+                          TabGuestMenuWidget(),
+                          TabGuestRelationshipWidget(),
+                          TabGuestAccommodationWidget(),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 0),
                   ],
                 ),
-              ),
-            ],
-          ),
-        );
-      },
+              );
+            },
+          );
+        },
+      ),
     );
+    // return ValueListenableBuilder(
+    //   valueListenable: cubit.selection,
+    //   builder: (context, snapshot, _) {
+    //     return ValueListenableBuilder(
+    //       valueListenable: cubit.count,
+    //       builder: (context, count, child) {
+    //         return ScaffoldWidget(
+    //           appBar: AppBarWidget(
+    //             title: snapshot
+    //                 ? '${context.strings.selected} ($count)'
+    //                 : context.strings.guestList,
+    //             onFilter: snapshot
+    //                 ? null
+    //                 : (type) => _onMenuChanged(context, type),
+    //             onClose: !snapshot
+    //                 ? null
+    //                 : () {
+    //                     MoveDeleteAlertManager.instance.close();
+    //                     cubit.onClearSelection();
+    //                   },
+    //           ),
+    //           floatingActionButton: snapshot
+    //               ? null
+    //               : FloatingActionButton(
+    //                   child: const Icon(Icons.add),
+    //                   heroTag: context.strings.guestList,
+    //                   onPressed: () => cubit.onCreateGuestTap(context),
+    //                 ),
+    //           body: child ?? SizedBox.shrink(),
+    //         );
+    //       },
+    //       child: Column(
+    //         children: [
+    //           BlocBuilder<GuestsCubit, GuestsState>(
+    //             builder: (context, state) {
+    //               return Container(
+    //                 height: kToolbarHeight - 15,
+    //                 decoration: BoxDecoration(color: AppColors.cTabBackground),
+    //                 child: TabBar(
+    //                   controller: _tabController,
+    //                   isScrollable: true,
+    //                   physics: ClampingScrollPhysics(),
+    //                   tabs: List.generate(tabs.length, (index) {
+    //                     return Center(child: Tab(text: tabs[index]));
+    //                   }),
+    //                   onTap: (index) {
+    //                     if (state.isLoading || state.isRefreshing) {
+    //                       _tabController?.index =
+    //                           _tabController?.previousIndex ?? 0;
+    //                     } else {
+    //                       cubit.currentPage.value = index;
+    //                       cubit.getGuests();
+    //                     }
+    //                     cubit.onUpdateCounter();
+    //                   },
+    //                 ),
+    //               );
+    //             },
+    //           ),
+    //           _GuestFilterWidget(),
+    //           Expanded(
+    //             child: TabBarView(
+    //               controller: _tabController,
+    //               physics: const NeverScrollableScrollPhysics(),
+    //               children: [
+    //                 TabGuestStatusWidget(),
+    //                 TabGuestTableWidget(),
+    //                 TabGuestMenuWidget(),
+    //                 TabGuestRelationshipWidget(),
+    //                 TabGuestAccommodationWidget(),
+    //               ],
+    //             ),
+    //           ),
+    //         ],
+    //       ),
+    //     );
+    //   },
+    // );
   }
 }
 
