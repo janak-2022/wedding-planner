@@ -69,7 +69,7 @@ class _ChecklistScreenState extends State<ChecklistScreen>
       context.strings.status,
       context.strings.date,
       context.strings.category,
-      context.strings.others,
+      context.strings.priority,
     ];
 
     return ValueListenableBuilder(
@@ -140,7 +140,7 @@ class _ChecklistScreenState extends State<ChecklistScreen>
                     TabChecklistStatusWidget(),
                     TabChecklistDateWidget(),
                     TabChecklistCategoryWidget(),
-                    TabChecklistOtherWidget(),
+                    TabChecklistPriorityWidget(),
                   ],
                 ),
               ),

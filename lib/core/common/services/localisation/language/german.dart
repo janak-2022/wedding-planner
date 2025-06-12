@@ -873,6 +873,9 @@ class German implements Translation {
   String get erSelectStatusInvalid => 'Please select status to move.';
 
   @override
+  String get erSelectPriorityInvalid => 'Please select priority to move.';
+
+  @override
   String get erSelectItemEmpty => 'Please select an item to move.';
 
   @override
@@ -1059,7 +1062,8 @@ class German implements Translation {
       'Are you sure you want to delete this Task? This action cannot be undone.';
 
   @override
-  String get confirmationPaymentMessage => 'Do you want to link this budget with any one of supplier?';
+  String get confirmationPaymentMessage =>
+      'Do you want to link this budget with any one of supplier?';
 
   @override
   String get confirmation => 'Conformation';

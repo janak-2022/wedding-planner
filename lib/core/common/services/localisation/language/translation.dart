@@ -569,6 +569,8 @@ abstract interface class Translation {
 
   String get erSelectStatusInvalid;
 
+  String get erSelectPriorityInvalid;
+
   String get erSelectItemEmpty;
 
   String get erMoveGuestSelect;

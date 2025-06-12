@@ -255,10 +255,7 @@ class CategoriesRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<CategoriesCubit>(),
-      child: sl<CategoriesScreen>(),
-    );
+    return sl<CategoriesScreen>();
   }
 }
 

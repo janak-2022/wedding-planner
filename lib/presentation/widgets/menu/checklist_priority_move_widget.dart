@@ -88,7 +88,7 @@ class _ChecklistPriorityMoveWidgetState
                         if (snapshot != null) {
                           context.pop(snapshot);
                         } else {
-                          context.strings.erSelectStatusInvalid.showToast();
+                          context.strings.erSelectPriorityInvalid.showToast();
                         }
                       },
                     ),
@@ -147,11 +147,13 @@ class _StatusItemWidget extends StatelessWidget {
                 medium: () => AppIcons.icFlag,
                 high: () => AppIcons.icFlag,
               ),
-              width: 22,
-              height: 22,
+              width: 20,
+              height: 20,
             ),
             SizedBox(width: 8),
-            Text(item.localizedValue(context)),
+            Text(
+              '${context.strings.priority}: ${item.localizedValue(context)}',
+            ),
             Spacer(),
             Icon(
               Icons.radio_button_checked_rounded,

@@ -884,6 +884,9 @@ class English implements Translation {
   String get erSelectStatusInvalid => 'Please select status to move.';
 
   @override
+  String get erSelectPriorityInvalid => 'Please select priority to move.';
+
+  @override
   String get erSelectItemEmpty => 'Please select an item to move.';
 
   @override
