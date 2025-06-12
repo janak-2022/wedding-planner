@@ -8,12 +8,14 @@ part 'guests_cubit.freezed.dart';
 part 'guests_state.dart';
 
 class GuestsCubit extends Cubit<GuestsState> {
-  GuestsCubit(this._getGuestsUC, this._moveGuestsUC, this._deleteGuestsUC)
+  GuestsCubit(this._getGuestsUC, this._moveGuestsUC, this._deleteGuestsUC,
+      this._exportGuestsUC)
     : super(const GuestsState.initial());
 
   final GetGuestsUC _getGuestsUC;
   final MoveGuestsUC _moveGuestsUC;
   final DeleteGuestsUC _deleteGuestsUC;
+  final ExportUC _exportGuestsUC;
 
   final filter = ValueNotifier<GuestFilterData>(GuestFilterData());
   final selection = ValueNotifier(false);
@@ -376,5 +378,22 @@ class GuestsCubit extends Cubit<GuestsState> {
         },
       );
     }
+  }
+
+  Future<void> onExportGuests(BuildContext context) async {
+    LoadingDialog(context).show();
+
+
+    final params = ExportParams(
+        exportType: ExportType.guest, fileType: FileType.excel);
+
+    (await _exportGuestsUC(params)).fold(
+          (error) {
+        LoadingDialog(context).hide();
+      },
+          (response) {
+        LoadingDialog(context).hide();
+      },
+    );
   }
 }
