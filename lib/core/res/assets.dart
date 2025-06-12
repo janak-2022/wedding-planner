@@ -78,6 +78,7 @@ class AppIcons {
   static const icConfirmation = 'assets/icons/ic_confirmation.svg';
   static const icStatusToDo = 'assets/icons/ic_status_todo.svg';
   static const icStatusInProgress = 'assets/icons/ic_status_inprogress.svg';
+  static const icExportGuest = 'assets/icons/ic_export_guest.svg';
 }
 
 class AppImages {

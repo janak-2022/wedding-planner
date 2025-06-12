@@ -91,4 +91,4 @@ const epChecklistMove = '$_prefixWeddingChecklist/move';
 const epChecklistDelete = '$_prefixWeddingChecklist/delete';
 
 //import_export API
-const epExport = '$_prefixWedding/${pkWId}/{${pkExport}}/import_export';
+const epExport = '$_prefixWedding/${pkWId}/{${pkExport}}/export';

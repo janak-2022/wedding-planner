@@ -1080,4 +1080,10 @@ class English implements Translation {
 
   @override
   String get erSelectCategoryItemEmpty => 'Please select category to move.';
+
+  @override
+  String get exportData => 'Export Data';
+
+  @override
+  String get exportDataDescription => 'If You Want To Export Data, Please Choose Your Desired Format';
 }

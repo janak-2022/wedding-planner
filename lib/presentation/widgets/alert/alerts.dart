@@ -101,14 +101,14 @@ Future<bool?> showInformationDialog(
   );
 }
 
-Future<bool?> showCustomDialog(
+Future<T?> showCustomDialog<T>(
   BuildContext context, {
   required String icon,
   required String title,
   required String message,
   required Widget actions,
 }) {
-  return _showAlert<bool>(
+  return _showAlert<T>(
     context: context,
     child: Dialog(
       backgroundColor: Colors.white,
