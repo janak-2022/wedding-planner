@@ -1061,7 +1061,8 @@ class English implements Translation {
       'Are you sure you want to delete this Task? This action cannot be undone.';
 
   @override
-  String get confirmationPaymentMessage => 'Do you want to link this budget with any one of supplier?';
+  String get confirmationPaymentMessage =>
+      'Do you want to link this budget with any one of supplier?';
 
   @override
   String get confirmation => 'Conformation';
@@ -1083,4 +1084,10 @@ class English implements Translation {
 
   @override
   String get erSelectCategoryItemEmpty => 'Please select category to move.';
+
+  @override
+  String get selectDate => 'Select Date';
+
+  @override
+  String get erSelectDateEmpty => 'Please select date to move.';
 }

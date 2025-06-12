@@ -1085,4 +1085,10 @@ class German implements Translation {
 
   @override
   String get erSelectCategoryItemEmpty => 'Please select category to move.';
+
+  @override
+  String get selectDate => 'Select Date';
+
+  @override
+  String get erSelectDateEmpty => 'Please select date to move.';
 }
