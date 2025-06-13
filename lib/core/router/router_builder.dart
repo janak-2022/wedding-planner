@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:perfect_wedding_planner/presentation/screens/main/guest/search/bloc/guest_search_cubit.dart';
 
 part 'router_builder.g.dart';
 
@@ -37,6 +38,7 @@ class RoutesNames {
   static const String budget = 'budget';
   static const String createExpense = 'create-expense';
   static const String supplier = 'supplier';
+  static const String searchGuest = 'search-guest';
 }
 
 @TypedGoRoute<SplashRoute>(
@@ -308,6 +310,22 @@ class CreateCategoryRoute extends GoRouteData {
     return BlocProvider(
       create: (context) => sl<CreateCategoryCubit>(),
       child: sl<CreateCategoryScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<GuestSearchRoute>(
+  name: RoutesNames.searchGuest,
+  path: '${RoutesNames.root}${RoutesNames.searchGuest}',
+)
+class GuestSearchRoute extends GoRouteData {
+  const GuestSearchRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<GuestSearchCubit>(),
+      child: sl<GuestSearchScreen>(),
     );
   }
 }

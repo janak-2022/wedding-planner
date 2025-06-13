@@ -103,4 +103,16 @@ class GuestRepositoryImpl implements GuestRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<GenericResponse<Search>> guestSearch(SearchParam params) async {
+    try {
+      final result = await _dataSource.guestSearch(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }

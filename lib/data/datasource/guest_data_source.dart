@@ -19,6 +19,8 @@ abstract interface class GuestDataSource {
   Future<BaseResponse> moveGuests(MoveDeleteParams params);
 
   Future<BaseResponse> deleteGuests(MoveDeleteParams params);
+
+  Future<GenericResponse<Search>> guestSearch(SearchParam params);
 }
 
 class GuestDataSourceImpl implements GuestDataSource {
@@ -193,6 +195,21 @@ class GuestDataSourceImpl implements GuestDataSource {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.deleteGuests(params);
+      });
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<Search>> guestSearch(SearchParam params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.guestSearch(params);
       });
 
       return response;

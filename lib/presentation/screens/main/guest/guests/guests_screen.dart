@@ -70,6 +70,9 @@ class _GuestListScreenState extends State<GuestsScreen>
           cubit.onExportGuests(context, result);
         }
         break;
+      case MenuType.search:
+            GuestSearchRoute().push<bool>(context);
+        break;
       default:
         break;
     }

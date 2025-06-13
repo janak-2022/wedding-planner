@@ -1109,4 +1109,7 @@ class English implements Translation {
 
   @override
   String get downloading => 'Downloading';
+
+  @override
+  String get recentSearch => 'Recent search';
 }
