@@ -20,7 +20,7 @@ class _DownloaderAlertWidgetState extends State<DownloaderAlertWidget> {
   @override
   void initState() {
     super.initState();
-    downloader.start(widget.filePath, filename: widget.fileName);
+    //downloader.start(widget.filePath, filename: widget.fileName);
   }
 
   @override

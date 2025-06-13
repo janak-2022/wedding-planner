@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
@@ -14,13 +12,13 @@ class GuestsCubit extends Cubit<GuestsState> {
     this._getGuestsUC,
     this._moveGuestsUC,
     this._deleteGuestsUC,
-    this._exportGuestsUC,
+      this._exportUC,
   ) : super(const GuestsState.initial());
 
   final GetGuestsUC _getGuestsUC;
   final MoveGuestsUC _moveGuestsUC;
   final DeleteGuestsUC _deleteGuestsUC;
-  final ExportUC _exportGuestsUC;
+  final ExportUC _exportUC;
 
   final filter = ValueNotifier<GuestFilterData>(GuestFilterData());
   final selection = ValueNotifier(false);
@@ -373,27 +371,18 @@ class GuestsCubit extends Cubit<GuestsState> {
 
     final params = ExportParams(exportType: ExportType.guest, type: fileType);
 
-    (await _exportGuestsUC(params)).fold(
+    (await _exportUC(params)).fold(
       (error) {
         LoadingDialog(context).hide();
       },
       (response) {
         LoadingDialog(context).hide();
 
-        if (fileType == FileType.pdf) {
-          showDownloadAlert(
-            context,
-            filePath: response.data?.pdf ?? '',
-            fileName: 'Guest.pdf',
-          );
-        } else {
-          showDownloadAlert(
-            context,
-            filePath: response.data?.excel ?? '',
-            fileName: 'Guest.xlsx',
-          );
-        }
-      },
-    );
+        showDownloadAlert(
+          context,
+          filePath: response.filePath,
+          fileName: response.getFileName('Guest'),
+        );
+      });
   }
 }

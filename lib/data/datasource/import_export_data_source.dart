@@ -3,7 +3,7 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class ImportExportDataSource {
   const ImportExportDataSource();
 
-  Future<GenericResponse<Export>> export(ExportParams params);
+  Future<Export> export(ExportParams params);
 }
 
 class ImportExportDataSourceImpl implements ImportExportDataSource {
@@ -13,13 +13,20 @@ class ImportExportDataSourceImpl implements ImportExportDataSource {
   final RetrofitService _retrofitService;
 
   @override
-  Future<GenericResponse<Export>> export(ExportParams params) async {
+  Future<Export> export(ExportParams params) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.export(params.exportType?.name ?? '', params);
       });
 
-      return response;
+      if (response.data != null) {
+        return response.data!;
+      }
+
+      throw ApiException(
+        statusCode: response.status,
+        message: response.message,
+      );
     } on ApiException {
       rethrow;
     } on NetworkException {

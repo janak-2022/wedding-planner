@@ -5,7 +5,7 @@ import 'package:perfect_wedding_planner/index.dart';
 Future<FileType?> showExportFileAlert(BuildContext context) {
   return showCustomDialog<FileType>(
     context,
-    icon: AppIcons.icExportGuest,
+    icon: AppIcons.icExport,
     title: context.strings.exportData,
     message: context.strings.exportDataDescription,
     actions: _ExportFileAlert(),

@@ -7,7 +7,7 @@ class ImportExportRepositoryImpl implements ImportExportRepository {
   ImportExportRepositoryImpl(this._dataSource);
 
   @override
-  ResultFuture<GenericResponse<Export>> export(ExportParams params) async {
+  ResultFuture<Export> export(ExportParams params) async {
     try {
       final result = await _dataSource.export(params);
       return Right(result);

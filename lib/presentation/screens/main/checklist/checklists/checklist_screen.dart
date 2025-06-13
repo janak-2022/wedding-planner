@@ -56,6 +56,11 @@ class _ChecklistScreenState extends State<ChecklistScreen>
           },
         );
         break;
+      case MenuType.export:
+        final result = await showExportFileAlert(context);
+        if (result != null) {
+          cubit.onExportTasks(context, result);
+        }
       default:
         break;
     }

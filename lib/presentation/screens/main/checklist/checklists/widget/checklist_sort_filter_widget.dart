@@ -427,8 +427,6 @@ class _CategoryFilterWidget extends StatelessWidget {
         );
       },
     );
-
-    return Container();
   }
 }
 

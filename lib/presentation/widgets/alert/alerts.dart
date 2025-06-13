@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -73,7 +72,7 @@ Future<bool?> showInformationDialog(
   return _showAlert<bool>(
     context: context,
     child: AlertDialog(
-      icon: SvgPicture.asset(AppIcons.icInformation, width: 60, height: 60),
+      icon: DialogIconsWidget(icon: AppIcons.icInformation),
       iconPadding: EdgeInsets.symmetric(vertical: 16),
       title: Text(title, textAlign: TextAlign.center),
       content: Text(message, textAlign: TextAlign.center),
@@ -103,6 +102,7 @@ Future<bool?> showInformationDialog(
 
 Future<T?> showCustomDialog<T>(
   BuildContext context, {
+  Color? iconColor,
   required String icon,
   required String title,
   required String message,
@@ -124,7 +124,7 @@ Future<T?> showCustomDialog<T>(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SvgPicture.asset(icon, width: 56, height: 56),
+                DialogIconsWidget(icon: icon, color: iconColor),
                 IconButton(
                   icon: Icon(Icons.close, color: AppColors.cTextLight),
                   style: IconButton.styleFrom(
@@ -188,7 +188,8 @@ Future<bool?> showDeleteConfirmationDialog(
 }) {
   return showCustomDialog(
     context,
-    icon: AppIcons.icDeleteDialog,
+    icon: AppIcons.icDelete,
+    iconColor: AppColors.cRed,
     title: context.strings.delete,
     message: message,
     actions: Row(
@@ -343,5 +344,36 @@ Future<void> showDownloadAlert(
   return _showAlert(
     context: context,
     child: DownloaderAlertWidget(filePath: filePath, fileName: fileName),
+  );
+}
+
+Future<bool?> showConfirmationAlert(
+  BuildContext context, {
+  required String message,
+}) async {
+  return showCustomDialog<bool>(
+    context,
+    icon: AppIcons.icConfirmation,
+    title: context.strings.confirmation,
+    message: message,
+    actions: Row(
+      children: [
+        Expanded(
+          child: ButtonWidget.elevated(
+            text: context.strings.yes,
+            autoResize: false,
+            onPressed: () => context.pop(false),
+          ),
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          child: ButtonWidget.outline(
+            text: context.strings.no,
+            autoResize: false,
+            onPressed: () => context.pop(true),
+          ),
+        ),
+      ],
+    ),
   );
 }

@@ -119,7 +119,7 @@ class _StatusTextWidget extends StatelessWidget {
 }
 
 class _AddBudgetWidget extends StatelessWidget {
-  const _AddBudgetWidget({super.key});
+  const _AddBudgetWidget();
 
   @override
   Widget build(BuildContext context) {

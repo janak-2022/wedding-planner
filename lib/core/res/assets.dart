@@ -1,7 +1,6 @@
 class AppIcons {
   static const icAppLogo = 'assets/icons/ic_app_logo.png';
   static const icLock = 'assets/icons/ic_lock.svg';
-  static const icInfo = 'assets/icons/ic_info.svg';
   static const icMail = 'assets/icons/ic_mail.svg';
   static const icMailOpen = 'assets/icons/ic_mail_open.svg';
   static const icPersonMale = 'assets/icons/ic_person.svg';
@@ -18,7 +17,6 @@ class AppIcons {
   static const String icWeddingDate = 'assets/icons/ic_wedding_date.svg';
   static const String icBrideGroom = 'assets/icons/ic_bride_groom.svg';
   static const String icWeddingBudget = 'assets/icons/ic_wedding_budget.svg';
-  static const icInfoPink = 'assets/icons/ic_info_pink.svg';
   static const icTimer = 'assets/icons/ic_timer.svg';
   static const icCurrencyEuro = 'assets/icons/ic_currency_euro.svg';
   static const icCalendar = 'assets/icons/ic_calendar.svg';
@@ -46,7 +44,7 @@ class AppIcons {
   static const icAnalytics = 'assets/icons/ic_analytics.svg';
   static const icSelect = 'assets/icons/ic_select.svg';
   static const icSearch = 'assets/icons/ic_search.svg';
-  static const icExport = 'assets/icons/ic_export.svg';
+  static const icExportMenu = 'assets/icons/ic_export_menu.svg';
   static const icCapacity = 'assets/icons/ic_capacity.svg';
   static const icNoGuestData = 'assets/icons/ic_no_guest_found.svg';
   static const icNoEventData = 'assets/icons/ic_no_event_found.svg';
@@ -58,7 +56,6 @@ class AppIcons {
   static const icFlag = 'assets/icons/ic_flag.svg';
   static const icField = 'assets/icons/ic_field.svg';
   static const icDelete = 'assets/icons/ic_delete.svg';
-  static const icDeleteDialog = 'assets/icons/ic_delete_dialog.svg';
   static const icTaskTitle = 'assets/icons/ic_task_title.svg';
   static const icCategory = 'assets/icons/ic_category.svg';
   static const icAssignTask = 'assets/icons/ic_assign_task.svg';
@@ -78,7 +75,7 @@ class AppIcons {
   static const icConfirmation = 'assets/icons/ic_confirmation.svg';
   static const icStatusToDo = 'assets/icons/ic_status_todo.svg';
   static const icStatusInProgress = 'assets/icons/ic_status_inprogress.svg';
-  static const icExportGuest = 'assets/icons/ic_export_guest.svg';
+  static const icExport = 'assets/icons/ic_export.svg';
 }
 
 class AppImages {

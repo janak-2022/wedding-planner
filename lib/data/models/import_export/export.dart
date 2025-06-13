@@ -11,4 +11,10 @@ abstract class Export with _$Export {
       _Export;
 
   factory Export.fromJson(Map<String, dynamic> json) => _$ExportFromJson(json);
+
+  String get filePath => pdf.isNotEmpty ? pdf : excel;
+
+  String getFileName(String name) {
+    return pdf.isNotEmpty ? '$name.pdf' : '$name.xlsx';
+  }
 }

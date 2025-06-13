@@ -132,7 +132,7 @@ class _InvitationCodeWidget extends StatelessWidget {
         TextButton.icon(
           label: Text(context.strings.doYouHaveAnyInvitationCode),
           iconAlignment: IconAlignment.end,
-          icon: SvgPicture.asset(AppIcons.icInfo, width: 16, height: 16),
+          icon: InfoIconWidget(size: 16, onTap: (){}),
           style: TextButton.styleFrom(foregroundColor: AppColors.cTextDark),
           onPressed: () {
             showInvitationInformationDialog(

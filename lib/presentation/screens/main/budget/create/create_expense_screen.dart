@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CreateExpenseScreen extends StatelessWidget {
@@ -403,31 +402,10 @@ class _BudgetBottomBarWidget extends StatelessWidget {
     return BottomContainerWidget(
       child: ButtonWidget(
         text: context.strings.save,
-        onPressed: () {
-          showCustomDialog(
+        onPressed: () async {
+          final result = await showConfirmationAlert(
             context,
-            icon: AppIcons.icConfirmation,
-            title: context.strings.confirmation,
             message: context.strings.confirmationPaymentMessage,
-            actions: Row(
-              children: [
-                Expanded(
-                  child: ButtonWidget.elevated(
-                    text: context.strings.yes,
-                    autoResize: false,
-                    onPressed: () => context.pop(false),
-                  ),
-                ),
-                SizedBox(width: 10),
-                Expanded(
-                  child: ButtonWidget.outline(
-                    text: context.strings.no,
-                    autoResize: false,
-                    onPressed: () => context.pop(true),
-                  ),
-                ),
-              ],
-            ),
           );
         },
         autoResize: false,

@@ -63,7 +63,7 @@ class MenuBottomSheetWidget extends StatelessWidget {
           Divider(thickness: 1, indent: 80),
           _MenuItemWidget(
             menuTitle: context.strings.export,
-            menuIcon: AppIcons.icExport,
+            menuIcon: AppIcons.icExportMenu,
             onTap: () => context.pop(MenuType.export),
           ),
         ],

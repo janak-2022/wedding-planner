@@ -1,8 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:perfect_wedding_planner/index.dart';
 
 part 'checklist_analytics.freezed.dart';
-
 part 'checklist_analytics.g.dart';
 
 @freezed
