@@ -245,16 +245,16 @@ abstract class RetrofitService {
     @Field(pkAttachment) String param,
   );
 
+  @POST(epExport)
+  Future<HttpResponse<GenericResponse<Export>>> export(
+    @Path(pkExport) String param,
+    @Body() ExportParams params,
+  );
+
   @POST("{${fullPath}}")
   @MultiPart()
   Future<HttpResponse<dynamic>> fileUpload(
     @Path(fullPath) String path,
     @Body() FormData params,
-  );
-
-  @POST(epExport)
-  Future<HttpResponse<GenericResponse<Export>>> export(
-    @Path(pkExport) String param,
-    @Body() ExportParams params,
   );
 }

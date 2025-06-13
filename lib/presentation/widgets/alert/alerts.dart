@@ -334,3 +334,14 @@ Future<String?> showMoveTaskDialog(BuildContext context, int position) async {
   }
   return '';
 }
+
+Future<void> showDownloadAlert(
+  BuildContext context, {
+  required String filePath,
+  required String fileName,
+}) async {
+  return _showAlert(
+    context: context,
+    child: DownloaderAlertWidget(filePath: filePath, fileName: fileName),
+  );
+}

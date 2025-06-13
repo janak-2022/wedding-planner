@@ -384,42 +384,19 @@ class GuestsCubit extends Cubit<GuestsState> {
         LoadingDialog(context).hide();
 
         if (fileType == FileType.pdf) {
-          _downloadAndSaveFile(response.data?.pdf ?? "", "Guest.pdf");
+          showDownloadAlert(
+            context,
+            filePath: response.data?.pdf ?? '',
+            fileName: 'Guest.pdf',
+          );
         } else {
-          _downloadAndSaveFile(response.data?.excel ?? "", "Guest.xlsx");
+          showDownloadAlert(
+            context,
+            filePath: response.data?.excel ?? '',
+            fileName: 'Guest.xlsx',
+          );
         }
       },
     );
-  }
-
-  Future<void> _downloadAndSaveFile(String url, String fileName) async {
-    try {
-      // Ask for storage permission
-      var status = await Permission.storage.request();
-      if (!status.isGranted) {
-        print("Storage permission denied");
-        return;
-      }
-
-      // Send HTTP request
-      final response = await http.get(Uri.parse(url));
-
-      if (response.statusCode == 200) {
-        // Get path to save file
-        final directory =
-            await getApplicationDocumentsDirectory(); // Use getExternalStorageDirectory() for Android shared folder
-        final filePath = '${directory.path}/$fileName';
-
-        // Save file
-        final file = File(filePath);
-        await file.writeAsBytes(response.bodyBytes);
-
-        print('File saved at $filePath');
-      } else {
-        print('Download failed: ${response.statusCode}');
-      }
-    } catch (e) {
-      print('Error: $e');
-    }
   }
 }

@@ -7,3 +7,4 @@ export 'logger.dart';
 export 'mixins/index.dart';
 export 'typedefs.dart';
 export 'validations/index.dart';
+export 'downloader.dart';
