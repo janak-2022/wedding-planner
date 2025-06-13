@@ -32,7 +32,10 @@ class GuestGiftWidget extends StatelessWidget {
                 children: [
                   Text(context.strings.gifts),
                   Spacer(),
-                  Icon(snapshot ? Icons.expand_less : Icons.expand_more, size: 26),
+                  Icon(
+                    snapshot ? Icons.expand_less : Icons.expand_more,
+                    size: 26,
+                  ),
                 ],
               ),
             ),

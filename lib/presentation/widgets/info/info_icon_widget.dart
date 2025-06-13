@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 
 class InfoIconWidget extends StatelessWidget {
-  const InfoIconWidget({super.key, required this.size, this.color, required this.onTap});
+  const InfoIconWidget({
+    super.key,
+    required this.size,
+    this.color,
+    required this.onTap,
+  });
 
   final double size;
   final Color? color;

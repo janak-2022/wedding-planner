@@ -15,5 +15,6 @@ abstract class WeddingUsers with _$WeddingUsers {
     @Default('') String name,
   }) = _WeddingUsers;
 
-  factory WeddingUsers.fromJson(Map<String, dynamic> json) => _$WeddingUsersFromJson(json);
+  factory WeddingUsers.fromJson(Map<String, dynamic> json) =>
+      _$WeddingUsersFromJson(json);
 }

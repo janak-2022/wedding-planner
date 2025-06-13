@@ -16,7 +16,8 @@ abstract class ChecklistGroup with _$ChecklistGroup {
     @Default([]) List<Checklist> checklists,
   }) = _ChecklistGroup;
 
-  factory ChecklistGroup.fromJson(Map<String, dynamic> json) => _$ChecklistGroupFromJson(json);
+  factory ChecklistGroup.fromJson(Map<String, dynamic> json) =>
+      _$ChecklistGroupFromJson(json);
 
   bool get selected {
     if (checklists.isEmpty) return false;

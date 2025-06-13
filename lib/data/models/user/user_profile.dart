@@ -20,7 +20,8 @@ abstract class UserProfile with _$UserProfile {
     @Default([]) List<Wedding> weddings,
   }) = _UserProfile;
 
-  factory UserProfile.fromJson(Map<String, dynamic> json) => _$UserProfileFromJson(json);
+  factory UserProfile.fromJson(Map<String, dynamic> json) =>
+      _$UserProfileFromJson(json);
 
   Wedding? get wedding {
     if (weddings.isNotEmpty) {
@@ -34,8 +35,11 @@ abstract class UserProfile with _$UserProfile {
 abstract class Wedding with _$Wedding {
   const Wedding._();
 
-  const factory Wedding({@JsonKey(name: '_id') @Default('') String id, @Default('') String name}) =
-      _Wedding;
+  const factory Wedding({
+    @JsonKey(name: '_id') @Default('') String id,
+    @Default('') String name,
+  }) = _Wedding;
 
-  factory Wedding.fromJson(Map<String, dynamic> json) => _$WeddingFromJson(json);
+  factory Wedding.fromJson(Map<String, dynamic> json) =>
+      _$WeddingFromJson(json);
 }

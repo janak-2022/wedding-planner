@@ -81,7 +81,9 @@ class AppLocalizationsDelegate extends LocalizationsDelegate<Translation> {
 
   @override
   bool isSupported(Locale locale) {
-    return Language.values.map((e) => e.languageCode).contains(locale.languageCode);
+    return Language.values
+        .map((e) => e.languageCode)
+        .contains(locale.languageCode);
   }
 
   @override

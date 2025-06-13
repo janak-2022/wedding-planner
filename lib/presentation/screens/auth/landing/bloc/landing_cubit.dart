@@ -10,7 +10,11 @@ part 'landing_cubit.freezed.dart';
 part 'landing_state.dart';
 
 class PageData {
-  const PageData({required this.title, required this.message, required this.imagePath});
+  const PageData({
+    required this.title,
+    required this.message,
+    required this.imagePath,
+  });
 
   final String title;
   final String message;
@@ -18,7 +22,8 @@ class PageData {
 }
 
 class LandingCubit extends Cubit<LandingState> {
-  LandingCubit(this._setIntroductionUseCase) : super(const LandingState.initial());
+  LandingCubit(this._setIntroductionUseCase)
+    : super(const LandingState.initial());
 
   final SetIntroductionUC _setIntroductionUseCase;
 
@@ -76,7 +81,10 @@ class LandingCubit extends Cubit<LandingState> {
 
   void onNextPage(BuildContext context) {
     if (currentPage.value < pages.value.length - 1) {
-      pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeIn);
+      pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeIn,
+      );
     } else {
       onSkipIntro(context);
     }
@@ -84,12 +92,13 @@ class LandingCubit extends Cubit<LandingState> {
 
   Future<void> onSkipIntro(BuildContext context) async {
     emit(const LandingState.loading());
-    (await _setIntroductionUseCase()).fold((error) => emit(const LandingState.failed()), (
-      response,
-    ) {
-      emit(const LandingState.success());
-      context.read<AuthCubit>().onAuthInitialUpdated(response);
-    });
+    (await _setIntroductionUseCase()).fold(
+      (error) => emit(const LandingState.failed()),
+      (response) {
+        emit(const LandingState.success());
+        context.read<AuthCubit>().onAuthInitialUpdated(response);
+      },
+    );
   }
 
   @override

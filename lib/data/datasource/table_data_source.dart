@@ -59,7 +59,11 @@ class TableDataSourceImpl implements TableDataSource {
         return _retrofitService.updateTable(params.id ?? '', params);
       });
 
-      final data = DropDown(id: params.id ?? '', name: params.name, capacity: params.capacity ?? 0);
+      final data = DropDown(
+        id: params.id ?? '',
+        name: params.name,
+        capacity: params.capacity ?? 0,
+      );
 
       return response.copyWith(data: data);
     } on ApiException {

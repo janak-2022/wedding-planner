@@ -69,43 +69,130 @@ enum CategoryIcon {
   decor1('assets/icons/category/ic_decor_1.svg', IconsCategory.decor),
   decor2('assets/icons/category/ic_decor_2.svg', IconsCategory.decor),
   decor3('assets/icons/category/ic_decor_3.svg', IconsCategory.decor),
-  entertainment1('assets/icons/category/ic_entertainment_1.svg', IconsCategory.entertainment),
-  entertainment2('assets/icons/category/ic_entertainment_2.svg', IconsCategory.entertainment),
-  entertainment3('assets/icons/category/ic_entertainment_3.svg', IconsCategory.entertainment),
-  flower1('assets/icons/category/ic_flower_1.svg', IconsCategory.flowersFlorist),
-  flower2('assets/icons/category/ic_flower_2.svg', IconsCategory.flowersFlorist),
-  flower3('assets/icons/category/ic_flower_3.svg', IconsCategory.flowersFlorist),
-  invitation1('assets/icons/category/ic_invitation_1.svg', IconsCategory.invitations),
-  invitation2('assets/icons/category/ic_invitation_2.svg', IconsCategory.invitations),
-  invitation3('assets/icons/category/ic_invitation_3.svg', IconsCategory.invitations),
-  invitation4('assets/icons/category/ic_invitation_4.svg', IconsCategory.invitations),
-  invitation5('assets/icons/category/ic_invitation_5.svg', IconsCategory.invitations),
+  entertainment1(
+    'assets/icons/category/ic_entertainment_1.svg',
+    IconsCategory.entertainment,
+  ),
+  entertainment2(
+    'assets/icons/category/ic_entertainment_2.svg',
+    IconsCategory.entertainment,
+  ),
+  entertainment3(
+    'assets/icons/category/ic_entertainment_3.svg',
+    IconsCategory.entertainment,
+  ),
+  flower1(
+    'assets/icons/category/ic_flower_1.svg',
+    IconsCategory.flowersFlorist,
+  ),
+  flower2(
+    'assets/icons/category/ic_flower_2.svg',
+    IconsCategory.flowersFlorist,
+  ),
+  flower3(
+    'assets/icons/category/ic_flower_3.svg',
+    IconsCategory.flowersFlorist,
+  ),
+  invitation1(
+    'assets/icons/category/ic_invitation_1.svg',
+    IconsCategory.invitations,
+  ),
+  invitation2(
+    'assets/icons/category/ic_invitation_2.svg',
+    IconsCategory.invitations,
+  ),
+  invitation3(
+    'assets/icons/category/ic_invitation_3.svg',
+    IconsCategory.invitations,
+  ),
+  invitation4(
+    'assets/icons/category/ic_invitation_4.svg',
+    IconsCategory.invitations,
+  ),
+  invitation5(
+    'assets/icons/category/ic_invitation_5.svg',
+    IconsCategory.invitations,
+  ),
   jewelery1('assets/icons/category/ic_jewelery_1.svg', IconsCategory.jeweler),
   jewelery2('assets/icons/category/ic_jewelery_2.svg', IconsCategory.jeweler),
   jewelery3('assets/icons/category/ic_jewelery_3.svg', IconsCategory.jeweler),
   jewelery4('assets/icons/category/ic_jewelery_4.svg', IconsCategory.jeweler),
   jewelery5('assets/icons/category/ic_jewelery_5.svg', IconsCategory.jeweler),
-  makeup1('assets/icons/category/ic_makeup_1.svg', IconsCategory.makeupArtistBeauty),
-  makeup2('assets/icons/category/ic_makeup_2.svg', IconsCategory.makeupArtistBeauty),
-  makeup3('assets/icons/category/ic_makeup_3.svg', IconsCategory.makeupArtistBeauty),
+  makeup1(
+    'assets/icons/category/ic_makeup_1.svg',
+    IconsCategory.makeupArtistBeauty,
+  ),
+  makeup2(
+    'assets/icons/category/ic_makeup_2.svg',
+    IconsCategory.makeupArtistBeauty,
+  ),
+  makeup3(
+    'assets/icons/category/ic_makeup_3.svg',
+    IconsCategory.makeupArtistBeauty,
+  ),
   music1('assets/icons/category/ic_music_1.svg', IconsCategory.musicDj),
   music2('assets/icons/category/ic_music_2.svg', IconsCategory.musicDj),
   music3('assets/icons/category/ic_music_3.svg', IconsCategory.musicDj),
-  officiant1('assets/icons/category/ic_officiant_1.svg', IconsCategory.officiant),
-  officiant2('assets/icons/category/ic_officiant_2.svg', IconsCategory.officiant),
-  officiant3('assets/icons/category/ic_officiant_3.svg', IconsCategory.officiant),
-  photographer1('assets/icons/category/ic_photographer_1.svg', IconsCategory.photographer),
-  photographer2('assets/icons/category/ic_photographer_2.svg', IconsCategory.photographer),
-  photographer3('assets/icons/category/ic_photographer_3.svg', IconsCategory.photographer),
-  stationer1('assets/icons/category/ic_stationer_1.svg', IconsCategory.stationer),
-  stationer2('assets/icons/category/ic_stationer_2.svg', IconsCategory.stationer),
-  stationer3('assets/icons/category/ic_stationer_3.svg', IconsCategory.stationer),
-  transportation1('assets/icons/category/ic_transportation_1.svg', IconsCategory.transportation),
-  transportation2('assets/icons/category/ic_transportation_2.svg', IconsCategory.transportation),
-  transportation3('assets/icons/category/ic_transportation_3.svg', IconsCategory.transportation),
-  videographer1('assets/icons/category/ic_videographer_1.svg', IconsCategory.videographer),
-  videographer2('assets/icons/category/ic_videographer_2.svg', IconsCategory.videographer),
-  videographer3('assets/icons/category/ic_videographer_3.svg', IconsCategory.videographer);
+  officiant1(
+    'assets/icons/category/ic_officiant_1.svg',
+    IconsCategory.officiant,
+  ),
+  officiant2(
+    'assets/icons/category/ic_officiant_2.svg',
+    IconsCategory.officiant,
+  ),
+  officiant3(
+    'assets/icons/category/ic_officiant_3.svg',
+    IconsCategory.officiant,
+  ),
+  photographer1(
+    'assets/icons/category/ic_photographer_1.svg',
+    IconsCategory.photographer,
+  ),
+  photographer2(
+    'assets/icons/category/ic_photographer_2.svg',
+    IconsCategory.photographer,
+  ),
+  photographer3(
+    'assets/icons/category/ic_photographer_3.svg',
+    IconsCategory.photographer,
+  ),
+  stationer1(
+    'assets/icons/category/ic_stationer_1.svg',
+    IconsCategory.stationer,
+  ),
+  stationer2(
+    'assets/icons/category/ic_stationer_2.svg',
+    IconsCategory.stationer,
+  ),
+  stationer3(
+    'assets/icons/category/ic_stationer_3.svg',
+    IconsCategory.stationer,
+  ),
+  transportation1(
+    'assets/icons/category/ic_transportation_1.svg',
+    IconsCategory.transportation,
+  ),
+  transportation2(
+    'assets/icons/category/ic_transportation_2.svg',
+    IconsCategory.transportation,
+  ),
+  transportation3(
+    'assets/icons/category/ic_transportation_3.svg',
+    IconsCategory.transportation,
+  ),
+  videographer1(
+    'assets/icons/category/ic_videographer_1.svg',
+    IconsCategory.videographer,
+  ),
+  videographer2(
+    'assets/icons/category/ic_videographer_2.svg',
+    IconsCategory.videographer,
+  ),
+  videographer3(
+    'assets/icons/category/ic_videographer_3.svg',
+    IconsCategory.videographer,
+  );
 
   final String path;
   final IconsCategory category;

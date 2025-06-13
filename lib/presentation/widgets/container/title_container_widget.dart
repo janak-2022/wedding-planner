@@ -24,7 +24,9 @@ class TitleContainerWidget extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+                style: context.textStyles.textStyle16.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               SizedBox(width: 4),
               onInfoTap != null

@@ -32,7 +32,10 @@ class GuestExtraFieldsWidget extends StatelessWidget {
                         autoValidateMode: AutovalidateMode.onUserInteraction,
                         prefixIcon: SvgPicture.asset(AppIcons.icField),
                         suffixIcon: IconButton(
-                          icon: Icon(Icons.cancel, color: Theme.of(context).primaryColor),
+                          icon: Icon(
+                            Icons.cancel,
+                            color: Theme.of(context).primaryColor,
+                          ),
                           onPressed: () {
                             cubit.fieldControllers.removeAt(index);
                             cubit.fields.value = [...snapshot]..removeAt(index);
@@ -50,11 +53,12 @@ class GuestExtraFieldsWidget extends StatelessWidget {
           prefixIcon: Icon(Icons.add_circle_outline_rounded, size: 24),
           foregroundColor: Theme.of(context).primaryColorDark,
           onPressed: () async {
-            final result = await showFixedHeightBottomSheetDialog<DynamicFieldParams>(
-              context,
-              fixedHeight: 400,
-              child: _FieldCreateWidget(),
-            );
+            final result =
+                await showFixedHeightBottomSheetDialog<DynamicFieldParams>(
+                  context,
+                  fixedHeight: 400,
+                  child: _FieldCreateWidget(),
+                );
 
             if (result != null) {
               final cubit = context.read<CreateGuestCubit>();
@@ -102,7 +106,9 @@ class _FieldCreateWidgetState extends State<_FieldCreateWidget> {
           children: [
             Text(
               context.strings.addNewField,
-              style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+              style: context.textStyles.textStyle22.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
             SizedBox(height: 16),
             ItemSelectionListWidget(
@@ -124,8 +130,10 @@ class _FieldCreateWidgetState extends State<_FieldCreateWidget> {
                 textInputAction: TextInputAction.done,
                 autoValidateMode: AutovalidateMode.onUserInteraction,
                 prefixIcon: SvgPicture.asset(AppIcons.icField),
-                validator: (value) =>
-                    context.validator.validateEmptyField(value, context.strings.erFieldNameEmpty),
+                validator: (value) => context.validator.validateEmptyField(
+                  value,
+                  context.strings.erFieldNameEmpty,
+                ),
               ),
             ),
             Spacer(),

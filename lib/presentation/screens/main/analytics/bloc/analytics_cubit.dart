@@ -22,25 +22,38 @@ class AnalyticsCubit extends Cubit<AnalyticsState> {
     } else {
       emit(AnalyticsState.loading());
     }
-    (await _getGuestAnalyticsUC()).fold((error) => emit(AnalyticsState.failed()), (response) {
-      guestData.value = response.data;
-      emit(AnalyticsState.success());
-    });
+    (await _getGuestAnalyticsUC()).fold(
+      (error) => emit(AnalyticsState.failed()),
+      (response) {
+        guestData.value = response;
+        emit(AnalyticsState.success());
+      },
+    );
   }
 
-  Future<void> getChecklistAnalytics({bool refresh = false, String? year}) async {
+  Future<void> getChecklistAnalytics({
+    bool refresh = false,
+    String? year,
+  }) async {
     if (refresh) {
       emit(AnalyticsState.refresh());
     } else {
       emit(AnalyticsState.loading());
     }
 
-    final params = DateTime.now().year.toString();
+    final date = DateTime.now();
 
-    (await _getChecklistAnalyticsUC(year ?? params)).fold(
-      (error) => emit(AnalyticsState.failed()),
+    final params = AnalyticsParams(
+      month: date.month.toString(),
+      year: date.year.toString(),
+    );
+
+    (await _getChecklistAnalyticsUC(params)).fold(
+      (error) {
+        emit(AnalyticsState.failed());
+      },
       (response) {
-        checklistData.value = response.data;
+        checklistData.value = response;
         emit(AnalyticsState.success());
       },
     );

@@ -8,8 +8,11 @@ part 'create_category_state.dart';
 part 'create_category_cubit.freezed.dart';
 
 class CreateCategoryCubit extends Cubit<CreateCategoryState> {
-  CreateCategoryCubit(this._createCategoryUC, this._updateCategoryUC, this._deleteCategoryUC)
-    : super(const CreateCategoryState.initial());
+  CreateCategoryCubit(
+    this._createCategoryUC,
+    this._updateCategoryUC,
+    this._deleteCategoryUC,
+  ) : super(const CreateCategoryState.initial());
 
   final formKey = GlobalKey<FormState>();
 
@@ -40,14 +43,18 @@ class CreateCategoryCubit extends Cubit<CreateCategoryState> {
 
       emit(const CreateCategoryState.loading());
 
-      final param = Category(name: name.text.trim(), icon: icon.value?.name ?? '');
+      final param = Category(
+        name: name.text.trim(),
+        icon: icon.value?.name ?? '',
+      );
 
-      (await _createCategoryUC(param)).fold((error) => emit(CreateCategoryState.failed()), (
-        response,
-      ) {
-        emit(CreateCategoryState.success());
-        context.pop(response.data);
-      });
+      (await _createCategoryUC(param)).fold(
+        (error) => emit(CreateCategoryState.failed()),
+        (response) {
+          emit(CreateCategoryState.success());
+          context.pop(response.data);
+        },
+      );
     }
   }
 
@@ -66,12 +73,13 @@ class CreateCategoryCubit extends Cubit<CreateCategoryState> {
         icon: icon.value?.name ?? '',
       );
 
-      (await _updateCategoryUC(param)).fold((error) => emit(CreateCategoryState.failed()), (
-        response,
-      ) {
-        emit(CreateCategoryState.success());
-        context.pop(response.data);
-      });
+      (await _updateCategoryUC(param)).fold(
+        (error) => emit(CreateCategoryState.failed()),
+        (response) {
+          emit(CreateCategoryState.success());
+          context.pop(response.data);
+        },
+      );
     }
   }
 
@@ -83,10 +91,13 @@ class CreateCategoryCubit extends Cubit<CreateCategoryState> {
 
     if (result == true) {
       LoadingDialog(context).show();
-      (await _deleteCategoryUC(id)).fold((error) => LoadingDialog(context).hide(), (response) {
-        LoadingDialog(context).hide();
-        context.pop(item.value?.copyWith(isDeleted: true));
-      });
+      (await _deleteCategoryUC(id)).fold(
+        (error) => LoadingDialog(context).hide(),
+        (response) {
+          LoadingDialog(context).hide();
+          context.pop(item.value?.copyWith(isDeleted: true));
+        },
+      );
     }
   }
 

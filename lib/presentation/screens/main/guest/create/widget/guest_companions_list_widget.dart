@@ -35,7 +35,10 @@ class GuestCompanionsListWidget extends StatelessWidget {
                             item: snapshot[index],
                             onDelete: () {
                               if (snapshot[index].id?.isNotEmpty ?? false) {
-                                cubit.onDeleteGuest(context, snapshot[index].id);
+                                cubit.onDeleteGuest(
+                                  context,
+                                  snapshot[index].id,
+                                );
                               } else {
                                 final items = [...snapshot]..removeAt(index);
                                 cubit.companions.value = items;
@@ -80,7 +83,8 @@ class _CompanionDetailsWidget extends StatefulWidget {
   final VoidCallback onDelete;
 
   @override
-  State<_CompanionDetailsWidget> createState() => _CompanionDetailsWidgetState();
+  State<_CompanionDetailsWidget> createState() =>
+      _CompanionDetailsWidgetState();
 }
 
 class _CompanionDetailsWidgetState extends State<_CompanionDetailsWidget> {
@@ -205,7 +209,10 @@ class _CompanionDetailsWidgetState extends State<_CompanionDetailsWidget> {
                 child: Row(
                   children: [
                     Expanded(
-                      child: _CompanionHeaderWidget(index: widget.index, onDelete: widget.onDelete),
+                      child: _CompanionHeaderWidget(
+                        index: widget.index,
+                        onDelete: widget.onDelete,
+                      ),
                     ),
                     SizedBox(width: 10),
                     Transform.rotate(
@@ -266,7 +273,9 @@ class _CompanionHeaderWidget extends StatelessWidget {
       children: [
         Text(
           '${context.strings.guest} ${index + 2}',
-          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         TextButton.icon(
           label: Text(context.strings.delete),
@@ -278,7 +287,9 @@ class _CompanionHeaderWidget extends StatelessWidget {
           ),
           style: TextButton.styleFrom(
             foregroundColor: AppColors.cRed,
-            textStyle: context.textStyles.textStyle14.copyWith(fontWeight: FontWeight.w500),
+            textStyle: context.textStyles.textStyle14.copyWith(
+              fontWeight: FontWeight.w500,
+            ),
             iconColor: AppColors.cRed,
           ),
           onPressed: onDelete,

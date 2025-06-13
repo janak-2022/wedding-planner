@@ -21,11 +21,16 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   @override
   Widget build(BuildContext context) {
     return ScaffoldWidget(
-      appBar: AppBarWidget(title: context.strings.category, onBack: () => context.pop()),
+      appBar: AppBarWidget(
+        title: context.strings.category,
+        onBack: () => context.pop(),
+      ),
       bottomNavigationBar: const _CategoryButtonWidget(),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-        child: Column(children: [_CategoriesListWidget(), SizedBox(height: 10)]),
+        child: Column(
+          children: [_CategoriesListWidget(), SizedBox(height: 10)],
+        ),
       ),
     );
   }
@@ -83,7 +88,9 @@ class _CategoryItemWidget extends StatelessWidget {
                 ? Theme.of(context).primaryColor.withValues(alpha: 0.1)
                 : AppColors.cTabBackground,
             border: Border.all(
-              color: snapshot == item ? Theme.of(context).primaryColor : AppColors.cDivider,
+              color: snapshot == item
+                  ? Theme.of(context).primaryColor
+                  : AppColors.cDivider,
             ),
             borderRadius: BorderRadius.circular(10),
           ),
@@ -91,7 +98,10 @@ class _CategoryItemWidget extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                ),
                 child: icon != null
                     ? CategoryIconWidget(icon: icon, size: 24)
                     : SvgPicture.asset(AppIcons.icCategory),
@@ -100,7 +110,9 @@ class _CategoryItemWidget extends StatelessWidget {
               Expanded(
                 child: Text(
                   item.name,
-                  style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+                  style: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
               IconButton(
@@ -146,7 +158,9 @@ class _CategoryButtonWidget extends StatelessWidget {
                   builder: (context, snapshot, _) {
                     return ButtonWidget(
                       text: context.strings.save,
-                      state: snapshot != null ? ButtonState.enable : ButtonState.disable,
+                      state: snapshot != null
+                          ? ButtonState.enable
+                          : ButtonState.disable,
                       onPressed: () {
                         if (snapshot != null) {
                           context.pop(cubit.selected.value);

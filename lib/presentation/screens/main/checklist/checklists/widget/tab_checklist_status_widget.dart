@@ -38,7 +38,9 @@ class TabChecklistStatusWidget extends StatelessWidget {
                     CountHeaderWidget(
                       title: context.strings.totalTasks,
                       items: List.generate(counts.length, (index) {
-                        final status = TaskStatus.fromString(counts[index].groupName);
+                        final status = TaskStatus.fromString(
+                          counts[index].groupName,
+                        );
 
                         return CountData(
                           count: counts[index].count,
@@ -53,7 +55,9 @@ class TabChecklistStatusWidget extends StatelessWidget {
                         cubit.onCreateChecklistTap(context, id: value.id);
                       },
                       onSelect: (value, index) {
-                        final index = snapshot.indexWhere((e) => e.groupName == value.groupName);
+                        final index = snapshot.indexWhere(
+                          (e) => e.groupName == value.groupName,
+                        );
 
                         if (index >= 0) {
                           final data = [...snapshot]..[index] = value;
@@ -85,7 +89,11 @@ class TabChecklistStatusWidget extends StatelessWidget {
 }
 
 class _ChecklistContentWidget extends StatelessWidget {
-  const _ChecklistContentWidget({required this.items, required this.onTap, required this.onSelect});
+  const _ChecklistContentWidget({
+    required this.items,
+    required this.onTap,
+    required this.onSelect,
+  });
 
   final List<ChecklistGroup> items;
   final void Function(Checklist item) onTap;
@@ -165,7 +173,10 @@ class _ChecklistsWidget extends StatelessWidget {
               onTap.call(item, index);
             }
           },
-          child: _ChecklistTaskWidget(item: item, onSelect: (item) => onTap.call(item, index)),
+          child: _ChecklistTaskWidget(
+            item: item,
+            onSelect: (item) => onTap.call(item, index),
+          ),
         );
       },
     );
@@ -228,7 +239,11 @@ class _ChecklistTaskWidget extends StatelessWidget {
                       low: () => SizedBox.shrink(),
                       medium: () => SizedBox.shrink(),
                       high: () {
-                        return SvgPicture.asset(AppIcons.icFlag, height: 20, width: 20);
+                        return SvgPicture.asset(
+                          AppIcons.icFlag,
+                          height: 20,
+                          width: 20,
+                        );
                       },
                     ),
                   ],

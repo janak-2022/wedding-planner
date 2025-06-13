@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
 class BottomContainerWidget extends StatelessWidget {
-  const BottomContainerWidget({super.key, this.child, this.backgroundColor = Colors.transparent});
+  const BottomContainerWidget({
+    super.key,
+    this.child,
+    this.backgroundColor = Colors.transparent,
+  });
 
   final Widget? child;
   final Color backgroundColor;

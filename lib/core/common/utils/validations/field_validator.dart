@@ -37,7 +37,9 @@ class Validator {
       return _context.strings.erPasswordEmpty;
     }
 
-    final regex = RegExp(r'^(?=.*?[A-Z])(?=(.*[a-z])+)(?=(.*\d)+)(?=(.*\W)+)(?!.*\s).{8,}$');
+    final regex = RegExp(
+      r'^(?=.*?[A-Z])(?=(.*[a-z])+)(?=(.*\d)+)(?=(.*\W)+)(?!.*\s).{8,}$',
+    );
     if (!regex.hasMatch(password)) {
       return _context.strings.erPasswordInvalid;
     }

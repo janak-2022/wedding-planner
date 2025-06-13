@@ -6,5 +6,6 @@ class GetGuestUC extends UseCaseWithParams<GenericResponse<Guest>, String> {
   final GuestRepository _repository;
 
   @override
-  ResultFuture<GenericResponse<Guest>> call(String params) => _repository.getGuestDetails(params);
+  ResultFuture<GenericResponse<Guest>> call(String params) =>
+      _repository.getGuestDetails(params);
 }

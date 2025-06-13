@@ -1,6 +1,7 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class CreateMenuUC extends UseCaseWithParams<GenericResponse<DropDown>, DropDownParams> {
+class CreateMenuUC
+    extends UseCaseWithParams<GenericResponse<DropDown>, DropDownParams> {
   const CreateMenuUC(this._repository);
 
   final MenuRepository _repository;

@@ -8,8 +8,11 @@ part 'firebase_token.g.dart';
 abstract class FirebaseToken with _$FirebaseToken {
   const FirebaseToken._();
 
-  const factory FirebaseToken({@Default('') String token, @Default(false) bool synced}) =
-      _FirebaseToken;
+  const factory FirebaseToken({
+    @Default('') String token,
+    @Default(false) bool synced,
+  }) = _FirebaseToken;
 
-  factory FirebaseToken.fromJson(Map<String, Object?> json) => _$FirebaseTokenFromJson(json);
+  factory FirebaseToken.fromJson(Map<String, Object?> json) =>
+      _$FirebaseTokenFromJson(json);
 }

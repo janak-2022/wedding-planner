@@ -8,8 +8,11 @@ part 'checklist_cubit.freezed.dart';
 part 'checklist_state.dart';
 
 class ChecklistCubit extends Cubit<ChecklistState> {
-  ChecklistCubit(this._getChecklistsUC, this._moveChecklistsUC, this._deleteChecklistsUC)
-    : super(const ChecklistState.initial());
+  ChecklistCubit(
+    this._getChecklistsUC,
+    this._moveChecklistsUC,
+    this._deleteChecklistsUC,
+  ) : super(const ChecklistState.initial());
 
   final GetChecklistsUC _getChecklistsUC;
   final MoveChecklistsUC _moveChecklistsUC;
@@ -54,7 +57,12 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   }
 
   Future<void> getChecklists({bool refresh = false}) async {
-    final filters = [status.value, dates.value, categories.value, priorities.value];
+    final filters = [
+      status.value,
+      dates.value,
+      categories.value,
+      priorities.value,
+    ];
 
     if (filters[currentPage.value].isNotEmpty && !refresh) return;
 
@@ -76,21 +84,22 @@ class ChecklistCubit extends Cubit<ChecklistState> {
       tag: filter.value.getTags(),
     );
 
-    (await _getChecklistsUC(params)).fold((error) => emit(ChecklistState.failed(error.message)), (
-      response,
-    ) {
-      if (currentPage.value == 0) {
-        _onUpdateStatus(response);
-      } else if (currentPage.value == 1) {
-        dates.value = response;
-      } else if (currentPage.value == 2) {
-        categories.value = response;
-      } else if (currentPage.value == 3) {
-        _onUpdatePriorities(response);
-      }
+    (await _getChecklistsUC(params)).fold(
+      (error) => emit(ChecklistState.failed(error.message)),
+      (response) {
+        if (currentPage.value == 0) {
+          _onUpdateStatus(response);
+        } else if (currentPage.value == 1) {
+          dates.value = response;
+        } else if (currentPage.value == 2) {
+          categories.value = response;
+        } else if (currentPage.value == 3) {
+          _onUpdatePriorities(response);
+        }
 
-      emit(ChecklistState.success());
-    });
+        emit(ChecklistState.success());
+      },
+    );
   }
 
   void _onUpdateStatus(List<ChecklistGroup> items) {

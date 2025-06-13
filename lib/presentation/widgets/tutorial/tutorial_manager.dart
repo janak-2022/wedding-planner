@@ -25,7 +25,10 @@ class TutorialData {
         TargetContent(
           align: ContentAlign.bottom,
           builder: (ctx, controller) {
-            return TutorialContentWidget(title: title, description: description);
+            return TutorialContentWidget(
+              title: title,
+              description: description,
+            );
           },
         ),
       ],

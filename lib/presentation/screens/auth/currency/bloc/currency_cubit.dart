@@ -8,7 +8,8 @@ part 'currency_cubit.freezed.dart';
 part 'currency_state.dart';
 
 class CurrencyCubit extends Cubit<CurrencyState> {
-  CurrencyCubit(this._setLanguageCurrencyUC) : super(const CurrencyState.initial());
+  CurrencyCubit(this._setLanguageCurrencyUC)
+    : super(const CurrencyState.initial());
 
   final SetLanguageCurrencyUC _setLanguageCurrencyUC;
 
@@ -21,14 +22,18 @@ class CurrencyCubit extends Cubit<CurrencyState> {
     if (formKey.currentState?.validate() ?? false) {
       emit(const CurrencyState.loading());
 
-      final params = LanguageAndCurrency(language: language.value, currency: currency.value);
+      final params = LanguageAndCurrency(
+        language: language.value,
+        currency: currency.value,
+      );
 
-      (await _setLanguageCurrencyUC(params)).fold((error) => emit(const CurrencyState.failed()), (
-        response,
-      ) {
-        emit(const CurrencyState.success());
-        context.read<AuthCubit>().onAuthInitialUpdated(response);
-      });
+      (await _setLanguageCurrencyUC(params)).fold(
+        (error) => emit(const CurrencyState.failed()),
+        (response) {
+          emit(const CurrencyState.success());
+          context.read<AuthCubit>().onAuthInitialUpdated(response);
+        },
+      );
     }
   }
 }

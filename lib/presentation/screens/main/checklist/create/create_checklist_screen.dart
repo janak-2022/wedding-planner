@@ -27,14 +27,17 @@ class _CreateChecklistScreenState extends State<CreateChecklistScreen> {
       builder: (context, snapshot, child) {
         return ScaffoldWidget(
           appBar: AppBarWidget(
-            title: snapshot != null ? context.strings.editTask : context.strings.addTask,
+            title: snapshot != null
+                ? context.strings.editTask
+                : context.strings.addTask,
             onBack: () => context.pop(snapshot),
           ),
           body: child ?? SizedBox.shrink(),
         );
       },
       child: BlocBuilder<CreateChecklistCubit, CreateChecklistState>(
-        buildWhen: (_, state) => state.maybeWhen(submit: () => false, orElse: () => true),
+        buildWhen: (_, state) =>
+            state.maybeWhen(submit: () => false, orElse: () => true),
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
@@ -99,7 +102,10 @@ class _CheckListTaskTitleWidget extends StatelessWidget {
       prefixIcon: SvgPicture.asset(AppIcons.icTaskTitle),
       textInputAction: TextInputAction.next,
       validator: (value) {
-        return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
+        return context.validator.validateEmptyField(
+          value,
+          context.strings.erTitleEmpty,
+        );
       },
     );
   }
@@ -151,8 +157,10 @@ class _GuestTaskTabsWidget extends StatelessWidget {
             done: () => segments[2],
           ),
           segments: segments,
-          validator: (value) =>
-              context.validator.validateEmptyField(value, context.strings.erTaskStatusEmpty),
+          validator: (value) => context.validator.validateEmptyField(
+            value,
+            context.strings.erTaskStatusEmpty,
+          ),
           onTabSelected: (value, index) {
             task.value = TaskStatus.values[index];
           },
@@ -176,8 +184,10 @@ class _CheckListDueDateWidget extends StatelessWidget {
           hintText: context.strings.dueDate,
           selected: snapshot,
           enablePastDates: true,
-          validator: (value) =>
-              context.validator.validateEmptyField(value, context.strings.erTaskDueDateEmpty),
+          validator: (value) => context.validator.validateEmptyField(
+            value,
+            context.strings.erTaskDueDateEmpty,
+          ),
           onDateChange: (value) => cubit.dueDate.value = value,
         );
       },
@@ -273,7 +283,10 @@ class _ButtonContainerWidget extends StatelessWidget {
                         AppIcons.icDelete,
                         width: 18,
                         height: 18,
-                        colorFilter: ColorFilter.mode(AppColors.cRed, BlendMode.srcIn),
+                        colorFilter: ColorFilter.mode(
+                          AppColors.cRed,
+                          BlendMode.srcIn,
+                        ),
                       ),
                       style: TextButton.styleFrom(
                         foregroundColor: AppColors.cRed,

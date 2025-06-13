@@ -18,7 +18,10 @@ class ShortNameWidget extends StatelessWidget {
       ),
       child: Text(
         name.getShortName(),
-        style: context.textStyles.textStyle10.copyWith(fontWeight: FontWeight.w500, height: 1),
+        style: context.textStyles.textStyle10.copyWith(
+          fontWeight: FontWeight.w500,
+          height: 1,
+        ),
       ),
     );
   }

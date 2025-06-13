@@ -26,10 +26,15 @@ class CurrencyScreen extends StatelessWidget {
             children: [
               Text(
                 context.strings.currencyTitle,
-                style: context.textStyles.textStyle28.copyWith(fontWeight: FontWeight.w700),
+                style: context.textStyles.textStyle28.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               SizedBox(height: 10),
-              Text(context.strings.currencySubtitle, style: context.textStyles.textStyle14),
+              Text(
+                context.strings.currencySubtitle,
+                style: context.textStyles.textStyle14,
+              ),
               SizedBox(height: 30),
               _LanguageDropDownWidget(),
               SizedBox(height: 16),
@@ -54,7 +59,9 @@ class _LanguageDropDownWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.language,
-          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         SizedBox(height: 10),
         ValueListenableBuilder(
@@ -68,13 +75,18 @@ class _LanguageDropDownWidget extends StatelessWidget {
               itemBuilder: (item, index) {
                 return Row(
                   children: [
-                    Text(item.flag, style: context.textStyles.textStyle28.copyWith(height: 1)),
+                    Text(
+                      item.flag,
+                      style: context.textStyles.textStyle28.copyWith(height: 1),
+                    ),
                     const SizedBox(width: 10),
                     Text(
                       item.languageName,
                       style: context.textStyles.textStyle16.copyWith(
                         fontWeight: FontWeight.w500,
-                        color: snapshot == item ? AppColors.cTextDark : AppColors.cTextLight,
+                        color: snapshot == item
+                            ? AppColors.cTextDark
+                            : AppColors.cTextLight,
                       ),
                     ),
                   ],
@@ -118,7 +130,9 @@ class _CurrencyDropDownWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.currency,
-          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         SizedBox(height: 10),
         ValueListenableBuilder(
@@ -136,7 +150,9 @@ class _CurrencyDropDownWidget extends StatelessWidget {
                     item.display,
                     style: context.textStyles.textStyle16.copyWith(
                       fontWeight: FontWeight.w500,
-                      color: snapshot == item ? AppColors.cTextDark : AppColors.cTextLight,
+                      color: snapshot == item
+                          ? AppColors.cTextDark
+                          : AppColors.cTextLight,
                     ),
                   ),
                 );

@@ -12,8 +12,11 @@ abstract class Category with _$Category {
     @JsonKey(name: '_id', includeToJson: false) String? id,
     @Default('') String icon,
     @Default('') String name,
-    @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool isDeleted,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool isDeleted,
   }) = _Category;
 
-  factory Category.fromJson(Map<String, Object?> json) => _$CategoryFromJson(json);
+  factory Category.fromJson(Map<String, Object?> json) =>
+      _$CategoryFromJson(json);
 }

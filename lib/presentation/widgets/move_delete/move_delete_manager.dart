@@ -4,7 +4,8 @@ import 'package:perfect_wedding_planner/index.dart';
 class MoveDeleteAlertManager {
   MoveDeleteAlertManager._privateConstructor();
 
-  static final MoveDeleteAlertManager instance = MoveDeleteAlertManager._privateConstructor();
+  static final MoveDeleteAlertManager instance =
+      MoveDeleteAlertManager._privateConstructor();
 
   PersistentBottomSheetController? _controller;
 

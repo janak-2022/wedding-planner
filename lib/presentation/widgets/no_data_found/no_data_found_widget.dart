@@ -24,12 +24,16 @@ class NoDataFoundWidget extends StatelessWidget {
         const SizedBox(height: 10),
         Text(
           title,
-          style: context.textStyles.textStyle20.copyWith(fontWeight: FontWeight.w700),
+          style: context.textStyles.textStyle20.copyWith(
+            fontWeight: FontWeight.w700,
+          ),
           textAlign: TextAlign.center,
         ),
         Text(
           description,
-          style: context.textStyles.textStyle12.copyWith(color: AppColors.cTextLight),
+          style: context.textStyles.textStyle12.copyWith(
+            color: AppColors.cTextLight,
+          ),
           textAlign: TextAlign.center,
         ),
       ],

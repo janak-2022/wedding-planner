@@ -34,7 +34,9 @@ abstract class Guest with _$Guest {
     DateTime? createdAt,
     @Default(false) bool isCompanion,
     Guest? mainGuest,
-    @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool selected,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool selected,
   }) = _Guest;
 
   factory Guest.fromJson(Map<String, dynamic> json) => _$GuestFromJson(json);
@@ -44,7 +46,9 @@ abstract class Guest with _$Guest {
   Guest toggleSelection(bool selected) {
     return copyWith(
       selected: selected,
-      companions: companions.map((companion) => companion.copyWith(selected: selected)).toList(),
+      companions: companions
+          .map((companion) => companion.copyWith(selected: selected))
+          .toList(),
     );
   }
 }
@@ -53,7 +57,10 @@ abstract class Guest with _$Guest {
 abstract class Gift with _$Gift {
   const Gift._();
 
-  const factory Gift({@Default('') String description, @Default('') String value}) = _Gift;
+  const factory Gift({
+    @Default('') String description,
+    @Default('') String value,
+  }) = _Gift;
 
   factory Gift.fromJson(Map<String, dynamic> json) => _$GiftFromJson(json);
 }
@@ -68,5 +75,6 @@ abstract class DynamicField with _$DynamicField {
     @Default('') String value,
   }) = _DynamicField;
 
-  factory DynamicField.fromJson(Map<String, dynamic> json) => _$DynamicFieldFromJson(json);
+  factory DynamicField.fromJson(Map<String, dynamic> json) =>
+      _$DynamicFieldFromJson(json);
 }

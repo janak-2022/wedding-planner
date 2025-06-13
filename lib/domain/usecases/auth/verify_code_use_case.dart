@@ -6,5 +6,6 @@ class VerifyCodeUC extends UseCaseWithParams<BaseResponse, VerificationParams> {
   final AuthRepository _repository;
 
   @override
-  ResultFuture<BaseResponse> call(VerificationParams params) => _repository.verifyCode(params);
+  ResultFuture<BaseResponse> call(VerificationParams params) =>
+      _repository.verifyCode(params);
 }

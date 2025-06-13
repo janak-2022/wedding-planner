@@ -6,7 +6,8 @@ class ChecklistAnalyticsScreen extends StatefulWidget {
   const ChecklistAnalyticsScreen({super.key});
 
   @override
-  State<ChecklistAnalyticsScreen> createState() => _ChecklistAnalyticsScreenState();
+  State<ChecklistAnalyticsScreen> createState() =>
+      _ChecklistAnalyticsScreenState();
 }
 
 class _ChecklistAnalyticsScreenState extends State<ChecklistAnalyticsScreen> {

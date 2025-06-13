@@ -207,7 +207,11 @@ class _AccommodationListWidget extends StatelessWidget {
 }
 
 class _AccommodationInfoWidget extends StatelessWidget {
-  const _AccommodationInfoWidget({required this.item, required this.expanded, required this.onTap});
+  const _AccommodationInfoWidget({
+    required this.item,
+    required this.expanded,
+    required this.onTap,
+  });
 
   final GuestAccommodation item;
   final bool expanded;
@@ -257,7 +261,11 @@ class _AccommodationInfoWidget extends StatelessWidget {
           ),
           Transform.rotate(
             angle: expanded ? math.pi / 2 : -math.pi / 2,
-            child: Icon(Icons.arrow_back_ios_new_rounded, size: 16, color: AppColors.cInputIcon),
+            child: Icon(
+              Icons.arrow_back_ios_new_rounded,
+              size: 16,
+              color: AppColors.cInputIcon,
+            ),
           ),
         ],
       ),
@@ -336,7 +344,9 @@ class _AccommodationDetailWidget extends StatelessWidget {
                         SizedBox(height: 8),
                         Text(
                           item.relationship?.name ?? '',
-                          style: context.textStyles.textStyle12.copyWith(height: 1),
+                          style: context.textStyles.textStyle12.copyWith(
+                            height: 1,
+                          ),
                         ),
                       ]
                     : [],

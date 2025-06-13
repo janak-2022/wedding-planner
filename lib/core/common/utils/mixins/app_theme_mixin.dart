@@ -8,12 +8,18 @@ mixin ThemeMixin {
     foregroundColor: AppColors.cTextDark,
     iconTheme: IconThemeData(color: AppColors.cTextDark),
     actionsIconTheme: IconThemeData(color: AppColors.cTextDark),
-    titleTextStyle: context.textStyles.textStyle24.copyWith(fontWeight: FontWeight.w600),
+    titleTextStyle: context.textStyles.textStyle24.copyWith(
+      fontWeight: FontWeight.w600,
+    ),
   );
 
-  TextTheme get _textTheme => TextTheme(bodyMedium: TextStyle(color: AppColors.cTextDark));
+  TextTheme get _textTheme =>
+      TextTheme(bodyMedium: TextStyle(color: AppColors.cTextDark));
 
-  InputDecorationTheme _inputDecorationTheme(BuildContext context, {required Color primaryColor}) {
+  InputDecorationTheme _inputDecorationTheme(
+    BuildContext context, {
+    required Color primaryColor,
+  }) {
     return InputDecorationTheme(
       isCollapsed: true,
       filled: true,
@@ -35,7 +41,10 @@ mixin ThemeMixin {
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
-        borderSide: BorderSide(color: Theme.of(context).colorScheme.error, width: 1),
+        borderSide: BorderSide(
+          color: Theme.of(context).colorScheme.error,
+          width: 1,
+        ),
       ),
       disabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
@@ -104,7 +113,10 @@ mixin ThemeMixin {
       }),
       yearStyle: const TextStyle(fontSize: 14),
       dayStyle: const TextStyle(fontSize: 14),
-      weekdayStyle: const TextStyle(fontWeight: FontWeight.w600, color: Colors.grey),
+      weekdayStyle: const TextStyle(
+        fontWeight: FontWeight.w600,
+        color: Colors.grey,
+      ),
       cancelButtonStyle: TextButton.styleFrom(
         foregroundColor: primaryColor,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
@@ -131,14 +143,20 @@ mixin ThemeMixin {
       appBarTheme: _appBarTheme(context),
       textTheme: _textTheme,
       dividerColor: AppColors.cDivider,
-      dividerTheme: DividerThemeData(color: AppColors.cDivider, thickness: 1, space: 0),
+      dividerTheme: DividerThemeData(
+        color: AppColors.cDivider,
+        thickness: 1,
+        space: 0,
+      ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: primaryColor,
           minimumSize: Size.zero,
           padding: EdgeInsets.zero,
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          textStyle: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          textStyle: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       iconButtonTheme: IconButtonThemeData(
@@ -161,7 +179,9 @@ mixin ThemeMixin {
         style: ElevatedButton.styleFrom(
           backgroundColor: primaryColor,
           foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
           textStyle: context.textStyles.textStyle16.copyWith(
             fontWeight: FontWeight.w700,
             color: Colors.white,
@@ -175,7 +195,9 @@ mixin ThemeMixin {
         style: OutlinedButton.styleFrom(
           backgroundColor: Colors.white,
           foregroundColor: primaryColor,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
           side: BorderSide(color: primaryColor),
           textStyle: context.textStyles.textStyle16.copyWith(
             fontWeight: FontWeight.w700,
@@ -192,7 +214,10 @@ mixin ThemeMixin {
         shape: const CircleBorder(),
         iconSize: 32,
       ),
-      inputDecorationTheme: _inputDecorationTheme(context, primaryColor: primaryColor),
+      inputDecorationTheme: _inputDecorationTheme(
+        context,
+        primaryColor: primaryColor,
+      ),
       tabBarTheme: TabBarThemeData(
         indicator: BoxDecoration(color: primaryColor),
         indicatorColor: primaryColor,
@@ -204,8 +229,13 @@ mixin ThemeMixin {
         tabAlignment: TabAlignment.center,
       ),
       dropdownMenuTheme: DropdownMenuThemeData(
-        textStyle: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
-        inputDecorationTheme: _inputDecorationTheme(context, primaryColor: primaryColor),
+        textStyle: context.textStyles.textStyle16.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+        inputDecorationTheme: _inputDecorationTheme(
+          context,
+          primaryColor: primaryColor,
+        ),
         menuStyle: MenuStyle(
           backgroundColor: WidgetStateProperty.all(Colors.white),
           shape: WidgetStateProperty.all(

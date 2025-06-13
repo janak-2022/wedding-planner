@@ -1,6 +1,7 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class CreateAccommodationUC extends UseCaseWithParams<GenericResponse<DropDown>, DropDownParams> {
+class CreateAccommodationUC
+    extends UseCaseWithParams<GenericResponse<DropDown>, DropDownParams> {
   const CreateAccommodationUC(this._repository);
 
   final AccommodationRepository _repository;

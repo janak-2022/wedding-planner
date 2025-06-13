@@ -19,11 +19,17 @@ class TabBudgetCategoryWidget extends StatelessWidget {
           ],
         ),
         SizedBox(height: 16),
-        BudgetCategoryCollapsibleWidget(content: _BudgetCategoryRowWidget(count: 3)),
+        BudgetCategoryCollapsibleWidget(
+          content: _BudgetCategoryRowWidget(count: 3),
+        ),
         SizedBox(height: 10),
-        BudgetCategoryCollapsibleWidget(content: _BudgetCategoryRowWidget(count: 3)),
+        BudgetCategoryCollapsibleWidget(
+          content: _BudgetCategoryRowWidget(count: 3),
+        ),
         SizedBox(height: 10),
-        BudgetCategoryCollapsibleWidget(content: _BudgetCategoryRowWidget(count: 3)),
+        BudgetCategoryCollapsibleWidget(
+          content: _BudgetCategoryRowWidget(count: 3),
+        ),
       ],
     );
   }
@@ -93,7 +99,9 @@ class _BudgetCategoryWidget extends StatelessWidget {
               Spacer(),
               Text(
                 '500/1.500€',
-                style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w500),
+                style: context.textStyles.textStyle12.copyWith(
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ],
           ),

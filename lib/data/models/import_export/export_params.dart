@@ -9,9 +9,11 @@ abstract class ExportParams with _$ExportParams {
   const ExportParams._();
 
   const factory ExportParams({
-    @JsonKey(includeFromJson: false, includeToJson: false) ExportType? exportType,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    ExportType? exportType,
     FileType? type,
   }) = _ExportParams;
 
-  factory ExportParams.fromJson(Map<String, dynamic> json) => _$ExportParamsFromJson(json);
+  factory ExportParams.fromJson(Map<String, dynamic> json) =>
+      _$ExportParamsFromJson(json);
 }

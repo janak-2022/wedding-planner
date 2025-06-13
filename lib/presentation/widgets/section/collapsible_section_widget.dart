@@ -20,7 +20,8 @@ class CollapsibleSectionWidget extends StatefulWidget {
   final Widget selectionWidget;
 
   @override
-  State<CollapsibleSectionWidget> createState() => _CollapsibleSectionWidgetState();
+  State<CollapsibleSectionWidget> createState() =>
+      _CollapsibleSectionWidgetState();
 }
 
 class _CollapsibleSectionWidgetState extends State<CollapsibleSectionWidget> {
@@ -60,7 +61,9 @@ class _CollapsibleSectionWidgetState extends State<CollapsibleSectionWidget> {
                     Expanded(
                       child: Text(
                         '${widget.title} (${widget.count})',
-                        style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+                        style: context.textStyles.textStyle16.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                     Transform.rotate(

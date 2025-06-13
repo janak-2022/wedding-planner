@@ -20,5 +20,6 @@ abstract class WeddingParams with _$WeddingParams {
     @JsonKey(includeIfNull: false) int? budget,
   }) = _WeddingParams;
 
-  factory WeddingParams.fromJson(Map<String, dynamic> json) => _$WeddingParamsFromJson(json);
+  factory WeddingParams.fromJson(Map<String, dynamic> json) =>
+      _$WeddingParamsFromJson(json);
 }

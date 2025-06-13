@@ -107,7 +107,9 @@ class _GuestMaleWidget extends StatelessWidget {
           margin: EdgeInsets.zero,
           padding: EdgeInsets.symmetric(vertical: 14),
           decoration: BoxDecoration(
-            color: checked ? AppColors.bluePrimarySwatch.shade100 : Colors.white,
+            color: checked
+                ? AppColors.bluePrimarySwatch.shade100
+                : Colors.white,
             borderRadius: BorderRadius.horizontal(left: Radius.circular(10)),
           ),
           alignment: Alignment.center,
@@ -139,7 +141,9 @@ class _GuestFemaleWidget extends StatelessWidget {
           margin: EdgeInsets.zero,
           padding: EdgeInsets.symmetric(vertical: 14),
           decoration: BoxDecoration(
-            color: checked ? AppColors.bluePrimarySwatch.shade100 : Colors.white,
+            color: checked
+                ? AppColors.bluePrimarySwatch.shade100
+                : Colors.white,
           ),
           alignment: Alignment.center,
           child: _GenderTabWidget(
@@ -173,7 +177,9 @@ class _GuestOtherWidget extends StatelessWidget {
           margin: EdgeInsets.zero,
           padding: EdgeInsets.symmetric(vertical: 14),
           decoration: BoxDecoration(
-            color: checked ? AppColors.bluePrimarySwatch.shade100 : Colors.white,
+            color: checked
+                ? AppColors.bluePrimarySwatch.shade100
+                : Colors.white,
             borderRadius: BorderRadius.horizontal(right: Radius.circular(10)),
           ),
           alignment: Alignment.center,
@@ -189,7 +195,11 @@ class _GuestOtherWidget extends StatelessWidget {
 }
 
 class _GenderTabWidget extends StatelessWidget {
-  const _GenderTabWidget({required this.title, required this.icon, required this.checked});
+  const _GenderTabWidget({
+    required this.title,
+    required this.icon,
+    required this.checked,
+  });
 
   final String title;
   final String icon;
@@ -204,7 +214,9 @@ class _GenderTabWidget extends StatelessWidget {
         Text(
           title,
           style: context.textStyles.textStyle16.copyWith(
-            color: checked ? Theme.of(context).primaryColorDark : AppColors.cTextDark,
+            color: checked
+                ? Theme.of(context).primaryColorDark
+                : AppColors.cTextDark,
             fontWeight: FontWeight.w500,
           ),
         ),

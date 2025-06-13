@@ -12,8 +12,12 @@ abstract class Checklist with _$Checklist {
   const factory Checklist({
     @JsonKey(name: '_id') @Default('') String id,
     @Default('') String title,
-    @JsonKey(unknownEnumValue: TaskStatus.toDo) @Default(TaskStatus.toDo) TaskStatus status,
-    @JsonKey(unknownEnumValue: TaskPriority.low) @Default(TaskPriority.low) TaskPriority priority,
+    @JsonKey(unknownEnumValue: TaskStatus.toDo)
+    @Default(TaskStatus.toDo)
+    TaskStatus status,
+    @JsonKey(unknownEnumValue: TaskPriority.low)
+    @Default(TaskPriority.low)
+    TaskPriority priority,
     Category? category,
     WeddingData? wedding,
     WeddingUsers? assign,
@@ -23,8 +27,11 @@ abstract class Checklist with _$Checklist {
     @Default('') String note,
     @Default([]) List<String> attachments,
     @Default([]) List<DropDown> tag,
-    @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool selected,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool selected,
   }) = _Checklist;
 
-  factory Checklist.fromJson(Map<String, dynamic> json) => _$ChecklistFromJson(json);
+  factory Checklist.fromJson(Map<String, dynamic> json) =>
+      _$ChecklistFromJson(json);
 }

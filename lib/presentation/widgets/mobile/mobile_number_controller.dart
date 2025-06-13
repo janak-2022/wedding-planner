@@ -4,7 +4,8 @@ import 'package:perfect_wedding_planner/index.dart';
 class MobileController extends TextEditingController {
   CountryItem _country;
 
-  MobileController(CountryItem country, {String? initialNumber}) : _country = country {
+  MobileController(CountryItem country, {String? initialNumber})
+    : _country = country {
     text = initialNumber?.trim() ?? '';
   }
 

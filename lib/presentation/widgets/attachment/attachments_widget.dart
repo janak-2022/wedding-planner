@@ -66,7 +66,9 @@ class AttachmentWidget extends StatelessWidget {
 
     if ([ImageType.camera, ImageType.gallery].contains(result)) {
       final file = await ImagePicker().pickImage(
-        source: result == ImageType.gallery ? ImageSource.gallery : ImageSource.camera,
+        source: result == ImageType.gallery
+            ? ImageSource.gallery
+            : ImageSource.camera,
       );
 
       if (file != null) {
@@ -107,7 +109,10 @@ class _AttachmentItemWidget extends StatelessWidget {
           SizedBox(width: 14),
           Text(
             '${context.strings.attachment} ${index + 1}',
-            style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w500, height: 1),
+            style: context.textStyles.textStyle16.copyWith(
+              fontWeight: FontWeight.w500,
+              height: 1,
+            ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
@@ -154,7 +159,9 @@ class _AttachmentImageWidget extends StatelessWidget {
           return Center(child: LoadingWidget(size: ProgressSize.small));
         },
         errorWidget: (context, url, error) {
-          return const Center(child: Icon(Icons.error, size: 26, color: Colors.red));
+          return const Center(
+            child: Icon(Icons.error, size: 26, color: Colors.red),
+          );
         },
       );
     }
@@ -168,7 +175,9 @@ class _AttachmentImageWidget extends StatelessWidget {
         return SizedBox(
           width: 40,
           height: 40,
-          child: const Center(child: Icon(Icons.error, size: 26, color: Colors.red)),
+          child: const Center(
+            child: Icon(Icons.error, size: 26, color: Colors.red),
+          ),
         );
       },
     );

@@ -6,5 +6,6 @@ class CreateWeddingUC extends UseCaseWithParams<BaseResponse, WeddingParams> {
   final WeddingRepository _repository;
 
   @override
-  ResultFuture<BaseResponse> call(WeddingParams params) => _repository.createWedding(params);
+  ResultFuture<BaseResponse> call(WeddingParams params) =>
+      _repository.createWedding(params);
 }

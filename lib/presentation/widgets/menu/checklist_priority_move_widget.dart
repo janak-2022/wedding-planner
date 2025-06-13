@@ -7,10 +7,12 @@ class ChecklistPriorityMoveWidget extends StatefulWidget {
   const ChecklistPriorityMoveWidget({super.key});
 
   @override
-  State<ChecklistPriorityMoveWidget> createState() => _ChecklistPriorityMoveWidgetState();
+  State<ChecklistPriorityMoveWidget> createState() =>
+      _ChecklistPriorityMoveWidgetState();
 }
 
-class _ChecklistPriorityMoveWidgetState extends State<ChecklistPriorityMoveWidget> {
+class _ChecklistPriorityMoveWidgetState
+    extends State<ChecklistPriorityMoveWidget> {
   final status = ValueNotifier<TaskPriority?>(null);
 
   @override
@@ -29,7 +31,9 @@ class _ChecklistPriorityMoveWidgetState extends State<ChecklistPriorityMoveWidge
                   SizedBox(width: 20),
                   Text(
                     context.strings.moveTo,
-                    style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+                    style: context.textStyles.textStyle22.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   Spacer(),
                   IconButton(
@@ -52,7 +56,9 @@ class _ChecklistPriorityMoveWidgetState extends State<ChecklistPriorityMoveWidge
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: List.generate(TaskPriority.values.length, (index) {
+                    children: List.generate(TaskPriority.values.length, (
+                      index,
+                    ) {
                       return _StatusItemWidget(
                         item: TaskPriority.values[index],
                         checked: TaskPriority.values[index] == snapshot,
@@ -99,7 +105,11 @@ class _ChecklistPriorityMoveWidgetState extends State<ChecklistPriorityMoveWidge
 }
 
 class _StatusItemWidget extends StatelessWidget {
-  const _StatusItemWidget({required this.item, this.checked = false, required this.onTap});
+  const _StatusItemWidget({
+    required this.item,
+    this.checked = false,
+    required this.onTap,
+  });
 
   final TaskPriority item;
   final bool checked;
@@ -117,10 +127,16 @@ class _StatusItemWidget extends StatelessWidget {
           alignment: Alignment.centerLeft,
           iconSize: 22,
           shape: RoundedRectangleBorder(
-            side: BorderSide(color: checked ? Theme.of(context).primaryColor : AppColors.cDivider),
+            side: BorderSide(
+              color: checked
+                  ? Theme.of(context).primaryColor
+                  : AppColors.cDivider,
+            ),
             borderRadius: BorderRadius.circular(10),
           ),
-          textStyle: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          textStyle: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
           padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
         ),
         child: Row(
@@ -137,15 +153,20 @@ class _StatusItemWidget extends StatelessWidget {
             SizedBox(width: 8),
             Text(
               item.when(
-                low: () => '${context.strings.priority}: ${context.strings.low}',
-                medium: () => '${context.strings.priority}: ${context.strings.medium}',
-                high: () => '${context.strings.priority}: ${context.strings.high}',
+                low: () =>
+                    '${context.strings.priority}: ${context.strings.low}',
+                medium: () =>
+                    '${context.strings.priority}: ${context.strings.medium}',
+                high: () =>
+                    '${context.strings.priority}: ${context.strings.high}',
               ),
             ),
             Spacer(),
             Icon(
               Icons.radio_button_checked_rounded,
-              color: checked ? Theme.of(context).primaryColor : Colors.transparent,
+              color: checked
+                  ? Theme.of(context).primaryColor
+                  : Colors.transparent,
             ),
           ],
         ),

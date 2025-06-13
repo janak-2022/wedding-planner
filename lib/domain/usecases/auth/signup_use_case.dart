@@ -6,5 +6,6 @@ class SignupUC extends UseCaseWithParams<BaseResponse, RegisterParams> {
   final AuthRepository _repository;
 
   @override
-  ResultFuture<BaseResponse> call(RegisterParams params) => _repository.signup(params);
+  ResultFuture<BaseResponse> call(RegisterParams params) =>
+      _repository.signup(params);
 }

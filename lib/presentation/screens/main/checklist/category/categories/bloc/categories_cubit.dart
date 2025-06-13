@@ -33,7 +33,9 @@ class CategoriesCubit extends Cubit<CategoriesState> {
   }
 
   Future<void> onCreateCategory(BuildContext context, {Category? item}) async {
-    final result = await CreateCategoryRoute($extra: item).push<Category>(context);
+    final result = await CreateCategoryRoute(
+      $extra: item,
+    ).push<Category>(context);
 
     if (result != null) {
       final index = items.value.indexWhere((e) => e.id == result.id);

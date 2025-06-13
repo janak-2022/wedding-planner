@@ -19,7 +19,9 @@ class TagRepositoryImpl implements TagRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<DropDown>> createTag(DropDownParams params) async {
+  ResultFuture<GenericResponse<DropDown>> createTag(
+    DropDownParams params,
+  ) async {
     try {
       final result = await _dataSource.createTag(params);
       return Right(result);
@@ -31,7 +33,9 @@ class TagRepositoryImpl implements TagRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<DropDown>> updateTag(DropDownParams params) async {
+  ResultFuture<GenericResponse<DropDown>> updateTag(
+    DropDownParams params,
+  ) async {
     try {
       final result = await _dataSource.updateTag(params);
       return Right(result);

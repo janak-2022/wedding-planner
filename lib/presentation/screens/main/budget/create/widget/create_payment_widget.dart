@@ -23,8 +23,12 @@ class CreatePaymentWidget extends StatelessWidget {
                 children: [
                   SizedBox(height: 10),
                   Text(
-                    isEdit ? context.strings.editPayment : context.strings.addPayment,
-                    style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+                    isEdit
+                        ? context.strings.editPayment
+                        : context.strings.addPayment,
+                    style: context.textStyles.textStyle22.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   SizedBox(height: 10),
                   _BudgetTitleWidget(),
@@ -59,7 +63,10 @@ class _BudgetTitleWidget extends StatelessWidget {
       prefixIcon: SvgPicture.asset(AppIcons.icTaskTitle),
       textInputAction: TextInputAction.next,
       validator: (value) {
-        return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
+        return context.validator.validateEmptyField(
+          value,
+          context.strings.erTitleEmpty,
+        );
       },
     );
   }
@@ -76,7 +83,10 @@ class _BudgetAmountWidget extends StatelessWidget {
       prefixIcon: SvgPicture.asset(AppIcons.icCurrencyEuro),
       textInputAction: TextInputAction.next,
       validator: (value) {
-        return context.validator.validateEmptyField(value, context.strings.erPaymentAmountEmpty);
+        return context.validator.validateEmptyField(
+          value,
+          context.strings.erPaymentAmountEmpty,
+        );
       },
     );
   }
@@ -93,7 +103,10 @@ class _BudgetDueDateWidget extends StatelessWidget {
       prefixIcon: SvgPicture.asset(AppIcons.icCalendar),
       textInputAction: TextInputAction.next,
       validator: (value) {
-        return context.validator.validateEmptyField(value, context.strings.erDueDateEmpty);
+        return context.validator.validateEmptyField(
+          value,
+          context.strings.erDueDateEmpty,
+        );
       },
     );
   }
@@ -110,7 +123,10 @@ class _BudgetPaymentDateWidget extends StatelessWidget {
       prefixIcon: SvgPicture.asset(AppIcons.icCalendar),
       textInputAction: TextInputAction.next,
       validator: (value) {
-        return context.validator.validateEmptyField(value, context.strings.erPaymentDueDateEmpty);
+        return context.validator.validateEmptyField(
+          value,
+          context.strings.erPaymentDueDateEmpty,
+        );
       },
     );
   }
@@ -134,7 +150,11 @@ class _BudgetPaymentButtonWidget extends StatelessWidget {
         ),
         SizedBox(width: 10),
         Expanded(
-          child: ButtonWidget(text: context.strings.paid, onPressed: () {}, autoResize: false),
+          child: ButtonWidget(
+            text: context.strings.paid,
+            onPressed: () {},
+            autoResize: false,
+          ),
         ),
       ],
     );
@@ -151,7 +171,11 @@ class _budgetBottomButtonWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          ButtonWidget(text: context.strings.save, onPressed: () async {}, autoResize: false),
+          ButtonWidget(
+            text: context.strings.save,
+            onPressed: () async {},
+            autoResize: false,
+          ),
 
           SizedBox(height: 20),
           TextButton.icon(

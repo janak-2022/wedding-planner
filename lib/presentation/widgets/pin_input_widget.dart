@@ -4,7 +4,8 @@ import 'package:perfect_wedding_planner/index.dart';
 
 typedef OnCodeEnteredCompletion = void Function(String value);
 typedef OnCodeChanged = void Function(String value);
-typedef HandleControllers = void Function(List<TextEditingController?> controllers);
+typedef HandleControllers =
+    void Function(List<TextEditingController?> controllers);
 
 // ignore: must_be_immutable
 class PinInputWidget extends StatefulWidget {
@@ -142,7 +143,9 @@ class PinInputWidget extends StatefulWidget {
     this.inputFormatters,
     this.contentPadding,
   }) : assert(numberOfFields > 0),
-       assert(styles.isNotEmpty ? styles.length == numberOfFields : styles.isEmpty);
+       assert(
+         styles.isNotEmpty ? styles.length == numberOfFields : styles.isEmpty,
+       );
 
   @override
   _PinInputWidgetState createState() => _PinInputWidgetState();
@@ -159,7 +162,10 @@ class _PinInputWidgetState extends State<PinInputWidget> {
 
     _verificationCode = List<String?>.filled(widget.numberOfFields, null);
     _focusNodes = List<FocusNode?>.filled(widget.numberOfFields, null);
-    _textControllers = List<TextEditingController?>.filled(widget.numberOfFields, null);
+    _textControllers = List<TextEditingController?>.filled(
+      widget.numberOfFields,
+      null,
+    );
   }
 
   @override
@@ -179,7 +185,9 @@ class _PinInputWidgetState extends State<PinInputWidget> {
   @override
   void dispose() {
     super.dispose();
-    _textControllers.forEach((TextEditingController? controller) => controller?.dispose());
+    _textControllers.forEach(
+      (TextEditingController? controller) => controller?.dispose(),
+    );
   }
 
   @override
@@ -187,7 +195,11 @@ class _PinInputWidgetState extends State<PinInputWidget> {
     return _generateTextFields(context);
   }
 
-  Widget _buildTextField({required BuildContext context, required int index, TextStyle? style}) {
+  Widget _buildTextField({
+    required BuildContext context,
+    required int index,
+    TextStyle? style,
+  }) {
     return Container(
       width: widget.fieldWidth,
       height: widget.fieldHeight,
@@ -258,7 +270,11 @@ class _PinInputWidgetState extends State<PinInputWidget> {
       _addTextEditingControllerToEachTextField(index: i);
 
       if (widget.styles.isNotEmpty) {
-        return _buildTextField(context: context, index: i, style: widget.styles[i]);
+        return _buildTextField(
+          context: context,
+          index: i,
+          style: widget.styles[i],
+        );
       }
       if (widget.handleControllers != null) {
         widget.handleControllers!(_textControllers);
@@ -338,7 +354,10 @@ class _PinInputWidgetState extends State<PinInputWidget> {
 
   void _onDigitEntered(String digit, int index) {
     _onCodeChanged(verificationCode: digit);
-    _changeFocusToNextNodeWhenValueIsEntered(value: digit, indexOfTextField: index);
+    _changeFocusToNextNodeWhenValueIsEntered(
+      value: digit,
+      indexOfTextField: index,
+    );
     setState(() {
       _onSubmit(verificationCode: _verificationCode);
     });

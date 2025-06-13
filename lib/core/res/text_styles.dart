@@ -11,8 +11,11 @@ class TestStyles {
 
   static TestStyles? _instance;
 
-  TextStyle get textStyle =>
-      TextStyle(color: AppColors.cTextDark, fontWeight: FontWeight.w400, fontFamily: 'Nunito');
+  TextStyle get textStyle => TextStyle(
+    color: AppColors.cTextDark,
+    fontWeight: FontWeight.w400,
+    fontFamily: 'Nunito',
+  );
 
   TextStyle get textStyle8 => textStyle.copyWith(fontSize: 8);
 

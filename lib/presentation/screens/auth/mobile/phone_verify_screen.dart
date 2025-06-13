@@ -32,7 +32,9 @@ class PhoneVerifyScreen extends StatelessWidget {
               children: [
                 Text(
                   context.strings.verifyPhoneTitle,
-                  style: context.textStyles.textStyle28.copyWith(fontWeight: FontWeight.w600),
+                  style: context.textStyles.textStyle28.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 SizedBox(height: 10),
                 Text(
@@ -59,7 +61,9 @@ class PhoneVerifyScreen extends StatelessWidget {
                   decoration: InputDecoration(
                     counterText: "",
                   ).applyDefaults(Theme.of(context).inputDecorationTheme),
-                  textStyle: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w500),
+                  textStyle: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
                   handleControllers: (controllers) {
                     final code = controllers.map((c) => c?.text ?? '').join();
                     cubit.verificationCode.text = code;
@@ -94,7 +98,9 @@ class _ResendCodeWidget extends StatelessWidget {
               children: [
                 Text(
                   context.strings.didNotGetCode,
-                  style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w500),
+                  style: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
                 SizedBox(height: 5),
                 _ResendButtonWidget(
@@ -133,7 +139,9 @@ class _ResendButtonWidget extends StatelessWidget {
       () => TextButton(
         child: Text(context.strings.resendIt),
         style: Theme.of(context).textButtonTheme.style?.copyWith(
-          foregroundColor: WidgetStateProperty.all(Theme.of(context).primaryColor),
+          foregroundColor: WidgetStateProperty.all(
+            Theme.of(context).primaryColor,
+          ),
         ),
         onPressed: () => cubit.resendVerificationCode(context),
       ),

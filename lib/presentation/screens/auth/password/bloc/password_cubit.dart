@@ -24,13 +24,14 @@ class PasswordCubit extends Cubit<PasswordState> {
       final params = extras.copyWith(password: password.text.trim());
 
       emit(const PasswordState.loading());
-      (await _resetPasswordUC.call(params)).fold((error) => emit(PasswordState.failed()), (
-        response,
-      ) {
-        response.message.showToast();
-        emit(PasswordState.success());
-        LoginRoute().go(context);
-      });
+      (await _resetPasswordUC.call(params)).fold(
+        (error) => emit(PasswordState.failed()),
+        (response) {
+          response.message.showToast();
+          emit(PasswordState.success());
+          LoginRoute().go(context);
+        },
+      );
     }
   }
 }

@@ -1,6 +1,7 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class CreateTagUC extends UseCaseWithParams<GenericResponse<DropDown>, DropDownParams> {
+class CreateTagUC
+    extends UseCaseWithParams<GenericResponse<DropDown>, DropDownParams> {
   const CreateTagUC(this._repository);
 
   final TagRepository _repository;

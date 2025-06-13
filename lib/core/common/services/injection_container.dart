@@ -21,7 +21,9 @@ void _diCore() {
     ..registerLazySingleton(() => AuthInterceptor(sl()))
     ..registerLazySingleton(() => LoggingInterceptor())
     ..registerLazySingleton<Dio>(() => DioClient(sl(), sl()).getDioClient())
-    ..registerLazySingleton<RetrofitService>(() => RetrofitService(sl(), baseUrl: baseUrl))
+    ..registerLazySingleton<RetrofitService>(
+      () => RetrofitService(sl(), baseUrl: baseUrl),
+    )
     ..registerLazySingleton(SharedPreferencesAsync.new)
     ..registerLazySingleton<PreferenceManager>(() => PreferenceManager(sl()))
     ..registerLazySingleton<AppLocalization>(() => AppLocalization(sl()))
@@ -38,40 +40,86 @@ ThemeCubit registerThemeCubit(BuildContext context) {
 
 void _diDataSources() {
   sl
-    ..registerLazySingleton<AuthDataSource>(() => AuthDataSourceImpl(sl(), sl(), sl()))
-    ..registerLazySingleton<ProfileDataSource>(() => ProfileDataSourceImpl(sl(), sl(), sl()))
-    ..registerLazySingleton<PasswordDataSource>(() => PasswordDataSourceImpl(sl(), sl()))
-    ..registerLazySingleton<WeddingDataSource>(() => WeddingDataSourceImpl(sl(), sl(), sl()))
-    ..registerLazySingleton<AccommodationDataSource>(() => AccommodationDataSourceImpl(sl(), sl()))
-    ..registerLazySingleton<EventDataSource>(() => EventDataSourceImpl(sl(), sl()))
-    ..registerLazySingleton<MenuDataSource>(() => MenuDataSourceImpl(sl(), sl()))
-    ..registerLazySingleton<RelationshipDataSource>(() => RelationshipDataSourceImpl(sl(), sl()))
-    ..registerLazySingleton<TableDataSource>(() => TableDataSourceImpl(sl(), sl()))
+    ..registerLazySingleton<AuthDataSource>(
+      () => AuthDataSourceImpl(sl(), sl(), sl()),
+    )
+    ..registerLazySingleton<ProfileDataSource>(
+      () => ProfileDataSourceImpl(sl(), sl(), sl()),
+    )
+    ..registerLazySingleton<PasswordDataSource>(
+      () => PasswordDataSourceImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<WeddingDataSource>(
+      () => WeddingDataSourceImpl(sl(), sl(), sl()),
+    )
+    ..registerLazySingleton<AccommodationDataSource>(
+      () => AccommodationDataSourceImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<EventDataSource>(
+      () => EventDataSourceImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<MenuDataSource>(
+      () => MenuDataSourceImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<RelationshipDataSource>(
+      () => RelationshipDataSourceImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<TableDataSource>(
+      () => TableDataSourceImpl(sl(), sl()),
+    )
     ..registerLazySingleton<TagDataSource>(() => TagDataSourceImpl(sl(), sl()))
-    ..registerLazySingleton<GuestDataSource>(() => GuestDataSourceImpl(sl(), sl()))
-    ..registerLazySingleton<CategoryDataSource>(() => CategoryDataSourceImpl(sl(), sl()))
-    ..registerLazySingleton<ChecklistDataSource>(() => ChecklistDataSourceImpl(sl(), sl()))
-    ..registerLazySingleton<AttachmentDataSource>(() => AttachmentDataSourceImpl(sl(), sl()))
-    ..registerLazySingleton<ImportExportDataSource>(() => ImportExportDataSourceImpl(sl(), sl()));
+    ..registerLazySingleton<GuestDataSource>(
+      () => GuestDataSourceImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<CategoryDataSource>(
+      () => CategoryDataSourceImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<ChecklistDataSource>(
+      () => ChecklistDataSourceImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<AttachmentDataSource>(
+      () => AttachmentDataSourceImpl(sl(), sl()),
+    )
+    ..registerLazySingleton<ImportExportDataSource>(
+      () => ImportExportDataSourceImpl(sl(), sl()),
+    );
 }
 
 void _diRepositories() {
   sl
     ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl()))
-    ..registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(sl()))
-    ..registerLazySingleton<PasswordRepository>(() => PasswordRepositoryImpl(sl()))
-    ..registerLazySingleton<WeddingRepository>(() => WeddingRepositoryImpl(sl()))
-    ..registerLazySingleton<AccommodationRepository>(() => AccommodationRepositoryImpl(sl()))
+    ..registerLazySingleton<ProfileRepository>(
+      () => ProfileRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<PasswordRepository>(
+      () => PasswordRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<WeddingRepository>(
+      () => WeddingRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<AccommodationRepository>(
+      () => AccommodationRepositoryImpl(sl()),
+    )
     ..registerLazySingleton<EventRepository>(() => EventRepositoryImpl(sl()))
     ..registerLazySingleton<MenuRepository>(() => MenuRepositoryImpl(sl()))
-    ..registerLazySingleton<RelationshipRepository>(() => RelationshipRepositoryImpl(sl()))
+    ..registerLazySingleton<RelationshipRepository>(
+      () => RelationshipRepositoryImpl(sl()),
+    )
     ..registerLazySingleton<TableRepository>(() => TableRepositoryImpl(sl()))
     ..registerLazySingleton<TagRepository>(() => TagRepositoryImpl(sl()))
     ..registerLazySingleton<GuestRepository>(() => GuestRepositoryImpl(sl()))
-    ..registerLazySingleton<CategoryRepository>(() => CategoryRepositoryImpl(sl()))
-    ..registerLazySingleton<ChecklistRepository>(() => ChecklistRepositoryImpl(sl()))
-    ..registerLazySingleton<AttachmentRepository>(() => AttachmentRepositoryImpl(sl()))
-    ..registerLazySingleton<ImportExportRepository>(() => ImportExportRepositoryImpl(sl()));
+    ..registerLazySingleton<CategoryRepository>(
+      () => CategoryRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<ChecklistRepository>(
+      () => ChecklistRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<AttachmentRepository>(
+      () => AttachmentRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton<ImportExportRepository>(
+      () => ImportExportRepositoryImpl(sl()),
+    );
 }
 
 void _diUseCases() {

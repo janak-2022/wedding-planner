@@ -29,10 +29,13 @@ class AccommodationCubit extends Cubit<AccommodationState> {
 
   Future<void> _getAccommodations() async {
     emit(AccommodationState.loading());
-    (await _getAccommodationsUC()).fold((error) => emit(AccommodationState.failed()), (response) {
-      items.value = response;
-      emit(AccommodationState.success());
-    });
+    (await _getAccommodationsUC()).fold(
+      (error) => emit(AccommodationState.failed()),
+      (response) {
+        items.value = response;
+        emit(AccommodationState.success());
+      },
+    );
   }
 
   Future<void> onCreateAccommodation(
@@ -64,7 +67,11 @@ class AccommodationCubit extends Cubit<AccommodationState> {
   }) async {
     isLoading.value = true;
 
-    final params = DropDownParams(id: id, name: name, capacity: int.tryParse(capacity));
+    final params = DropDownParams(
+      id: id,
+      name: name,
+      capacity: int.tryParse(capacity),
+    );
 
     (await _updateAccommodationUC(params)).fold(
       (error) {

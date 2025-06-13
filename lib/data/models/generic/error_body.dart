@@ -14,5 +14,6 @@ abstract class ErrorBody with _$ErrorBody {
     @Default(true) bool isVerified,
   }) = _ErrorBody;
 
-  factory ErrorBody.fromJson(Map<String, Object?> json) => _$ErrorBodyFromJson(json);
+  factory ErrorBody.fromJson(Map<String, Object?> json) =>
+      _$ErrorBodyFromJson(json);
 }

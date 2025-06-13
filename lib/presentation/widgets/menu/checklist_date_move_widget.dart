@@ -6,7 +6,8 @@ class ChecklistDateMoveWidget extends StatefulWidget {
   const ChecklistDateMoveWidget({super.key});
 
   @override
-  State<ChecklistDateMoveWidget> createState() => _ChecklistDateMoveWidgetState();
+  State<ChecklistDateMoveWidget> createState() =>
+      _ChecklistDateMoveWidgetState();
 }
 
 class _ChecklistDateMoveWidgetState extends State<ChecklistDateMoveWidget> {
@@ -30,7 +31,9 @@ class _ChecklistDateMoveWidgetState extends State<ChecklistDateMoveWidget> {
                   SizedBox(width: 20),
                   Text(
                     context.strings.moveTo,
-                    style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+                    style: context.textStyles.textStyle22.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   Spacer(),
                   IconButton(

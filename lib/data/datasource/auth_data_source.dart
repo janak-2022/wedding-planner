@@ -17,11 +17,17 @@ abstract interface class AuthDataSource {
 
   Future<BaseResponse> verifyCode(VerificationParams params);
 
-  Future<GenericResponse<VerificationData>> validateCode(VerificationParams params);
+  Future<GenericResponse<VerificationData>> validateCode(
+    VerificationParams params,
+  );
 }
 
 class AuthDataSourceImpl implements AuthDataSource {
-  AuthDataSourceImpl(this._networkInfo, this._preference, this._retrofitService);
+  AuthDataSourceImpl(
+    this._networkInfo,
+    this._preference,
+    this._retrofitService,
+  );
 
   final NetworkInfo _networkInfo;
   final PreferenceManager _preference;
@@ -132,7 +138,9 @@ class AuthDataSourceImpl implements AuthDataSource {
   }
 
   @override
-  Future<GenericResponse<VerificationData>> validateCode(VerificationParams params) async {
+  Future<GenericResponse<VerificationData>> validateCode(
+    VerificationParams params,
+  ) async {
     try {
       final response = await request<GenericResponse<VerificationData>>(
         _networkInfo,

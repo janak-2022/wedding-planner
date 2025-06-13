@@ -19,7 +19,9 @@ class TableRepositoryImpl implements TableRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<DropDown>> createTable(DropDownParams params) async {
+  ResultFuture<GenericResponse<DropDown>> createTable(
+    DropDownParams params,
+  ) async {
     try {
       final result = await _dataSource.createTable(params);
       return Right(result);
@@ -31,7 +33,9 @@ class TableRepositoryImpl implements TableRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<DropDown>> updateTable(DropDownParams params) async {
+  ResultFuture<GenericResponse<DropDown>> updateTable(
+    DropDownParams params,
+  ) async {
     try {
       final result = await _dataSource.updateTable(params);
       return Right(result);

@@ -19,7 +19,9 @@ class AccommodationRepositoryImpl implements AccommodationRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<DropDown>> createAccommodation(DropDownParams params) async {
+  ResultFuture<GenericResponse<DropDown>> createAccommodation(
+    DropDownParams params,
+  ) async {
     try {
       final result = await _dataSource.createAccommodation(params);
       return Right(result);
@@ -31,7 +33,9 @@ class AccommodationRepositoryImpl implements AccommodationRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<DropDown>> updateAccommodation(DropDownParams params) async {
+  ResultFuture<GenericResponse<DropDown>> updateAccommodation(
+    DropDownParams params,
+  ) async {
     try {
       final result = await _dataSource.updateAccommodation(params);
       return Right(result);

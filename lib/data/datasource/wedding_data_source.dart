@@ -11,7 +11,11 @@ abstract interface class WeddingDataSource {
 }
 
 class WeddingDataSourceImpl implements WeddingDataSource {
-  WeddingDataSourceImpl(this._networkInfo, this._preference, this._retrofitService);
+  WeddingDataSourceImpl(
+    this._networkInfo,
+    this._preference,
+    this._retrofitService,
+  );
 
   final NetworkInfo _networkInfo;
   final PreferenceManager _preference;

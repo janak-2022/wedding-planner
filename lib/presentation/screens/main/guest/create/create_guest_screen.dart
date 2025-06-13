@@ -27,14 +27,17 @@ class _CreateGuestScreenState extends State<CreateGuestScreen> {
       builder: (context, snapshot, child) {
         return ScaffoldWidget(
           appBar: AppBarWidget(
-            title: snapshot != null ? context.strings.guestSummary : context.strings.addGuest,
+            title: snapshot != null
+                ? context.strings.guestSummary
+                : context.strings.addGuest,
             onBack: () => context.pop(snapshot),
           ),
           body: child ?? SizedBox.shrink(),
         );
       },
       child: BlocBuilder<CreateGuestCubit, CreateGuestState>(
-        buildWhen: (_, state) => state.maybeWhen(submit: () => false, orElse: () => true),
+        buildWhen: (_, state) =>
+            state.maybeWhen(submit: () => false, orElse: () => true),
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
@@ -127,7 +130,10 @@ class _ButtonContainerWidget extends StatelessWidget {
                         AppIcons.icDelete,
                         width: 18,
                         height: 18,
-                        colorFilter: ColorFilter.mode(AppColors.cRed, BlendMode.srcIn),
+                        colorFilter: ColorFilter.mode(
+                          AppColors.cRed,
+                          BlendMode.srcIn,
+                        ),
                       ),
                       style: TextButton.styleFrom(
                         foregroundColor: AppColors.cRed,

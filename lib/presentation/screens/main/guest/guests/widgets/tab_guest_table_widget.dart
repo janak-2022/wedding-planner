@@ -141,7 +141,11 @@ class _GuestTableContentWidget extends StatelessWidget {
 }
 
 class _TableListWidget extends StatelessWidget {
-  const _TableListWidget({required this.items, required this.onTap, required this.onGuestTap});
+  const _TableListWidget({
+    required this.items,
+    required this.onTap,
+    required this.onGuestTap,
+  });
 
   final List<GuestTable> items;
   final void Function(GuestTable item, int index) onTap;
@@ -202,7 +206,11 @@ class _TableListWidget extends StatelessWidget {
 }
 
 class _TableInfoWidget extends StatelessWidget {
-  const _TableInfoWidget({required this.item, required this.expanded, required this.onTap});
+  const _TableInfoWidget({
+    required this.item,
+    required this.expanded,
+    required this.onTap,
+  });
 
   final GuestTable item;
   final bool expanded;
@@ -252,7 +260,11 @@ class _TableInfoWidget extends StatelessWidget {
           ),
           Transform.rotate(
             angle: expanded ? math.pi / 2 : -math.pi / 2,
-            child: Icon(Icons.arrow_back_ios_new_rounded, size: 16, color: AppColors.cInputIcon),
+            child: Icon(
+              Icons.arrow_back_ios_new_rounded,
+              size: 16,
+              color: AppColors.cInputIcon,
+            ),
           ),
         ],
       ),
@@ -331,7 +343,9 @@ class _TableDetailWidget extends StatelessWidget {
                         SizedBox(height: 8),
                         Text(
                           item.relationship?.name ?? '',
-                          style: context.textStyles.textStyle12.copyWith(height: 1),
+                          style: context.textStyles.textStyle12.copyWith(
+                            height: 1,
+                          ),
                         ),
                       ]
                     : [],

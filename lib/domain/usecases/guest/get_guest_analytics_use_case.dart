@@ -1,10 +1,10 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class GetGuestAnalyticsUC extends UseCaseWithoutParams<GenericResponse<GuestAnalytics>> {
+class GetGuestAnalyticsUC extends UseCaseWithoutParams<GuestAnalytics> {
   const GetGuestAnalyticsUC(this._repository);
 
   final GuestRepository _repository;
 
   @override
-  ResultFuture<GenericResponse<GuestAnalytics>> call() => _repository.getAnalytics();
+  ResultFuture<GuestAnalytics> call() => _repository.getAnalytics();
 }

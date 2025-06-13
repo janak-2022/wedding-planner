@@ -5,7 +5,11 @@ abstract interface class RelationshipRepository {
 
   ResultFuture<List<DropDown>> getRelationships();
 
-  ResultFuture<GenericResponse<DropDown>> createRelationship(DropDownParams params);
+  ResultFuture<GenericResponse<DropDown>> createRelationship(
+    DropDownParams params,
+  );
 
-  ResultFuture<GenericResponse<DropDown>> updateRelationship(DropDownParams params);
+  ResultFuture<GenericResponse<DropDown>> updateRelationship(
+    DropDownParams params,
+  );
 }

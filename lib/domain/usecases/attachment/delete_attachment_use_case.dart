@@ -6,5 +6,6 @@ class DeleteAttachmentUC extends UseCaseWithParams<BaseResponse, String> {
   final AttachmentRepository _repository;
 
   @override
-  ResultFuture<BaseResponse> call(String params) => _repository.deleteAttachment(params);
+  ResultFuture<BaseResponse> call(String params) =>
+      _repository.deleteAttachment(params);
 }

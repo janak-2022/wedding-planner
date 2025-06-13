@@ -24,7 +24,11 @@ class AssignTaskWidget extends StatelessWidget {
               dropdownItems: items,
               onChanged: (value) => task.value = value,
               itemBuilder: (item, index) {
-                return Row(children: [Text(item.name, style: context.textStyles.textStyle16)]);
+                return Row(
+                  children: [
+                    Text(item.name, style: context.textStyles.textStyle16),
+                  ],
+                );
               },
               bottomWidget: TextButton(
                 style: TextButton.styleFrom(
@@ -36,7 +40,9 @@ class AssignTaskWidget extends StatelessWidget {
                   children: [
                     Text(
                       context.strings.personNotFound,
-                      style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+                      style: context.textStyles.textStyle16.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                     const SizedBox(width: 6),
                     Text(

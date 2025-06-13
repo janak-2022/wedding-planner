@@ -14,7 +14,7 @@ abstract interface class GuestDataSource {
 
   Future<GenericResponse<Guest>> getGuestDetails(String params);
 
-  Future<GenericResponse<GuestAnalytics>> getAnalytics();
+  Future<GuestAnalytics> getAnalytics();
 
   Future<BaseResponse> moveGuests(MoveDeleteParams params);
 
@@ -53,7 +53,10 @@ class GuestDataSourceImpl implements GuestDataSource {
 
       final details = await getGuestDetails(response.data?.id ?? '');
 
-      return GenericResponse.success(message: response.message, data: details.data);
+      return GenericResponse.success(
+        message: response.message,
+        data: details.data,
+      );
     } on ApiException {
       rethrow;
     } on NetworkException {
@@ -62,13 +65,18 @@ class GuestDataSourceImpl implements GuestDataSource {
   }
 
   @override
-  Future<GenericResponse<List<GuestGroup>>> getGuests(PaginationParams params) async {
+  Future<GenericResponse<List<GuestGroup>>> getGuests(
+    PaginationParams params,
+  ) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.getGuests(params);
       });
 
-      return GenericResponse.success(message: response.message, data: response.data?.docs);
+      return GenericResponse.success(
+        message: response.message,
+        data: response.data?.docs,
+      );
     } on ApiException {
       rethrow;
     } on NetworkException {
@@ -102,7 +110,10 @@ class GuestDataSourceImpl implements GuestDataSource {
 
       final details = await getGuestDetails(params.id ?? '');
 
-      return GenericResponse.success(message: response.message, data: details.data);
+      return GenericResponse.success(
+        message: response.message,
+        data: details.data,
+      );
     } on ApiException {
       rethrow;
     } on NetworkException {
@@ -141,17 +152,20 @@ class GuestDataSourceImpl implements GuestDataSource {
   }
 
   @override
-  Future<GenericResponse<GuestAnalytics>> getAnalytics() async {
+  Future<GuestAnalytics> getAnalytics() async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.getGuestAnalytics();
       });
 
       if (response.data != null) {
-        return response;
+        return response.data!;
       }
 
-      throw ApiException(statusCode: response.status, message: response.message);
+      throw ApiException(
+        statusCode: response.status,
+        message: response.message,
+      );
     } on ApiException {
       rethrow;
     } on NetworkException {

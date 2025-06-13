@@ -16,10 +16,12 @@ class BudgetCategoryCollapsibleWidget extends StatefulWidget {
   final Widget content;
 
   @override
-  State<BudgetCategoryCollapsibleWidget> createState() => _BudgetCategoryCollapsibleWidgetState();
+  State<BudgetCategoryCollapsibleWidget> createState() =>
+      _BudgetCategoryCollapsibleWidgetState();
 }
 
-class _BudgetCategoryCollapsibleWidgetState extends State<BudgetCategoryCollapsibleWidget> {
+class _BudgetCategoryCollapsibleWidgetState
+    extends State<BudgetCategoryCollapsibleWidget> {
   late ValueNotifier<bool> _isExpanded;
 
   @override
@@ -73,7 +75,8 @@ class _BudgetCategoryCollapsibleWidgetState extends State<BudgetCategoryCollapsi
                               Spacer(),
                               ColoredLabelWidget(
                                 text: "+3.000",
-                                background: AppColors.pinkPrimarySwatch.shade500,
+                                background:
+                                    AppColors.pinkPrimarySwatch.shade500,
                                 foreground: AppColors.pinkPrimaryDark,
                               ),
                               const SizedBox(width: 6),
@@ -99,9 +102,8 @@ class _BudgetCategoryCollapsibleWidgetState extends State<BudgetCategoryCollapsi
                             segments: List.generate(2, (index) {
                               return Segment(
                                 value: 1,
-                                color: Theme.of(
-                                  context,
-                                ).primaryColor.getColorShade(index + 1, totalShades: 2),
+                                color: Theme.of(context).primaryColor
+                                    .getColorShade(index + 1, totalShades: 2),
                               );
                             }),
                           ),
@@ -110,17 +112,19 @@ class _BudgetCategoryCollapsibleWidgetState extends State<BudgetCategoryCollapsi
                             children: [
                               ColoredLabelWidget(
                                 text: "Overspend",
-                                background: AppColors.pinkPrimarySwatch.shade500,
+                                background:
+                                    AppColors.pinkPrimarySwatch.shade500,
                                 foreground: Colors.white,
                               ),
                               const SizedBox(width: 5),
                               Expanded(
                                 child: Text(
                                   'Expenses 1,000€ paid / 4.000€ planned',
-                                  style: context.textStyles.textStyle14.copyWith(
-                                    color: AppColors.cTextLight,
-                                    height: 1,
-                                  ),
+                                  style: context.textStyles.textStyle14
+                                      .copyWith(
+                                        color: AppColors.cTextLight,
+                                        height: 1,
+                                      ),
                                 ),
                               ),
                             ],

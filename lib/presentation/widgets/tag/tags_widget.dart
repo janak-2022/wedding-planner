@@ -21,7 +21,9 @@ class TagsWidget extends StatelessWidget {
               children: [
                 Text(
                   context.strings.tags,
-                  style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+                  style: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 SizedBox(width: 4),
                 InfoIconWidget(size: 18, onTap: () {}),
@@ -63,7 +65,12 @@ class TagsWidget extends StatelessWidget {
 }
 
 class _TagChip extends StatelessWidget {
-  const _TagChip({required this.label, this.onRemove, this.borderColor, this.foregroundColor});
+  const _TagChip({
+    required this.label,
+    this.onRemove,
+    this.borderColor,
+    this.foregroundColor,
+  });
 
   final String label;
   final VoidCallback? onRemove;
@@ -75,7 +82,10 @@ class _TagChip extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(26),
-        border: Border.all(width: 1.2, color: borderColor ?? Theme.of(context).primaryColor),
+        border: Border.all(
+          width: 1.2,
+          color: borderColor ?? Theme.of(context).primaryColor,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -94,7 +104,8 @@ class _TagChip extends StatelessWidget {
             style: IconButton.styleFrom(
               iconSize: 20,
               backgroundColor: Colors.transparent,
-              foregroundColor: foregroundColor ?? Theme.of(context).primaryColor,
+              foregroundColor:
+                  foregroundColor ?? Theme.of(context).primaryColor,
               padding: EdgeInsets.symmetric(vertical: 4, horizontal: 6),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -108,7 +119,11 @@ class _TagChip extends StatelessWidget {
 }
 
 class _TagsDropDownWidget extends StatelessWidget {
-  const _TagsDropDownWidget({this.borderColor, this.foregroundColor, required this.onSelect});
+  const _TagsDropDownWidget({
+    this.borderColor,
+    this.foregroundColor,
+    required this.onSelect,
+  });
 
   final Color? borderColor;
   final Color? foregroundColor;
@@ -130,7 +145,11 @@ class _TagsDropDownWidget extends StatelessWidget {
                 Text(item.name, style: context.textStyles.textStyle16),
                 Spacer(),
                 InkWell(
-                  child: SvgPicture.asset(AppIcons.icEditDropdown, width: 18, height: 18),
+                  child: SvgPicture.asset(
+                    AppIcons.icEditDropdown,
+                    width: 18,
+                    height: 18,
+                  ),
                   onTap: () {
                     _showTagBottomSheetDialog(context, item: item);
                   },
@@ -142,13 +161,19 @@ class _TagsDropDownWidget extends StatelessWidget {
             text: context.strings.addNewTag,
             onPressed: () => _showTagBottomSheetDialog(context),
           ),
-          customButton: _AddTagButton(borderColor: borderColor, foregroundColor: foregroundColor),
+          customButton: _AddTagButton(
+            borderColor: borderColor,
+            foregroundColor: foregroundColor,
+          ),
         );
       },
     );
   }
 
-  Future<void> _showTagBottomSheetDialog(BuildContext context, {DropDown? item}) async {
+  Future<void> _showTagBottomSheetDialog(
+    BuildContext context, {
+    DropDown? item,
+  }) async {
     await showFixedHeightBottomSheetDialog<DropDown>(
       context,
       fixedHeight: 250,
@@ -239,8 +264,12 @@ class _TagCreateWidgetState extends State<_TagCreateWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  widget.item != null ? context.strings.editTag : context.strings.addNewTag,
-                  style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+                  widget.item != null
+                      ? context.strings.editTag
+                      : context.strings.addNewTag,
+                  style: context.textStyles.textStyle22.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 SizedBox(height: 16),
                 InputTextWidget(
@@ -249,8 +278,10 @@ class _TagCreateWidgetState extends State<_TagCreateWidget> {
                   enabled: !snapshot,
                   textInputAction: TextInputAction.done,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
-                  validator: (value) =>
-                      context.validator.validateEmptyField(value, context.strings.erTagNameEmpty),
+                  validator: (value) => context.validator.validateEmptyField(
+                    value,
+                    context.strings.erTagNameEmpty,
+                  ),
                 ),
                 Spacer(),
                 ButtonWidget(
@@ -262,7 +293,11 @@ class _TagCreateWidgetState extends State<_TagCreateWidget> {
                       if (widget.item == null) {
                         cubit.onCreateTag(context, name: name.text);
                       } else {
-                        cubit.onUpdateTag(context, id: widget.item?.id ?? '', name: name.text);
+                        cubit.onUpdateTag(
+                          context,
+                          id: widget.item?.id ?? '',
+                          name: name.text,
+                        );
                       }
                     }
                   },
@@ -310,7 +345,9 @@ class TagsBuilderWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(26),
                   border: Border.all(
                     width: 1.2,
-                    color: borderColor ?? Theme.of(context).primaryColor.getColorShade(4),
+                    color:
+                        borderColor ??
+                        Theme.of(context).primaryColor.getColorShade(4),
                   ),
                 ),
                 padding: EdgeInsets.symmetric(vertical: 2, horizontal: 10),

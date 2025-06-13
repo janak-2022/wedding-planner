@@ -18,5 +18,6 @@ abstract class RegisterParams with _$RegisterParams {
     @Default('') String language,
   }) = _RegisterParams;
 
-  factory RegisterParams.fromJson(Map<String, Object?> json) => _$RegisterParamsFromJson(json);
+  factory RegisterParams.fromJson(Map<String, Object?> json) =>
+      _$RegisterParamsFromJson(json);
 }

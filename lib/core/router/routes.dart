@@ -19,7 +19,10 @@ class Routes {
   late final router = GoRouter(
     initialLocation: '${RoutesNames.root}${RoutesNames.splash}',
     routes: $appRoutes,
-    refreshListenable: GoRouterRefreshStream([sl<AuthCubit>().stream, sl<ProfileCubit>().stream]),
+    refreshListenable: GoRouterRefreshStream([
+      sl<AuthCubit>().stream,
+      sl<ProfileCubit>().stream,
+    ]),
     redirect: (context, state) {
       state.logger.fine('ROUTE: ${state.matchedLocation}');
 

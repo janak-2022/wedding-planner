@@ -42,7 +42,10 @@ class GuestTablesWidget extends StatelessWidget {
                                 height: 18,
                               ),
                               onTap: () {
-                                _showTableBottomSheetDialog(context, item: item);
+                                _showTableBottomSheetDialog(
+                                  context,
+                                  item: item,
+                                );
                               },
                             ),
                           ]
@@ -72,7 +75,10 @@ class GuestTablesWidget extends StatelessWidget {
     );
   }
 
-  Future<void> _showTableBottomSheetDialog(BuildContext context, {DropDown? item}) async {
+  Future<void> _showTableBottomSheetDialog(
+    BuildContext context, {
+    DropDown? item,
+  }) async {
     await showFixedHeightBottomSheetDialog<DropDown>(
       context,
       fixedHeight: 320,
@@ -125,8 +131,12 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  widget.item != null ? context.strings.editTable : context.strings.addNewTable,
-                  style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+                  widget.item != null
+                      ? context.strings.editTable
+                      : context.strings.addNewTable,
+                  style: context.textStyles.textStyle22.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 SizedBox(height: 16),
                 InputTextWidget(
@@ -136,8 +146,10 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
                   enabled: !snapshot,
                   textInputAction: TextInputAction.next,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
-                  validator: (value) =>
-                      context.validator.validateEmptyField(value, context.strings.erTableNameEmpty),
+                  validator: (value) => context.validator.validateEmptyField(
+                    value,
+                    context.strings.erTableNameEmpty,
+                  ),
                 ),
                 SizedBox(height: 16),
                 InputTextWidget(
@@ -160,7 +172,11 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
                   onPressed: () {
                     if (formKey.currentState?.validate() ?? false) {
                       if (widget.item == null) {
-                        cubit.onCreateTable(context, name: name.text, capacity: capacity.text);
+                        cubit.onCreateTable(
+                          context,
+                          name: name.text,
+                          capacity: capacity.text,
+                        );
                       } else {
                         cubit.onUpdateTable(
                           context,

@@ -142,7 +142,11 @@ class PreferenceManager {
     final data = await getFCMToken();
 
     if (!data.synced || data.token != token.token) {
-      return _setPref(_prefFCMToken, jsonEncode(token.toJson()), _prefTypeString);
+      return _setPref(
+        _prefFCMToken,
+        jsonEncode(token.toJson()),
+        _prefTypeString,
+      );
     }
   }
 

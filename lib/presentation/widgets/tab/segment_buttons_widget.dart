@@ -39,7 +39,9 @@ class SegmentButtonsWidget extends StatelessWidget {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                  color: field.hasError ? Theme.of(context).colorScheme.error : AppColors.cDivider,
+                  color: field.hasError
+                      ? Theme.of(context).colorScheme.error
+                      : AppColors.cDivider,
                 ),
               ),
               child: Row(
@@ -94,7 +96,9 @@ class _SegmentButtonWidget extends StatelessWidget {
     return Container(
       margin: EdgeInsets.all(2),
       decoration: BoxDecoration(
-        color: checked ? Theme.of(context).primaryColor.withAlpha(50) : Colors.white,
+        color: checked
+            ? Theme.of(context).primaryColor.withAlpha(50)
+            : Colors.white,
         borderRadius: BorderRadius.circular(10),
       ),
       alignment: Alignment.center,
@@ -102,12 +106,17 @@ class _SegmentButtonWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           ...item.icon != null
-              ? [SvgPicture.asset(item.icon!, width: 20, height: 20), const SizedBox(width: 6)]
+              ? [
+                  SvgPicture.asset(item.icon!, width: 20, height: 20),
+                  const SizedBox(width: 6),
+                ]
               : [],
           Text(
             item.title,
             style: context.textStyles.textStyle14.copyWith(
-              color: checked ? Theme.of(context).primaryColorDark : AppColors.cTextDark,
+              color: checked
+                  ? Theme.of(context).primaryColorDark
+                  : AppColors.cTextDark,
               fontWeight: FontWeight.w500,
             ),
           ),

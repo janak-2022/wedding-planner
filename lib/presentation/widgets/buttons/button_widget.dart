@@ -67,18 +67,30 @@ class ButtonWidget extends StatelessWidget {
       child: type == ButtonType.elevated
           ? ElevatedButton(
               onPressed: onPressedButton,
-              child: _ButtonContentWidget(text: text, state: state, prefixIcon: prefixIcon),
+              child: _ButtonContentWidget(
+                text: text,
+                state: state,
+                prefixIcon: prefixIcon,
+              ),
             )
           : OutlinedButton(
               onPressed: onPressedButton,
-              child: _ButtonContentWidget(text: text, state: state, prefixIcon: prefixIcon),
+              child: _ButtonContentWidget(
+                text: text,
+                state: state,
+                prefixIcon: prefixIcon,
+              ),
             ),
     );
   }
 }
 
 class _ButtonContentWidget extends StatelessWidget {
-  const _ButtonContentWidget({required this.text, required this.state, this.prefixIcon});
+  const _ButtonContentWidget({
+    required this.text,
+    required this.state,
+    this.prefixIcon,
+  });
 
   final String text;
   final Widget? prefixIcon;
@@ -116,7 +128,10 @@ class _ButtonLoadingWidget extends StatelessWidget {
           const SizedBox(
             height: 20,
             width: 20,
-            child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white),
+            child: CircularProgressIndicator(
+              strokeWidth: 3,
+              color: Colors.white,
+            ),
           ),
           const SizedBox(width: 16),
         ],

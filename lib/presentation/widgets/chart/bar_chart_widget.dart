@@ -61,8 +61,12 @@ class BarChartWidget extends StatelessWidget {
                 },
               ),
             ),
-            topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-            rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+            topTitles: const AxisTitles(
+              sideTitles: SideTitles(showTitles: false),
+            ),
+            rightTitles: const AxisTitles(
+              sideTitles: SideTitles(showTitles: false),
+            ),
           ),
           borderData: FlBorderData(show: false),
           gridData: FlGridData(
@@ -75,7 +79,11 @@ class BarChartWidget extends StatelessWidget {
           ),
           extraLinesData: ExtraLinesData(
             horizontalLines: [
-              HorizontalLine(y: getMaxY(data), color: AppColors.cDivider, strokeWidth: 0.5),
+              HorizontalLine(
+                y: getMaxY(data),
+                color: AppColors.cDivider,
+                strokeWidth: 0.5,
+              ),
               HorizontalLine(y: 0, color: AppColors.cDivider, strokeWidth: 0.5),
             ],
           ),
@@ -106,7 +114,10 @@ class BarChartWidget extends StatelessWidget {
               getTooltipItem: (group, groupIndex, rod, rodIndex) {
                 return BarTooltipItem(
                   rod.toY.round().toString().padLeft(2, '0'),
-                  context.textStyles.textStyle10.copyWith(fontWeight: FontWeight.w500, height: 0.5),
+                  context.textStyles.textStyle10.copyWith(
+                    fontWeight: FontWeight.w500,
+                    height: 0.5,
+                  ),
                 );
               },
             ),

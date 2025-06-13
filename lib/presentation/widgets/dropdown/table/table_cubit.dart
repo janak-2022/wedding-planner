@@ -66,7 +66,11 @@ class TableCubit extends Cubit<TableState> {
   }) async {
     isLoading.value = true;
 
-    final params = DropDownParams(id: id, name: name, capacity: int.tryParse(capacity));
+    final params = DropDownParams(
+      id: id,
+      name: name,
+      capacity: int.tryParse(capacity),
+    );
 
     (await _updateTableUC(params)).fold(
       (error) {

@@ -19,7 +19,9 @@ class RelationshipRepositoryImpl implements RelationshipRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<DropDown>> createRelationship(DropDownParams params) async {
+  ResultFuture<GenericResponse<DropDown>> createRelationship(
+    DropDownParams params,
+  ) async {
     try {
       final result = await _dataSource.createRelationship(params);
       return Right(result);
@@ -31,7 +33,9 @@ class RelationshipRepositoryImpl implements RelationshipRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<DropDown>> updateRelationship(DropDownParams params) async {
+  ResultFuture<GenericResponse<DropDown>> updateRelationship(
+    DropDownParams params,
+  ) async {
     try {
       final result = await _dataSource.updateRelationship(params);
       return Right(result);

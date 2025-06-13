@@ -87,7 +87,10 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
   ChecklistParams _getCheckListParams() {
     final tagList = tags.value.map((e) => e.id).toList();
 
-    final attachments = this.attachments.value.where((e) => e.isLocalFile).map((e) => e).toList();
+    final attachments = this.attachments.value
+        .where((e) => e.isLocalFile)
+        .map((e) => e)
+        .toList();
 
     return ChecklistParams(
       title: taskTitle.text,
@@ -112,7 +115,10 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
         logger.fine(params.toJson());
 
         (await _updateChecklistUC(params)).fold(
-          (error) => {emit(CreateChecklistState.failed()), error.message.showSnackBar()},
+          (error) => {
+            emit(CreateChecklistState.failed()),
+            error.message.showSnackBar(),
+          },
           (response) {
             emit(CreateChecklistState.success());
             context.pop(response.data);
@@ -122,7 +128,10 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
         emit(const CreateChecklistState.submit());
 
         (await _createChecklistUC(_getCheckListParams())).fold(
-          (error) => {emit(CreateChecklistState.failed()), error.message.showSnackBar()},
+          (error) => {
+            emit(CreateChecklistState.failed()),
+            error.message.showSnackBar(),
+          },
           (response) {
             emit(CreateChecklistState.success());
             context.pop(response.data);
@@ -152,12 +161,15 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
   Future<void> onDeleteAttachment(BuildContext context, String value) async {
     LoadingDialog(context).show();
 
-    (await _deleteAttachmentUC(value)).fold((error) => LoadingDialog(context).hide(), (response) {
-      LoadingDialog(context).hide();
-      final item = attachments.value.firstWhereOrNull((e) => e == value);
-      if (item != null && item == value) {
-        attachments.value = [...attachments.value]..remove(item);
-      }
-    });
+    (await _deleteAttachmentUC(value)).fold(
+      (error) => LoadingDialog(context).hide(),
+      (response) {
+        LoadingDialog(context).hide();
+        final item = attachments.value.firstWhereOrNull((e) => e == value);
+        if (item != null && item == value) {
+          attachments.value = [...attachments.value]..remove(item);
+        }
+      },
+    );
   }
 }

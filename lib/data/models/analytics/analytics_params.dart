@@ -13,5 +13,6 @@ abstract class AnalyticsParams with _$AnalyticsParams {
     @JsonKey(includeIfNull: false) String? year,
   }) = _AnalyticsParams;
 
-  factory AnalyticsParams.fromJson(Map<String, dynamic> json) => _$AnalyticsParamsFromJson(json);
+  factory AnalyticsParams.fromJson(Map<String, dynamic> json) =>
+      _$AnalyticsParamsFromJson(json);
 }

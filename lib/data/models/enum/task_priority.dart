@@ -22,7 +22,11 @@ enum TaskPriority {
 
   String toJson() => _$TaskPriorityEnumMap[this]!;
 
-  T when<T>({required T Function() low, required T Function() medium, required T Function() high}) {
+  T when<T>({
+    required T Function() low,
+    required T Function() medium,
+    required T Function() high,
+  }) {
     switch (this) {
       case TaskPriority.low:
         return low();

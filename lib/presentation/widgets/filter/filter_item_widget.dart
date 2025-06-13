@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class FilterItemWidget extends StatelessWidget {
-  const FilterItemWidget({required this.text, this.space = 10, required this.onRemove});
+  const FilterItemWidget({
+    required this.text,
+    this.space = 10,
+    required this.onRemove,
+  });
 
   final String text;
   final double space;

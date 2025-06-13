@@ -13,7 +13,9 @@ class LocaleCubit extends Cubit<LocaleState> {
   final AppLocalization _appLocalization;
 
   Locale get locale {
-    return state is _Changed ? (state as _Changed).locale : Language.english.locale;
+    return state is _Changed
+        ? (state as _Changed).locale
+        : Language.english.locale;
   }
 
   Future<void> init() async {

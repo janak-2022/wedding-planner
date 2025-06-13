@@ -32,7 +32,8 @@ abstract class PaginationParams with _$PaginationParams {
     @JsonKey(includeIfNull: false) List<String>? tag,
   }) = _PaginationParams;
 
-  factory PaginationParams.fromJson(Map<String, Object?> json) => _$PaginationParamsFromJson(json);
+  factory PaginationParams.fromJson(Map<String, Object?> json) =>
+      _$PaginationParamsFromJson(json);
 }
 
 @freezed
@@ -41,7 +42,8 @@ abstract class AgeRange with _$AgeRange {
 
   const factory AgeRange({required int min, required int max}) = _AgeRange;
 
-  factory AgeRange.fromJson(Map<String, dynamic> json) => _$AgeRangeFromJson(json);
+  factory AgeRange.fromJson(Map<String, dynamic> json) =>
+      _$AgeRangeFromJson(json);
 }
 
 @Freezed(genericArgumentFactories: true)
@@ -56,8 +58,10 @@ abstract class PaginationData<T> with _$PaginationData<T> {
     @Default([]) List<T> docs,
   }) = _PaginationData;
 
-  factory PaginationData.fromJson(Map<String, dynamic> json, T Function(Object?) fromJsonT) =>
-      _$PaginationDataFromJson(json, fromJsonT);
+  factory PaginationData.fromJson(
+    Map<String, dynamic> json,
+    T Function(Object?) fromJsonT,
+  ) => _$PaginationDataFromJson(json, fromJsonT);
 
   bool isLastPage() {
     return page >= totalPages;

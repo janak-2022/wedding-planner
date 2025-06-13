@@ -6,5 +6,6 @@ class DeleteChecklistUC extends UseCaseWithParams<BaseResponse, String> {
   final ChecklistRepository _repository;
 
   @override
-  ResultFuture<BaseResponse> call(String params) => _repository.deleteChecklist(params);
+  ResultFuture<BaseResponse> call(String params) =>
+      _repository.deleteChecklist(params);
 }

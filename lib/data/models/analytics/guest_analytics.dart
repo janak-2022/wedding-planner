@@ -19,7 +19,8 @@ abstract class GuestAnalytics with _$GuestAnalytics {
     @Default(0) int totalInvited,
   }) = _GuestAnalytics;
 
-  factory GuestAnalytics.fromJson(Map<String, dynamic> json) => _$GuestAnalyticsFromJson(json);
+  factory GuestAnalytics.fromJson(Map<String, dynamic> json) =>
+      _$GuestAnalyticsFromJson(json);
 }
 
 @freezed

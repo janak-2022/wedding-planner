@@ -13,8 +13,12 @@ part 'guests_cubit.freezed.dart';
 part 'guests_state.dart';
 
 class GuestsCubit extends Cubit<GuestsState> {
-  GuestsCubit(this._getGuestsUC, this._moveGuestsUC, this._deleteGuestsUC, this._exportGuestsUC)
-    : super(const GuestsState.initial());
+  GuestsCubit(
+    this._getGuestsUC,
+    this._moveGuestsUC,
+    this._deleteGuestsUC,
+    this._exportGuestsUC,
+  ) : super(const GuestsState.initial());
 
   final GetGuestsUC _getGuestsUC;
   final MoveGuestsUC _moveGuestsUC;
@@ -160,23 +164,24 @@ class GuestsCubit extends Cubit<GuestsState> {
       tag: filter.value.getTags(),
     );
 
-    (await _getGuestsUC(params)).fold((error) => emit(GuestsState.failed(error.message)), (
-      response,
-    ) {
-      if (currentPage.value == 0) {
-        _onUpdateStatus(response.data ?? []);
-      } else if (currentPage.value == 1) {
-        _onUpdateTable(response.data ?? []);
-      } else if (currentPage.value == 2) {
-        _onUpdateMenu(response.data ?? []);
-      } else if (currentPage.value == 3) {
-        _onUpdateRelationship(response.data ?? []);
-      } else if (currentPage.value == 4) {
-        _onUpdateAccommodation(response.data ?? []);
-      }
+    (await _getGuestsUC(params)).fold(
+      (error) => emit(GuestsState.failed(error.message)),
+      (response) {
+        if (currentPage.value == 0) {
+          _onUpdateStatus(response.data ?? []);
+        } else if (currentPage.value == 1) {
+          _onUpdateTable(response.data ?? []);
+        } else if (currentPage.value == 2) {
+          _onUpdateMenu(response.data ?? []);
+        } else if (currentPage.value == 3) {
+          _onUpdateRelationship(response.data ?? []);
+        } else if (currentPage.value == 4) {
+          _onUpdateAccommodation(response.data ?? []);
+        }
 
-      emit(GuestsState.success());
-    });
+        emit(GuestsState.success());
+      },
+    );
   }
 
   void _onUpdateStatus(List<GuestGroup> items) {
@@ -308,7 +313,9 @@ class GuestsCubit extends Cubit<GuestsState> {
     } else if (currentPage.value == 3) {
       return relationship.value.expand((e) => e.getGuestSelectedIds()).toList();
     } else if (currentPage.value == 4) {
-      return accommodation.value.expand((e) => e.getAccommodationGuestIds()).toList();
+      return accommodation.value
+          .expand((e) => e.getAccommodationGuestIds())
+          .toList();
     }
     return [];
   }

@@ -14,7 +14,9 @@ abstract class VerificationParams with _$VerificationParams {
     @JsonKey(includeIfNull: false) String? otp,
     @JsonKey(includeIfNull: false) String? hash,
     @JsonKey(includeIfNull: false) String? password,
-    @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool forgotPassword,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool forgotPassword,
   }) = _VerificationParams;
 
   factory VerificationParams.fromJson(Map<String, Object?> json) =>
@@ -27,5 +29,6 @@ abstract class VerificationData with _$VerificationData {
 
   factory VerificationData({@Default('') String hash}) = _VerificationData;
 
-  factory VerificationData.fromJson(Map<String, Object?> json) => _$VerificationDataFromJson(json);
+  factory VerificationData.fromJson(Map<String, Object?> json) =>
+      _$VerificationDataFromJson(json);
 }

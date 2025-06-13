@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-Future<void> _showLoadingDialog(BuildContext c, Widget loading, {bool cancelable = true}) {
+Future<void> _showLoadingDialog(
+  BuildContext c,
+  Widget loading, {
+  bool cancelable = true,
+}) {
   return showDialog<void>(
     context: c,
     barrierDismissible: cancelable,
@@ -41,7 +45,9 @@ class LoadingDialog extends Dialog {
           child: Container(
             decoration: ShapeDecoration(
               color: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(10))),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.all(Radius.circular(10)),
+              ),
             ),
             child: const Column(
               mainAxisAlignment: MainAxisAlignment.center,

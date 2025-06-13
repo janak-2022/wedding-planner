@@ -1,6 +1,7 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class CreateTableUC extends UseCaseWithParams<GenericResponse<DropDown>, DropDownParams> {
+class CreateTableUC
+    extends UseCaseWithParams<GenericResponse<DropDown>, DropDownParams> {
   const CreateTableUC(this._repository);
 
   final TableRepository _repository;

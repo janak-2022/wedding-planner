@@ -19,7 +19,9 @@ class EventRepositoryImpl implements EventRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<DropDown>> createEvent(DropDownParams params) async {
+  ResultFuture<GenericResponse<DropDown>> createEvent(
+    DropDownParams params,
+  ) async {
     try {
       final result = await _dataSource.createEvent(params);
       return Right(result);
@@ -31,7 +33,9 @@ class EventRepositoryImpl implements EventRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<DropDown>> updateEvent(DropDownParams params) async {
+  ResultFuture<GenericResponse<DropDown>> updateEvent(
+    DropDownParams params,
+  ) async {
     try {
       final result = await _dataSource.updateEvent(params);
       return Right(result);

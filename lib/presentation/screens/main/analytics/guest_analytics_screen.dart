@@ -80,7 +80,9 @@ class _AnalyticsContentWidget extends StatelessWidget {
           TitleContainerWidget(
             title: context.strings.guestsRelationship,
             onInfoTap: () {},
-            content: _AnalyticsGuestsRelationshipWidget(data: data.distinctRelationship),
+            content: _AnalyticsGuestsRelationshipWidget(
+              data: data.distinctRelationship,
+            ),
           ),
           SizedBox(height: 10),
           TitleContainerWidget(
@@ -107,7 +109,10 @@ class _AnalyticsContentWidget extends StatelessWidget {
 }
 
 class _AnalyticsOverviewWidget extends StatelessWidget {
-  const _AnalyticsOverviewWidget({required this.totalInvited, required this.totalAttending});
+  const _AnalyticsOverviewWidget({
+    required this.totalInvited,
+    required this.totalAttending,
+  });
 
   final int totalInvited;
   final int totalAttending;
@@ -124,11 +129,15 @@ class _AnalyticsOverviewWidget extends StatelessWidget {
           children: [
             Text(
               context.strings.totalInvited,
-              style: context.textStyles.textStyle12.copyWith(color: AppColors.cTextLight),
+              style: context.textStyles.textStyle12.copyWith(
+                color: AppColors.cTextLight,
+              ),
             ),
             Text(
               '${totalInvited}',
-              style: context.textStyles.textStyle24.copyWith(fontWeight: FontWeight.w500),
+              style: context.textStyles.textStyle24.copyWith(
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ],
         ),
@@ -140,11 +149,15 @@ class _AnalyticsOverviewWidget extends StatelessWidget {
           children: [
             Text(
               context.strings.totalAttending,
-              style: context.textStyles.textStyle12.copyWith(color: AppColors.cTextLight),
+              style: context.textStyles.textStyle12.copyWith(
+                color: AppColors.cTextLight,
+              ),
             ),
             Text(
               '${totalAttending}',
-              style: context.textStyles.textStyle24.copyWith(fontWeight: FontWeight.w500),
+              style: context.textStyles.textStyle24.copyWith(
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ],
         ),
@@ -161,7 +174,10 @@ class _AnalyticsInviteStatusWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = data.reversed.map((e) {
-      return ChartData(value: e.count, label: e.status?.localizedValue(context));
+      return ChartData(
+        value: e.count,
+        label: e.status?.localizedValue(context),
+      );
     }).toList();
 
     return DoughnutChartWidget(data: items);
@@ -206,7 +222,10 @@ class _AnalyticsAgeGroupWidget extends StatelessWidget {
         baby: () => context.strings.baby,
       );
 
-      return ChartData(value: e.count, label: ageGroup ?? context.strings.notSelected);
+      return ChartData(
+        value: e.count,
+        label: ageGroup ?? context.strings.notSelected,
+      );
     }).toList();
 
     items.sort((a, b) {
@@ -260,7 +279,10 @@ class _AnalyticsGenderWidget extends StatelessWidget {
         trans: () => context.strings.trans,
       );
 
-      return ChartData(value: e.count, label: label ?? context.strings.notSelected);
+      return ChartData(
+        value: e.count,
+        label: label ?? context.strings.notSelected,
+      );
     }).toList();
 
     items.sort((a, b) {

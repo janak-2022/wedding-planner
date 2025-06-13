@@ -63,7 +63,9 @@ class _RemoteImageWidget extends StatelessWidget {
         return Center(child: LoadingWidget());
       },
       errorWidget: (context, url, error) {
-        return const Center(child: Icon(Icons.error, size: 48, color: Colors.red));
+        return const Center(
+          child: Icon(Icons.error, size: 48, color: Colors.red),
+        );
       },
     );
   }
@@ -82,7 +84,9 @@ class _LocalImageWidget extends StatelessWidget {
       height: double.infinity,
       width: double.infinity,
       errorBuilder: (context, error, stackTrace) {
-        return const Center(child: Icon(Icons.error, size: 48, color: Colors.red));
+        return const Center(
+          child: Icon(Icons.error, size: 48, color: Colors.red),
+        );
       },
     );
   }

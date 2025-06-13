@@ -73,8 +73,10 @@ class _GuestNameWidget extends StatelessWidget {
             hintText: context.strings.firstName,
             textInputAction: TextInputAction.next,
             autoValidateMode: AutovalidateMode.onUserInteraction,
-            validator: (value) =>
-                context.validator.validateEmptyField(value, context.strings.erFirsNameEmpty),
+            validator: (value) => context.validator.validateEmptyField(
+              value,
+              context.strings.erFirsNameEmpty,
+            ),
           ),
         ),
         SizedBox(width: 10),
@@ -84,8 +86,10 @@ class _GuestNameWidget extends StatelessWidget {
             hintText: context.strings.lastName,
             textInputAction: TextInputAction.next,
             autoValidateMode: AutovalidateMode.onUserInteraction,
-            validator: (value) =>
-                context.validator.validateEmptyField(value, context.strings.erLastNameEmpty),
+            validator: (value) => context.validator.validateEmptyField(
+              value,
+              context.strings.erLastNameEmpty,
+            ),
           ),
         ),
       ],
@@ -119,8 +123,10 @@ class _GuestInvitationTabsWidget extends StatelessWidget {
             orElse: () => null,
           ),
           segments: segments,
-          validator: (value) =>
-              context.validator.validateEmptyField(value, context.strings.erInvitationStatusEmpty),
+          validator: (value) => context.validator.validateEmptyField(
+            value,
+            context.strings.erInvitationStatusEmpty,
+          ),
           onTabSelected: (value, index) {
             status.value = Status.values[index];
           },
@@ -163,7 +169,8 @@ class _GuestDetailsWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   TextButton(
-                    onPressed: () => expandable ? details.value = !snapshot : null,
+                    onPressed: () =>
+                        expandable ? details.value = !snapshot : null,
                     style: TextButton.styleFrom(
                       foregroundColor: Theme.of(context).primaryColorDark,
                       textStyle: context.textStyles.textStyle16.copyWith(
@@ -176,9 +183,16 @@ class _GuestDetailsWidget extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(snapshot ? context.strings.less : context.strings.more),
+                        Text(
+                          snapshot
+                              ? context.strings.less
+                              : context.strings.more,
+                        ),
                         Spacer(),
-                        Icon(snapshot ? Icons.expand_less : Icons.expand_more, size: 26),
+                        Icon(
+                          snapshot ? Icons.expand_less : Icons.expand_more,
+                          size: 26,
+                        ),
                       ],
                     ),
                   ),

@@ -81,7 +81,9 @@ class _GuestRelationshipContentWidget extends StatelessWidget {
         final item = items[index];
 
         return CollapsibleSectionWidget(
-          title: item.groupName.isNotEmpty ? item.groupName : context.strings.others,
+          title: item.groupName.isNotEmpty
+              ? item.groupName
+              : context.strings.others,
           count: item.count,
           selectionWidget: cubit.selection.value
               ? Padding(
@@ -139,7 +141,10 @@ class _RelationshipListWidget extends StatelessWidget {
           return InkWell(
             splashColor: Colors.transparent,
             onTap: () => onTap.call(items[index], index),
-            child: _GuestInfoWidget(item: items[index], onTap: (item) => onTap.call(item, index)),
+            child: _GuestInfoWidget(
+              item: items[index],
+              onTap: (item) => onTap.call(item, index),
+            ),
           );
         },
       ),
@@ -188,7 +193,9 @@ class _GuestInfoWidget extends StatelessWidget {
                         SizedBox(height: 8),
                         Text(
                           item.relationship?.name ?? '',
-                          style: context.textStyles.textStyle12.copyWith(height: 1),
+                          style: context.textStyles.textStyle12.copyWith(
+                            height: 1,
+                          ),
                         ),
                       ]
                     : [],

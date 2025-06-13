@@ -11,11 +11,17 @@ Future<ImageType?> showImagePick(BuildContext context) {
       actions: [
         CupertinoActionSheetAction(
           onPressed: () => context.pop(ImageType.gallery),
-          child: Text(context.strings.photoLibrary, style: context.textStyles.textStyle18),
+          child: Text(
+            context.strings.photoLibrary,
+            style: context.textStyles.textStyle18,
+          ),
         ),
         CupertinoActionSheetAction(
           onPressed: () => context.pop(ImageType.camera),
-          child: Text(context.strings.takePhoto, style: context.textStyles.textStyle18),
+          child: Text(
+            context.strings.takePhoto,
+            style: context.textStyles.textStyle18,
+          ),
         ),
       ],
       cancelButton: SizedBox(

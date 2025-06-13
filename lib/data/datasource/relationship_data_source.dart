@@ -20,7 +20,9 @@ class RelationshipDataSourceImpl implements RelationshipDataSource {
   Future<List<DropDown>> getRelationships() async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getRelationship(PaginationParams(pagination: false));
+        return _retrofitService.getRelationship(
+          PaginationParams(pagination: false),
+        );
       });
 
       return response.data?.docs ?? [];
@@ -32,7 +34,9 @@ class RelationshipDataSourceImpl implements RelationshipDataSource {
   }
 
   @override
-  Future<GenericResponse<DropDown>> createRelationship(DropDownParams params) async {
+  Future<GenericResponse<DropDown>> createRelationship(
+    DropDownParams params,
+  ) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.createRelationship(params);
@@ -49,7 +53,9 @@ class RelationshipDataSourceImpl implements RelationshipDataSource {
   }
 
   @override
-  Future<GenericResponse<DropDown>> updateRelationship(DropDownParams params) async {
+  Future<GenericResponse<DropDown>> updateRelationship(
+    DropDownParams params,
+  ) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.updateRelationship(params.id ?? '', params);

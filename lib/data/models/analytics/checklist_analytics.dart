@@ -9,8 +9,10 @@ part 'checklist_analytics.g.dart';
 abstract class ChecklistAnalytics with _$ChecklistAnalytics {
   const ChecklistAnalytics._();
 
-  const factory ChecklistAnalytics({@Default(0) int totalAttending, @Default(0) int totalInvited}) =
-      _ChecklistAnalytics;
+  const factory ChecklistAnalytics({
+    @Default(0) int totalAttending,
+    @Default(0) int totalInvited,
+  }) = _ChecklistAnalytics;
 
   factory ChecklistAnalytics.fromJson(Map<String, dynamic> json) =>
       _$ChecklistAnalyticsFromJson(json);
@@ -20,8 +22,10 @@ abstract class ChecklistAnalytics with _$ChecklistAnalytics {
 abstract class ChecklistAnalyticsCount with _$ChecklistAnalyticsCount {
   const ChecklistAnalyticsCount._();
 
-  const factory ChecklistAnalyticsCount({@Default(0) int count, @Default('') String name}) =
-      _ChecklistAnalyticsCount;
+  const factory ChecklistAnalyticsCount({
+    @Default(0) int count,
+    @Default('') String name,
+  }) = _ChecklistAnalyticsCount;
 
   factory ChecklistAnalyticsCount.fromJson(Map<String, dynamic> json) =>
       _$ChecklistAnalyticsCountFromJson(json);

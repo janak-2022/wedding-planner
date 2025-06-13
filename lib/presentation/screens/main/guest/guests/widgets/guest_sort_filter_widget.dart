@@ -29,7 +29,10 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
 
     sortBy.value = widget.data.sortBy;
     status.value = widget.data.status;
-    ageRange.value = RangeValues(widget.data.minAge.toDouble(), widget.data.maxAge.toDouble());
+    ageRange.value = RangeValues(
+      widget.data.minAge.toDouble(),
+      widget.data.maxAge.toDouble(),
+    );
     ageGroup.value = widget.data.ageGroup;
     gender.value = widget.data.gender;
     table.value = widget.data.table;
@@ -79,7 +82,9 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
           SizedBox(height: 20),
           Text(
             context.strings.sortAndFilter,
-            style: context.textStyles.textStyle24.copyWith(fontWeight: FontWeight.w600),
+            style: context.textStyles.textStyle24.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
           ),
           SizedBox(height: 20),
           Expanded(
@@ -102,9 +107,15 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
                   SizedBox(height: 10),
                   GuestMenusWidget(menu: menu, editable: false),
                   SizedBox(height: 10),
-                  GuestRelationshipsWidget(notifier: relationship, editable: false),
+                  GuestRelationshipsWidget(
+                    notifier: relationship,
+                    editable: false,
+                  ),
                   SizedBox(height: 10),
-                  GuestAccommodationsWidget(notifier: accommodation, editable: false),
+                  GuestAccommodationsWidget(
+                    notifier: accommodation,
+                    editable: false,
+                  ),
                   SizedBox(height: 10),
                   _TagsFilterWidget(notifier: tags),
                   SizedBox(height: 10),
@@ -162,7 +173,9 @@ class _GuestSortByWidget extends StatelessWidget {
           children: [
             Text(
               context.strings.sortBy,
-              style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+              style: context.textStyles.textStyle16.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
             SizedBox(height: 10),
             CustomFormDropdownButton2<DropDown>(
@@ -171,7 +184,11 @@ class _GuestSortByWidget extends StatelessWidget {
               hint: context.strings.sortByHint,
               onChanged: (value) => notifier.value = value,
               itemBuilder: (item, index) {
-                return Row(children: [Text(item.name, style: context.textStyles.textStyle16)]);
+                return Row(
+                  children: [
+                    Text(item.name, style: context.textStyles.textStyle16),
+                  ],
+                );
               },
             ),
           ],
@@ -203,7 +220,9 @@ class _StatusFilterWidget extends StatelessWidget {
           children: [
             Text(
               context.strings.filter,
-              style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+              style: context.textStyles.textStyle16.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
             SizedBox(height: 10),
             SegmentButtonsWidget(
@@ -245,7 +264,9 @@ class _AgeRangeWidget extends StatelessWidget {
           children: [
             Text(
               context.strings.age,
-              style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+              style: context.textStyles.textStyle16.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
             SizedBox(height: 10),
             Padding(
@@ -256,7 +277,9 @@ class _AgeRangeWidget extends StatelessWidget {
                   Text('0', style: context.textStyles.textStyle12),
                   Text(
                     '${context.strings.age}: ${snapshot.start.round()} - ${snapshot.end >= 100 ? '100+' : snapshot.end.round()}',
-                    style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w600),
+                    style: context.textStyles.textStyle12.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   Text('100+', style: context.textStyles.textStyle12),
                 ],
@@ -328,7 +351,9 @@ class _TagsFilterWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.tags,
-          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         SizedBox(height: 6),
         ValueListenableBuilder(
