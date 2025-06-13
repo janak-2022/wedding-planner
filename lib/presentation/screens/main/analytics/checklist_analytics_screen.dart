@@ -137,7 +137,8 @@ class _AnalyticsOverviewWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildDataWidget(BuildContext context, {
+  Widget _buildDataWidget(
+    BuildContext context, {
     required String icon,
     required String title,
     required String count,
@@ -282,10 +283,10 @@ class _AnalyticsOverdueWidget extends StatelessWidget {
                     child: icon != null
                         ? CategoryIconWidget(icon: icon, size: 24)
                         : SvgPicture.asset(
-                      AppIcons.icCategory,
-                      width: 24,
-                      height: 24,
-                    ),
+                            AppIcons.icCategory,
+                            width: 24,
+                            height: 24,
+                          ),
                   ),
                   SizedBox(width: 10),
                   Expanded(
@@ -365,10 +366,10 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
               child: icon != null
                   ? CategoryIconWidget(icon: icon, size: 24)
                   : SvgPicture.asset(
-                AppIcons.icCategory,
-                width: 24,
-                height: 24,
-              ),
+                      AppIcons.icCategory,
+                      width: 24,
+                      height: 24,
+                    ),
             ),
             SizedBox(width: 10),
             Expanded(
@@ -381,8 +382,9 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        item.name.isNotEmpty ? item.name : context.strings
-                            .others,
+                        item.name.isNotEmpty
+                            ? item.name
+                            : context.strings.others,
                         style: context.textStyles.textStyle14.copyWith(
                           height: 1,
                         ),
@@ -409,18 +411,11 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                     segments: [
                       Segment(
                         value: item.doneCount,
-                        color: Theme
-                            .of(context)
-                            .primaryColor,
+                        color: Theme.of(context).primaryColor,
                       ),
                       Segment(
                         value: item.count - item.doneCount,
-                        color: Theme
-                            .of(
-                          context,
-                        )
-                            .primaryColor
-                            .getColorShade(10),
+                        color: Theme.of(context).primaryColor.getColorShade(10),
                       ),
                     ],
                   ),
@@ -526,18 +521,13 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
                           segments: [
                             Segment(
                               value: item.doneCount,
-                              color: Theme
-                                  .of(context)
-                                  .primaryColor,
+                              color: Theme.of(context).primaryColor,
                             ),
                             Segment(
                               value: item.count - item.doneCount,
-                              color: Theme
-                                  .of(
+                              color: Theme.of(
                                 context,
-                              )
-                                  .primaryColor
-                                  .getColorShade(10),
+                              ).primaryColor.getColorShade(10),
                             ),
                           ],
                         ),
