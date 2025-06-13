@@ -17,7 +17,7 @@ extension DateTimeExt on DateTime {
     return _formatDateTo('MMM');
   }
 
-  String toddMMMMdy() {
+  String toMMMdy() {
     return _formatDateTo('MMMM d, y');
   }
 
@@ -31,6 +31,10 @@ extension DateTimeExt on DateTime {
 
   String todMMMYyyy() {
     return _formatDateTo('d MMM yyyy');
+  }
+
+  String todMMMYy() {
+    return _formatDateTo('d MMM yy');
   }
 
   String todMMM() {

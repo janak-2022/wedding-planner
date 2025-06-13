@@ -668,6 +668,9 @@ class English implements Translation {
   String get todo => 'To Do';
 
   @override
+  String get totalTask => 'Total Task';
+
+  @override
   String get totalTasks => 'Total Tasks';
 
   String get erEventNameEmpty => 'Event name cannot be empty.';
@@ -971,6 +974,9 @@ class English implements Translation {
   String get overdue => 'Overdue';
 
   @override
+  String get overdueBy => 'Overdue by';
+
+  @override
   String get startDate => 'Start Date';
 
   @override
@@ -1116,4 +1122,10 @@ class English implements Translation {
   @override
   String get exportMessage =>
       'The selected report has been generated and saved to the documents directory as %s.';
+
+  @override
+  String get notAssigned => 'Not Assigned';
+
+  @override
+  String get taskOwner => 'Task Owner';
 }

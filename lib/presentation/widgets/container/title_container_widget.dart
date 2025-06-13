@@ -5,11 +5,13 @@ class TitleContainerWidget extends StatelessWidget {
   const TitleContainerWidget({
     super.key,
     required this.title,
+    this.subTitle = '',
     required this.content,
     this.onInfoTap,
   });
 
   final String title;
+  final String subTitle;
   final Widget content;
   final VoidCallback? onInfoTap;
 
@@ -34,6 +36,14 @@ class TitleContainerWidget extends StatelessWidget {
                   : SizedBox.shrink(),
             ],
           ),
+          subTitle.isNotEmpty
+              ? Text(
+                  subTitle,
+                  style: context.textStyles.textStyle12.copyWith(
+                    color: AppColors.cTextLight,
+                  ),
+                )
+              : SizedBox.shrink(),
           SizedBox(height: 10),
           Divider(),
           SizedBox(height: 10),

@@ -17,7 +17,8 @@ class DoughnutChartWidget extends StatelessWidget {
           child: PieChart(
             PieChartData(
               sections: List.generate(data.length, (index) {
-                final color = Theme.of(context).primaryColor;
+                final color = Theme.of(context).primaryColor.getColorShade(4);
+
                 return PieChartSectionData(
                   value: data[index].value.toDouble(),
                   color: color.getColorShade(index, totalShades: data.length),
@@ -54,7 +55,7 @@ class DoughnutChartWidget extends StatelessWidget {
           alignment: WrapAlignment.start,
           crossAxisAlignment: WrapCrossAlignment.start,
           children: List.generate(data.length, (index) {
-            final color = Theme.of(context).primaryColor;
+            final color = Theme.of(context).primaryColor.getColorShade(4);
             return Container(
               decoration: BoxDecoration(
                 color: color.getColorShade(index, totalShades: data.length),

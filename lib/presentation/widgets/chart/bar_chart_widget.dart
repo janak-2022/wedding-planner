@@ -3,7 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class BarChartWidget extends StatelessWidget {
-  const BarChartWidget({super.key, required this.data});
+  const BarChartWidget({
+    super.key,
+    required this.data,
+  });
 
   final List<ChartData> data;
 

@@ -1,6 +1,9 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:primer_progress_bar/primer_progress_bar.dart';
 
 class ChecklistAnalyticsScreen extends StatefulWidget {
   const ChecklistAnalyticsScreen({super.key});
@@ -57,6 +60,497 @@ class _AnalyticsContentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    return SingleChildScrollView(
+      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TitleContainerWidget(
+            title: context.strings.overview,
+            content: _AnalyticsOverviewWidget(
+              totalInvited: data.totalChecklist,
+              totalAttending: data.totalDoneChecklist,
+            ),
+          ),
+          SizedBox(height: 10),
+          TitleContainerWidget(
+            title: context.strings.status,
+            subTitle: '${context.strings.totalTask}: ${data.totalChecklist}',
+            onInfoTap: () {},
+            content: _AnalyticsStatusWidget(data: data.distinctStatus),
+          ),
+          SizedBox(height: 10),
+          TitleContainerWidget(
+            title: context.strings.priority,
+            subTitle: '${context.strings.totalTask}: ${data.totalChecklist}',
+            onInfoTap: () {},
+            content: _AnalyticsPriorityWidget(data: data.distinctPriority),
+          ),
+          SizedBox(height: 10),
+          _AnalyticsOverdueWidget(data: data.overdueChecklist),
+          SizedBox(height: 10),
+          TitleContainerWidget(
+            title: context.strings.category,
+            onInfoTap: () {},
+            content: _AnalyticsCategoryWidget(data: data.distinctCategory),
+          ),
+          SizedBox(height: 10),
+          _AnalyticsOwnerWidget(data: data.distinctAssign),
+          SizedBox(height: 10),
+        ],
+      ),
+    );
+  }
+}
+
+class _AnalyticsOverviewWidget extends StatelessWidget {
+  const _AnalyticsOverviewWidget({
+    required this.totalInvited,
+    required this.totalAttending,
+  });
+
+  final int totalInvited;
+  final int totalAttending;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: _buildDataWidget(
+            context,
+            icon: AppIcons.icTotalInvited,
+            title: context.strings.notSelected,
+            count: totalInvited.toString(),
+          ),
+        ),
+        Expanded(
+          child: _buildDataWidget(
+            context,
+            icon: AppIcons.icTotalAttending,
+            title: context.strings.done,
+            count: totalAttending.toString(),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDataWidget(BuildContext context, {
+    required String icon,
+    required String title,
+    required String count,
+  }) {
+    return Row(
+      children: [
+        ThemeIconWidget(icon: icon, size: 44),
+        SizedBox(width: 10),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: context.textStyles.textStyle12.copyWith(
+                color: AppColors.cTextLight,
+              ),
+            ),
+            Text(
+              '${count}',
+              style: context.textStyles.textStyle24.copyWith(
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _AnalyticsStatusWidget extends StatelessWidget {
+  const _AnalyticsStatusWidget({required this.data});
+
+  final List<ChecklistAnalyticsCount> data;
+
+  @override
+  Widget build(BuildContext context) {
+    final tasks = TaskStatus.values.map((element) {
+      return data.firstWhereOrNull((e) => e.status == element) ??
+          ChecklistAnalyticsCount(name: element.name, status: element);
+    });
+
+    final items = tasks.map((e) {
+      final status = e.status?.when(
+        toDo: () => context.strings.todo,
+        inProgress: () => context.strings.inProgress,
+        done: () => context.strings.done,
+      );
+
+      return ChartData(
+        value: e.count,
+        label: status ?? context.strings.notSelected,
+      );
+    }).toList();
+
+    items.sort((a, b) {
+      if (a.label == context.strings.notSelected) return 1;
+      if (b.label == context.strings.notSelected) return -1;
+      return 0;
+    });
+
+    return Padding(
+      padding: EdgeInsets.only(top: 10),
+      child: BarChartWidget(data: items),
+    );
+  }
+}
+
+class _AnalyticsPriorityWidget extends StatelessWidget {
+  const _AnalyticsPriorityWidget({required this.data});
+
+  final List<ChecklistAnalyticsCount> data;
+
+  @override
+  Widget build(BuildContext context) {
+    final tasks = TaskPriority.values.map((element) {
+      return data.firstWhereOrNull((e) => e.priority == element) ??
+          ChecklistAnalyticsCount(name: element.name, priority: element);
+    });
+
+    final items = tasks.map((e) {
+      final priority = e.priority?.when(
+        low: () => context.strings.low,
+        medium: () => context.strings.medium,
+        high: () => context.strings.high,
+      );
+
+      return ChartData(
+        value: e.count,
+        label: priority ?? context.strings.notSelected,
+      );
+    }).toList();
+
+    return DoughnutChartWidget(data: items);
+  }
+}
+
+class _AnalyticsOverdueWidget extends StatelessWidget {
+  const _AnalyticsOverdueWidget({required this.data});
+
+  final List<ChecklistAnalyticsCount> data;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Text(
+              '${context.strings.overdue} (${data.length})',
+              style: context.textStyles.textStyle16.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            SizedBox(width: 4),
+            InfoIconWidget(size: 16, onTap: () {}),
+            SizedBox(height: 10),
+          ],
+        ),
+        SizedBox(height: 6),
+        ListView.separated(
+          itemCount: data.length,
+          shrinkWrap: true,
+          physics: NeverScrollableScrollPhysics(),
+          separatorBuilder: (_, _) => SizedBox(height: 10),
+          itemBuilder: (context, index) {
+            final item = data[index];
+            final icon = CategoryIcon.fromName(item.categoryIcon);
+
+            return ContainerWidget(
+              background: Colors.white,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: AppColors.cTabBackground,
+                      shape: BoxShape.circle,
+                    ),
+                    child: icon != null
+                        ? CategoryIconWidget(icon: icon, size: 24)
+                        : SvgPicture.asset(
+                      AppIcons.icCategory,
+                      width: 24,
+                      height: 24,
+                    ),
+                  ),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          item.categoryName.isNotEmpty
+                              ? item.categoryName
+                              : context.strings.others,
+                          style: context.textStyles.textStyle14,
+                        ),
+                        Text(
+                          item.assignName.isNotEmpty
+                              ? item.assignName
+                              : context.strings.notAssigned,
+                          style: context.textStyles.textStyle14.copyWith(
+                            color: AppColors.cTextLight,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Text(
+                        context.strings.overdueBy,
+                        style: context.textStyles.textStyle14.copyWith(
+                          color: AppColors.cTextLight,
+                        ),
+                      ),
+                      Text(
+                        item.dueDate?.todMMMYy() ?? '-',
+                        style: context.textStyles.textStyle14.copyWith(
+                          color: AppColors.cTextLight,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _AnalyticsCategoryWidget extends StatelessWidget {
+  const _AnalyticsCategoryWidget({required this.data});
+
+  final List<ChecklistAnalyticsCount> data;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      itemCount: data.length,
+      shrinkWrap: true,
+      physics: NeverScrollableScrollPhysics(),
+      separatorBuilder: (_, _) => SizedBox(height: 10),
+      itemBuilder: (context, index) {
+        final item = data[index];
+        final icon = CategoryIcon.fromName(item.icon);
+
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: AppColors.cTabBackground,
+                shape: BoxShape.circle,
+              ),
+              child: icon != null
+                  ? CategoryIconWidget(icon: icon, size: 24)
+                  : SvgPicture.asset(
+                AppIcons.icCategory,
+                width: 24,
+                height: 24,
+              ),
+            ),
+            SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        item.name.isNotEmpty ? item.name : context.strings
+                            .others,
+                        style: context.textStyles.textStyle14.copyWith(
+                          height: 1,
+                        ),
+                      ),
+                      Text(
+                        '${item.doneCount}/${item.count}',
+                        style: context.textStyles.textStyle12.copyWith(
+                          color: AppColors.cTextLight,
+                          fontWeight: FontWeight.w500,
+                          height: 1,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 10),
+                  PrimerProgressBar(
+                    showLegend: false,
+                    maxTotalValue: item.count,
+                    barStyle: SegmentedBarStyle(
+                      gap: 0.1,
+                      size: 6,
+                      padding: EdgeInsets.zero,
+                    ),
+                    segments: [
+                      Segment(
+                        value: item.doneCount,
+                        color: Theme
+                            .of(context)
+                            .primaryColor,
+                      ),
+                      Segment(
+                        value: item.count - item.doneCount,
+                        color: Theme
+                            .of(
+                          context,
+                        )
+                            .primaryColor
+                            .getColorShade(10),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 2),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _AnalyticsOwnerWidget extends StatelessWidget {
+  const _AnalyticsOwnerWidget({required this.data});
+
+  final List<ChecklistAnalyticsCount> data;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Text(
+              '${context.strings.taskOwner} (${data.length})',
+              style: context.textStyles.textStyle16.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            SizedBox(width: 4),
+            InfoIconWidget(size: 16, onTap: () {}),
+            SizedBox(height: 10),
+          ],
+        ),
+        SizedBox(height: 6),
+        ListView.separated(
+          itemCount: data.length,
+          shrinkWrap: true,
+          physics: NeverScrollableScrollPhysics(),
+          separatorBuilder: (_, _) => SizedBox(height: 10),
+          itemBuilder: (context, index) {
+            final item = data[index];
+
+            return ContainerWidget(
+              background: Colors.white,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 32,
+                    height: 32,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: AppColors.cTabBackground,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Text(
+                      item.name.getShortName(),
+                      style: context.textStyles.textStyle14.copyWith(
+                        color: AppColors.cTextLight,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Row(
+                          mainAxisSize: MainAxisSize.max,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              item.name,
+                              style: context.textStyles.textStyle14.copyWith(
+                                height: 1,
+                              ),
+                            ),
+                            Text(
+                              '${item.doneCount}/${item.count}',
+                              style: context.textStyles.textStyle12.copyWith(
+                                color: AppColors.cTextLight,
+                                fontWeight: FontWeight.w500,
+                                height: 1,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 10),
+                        PrimerProgressBar(
+                          showLegend: false,
+                          maxTotalValue: item.count,
+                          barStyle: SegmentedBarStyle(
+                            gap: 0.1,
+                            size: 6,
+                            padding: EdgeInsets.zero,
+                          ),
+                          segments: [
+                            Segment(
+                              value: item.doneCount,
+                              color: Theme
+                                  .of(context)
+                                  .primaryColor,
+                            ),
+                            Segment(
+                              value: item.count - item.doneCount,
+                              color: Theme
+                                  .of(
+                                context,
+                              )
+                                  .primaryColor
+                                  .getColorShade(10),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 2),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ],
+    );
   }
 }
