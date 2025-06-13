@@ -49,7 +49,7 @@ class BarChartMultiLevelWidget extends StatelessWidget {
                 showTitles: true,
                 getTitlesWidget: (value, meta) {
                   return Text(
-                    data[value.toInt()].label ?? '',
+                    data[value.toInt()].label,
                     style: context.textStyles.textStyle12.copyWith(
                       fontWeight: FontWeight.w600,
                       color: AppColors.cTextLight,

@@ -182,9 +182,16 @@ class _AnalyticsInviteStatusWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = data.reversed.map((e) {
+      final status = e.status?.when(
+        toInvite: () => context.strings.toInvite,
+        invited: () => context.strings.invited,
+        declined: () => context.strings.declined,
+        attending: () => context.strings.attending,
+      );
+
       return ChartData(
         value: e.count,
-        label: e.status?.localizedValue(context),
+        label: status ?? context.strings.notSelected,
       );
     }).toList();
 

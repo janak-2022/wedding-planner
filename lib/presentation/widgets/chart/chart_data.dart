@@ -1,6 +1,6 @@
 class ChartData {
   final int value;
-  final String? label;
+  final String label;
 
-  ChartData({required this.value, this.label});
+  ChartData({required this.value, required this.label});
 }
