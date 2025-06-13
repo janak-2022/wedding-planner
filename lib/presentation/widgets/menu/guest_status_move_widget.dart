@@ -35,7 +35,7 @@ class _GuestStatusMoveWidgetState extends State<GuestStatusMoveWidget> {
                   ),
                   Spacer(),
                   IconButton(
-                    icon: Icon(Icons.close, color: AppColors.cTextLight),
+                    icon: Icon(Icons.close_rounded, color: AppColors.cTextLight),
                     style: IconButton.styleFrom(
                       iconSize: 26,
                       padding: EdgeInsets.symmetric(vertical: 6, horizontal: 6),

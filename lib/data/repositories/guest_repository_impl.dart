@@ -105,7 +105,9 @@ class GuestRepositoryImpl implements GuestRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<Search>> guestSearch(SearchParam params) async {
+  ResultFuture<PaginationData<Guest>> guestSearch(
+    PaginationParams params,
+  ) async {
     try {
       final result = await _dataSource.guestSearch(params);
       return Right(result);

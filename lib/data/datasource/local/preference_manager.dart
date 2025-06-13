@@ -22,6 +22,7 @@ class PreferenceManager {
   static const String _prefToken = 'token';
   static const String _prefFCMToken = 'fcm-token';
   static const String _prefNotificationCount = 'notification-count';
+  static const String _prefRecentSearch = 'recent-search';
 
   final SharedPreferencesAsync _preferences;
 
@@ -170,6 +171,18 @@ class PreferenceManager {
 
   Future<int> getNotificationCount() async {
     return await _getIntPref(_prefNotificationCount);
+  }
+
+  Future<List<String>> addRecentSearch(String item) async {
+    final searches = await _getStringListPref(_prefRecentSearch);
+    final items = [...searches.skip(searches.length >= 4 ? 1 : 0), item];
+    _setPref(_prefRecentSearch, items, _prefTypeStringList);
+    return items;
+  }
+
+  Future<List<String>> getRecentSearch() async {
+    final items = await _getStringListPref(_prefRecentSearch);
+    return items;
   }
 
   Future<void> clearUser() async {

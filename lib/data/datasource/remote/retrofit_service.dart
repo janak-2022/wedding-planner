@@ -241,9 +241,8 @@ abstract class RetrofitService {
   Future<HttpResponse<BaseResponse>> deleteChecklist(@Path(pkId) String id);
 
   @POST(epChecklistSearch)
-  Future<
-      HttpResponse<GenericResponse<PaginationData<Checklist>>>> searchChecklist(
-      @Body() PaginationParams params,);
+  Future<HttpResponse<GenericResponse<PaginationData<Checklist>>>>
+  searchChecklist(@Body() PaginationParams params);
 
   @DELETE(epGuestAttachment)
   Future<HttpResponse<BaseResponse>> deleteAttachment(
@@ -264,7 +263,7 @@ abstract class RetrofitService {
   );
 
   @POST(epGuestSearch)
-  Future<HttpResponse<GenericResponse<Search>>> guestSearch(
-    @Body() SearchParam params,
+  Future<HttpResponse<GenericResponse<PaginationData<Guest>>>> guestSearch(
+    @Body() PaginationParams params,
   );
 }

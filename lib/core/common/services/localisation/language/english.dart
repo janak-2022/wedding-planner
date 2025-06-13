@@ -1131,4 +1131,7 @@ class English implements Translation {
 
   @override
   String get recentSearch => 'Recent search';
+
+  @override
+  String get guestSearchHint => 'Search for Guests name, budget...';
 }

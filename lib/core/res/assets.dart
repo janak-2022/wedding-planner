@@ -44,6 +44,7 @@ class AppIcons {
   static const icAnalytics = 'assets/icons/ic_analytics.svg';
   static const icSelect = 'assets/icons/ic_select.svg';
   static const icSearch = 'assets/icons/ic_search.svg';
+  static const icSearchBar = 'assets/icons/ic_search_bar.svg';
   static const icExportMenu = 'assets/icons/ic_export_menu.svg';
   static const icCapacity = 'assets/icons/ic_capacity.svg';
   static const icNoGuestData = 'assets/icons/ic_no_guest_found.svg';

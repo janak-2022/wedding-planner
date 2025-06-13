@@ -21,6 +21,5 @@ abstract interface class GuestRepository {
 
   ResultFuture<BaseResponse> deleteGuests(MoveDeleteParams params);
 
-  ResultFuture<GenericResponse<Search>> guestSearch(SearchParam params);
-
+  ResultFuture<PaginationData<Guest>> guestSearch(PaginationParams params);
 }

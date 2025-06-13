@@ -722,4 +722,6 @@ abstract interface class Translation {
   String get taskOwner;
 
   String get recentSearch;
+
+  String get guestSearchHint;
 }

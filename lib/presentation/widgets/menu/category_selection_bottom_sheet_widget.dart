@@ -65,7 +65,7 @@ class _CategorySelectionBottomSheetWidgetState
                     return SizedBox.shrink();
                   }
                   return IconButton(
-                    icon: Icon(Icons.close, color: AppColors.cTextLight),
+                    icon: Icon(Icons.close_rounded, color: AppColors.cTextLight),
                     style: IconButton.styleFrom(
                       iconSize: 26,
                       padding: EdgeInsets.symmetric(vertical: 6, horizontal: 6),
@@ -124,7 +124,7 @@ class _TitleWidget extends StatelessWidget {
         ),
         Spacer(),
         IconButton(
-          icon: Icon(Icons.close, color: AppColors.cTextLight),
+          icon: Icon(Icons.close_rounded, color: AppColors.cTextLight),
           style: IconButton.styleFrom(
             iconSize: 26,
             padding: EdgeInsets.symmetric(vertical: 6, horizontal: 6),

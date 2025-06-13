@@ -3,26 +3,29 @@ import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-part 'guest_search_state.dart';
 part 'guest_search_cubit.freezed.dart';
+part 'guest_search_state.dart';
 
 class GuestSearchCubit extends Cubit<GuestSearchState> {
   GuestSearchCubit(this._guestSearchUC)
     : super(const GuestSearchState.initial());
-  final search = TextEditingController();
-  final ValueNotifier<List<SearchData>> searchHistory = ValueNotifier([]);
 
+  final resentSearch = ValueNotifier<List<String>>([]);
 
   final GuestSearchUC _guestSearchUC;
 
-  Future<void> guestSearch() async {
+  void init() {
+
+  }
+
+  Future<void> guestSearch({String search = ''}) async {
     emit(GuestSearchState.loading());
-    (await _guestSearchUC(SearchParam(search: search.text))).fold(
+    (await _guestSearchUC(PaginationParams(search: search))).fold(
       (error) {
         emit(GuestSearchState.failed());
       },
       (response) {
-        emit(GuestSearchState.success(response.data ?? Search()));
+        emit(GuestSearchState.success());
       },
     );
   }
