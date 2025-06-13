@@ -706,4 +706,6 @@ abstract interface class Translation {
   String get pdf;
 
   String get checklistAnalytics;
+
+  String get downloading;
 }

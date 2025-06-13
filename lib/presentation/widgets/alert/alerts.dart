@@ -336,14 +336,23 @@ Future<String?> showMoveTaskDialog(BuildContext context, int position) async {
   return '';
 }
 
-Future<void> showDownloadAlert(
+Future<String?> showDownloadAlert(
   BuildContext context, {
   required String filePath,
   required String fileName,
 }) async {
-  return _showAlert(
+  return _showAlert<String>(
     context: context,
-    child: DownloaderAlertWidget(filePath: filePath, fileName: fileName),
+    child: AlertDialog(
+      title: Text(context.strings.downloading),
+      titleTextStyle: context.textStyles.textStyle22.copyWith(
+        fontWeight: FontWeight.w700,
+      ),
+      backgroundColor: Colors.white,
+      titlePadding: EdgeInsets.symmetric(vertical: 16, horizontal: 20),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      content: DownloaderAlertWidget(filePath: filePath, fileName: fileName),
+    ),
   );
 }
 

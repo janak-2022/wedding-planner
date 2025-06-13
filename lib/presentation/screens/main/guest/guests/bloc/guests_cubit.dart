@@ -12,7 +12,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     this._getGuestsUC,
     this._moveGuestsUC,
     this._deleteGuestsUC,
-      this._exportUC,
+    this._exportUC,
   ) : super(const GuestsState.initial());
 
   final GetGuestsUC _getGuestsUC;
@@ -375,14 +375,18 @@ class GuestsCubit extends Cubit<GuestsState> {
       (error) {
         LoadingDialog(context).hide();
       },
-      (response) {
+      (response) async {
         LoadingDialog(context).hide();
 
-        showDownloadAlert(
+        final result = await showDownloadAlert(
           context,
           filePath: response.filePath,
-          fileName: response.getFileName('Guest'),
+          fileName: response.getFileName(ExportType.guest.name),
         );
-      });
+        if (result?.isNotEmpty ?? false) {
+          // Open File
+        }
+      },
+    );
   }
 }

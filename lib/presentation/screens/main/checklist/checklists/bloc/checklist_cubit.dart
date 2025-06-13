@@ -254,13 +254,6 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   }
 
   Future<void> onExportTasks(BuildContext context, FileType fileType) async {
-    showDownloadAlert(
-      context,
-      filePath: '',
-      fileName: '',
-    );
-    return;
-
     LoadingDialog(context).show();
 
     final params = ExportParams(exportType: ExportType.guest, type: fileType);
@@ -269,13 +262,16 @@ class ChecklistCubit extends Cubit<ChecklistState> {
       (error) {
         LoadingDialog(context).hide();
       },
-      (response) {
+      (response) async {
         LoadingDialog(context).hide();
-        showDownloadAlert(
+        final result = await showDownloadAlert(
           context,
-          filePath: response.filePath ?? '',
-          fileName: response.getFileName('Guest'),
+          filePath: response.filePath,
+          fileName: response.getFileName(ExportType.checklist.name),
         );
+        if (result?.isNotEmpty ?? false) {
+          // Open File
+        }
       },
     );
   }

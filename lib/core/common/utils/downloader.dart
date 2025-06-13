@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:flutter/widgets.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class DownloadService {
@@ -17,13 +17,17 @@ class DownloadService {
     return '${dir.path}/$filename';
   }
 
-  void start(String url, {String? filename}) async {
+  void start(
+    String url, {
+    String? filename,
+    void Function(String path)? onComplete,
+  }) async {
     _cancelToken = CancelToken();
     final name = filename ?? url.split('/').last;
     final savePath = await getSavePath(name);
 
     try {
-      _dio.download(
+      await _dio.download(
         url,
         savePath,
         cancelToken: _cancelToken,
@@ -36,6 +40,7 @@ class DownloadService {
         options: Options(responseType: ResponseType.bytes),
       );
       logger.fine('✅ Download complete: $savePath');
+      onComplete?.call(savePath);
     } on DioException catch (e) {
       if (CancelToken.isCancel(e)) {
         logger.fine('🚫 Download canceled');

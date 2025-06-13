@@ -1107,4 +1107,7 @@ class German implements Translation {
 
   @override
   String get checklistAnalytics => 'Checklist Analytics';
+
+  @override
+  String get downloading => 'Downloading';
 }
