@@ -377,14 +377,18 @@ class GuestsCubit extends Cubit<GuestsState> {
       },
       (response) async {
         LoadingDialog(context).hide();
-
+        final fileName = response.getFileName(ExportType.checklist.name);
         final result = await showDownloadAlert(
           context,
           filePath: response.filePath,
-          fileName: response.getFileName(ExportType.guest.name),
+          fileName: fileName,
         );
         if (result?.isNotEmpty ?? false) {
-          // Open File
+          showInformationDialog(
+            context,
+            title: context.strings.exportTitle,
+            message: context.strings.exportMessage.format([fileName]),
+          );
         }
       },
     );

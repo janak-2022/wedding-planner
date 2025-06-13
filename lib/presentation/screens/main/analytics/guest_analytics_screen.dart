@@ -122,39 +122,47 @@ class _AnalyticsOverviewWidget extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ThemeIconWidget(icon: AppIcons.icTotalInvited, size: 44),
-        SizedBox(width: 10),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              context.strings.totalInvited,
-              style: context.textStyles.textStyle12.copyWith(
-                color: AppColors.cTextLight,
-              ),
-            ),
-            Text(
-              '${totalInvited}',
-              style: context.textStyles.textStyle24.copyWith(
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ],
+        Expanded(
+          child: _buildDataWidget(
+            context,
+            icon: AppIcons.icTotalInvited,
+            title: context.strings.totalInvited,
+            count: totalInvited.toString(),
+          ),
         ),
-        Spacer(),
-        ThemeIconWidget(icon: AppIcons.icTotalAttending, size: 44),
+        Expanded(
+          child: _buildDataWidget(
+            context,
+            icon: AppIcons.icTotalAttending,
+            title: context.strings.done,
+            count: totalAttending.toString(),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDataWidget(
+    BuildContext context, {
+    required String icon,
+    required String title,
+    required String count,
+  }) {
+    return Row(
+      children: [
+        ThemeIconWidget(icon: icon, size: 44),
         SizedBox(width: 10),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              context.strings.totalAttending,
+              title,
               style: context.textStyles.textStyle12.copyWith(
                 color: AppColors.cTextLight,
               ),
             ),
             Text(
-              '${totalAttending}',
+              '${count}',
               style: context.textStyles.textStyle24.copyWith(
                 fontWeight: FontWeight.w500,
               ),

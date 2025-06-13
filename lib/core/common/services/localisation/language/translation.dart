@@ -431,6 +431,8 @@ abstract interface class Translation {
 
   String get todo;
 
+  String get totalTask;
+
   String get totalTasks;
 
   String get enterRoomName;
@@ -625,6 +627,8 @@ abstract interface class Translation {
 
   String get overdue;
 
+  String get overdueBy;
+
   String get startDate;
 
   String get endDate;
@@ -708,6 +712,14 @@ abstract interface class Translation {
   String get checklistAnalytics;
 
   String get downloading;
+
+  String get exportTitle;
+
+  String get exportMessage;
+
+  String get notAssigned;
+
+  String get taskOwner;
 
   String get recentSearch;
 }
