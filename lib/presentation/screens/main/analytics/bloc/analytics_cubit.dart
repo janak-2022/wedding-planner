@@ -49,9 +49,7 @@ class AnalyticsCubit extends Cubit<AnalyticsState> {
     );
 
     (await _getChecklistAnalyticsUC(params)).fold(
-      (error) {
-        emit(AnalyticsState.failed());
-      },
+      (error) => emit(AnalyticsState.failed()),
       (response) {
         checklistData.value = response;
         emit(AnalyticsState.success());
