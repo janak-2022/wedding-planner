@@ -36,7 +36,7 @@ class _GuestSearchWidget extends StatelessWidget {
 }
 
 class _SearchListWidget extends StatelessWidget {
-  const _SearchListWidget({super.key});
+  const _SearchListWidget();
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +82,7 @@ class _SearchItemWidget extends StatelessWidget {
 }
 
 class _ResentSearchWidget extends StatelessWidget {
-  const _ResentSearchWidget({super.key});
+  const _ResentSearchWidget();
 
   @override
   Widget build(BuildContext context) {
@@ -107,7 +107,7 @@ class _ResentSearchWidget extends StatelessWidget {
 }
 
 class _ResentSearchDataWidget extends StatelessWidget {
-  const _ResentSearchDataWidget({super.key});
+  const _ResentSearchDataWidget();
 
   @override
   Widget build(BuildContext context) {
