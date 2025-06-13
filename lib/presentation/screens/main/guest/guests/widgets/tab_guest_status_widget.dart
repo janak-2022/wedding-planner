@@ -116,8 +116,12 @@ class _GuestStatusContentWidget extends StatelessWidget {
                     size: 20,
                     onChanged: (value) {
                       final t = item.toggleGuestSelection(value);
-                      final items = [...this.items]..[index] = t;
-                      cubit.status.value = items;
+
+                      final index = cubit.status.value.indexWhere(
+                        (e) => e.groupName == t.groupName,
+                      );
+
+                      cubit.status.value = [...cubit.status.value]..[index] = t;
                       cubit.onUpdateCounter();
                     },
                   ),
@@ -129,8 +133,12 @@ class _GuestStatusContentWidget extends StatelessWidget {
               if (cubit.selection.value) {
                 final guests = [...item.guests]..[i] = value;
                 final t = item.copyWith(guests: guests);
-                final items = [...this.items]..[index] = t;
-                cubit.status.value = items;
+
+                final index = cubit.status.value.indexWhere(
+                  (e) => e.groupName == t.groupName,
+                );
+
+                cubit.status.value = [...cubit.status.value]..[index] = t;
                 cubit.onUpdateCounter();
               } else {
                 if (value.isCompanion) {
