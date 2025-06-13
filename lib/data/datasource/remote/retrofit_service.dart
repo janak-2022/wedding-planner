@@ -257,4 +257,9 @@ abstract class RetrofitService {
     @Path(fullPath) String path,
     @Body() FormData params,
   );
+
+  @POST(epGuestSearch)
+  Future<HttpResponse<GenericResponse<Search>>> guestSearch(
+    @Body() SearchParam params,
+  );
 }

@@ -720,4 +720,6 @@ abstract interface class Translation {
   String get notAssigned;
 
   String get taskOwner;
+
+  String get recentSearch;
 }

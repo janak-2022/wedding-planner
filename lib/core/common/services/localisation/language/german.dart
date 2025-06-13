@@ -1129,4 +1129,7 @@ class German implements Translation {
 
   @override
   String get taskOwner => 'Task Owner';
+
+  @override
+  String get recentSearch => 'Recent search';
 }
