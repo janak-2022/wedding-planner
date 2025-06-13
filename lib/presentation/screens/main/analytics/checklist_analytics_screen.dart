@@ -28,6 +28,7 @@ class _ChecklistAnalyticsScreenState extends State<ChecklistAnalyticsScreen> {
       appBar: AppBarWidget(title: context.strings.checklistAnalytics),
       backgroundColor: AppColors.cTabBackground,
       body: RefreshIndicator(
+        key: cubit.refreshKey,
         onRefresh: () => cubit.getChecklistAnalytics(refresh: true),
         child: BlocBuilder<AnalyticsCubit, AnalyticsState>(
           buildWhen: (_, state) {
@@ -88,6 +89,8 @@ class _AnalyticsContentWidget extends StatelessWidget {
           ),
           SizedBox(height: 10),
           _AnalyticsOverdueWidget(data: data.overdueChecklist),
+          SizedBox(height: 10),
+          _AnalyticsWeeklyWidget(data: data.distinctWeek),
           SizedBox(height: 10),
           TitleContainerWidget(
             title: context.strings.category,
@@ -334,6 +337,73 @@ class _AnalyticsOverdueWidget extends StatelessWidget {
           },
         ),
       ],
+    );
+  }
+}
+
+class _AnalyticsWeeklyWidget extends StatelessWidget {
+  const _AnalyticsWeeklyWidget({required this.data});
+
+  final List<ChecklistAnalyticsCount> data;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AnalyticsCubit>();
+
+    return ContainerWidget(
+      background: Colors.white,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ValueListenableBuilder(
+            valueListenable: cubit.date,
+            builder: (context, snapshot, _) {
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      TextButton.icon(
+                        label: Text(context.strings.date),
+                        iconAlignment: IconAlignment.end,
+                        icon: InfoIconWidget(size: 16, onTap: () {}),
+                        style: TextButton.styleFrom(
+                          foregroundColor: AppColors.cTextDark,
+                        ),
+                        onPressed: () {
+                          showInvitationInformationDialog(
+                            context,
+                            message: context.strings.invitationDetails,
+                          );
+                        },
+                      ),
+                      Text(
+                        '${context.strings.date}: ${snapshot.toStartDate()} - ${snapshot.toEndDate()}',
+                        style: context.textStyles.textStyle12.copyWith(
+                          color: AppColors.cTextLight,
+                        ),
+                      ),
+                    ],
+                  ),
+                  MonthPickerBuilder(
+                    selected: snapshot,
+                    onDateChange: (value) {
+                      cubit.date.value = value;
+                      cubit.refreshKey.currentState?.show();
+                    },
+                  ),
+                ],
+              );
+            },
+          ),
+          SizedBox(height: 10),
+          Divider(),
+          SizedBox(height: 10),
+        ],
+      ),
     );
   }
 }

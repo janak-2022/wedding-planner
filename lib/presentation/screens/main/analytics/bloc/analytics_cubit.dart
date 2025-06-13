@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -13,8 +14,12 @@ class AnalyticsCubit extends Cubit<AnalyticsState> {
   final GetGuestAnalyticsUC _getGuestAnalyticsUC;
   final GetChecklistAnalyticsUC _getChecklistAnalyticsUC;
 
+  final refreshKey = GlobalKey<RefreshIndicatorState>();
+
   final guestData = ValueNotifier<GuestAnalytics?>(null);
   final checklistData = ValueNotifier<ChecklistAnalytics?>(null);
+
+  final date = ValueNotifier<DateTime>(DateTime.now());
 
   Future<void> getGuestAnalytics({bool refresh = false}) async {
     if (refresh) {
@@ -41,11 +46,9 @@ class AnalyticsCubit extends Cubit<AnalyticsState> {
       emit(AnalyticsState.loading());
     }
 
-    final date = DateTime.now();
-
     final params = AnalyticsParams(
-      month: date.month.toString(),
-      year: date.year.toString(),
+      month: date.value.month.toString(),
+      year: date.value.year.toString(),
     );
 
     (await _getChecklistAnalyticsUC(params)).fold(

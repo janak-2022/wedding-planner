@@ -41,6 +41,20 @@ extension DateTimeExt on DateTime {
     return _formatDateTo('d MMM');
   }
 
+  String toMMMYy() {
+    return _formatDateTo('MMM yy');
+  }
+
+  String toStartDate() {
+    final date = DateTime(year, month, 1);
+    return date.todMMM();
+  }
+
+  String toEndDate() {
+    final date = DateTime(year, month + 1, 0);
+    return date.todMMM();
+  }
+
   bool get isAfterToday {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);

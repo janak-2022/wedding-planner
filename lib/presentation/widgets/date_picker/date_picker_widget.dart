@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:perfect_wedding_planner/core/index.dart';
-
-import 'input_text_widget.dart';
+import 'package:perfect_wedding_planner/index.dart';
 
 class DatePickerWidget extends StatelessWidget {
   const DatePickerWidget({
@@ -50,3 +48,4 @@ class DatePickerWidget extends StatelessWidget {
     }
   }
 }
+
