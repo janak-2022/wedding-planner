@@ -30,15 +30,11 @@ class CountryPickerWidget extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                _CountryFlagWidget(
-                  countryCode: controller.countryCode,
-                ),
+                _CountryFlagWidget(countryCode: controller.countryCode),
                 SizedBox(width: 5),
                 Text(
                   controller.plusDialCode,
-                  style: context.textStyles.textStyle16.copyWith(
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w500),
                 ),
               ],
             ),

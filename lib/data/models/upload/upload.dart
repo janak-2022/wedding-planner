@@ -13,8 +13,7 @@ abstract class FileUploadData with _$FileUploadData {
     @JsonKey(name: 'uploadDetails') @Default([]) List<FileDetails> details,
   }) = _FileUploadData;
 
-  factory FileUploadData.fromJson(Map<String, dynamic> json) =>
-      _$FileUploadDataFromJson(json);
+  factory FileUploadData.fromJson(Map<String, dynamic> json) => _$FileUploadDataFromJson(json);
 }
 
 @freezed
@@ -27,19 +26,15 @@ abstract class FileDetails with _$FileDetails {
     @Default(FileData()) FileData data,
   }) = _FileDetails;
 
-  factory FileDetails.fromJson(Map<String, dynamic> json) =>
-      _$FileDetailsFromJson(json);
+  factory FileDetails.fromJson(Map<String, dynamic> json) => _$FileDetailsFromJson(json);
 }
 
 @freezed
 abstract class FileData with _$FileData {
   const FileData._();
 
-  const factory FileData({
-    @Default('') String url,
-    @Default({}) Map<String, String> fields,
-  }) = _FileData;
+  const factory FileData({@Default('') String url, @Default({}) Map<String, String> fields}) =
+      _FileData;
 
-  factory FileData.fromJson(Map<String, dynamic> json) =>
-      _$FileDataFromJson(json);
+  factory FileData.fromJson(Map<String, dynamic> json) => _$FileDataFromJson(json);
 }

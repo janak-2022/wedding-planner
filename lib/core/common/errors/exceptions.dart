@@ -6,10 +6,8 @@ part 'exceptions.freezed.dart';
 
 @freezed
 abstract class CacheException with _$CacheException implements Exception {
-  const factory CacheException({
-    required String message,
-    @Default(500) int statusCode,
-  }) = _CacheException;
+  const factory CacheException({required String message, @Default(500) int statusCode}) =
+      _CacheException;
 
   const CacheException._();
 }
@@ -18,8 +16,7 @@ abstract class CacheException with _$CacheException implements Exception {
 abstract class NetworkException with _$NetworkException implements Exception {
   const factory NetworkException({
     @Default(503) int statusCode,
-    @Default('No internet connection. Please check your network settings.')
-    String message,
+    @Default('No internet connection. Please check your network settings.') String message,
   }) = _NetworkException;
 
   const NetworkException._();
@@ -27,11 +24,8 @@ abstract class NetworkException with _$NetworkException implements Exception {
 
 @freezed
 abstract class ApiException with _$ApiException implements Exception {
-  const factory ApiException({
-    required String message,
-    required int statusCode,
-    ErrorBody? body,
-  }) = _ApiException;
+  const factory ApiException({required String message, required int statusCode, ErrorBody? body}) =
+      _ApiException;
 
   const ApiException._();
 
@@ -40,10 +34,7 @@ abstract class ApiException with _$ApiException implements Exception {
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
-        return ApiException(
-          statusCode: -3,
-          message: error.message ?? 'Request timed out',
-        );
+        return ApiException(statusCode: -3, message: error.message ?? 'Request timed out');
 
       case DioExceptionType.badResponse:
         final data = error.response?.data;
@@ -57,10 +48,7 @@ abstract class ApiException with _$ApiException implements Exception {
             body: body,
           );
         } else if (data is String) {
-          return ApiException(
-            statusCode: error.response?.statusCode ?? -1,
-            message: data,
-          );
+          return ApiException(statusCode: error.response?.statusCode ?? -1, message: data);
         } else {
           return ApiException(
             statusCode: error.response?.statusCode ?? -1,
@@ -68,16 +56,10 @@ abstract class ApiException with _$ApiException implements Exception {
           );
         }
       case DioExceptionType.cancel:
-        return ApiException(
-          statusCode: -4,
-          message: error.message ?? 'Request was cancelled',
-        );
+        return ApiException(statusCode: -4, message: error.message ?? 'Request was cancelled');
 
       default:
-        return ApiException(
-          statusCode: -5,
-          message: error.message ?? 'Unexpected error occurred',
-        );
+        return ApiException(statusCode: -5, message: error.message ?? 'Unexpected error occurred');
     }
   }
 }

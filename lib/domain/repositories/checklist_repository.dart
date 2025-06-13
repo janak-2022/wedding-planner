@@ -5,17 +5,15 @@ abstract interface class ChecklistRepository {
 
   ResultFuture<List<ChecklistGroup>> getChecklists(PaginationParams params);
 
-  ResultFuture<GenericResponse<Checklist>> createChecklist(
-    ChecklistParams params,
-  );
+  ResultFuture<GenericResponse<Checklist>> createChecklist(ChecklistParams params);
 
-  ResultFuture<GenericResponse<Checklist>> updateChecklist(
-    ChecklistParams params,
-  );
+  ResultFuture<GenericResponse<Checklist>> updateChecklist(ChecklistParams params);
 
   ResultFuture<GenericResponse<Checklist>> getChecklistDetails(String params);
 
   ResultFuture<BaseResponse> deleteChecklist(String params);
+
+  ResultFuture<GenericResponse<ChecklistAnalytics>> getAnalytics(AnalyticsParams params);
 
   ResultFuture<BaseResponse> moveCheckLists(MoveDeleteParams params);
 

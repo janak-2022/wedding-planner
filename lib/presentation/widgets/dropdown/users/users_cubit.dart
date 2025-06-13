@@ -28,12 +28,7 @@ class UsersCubit extends Cubit<UsersState> {
         items.value.clear();
         items.value.addAll(
           response.map((element) {
-            return DropDown(
-              id: element.id,
-              name: element.name,
-              capacity: 0,
-              allocated: 0,
-            );
+            return DropDown(id: element.id, name: element.name, capacity: 0, allocated: 0);
           }),
         );
         emit(UsersState.success());

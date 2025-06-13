@@ -15,8 +15,7 @@ abstract class LoginParams with _$LoginParams {
     @Default(false) bool rememberMe,
   }) = _LoginParams;
 
-  factory LoginParams.fromJson(Map<String, Object?> json) =>
-      _$LoginParamsFromJson(json);
+  factory LoginParams.fromJson(Map<String, Object?> json) => _$LoginParamsFromJson(json);
 }
 
 @freezed
@@ -29,12 +28,8 @@ abstract class InitialData with _$InitialData {
     @Default(false) bool isAuthenticated,
   }) = _InitialData;
 
-  factory InitialData.authenticated() => InitialData(
-    isIntroCompleted: true,
-    isCurrencyUpdated: true,
-    isAuthenticated: true,
-  );
+  factory InitialData.authenticated() =>
+      InitialData(isIntroCompleted: true, isCurrencyUpdated: true, isAuthenticated: true);
 
-  factory InitialData.fromJson(Map<String, Object?> json) =>
-      _$InitialDataFromJson(json);
+  factory InitialData.fromJson(Map<String, Object?> json) => _$InitialDataFromJson(json);
 }

@@ -26,15 +26,10 @@ class RegisterScreen extends StatelessWidget {
             children: [
               Text(
                 context.strings.signupTitle,
-                style: context.textStyles.textStyle28.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                style: context.textStyles.textStyle28.copyWith(fontWeight: FontWeight.w700),
               ),
               SizedBox(height: 10),
-              Text(
-                context.strings.signupSubtitle,
-                style: context.textStyles.textStyle14,
-              ),
+              Text(context.strings.signupSubtitle, style: context.textStyles.textStyle14),
               SizedBox(height: 30),
               _UserDetailsWidget(),
               SizedBox(height: 16),
@@ -42,14 +37,9 @@ class RegisterScreen extends StatelessWidget {
               SizedBox(height: 30),
               Text(
                 context.strings.alreadyHaveAnAccount,
-                style: context.textStyles.textStyle16.copyWith(
-                  fontWeight: FontWeight.w500,
-                ),
+                style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w500),
               ),
-              TextButton(
-                child: Text(context.strings.login),
-                onPressed: () => context.pop(),
-              ),
+              TextButton(child: Text(context.strings.login), onPressed: () => context.pop()),
             ],
           ),
         ),
@@ -108,10 +98,7 @@ class _UserDetailsWidget extends StatelessWidget {
           textInputAction: TextInputAction.next,
           prefixIcon: SvgPicture.asset(AppIcons.icLock),
           validator: (value) {
-            return context.validator.validateConfirmPassword(
-              cubit.password.text,
-              value,
-            );
+            return context.validator.validateConfirmPassword(cubit.password.text, value);
           },
         ),
       ],
@@ -135,10 +122,7 @@ class _InvitationCodeWidget extends StatelessWidget {
           icon: SvgPicture.asset(AppIcons.icInfo, width: 16, height: 16),
           style: TextButton.styleFrom(foregroundColor: AppColors.cTextDark),
           onPressed: () {
-            showInvitationInformationDialog(
-              context,
-              message: context.strings.invitationDetails,
-            );
+            showInvitationInformationDialog(context, message: context.strings.invitationDetails);
           },
         ),
         SizedBox(height: 10),

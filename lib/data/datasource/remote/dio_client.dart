@@ -45,8 +45,7 @@ class DioClient {
             case DioExceptionType.receiveTimeout:
               error = DioException(
                 requestOptions: error.requestOptions,
-                error:
-                    'Connection timeout. Please check your internet connection.',
+                error: 'Connection timeout. Please check your internet connection.',
                 type: error.type,
               );
               break;
@@ -71,8 +70,7 @@ class DioClient {
                 case 403:
                   error = DioException(
                     requestOptions: error.requestOptions,
-                    error:
-                        'Forbidden. You don\'t have permission to access this resource.',
+                    error: 'Forbidden. You don\'t have permission to access this resource.',
                     type: error.type,
                     response: error.response,
                   );

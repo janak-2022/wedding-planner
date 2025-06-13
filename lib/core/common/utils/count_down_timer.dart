@@ -17,9 +17,7 @@ class CountdownTimer {
       if (remainingTime.value.inSeconds == 0) {
         _timer?.cancel();
       } else {
-        remainingTime.value = Duration(
-          seconds: remainingTime.value.inSeconds - 1,
-        );
+        remainingTime.value = Duration(seconds: remainingTime.value.inSeconds - 1);
       }
     });
   }

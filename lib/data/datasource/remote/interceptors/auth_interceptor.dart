@@ -7,10 +7,7 @@ class AuthInterceptor extends Interceptor {
   final PreferenceManager _preference;
 
   @override
-  void onRequest(
-    RequestOptions options,
-    RequestInterceptorHandler handler,
-  ) async {
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
     if (options.uri.toString().contains(options.baseUrl)) {
       final token = await _preference.getToken();
       final id = await (await _preference.getWedding())?.id ?? '';

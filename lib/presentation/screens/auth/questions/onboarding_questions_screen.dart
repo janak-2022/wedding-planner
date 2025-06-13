@@ -28,10 +28,10 @@ class OnboardingQuestionsScreen extends StatelessWidget {
                 OnboardingQuestionDateWidget(),
                 ...snapshot == null
                     ? [
-                      OnboardingQuestionYearWidget(),
-                      OnboardingQuestionSeasonWidget(),
-                      OnboardingQuestionDayWidget(),
-                    ]
+                        OnboardingQuestionYearWidget(),
+                        OnboardingQuestionSeasonWidget(),
+                        OnboardingQuestionDayWidget(),
+                      ]
                     : [],
                 OnboardingQuestionPartnerWidget(),
                 OnboardingQuestionBudgetWidget(),

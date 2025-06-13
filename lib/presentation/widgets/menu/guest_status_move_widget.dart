@@ -29,9 +29,7 @@ class _GuestStatusMoveWidgetState extends State<GuestStatusMoveWidget> {
                   SizedBox(width: 20),
                   Text(
                     context.strings.moveTo,
-                    style: context.textStyles.textStyle22.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
                   ),
                   Spacer(),
                   IconButton(
@@ -101,11 +99,7 @@ class _GuestStatusMoveWidgetState extends State<GuestStatusMoveWidget> {
 }
 
 class _StatusItemWidget extends StatelessWidget {
-  const _StatusItemWidget({
-    required this.item,
-    this.checked = false,
-    required this.onTap,
-  });
+  const _StatusItemWidget({required this.item, this.checked = false, required this.onTap});
 
   final Status item;
   final bool checked;
@@ -123,16 +117,10 @@ class _StatusItemWidget extends StatelessWidget {
           alignment: Alignment.centerLeft,
           iconSize: 22,
           shape: RoundedRectangleBorder(
-            side: BorderSide(
-              color: checked
-                  ? Theme.of(context).primaryColor
-                  : AppColors.cDivider,
-            ),
+            side: BorderSide(color: checked ? Theme.of(context).primaryColor : AppColors.cDivider),
             borderRadius: BorderRadius.circular(10),
           ),
-          textStyle: context.textStyles.textStyle16.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          textStyle: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
           padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
         ),
         child: Row(
@@ -152,9 +140,7 @@ class _StatusItemWidget extends StatelessWidget {
             Spacer(),
             Icon(
               Icons.radio_button_checked_rounded,
-              color: checked
-                  ? Theme.of(context).primaryColor
-                  : Colors.transparent,
+              color: checked ? Theme.of(context).primaryColor : Colors.transparent,
             ),
           ],
         ),

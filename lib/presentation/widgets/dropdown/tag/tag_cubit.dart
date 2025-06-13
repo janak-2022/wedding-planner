@@ -9,8 +9,7 @@ part 'tag_cubit.freezed.dart';
 part 'tag_state.dart';
 
 class TagCubit extends Cubit<TagState> {
-  TagCubit(this._getTagsUC, this._createTagUC, this._updateTagUC)
-    : super(const TagState.initial());
+  TagCubit(this._getTagsUC, this._createTagUC, this._updateTagUC) : super(const TagState.initial());
 
   final GetTagsUC _getTagsUC;
   final CreateTagUC _createTagUC;
@@ -54,11 +53,7 @@ class TagCubit extends Cubit<TagState> {
     );
   }
 
-  Future<void> onUpdateTag(
-    BuildContext context, {
-    required String id,
-    required String name,
-  }) async {
+  Future<void> onUpdateTag(BuildContext context, {required String id, required String name}) async {
     isLoading.value = true;
 
     final params = DropDownParams(id: id, name: name);

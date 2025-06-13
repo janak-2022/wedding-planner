@@ -29,8 +29,7 @@ class AppColors {
 
   static MaterialColor get greenPrimarySwatch => _getSwatchColor(greenPrimary);
 
-  static MaterialColor get orangePrimarySwatch =>
-      _getSwatchColor(orangePrimary);
+  static MaterialColor get orangePrimarySwatch => _getSwatchColor(orangePrimary);
 
   static MaterialColor _getSwatchColor(Color color) {
     return MaterialColor(color.toARGB32(), <int, Color>{

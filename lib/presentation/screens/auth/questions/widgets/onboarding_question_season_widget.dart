@@ -27,7 +27,7 @@ class OnboardingQuestionSeasonWidget extends StatelessWidget {
             value: snapshot.text,
             onChanged: (value, index) => cubit.season.text = value,
           );
-        }
+        },
       ),
     );
   }

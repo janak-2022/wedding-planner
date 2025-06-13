@@ -4,10 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestAccommodationsWidget extends StatelessWidget {
-  const GuestAccommodationsWidget({
-    required this.notifier,
-    this.editable = true,
-  });
+  const GuestAccommodationsWidget({required this.notifier, this.editable = true});
 
   final ValueNotifier<DropDown?> notifier;
   final bool editable;
@@ -75,10 +72,7 @@ class GuestAccommodationsWidget extends StatelessWidget {
     );
   }
 
-  Future<void> _showAccommodationDialog(
-    BuildContext context, {
-    DropDown? item,
-  }) async {
+  Future<void> _showAccommodationDialog(BuildContext context, {DropDown? item}) async {
     await showFixedHeightBottomSheetDialog<DropDown>(
       context,
       fixedHeight: 320,
@@ -93,12 +87,10 @@ class _AccommodationCreateWidget extends StatefulWidget {
   final DropDown? item;
 
   @override
-  State<_AccommodationCreateWidget> createState() =>
-      _AccommodationCreateWidgetState();
+  State<_AccommodationCreateWidget> createState() => _AccommodationCreateWidgetState();
 }
 
-class _AccommodationCreateWidgetState
-    extends State<_AccommodationCreateWidget> {
+class _AccommodationCreateWidgetState extends State<_AccommodationCreateWidget> {
   final formKey = GlobalKey<FormState>();
 
   final name = TextEditingController();
@@ -136,9 +128,7 @@ class _AccommodationCreateWidgetState
                   widget.item != null
                       ? context.strings.editAccommodation
                       : context.strings.addNewAccommodation,
-                  style: context.textStyles.textStyle22.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
                 ),
                 SizedBox(height: 16),
                 InputTextWidget(
@@ -148,10 +138,8 @@ class _AccommodationCreateWidgetState
                   enabled: !snapshot,
                   textInputAction: TextInputAction.next,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
-                  validator: (value) => context.validator.validateEmptyField(
-                    value,
-                    context.strings.erRoomNameEmpty,
-                  ),
+                  validator: (value) =>
+                      context.validator.validateEmptyField(value, context.strings.erRoomNameEmpty),
                 ),
                 SizedBox(height: 16),
                 InputTextWidget(

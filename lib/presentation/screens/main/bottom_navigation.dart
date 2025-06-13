@@ -37,9 +37,7 @@ class BottomNavigation extends StatelessWidget {
           child: BottomNavigationBar(
             currentIndex: navigationShell.currentIndex,
             type: BottomNavigationBarType.fixed,
-            selectedIconTheme: IconThemeData(
-              color: Theme.of(context).primaryColor,
-            ),
+            selectedIconTheme: IconThemeData(color: Theme.of(context).primaryColor),
             unselectedIconTheme: IconThemeData(color: AppColors.cTextLight),
             selectedItemColor: Theme.of(context).primaryColor,
             unselectedItemColor: AppColors.cTextLight,
@@ -109,10 +107,7 @@ class BottomMenuItem {
       icon: SvgPicture.asset(icon),
       activeIcon: SvgPicture.asset(
         activeIcon,
-        colorFilter: ColorFilter.mode(
-          Theme.of(context).primaryColor,
-          BlendMode.srcIn,
-        ),
+        colorFilter: ColorFilter.mode(Theme.of(context).primaryColor, BlendMode.srcIn),
       ),
       label: label,
     );

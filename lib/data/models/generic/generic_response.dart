@@ -22,8 +22,7 @@ abstract class BaseResponse with _$BaseResponse, _ResponseFields {
     @Default('') String token,
   }) = _BaseResponse;
 
-  factory BaseResponse.fromJson(Map<String, Object?> json) =>
-      _$BaseResponseFromJson(json);
+  factory BaseResponse.fromJson(Map<String, Object?> json) => _$BaseResponseFromJson(json);
 }
 
 @Freezed(genericArgumentFactories: true)
@@ -41,8 +40,6 @@ abstract class GenericResponse<T> with _$GenericResponse<T>, _ResponseFields {
     return GenericResponse(status: 200, message: message, data: data);
   }
 
-  factory GenericResponse.fromJson(
-    Map<String, dynamic> json,
-    T Function(Object?) fromJsonT,
-  ) => _$GenericResponseFromJson(json, fromJsonT);
+  factory GenericResponse.fromJson(Map<String, dynamic> json, T Function(Object?) fromJsonT) =>
+      _$GenericResponseFromJson(json, fromJsonT);
 }

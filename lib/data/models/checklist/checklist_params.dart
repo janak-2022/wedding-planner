@@ -28,8 +28,7 @@ abstract class ChecklistParams with _$ChecklistParams {
     List<String>? tag,
   }) = _ChecklistParams;
 
-  factory ChecklistParams.fromJson(Map<String, dynamic> json) =>
-      _$ChecklistParamsFromJson(json);
+  factory ChecklistParams.fromJson(Map<String, dynamic> json) => _$ChecklistParamsFromJson(json);
 }
 
 String? _dateToString(DateTime? value) => value?.toIso8601String();

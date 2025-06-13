@@ -7,15 +7,11 @@ part 'failures.freezed.dart';
 abstract class Failure with _$Failure {
   const Failure._();
 
-  const factory Failure.cache({
-    required String message,
-    required dynamic statusCode,
-  }) = CacheFailure;
+  const factory Failure.cache({required String message, required dynamic statusCode}) =
+      CacheFailure;
 
-  const factory Failure.network({
-    required String message,
-    required dynamic statusCode,
-  }) = NetworkFailure;
+  const factory Failure.network({required String message, required dynamic statusCode}) =
+      NetworkFailure;
 
   const factory Failure.api({
     required String message,
@@ -32,10 +28,6 @@ abstract class Failure with _$Failure {
   }
 
   factory Failure.fromApiException(ApiException e) {
-    return Failure.api(
-      message: e.message,
-      statusCode: e.statusCode,
-      body: e.body,
-    );
+    return Failure.api(message: e.message, statusCode: e.statusCode, body: e.body);
   }
 }

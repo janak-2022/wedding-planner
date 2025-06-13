@@ -24,9 +24,7 @@ class LandingScreen extends StatelessWidget {
                 itemBuilder: (BuildContext context, int index) {
                   return Stack(
                     children: [
-                      _PageBackgroundWidget(
-                        imagePath: snapshot[index].imagePath,
-                      ),
+                      _PageBackgroundWidget(imagePath: snapshot[index].imagePath),
                       Positioned(
                         left: 20,
                         right: 20,
@@ -40,19 +38,12 @@ class LandingScreen extends StatelessWidget {
                   );
                 },
               ),
-              Positioned(
-                top: 55,
-                right: 20,
-                child: _PageSkipButtonWidget(pages: snapshot),
-              ),
+              Positioned(top: 55, right: 20, child: _PageSkipButtonWidget(pages: snapshot)),
               Positioned(
                 bottom: 50,
                 left: 20,
                 right: 20,
-                child: SizedBox(
-                  height: 100,
-                  child: _PageControlsWidget(pages: snapshot),
-                ),
+                child: SizedBox(height: 100, child: _PageControlsWidget(pages: snapshot)),
               ),
             ],
           );
@@ -110,10 +101,7 @@ class _PageContentWidget extends StatelessWidget {
           ),
         ),
         SizedBox(height: 10),
-        Text(
-          message,
-          style: context.textStyles.textStyle14.copyWith(color: Colors.white),
-        ),
+        Text(message, style: context.textStyles.textStyle14.copyWith(color: Colors.white)),
       ],
     );
   }
@@ -140,9 +128,7 @@ class _PageSkipButtonWidget extends StatelessWidget {
                   foregroundColor: Colors.white,
                   side: BorderSide(color: Colors.white),
                   elevation: 10,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   minimumSize: Size.zero,
                   padding: EdgeInsets.symmetric(vertical: 0, horizontal: 12),
                   textStyle: context.textStyles.textStyle16.copyWith(
@@ -182,9 +168,7 @@ class _PageControlsWidget extends StatelessWidget {
                   height: 6,
                   width: snapshot == index ? 12 : 10,
                   decoration: BoxDecoration(
-                    color: snapshot == index
-                        ? AppColors.greenPrimary
-                        : Colors.white.withAlpha(102),
+                    color: snapshot == index ? AppColors.greenPrimary : Colors.white.withAlpha(102),
                     shape: BoxShape.circle,
                   ),
                 ),

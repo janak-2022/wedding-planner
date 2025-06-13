@@ -14,8 +14,7 @@ class ItemSelectionListWidget extends StatefulWidget {
   final void Function(String value, int index) onChanged;
 
   @override
-  State<ItemSelectionListWidget> createState() =>
-      _ItemSelectionListWidgetState();
+  State<ItemSelectionListWidget> createState() => _ItemSelectionListWidgetState();
 }
 
 class _ItemSelectionListWidgetState extends State<ItemSelectionListWidget> {
@@ -46,9 +45,7 @@ class _ItemSelectionListWidgetState extends State<ItemSelectionListWidget> {
                     ? Theme.of(context).primaryColor.withValues(alpha: 0.1)
                     : Colors.white,
                 border: Border.all(
-                  color: snapshot == item
-                      ? Theme.of(context).primaryColor
-                      : AppColors.cDivider,
+                  color: snapshot == item ? Theme.of(context).primaryColor : AppColors.cDivider,
                 ),
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -59,9 +56,7 @@ class _ItemSelectionListWidgetState extends State<ItemSelectionListWidget> {
                 },
                 style: TextButton.styleFrom(
                   padding: EdgeInsets.symmetric(vertical: 14, horizontal: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                   iconColor: Theme.of(context).primaryColor,
                 ),
                 child: Row(
@@ -74,9 +69,7 @@ class _ItemSelectionListWidgetState extends State<ItemSelectionListWidget> {
                         color: AppColors.cTextDark,
                       ),
                     ),
-                    snapshot == item
-                        ? Icon(Icons.radio_button_checked_rounded)
-                        : SizedBox.shrink(),
+                    snapshot == item ? Icon(Icons.radio_button_checked_rounded) : SizedBox.shrink(),
                   ],
                 ),
               ),

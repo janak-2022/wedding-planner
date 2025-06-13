@@ -42,9 +42,7 @@ class WeddingPlannerApp extends StatelessWidget {
             theme: tCubit.state,
             locale: lCubit.locale,
             localizationsDelegates: AppLocalization.delegates,
-            supportedLocales: AppLocalization.supportedLanguages.map(
-              (e) => e.locale,
-            ),
+            supportedLocales: AppLocalization.supportedLanguages.map((e) => e.locale),
             routerConfig: Routes().router,
           );
         },

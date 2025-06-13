@@ -33,9 +33,7 @@ class ResetPasswordScreen extends StatelessWidget {
                 children: [
                   Text(
                     context.strings.resetPasswordTitle,
-                    style: context.textStyles.textStyle28.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: context.textStyles.textStyle28.copyWith(fontWeight: FontWeight.w700),
                   ),
                   SizedBox(height: 10),
                   Text(
@@ -51,12 +49,8 @@ class ResetPasswordScreen extends StatelessWidget {
                     autoValidateMode: AutovalidateMode.onUserInteraction,
                     prefixIcon: SvgPicture.asset(AppIcons.icLock),
                     onSubmitted: (_) => cubit.onResetPassword(context),
-                    enabled: cubit.state.maybeWhen(
-                      loading: () => false,
-                      orElse: () => true,
-                    ),
-                    validator:
-                        (value) => context.validator.validatePassword(value),
+                    enabled: cubit.state.maybeWhen(loading: () => false, orElse: () => true),
+                    validator: (value) => context.validator.validatePassword(value),
                   ),
                   Spacer(),
                   InformationMessageWidget(),

@@ -31,9 +31,7 @@ class BudgetTabWidget extends StatelessWidget {
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                  color: field.hasError
-                      ? Theme.of(context).colorScheme.error
-                      : AppColors.cDivider,
+                  color: field.hasError ? Theme.of(context).colorScheme.error : AppColors.cDivider,
                 ),
               ),
               child: Row(
@@ -50,10 +48,7 @@ class BudgetTabWidget extends StatelessWidget {
                         field.didChange(tabs[index]);
                         onTabSelected?.call(tabs[index], index);
                       },
-                      child: _TabWidget(
-                        title: tabs[index],
-                        checked: selected == tabs[index],
-                      ),
+                      child: _TabWidget(title: tabs[index], checked: selected == tabs[index]),
                     ),
                   );
                 }),
@@ -95,9 +90,7 @@ class _TabWidget extends StatelessWidget {
       child: Text(
         title,
         style: context.textStyles.textStyle14.copyWith(
-          color: checked
-              ? Theme.of(context).primaryColorDark
-              : AppColors.cTextDark,
+          color: checked ? Theme.of(context).primaryColorDark : AppColors.cTextDark,
           fontWeight: FontWeight.w500,
         ),
       ),

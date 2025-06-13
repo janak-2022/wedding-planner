@@ -17,8 +17,7 @@ abstract class GuestGroup with _$GuestGroup {
     @Default([]) List<GuestAccommodation> accommodations,
   }) = _GuestGroup;
 
-  factory GuestGroup.fromJson(Map<String, dynamic> json) =>
-      _$GuestGroupFromJson(json);
+  factory GuestGroup.fromJson(Map<String, dynamic> json) => _$GuestGroupFromJson(json);
 
   bool get isGuestSelected {
     if (guests.isEmpty) {
@@ -26,8 +25,7 @@ abstract class GuestGroup with _$GuestGroup {
     }
 
     return guests.every((e) {
-      return e.selected &&
-          e.companions.every((companion) => companion.selected);
+      return e.selected && e.companions.every((companion) => companion.selected);
     });
   }
 
@@ -85,11 +83,7 @@ abstract class GuestGroup with _$GuestGroup {
   }
 
   List<String> getTableGuestIds() {
-    return tables
-        .expand((e) => e.guests)
-        .where((e) => e.selected)
-        .map((e) => e.id)
-        .toList();
+    return tables.expand((e) => e.guests).where((e) => e.selected).map((e) => e.id).toList();
   }
 
   List<String> getAccommodationGuestIds() {
@@ -119,13 +113,10 @@ abstract class GuestTable with _$GuestTable {
     @Default([]) List<Guest> guests,
     @Default(0) int tableAllocated,
     @Default(0) int tableCapacity,
-    @JsonKey(includeFromJson: false, includeToJson: false)
-    @Default(false)
-    bool selected,
+    @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool selected,
   }) = _GuestTable;
 
-  factory GuestTable.fromJson(Map<String, dynamic> json) =>
-      _$GuestTableFromJson(json);
+  factory GuestTable.fromJson(Map<String, dynamic> json) => _$GuestTableFromJson(json);
 
   bool get isGuestSelected {
     if (guests.isEmpty) {
@@ -133,8 +124,7 @@ abstract class GuestTable with _$GuestTable {
     }
 
     return guests.every((e) {
-      return e.selected &&
-          e.companions.every((companion) => companion.selected);
+      return e.selected && e.companions.every((companion) => companion.selected);
     });
   }
 
@@ -157,9 +147,7 @@ abstract class GuestAccommodation with _$GuestAccommodation {
     @Default([]) List<Guest> guests,
     @Default(0) int accommodationAllocated,
     @Default(0) int accommodationCapacity,
-    @JsonKey(includeFromJson: false, includeToJson: false)
-    @Default(false)
-    bool selected,
+    @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool selected,
   }) = _GuestAccommodation;
 
   factory GuestAccommodation.fromJson(Map<String, dynamic> json) =>
@@ -171,8 +159,7 @@ abstract class GuestAccommodation with _$GuestAccommodation {
     }
 
     return guests.every((e) {
-      return e.selected &&
-          e.companions.every((companion) => companion.selected);
+      return e.selected && e.companions.every((companion) => companion.selected);
     });
   }
 

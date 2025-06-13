@@ -6,6 +6,5 @@ class LoginUC extends UseCaseWithParams<BaseResponse, LoginParams> {
   final AuthRepository _repository;
 
   @override
-  ResultFuture<BaseResponse> call(LoginParams params) =>
-      _repository.login(params);
+  ResultFuture<BaseResponse> call(LoginParams params) => _repository.login(params);
 }

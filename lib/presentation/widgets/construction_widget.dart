@@ -7,9 +7,7 @@ class ConstructionWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      child: Center(
-        child: Text('Work In Progress', style: context.textStyles.textStyle18),
-      ),
+      child: Center(child: Text('Work In Progress', style: context.textStyles.textStyle18)),
     );
   }
 }

@@ -16,12 +16,10 @@ class ItemSelectionBottomSheetWidget extends StatefulWidget {
   final List<DropDown> items;
 
   @override
-  State<ItemSelectionBottomSheetWidget> createState() =>
-      _ItemSelectionBottomSheetWidgetState();
+  State<ItemSelectionBottomSheetWidget> createState() => _ItemSelectionBottomSheetWidgetState();
 }
 
-class _ItemSelectionBottomSheetWidgetState
-    extends State<ItemSelectionBottomSheetWidget> {
+class _ItemSelectionBottomSheetWidgetState extends State<ItemSelectionBottomSheetWidget> {
   final selector = ValueNotifier<DropDown?>(null);
   final controller = TextEditingController();
   final items = ValueNotifier<List<DropDown>>([]);
@@ -56,10 +54,7 @@ class _ItemSelectionBottomSheetWidgetState
             child: InputTextWidget(
               controller: controller,
               hintText: context.strings.search,
-              prefixIcon: Icon(
-                Icons.search_rounded,
-                color: AppColors.cTextLight,
-              ),
+              prefixIcon: Icon(Icons.search_rounded, color: AppColors.cTextLight),
               suffixIcon: ValueListenableBuilder(
                 valueListenable: controller,
                 builder: (context, snapshot, _) {
@@ -89,11 +84,7 @@ class _ItemSelectionBottomSheetWidgetState
             child: ValueListenableBuilder(
               valueListenable: items,
               builder: (context, snapshot, _) {
-                return _ContentWidget(
-                  icon: widget.icon,
-                  items: snapshot,
-                  selector: selector,
-                );
+                return _ContentWidget(icon: widget.icon, items: snapshot, selector: selector);
               },
             ),
           ),
@@ -124,9 +115,7 @@ class _TitleWidget extends StatelessWidget {
         SizedBox(width: 20),
         Text(
           context.strings.moveTo,
-          style: context.textStyles.textStyle22.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
+          style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
         ),
         Spacer(),
         IconButton(
@@ -146,11 +135,7 @@ class _TitleWidget extends StatelessWidget {
 }
 
 class _ContentWidget extends StatelessWidget {
-  const _ContentWidget({
-    required this.icon,
-    required this.items,
-    required this.selector,
-  });
+  const _ContentWidget({required this.icon, required this.items, required this.selector});
 
   final String icon;
   final List<DropDown> items;
@@ -202,16 +187,10 @@ class _StatusItemWidget extends StatelessWidget {
         alignment: Alignment.centerLeft,
         iconSize: 22,
         shape: RoundedRectangleBorder(
-          side: BorderSide(
-            color: checked
-                ? Theme.of(context).primaryColor
-                : AppColors.cDivider,
-          ),
+          side: BorderSide(color: checked ? Theme.of(context).primaryColor : AppColors.cDivider),
           borderRadius: BorderRadius.circular(10),
         ),
-        textStyle: context.textStyles.textStyle16.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
+        textStyle: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
         padding: EdgeInsets.symmetric(vertical: 14, horizontal: 14),
       ),
       child: Row(
@@ -222,9 +201,7 @@ class _StatusItemWidget extends StatelessWidget {
           Spacer(),
           Icon(
             Icons.radio_button_checked_rounded,
-            color: checked
-                ? Theme.of(context).primaryColor
-                : Colors.transparent,
+            color: checked ? Theme.of(context).primaryColor : Colors.transparent,
           ),
         ],
       ),

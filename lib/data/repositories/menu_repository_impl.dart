@@ -19,9 +19,7 @@ class MenuRepositoryImpl implements MenuRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<DropDown>> createMenu(
-    DropDownParams params,
-  ) async {
+  ResultFuture<GenericResponse<DropDown>> createMenu(DropDownParams params) async {
     try {
       final result = await _dataSource.createMenu(params);
       return Right(result);
@@ -33,9 +31,7 @@ class MenuRepositoryImpl implements MenuRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<DropDown>> updateMenu(
-    DropDownParams params,
-  ) async {
+  ResultFuture<GenericResponse<DropDown>> updateMenu(DropDownParams params) async {
     try {
       final result = await _dataSource.updateMenu(params);
       return Right(result);

@@ -34,12 +34,11 @@ class OnboardingQuestionPartnerWidget extends StatelessWidget {
                     flex: 4,
                     child: InputTextWidget(
                       controller: cubit.partnerName1,
-                      hintText:
-                          snapshot?.label == context.strings.groom
-                              ? context.strings.enterGroomName
-                              : snapshot?.label == context.strings.bride
-                              ? context.strings.enterBrideName
-                              : context.strings.enterName,
+                      hintText: snapshot?.label == context.strings.groom
+                          ? context.strings.enterGroomName
+                          : snapshot?.label == context.strings.bride
+                          ? context.strings.enterBrideName
+                          : context.strings.enterName,
                       autoValidateMode: AutovalidateMode.onUserInteraction,
                       validator: (value) {
                         return context.validator.validateEmptyField(
@@ -72,12 +71,11 @@ class OnboardingQuestionPartnerWidget extends StatelessWidget {
                     flex: 4,
                     child: InputTextWidget(
                       controller: cubit.partnerName2,
-                      hintText:
-                          snapshot?.label == context.strings.groom
-                              ? context.strings.enterGroomName
-                              : snapshot?.label == context.strings.bride
-                              ? context.strings.enterBrideName
-                              : context.strings.enterName,
+                      hintText: snapshot?.label == context.strings.groom
+                          ? context.strings.enterGroomName
+                          : snapshot?.label == context.strings.bride
+                          ? context.strings.enterBrideName
+                          : context.strings.enterName,
                       autoValidateMode: AutovalidateMode.onUserInteraction,
                       validator: (value) {
                         return context.validator.validateEmptyField(

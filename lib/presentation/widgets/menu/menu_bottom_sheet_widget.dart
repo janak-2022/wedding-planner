@@ -18,9 +18,7 @@ class MenuBottomSheetWidget extends StatelessWidget {
               SizedBox(width: 20),
               Text(
                 context.strings.menu,
-                style: context.textStyles.textStyle22.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
+                style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
               ),
               Spacer(),
               IconButton(
@@ -77,11 +75,7 @@ class _MenuItemWidget extends StatelessWidget {
   final String menuIcon;
   final VoidCallback onTap;
 
-  const _MenuItemWidget({
-    required this.menuTitle,
-    required this.menuIcon,
-    required this.onTap,
-  });
+  const _MenuItemWidget({required this.menuTitle, required this.menuIcon, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -96,9 +90,7 @@ class _MenuItemWidget extends StatelessWidget {
             SizedBox(width: 16),
             Text(
               menuTitle,
-              style: context.textStyles.textStyle16.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+              style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
             ),
           ],
         ),

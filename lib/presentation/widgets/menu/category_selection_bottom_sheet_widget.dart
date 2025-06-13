@@ -4,11 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CategorySelectionBottomSheetWidget extends StatefulWidget {
-  const CategorySelectionBottomSheetWidget({
-    super.key,
-    required this.items,
-    required this.error,
-  });
+  const CategorySelectionBottomSheetWidget({super.key, required this.items, required this.error});
 
   final String error;
   final List<Category> items;
@@ -18,8 +14,7 @@ class CategorySelectionBottomSheetWidget extends StatefulWidget {
       _CategorySelectionBottomSheetWidgetState();
 }
 
-class _CategorySelectionBottomSheetWidgetState
-    extends State<CategorySelectionBottomSheetWidget> {
+class _CategorySelectionBottomSheetWidgetState extends State<CategorySelectionBottomSheetWidget> {
   final selector = ValueNotifier<Category?>(null);
   final controller = TextEditingController();
   final items = ValueNotifier<List<Category>>([]);
@@ -54,10 +49,7 @@ class _CategorySelectionBottomSheetWidgetState
             child: InputTextWidget(
               controller: controller,
               hintText: context.strings.search,
-              prefixIcon: Icon(
-                Icons.search_rounded,
-                color: AppColors.cTextLight,
-              ),
+              prefixIcon: Icon(Icons.search_rounded, color: AppColors.cTextLight),
               suffixIcon: ValueListenableBuilder(
                 valueListenable: controller,
                 builder: (context, snapshot, _) {
@@ -118,9 +110,7 @@ class _TitleWidget extends StatelessWidget {
         SizedBox(width: 20),
         Text(
           context.strings.moveTo,
-          style: context.textStyles.textStyle22.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
+          style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
         ),
         Spacer(),
         IconButton(
@@ -168,11 +158,7 @@ class _ContentWidget extends StatelessWidget {
 }
 
 class _StatusItemWidget extends StatelessWidget {
-  const _StatusItemWidget({
-    required this.item,
-    this.checked = false,
-    required this.onTap,
-  });
+  const _StatusItemWidget({required this.item, this.checked = false, required this.onTap});
 
   final Category item;
   final bool checked;
@@ -190,31 +176,21 @@ class _StatusItemWidget extends StatelessWidget {
         alignment: Alignment.centerLeft,
         iconSize: 22,
         shape: RoundedRectangleBorder(
-          side: BorderSide(
-            color: checked
-                ? Theme.of(context).primaryColor
-                : AppColors.cDivider,
-          ),
+          side: BorderSide(color: checked ? Theme.of(context).primaryColor : AppColors.cDivider),
           borderRadius: BorderRadius.circular(10),
         ),
-        textStyle: context.textStyles.textStyle16.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
+        textStyle: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
         padding: EdgeInsets.symmetric(vertical: 14, horizontal: 14),
       ),
       child: Row(
         children: [
-          icon != null
-              ? CategoryIconWidget(icon: icon)
-              : SvgPicture.asset(AppIcons.icCategory),
+          icon != null ? CategoryIconWidget(icon: icon) : SvgPicture.asset(AppIcons.icCategory),
           SizedBox(width: 10),
           Text(item.name),
           Spacer(),
           Icon(
             Icons.radio_button_checked_rounded,
-            color: checked
-                ? Theme.of(context).primaryColor
-                : Colors.transparent,
+            color: checked ? Theme.of(context).primaryColor : Colors.transparent,
           ),
         ],
       ),

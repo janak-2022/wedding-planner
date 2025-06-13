@@ -11,12 +11,7 @@ class CountData {
 }
 
 class CountHeaderWidget extends StatelessWidget {
-  const CountHeaderWidget({
-    super.key,
-    required this.title,
-    required this.items,
-    this.isEdit,
-  });
+  const CountHeaderWidget({super.key, required this.title, required this.items, this.isEdit});
 
   final String title;
   final List<CountData> items;
@@ -44,9 +39,7 @@ class CountHeaderWidget extends StatelessWidget {
               Expanded(
                 child: Text(
                   '${title}: ${total}',
-                  style: context.textStyles.textStyle16.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -56,7 +49,7 @@ class CountHeaderWidget extends StatelessWidget {
                   onPressed: () {
                     showFixedHeightBottomSheetDialog<dynamic>(
                       context,
-                     fixedHeight: 300,
+                      fixedHeight: 300,
                       child: _AddBudgetWidget(),
                     );
                   },
@@ -94,9 +87,7 @@ class _StatusCountWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       mainAxisSize: items.length > 1 ? MainAxisSize.max : MainAxisSize.min,
       children: List.generate(items.length, (index) {
-        return _StatusTextWidget(
-          text: '${items[index].name} ${items[index].count}',
-        );
+        return _StatusTextWidget(text: '${items[index].name} ${items[index].count}');
       }),
     );
   }
@@ -109,12 +100,7 @@ class _StatusTextWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: context.textStyles.textStyle10.copyWith(
-        color: AppColors.cTextLight,
-      ),
-    );
+    return Text(text, style: context.textStyles.textStyle10.copyWith(color: AppColors.cTextLight));
   }
 }
 
@@ -130,16 +116,14 @@ class _AddBudgetWidget extends StatelessWidget {
           SizedBox(height: 10),
           Text(
             context.strings.addTotalBudget,
-            style: context.textStyles.textStyle22.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
+            style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
           ),
           SizedBox(height: 10),
           _BudgetTitleWidget(),
           SizedBox(height: 10),
           _BudgetAmountWidget(),
           SizedBox(height: 20),
-          ButtonWidget(text: context.strings.save, onPressed: () {},autoResize: false,),
+          ButtonWidget(text: context.strings.save, onPressed: () {}, autoResize: false),
         ],
       ),
     );
@@ -157,10 +141,7 @@ class _BudgetTitleWidget extends StatelessWidget {
       prefixIcon: SvgPicture.asset(AppIcons.icTaskTitle),
       textInputAction: TextInputAction.next,
       validator: (value) {
-        return context.validator.validateEmptyField(
-          value,
-          context.strings.erTitleEmpty,
-        );
+        return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
       },
     );
   }
@@ -177,10 +158,7 @@ class _BudgetAmountWidget extends StatelessWidget {
       prefixIcon: SvgPicture.asset(AppIcons.icCurrencyEuro),
       textInputAction: TextInputAction.next,
       validator: (value) {
-        return context.validator.validateEmptyField(
-          value,
-          context.strings.erTitleEmpty,
-        );
+        return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
       },
     );
   }

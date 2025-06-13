@@ -1,3 +1,4 @@
+export 'analytics/index.dart';
 export 'auth/index.dart';
 export 'category/index.dart';
 export 'checklist/index.dart';

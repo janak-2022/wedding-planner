@@ -27,9 +27,7 @@ class MoveDeleteContainerWidget extends StatelessWidget {
           TextButton(
             child: Text(context.strings.moveToButton),
             style: TextButton.styleFrom(
-              textStyle: context.textStyles.textStyle16.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+              textStyle: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
               tapTargetSize: MaterialTapTargetSize.padded,
             ),
@@ -39,9 +37,7 @@ class MoveDeleteContainerWidget extends StatelessWidget {
             child: Text(context.strings.delete),
             style: TextButton.styleFrom(
               foregroundColor: AppColors.cRed,
-              textStyle: context.textStyles.textStyle16.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+              textStyle: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
               tapTargetSize: MaterialTapTargetSize.padded,
             ),

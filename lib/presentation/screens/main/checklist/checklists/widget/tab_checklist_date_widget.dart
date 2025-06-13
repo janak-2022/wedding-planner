@@ -88,11 +88,7 @@ class TabChecklistDateWidget extends StatelessWidget {
 }
 
 class _ChecklistContentWidget extends StatelessWidget {
-  const _ChecklistContentWidget({
-    required this.items,
-    required this.onTap,
-    required this.onSelect,
-  });
+  const _ChecklistContentWidget({required this.items, required this.onTap, required this.onSelect});
 
   final List<ChecklistGroup> items;
   final void Function(Checklist item) onTap;
@@ -161,8 +157,7 @@ class _CollapsibleSectionWidget extends StatefulWidget {
   final Widget selectionWidget;
 
   @override
-  State<_CollapsibleSectionWidget> createState() =>
-      _CollapsibleSectionWidgetState();
+  State<_CollapsibleSectionWidget> createState() => _CollapsibleSectionWidgetState();
 }
 
 class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
@@ -176,9 +171,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final completed = widget.item.checklists
-        .where((e) => e.status == TaskStatus.done)
-        .length;
+    final completed = widget.item.checklists.where((e) => e.status == TaskStatus.done).length;
 
     final total = widget.item.checklists.length;
 
@@ -239,15 +232,10 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                               padding: EdgeInsets.zero,
                             ),
                             segments: [
-                              Segment(
-                                value: completed,
-                                color: Theme.of(context).primaryColor,
-                              ),
+                              Segment(value: completed, color: Theme.of(context).primaryColor),
                               Segment(
                                 value: total - completed,
-                                color: Theme.of(
-                                  context,
-                                ).primaryColor.getColorShade(10),
+                                color: Theme.of(context).primaryColor.getColorShade(10),
                               ),
                             ],
                           ),
@@ -280,11 +268,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
 }
 
 class _ChecklistTaskWidget extends StatelessWidget {
-  const _ChecklistTaskWidget({
-    required this.item,
-    required this.onTap,
-    required this.onSelect,
-  });
+  const _ChecklistTaskWidget({required this.item, required this.onTap, required this.onSelect});
 
   final Checklist item;
   final void Function(Checklist item) onTap;
@@ -308,15 +292,15 @@ class _ChecklistTaskWidget extends StatelessWidget {
           children: [
             cubit.selection.value
                 ? Padding(
-              padding: EdgeInsets.only(right: 10),
-              child: CheckboxWidget(
-                value: item.selected,
-                size: 20,
-                onChanged: (value) {
-                  onSelect.call(item.copyWith(selected: value));
-                },
-              ),
-            )
+                    padding: EdgeInsets.only(right: 10),
+                    child: CheckboxWidget(
+                      value: item.selected,
+                      size: 20,
+                      onChanged: (value) {
+                        onSelect.call(item.copyWith(selected: value));
+                      },
+                    ),
+                  )
                 : SizedBox.shrink(),
             Expanded(
               child: Column(
@@ -338,11 +322,7 @@ class _ChecklistTaskWidget extends StatelessWidget {
                         high: () {
                           return Padding(
                             padding: const EdgeInsets.only(left: 8),
-                            child: SvgPicture.asset(
-                              AppIcons.icFlag,
-                              height: 20,
-                              width: 20,
-                            ),
+                            child: SvgPicture.asset(AppIcons.icFlag, height: 20, width: 20),
                           );
                         },
                       ),
@@ -363,24 +343,19 @@ class _ChecklistTaskWidget extends StatelessWidget {
                           ? ShortNameWidget(name: item.assign?.name ?? '')
                           : SizedBox.shrink(),
                       Spacer(),
-                      (item.dueDate?.isBeforeToday ?? false) &&
-                          item.status != TaskStatus.done
+                      (item.dueDate?.isBeforeToday ?? false) && item.status != TaskStatus.done
                           ? ColoredLabelWidget(text: context.strings.overdue)
                           : SizedBox.shrink(),
                       SizedBox(width: 5),
                       item.status.when(
                         toDo: () => ColoredLabelWidget(
                           text: context.strings.todo,
-                          background: Theme.of(
-                            context,
-                          ).primaryColor.withAlpha(30),
+                          background: Theme.of(context).primaryColor.withAlpha(30),
                           foreground: Theme.of(context).primaryColorDark,
                         ),
                         inProgress: () => ColoredLabelWidget(
                           text: context.strings.inProgress,
-                          background: Theme.of(
-                            context,
-                          ).primaryColor.withAlpha(150),
+                          background: Theme.of(context).primaryColor.withAlpha(150),
                           foreground: Colors.white,
                         ),
                         done: () => ColoredLabelWidget(
@@ -400,4 +375,3 @@ class _ChecklistTaskWidget extends StatelessWidget {
     );
   }
 }
-

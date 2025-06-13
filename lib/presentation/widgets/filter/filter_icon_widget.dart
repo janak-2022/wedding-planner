@@ -15,10 +15,7 @@ class FilterIconWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 4, horizontal: 16),
       child: SvgPicture.asset(
         AppIcons.icFilter,
-        colorFilter: ColorFilter.mode(
-          Theme.of(context).primaryColorDark,
-          BlendMode.srcIn,
-        ),
+        colorFilter: ColorFilter.mode(Theme.of(context).primaryColorDark, BlendMode.srcIn),
       ),
     );
   }

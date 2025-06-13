@@ -13,11 +13,7 @@ abstract interface class ProfileDataSource {
 }
 
 class ProfileDataSourceImpl implements ProfileDataSource {
-  ProfileDataSourceImpl(
-    this._networkInfo,
-    this._preference,
-    this._retrofitService,
-  );
+  ProfileDataSourceImpl(this._networkInfo, this._preference, this._retrofitService);
 
   final NetworkInfo _networkInfo;
   final PreferenceManager _preference;
@@ -55,10 +51,7 @@ class ProfileDataSourceImpl implements ProfileDataSource {
         return response.data!;
       }
 
-      throw ApiException(
-        message: response.message,
-        statusCode: response.status,
-      );
+      throw ApiException(message: response.message, statusCode: response.status);
     } on ApiException {
       rethrow;
     } on NetworkException {

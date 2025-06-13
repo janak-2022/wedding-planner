@@ -28,11 +28,7 @@ class GuestEventWidget extends StatelessWidget {
                     Text(item.name, style: context.textStyles.textStyle16),
                     Spacer(),
                     InkWell(
-                      child: SvgPicture.asset(
-                        AppIcons.icEditDropdown,
-                        width: 18,
-                        height: 18,
-                      ),
+                      child: SvgPicture.asset(AppIcons.icEditDropdown, width: 18, height: 18),
                       onTap: () {
                         _showEventBottomSheetDialog(context, item: item);
                       },
@@ -60,10 +56,7 @@ class GuestEventWidget extends StatelessWidget {
     );
   }
 
-  Future<void> _showEventBottomSheetDialog(
-    BuildContext context, {
-    DropDown? item,
-  }) async {
+  Future<void> _showEventBottomSheetDialog(BuildContext context, {DropDown? item}) async {
     await showFixedHeightBottomSheetDialog<DropDown>(
       context,
       fixedHeight: 250,
@@ -113,12 +106,8 @@ class _EventCreateWidgetState extends State<_EventCreateWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  widget.item != null
-                      ? context.strings.editEvent
-                      : context.strings.addNewEvent,
-                  style: context.textStyles.textStyle22.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  widget.item != null ? context.strings.editEvent : context.strings.addNewEvent,
+                  style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
                 ),
                 SizedBox(height: 16),
                 InputTextWidget(
@@ -128,10 +117,8 @@ class _EventCreateWidgetState extends State<_EventCreateWidget> {
                   enabled: !snapshot,
                   textInputAction: TextInputAction.done,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
-                  validator: (value) => context.validator.validateEmptyField(
-                    value,
-                    context.strings.erEventNameEmpty,
-                  ),
+                  validator: (value) =>
+                      context.validator.validateEmptyField(value, context.strings.erEventNameEmpty),
                 ),
                 Spacer(),
                 ButtonWidget(
@@ -143,11 +130,7 @@ class _EventCreateWidgetState extends State<_EventCreateWidget> {
                       if (widget.item == null) {
                         cubit.onCreateEvent(context, name: name.text);
                       } else {
-                        cubit.onUpdateEvent(
-                          context,
-                          id: widget.item?.id ?? '',
-                          name: name.text,
-                        );
+                        cubit.onUpdateEvent(context, id: widget.item?.id ?? '', name: name.text);
                       }
                     }
                   },

@@ -81,9 +81,7 @@ class _InputTextWidgetState extends State<InputTextWidget> {
       textCapitalization: widget.textCapitalization,
       validator: widget.validator,
       cursorHeight: 16,
-      style: context.textStyles.textStyle16.copyWith(
-        fontWeight: FontWeight.w500,
-      ),
+      style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w500),
       onTapOutside: (event) {
         FocusManager.instance.primaryFocus?.unfocus();
       },
@@ -91,17 +89,12 @@ class _InputTextWidgetState extends State<InputTextWidget> {
         counterText: '',
         hintText: widget.hintText,
         prefixIcon: widget.prefixIcon != null
-            ? Padding(
-                padding: const EdgeInsets.only(left: 8, right: 0),
-                child: widget.prefixIcon,
-              )
+            ? Padding(padding: const EdgeInsets.only(left: 8, right: 0), child: widget.prefixIcon)
             : null,
         suffixIcon: widget.isPassword
             ? IconButton(
                 icon: SvgPicture.asset(
-                  _obscureText
-                      ? AppIcons.icPassword
-                      : AppIcons.icPasswordVisible,
+                  _obscureText ? AppIcons.icPassword : AppIcons.icPasswordVisible,
                 ),
                 onPressed: () {
                   setState(() {

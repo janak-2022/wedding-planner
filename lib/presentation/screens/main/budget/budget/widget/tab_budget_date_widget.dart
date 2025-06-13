@@ -94,9 +94,7 @@ class _BudgetDateWidget extends StatelessWidget {
               Spacer(),
               Text(
                 '500/1.500€',
-                style: context.textStyles.textStyle12.copyWith(
-                  fontWeight: FontWeight.w500,
-                ),
+                style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w500),
               ),
             ],
           ),

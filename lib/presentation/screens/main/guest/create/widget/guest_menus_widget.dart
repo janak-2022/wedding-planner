@@ -31,11 +31,7 @@ class GuestMenusWidget extends StatelessWidget {
 
                     editable
                         ? InkWell(
-                            child: SvgPicture.asset(
-                              AppIcons.icEditDropdown,
-                              width: 18,
-                              height: 18,
-                            ),
+                            child: SvgPicture.asset(AppIcons.icEditDropdown, width: 18, height: 18),
                             onTap: () {
                               _showMenuBottomSheetDialog(context, item: item);
                             },
@@ -66,10 +62,7 @@ class GuestMenusWidget extends StatelessWidget {
     );
   }
 
-  Future<void> _showMenuBottomSheetDialog(
-    BuildContext context, {
-    DropDown? item,
-  }) async {
+  Future<void> _showMenuBottomSheetDialog(BuildContext context, {DropDown? item}) async {
     await showFixedHeightBottomSheetDialog<DropDown>(
       context,
       fixedHeight: 250,
@@ -119,12 +112,8 @@ class _MenuCreateWidgetState extends State<_MenuCreateWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  widget.item != null
-                      ? context.strings.editMenu
-                      : context.strings.addNewMenu,
-                  style: context.textStyles.textStyle22.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  widget.item != null ? context.strings.editMenu : context.strings.addNewMenu,
+                  style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
                 ),
                 SizedBox(height: 16),
                 InputTextWidget(
@@ -134,10 +123,8 @@ class _MenuCreateWidgetState extends State<_MenuCreateWidget> {
                   enabled: !snapshot,
                   textInputAction: TextInputAction.done,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
-                  validator: (value) => context.validator.validateEmptyField(
-                    value,
-                    context.strings.erMenuNameEmpty,
-                  ),
+                  validator: (value) =>
+                      context.validator.validateEmptyField(value, context.strings.erMenuNameEmpty),
                 ),
                 Spacer(),
                 ButtonWidget(
@@ -149,11 +136,7 @@ class _MenuCreateWidgetState extends State<_MenuCreateWidget> {
                       if (widget.item == null) {
                         cubit.onCreateMenu(context, name: name.text);
                       } else {
-                        cubit.onUpdateMenu(
-                          context,
-                          id: widget.item?.id ?? '',
-                          name: name.text,
-                        );
+                        cubit.onUpdateMenu(context, id: widget.item?.id ?? '', name: name.text);
                       }
                     }
                   },

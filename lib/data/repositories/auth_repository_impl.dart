@@ -25,9 +25,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  ResultFuture<InitialData> setLanguageAndCurrency(
-    LanguageAndCurrency params,
-  ) async {
+  ResultFuture<InitialData> setLanguageAndCurrency(LanguageAndCurrency params) async {
     try {
       return Right(await _dataSource.setLanguageAndCurrency(params));
     } on CacheException catch (e) {
@@ -84,9 +82,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<VerificationData>> validateCode(
-    VerificationParams params,
-  ) async {
+  ResultFuture<GenericResponse<VerificationData>> validateCode(VerificationParams params) async {
     try {
       final result = await _dataSource.validateCode(params);
       return Right(result);

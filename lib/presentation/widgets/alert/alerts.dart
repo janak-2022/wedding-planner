@@ -4,15 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-Future<T?> _showAlert<T>({
-  required BuildContext context,
-  required Widget child,
-}) {
-  return showDialog<T>(
-    context: context,
-    barrierDismissible: false,
-    builder: (context) => child,
-  );
+Future<T?> _showAlert<T>({required BuildContext context, required Widget child}) {
+  return showDialog<T>(context: context, barrierDismissible: false, builder: (context) => child);
 }
 
 Future<bool?> showConfirmationDialog(
@@ -27,12 +20,8 @@ Future<bool?> showConfirmationDialog(
     child: AlertDialog(
       title: Text(title ?? context.strings.appName),
       content: Text(message),
-      titleTextStyle: context.textStyles.textStyle22.copyWith(
-        fontWeight: FontWeight.w700,
-      ),
-      contentTextStyle: context.textStyles.textStyle14.copyWith(
-        color: AppColors.cTextLight,
-      ),
+      titleTextStyle: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+      contentTextStyle: context.textStyles.textStyle14.copyWith(color: AppColors.cTextLight),
       backgroundColor: Colors.white,
       titlePadding: EdgeInsets.symmetric(vertical: 16, horizontal: 22),
       contentPadding: EdgeInsets.only(left: 22, right: 22, bottom: 20),
@@ -82,12 +71,8 @@ Future<bool?> showInformationDialog(
       contentPadding: EdgeInsets.only(left: 16, top: 5, right: 16, bottom: 20),
       actionsPadding: EdgeInsets.symmetric(vertical: 14, horizontal: 16),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      titleTextStyle: context.textStyles.textStyle22.copyWith(
-        fontWeight: FontWeight.w700,
-      ),
-      contentTextStyle: context.textStyles.textStyle14.copyWith(
-        color: AppColors.cTextLight,
-      ),
+      titleTextStyle: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+      contentTextStyle: context.textStyles.textStyle14.copyWith(color: AppColors.cTextLight),
       actions: <Widget>[
         ButtonWidget.elevated(
           text: positiveLabel ?? context.strings.yes,
@@ -140,16 +125,12 @@ Future<T?> showCustomDialog<T>(
             SizedBox(height: 10),
             Text(
               title,
-              style: context.textStyles.textStyle22.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
             ),
             SizedBox(height: 6),
             Text(
               message,
-              style: context.textStyles.textStyle14.copyWith(
-                color: AppColors.cTextLight,
-              ),
+              style: context.textStyles.textStyle14.copyWith(color: AppColors.cTextLight),
             ),
             SizedBox(height: 20),
             actions,
@@ -170,10 +151,7 @@ Future<bool?> showLogoutDialog(BuildContext context) {
   );
 }
 
-Future<bool?> showInvitationInformationDialog(
-  BuildContext context, {
-  required String message,
-}) {
+Future<bool?> showInvitationInformationDialog(BuildContext context, {required String message}) {
   return showInformationDialog(
     context,
     title: context.strings.information,
@@ -182,10 +160,7 @@ Future<bool?> showInvitationInformationDialog(
   );
 }
 
-Future<bool?> showDeleteConfirmationDialog(
-  BuildContext context, {
-  required String message,
-}) {
+Future<bool?> showDeleteConfirmationDialog(BuildContext context, {required String message}) {
   return showCustomDialog(
     context,
     icon: AppIcons.icDeleteDialog,

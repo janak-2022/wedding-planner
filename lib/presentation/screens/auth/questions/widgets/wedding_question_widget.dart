@@ -23,17 +23,9 @@ class WeddingQuestionWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ...(image?.isNotEmpty ?? false)
-              ? [
-                Center(child: SvgPicture.asset(image ?? "")),
-                SizedBox(height: 20),
-              ]
+              ? [Center(child: SvgPicture.asset(image ?? "")), SizedBox(height: 20)]
               : [],
-          Text(
-            title,
-            style: context.textStyles.textStyle28.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          Text(title, style: context.textStyles.textStyle28.copyWith(fontWeight: FontWeight.w700)),
           SizedBox(height: 10),
           Text(description, style: context.textStyles.textStyle14),
           SizedBox(height: 20),

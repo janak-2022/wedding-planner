@@ -59,10 +59,7 @@ class _BudgetExpanseTitleWidget extends StatelessWidget {
       prefixIcon: SvgPicture.asset(AppIcons.icTaskTitle),
       textInputAction: TextInputAction.next,
       validator: (value) {
-        return context.validator.validateEmptyField(
-          value,
-          context.strings.erTitleEmpty,
-        );
+        return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
       },
     );
   }
@@ -99,10 +96,7 @@ class _BudgetAmountWidget extends StatelessWidget {
       prefixIcon: SvgPicture.asset(AppIcons.icCurrencyEuro),
       textInputAction: TextInputAction.next,
       validator: (value) {
-        return context.validator.validateEmptyField(
-          value,
-          context.strings.erTitleEmpty,
-        );
+        return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
       },
     );
   }
@@ -115,11 +109,7 @@ class _BudgetPaymentTabsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tabs = [
-      context.strings.paid,
-      context.strings.planned,
-      context.strings.remaining,
-    ];
+    final tabs = [context.strings.paid, context.strings.planned, context.strings.remaining];
 
     return ValueListenableBuilder(
       valueListenable: type,
@@ -131,10 +121,8 @@ class _BudgetPaymentTabsWidget extends StatelessWidget {
             remaining: () => context.strings.remaining,
           ),
           tabs: tabs,
-          validator: (value) => context.validator.validateEmptyField(
-            value,
-            context.strings.erPaymentTypeEmpty,
-          ),
+          validator: (value) =>
+              context.validator.validateEmptyField(value, context.strings.erPaymentTypeEmpty),
           onTabSelected: (value, index) {
             type.value = PaymentType.values[index];
           },
@@ -191,16 +179,10 @@ class _BudgetPaymentWidget extends StatelessWidget {
           children: [
             Text(
               context.strings.payment,
-              style: context.textStyles.textStyle16.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+              style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
             ),
             SizedBox(width: 4),
-            Icon(
-              Icons.info_outline,
-              size: 16,
-              color: Theme.of(context).primaryColor,
-            ),
+            Icon(Icons.info_outline, size: 16, color: Theme.of(context).primaryColor),
           ],
         ),
         SizedBox(height: 10),
@@ -240,10 +222,7 @@ class _BudgetPaymentList extends StatelessWidget {
             },
             child: Row(
               children: [
-                Icon(
-                  Icons.add_circle_outline,
-                  color: AppColors.pinkPrimaryDark,
-                ),
+                Icon(Icons.add_circle_outline, color: AppColors.pinkPrimaryDark),
                 SizedBox(width: 6),
                 Text(
                   context.strings.addAttachment,
@@ -261,10 +240,7 @@ class _BudgetPaymentList extends StatelessWidget {
   }
 
   Future<void> _showPaymentBottomSheetDialog(BuildContext context) async {
-    await showBottomSheetDialog<dynamic>(
-      context,
-      child: CreatePaymentWidget(isEdit: false),
-    );
+    await showBottomSheetDialog<dynamic>(context, child: CreatePaymentWidget(isEdit: false));
   }
 }
 
@@ -286,9 +262,7 @@ class _BudgetPaymentItems extends StatelessWidget {
                   children: [
                     Text(
                       '1st Payment',
-                      style: context.textStyles.textStyle14.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: context.textStyles.textStyle14.copyWith(fontWeight: FontWeight.w600),
                     ),
                     ColoredLabelWidget(
                       text: "Paid",
@@ -302,15 +276,11 @@ class _BudgetPaymentItems extends StatelessWidget {
                   children: [
                     Text(
                       '18 Nov 23 ',
-                      style: context.textStyles.textStyle14.copyWith(
-                        color: AppColors.cTextLight,
-                      ),
+                      style: context.textStyles.textStyle14.copyWith(color: AppColors.cTextLight),
                     ),
                     Text(
                       '500€',
-                      style: context.textStyles.textStyle12.copyWith(
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w500),
                     ),
                   ],
                 ),
@@ -323,11 +293,7 @@ class _BudgetPaymentItems extends StatelessWidget {
             onTap: () {
               _showPaymentBottomSheetDialog(context);
             },
-            child: Icon(
-              Icons.chevron_right,
-              size: 20,
-              color: AppColors.cTextLight,
-            ),
+            child: Icon(Icons.chevron_right, size: 20, color: AppColors.cTextLight),
           ),
         ],
       ),
@@ -335,10 +301,7 @@ class _BudgetPaymentItems extends StatelessWidget {
   }
 
   Future<void> _showPaymentBottomSheetDialog(BuildContext context) async {
-    await showBottomSheetDialog<dynamic>(
-      context,
-      child: CreatePaymentWidget(isEdit: true),
-    );
+    await showBottomSheetDialog<dynamic>(context, child: CreatePaymentWidget(isEdit: true));
   }
 }
 
@@ -351,17 +314,12 @@ class _BudgetPendingPaymentWidget extends StatelessWidget {
       background: AppColors.pinkPrimarySwatch.shade200,
       child: Row(
         children: [
-          SvgPicture.asset(
-            AppIcons.icBudgetActive,
-            color: AppColors.pinkPrimarySwatch,
-          ),
+          SvgPicture.asset(AppIcons.icBudgetActive, color: AppColors.pinkPrimarySwatch),
           const SizedBox(width: 10),
           Text('Pending Payment ', style: context.textStyles.textStyle12),
           Text(
             '1.500€',
-            style: context.textStyles.textStyle12.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w600),
           ),
         ],
       ),
@@ -377,10 +335,7 @@ class _BudgetSupplierWidget extends StatelessWidget {
       background: AppColors.pinkPrimarySwatch.shade200,
       child: Row(
         children: [
-          SvgPicture.asset(
-            AppIcons.icSupplierActive,
-            color: AppColors.pinkPrimarySwatch,
-          ),
+          SvgPicture.asset(AppIcons.icSupplierActive, color: AppColors.pinkPrimarySwatch),
           const SizedBox(width: 10),
           Text('Go to Supplier ', style: context.textStyles.textStyle12),
 
@@ -406,10 +361,9 @@ class _BudgetBottomBarWidget extends StatelessWidget {
         onPressed: () {
           showCustomDialog(
             context,
-            icon:AppIcons.icConfirmation,
+            icon: AppIcons.icConfirmation,
             title: context.strings.confirmation,
-            message:
-                context.strings.confirmationPaymentMessage,
+            message: context.strings.confirmationPaymentMessage,
             actions: Row(
               children: [
                 Expanded(

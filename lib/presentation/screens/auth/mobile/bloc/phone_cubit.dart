@@ -53,20 +53,14 @@ class PhoneCubit extends Cubit<PhoneState> {
 
         _registerUser(context, params);
       } else {
-        final params = VerificationParams(
-          mobile: phone.mobileNumber,
-          dialCode: phone.plusDialCode,
-        );
+        final params = VerificationParams(mobile: phone.mobileNumber, dialCode: phone.plusDialCode);
 
         _forgotPassword(context, params);
       }
     }
   }
 
-  Future<void> _registerUser(
-    BuildContext context,
-    RegisterParams params,
-  ) async {
+  Future<void> _registerUser(BuildContext context, RegisterParams params) async {
     emit(const PhoneState.loading());
 
     (await _signupUC(params)).fold(
@@ -78,20 +72,14 @@ class PhoneCubit extends Cubit<PhoneState> {
         response.message.showToast();
         emit(PhoneState.success());
 
-        final params = VerificationParams(
-          mobile: phone.mobileNumber,
-          dialCode: phone.dialCode,
-        );
+        final params = VerificationParams(mobile: phone.mobileNumber, dialCode: phone.dialCode);
 
         PhoneVerifyRoute($extra: params).pushReplacement(context);
       },
     );
   }
 
-  Future<void> _forgotPassword(
-    BuildContext context,
-    VerificationParams params,
-  ) async {
+  Future<void> _forgotPassword(BuildContext context, VerificationParams params) async {
     emit(const PhoneState.loading());
 
     (await _forgotPasswordUC(params)).fold(
@@ -117,10 +105,7 @@ class PhoneCubit extends Cubit<PhoneState> {
   Future<void> resendVerificationCode(BuildContext context) async {
     emit(const PhoneState.resend());
 
-    final params = VerificationParams(
-      mobile: phone.mobileNumber,
-      dialCode: phone.plusDialCode,
-    );
+    final params = VerificationParams(mobile: phone.mobileNumber, dialCode: phone.plusDialCode);
 
     (await _resendCodeUC(params)).fold(
       (error) {
@@ -159,10 +144,7 @@ class PhoneCubit extends Cubit<PhoneState> {
     }
   }
 
-  Future<void> _verifyUser(
-    BuildContext context,
-    VerificationParams bodyParams,
-  ) async {
+  Future<void> _verifyUser(BuildContext context, VerificationParams bodyParams) async {
     emit(const PhoneState.loading());
 
     (await _verifyCodeUC(bodyParams)).fold(
@@ -183,10 +165,7 @@ class PhoneCubit extends Cubit<PhoneState> {
     );
   }
 
-  Future<void> _validateOTP(
-    BuildContext context,
-    VerificationParams bodyParams,
-  ) async {
+  Future<void> _validateOTP(BuildContext context, VerificationParams bodyParams) async {
     emit(const PhoneState.loading());
 
     (await _validateCodeUC(bodyParams)).fold(
@@ -198,10 +177,7 @@ class PhoneCubit extends Cubit<PhoneState> {
         response.message.showToast();
         emit(PhoneState.success());
 
-        final params = bodyParams.copyWith(
-          hash: response.data?.hash,
-          otp: null,
-        );
+        final params = bodyParams.copyWith(hash: response.data?.hash, otp: null);
 
         ResetPasswordRoute($extra: params).pushReplacement(context);
       },

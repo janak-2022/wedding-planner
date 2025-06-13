@@ -9,8 +9,7 @@ class ChecklistScreen extends StatefulWidget {
   State<ChecklistScreen> createState() => _ChecklistScreenState();
 }
 
-class _ChecklistScreenState extends State<ChecklistScreen>
-    with SingleTickerProviderStateMixin {
+class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProviderStateMixin {
   TabController? _tabController;
 
   @override
@@ -83,9 +82,7 @@ class _ChecklistScreenState extends State<ChecklistScreen>
                 title: snapshot
                     ? '${context.strings.selected} ($count)'
                     : context.strings.checklist,
-                onFilter: snapshot
-                    ? null
-                    : (type) => _onMenuChanged(context, type),
+                onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
                 onClose: !snapshot
                     ? null
                     : () {
@@ -119,8 +116,7 @@ class _ChecklistScreenState extends State<ChecklistScreen>
                       }),
                       onTap: (index) {
                         if (state.isLoading || state.isRefreshing) {
-                          _tabController?.index =
-                              _tabController?.previousIndex ?? 0;
+                          _tabController?.index = _tabController?.previousIndex ?? 0;
                         } else {
                           cubit.currentPage.value = index;
                           cubit.getChecklists();

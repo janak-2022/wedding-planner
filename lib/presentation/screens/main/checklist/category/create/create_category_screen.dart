@@ -94,21 +94,14 @@ class _CategoryItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CreateCategoryCubit>();
 
-    final icons = CategoryIcon.values
-        .where((icon) => icon.category == category)
-        .toList();
+    final icons = CategoryIcon.values.where((icon) => icon.category == category).toList();
 
     if (icons.isEmpty) return const SizedBox();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: context.textStyles.textStyle16.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
+        Text(title, style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600)),
         SizedBox(height: 10),
         BorderedContainerWidget(
           padding: EdgeInsets.symmetric(vertical: 6, horizontal: 10),
@@ -178,10 +171,7 @@ class _BottomButtonWidget extends StatelessWidget {
                       AppIcons.icDelete,
                       width: 18,
                       height: 18,
-                      colorFilter: ColorFilter.mode(
-                        AppColors.cRed,
-                        BlendMode.srcIn,
-                      ),
+                      colorFilter: ColorFilter.mode(AppColors.cRed, BlendMode.srcIn),
                     ),
                     style: TextButton.styleFrom(
                       foregroundColor: AppColors.cRed,

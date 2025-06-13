@@ -2,12 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class ColoredLabelWidget extends StatelessWidget {
-  const ColoredLabelWidget({
-    super.key,
-    required this.text,
-    this.background,
-    this.foreground,
-  });
+  const ColoredLabelWidget({super.key, required this.text, this.background, this.foreground});
 
   final String text;
   final Color? background;

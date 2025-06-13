@@ -11,17 +11,11 @@ Future<ContactType?> showContactAlert(BuildContext context) {
       actions: [
         CupertinoActionSheetAction(
           onPressed: () => context.pop(ContactType.contact),
-          child: Text(
-            context.strings.addFromContact,
-            style: context.textStyles.textStyle18,
-          ),
+          child: Text(context.strings.addFromContact, style: context.textStyles.textStyle18),
         ),
         CupertinoActionSheetAction(
           onPressed: () => context.pop(ContactType.manually),
-          child: Text(
-            context.strings.addManually,
-            style: context.textStyles.textStyle18,
-          ),
+          child: Text(context.strings.addManually, style: context.textStyles.textStyle18),
         ),
       ],
       cancelButton: SizedBox(

@@ -19,10 +19,7 @@ class ContainerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: padding,
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: borderRadius,
-      ),
+      decoration: BoxDecoration(color: background, borderRadius: borderRadius),
       child: child,
     );
   }

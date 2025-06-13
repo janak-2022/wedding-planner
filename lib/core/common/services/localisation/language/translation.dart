@@ -704,4 +704,6 @@ abstract interface class Translation {
   String get excel;
 
   String get pdf;
+
+  String get checklistAnalytics;
 }

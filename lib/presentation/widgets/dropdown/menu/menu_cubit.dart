@@ -37,10 +37,7 @@ class MenuCubit extends Cubit<MenuState> {
     );
   }
 
-  Future<void> onCreateMenu(
-    BuildContext context, {
-    required String name,
-  }) async {
+  Future<void> onCreateMenu(BuildContext context, {required String name}) async {
     isLoading.value = true;
 
     final params = DropDownParams(name: name);

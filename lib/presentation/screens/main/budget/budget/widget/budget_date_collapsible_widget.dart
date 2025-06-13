@@ -15,12 +15,10 @@ class BudgetDateCollapsibleWidget extends StatefulWidget {
   final Widget content;
 
   @override
-  State<BudgetDateCollapsibleWidget> createState() =>
-      _BudgetDateCollapsibleWidgetState();
+  State<BudgetDateCollapsibleWidget> createState() => _BudgetDateCollapsibleWidgetState();
 }
 
-class _BudgetDateCollapsibleWidgetState
-    extends State<BudgetDateCollapsibleWidget> {
+class _BudgetDateCollapsibleWidgetState extends State<BudgetDateCollapsibleWidget> {
   late ValueNotifier<bool> _isExpanded;
 
   @override

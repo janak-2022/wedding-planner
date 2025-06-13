@@ -47,13 +47,9 @@ class _CollapsibleSectionWidgetState extends State<CollapsibleWidget> {
               duration: const Duration(milliseconds: 100),
               curve: Curves.easeInOut,
               alignment: Alignment.topCenter,
-              child:
-                  snapshot
-                      ? Padding(
-                        padding: const EdgeInsets.only(top: 10),
-                        child: widget.content,
-                      )
-                      : const SizedBox.shrink(),
+              child: snapshot
+                  ? Padding(padding: const EdgeInsets.only(top: 10), child: widget.content)
+                  : const SizedBox.shrink(),
             ),
           ],
         );

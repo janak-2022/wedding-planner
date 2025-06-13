@@ -6,6 +6,5 @@ class ExportUC extends UseCaseWithParams<GenericResponse<Export>, ExportParams> 
   final ImportExportRepository _repository;
 
   @override
-  ResultFuture<GenericResponse<Export>> call(ExportParams params) =>
-      _repository.export(params);
+  ResultFuture<GenericResponse<Export>> call(ExportParams params) => _repository.export(params);
 }

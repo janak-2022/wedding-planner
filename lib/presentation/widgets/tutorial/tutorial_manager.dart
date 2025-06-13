@@ -25,10 +25,7 @@ class TutorialData {
         TargetContent(
           align: ContentAlign.bottom,
           builder: (ctx, controller) {
-            return TutorialContentWidget(
-              title: title,
-              description: description,
-            );
+            return TutorialContentWidget(title: title, description: description);
           },
         ),
       ],
@@ -67,9 +64,7 @@ class TutorialManager {
       onFinish: () {
         completeTutorial(tutorialId);
       },
-      onClickTarget: (target) {
-
-      },
+      onClickTarget: (target) {},
     ).show(context: context);
   }
 

@@ -16,6 +16,8 @@ abstract interface class ChecklistDataSource {
 
   Future<BaseResponse> deleteChecklist(String params);
 
+  Future<GenericResponse<ChecklistAnalytics>> getAnalytics(AnalyticsParams params);
+
   Future<BaseResponse> moveCheckLists(MoveDeleteParams params);
 
   Future<BaseResponse> deleteCheckLists(MoveDeleteParams params);
@@ -43,9 +45,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   }
 
   @override
-  Future<GenericResponse<Checklist>> createChecklist(
-    ChecklistParams params,
-  ) async {
+  Future<GenericResponse<Checklist>> createChecklist(ChecklistParams params) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.createChecklist(params);
@@ -70,10 +70,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
 
       final details = await getChecklistDetails(response.data?.id ?? '');
 
-      return GenericResponse.success(
-        message: response.message,
-        data: details.data,
-      );
+      return GenericResponse.success(message: response.message, data: details.data);
     } on ApiException {
       rethrow;
     } on NetworkException {
@@ -82,9 +79,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   }
 
   @override
-  Future<GenericResponse<Checklist>> updateChecklist(
-    ChecklistParams params,
-  ) async {
+  Future<GenericResponse<Checklist>> updateChecklist(ChecklistParams params) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.updateChecklist(params.id ?? '', params);
@@ -109,10 +104,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
 
       final details = await getChecklistDetails(params.id ?? '');
 
-      return GenericResponse.success(
-        message: response.message,
-        data: details.data,
-      );
+      return GenericResponse.success(message: response.message, data: details.data);
     } on ApiException {
       rethrow;
     } on NetworkException {
@@ -143,6 +135,25 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
       });
 
       return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<ChecklistAnalytics>> getAnalytics(AnalyticsParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.getChecklistAnalytics(params);
+      });
+
+      if (response.data != null) {
+        return response;
+      }
+
+      throw ApiException(statusCode: response.status, message: response.message);
     } on ApiException {
       rethrow;
     } on NetworkException {

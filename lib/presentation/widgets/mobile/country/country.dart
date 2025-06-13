@@ -17,9 +17,7 @@ abstract class CountryItem with _$CountryItem {
   factory CountryItem.defaultCountry() =>
       const CountryItem(name: 'Germany', code: 'DE', dialCode: '49');
 
-  factory CountryItem.empty() =>
-      const CountryItem(name: '', code: '', dialCode: '');
+  factory CountryItem.empty() => const CountryItem(name: '', code: '', dialCode: '');
 
-  factory CountryItem.fromJson(Map<String, dynamic> json) =>
-      _$CountryItemFromJson(json);
+  factory CountryItem.fromJson(Map<String, dynamic> json) => _$CountryItemFromJson(json);
 }

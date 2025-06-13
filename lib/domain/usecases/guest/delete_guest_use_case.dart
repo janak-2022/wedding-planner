@@ -6,6 +6,5 @@ class DeleteGuestUC extends UseCaseWithParams<BaseResponse, String> {
   final GuestRepository _repository;
 
   @override
-  ResultFuture<BaseResponse> call(String params) =>
-      _repository.deleteGuest(params);
+  ResultFuture<BaseResponse> call(String params) => _repository.deleteGuest(params);
 }

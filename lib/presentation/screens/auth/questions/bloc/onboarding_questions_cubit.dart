@@ -16,9 +16,7 @@ class RoleItem {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is RoleItem &&
-          runtimeType == other.runtimeType &&
-          label == other.label;
+      other is RoleItem && runtimeType == other.runtimeType && label == other.label;
 
   @override
   int get hashCode => label.hashCode;
@@ -30,8 +28,7 @@ class RoleItem {
 }
 
 class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
-  OnboardingQuestionsCubit(this._createWeddingUC)
-    : super(OnboardingQuestionsState.initial());
+  OnboardingQuestionsCubit(this._createWeddingUC) : super(OnboardingQuestionsState.initial());
 
   final CreateWeddingUC _createWeddingUC;
 
@@ -54,10 +51,7 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
 
   void onBackPressed(BuildContext context) {
     if ((controller.page?.round() ?? 0) > 0) {
-      controller.previousPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
+      controller.previousPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     } else {
       /*context.read<ProfileCubit>().initProfile();*/
     }
@@ -95,12 +89,7 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
     }
   }
 
-  void _initPartner({
-    RoleItem? type1,
-    RoleItem? type2,
-    String? name1,
-    String? name2,
-  }) {
+  void _initPartner({RoleItem? type1, RoleItem? type2, String? name1, String? name2}) {
     partnerType1.value = type1;
     partnerType2.value = type2;
     partnerName1.text = name1 ?? '';
@@ -142,10 +131,7 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
     }
 
     if (page < (date.value != null ? 2 : 5)) {
-      controller.nextPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
+      controller.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     } else {
       _onSubmitOnboardingQuestions(context);
     }
@@ -200,10 +186,7 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
     }
 
     if (page < (date.value != null ? 2 : 5)) {
-      controller.nextPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
+      controller.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     } else {
       _onSubmitOnboardingQuestions(context);
     }

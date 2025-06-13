@@ -5,10 +5,7 @@ import 'package:mime/mime.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:retrofit/dio.dart';
 
-Future<T> request<T>(
-  NetworkInfo networkInfo,
-  Future<HttpResponse<T>> Function() call,
-) async {
+Future<T> request<T>(NetworkInfo networkInfo, Future<HttpResponse<T>> Function() call) async {
   try {
     if (!await networkInfo.isConnected()) {
       throw const NetworkException();
@@ -32,10 +29,7 @@ Future<T> request<T>(
     rethrow;
   } catch (e, st) {
     LoggerHelper.getLogger(WeddingPlannerApp).severe('Catch', e, st);
-    throw ApiException(
-      statusCode: -6,
-      message: 'An unexpected error occurred: ${e.toString()}',
-    );
+    throw ApiException(statusCode: -6, message: 'An unexpected error occurred: ${e.toString()}');
   }
 }
 
@@ -78,9 +72,6 @@ Future<void> requestUpload(
     rethrow;
   } catch (e, st) {
     LoggerHelper.getLogger(WeddingPlannerApp).severe('Catch', e, st);
-    throw ApiException(
-      statusCode: -6,
-      message: 'An unexpected error occurred: ${e.toString()}',
-    );
+    throw ApiException(statusCode: -6, message: 'An unexpected error occurred: ${e.toString()}');
   }
 }

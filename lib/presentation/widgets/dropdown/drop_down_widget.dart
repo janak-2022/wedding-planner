@@ -36,12 +36,10 @@ class CustomFormDropdownButton2<T> extends StatefulWidget {
   final FormFieldValidator<T>? validator;
 
   @override
-  State<CustomFormDropdownButton2<T>> createState() =>
-      _CustomFormDropdownButton2State<T>();
+  State<CustomFormDropdownButton2<T>> createState() => _CustomFormDropdownButton2State<T>();
 }
 
-class _CustomFormDropdownButton2State<T>
-    extends State<CustomFormDropdownButton2<T>> {
+class _CustomFormDropdownButton2State<T> extends State<CustomFormDropdownButton2<T>> {
   @override
   Widget build(BuildContext context) {
     final items = List.generate(widget.dropdownItems.length, (index) {
@@ -80,10 +78,7 @@ class _CustomFormDropdownButton2State<T>
         hint: Row(
           children: [
             ...widget.hintIcon != null
-                ? [
-                    widget.hintIcon ?? const SizedBox.shrink(),
-                    const SizedBox(width: 10),
-                  ]
+                ? [widget.hintIcon ?? const SizedBox.shrink(), const SizedBox(width: 10)]
                 : [],
             Text(
               widget.hint,
@@ -104,10 +99,7 @@ class _CustomFormDropdownButton2State<T>
         selectedItemBuilder: (context) {
           return List.generate(widget.dropdownItems.length, (index) {
             if (widget.selectedItemBuilder != null) {
-              return widget.selectedItemBuilder!(
-                widget.dropdownItems[index],
-                index,
-              );
+              return widget.selectedItemBuilder!(widget.dropdownItems[index], index);
             }
 
             return DropdownMenuItem<T>(
@@ -129,14 +121,9 @@ class _CustomFormDropdownButton2State<T>
           elevation: 8,
           maxHeight: 300,
           width: MediaQuery.of(context).size.width - 40,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
-          ),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
         ),
-        menuItemStyleData: MenuItemStyleData(
-          padding: const EdgeInsets.only(left: 0, right: 0),
-        ),
+        menuItemStyleData: MenuItemStyleData(padding: const EdgeInsets.only(left: 0, right: 0)),
       ),
     );
   }
@@ -174,8 +161,7 @@ class CustomDropdownButton2<T> extends StatefulWidget {
   final Widget? customButton;
 
   @override
-  State<CustomDropdownButton2<T>> createState() =>
-      _CustomDropdownButton2State<T>();
+  State<CustomDropdownButton2<T>> createState() => _CustomDropdownButton2State<T>();
 }
 
 class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
@@ -217,10 +203,7 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
         hint: Row(
           children: [
             ...widget.hintIcon != null
-                ? [
-                    widget.hintIcon ?? const SizedBox.shrink(),
-                    const SizedBox(width: 10),
-                  ]
+                ? [widget.hintIcon ?? const SizedBox.shrink(), const SizedBox(width: 10)]
                 : [],
             Text(
               widget.hint,
@@ -240,10 +223,7 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
         selectedItemBuilder: (context) {
           return List.generate(widget.dropdownItems.length, (index) {
             if (widget.selectedItemBuilder != null) {
-              return widget.selectedItemBuilder!(
-                widget.dropdownItems[index],
-                index,
-              );
+              return widget.selectedItemBuilder!(widget.dropdownItems[index], index);
             }
 
             return DropdownMenuItem<T>(
@@ -265,14 +245,9 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
           elevation: 8,
           maxHeight: 300,
           width: MediaQuery.of(context).size.width - 40,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
-          ),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
         ),
-        menuItemStyleData: MenuItemStyleData(
-          padding: const EdgeInsets.only(left: 0, right: 0),
-        ),
+        menuItemStyleData: MenuItemStyleData(padding: const EdgeInsets.only(left: 0, right: 0)),
       ),
     );
   }

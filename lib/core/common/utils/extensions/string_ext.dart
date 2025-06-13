@@ -63,9 +63,7 @@ extension StringExt on String? {
     return value
         .split(' ')
         .map(
-          (word) => word.isNotEmpty
-              ? word[0].toUpperCase() + word.substring(1).toLowerCase()
-              : '',
+          (word) => word.isNotEmpty ? word[0].toUpperCase() + word.substring(1).toLowerCase() : '',
         )
         .join(' ');
   }
@@ -95,7 +93,6 @@ extension StringExt on String? {
   }
 
   bool get isLocalFile {
-    return !(this?.startsWith('http') ?? false) &&
-        !(this?.startsWith('https') ?? false);
+    return !(this?.startsWith('http') ?? false) && !(this?.startsWith('https') ?? false);
   }
 }

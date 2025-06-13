@@ -16,11 +16,10 @@ abstract class GuestAnalytics with _$GuestAnalytics {
     @Default([]) List<GuestAnalyticsCount> distinctRelationship,
     @Default([]) List<GuestAnalyticsCount> distinctStatus,
     @Default(0) int totalAttending,
-    @Default(5) int totalInvited,
+    @Default(0) int totalInvited,
   }) = _GuestAnalytics;
 
-  factory GuestAnalytics.fromJson(Map<String, dynamic> json) =>
-      _$GuestAnalyticsFromJson(json);
+  factory GuestAnalytics.fromJson(Map<String, dynamic> json) => _$GuestAnalyticsFromJson(json);
 }
 
 @freezed

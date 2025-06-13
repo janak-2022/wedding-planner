@@ -71,10 +71,7 @@ class _CheckInfoWidget extends StatelessWidget {
         children: [
           Text(
             'Wedding Shower',
-            style: context.textStyles.textStyle14.copyWith(
-              fontWeight: FontWeight.w500,
-              height: 1,
-            ),
+            style: context.textStyles.textStyle14.copyWith(fontWeight: FontWeight.w500, height: 1),
           ),
           SizedBox(height: 8),
           Row(
@@ -90,9 +87,7 @@ class _CheckInfoWidget extends StatelessWidget {
               Spacer(),
               Text(
                 '500/1.500€',
-                style: context.textStyles.textStyle12.copyWith(
-                  fontWeight: FontWeight.w500,
-                ),
+                style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w500),
               ),
             ],
           ),

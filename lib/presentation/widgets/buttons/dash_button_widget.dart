@@ -38,12 +38,8 @@ class DashButtonWidget extends StatelessWidget {
           icon: prefixIcon,
           style: TextButton.styleFrom(
             foregroundColor: foregroundColor ?? Theme.of(context).primaryColor,
-            textStyle: context.textStyles.textStyle16.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(10),
-            ),
+            textStyle: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             tapTargetSize: MaterialTapTargetSize.padded,
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
           ),

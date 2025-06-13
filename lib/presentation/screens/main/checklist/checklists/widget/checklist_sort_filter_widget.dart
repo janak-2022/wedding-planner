@@ -10,8 +10,7 @@ class ChecklistSortFilterWidget extends StatefulWidget {
   final ChecklistFilterData data;
 
   @override
-  State<ChecklistSortFilterWidget> createState() =>
-      _ChecklistSortFilterWidgetState();
+  State<ChecklistSortFilterWidget> createState() => _ChecklistSortFilterWidgetState();
 }
 
 class _ChecklistSortFilterWidgetState extends State<ChecklistSortFilterWidget> {
@@ -32,9 +31,7 @@ class _ChecklistSortFilterWidgetState extends State<ChecklistSortFilterWidget> {
           SizedBox(height: 20),
           Text(
             context.strings.sortAndFilter,
-            style: context.textStyles.textStyle24.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: context.textStyles.textStyle24.copyWith(fontWeight: FontWeight.w600),
           ),
           SizedBox(height: 20),
           Expanded(
@@ -71,10 +68,7 @@ class _ChecklistSortFilterWidgetState extends State<ChecklistSortFilterWidget> {
                         startDate: snapshot.startDate,
                         endDate: snapshot.endDate,
                         onSelect: (startDate, endDate) {
-                          data.value = snapshot.copyWith(
-                            startDate: startDate,
-                            endDate: endDate,
-                          );
+                          data.value = snapshot.copyWith(startDate: startDate, endDate: endDate);
                         },
                       ),
                       SizedBox(height: 10),
@@ -103,13 +97,9 @@ class _ChecklistSortFilterWidgetState extends State<ChecklistSortFilterWidget> {
                         items: snapshot.tags,
                         onSelect: (value) {
                           if (snapshot.tags.contains(value)) {
-                            data.value = snapshot.copyWith(
-                              tags: [...snapshot.tags]..remove(value),
-                            );
+                            data.value = snapshot.copyWith(tags: [...snapshot.tags]..remove(value));
                           } else {
-                            data.value = snapshot.copyWith(
-                              tags: [...snapshot.tags, value],
-                            );
+                            data.value = snapshot.copyWith(tags: [...snapshot.tags, value]);
                           }
                         },
                       ),
@@ -168,9 +158,7 @@ class _ChecklistSortByWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.sortBy,
-          style: context.textStyles.textStyle16.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 10),
         CustomFormDropdownButton2<DropDown>(
@@ -179,11 +167,7 @@ class _ChecklistSortByWidget extends StatelessWidget {
           hint: context.strings.sortByHint,
           onChanged: (value) => onUpdate.call(value),
           itemBuilder: (item, index) {
-            return Row(
-              children: [
-                Text(item.name, style: context.textStyles.textStyle16),
-              ],
-            );
+            return Row(children: [Text(item.name, style: context.textStyles.textStyle16)]);
           },
         ),
       ],
@@ -210,9 +194,7 @@ class _StatusFilterWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.filter,
-          style: context.textStyles.textStyle16.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 10),
         SegmentButtonsWidget(
@@ -222,8 +204,7 @@ class _StatusFilterWidget extends StatelessWidget {
             done: () => segments[2],
           ),
           segments: segments,
-          onTabSelected: (value, index) =>
-              onSelect.call(TaskStatus.values[index]),
+          onTabSelected: (value, index) => onSelect.call(TaskStatus.values[index]),
         ),
       ],
     );
@@ -249,9 +230,7 @@ class _PriorityFilterWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.priority,
-          style: context.textStyles.textStyle16.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 10),
         SegmentButtonsWidget(
@@ -261,8 +240,7 @@ class _PriorityFilterWidget extends StatelessWidget {
             high: () => segments[2],
           ),
           segments: segments,
-          onTabSelected: (value, index) =>
-              onSelect.call(TaskPriority.values[index]),
+          onTabSelected: (value, index) => onSelect.call(TaskPriority.values[index]),
         ),
       ],
     );
@@ -270,11 +248,7 @@ class _PriorityFilterWidget extends StatelessWidget {
 }
 
 class _DateFilterWidget extends StatelessWidget {
-  const _DateFilterWidget({
-    this.startDate,
-    this.endDate,
-    required this.onSelect,
-  });
+  const _DateFilterWidget({this.startDate, this.endDate, required this.onSelect});
 
   final DateTime? startDate;
   final DateTime? endDate;
@@ -287,9 +261,7 @@ class _DateFilterWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.date,
-          style: context.textStyles.textStyle16.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 10),
         Row(
@@ -338,9 +310,7 @@ class _DueDateFilterWidget extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
               decoration: BoxDecoration(
-                color: selected
-                    ? Theme.of(context).primaryColor
-                    : AppColors.cTabBackground,
+                color: selected ? Theme.of(context).primaryColor : AppColors.cTabBackground,
                 borderRadius: BorderRadius.circular(10),
               ),
               alignment: Alignment.center,
@@ -448,19 +418,11 @@ class _UsersFilterWidget extends StatelessWidget {
         return CustomFormDropdownButton2<DropDown>(
           hint: context.strings.selectTaskOwner,
           value: item,
-          hintIcon: SvgPicture.asset(
-            AppIcons.icPersonMale,
-            width: 18,
-            height: 18,
-          ),
+          hintIcon: SvgPicture.asset(AppIcons.icPersonMale, width: 18, height: 18),
           dropdownItems: snapshot,
           onChanged: (value) => onSelect.call(value),
           itemBuilder: (item, index) {
-            return Row(
-              children: [
-                Text(item.name, style: context.textStyles.textStyle16),
-              ],
-            );
+            return Row(children: [Text(item.name, style: context.textStyles.textStyle16)]);
           },
           selectedItemBuilder: (item, index) {
             return Row(
@@ -491,15 +453,10 @@ class _TagsFilterWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.tags,
-          style: context.textStyles.textStyle16.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 6),
-        TagsBuilderWidget(
-          selected: items,
-          onTap: (value) => onSelect.call(value),
-        ),
+        TagsBuilderWidget(selected: items, onTap: (value) => onSelect.call(value)),
       ],
     );
   }

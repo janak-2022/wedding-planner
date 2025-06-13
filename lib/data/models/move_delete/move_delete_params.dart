@@ -14,6 +14,5 @@ abstract class MoveDeleteParams with _$MoveDeleteParams {
     @JsonKey(includeIfNull: false) String? value,
   }) = _MoveDeleteParams;
 
-  factory MoveDeleteParams.fromJson(Map<String, dynamic> json) =>
-      _$MoveDeleteParamsFromJson(json);
+  factory MoveDeleteParams.fromJson(Map<String, dynamic> json) => _$MoveDeleteParamsFromJson(json);
 }

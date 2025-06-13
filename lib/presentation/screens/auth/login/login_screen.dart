@@ -10,8 +10,7 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen>
-    with SingleTickerProviderStateMixin {
+class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<AuthCubit>();
@@ -30,15 +29,10 @@ class _LoginScreenState extends State<LoginScreen>
                 children: [
                   Text(
                     context.strings.login,
-                    style: context.textStyles.textStyle28.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: context.textStyles.textStyle28.copyWith(fontWeight: FontWeight.w700),
                   ),
                   SizedBox(height: 10),
-                  Text(
-                    context.strings.loginSubtitle,
-                    style: context.textStyles.textStyle14,
-                  ),
+                  Text(context.strings.loginSubtitle, style: context.textStyles.textStyle14),
                   SizedBox(height: 30),
                   _ToggleButtonWidget(),
                   SizedBox(height: 20),
@@ -48,9 +42,7 @@ class _LoginScreenState extends State<LoginScreen>
                     alignment: Alignment.centerRight,
                     child: TextButton(
                       onPressed: () => PhoneNumberRoute().push<bool>(context),
-                      style: TextButton.styleFrom(
-                        foregroundColor: AppColors.cTextDark,
-                      ),
+                      style: TextButton.styleFrom(foregroundColor: AppColors.cTextDark),
                       child: Text(context.strings.forgotPassword),
                     ),
                   ),
@@ -58,10 +50,7 @@ class _LoginScreenState extends State<LoginScreen>
                   ButtonWidget(
                     text: context.strings.login,
                     autoResize: false,
-                    state:
-                        cubit.isLoading(context)
-                            ? ButtonState.loading
-                            : ButtonState.enable,
+                    state: cubit.isLoading(context) ? ButtonState.loading : ButtonState.enable,
                     onPressed: () => cubit.login(context),
                   ),
                   const SizedBox(height: 30),
@@ -96,9 +85,7 @@ class _LoginScreenState extends State<LoginScreen>
                   Center(
                     child: Text(
                       context.strings.doNotHaveAnAccount,
-                      style: context.textStyles.textStyle16.copyWith(
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w500),
                       textAlign: TextAlign.center,
                     ),
                   ),
@@ -175,17 +162,12 @@ class _ToggleButtonWidget extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            color:
-                snapshot
-                    ? AppColors.greenPrimarySwatch.shade50
-                    : Colors.transparent,
+            color: snapshot ? AppColors.greenPrimarySwatch.shade50 : Colors.transparent,
           ),
           alignment: Alignment.center,
           child: Text(
             text,
-            style: context.textStyles.textStyle14.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: context.textStyles.textStyle14.copyWith(fontWeight: FontWeight.w600),
           ),
         ),
       ),
@@ -208,21 +190,20 @@ class _UserDetailsWidget extends StatelessWidget {
           children: [
             snapshot
                 ? MobileNumberInputWidget(
-                  controller: cubit.phone,
-                  enabled: cubit.isLoading(context) ? false : true,
-                  validator:
-                      (value) => context.validator.validatePhoneNumber(value),
-                )
+                    controller: cubit.phone,
+                    enabled: cubit.isLoading(context) ? false : true,
+                    validator: (value) => context.validator.validatePhoneNumber(value),
+                  )
                 : InputTextWidget(
-                  controller: cubit.email,
-                  hintText: context.strings.email,
-                  keyboardType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
-                  autoValidateMode: AutovalidateMode.onUserInteraction,
-                  prefixIcon: SvgPicture.asset(AppIcons.icMail),
-                  enabled: cubit.isLoading(context) ? false : true,
-                  validator: (value) => context.validator.validateEmail(value),
-                ),
+                    controller: cubit.email,
+                    hintText: context.strings.email,
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                    autoValidateMode: AutovalidateMode.onUserInteraction,
+                    prefixIcon: SvgPicture.asset(AppIcons.icMail),
+                    enabled: cubit.isLoading(context) ? false : true,
+                    validator: (value) => context.validator.validateEmail(value),
+                  ),
             SizedBox(height: 16),
             child ?? SizedBox.shrink(),
           ],

@@ -32,9 +32,7 @@ class PhoneVerifyScreen extends StatelessWidget {
               children: [
                 Text(
                   context.strings.verifyPhoneTitle,
-                  style: context.textStyles.textStyle28.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: context.textStyles.textStyle28.copyWith(fontWeight: FontWeight.w600),
                 ),
                 SizedBox(height: 10),
                 Text(
@@ -61,9 +59,7 @@ class PhoneVerifyScreen extends StatelessWidget {
                   decoration: InputDecoration(
                     counterText: "",
                   ).applyDefaults(Theme.of(context).inputDecorationTheme),
-                  textStyle: context.textStyles.textStyle16.copyWith(
-                    fontWeight: FontWeight.w500,
-                  ),
+                  textStyle: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w500),
                   handleControllers: (controllers) {
                     final code = controllers.map((c) => c?.text ?? '').join();
                     cubit.verificationCode.text = code;
@@ -98,9 +94,7 @@ class _ResendCodeWidget extends StatelessWidget {
               children: [
                 Text(
                   context.strings.didNotGetCode,
-                  style: context.textStyles.textStyle16.copyWith(
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w500),
                 ),
                 SizedBox(height: 5),
                 _ResendButtonWidget(
@@ -139,9 +133,7 @@ class _ResendButtonWidget extends StatelessWidget {
       () => TextButton(
         child: Text(context.strings.resendIt),
         style: Theme.of(context).textButtonTheme.style?.copyWith(
-          foregroundColor: WidgetStateProperty.all(
-            Theme.of(context).primaryColor,
-          ),
+          foregroundColor: WidgetStateProperty.all(Theme.of(context).primaryColor),
         ),
         onPressed: () => cubit.resendVerificationCode(context),
       ),
@@ -166,15 +158,15 @@ class _TimerWidget extends StatelessWidget {
     return timer.inSeconds == 0
         ? SizedBox.shrink()
         : TextButton.icon(
-          label: Text(
-            '${timer.inSeconds}s',
-            style: context.textStyles.textStyle14.copyWith(
-              fontWeight: FontWeight.w700,
-              height: 1.3,
+            label: Text(
+              '${timer.inSeconds}s',
+              style: context.textStyles.textStyle14.copyWith(
+                fontWeight: FontWeight.w700,
+                height: 1.3,
+              ),
             ),
-          ),
-          icon: SvgPicture.asset(AppIcons.icTimer),
-          onPressed: null,
-        );
+            icon: SvgPicture.asset(AppIcons.icTimer),
+            onPressed: null,
+          );
   }
 }

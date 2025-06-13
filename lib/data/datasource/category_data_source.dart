@@ -20,9 +20,7 @@ class CategoryDataSourceImpl implements CategoryDataSource {
   Future<List<Category>> getCategory() async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getCategory(
-          PaginationParams(pagination: false),
-        );
+        return _retrofitService.getCategory(PaginationParams(pagination: false));
       });
 
       return response.data?.docs ?? [];
@@ -40,10 +38,7 @@ class CategoryDataSourceImpl implements CategoryDataSource {
         return _retrofitService.createCategory(params);
       });
 
-      final data = response.data?.copyWith(
-        name: params.name,
-        icon: params.icon,
-      );
+      final data = response.data?.copyWith(name: params.name, icon: params.icon);
 
       return response.copyWith(data: data);
     } on ApiException {

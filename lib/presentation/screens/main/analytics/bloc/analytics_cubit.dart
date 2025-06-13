@@ -4,35 +4,45 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'analytics_cubit.freezed.dart';
-
 part 'analytics_state.dart';
 
 class AnalyticsCubit extends Cubit<AnalyticsState> {
-  AnalyticsCubit(this._getGuestAnalyticsUC)
+  AnalyticsCubit(this._getGuestAnalyticsUC, this._getChecklistAnalyticsUC)
     : super(const AnalyticsState.initial());
 
   final GetGuestAnalyticsUC _getGuestAnalyticsUC;
+  final GetChecklistAnalyticsUC _getChecklistAnalyticsUC;
 
-  final guestsAnalytics = ValueNotifier<GuestAnalytics?>(null);
+  final guestData = ValueNotifier<GuestAnalytics?>(null);
+  final checklistData = ValueNotifier<ChecklistAnalytics?>(null);
 
-  void initGuestAnalytics() {
-    _getGuestAnalytics();
+  Future<void> getGuestAnalytics({bool refresh = false}) async {
+    if (refresh) {
+      emit(AnalyticsState.refresh());
+    } else {
+      emit(AnalyticsState.loading());
+    }
+    (await _getGuestAnalyticsUC()).fold((error) => emit(AnalyticsState.failed()), (response) {
+      guestData.value = response.data;
+      emit(AnalyticsState.success());
+    });
   }
 
-  void initChecklistAnalytics() {
-    _getChecklistAnalytics();
-  }
+  Future<void> getChecklistAnalytics({bool refresh = false, String? year}) async {
+    if (refresh) {
+      emit(AnalyticsState.refresh());
+    } else {
+      emit(AnalyticsState.loading());
+    }
 
-  Future<void> _getGuestAnalytics() async {
-    emit(AnalyticsState.loading());
-    (await _getGuestAnalyticsUC()).fold(
+    final params = DateTime.now().year.toString();
+
+    (await _getChecklistAnalyticsUC(year ?? params)).fold(
       (error) => emit(AnalyticsState.failed()),
       (response) {
-        guestsAnalytics.value = response.data;
+        checklistData.value = response.data;
         emit(AnalyticsState.success());
       },
     );
   }
-
-  Future<void> _getChecklistAnalytics() async {}
 }

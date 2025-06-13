@@ -37,10 +37,7 @@ class EventCubit extends Cubit<EventState> {
     );
   }
 
-  Future<void> onCreateEvent(
-    BuildContext context, {
-    required String name,
-  }) async {
+  Future<void> onCreateEvent(BuildContext context, {required String name}) async {
     isLoading.value = true;
 
     final params = DropDownParams(name: name);

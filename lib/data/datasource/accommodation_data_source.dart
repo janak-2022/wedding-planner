@@ -20,9 +20,7 @@ class AccommodationDataSourceImpl implements AccommodationDataSource {
   Future<List<DropDown>> getAccommodations() async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getAccommodation(
-          PaginationParams(pagination: false),
-        );
+        return _retrofitService.getAccommodation(PaginationParams(pagination: false));
       });
 
       return response.data?.docs ?? [];
@@ -34,9 +32,7 @@ class AccommodationDataSourceImpl implements AccommodationDataSource {
   }
 
   @override
-  Future<GenericResponse<DropDown>> createAccommodation(
-    DropDownParams params,
-  ) async {
+  Future<GenericResponse<DropDown>> createAccommodation(DropDownParams params) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.createAccommodation(params);
@@ -57,19 +53,13 @@ class AccommodationDataSourceImpl implements AccommodationDataSource {
   }
 
   @override
-  Future<GenericResponse<DropDown>> updateAccommodation(
-    DropDownParams params,
-  ) async {
+  Future<GenericResponse<DropDown>> updateAccommodation(DropDownParams params) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.updateAccommodation(params.id ?? '', params);
       });
 
-      final data = DropDown(
-        id: params.id ?? '',
-        name: params.name,
-        capacity: params.capacity ?? 0,
-      );
+      final data = DropDown(id: params.id ?? '', name: params.name, capacity: params.capacity ?? 0);
 
       return response.copyWith(data: data);
     } on ApiException {

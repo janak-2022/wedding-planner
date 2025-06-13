@@ -13,6 +13,5 @@ abstract class WeddingData with _$WeddingData {
     @Default('') String partner2Name,
   }) = _WeddingData;
 
-  factory WeddingData.fromJson(Map<String, dynamic> json) =>
-      _$WeddingDataFromJson(json);
+  factory WeddingData.fromJson(Map<String, dynamic> json) => _$WeddingDataFromJson(json);
 }

@@ -5,11 +5,7 @@ abstract interface class AccommodationRepository {
 
   ResultFuture<List<DropDown>> getAccommodations();
 
-  ResultFuture<GenericResponse<DropDown>> createAccommodation(
-    DropDownParams params,
-  );
+  ResultFuture<GenericResponse<DropDown>> createAccommodation(DropDownParams params);
 
-  ResultFuture<GenericResponse<DropDown>> updateAccommodation(
-    DropDownParams params,
-  );
+  ResultFuture<GenericResponse<DropDown>> updateAccommodation(DropDownParams params);
 }

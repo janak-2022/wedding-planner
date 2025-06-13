@@ -48,9 +48,7 @@ class _SplashScreenContentState extends State<_SplashScreenContent> {
               width: 200,
               child: Text(
                 context.strings.splashSubtitle,
-                style: context.textStyles.textStyle12.copyWith(
-                  color: Colors.white,
-                ),
+                style: context.textStyles.textStyle12.copyWith(color: Colors.white),
                 textAlign: TextAlign.center,
               ),
             ),

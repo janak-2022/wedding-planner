@@ -15,13 +15,11 @@ abstract class DropDown with _$DropDown {
     @Default('') String name,
   }) = _DropDown;
 
-  factory DropDown.fromJson(Map<String, dynamic> json) =>
-      _$DropDownFromJson(json);
+  factory DropDown.fromJson(Map<String, dynamic> json) => _$DropDownFromJson(json);
 
   @override
   bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is DropDown && other.id == id && other.name == name);
+      identical(this, other) || (other is DropDown && other.id == id && other.name == name);
 
   @override
   int get hashCode => Object.hash(id, name);
@@ -37,6 +35,5 @@ abstract class DropDownParams with _$DropDownParams {
     @JsonKey(includeIfNull: false) int? capacity,
   }) = _DropDownParams;
 
-  factory DropDownParams.fromJson(Map<String, dynamic> json) =>
-      _$DropDownParamsFromJson(json);
+  factory DropDownParams.fromJson(Map<String, dynamic> json) => _$DropDownParamsFromJson(json);
 }

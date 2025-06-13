@@ -53,11 +53,7 @@ class _ThemeIconWidgetState extends State<ThemeIconWidget> {
             child: LoadingWidget(size: ProgressSize.medium),
           );
         }
-        return SvgPicture.string(
-          snapshot.data!,
-          height: widget.size,
-          width: widget.size,
-        );
+        return SvgPicture.string(snapshot.data!, height: widget.size, width: widget.size);
       },
     );
   }

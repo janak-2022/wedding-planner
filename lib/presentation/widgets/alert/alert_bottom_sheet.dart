@@ -14,10 +14,7 @@ Future<T?> showFixedHeightBottomSheetDialog<T>(
     backgroundColor: Colors.white,
     useRootNavigator: true,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.only(
-        topLeft: Radius.circular(20),
-        topRight: Radius.circular(20),
-      ),
+      borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20)),
     ),
     builder: (context) {
       final bottomInset = MediaQuery.of(context).viewInsets.bottom;
@@ -53,10 +50,7 @@ Future<T?> showBottomSheetDialog<T>(
     isScrollControlled: isScrollControlled,
     isDismissible: isDismissible,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.only(
-        topRight: Radius.circular(20),
-        topLeft: Radius.circular(20),
-      ),
+      borderRadius: BorderRadius.only(topRight: Radius.circular(20), topLeft: Radius.circular(20)),
     ),
     backgroundColor: Colors.white,
     useRootNavigator: true,

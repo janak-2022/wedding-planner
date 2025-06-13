@@ -41,8 +41,7 @@ abstract class GuestParams with _$GuestParams {
     List<DynamicFieldParams>? dynamicField,
   }) = _GuestParams;
 
-  factory GuestParams.fromJson(Map<String, dynamic> json) =>
-      _$GuestParamsFromJson(json);
+  factory GuestParams.fromJson(Map<String, dynamic> json) => _$GuestParamsFromJson(json);
 }
 
 @freezed
@@ -63,8 +62,7 @@ abstract class CompanionParams with _$CompanionParams {
     @JsonKey(toJson: _toStringList) List<DropDown>? tag,
   }) = _CompanionParams;
 
-  factory CompanionParams.fromJson(Map<String, dynamic> json) =>
-      _$CompanionParamsFromJson(json);
+  factory CompanionParams.fromJson(Map<String, dynamic> json) => _$CompanionParamsFromJson(json);
 }
 
 @freezed
@@ -76,8 +74,7 @@ abstract class GiftParams with _$GiftParams {
     @JsonKey(toJson: _emptyToNull) String? value,
   }) = _GiftParams;
 
-  factory GiftParams.fromJson(Map<String, dynamic> json) =>
-      _$GiftParamsFromJson(json);
+  factory GiftParams.fromJson(Map<String, dynamic> json) => _$GiftParamsFromJson(json);
 }
 
 @freezed

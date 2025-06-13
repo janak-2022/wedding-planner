@@ -6,8 +6,7 @@ part 'retrofit_service.g.dart';
 
 @RestApi()
 abstract class RetrofitService {
-  factory RetrofitService(Dio dio, {required String baseUrl}) =
-      _RetrofitService;
+  factory RetrofitService(Dio dio, {required String baseUrl}) = _RetrofitService;
 
   @POST(epLogin)
   Future<HttpResponse<BaseResponse>> login(@Body() LoginParams params);
@@ -19,14 +18,10 @@ abstract class RetrofitService {
   Future<HttpResponse<BaseResponse>> signup(@Body() RegisterParams params);
 
   @POST(epResendCode)
-  Future<HttpResponse<BaseResponse>> resendCode(
-    @Body() VerificationParams params,
-  );
+  Future<HttpResponse<BaseResponse>> resendCode(@Body() VerificationParams params);
 
   @POST(epVerifyCode)
-  Future<HttpResponse<BaseResponse>> verifyCode(
-    @Body() VerificationParams params,
-  );
+  Future<HttpResponse<BaseResponse>> verifyCode(@Body() VerificationParams params);
 
   @POST(epValidateCode)
   Future<HttpResponse<GenericResponse<VerificationData>>> validateCode(
@@ -34,19 +29,13 @@ abstract class RetrofitService {
   );
 
   @POST(epForgotPassword)
-  Future<HttpResponse<BaseResponse>> forgotPassword(
-    @Body() VerificationParams params,
-  );
+  Future<HttpResponse<BaseResponse>> forgotPassword(@Body() VerificationParams params);
 
   @POST(epResetPassword)
-  Future<HttpResponse<BaseResponse>> resetPassword(
-    @Body() VerificationParams params,
-  );
+  Future<HttpResponse<BaseResponse>> resetPassword(@Body() VerificationParams params);
 
   @POST(epWeddingCreate)
-  Future<HttpResponse<BaseResponse>> createWedding(
-    @Body() WeddingParams params,
-  );
+  Future<HttpResponse<BaseResponse>> createWedding(@Body() WeddingParams params);
 
   @POST(epTables)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>> getTables(
@@ -54,9 +43,7 @@ abstract class RetrofitService {
   );
 
   @POST(epTableCreate)
-  Future<HttpResponse<GenericResponse<DropDown>>> createTable(
-    @Body() DropDownParams params,
-  );
+  Future<HttpResponse<GenericResponse<DropDown>>> createTable(@Body() DropDownParams params);
 
   @PUT(epTableUpdate)
   Future<HttpResponse<GenericResponse<DropDown>>> updateTable(
@@ -70,9 +57,7 @@ abstract class RetrofitService {
   );
 
   @POST(epMenuCreate)
-  Future<HttpResponse<GenericResponse<DropDown>>> createMenu(
-    @Body() DropDownParams params,
-  );
+  Future<HttpResponse<GenericResponse<DropDown>>> createMenu(@Body() DropDownParams params);
 
   @PUT(epMenuUpdate)
   Future<HttpResponse<GenericResponse<DropDown>>> updateMenu(
@@ -86,9 +71,7 @@ abstract class RetrofitService {
   );
 
   @POST(epEventCreate)
-  Future<HttpResponse<GenericResponse<DropDown>>> createEvent(
-    @Body() DropDownParams params,
-  );
+  Future<HttpResponse<GenericResponse<DropDown>>> createEvent(@Body() DropDownParams params);
 
   @PUT(epEventUpdate)
   Future<HttpResponse<GenericResponse<DropDown>>> updateEvent(
@@ -97,13 +80,12 @@ abstract class RetrofitService {
   );
 
   @POST(epRelationships)
-  Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>>
-  getRelationship(@Body() PaginationParams params);
+  Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>> getRelationship(
+    @Body() PaginationParams params,
+  );
 
   @POST(epRelationshipCreate)
-  Future<HttpResponse<GenericResponse<DropDown>>> createRelationship(
-    @Body() DropDownParams params,
-  );
+  Future<HttpResponse<GenericResponse<DropDown>>> createRelationship(@Body() DropDownParams params);
 
   @PUT(epRelationshipUpdate)
   Future<HttpResponse<GenericResponse<DropDown>>> updateRelationship(
@@ -112,8 +94,9 @@ abstract class RetrofitService {
   );
 
   @POST(epAccommodations)
-  Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>>
-  getAccommodation(@Body() PaginationParams params);
+  Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>> getAccommodation(
+    @Body() PaginationParams params,
+  );
 
   @POST(epAccommodationCreate)
   Future<HttpResponse<GenericResponse<DropDown>>> createAccommodation(
@@ -132,9 +115,7 @@ abstract class RetrofitService {
   );
 
   @POST(epTagCreate)
-  Future<HttpResponse<GenericResponse<DropDown>>> createTag(
-    @Body() DropDownParams params,
-  );
+  Future<HttpResponse<GenericResponse<DropDown>>> createTag(@Body() DropDownParams params);
 
   @PUT(epTagUpdate)
   Future<HttpResponse<GenericResponse<DropDown>>> updateTag(
@@ -148,9 +129,7 @@ abstract class RetrofitService {
   );
 
   @POST(epGuestCreate)
-  Future<HttpResponse<GenericResponse<FileUploadData>>> createGuest(
-    @Body() GuestParams params,
-  );
+  Future<HttpResponse<GenericResponse<FileUploadData>>> createGuest(@Body() GuestParams params);
 
   @PUT(epGuestDetails)
   Future<HttpResponse<GenericResponse<FileUploadData>>> updateGuest(
@@ -162,22 +141,16 @@ abstract class RetrofitService {
   Future<HttpResponse<BaseResponse>> deleteGuest(@Path(pkId) String id);
 
   @GET(epGuestDetails)
-  Future<HttpResponse<GenericResponse<Guest>>> getGuestDetails(
-    @Path(pkId) String id,
-  );
+  Future<HttpResponse<GenericResponse<Guest>>> getGuestDetails(@Path(pkId) String id);
 
   @GET(epGuestAnalytics)
   Future<HttpResponse<GenericResponse<GuestAnalytics>>> getGuestAnalytics();
 
   @PATCH(epGuestMove)
-  Future<HttpResponse<BaseResponse>> moveGuests(
-    @Body() MoveDeleteParams params,
-  );
+  Future<HttpResponse<BaseResponse>> moveGuests(@Body() MoveDeleteParams params);
 
   @DELETE(epGuestDelete)
-  Future<HttpResponse<BaseResponse>> deleteGuests(
-    @Body() MoveDeleteParams params,
-  );
+  Future<HttpResponse<BaseResponse>> deleteGuests(@Body() MoveDeleteParams params);
 
   @POST(epCategories)
   Future<HttpResponse<GenericResponse<PaginationData<Category>>>> getCategory(
@@ -185,9 +158,7 @@ abstract class RetrofitService {
   );
 
   @POST(epCategoriesCreate)
-  Future<HttpResponse<GenericResponse<Category>>> createCategory(
-    @Body() Category params,
-  );
+  Future<HttpResponse<GenericResponse<Category>>> createCategory(@Body() Category params);
 
   @PUT(epCategoriesUpdate)
   Future<HttpResponse<GenericResponse<Category>>> updateCategory(
@@ -196,16 +167,15 @@ abstract class RetrofitService {
   );
 
   @DELETE(epCategoriesUpdate)
-  Future<HttpResponse<GenericResponse<Category>>> deleteCategory(
-    @Path(pkId) String id,
-  );
+  Future<HttpResponse<GenericResponse<Category>>> deleteCategory(@Path(pkId) String id);
 
   @GET(epWeddingUsers)
   Future<HttpResponse<GenericResponse<List<WeddingUsers>>>> getWeddingUsers();
 
   @POST(epChecklists)
-  Future<HttpResponse<GenericResponse<PaginationData<ChecklistGroup>>>>
-  getChecklists(@Body() PaginationParams params);
+  Future<HttpResponse<GenericResponse<PaginationData<ChecklistGroup>>>> getChecklists(
+    @Body() PaginationParams params,
+  );
 
   @POST(epCreateChecklist)
   Future<HttpResponse<GenericResponse<FileUploadData>>> createChecklist(
@@ -219,34 +189,28 @@ abstract class RetrofitService {
   );
 
   @GET(epChecklistDetails)
-  Future<HttpResponse<GenericResponse<Checklist>>> getChecklistDetails(
-    @Path(pkId) String id,
+  Future<HttpResponse<GenericResponse<Checklist>>> getChecklistDetails(@Path(pkId) String id);
+
+  @POST(epChecklistAnalytics)
+  Future<HttpResponse<GenericResponse<ChecklistAnalytics>>> getChecklistAnalytics(
+    @Body() AnalyticsParams params,
   );
 
   @PATCH(epChecklistMove)
-  Future<HttpResponse<BaseResponse>> moveCheckLists(
-    @Body() MoveDeleteParams params,
-  );
+  Future<HttpResponse<BaseResponse>> moveCheckLists(@Body() MoveDeleteParams params);
 
   @DELETE(epChecklistDelete)
-  Future<HttpResponse<BaseResponse>> deleteCheckLists(
-    @Body() MoveDeleteParams params,
-  );
+  Future<HttpResponse<BaseResponse>> deleteCheckLists(@Body() MoveDeleteParams params);
 
   @DELETE(epChecklistDetails)
   Future<HttpResponse<BaseResponse>> deleteChecklist(@Path(pkId) String id);
 
   @DELETE(epGuestAttachment)
-  Future<HttpResponse<BaseResponse>> deleteAttachment(
-    @Field(pkAttachment) String param,
-  );
+  Future<HttpResponse<BaseResponse>> deleteAttachment(@Field(pkAttachment) String param);
 
   @POST("{${fullPath}}")
   @MultiPart()
-  Future<HttpResponse<dynamic>> fileUpload(
-    @Path(fullPath) String path,
-    @Body() FormData params,
-  );
+  Future<HttpResponse<dynamic>> fileUpload(@Path(fullPath) String path, @Body() FormData params);
 
   @POST(epExport)
   Future<HttpResponse<GenericResponse<Export>>> export(

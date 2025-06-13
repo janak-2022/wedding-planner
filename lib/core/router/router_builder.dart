@@ -61,10 +61,7 @@ class LandingRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<LandingCubit>(),
-      child: sl<LandingScreen>(),
-    );
+    return BlocProvider(create: (context) => sl<LandingCubit>(), child: sl<LandingScreen>());
   }
 }
 
@@ -77,17 +74,11 @@ class CurrencyRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<CurrencyCubit>(),
-      child: sl<CurrencyScreen>(),
-    );
+    return BlocProvider(create: (context) => sl<CurrencyCubit>(), child: sl<CurrencyScreen>());
   }
 }
 
-@TypedGoRoute<LoginRoute>(
-  name: RoutesNames.login,
-  path: '${RoutesNames.root}${RoutesNames.login}',
-)
+@TypedGoRoute<LoginRoute>(name: RoutesNames.login, path: '${RoutesNames.root}${RoutesNames.login}')
 class LoginRoute extends GoRouteData {
   const LoginRoute();
 
@@ -106,10 +97,7 @@ class RegisterRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<RegisterCubit>(),
-      child: sl<RegisterScreen>(),
-    );
+    return BlocProvider(create: (context) => sl<RegisterCubit>(), child: sl<RegisterScreen>());
   }
 }
 
@@ -124,10 +112,7 @@ class PhoneNumberRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<PhoneCubit>(),
-      child: sl<PhoneNumberScreen>(),
-    );
+    return BlocProvider(create: (context) => sl<PhoneCubit>(), child: sl<PhoneNumberScreen>());
   }
 }
 
@@ -142,10 +127,7 @@ class PhoneVerifyRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<PhoneCubit>(),
-      child: sl<PhoneVerifyScreen>(),
-    );
+    return BlocProvider(create: (context) => sl<PhoneCubit>(), child: sl<PhoneVerifyScreen>());
   }
 }
 
@@ -160,10 +142,7 @@ class ResetPasswordRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<PasswordCubit>(),
-      child: sl<ResetPasswordScreen>(),
-    );
+    return BlocProvider(create: (context) => sl<PasswordCubit>(), child: sl<ResetPasswordScreen>());
   }
 }
 
@@ -386,10 +365,7 @@ class HomeRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<HomeCubit>(),
-      child: sl<HomeScreen>(),
-    );
+    return BlocProvider(create: (context) => sl<HomeCubit>(), child: sl<HomeScreen>());
   }
 }
 
@@ -398,10 +374,7 @@ class ChecklistRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<ChecklistCubit>(),
-      child: sl<ChecklistScreen>(),
-    );
+    return BlocProvider(create: (context) => sl<ChecklistCubit>(), child: sl<ChecklistScreen>());
   }
 }
 
@@ -422,10 +395,7 @@ class BudgetRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<BudgetCubit>(),
-      child: sl<BudgetScreen>(),
-    );
+    return BlocProvider(create: (context) => sl<BudgetCubit>(), child: sl<BudgetScreen>());
   }
 }
 
@@ -434,9 +404,6 @@ class SupplierRoute extends GoRouteData {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<SupplierCubit>(),
-      child: sl<SupplierScreen>(),
-    );
+    return BlocProvider(create: (context) => sl<SupplierCubit>(), child: sl<SupplierScreen>());
   }
 }

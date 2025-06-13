@@ -35,24 +35,15 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
                 children: [
                   Text(
                     context.strings.phoneNumberTitle,
-                    style: context.textStyles.textStyle28.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: context.textStyles.textStyle28.copyWith(fontWeight: FontWeight.w600),
                   ),
                   SizedBox(height: 10),
-                  Text(
-                    context.strings.phoneNumberSubtitle,
-                    style: context.textStyles.textStyle14,
-                  ),
+                  Text(context.strings.phoneNumberSubtitle, style: context.textStyles.textStyle14),
                   SizedBox(height: 30),
                   MobileNumberInputWidget(
                     controller: cubit.phone,
-                    enabled: state.maybeWhen(
-                      loading: () => false,
-                      orElse: () => true,
-                    ),
-                    validator:
-                        (value) => context.validator.validatePhoneNumber(value),
+                    enabled: state.maybeWhen(loading: () => false, orElse: () => true),
+                    validator: (value) => context.validator.validatePhoneNumber(value),
                   ),
                 ],
               ),

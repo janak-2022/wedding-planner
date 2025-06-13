@@ -11,8 +11,7 @@ class GuestsScreen extends StatefulWidget {
   State<GuestsScreen> createState() => _GuestListScreenState();
 }
 
-class _GuestListScreenState extends State<GuestsScreen>
-    with SingleTickerProviderStateMixin {
+class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProviderStateMixin {
   TabController? _tabController;
   final GlobalKey statusKey = GlobalKey();
 
@@ -67,7 +66,7 @@ class _GuestListScreenState extends State<GuestsScreen>
         break;
       case MenuType.export:
         final result = await showExportFileAlert(context);
-        if(result != null){
+        if (result != null) {
           cubit.onExportGuests(context, result);
         }
         break;
@@ -102,9 +101,7 @@ class _GuestListScreenState extends State<GuestsScreen>
                       title: snapshot
                           ? '${context.strings.selected} ($count)'
                           : context.strings.guestList,
-                      onFilter: snapshot
-                          ? null
-                          : (type) => _onMenuChanged(context, type),
+                      onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
                       onClose: !snapshot
                           ? null
                           : () {
@@ -128,9 +125,7 @@ class _GuestListScreenState extends State<GuestsScreen>
                       builder: (context, state) {
                         return Container(
                           height: kToolbarHeight - 15,
-                          decoration: BoxDecoration(
-                            color: AppColors.cTabBackground,
-                          ),
+                          decoration: BoxDecoration(color: AppColors.cTabBackground),
                           child: TabBar(
                             controller: _tabController,
                             isScrollable: true,
@@ -148,16 +143,14 @@ class _GuestListScreenState extends State<GuestsScreen>
                                 height: 50,
                                 container: TutorialContentWidget(
                                   title: context.strings.status,
-                                  description:
-                                      context.strings.tutorialGuestStatus,
+                                  description: context.strings.tutorialGuestStatus,
                                 ),
                                 child: Center(child: Tab(text: tabs[index])),
                               );
                             }),
                             onTap: (index) {
                               if (state.isLoading || state.isRefreshing) {
-                                _tabController?.index =
-                                    _tabController?.previousIndex ?? 0;
+                                _tabController?.index = _tabController?.previousIndex ?? 0;
                               } else {
                                 cubit.currentPage.value = index;
                                 cubit.getGuests();

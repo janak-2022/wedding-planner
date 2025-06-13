@@ -40,10 +40,7 @@ class RelationshipCubit extends Cubit<RelationshipState> {
     );
   }
 
-  Future<void> onCreateRelationship(
-    BuildContext context, {
-    required String name,
-  }) async {
+  Future<void> onCreateRelationship(BuildContext context, {required String name}) async {
     isLoading.value = true;
 
     final params = DropDownParams(name: name);

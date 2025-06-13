@@ -7,9 +7,7 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
   final ChecklistDataSource _dataSource;
 
   @override
-  ResultFuture<List<ChecklistGroup>> getChecklists(
-    PaginationParams params,
-  ) async {
+  ResultFuture<List<ChecklistGroup>> getChecklists(PaginationParams params) async {
     try {
       final result = await _dataSource.getChecklists(params);
       return Right(result);
@@ -21,9 +19,7 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<Checklist>> createChecklist(
-    ChecklistParams params,
-  ) async {
+  ResultFuture<GenericResponse<Checklist>> createChecklist(ChecklistParams params) async {
     try {
       final result = await _dataSource.createChecklist(params);
       return Right(result);
@@ -35,9 +31,7 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<Checklist>> updateChecklist(
-    ChecklistParams params,
-  ) async {
+  ResultFuture<GenericResponse<Checklist>> updateChecklist(ChecklistParams params) async {
     try {
       final result = await _dataSource.updateChecklist(params);
       return Right(result);
@@ -49,9 +43,7 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<Checklist>> getChecklistDetails(
-    String params,
-  ) async {
+  ResultFuture<GenericResponse<Checklist>> getChecklistDetails(String params) async {
     try {
       final result = await _dataSource.getChecklistDetails(params);
       return Right(result);
@@ -66,6 +58,18 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
   ResultFuture<BaseResponse> deleteChecklist(String params) async {
     try {
       final result = await _dataSource.deleteChecklist(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<GenericResponse<ChecklistAnalytics>> getAnalytics(AnalyticsParams params) async {
+    try {
+      final result = await _dataSource.getAnalytics(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));

@@ -3,9 +3,7 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class GuestRepository {
   const GuestRepository();
 
-  ResultFuture<GenericResponse<List<GuestGroup>>> getGuests(
-    PaginationParams params,
-  );
+  ResultFuture<GenericResponse<List<GuestGroup>>> getGuests(PaginationParams params);
 
   ResultFuture<GenericResponse<Guest>> createGuest(GuestParams params);
 
@@ -15,7 +13,7 @@ abstract interface class GuestRepository {
 
   ResultFuture<GenericResponse<Guest>> getGuestDetails(String params);
 
-  ResultFuture<GenericResponse<GuestAnalytics>> getGuestAnalytics();
+  ResultFuture<GenericResponse<GuestAnalytics>> getAnalytics();
 
   ResultFuture<BaseResponse> moveGuests(MoveDeleteParams params);
 

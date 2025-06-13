@@ -18,12 +18,10 @@ class BudgetStatusCollapsibleWidget extends StatefulWidget {
   final Widget selectionWidget;
 
   @override
-  State<BudgetStatusCollapsibleWidget> createState() =>
-      _BudgetStatusCollapsibleWidgetState();
+  State<BudgetStatusCollapsibleWidget> createState() => _BudgetStatusCollapsibleWidgetState();
 }
 
-class _BudgetStatusCollapsibleWidgetState
-    extends State<BudgetStatusCollapsibleWidget> {
+class _BudgetStatusCollapsibleWidgetState extends State<BudgetStatusCollapsibleWidget> {
   late ValueNotifier<bool> _isExpanded;
 
   @override
@@ -60,9 +58,7 @@ class _BudgetStatusCollapsibleWidgetState
                     Expanded(
                       child: Text(
                         '${widget.title}',
-                        style: context.textStyles.textStyle16.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
                       ),
                     ),
                     Transform.rotate(

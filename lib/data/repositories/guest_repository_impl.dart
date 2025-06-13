@@ -7,9 +7,7 @@ class GuestRepositoryImpl implements GuestRepository {
   GuestRepositoryImpl(this._dataSource);
 
   @override
-  ResultFuture<GenericResponse<List<GuestGroup>>> getGuests(
-    PaginationParams params,
-  ) async {
+  ResultFuture<GenericResponse<List<GuestGroup>>> getGuests(PaginationParams params) async {
     try {
       final result = await _dataSource.getGuests(params);
       return Right(result);
@@ -69,9 +67,9 @@ class GuestRepositoryImpl implements GuestRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<GuestAnalytics>> getGuestAnalytics() async {
+  ResultFuture<GenericResponse<GuestAnalytics>> getAnalytics() async {
     try {
-      final result = await _dataSource.getGuestAnalytics();
+      final result = await _dataSource.getAnalytics();
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));
