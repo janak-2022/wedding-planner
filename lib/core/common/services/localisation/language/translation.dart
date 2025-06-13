@@ -708,4 +708,8 @@ abstract interface class Translation {
   String get checklistAnalytics;
 
   String get downloading;
+
+  String get exportTitle;
+
+  String get exportMessage;
 }

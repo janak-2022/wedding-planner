@@ -15,6 +15,9 @@ abstract class Export with _$Export {
   String get filePath => pdf.isNotEmpty ? pdf : excel;
 
   String getFileName(String name) {
-    return pdf.isNotEmpty ? '$name.pdf' : '$name.xlsx';
+    final fileName = DateTime.now().millisecondsSinceEpoch.toString();
+    return pdf.isNotEmpty
+        ? '${name}_${fileName}.pdf'
+        : '${name}_${fileName}.xlsx';
   }
 }

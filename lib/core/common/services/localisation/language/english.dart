@@ -1109,4 +1109,11 @@ class English implements Translation {
 
   @override
   String get downloading => 'Downloading';
+
+  @override
+  String get exportTitle => 'Download Complete';
+
+  @override
+  String get exportMessage =>
+      'The selected report has been generated and saved to the documents directory as %s.';
 }
