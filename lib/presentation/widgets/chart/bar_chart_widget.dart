@@ -11,9 +11,12 @@ class BarChartWidget extends StatelessWidget {
   final List<ChartData> data;
 
   static double getMaxY(List<ChartData> data) {
-    if (data.isEmpty) return 1;
+    if (data.isEmpty) return 10;
+
     final max = data.map((e) => e.value).reduce((a, b) => a > b ? a : b);
-    return (max * 1.1).ceilToDouble();
+    final adjustedMax = (max * 1.1).ceilToDouble();
+
+    return adjustedMax > 0 ? adjustedMax : 10;
   }
 
   static double getInterval(List<ChartData> data) {
@@ -24,7 +27,6 @@ class BarChartWidget extends StatelessWidget {
     if (maxY <= 50) return 10;
     return (maxY / 5).ceilToDouble();
   }
-
   @override
   Widget build(BuildContext context) {
     return AspectRatio(

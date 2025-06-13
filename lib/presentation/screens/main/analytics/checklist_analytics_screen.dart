@@ -350,6 +350,19 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<AnalyticsCubit>();
 
+    final items = data.map((e) {
+      return MultiChartData(
+        label: e.name,
+        values: [e.todoCount, e.inProgressCount, e.doneCount],
+      );
+    }).toList();
+
+    items.sort((a, b) {
+      if (a.label == context.strings.notSelected) return 1;
+      if (b.label == context.strings.notSelected) return -1;
+      return 0;
+    });
+
     return ContainerWidget(
       background: Colors.white,
       child: Column(
@@ -401,7 +414,8 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
           ),
           SizedBox(height: 10),
           Divider(),
-          SizedBox(height: 10),
+          SizedBox(height: 20),
+          BarChartMultiLevelWidget(data: items),
         ],
       ),
     );
