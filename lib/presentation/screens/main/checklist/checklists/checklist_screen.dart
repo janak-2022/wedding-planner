@@ -56,6 +56,9 @@ class _ChecklistScreenState extends State<ChecklistScreen>
           },
         );
         break;
+      case MenuType.search:
+        SearchChecklistRoute().push<bool>(context);
+        break;
       case MenuType.export:
         final result = await showExportFileAlert(context);
         if (result != null) {
