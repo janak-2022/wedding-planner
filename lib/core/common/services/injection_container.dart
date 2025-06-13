@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:perfect_wedding_planner/index.dart';
-import 'package:perfect_wedding_planner/presentation/screens/main/guest/search/bloc/guest_search_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final sl = GetIt.instance;
@@ -181,8 +180,9 @@ void _diUseCases() {
     ..registerLazySingleton(() => GetChecklistUC(sl()))
     ..registerLazySingleton(() => MoveChecklistsUC(sl()))
     ..registerLazySingleton(() => DeleteChecklistsUC(sl()))
-    ..registerLazySingleton(() => GuestSearchUC(sl()))
-    ..registerLazySingleton(() => GetChecklistAnalyticsUC(sl()));
+    ..registerLazySingleton(() => GuestSearchUC(sl()))..registerLazySingleton(() =>
+      GetChecklistAnalyticsUC(sl()))..registerLazySingleton(() =>
+      SearchChecklistUC(sl()));
 }
 
 void _diPresentations() {
@@ -213,8 +213,9 @@ void _diPresentations() {
     ..registerLazySingleton(() => AccommodationCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => TagCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => UsersCubit(sl()))
-    ..registerLazySingleton(() => GuestSearchCubit(sl()))
-    ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
+    ..registerLazySingleton(() => GuestSearchCubit(sl()))..registerLazySingleton(() =>
+      ProfileCubit(sl(), sl(), sl()))..registerLazySingleton(() =>
+      SearchChecklistCubit(sl()));
 
   sl
     ..registerLazySingleton(SplashScreen.new)
@@ -240,6 +241,6 @@ void _diPresentations() {
     ..registerLazySingleton(CategoriesScreen.new)
     ..registerLazySingleton(CreateCategoryScreen.new)
     ..registerLazySingleton(BudgetScreen.new)
-    ..registerLazySingleton(CreateExpenseScreen.new)
-    ..registerLazySingleton(GuestSearchScreen.new);
+    ..registerLazySingleton(CreateExpenseScreen.new)..registerLazySingleton(
+      GuestSearchScreen.new)..registerLazySingleton(SearchChecklistScreen.new);
 }

@@ -90,6 +90,7 @@ const epChecklistDetails = '$_prefixWeddingChecklist/{${pkId}}';
 const epChecklistAnalytics = '$_prefixWeddingChecklist/analytics';
 const epChecklistMove = '$_prefixWeddingChecklist/move';
 const epChecklistDelete = '$_prefixWeddingChecklist/delete';
+const epChecklistSearch = '$_prefixWeddingChecklist/search';
 
 //import_export API
 const epExport = '$_prefixWedding/${pkWId}/{${pkExport}}/export';

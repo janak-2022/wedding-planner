@@ -20,4 +20,6 @@ abstract interface class ChecklistRepository {
   ResultFuture<BaseResponse> moveCheckLists(MoveDeleteParams params);
 
   ResultFuture<BaseResponse> deleteCheckLists(MoveDeleteParams params);
+
+  ResultFuture<List<Checklist>> searchChecklist(PaginationParams params);
 }
