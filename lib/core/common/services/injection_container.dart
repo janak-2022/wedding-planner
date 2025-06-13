@@ -69,7 +69,7 @@ void _diDataSources() {
     )
     ..registerLazySingleton<TagDataSource>(() => TagDataSourceImpl(sl(), sl()))
     ..registerLazySingleton<GuestDataSource>(
-      () => GuestDataSourceImpl(sl(), sl()),
+      () => GuestDataSourceImpl(sl(), sl(), sl()),
     )
     ..registerLazySingleton<CategoryDataSource>(
       () => CategoryDataSourceImpl(sl(), sl()),
@@ -180,9 +180,9 @@ void _diUseCases() {
     ..registerLazySingleton(() => GetChecklistUC(sl()))
     ..registerLazySingleton(() => MoveChecklistsUC(sl()))
     ..registerLazySingleton(() => DeleteChecklistsUC(sl()))
-    ..registerLazySingleton(() => GuestSearchUC(sl()))..registerLazySingleton(() =>
-      GetChecklistAnalyticsUC(sl()))..registerLazySingleton(() =>
-      SearchChecklistUC(sl()));
+    ..registerLazySingleton(() => GuestSearchUC(sl()))
+    ..registerLazySingleton(() => GetChecklistAnalyticsUC(sl()))
+    ..registerLazySingleton(() => SearchChecklistUC(sl()));
 }
 
 void _diPresentations() {
@@ -213,9 +213,9 @@ void _diPresentations() {
     ..registerLazySingleton(() => AccommodationCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => TagCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => UsersCubit(sl()))
-    ..registerLazySingleton(() => GuestSearchCubit(sl()))..registerLazySingleton(() =>
-      ProfileCubit(sl(), sl(), sl()))..registerLazySingleton(() =>
-      SearchChecklistCubit(sl()));
+    ..registerLazySingleton(() => GuestSearchCubit(sl()))
+    ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()))
+    ..registerLazySingleton(() => SearchChecklistCubit(sl()));
 
   sl
     ..registerLazySingleton(SplashScreen.new)
@@ -241,6 +241,7 @@ void _diPresentations() {
     ..registerLazySingleton(CategoriesScreen.new)
     ..registerLazySingleton(CreateCategoryScreen.new)
     ..registerLazySingleton(BudgetScreen.new)
-    ..registerLazySingleton(CreateExpenseScreen.new)..registerLazySingleton(
-      GuestSearchScreen.new)..registerLazySingleton(SearchChecklistScreen.new);
+    ..registerLazySingleton(CreateExpenseScreen.new)
+    ..registerLazySingleton(GuestSearchScreen.new)
+    ..registerLazySingleton(SearchChecklistScreen.new);
 }

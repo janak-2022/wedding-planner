@@ -3,8 +3,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class GuestSearchScreen extends StatelessWidget {
+class GuestSearchScreen extends StatefulWidget {
   const GuestSearchScreen({super.key});
+
+  @override
+  State<GuestSearchScreen> createState() => _GuestSearchScreenState();
+}
+
+class _GuestSearchScreenState extends State<GuestSearchScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<GuestSearchCubit>().init();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,14 +34,33 @@ class GuestSearchScreen extends StatelessWidget {
           padding: const EdgeInsets.only(right: 20),
           child: SearchInputWidget(
             hintText: context.strings.guestSearchHint,
-            onSearch: (value) {
-              // Search API Call
-            },
+            onSearch: (value) => cubit.search(search: value),
           ),
         ),
       ),
-      body: Column(
-        children: [const _ResentSearchWidget(), _SearchListWidget()],
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ValueListenableBuilder(
+              valueListenable: cubit.resentSearch,
+              builder: (context, snapshot, _) {
+                return snapshot.isNotEmpty
+                    ? Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: ResentSearchWidget(
+                          items: snapshot,
+                          onSearch: (value) => cubit.search(search: value),
+                        ),
+                      )
+                    : SizedBox.shrink();
+              },
+            ),
+            _SearchListWidget(),
+          ],
+        ),
       ),
     );
   }
@@ -42,7 +72,6 @@ class _SearchListWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<GuestSearchCubit>();
-
 
     return Container();
     /*return Expanded(
@@ -84,57 +113,6 @@ class _SearchItemWidget extends StatelessWidget {
                 ) ??
                 '',
             style: context.textStyles.textStyle14.copyWith(),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ResentSearchWidget extends StatelessWidget {
-  const _ResentSearchWidget();
-
-  @override
-  Widget build(BuildContext context) {
-    final cubit = context.read<GuestSearchCubit>();
-
-    return SizedBox(
-      height: 100,
-      child: Column(
-        children: [
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Text(
-              context.strings.recentSearch,
-              style: context.textStyles.textStyle16.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          ValueListenableBuilder<List<String>>(
-            valueListenable: cubit.resentSearch,
-            builder: (context, terms, _) {
-              return Expanded(
-                flex: 2,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Wrap(
-                    spacing: 10,
-                    runSpacing: 8,
-                    children: terms.reversed.map((term) {
-                      return Chip(
-                        label: Text(term),
-                        backgroundColor: Colors.blue.shade50,
-                        labelStyle: const TextStyle(color: Colors.black87),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                      );
-                    }).toList(),
-                  ),
-                ),
-              );
-            },
           ),
         ],
       ),

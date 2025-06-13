@@ -22,6 +22,7 @@ export 'move_delete/index.dart';
 export 'no_data_found/index.dart';
 export 'pin_input_widget.dart';
 export 'scaffold_widget.dart';
+export 'search/index.dart';
 export 'section/index.dart';
 export 'selection/index.dart';
 export 'short_name_widget/index.dart';

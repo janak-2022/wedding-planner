@@ -21,12 +21,19 @@ abstract interface class GuestDataSource {
   Future<BaseResponse> deleteGuests(MoveDeleteParams params);
 
   Future<PaginationData<Guest>> guestSearch(PaginationParams params);
+
+  Future<List<String>> getRecentSearch();
 }
 
 class GuestDataSourceImpl implements GuestDataSource {
-  GuestDataSourceImpl(this._networkInfo, this._retrofitService);
+  GuestDataSourceImpl(
+    this._networkInfo,
+    this._preference,
+    this._retrofitService,
+  );
 
   final NetworkInfo _networkInfo;
+  final PreferenceManager _preference;
   final RetrofitService _retrofitService;
 
   @override
@@ -202,6 +209,15 @@ class GuestDataSourceImpl implements GuestDataSource {
       rethrow;
     } on NetworkException {
       rethrow;
+    }
+  }
+
+  @override
+  Future<List<String>> getRecentSearch() async {
+    try {
+      return await _preference.getRecentSearch();
+    } catch (e) {
+      return [];
     }
   }
 

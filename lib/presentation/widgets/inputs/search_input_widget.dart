@@ -10,7 +10,7 @@ class SearchInputWidget extends StatefulWidget {
   });
 
   final String hintText;
-  final ValueChanged<String> onSearch;
+  final ValueChanged<String?> onSearch;
 
   @override
   State<SearchInputWidget> createState() => _SearchInputWidgetState();
@@ -25,7 +25,11 @@ class _SearchInputWidgetState extends State<SearchInputWidget> {
       controller: controller,
       keyboardType: TextInputType.text,
       textInputAction: TextInputAction.search,
-      onFieldSubmitted: (value) => widget.onSearch(value),
+      onFieldSubmitted: (value) {
+        if (value.trim().isNotEmpty) {
+          widget.onSearch(value.trim());
+        }
+      },
       maxLength: 48,
       autofocus: true,
       cursorHeight: 16,
@@ -59,10 +63,13 @@ class _SearchInputWidgetState extends State<SearchInputWidget> {
           builder: (context, snapshot, _) {
             return snapshot.text.isNotEmpty
                 ? IconButton(
-                    icon: Icon(Icons.close_rounded, color: AppColors.cTextLight),
+                    icon: Icon(
+                      Icons.close_rounded,
+                      color: AppColors.cTextLight,
+                    ),
                     onPressed: () {
                       controller.clear();
-                      widget.onSearch('');
+                      widget.onSearch(null);
                     },
                   )
                 : SizedBox.shrink();

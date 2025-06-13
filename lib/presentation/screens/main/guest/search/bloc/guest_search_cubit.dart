@@ -15,10 +15,20 @@ class GuestSearchCubit extends Cubit<GuestSearchState> {
   final GuestSearchUC _guestSearchUC;
 
   void init() {
-
+    _getRecentSearch();
   }
 
-  Future<void> guestSearch({String search = ''}) async {
+  Future<void> _getRecentSearch() async {
+    resentSearch.value = await _guestSearchUC.getRecentSearch();
+    resentSearch.value = [
+      'Laura Schneider',
+      'Maximilian Schmidt',
+      'Felix Hoffmann',
+      'Lena Weber'
+    ];
+  }
+
+  Future<void> search({String? search}) async {
     emit(GuestSearchState.loading());
     (await _guestSearchUC(PaginationParams(search: search))).fold(
       (error) {
