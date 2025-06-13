@@ -24,17 +24,15 @@ class ResentSearchWidget extends StatelessWidget {
           spacing: 10,
           runSpacing: 8,
           children: items.map((e) {
-            return TextButton.icon(
-              label: Text(e),
-              iconAlignment: IconAlignment.end,
-              icon: InfoIconWidget(size: 16, onTap: () => onSearch.call(e)),
+            return TextButton(
+              child: Text(e),
               style: TextButton.styleFrom(
                 foregroundColor: Theme.of(context).primaryColorDark,
                 backgroundColor: Theme.of(context).primaryColor.withAlpha(40),
+                padding: EdgeInsets.symmetric(vertical: 4, horizontal: 14),
                 textStyle: context.textStyles.textStyle14.copyWith(
                   fontWeight: FontWeight.w500,
                 ),
-                padding: EdgeInsets.symmetric(vertical: 4, horizontal: 10),
               ),
               onPressed: () {
                 showInvitationInformationDialog(
