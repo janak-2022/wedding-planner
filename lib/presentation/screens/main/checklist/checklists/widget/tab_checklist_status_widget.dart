@@ -164,6 +164,7 @@ class _ChecklistsWidget extends StatelessWidget {
       separatorBuilder: (_, _) => SizedBox(height: 10),
       itemBuilder: (context, index) {
         final item = items[index];
+
         return InkWell(
           splashColor: Colors.transparent,
           onTap: () {

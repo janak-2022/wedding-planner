@@ -26,6 +26,27 @@ class _BudgetScreenState extends State<BudgetScreen>
       case MenuType.analytics:
         BudgetAnalyticsRoutes().push<void>(context);
         break;
+      case MenuType.select:
+        cubit.selection.value = true;
+        MoveDeleteAlertManager.instance.showMoveDeleteDialog(
+          context,
+          onActionSelected: (action) {
+            if (action == context.strings.moveToButton) {
+              if (cubit.getBudgetIds().isNotEmpty) {
+                //cubit.onMoveTasks(context);
+              } else {
+                context.strings.erMoveGuestSelect.showToast();
+              }
+            } else if (action == context.strings.delete) {
+              if (cubit.getBudgetIds().isNotEmpty) {
+                //cubit.onDeleteTasks(context);
+              } else {
+                context.strings.erMoveGuestSelect.showToast();
+              }
+            }
+          },
+        );
+        break;
       default:
         break;
     }

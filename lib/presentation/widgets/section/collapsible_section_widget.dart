@@ -45,6 +45,7 @@ class _CollapsibleSectionWidgetState extends State<CollapsibleSectionWidget> {
       valueListenable: _isExpanded,
       builder: (context, snapshot, _) {
         return Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
             InkWell(
               onTap: () => _isExpanded.value = !snapshot,

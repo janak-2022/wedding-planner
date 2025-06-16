@@ -9,26 +9,22 @@ abstract class BudgetFilterData with _$BudgetFilterData {
 
   const factory BudgetFilterData({
     DropDown? sortBy,
-    TaskStatus? status,
-    TaskPriority? priority,
+    BudgetStatus? status,
     DateTime? startDate,
     DateTime? endDate,
     DueStatus? dueDate,
     Category? category,
     DropDown? owner,
-    @Default(<DropDown>[]) List<DropDown> tags,
   }) = _BudgetFilterData;
 
   bool get filtered {
     return sortBy != null ||
         status != null ||
-        priority != null ||
         startDate != null ||
         endDate != null ||
         dueDate != null ||
         category != null ||
-        owner != null ||
-        tags.isNotEmpty;
+        owner != null;
   }
 
   int getSort() {
@@ -46,9 +42,5 @@ abstract class BudgetFilterData with _$BudgetFilterData {
       return 'createdAt';
     }
     return 'groupName';
-  }
-
-  List<String>? getTags() {
-    return tags.isNotEmpty ? tags.map((e) => e.id).toList() : null;
   }
 }

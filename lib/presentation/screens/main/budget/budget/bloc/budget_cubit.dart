@@ -25,7 +25,7 @@ class BudgetCubit extends Cubit<BudgetState> {
   final categories = ValueNotifier<List<BudgetGroup>>([]);
 
   void onUpdateCounter() {
-    count.value = getTaskIds().length;
+    count.value = getBudgetIds().length;
   }
 
   void onRefresh() {
@@ -83,7 +83,14 @@ class BudgetCubit extends Cubit<BudgetState> {
     selection.value = false;
   }
 
-  List<String> getTaskIds() {
+  List<String> getBudgetIds() {
+    if (currentPage.value == 0) {
+      return status.value
+          .expand((e) => e.budgets)
+          .where((e) => e.selected)
+          .map((e) => e.id)
+          .toList();
+    }
     return [];
   }
 }

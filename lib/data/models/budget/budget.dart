@@ -17,8 +17,10 @@ abstract class Budget with _$Budget {
     BudgetStatus? status,
     Category? category,
     Payment? payment,
-    @JsonKey(includeFromJson: false, includeToJson: false) @Default(
-        false) bool selected
+    DateTime? date,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool selected,
   }) = _Budget;
 
   factory Budget.fromJson(Map<String, dynamic> json) => _$BudgetFromJson(json);
