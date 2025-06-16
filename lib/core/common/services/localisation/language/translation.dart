@@ -736,4 +736,6 @@ abstract interface class Translation {
   String get checklistSearchDescription;
 
   String get budgetAnalytics;
+
+  String get completed;
 }

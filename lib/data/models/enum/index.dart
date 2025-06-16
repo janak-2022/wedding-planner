@@ -6,7 +6,7 @@ export 'file_type.dart';
 export 'gender.dart';
 export 'import_export_types.dart';
 export 'language.dart';
-export 'payment_type.dart';
+export 'payment_status.dart';
 export 'status.dart';
 export 'task_priority.dart';
 export 'task_status.dart';

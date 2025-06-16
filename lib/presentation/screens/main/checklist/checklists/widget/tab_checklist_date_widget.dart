@@ -135,8 +135,8 @@ class _ChecklistContentWidget extends StatelessWidget {
 
               return _ChecklistTaskWidget(
                 item: item,
-                onTap: (Checklist value) => onTap.call(value),
-                onSelect: (Checklist value) {
+                onTap: ( value) => onTap.call(value),
+                onSelect: ( value) {
                   final items = [...group.checklists]..[i] = value;
                   onSelect.call(group.copyWith(checklists: items), index);
                 },
@@ -195,12 +195,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     widget.selectionWidget,
-                    SvgPicture.asset(
-                      AppIcons.icCalenderFill,
-                      alignment: Alignment.center,
-                      height: 24,
-                      width: 24,
-                    ),
+                    ThemeIconWidget(icon: AppIcons.icCalenderFill),
                     const SizedBox(width: 16),
                     Expanded(
                       child: Column(

@@ -16,7 +16,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   final paymentTitle = TextEditingController();
   final category = ValueNotifier<Category?>(null);
   final notes = TextEditingController();
-  final type = ValueNotifier<PaymentType?>(null);
+  final type = ValueNotifier<BudgetStatus?>(null);
   final attachments = ValueNotifier<List<String>>([]);
   final titles = TextEditingController();
   final dueDate = ValueNotifier<DateTime?>(null);

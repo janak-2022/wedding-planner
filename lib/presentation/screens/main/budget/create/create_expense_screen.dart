@@ -115,7 +115,7 @@ class _BudgetAmountWidget extends StatelessWidget {
 class _BudgetPaymentTabsWidget extends StatelessWidget {
   const _BudgetPaymentTabsWidget({required this.type});
 
-  final ValueNotifier<PaymentType?> type;
+  final ValueNotifier<BudgetStatus?> type;
 
   @override
   Widget build(BuildContext context) {
@@ -129,18 +129,14 @@ class _BudgetPaymentTabsWidget extends StatelessWidget {
       valueListenable: type,
       builder: (context, snapshot, _) {
         return BudgetTabWidget(
-          selected: snapshot?.when(
-            paid: () => context.strings.paid,
-            planned: () => context.strings.planned,
-            remaining: () => context.strings.remaining,
-          ),
+          selected: snapshot?.localizedValue(context),
           tabs: tabs,
           validator: (value) => context.validator.validateEmptyField(
             value,
             context.strings.erPaymentTypeEmpty,
           ),
           onTabSelected: (value, index) {
-            type.value = PaymentType.values[index];
+            type.value = BudgetStatus.values[index];
           },
         );
       },

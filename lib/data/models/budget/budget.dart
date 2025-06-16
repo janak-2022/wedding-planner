@@ -16,7 +16,7 @@ abstract class Budget with _$Budget {
     @Default(0) double totalPayment,
     BudgetStatus? status,
     Category? category,
-    Payment? payment,
+    @Default(Payment()) Payment payments,
     DateTime? date,
     @JsonKey(includeFromJson: false, includeToJson: false)
     @Default(false)
@@ -36,7 +36,7 @@ abstract class Payment with _$Payment {
     DateTime? dueDate,
     DateTime? paidDate,
     @Default(0) double amount,
-    BudgetStatus? status,
+    PaymentStatus? status,
   }) = _Payment;
 
   factory Payment.fromJson(Map<String, dynamic> json) =>

@@ -1154,4 +1154,7 @@ class English implements Translation {
 
   @override
   String get budgetAnalytics => 'Budget Analytics';
+
+  @override
+  String get completed => 'Completed';
 }
