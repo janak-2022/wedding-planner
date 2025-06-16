@@ -9,7 +9,7 @@ abstract class ErrorBody with _$ErrorBody {
   const ErrorBody._();
 
   const factory ErrorBody({
-    @Default(0) int status,
+    @Default('') String status,
     @Default('') String message,
     @Default(true) bool isVerified,
   }) = _ErrorBody;

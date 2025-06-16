@@ -71,7 +71,7 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
             failed: (error) {
               return Center(
                 child: NoDataFoundWidget(
-                  image: AppIcons.icNoGuestData,
+                  image: AppImages.imgNoGuestData,
                   title: context.strings.noGuestTitle,
                   description: context.strings.noGuestDescription,
                 ),

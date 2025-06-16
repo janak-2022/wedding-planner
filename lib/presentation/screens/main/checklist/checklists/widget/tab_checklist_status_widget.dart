@@ -74,7 +74,7 @@ class TabChecklistStatusWidget extends StatelessWidget {
             failed: (error) {
               return Center(
                 child: NoDataFoundWidget(
-                  image: AppIcons.icNoEventData,
+                  image: AppImages.imgNoEventData,
                   title: context.strings.noEventTitle,
                   description: context.strings.noEventDescription,
                 ),

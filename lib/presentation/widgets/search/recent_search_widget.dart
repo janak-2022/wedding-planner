@@ -34,12 +34,7 @@ class ResentSearchWidget extends StatelessWidget {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              onPressed: () {
-                showInvitationInformationDialog(
-                  context,
-                  message: context.strings.invitationDetails,
-                );
-              },
+              onPressed: () => onSearch.call(e),
             );
           }).toList(),
         ),

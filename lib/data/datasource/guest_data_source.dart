@@ -225,7 +225,7 @@ class GuestDataSourceImpl implements GuestDataSource {
   Future<PaginationData<Guest>> guestSearch(PaginationParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.guestSearch(params);
+        return _retrofitService.guestSearch(params.page, params.limit, params);
       });
 
       if (response.data != null) {
