@@ -1135,4 +1135,11 @@ class German implements Translation {
 
   @override
   String get guestSearchHint => 'Search for Guests name, budget...';
+
+  @override
+  String get guestSearchTitle => 'Search Guests';
+
+  @override
+  String get guestSearchDescription =>
+      'Type a name in the search bar\nto begin looking through your guest list.';
 }

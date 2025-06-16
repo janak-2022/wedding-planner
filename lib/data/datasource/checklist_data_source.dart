@@ -16,7 +16,7 @@ abstract interface class ChecklistDataSource {
 
   Future<BaseResponse> deleteChecklist(String params);
 
-  Future<ChecklistAnalytics> getAnalytics(AnalyticsParams params,);
+  Future<ChecklistAnalytics> getAnalytics(AnalyticsParams params);
 
   Future<BaseResponse> moveCheckLists(MoveDeleteParams params);
 
@@ -48,7 +48,8 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
 
   @override
   Future<GenericResponse<Checklist>> createChecklist(
-      ChecklistParams params,) async {
+    ChecklistParams params,
+  ) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.createChecklist(params);
@@ -86,7 +87,8 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
 
   @override
   Future<GenericResponse<Checklist>> updateChecklist(
-      ChecklistParams params,) async {
+    ChecklistParams params,
+  ) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.updateChecklist(params.id ?? '', params);
@@ -153,7 +155,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   }
 
   @override
-  Future<ChecklistAnalytics> getAnalytics(AnalyticsParams params,) async {
+  Future<ChecklistAnalytics> getAnalytics(AnalyticsParams params) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.getChecklistAnalytics(params);
@@ -208,7 +210,11 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   Future<List<Checklist>> searchChecklist(PaginationParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.searchChecklist(params);
+        return _retrofitService.checklistSearch(
+          params.page,
+          params.limit,
+          params,
+        );
       });
 
       return response.data?.docs ?? [];

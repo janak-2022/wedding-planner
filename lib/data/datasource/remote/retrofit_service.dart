@@ -249,7 +249,11 @@ abstract class RetrofitService {
 
   @POST(epChecklistSearch)
   Future<HttpResponse<GenericResponse<PaginationData<Checklist>>>>
-  searchChecklist(@Body() PaginationParams params);
+  checklistSearch(
+    @Query(qkPage) int page,
+    @Query(qkLimit) int limit,
+    @Body() PaginationParams params,
+  );
 
   @DELETE(epGuestAttachment)
   Future<HttpResponse<BaseResponse>> deleteAttachment(
@@ -267,11 +271,6 @@ abstract class RetrofitService {
   Future<HttpResponse<dynamic>> fileUpload(
     @Path(fullPath) String path,
     @Body() FormData params,
-  );
-
-  @POST(epGuestSearch)
-  Future<HttpResponse<GenericResponse<PaginationData<Guest>>>> guestSearch(
-    @Body() PaginationParams params,
   );
 
   @POST(epCreateExpense)

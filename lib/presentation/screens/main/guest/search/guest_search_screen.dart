@@ -15,7 +15,7 @@ class _GuestSearchScreenState extends State<GuestSearchScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<GuestSearchCubit>().init();
+    context.read<GuestSearchCubit>().initRecentSearch();
   }
 
   @override
@@ -95,12 +95,18 @@ class _SearchListWidget extends StatelessWidget {
                 );
               },
               noItemsFoundIndicatorBuilder: (_) {
-                if (cubit.params.value.search?.trim().isNotEmpty ?? false) {
-                  if (!cubit.resentSearch.value.isNotEmpty) {
+                if(cubit.resentSearch.value.isEmpty){
+                  if(cubit.params.value.search?.trim().isNotEmpty ?? false){
                     return NoDataFoundWidget(
                       image: AppImages.imgNoGuestResultData,
                       title: context.strings.noResults,
                       description: context.strings.noResultsDescription,
+                    );
+                  } else{
+                    return NoDataFoundWidget(
+                      image: AppImages.imgNoGuestResultData,
+                      title: context.strings.guestSearchTitle,
+                      description: context.strings.guestSearchDescription,
                     );
                   }
                 }

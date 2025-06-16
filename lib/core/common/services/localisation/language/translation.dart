@@ -724,4 +724,8 @@ abstract interface class Translation {
   String get recentSearch;
 
   String get guestSearchHint;
+
+  String get guestSearchTitle;
+
+  String get guestSearchDescription;
 }

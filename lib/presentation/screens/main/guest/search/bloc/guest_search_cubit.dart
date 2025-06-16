@@ -22,7 +22,7 @@ class GuestSearchCubit extends Cubit<GuestSearchState> {
 
   final resentSearch = ValueNotifier<List<String>>([]);
 
-  Future<void> init() async {
+  Future<void> initRecentSearch() async {
     resentSearch.value = await _searchHelper.getGuestRecentSearch();
   }
 
@@ -63,7 +63,7 @@ class GuestSearchCubit extends Cubit<GuestSearchState> {
   Future<void> search({String? text}) async {
     params.value = params.value.copyWith(search: text);
     if (text == null) {
-      init();
+      await initRecentSearch();
     }
     pagination.refresh();
   }

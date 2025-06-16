@@ -29,6 +29,7 @@ class NoDataFoundWidget extends StatelessWidget {
           ),
           textAlign: TextAlign.center,
         ),
+        const SizedBox(height: 4),
         Text(
           description,
           style: context.textStyles.textStyle12.copyWith(
