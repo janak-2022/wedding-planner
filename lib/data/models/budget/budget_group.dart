@@ -1,0 +1,36 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+part 'budget_group.freezed.dart';
+part 'budget_group.g.dart';
+
+@freezed
+abstract class BudgetGroup with _$BudgetGroup {
+  const BudgetGroup._();
+
+  const factory BudgetGroup({
+    @Default(0) int count,
+    String? categoryIcon,
+    String? categoryId,
+    String? categoryName,
+    String? status,
+    @Default(0) double totalAllocated,
+    @Default([]) List<Budget> budgets,
+  }) = _BudgetGroup;
+
+  factory BudgetGroup.fromJson(Map<String, dynamic> json) =>
+      _$BudgetGroupFromJson(json);
+
+  bool get selected {
+    if (budgets.isEmpty) return false;
+    return budgets.every((e) => e.selected);
+  }
+
+  BudgetGroup toggleSelection(bool selected) {
+    final items = budgets.map((budget) {
+      return budget.copyWith(selected: selected);
+    }).toList();
+
+    return copyWith(budgets: items);
+  }
+}

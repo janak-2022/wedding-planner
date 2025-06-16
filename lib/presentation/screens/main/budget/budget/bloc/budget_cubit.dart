@@ -1,9 +1,56 @@
 import 'package:bloc/bloc.dart';
+import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:perfect_wedding_planner/index.dart';
 
-part 'budget_state.dart';
 part 'budget_cubit.freezed.dart';
+part 'budget_state.dart';
 
 class BudgetCubit extends Cubit<BudgetState> {
-  BudgetCubit() : super(const BudgetState.initial());
+  BudgetCubit(this._getBudgetsUC) : super(const BudgetState.initial());
+
+  final GetBudgetsUC _getBudgetsUC;
+
+  final currentPage = ValueNotifier(0);
+  final count = ValueNotifier(0);
+
+  final statusRefreshKey = GlobalKey<RefreshIndicatorState>();
+  final dateRefreshKey = GlobalKey<RefreshIndicatorState>();
+  final categoryRefreshKey = GlobalKey<RefreshIndicatorState>();
+
+  final status = ValueNotifier<List<BudgetGroup>>([]);
+  final dates = ValueNotifier<List<BudgetGroup>>([]);
+  final categories = ValueNotifier<List<BudgetGroup>>([]);
+
+  Future<void> getBudgets({bool refresh = false}) async {
+    if (refresh) {
+      emit(const BudgetState.refresh());
+    } else {
+      emit(const BudgetState.loading());
+    }
+
+    final params = PaginationParams(
+      groupBy: getGroupName(currentPage.value),
+    );
+
+    (await _getBudgetsUC(params)).fold(
+          (error) => emit(BudgetState.failed(error.message)),
+          (response) {
+        if (currentPage.value == 0) {
+          // _onUpdateStatus(response);
+        } else if (currentPage.value == 1) {
+          // dates.value = response;
+        } else if (currentPage.value == 2) {
+          // categories.value = response;
+        }
+
+        emit(BudgetState.success());
+      },
+    );
+  }
+
+  String getGroupName(int index) {
+    const items = ['status', 'date', 'category', ''];
+    return (index >= 0 && index < items.length) ? items[index] : '';
+  }
 }

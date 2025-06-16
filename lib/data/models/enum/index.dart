@@ -1,4 +1,5 @@
 export 'age_group.dart';
+export 'budget_status.dart';
 export 'currency.dart';
 export 'due_status.dart';
 export 'file_type.dart';

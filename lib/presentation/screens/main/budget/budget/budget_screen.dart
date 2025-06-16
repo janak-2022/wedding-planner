@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class BudgetScreen extends StatefulWidget {
@@ -10,16 +11,19 @@ class BudgetScreen extends StatefulWidget {
 
 class _BudgetScreenState extends State<BudgetScreen>
     with SingleTickerProviderStateMixin {
-  TabController? tabController;
+  TabController? _tabController;
 
   @override
   void initState() {
     super.initState();
-    tabController = TabController(length: 4, vsync: this);
+    _tabController = TabController(length: 4, vsync: this);
+    context.read<BudgetCubit>().getBudgets();
   }
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<BudgetCubit>();
+
     final tabs = [
       context.strings.status,
       context.strings.date,
@@ -41,19 +45,32 @@ class _BudgetScreenState extends State<BudgetScreen>
           Container(
             height: kToolbarHeight - 15,
             decoration: BoxDecoration(color: AppColors.cTabBackground),
-            child: TabBar(
-              controller: tabController,
-              isScrollable: true,
-              physics: ClampingScrollPhysics(),
-              tabs: List.generate(tabs.length, (index) {
-                return Center(child: Tab(text: tabs[index]));
-              }),
+            child: BlocBuilder<BudgetCubit, BudgetState>(
+                builder: (context, state) {
+                  return TabBar(
+                    controller: _tabController,
+                    isScrollable: true,
+                    physics: ClampingScrollPhysics(),
+                    tabs: List.generate(tabs.length, (index) {
+                      return Center(child: Tab(text: tabs[index]));
+                    }),
+                    onTap: (index) {
+                      if (state.isLoading || state.isRefreshing) {
+                        _tabController?.index =
+                            _tabController?.previousIndex ?? 0;
+                      } else {
+                        cubit.currentPage.value = index;
+                        cubit.getBudgets();
+                      }
+                    },
+                  );
+                }
             ),
           ),
 
           Expanded(
             child: TabBarView(
-              controller: tabController,
+              controller: _tabController,
               children: [
                 TabBudgetStatusWidget(),
                 TabBudgetDateWidget(),

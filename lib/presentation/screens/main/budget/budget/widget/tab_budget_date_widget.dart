@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class TabBudgetDateWidget extends StatelessWidget {
@@ -6,25 +7,61 @@ class TabBudgetDateWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-      children: [
-        CountHeaderWidget(
-          isEdit: true,
-          title: context.strings.totalBudget,
-          items: [
-            CountData(count: 1000, name: context.strings.paid),
-            CountData(count: 1200, name: context.strings.planned),
-            CountData(count: 500, name: context.strings.remaining),
-          ],
-        ),
-        SizedBox(height: 16),
-        BudgetDateCollapsibleWidget(content: _BudgetDateRowWidget(count: 3)),
-        SizedBox(height: 10),
-        BudgetDateCollapsibleWidget(content: _BudgetDateRowWidget(count: 3)),
-        SizedBox(height: 10),
-        BudgetDateCollapsibleWidget(content: _BudgetDateRowWidget(count: 3)),
-      ],
+    final cubit = context.read<BudgetCubit>();
+
+    return RefreshIndicator(
+      key: cubit.dateRefreshKey,
+      onRefresh: () => cubit.getBudgets(refresh: true),
+      child: BlocBuilder<BudgetCubit, BudgetState>(
+          buildWhen: (_, state) =>
+              state.maybeWhen(
+                loading: () => cubit.dates.value.isEmpty,
+                refresh: () => false,
+                orElse: () => true,
+              ),
+          builder: (context, state) {
+            return state.maybeWhen(
+                success: () =>
+                    ValueListenableBuilder(
+                        valueListenable: cubit.dates,
+                        builder: (_, snapshot, _) {
+                          final items = snapshot
+                              .expand((e) => e.budgets)
+                              .toList();
+
+                          return ListView(
+                            padding: EdgeInsets.symmetric(
+                                vertical: 20, horizontal: 20),
+                            children: [
+                              CountHeaderWidget(
+                                isEdit: true,
+                                title: context.strings.totalBudget,
+                                items: [
+                                  CountData(count: 1000,
+                                      name: context.strings.paid),
+                                  CountData(count: 1200,
+                                      name: context.strings.planned),
+                                  CountData(count: 500,
+                                      name: context.strings.remaining),
+                                ],
+                              ),
+                              SizedBox(height: 16),
+                              BudgetDateCollapsibleWidget(
+                                  content: _BudgetDateRowWidget(count: 3)),
+                              SizedBox(height: 10),
+                              BudgetDateCollapsibleWidget(
+                                  content: _BudgetDateRowWidget(count: 3)),
+                              SizedBox(height: 10),
+                              BudgetDateCollapsibleWidget(
+                                  content: _BudgetDateRowWidget(count: 3)),
+                            ],
+                          );
+                        }
+                    ),
+                orElse: () => Center(child: LoadingWidget())
+            );
+          }
+      ),
     );
     ;
   }

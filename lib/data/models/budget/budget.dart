@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:perfect_wedding_planner/index.dart';
 
 part 'budget.freezed.dart';
 part 'budget.g.dart';
@@ -8,10 +9,34 @@ abstract class Budget with _$Budget {
   const Budget._();
 
   const factory Budget({
-    @JsonKey(includeFromJson: false, includeToJson: false) String? id,
+    @JsonKey(name: '_id') @Default('') String id,
     @Default('') String title,
-    @Default('') String category,
+    @Default(0) double budgetAllocated,
+    @Default(0) double totalPaid,
+    @Default(0) double totalPayment,
+    BudgetStatus? status,
+    Category? category,
+    Payment? payment,
+    @JsonKey(includeFromJson: false, includeToJson: false) @Default(
+        false) bool selected
   }) = _Budget;
 
   factory Budget.fromJson(Map<String, dynamic> json) => _$BudgetFromJson(json);
+}
+
+@freezed
+abstract class Payment with _$Payment {
+  const Payment._();
+
+  const factory Payment({
+    @JsonKey(name: '_id') @Default('') String id,
+    @Default('') String title,
+    DateTime? dueDate,
+    DateTime? paidDate,
+    @Default(0) double amount,
+    BudgetStatus? status,
+  }) = _Payment;
+
+  factory Payment.fromJson(Map<String, dynamic> json) =>
+      _$PaymentFromJson(json);
 }

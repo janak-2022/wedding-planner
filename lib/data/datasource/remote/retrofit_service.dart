@@ -282,4 +282,9 @@ abstract class RetrofitService {
   Future<HttpResponse<GenericResponse<Budget>>> getBudgetDetails(
     @Path(pkId) String id,
   );
+
+  @POST(epBudgets)
+  Future<HttpResponse<GenericResponse<PaginationData<BudgetGroup>>>> getBudgets(
+    @Body() PaginationParams params,
+  );
 }
