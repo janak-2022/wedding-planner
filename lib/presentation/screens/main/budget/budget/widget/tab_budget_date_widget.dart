@@ -34,7 +34,6 @@ class TabBudgetDateWidget extends StatelessWidget {
                                 vertical: 20, horizontal: 20),
                             children: [
                               CountHeaderWidget(
-                                isEdit: true,
                                 title: context.strings.totalBudget,
                                 items: [
                                   CountData(count: 1000,

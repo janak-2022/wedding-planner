@@ -13,47 +13,44 @@ class TabBudgetStatusWidget extends StatelessWidget {
       key: cubit.statusRefreshKey,
       onRefresh: () => cubit.getBudgets(refresh: true),
       child: BlocBuilder<BudgetCubit, BudgetState>(
-        buildWhen: (_, state) =>
-            state.maybeWhen(
-              loading: () => cubit.status.value.isEmpty,
-              refresh: () => false,
-              orElse: () => true,
-            ),
+        buildWhen: (_, state) => state.maybeWhen(
+          loading: () => cubit.status.value.isEmpty,
+          refresh: () => false,
+          orElse: () => true,
+        ),
         builder: (context, state) {
           return state.maybeWhen(
-            success: () =>
-                ValueListenableBuilder(
-                  valueListenable: cubit.status,
-                  builder: (_, snapshot, _) {
-                    final counts = snapshot.reversed.toList();
-                    final items = snapshot.expand((e) => e.budgets).toList();
+            success: () => ValueListenableBuilder(
+              valueListenable: cubit.status,
+              builder: (_, snapshot, _) {
+                return ListView(
+                  padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                  children: [
+                    CountHeaderWidget(
+                      suffix: '€',
+                      title: context.strings.totalBudget,
+                      onEditTap: (){},
+                      items: List.generate(snapshot.length, (index) {
+                        final status = BudgetStatus.fromString(
+                          snapshot[index].groupName,
+                        );
 
-                    return ListView(
-                      padding: EdgeInsets.symmetric(
-                          vertical: 20, horizontal: 20),
-                      children: [
-                        CountHeaderWidget(
-                          isEdit: true,
-                          title: context.strings.totalBudget,
-                          items: List.generate(counts.length, (index) {
-                            final status = TaskStatus.fromString(
-                              counts[index].status ?? "",
-                            );
-
-                            return CountData(
-                              count: counts[index].totalAllocated.toInt(),
-                              name: status?.localizedValue(context) ?? '',
-                            );
-                          }),
-                        ),
-                        SizedBox(height: 16),
-                        _BudgetContentWidget(items: snapshot,
-                            onTap: (_) {},
-                            onSelect: (_, __) {}),
-                      ],
-                    );
-                  },
-                ),
+                        return CountData(
+                          count: snapshot[index].totalAllocated,
+                          name:
+                              status?.when(
+                                paid: () => context.strings.paid,
+                                booked: () => context.strings.planned,
+                                planning: () => context.strings.remaining,
+                              ) ??
+                              '',
+                        );
+                      }),
+                    ),
+                  ],
+                );
+              },
+            ),
             orElse: () => Center(child: LoadingWidget()),
           );
         },
@@ -79,22 +76,19 @@ class _BudgetContentWidget extends StatelessWidget {
       itemCount: items.length,
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
+      separatorBuilder: (_, __) => SizedBox(height: 10),
       itemBuilder: (_, index) {
         final item = items[index];
 
-        final status = TaskStatus.fromString(item.status ?? "");
+        final status = TaskStatus.fromString(item.groupName ?? "");
 
-        return BudgetStatusCollapsibleWidget(
-          key: ValueKey(item.status),
-          title: "${status?.localizedValue(context) ?? ''} (${item
-              .totalAllocated}€)",
-          content: _BudgetWidget(
-            items: item.budgets,
-            onTap: (_, _) {},
-          ),
+        return CollapsibleSectionWidget(
+          key: ValueKey(item.groupName),
+          title: "${status?.localizedValue(context) ?? ''} (${item.count}€)",
+          content: _BudgetWidget(items: item.budgets, onTap: (_, _) {}),
+          count: '',
         );
       },
-      separatorBuilder: (_, __) => SizedBox(height: 10),
     );
   }
 }
@@ -118,9 +112,7 @@ class _BudgetWidget extends StatelessWidget {
       itemBuilder: (context, index) {
         final item = items[index];
 
-        return _CheckInfoWidget(
-          item: item,
-        );
+        return _CheckInfoWidget(item: item);
       },
     );
   }

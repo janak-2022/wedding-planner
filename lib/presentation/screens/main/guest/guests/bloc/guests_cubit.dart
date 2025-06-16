@@ -20,7 +20,7 @@ class GuestsCubit extends Cubit<GuestsState> {
   final DeleteGuestsUC _deleteGuestsUC;
   final ExportUC _exportUC;
 
-  final filter = ValueNotifier<GuestFilterData>(GuestFilterData());
+  final filter = ValueNotifier(GuestFilterData());
   final selection = ValueNotifier(false);
   final currentPage = ValueNotifier(0);
   final count = ValueNotifier(0);

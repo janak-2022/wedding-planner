@@ -11,6 +11,8 @@ class BudgetCubit extends Cubit<BudgetState> {
 
   final GetBudgetsUC _getBudgetsUC;
 
+  final filter = ValueNotifier(BudgetFilterData());
+  final selection = ValueNotifier(false);
   final currentPage = ValueNotifier(0);
   final count = ValueNotifier(0);
 
@@ -22,6 +24,21 @@ class BudgetCubit extends Cubit<BudgetState> {
   final dates = ValueNotifier<List<BudgetGroup>>([]);
   final categories = ValueNotifier<List<BudgetGroup>>([]);
 
+  void onUpdateCounter() {
+    count.value = getTaskIds().length;
+  }
+
+  void onRefresh() {
+    statusRefreshKey.currentState?.show();
+    dateRefreshKey.currentState?.show();
+    categoryRefreshKey.currentState?.show();
+  }
+
+  String getGroupName(int index) {
+    const items = ['status', 'date', 'category', ''];
+    return (index >= 0 && index < items.length) ? items[index] : '';
+  }
+
   Future<void> getBudgets({bool refresh = false}) async {
     if (refresh) {
       emit(const BudgetState.refresh());
@@ -29,15 +46,13 @@ class BudgetCubit extends Cubit<BudgetState> {
       emit(const BudgetState.loading());
     }
 
-    final params = PaginationParams(
-      groupBy: getGroupName(currentPage.value),
-    );
+    final params = PaginationParams(groupBy: getGroupName(currentPage.value));
 
     (await _getBudgetsUC(params)).fold(
-          (error) => emit(BudgetState.failed(error.message)),
-          (response) {
+      (error) => emit(BudgetState.failed(error.message)),
+      (response) {
         if (currentPage.value == 0) {
-          // _onUpdateStatus(response);
+          _onUpdateStatus(response);
         } else if (currentPage.value == 1) {
           // dates.value = response;
         } else if (currentPage.value == 2) {
@@ -49,8 +64,26 @@ class BudgetCubit extends Cubit<BudgetState> {
     );
   }
 
-  String getGroupName(int index) {
-    const items = ['status', 'date', 'category', ''];
-    return (index >= 0 && index < items.length) ? items[index] : '';
+  void _onUpdateStatus(List<BudgetGroup> items) {
+    final budgets = BudgetStatus.values.map((e) {
+      return BudgetGroup(groupName: e.toJson());
+    }).toList();
+
+    status.value = budgets.map((defaultItem) {
+      final item = items.firstWhere(
+        (e) => e.groupName == defaultItem.groupName,
+        orElse: () => defaultItem,
+      );
+
+      return item.groupName == defaultItem.groupName ? item : defaultItem;
+    }).toList();
+  }
+
+  void onClearSelection() {
+    selection.value = false;
+  }
+
+  List<String> getTaskIds() {
+    return [];
   }
 }

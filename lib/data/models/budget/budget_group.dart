@@ -10,11 +10,9 @@ abstract class BudgetGroup with _$BudgetGroup {
 
   const factory BudgetGroup({
     @Default(0) int count,
-    String? categoryIcon,
-    String? categoryId,
-    String? categoryName,
-    String? status,
-    @Default(0) double totalAllocated,
+    @Default(0) int totalAllocated,
+    @Default('') String groupName,
+    @Default('') String groupIcon,
     @Default([]) List<Budget> budgets,
   }) = _BudgetGroup;
 

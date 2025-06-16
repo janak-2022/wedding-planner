@@ -19,7 +19,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   final DeleteChecklistsUC _deleteChecklistsUC;
   final ExportUC _exportUC;
 
-  final filter = ValueNotifier<ChecklistFilterData>(ChecklistFilterData());
+  final filter = ValueNotifier(ChecklistFilterData());
   final selection = ValueNotifier(false);
   final currentPage = ValueNotifier(0);
   final count = ValueNotifier(0);
