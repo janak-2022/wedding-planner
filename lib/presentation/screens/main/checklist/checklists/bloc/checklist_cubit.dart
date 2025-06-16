@@ -34,9 +34,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   final categories = ValueNotifier<List<ChecklistGroup>>([]);
   final priorities = ValueNotifier<List<ChecklistGroup>>([]);
 
-  void onUpdateCounter() {
-    count.value = getTaskIds().length;
-  }
+  void onUpdateCounter() => count.value = getTaskIds().length;
 
   void onRefresh() {
     statusRefreshKey.currentState?.show();
@@ -157,20 +155,6 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     }).toList();
   }
 
-  Future<void> openSortFilterDialog(BuildContext context) async {
-    final result = await showFixedHeightBottomSheetDialog<ChecklistFilterData>(
-      context,
-      child: ChecklistSortFilterWidget(data: filter.value),
-      isDraggable: true,
-      fixedHeight: MediaQuery.of(context).size.height * 0.9,
-    );
-
-    if (result != null) {
-      filter.value = result;
-      onRefresh();
-    }
-  }
-
   List<String> getTaskIds() {
     if (currentPage.value == 0) {
       return status.value
@@ -198,6 +182,20 @@ class ChecklistCubit extends Cubit<ChecklistState> {
           .toList();
     }
     return [];
+  }
+
+  Future<void> openSortFilterDialog(BuildContext context) async {
+    final result = await showFixedHeightBottomSheetDialog<ChecklistFilterData>(
+      context,
+      child: ChecklistSortFilterWidget(data: filter.value),
+      isDraggable: true,
+      fixedHeight: MediaQuery.of(context).size.height * 0.9,
+    );
+
+    if (result != null) {
+      filter.value = result;
+      onRefresh();
+    }
   }
 
   Future<void> onMoveTasks(BuildContext context) async {

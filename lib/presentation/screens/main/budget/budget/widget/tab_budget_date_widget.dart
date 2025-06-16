@@ -5,6 +5,11 @@ import 'package:perfect_wedding_planner/index.dart';
 class TabBudgetDateWidget extends StatelessWidget {
   const TabBudgetDateWidget({super.key});
 
+  int _countStatus(Iterable<Budget> items, BudgetStatus status) {
+    final data = items.where((e) => e.status == status).toList();
+    return data.fold(0.0, (double p, c) => p + c.totalPayment).toInt();
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<BudgetCubit>();
@@ -13,53 +18,64 @@ class TabBudgetDateWidget extends StatelessWidget {
       key: cubit.dateRefreshKey,
       onRefresh: () => cubit.getBudgets(refresh: true),
       child: BlocBuilder<BudgetCubit, BudgetState>(
-          buildWhen: (_, state) =>
-              state.maybeWhen(
-                loading: () => cubit.dates.value.isEmpty,
-                refresh: () => false,
-                orElse: () => true,
-              ),
-          builder: (context, state) {
-            return state.maybeWhen(
-                success: () =>
-                    ValueListenableBuilder(
-                        valueListenable: cubit.dates,
-                        builder: (_, snapshot, _) {
-                          final items = snapshot
-                              .expand((e) => e.budgets)
-                              .toList();
+        buildWhen: (_, state) => state.maybeWhen(
+          loading: () => cubit.dates.value.isEmpty,
+          refresh: () => false,
+          orElse: () => true,
+        ),
+        builder: (context, state) {
+          return state.maybeWhen(
+            success: () => ValueListenableBuilder(
+              valueListenable: cubit.dates,
+              builder: (_, snapshot, _) {
+                final items = snapshot.expand((e) => e.budgets).toList();
 
-                          return ListView(
-                            padding: EdgeInsets.symmetric(
-                                vertical: 20, horizontal: 20),
-                            children: [
-                              CountHeaderWidget(
-                                title: context.strings.totalBudget,
-                                items: [
-                                  CountData(count: 1000,
-                                      name: context.strings.paid),
-                                  CountData(count: 1200,
-                                      name: context.strings.planned),
-                                  CountData(count: 500,
-                                      name: context.strings.remaining),
-                                ],
-                              ),
-                              SizedBox(height: 16),
-                              BudgetDateCollapsibleWidget(
-                                  content: _BudgetDateRowWidget(count: 3)),
-                              SizedBox(height: 10),
-                              BudgetDateCollapsibleWidget(
-                                  content: _BudgetDateRowWidget(count: 3)),
-                              SizedBox(height: 10),
-                              BudgetDateCollapsibleWidget(
-                                  content: _BudgetDateRowWidget(count: 3)),
-                            ],
-                          );
-                        }
+                return ListView(
+                  padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                  children: [
+                    ProfileBuilderWidget(
+                      builder: (BuildContext context, UserProfile data) {
+                        return CountHeaderWidget(
+                          suffix: data.getCurrency().symbol,
+                          title: context.strings.totalTasks,
+                          onEditTap: () {},
+                          items: [
+                            CountData(
+                              count: _countStatus(items, BudgetStatus.paid),
+                              name: context.strings.paid,
+                            ),
+                            CountData(
+                              count: _countStatus(items, BudgetStatus.booked),
+                              name: context.strings.planned,
+                            ),
+                            CountData(
+                              count: _countStatus(items, BudgetStatus.planning),
+                              name: context.strings.remaining,
+                            ),
+                          ],
+                        );
+                      },
                     ),
-                orElse: () => Center(child: LoadingWidget())
-            );
-          }
+                    SizedBox(height: 16),
+                    BudgetDateCollapsibleWidget(
+                      content: _BudgetDateRowWidget(count: 3),
+                    ),
+                    SizedBox(height: 10),
+                    BudgetDateCollapsibleWidget(
+                      content: _BudgetDateRowWidget(count: 3),
+                    ),
+                    SizedBox(height: 10),
+                    BudgetDateCollapsibleWidget(
+                      content: _BudgetDateRowWidget(count: 3),
+                    ),
+                    SizedBox(height: cubit.selection.value ? 80 : 70),
+                  ],
+                );
+              },
+            ),
+            orElse: () => Center(child: LoadingWidget()),
+          );
+        },
       ),
     );
     ;

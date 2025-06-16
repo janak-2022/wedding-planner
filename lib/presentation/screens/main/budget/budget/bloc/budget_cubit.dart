@@ -24,9 +24,7 @@ class BudgetCubit extends Cubit<BudgetState> {
   final dates = ValueNotifier<List<BudgetGroup>>([]);
   final categories = ValueNotifier<List<BudgetGroup>>([]);
 
-  void onUpdateCounter() {
-    count.value = getBudgetIds().length;
-  }
+  void onUpdateCounter() => count.value = getBudgetIds().length;
 
   void onRefresh() {
     statusRefreshKey.currentState?.show();
@@ -40,6 +38,14 @@ class BudgetCubit extends Cubit<BudgetState> {
   }
 
   Future<void> getBudgets({bool refresh = false}) async {
+    final filters = [
+      status.value,
+      dates.value,
+      categories.value,
+    ];
+
+    if (filters[currentPage.value].isNotEmpty && !refresh) return;
+
     if (refresh) {
       emit(const BudgetState.refresh());
     } else {
@@ -54,9 +60,9 @@ class BudgetCubit extends Cubit<BudgetState> {
         if (currentPage.value == 0) {
           _onUpdateStatus(response);
         } else if (currentPage.value == 1) {
-          // dates.value = response;
+          dates.value = response;
         } else if (currentPage.value == 2) {
-          // categories.value = response;
+          categories.value = response;
         }
 
         emit(BudgetState.success());
@@ -81,11 +87,35 @@ class BudgetCubit extends Cubit<BudgetState> {
 
   void onClearSelection() {
     selection.value = false;
+
+    status.value = status.value.map((e) {
+      return e.toggleSelection(false);
+    }).toList();
+
+    dates.value = dates.value.map((e) {
+      return e.toggleSelection(false);
+    }).toList();
+
+    categories.value = categories.value.map((e) {
+      return e.toggleSelection(false);
+    }).toList();
   }
 
   List<String> getBudgetIds() {
     if (currentPage.value == 0) {
       return status.value
+          .expand((e) => e.budgets)
+          .where((e) => e.selected)
+          .map((e) => e.id)
+          .toList();
+    } else if (currentPage.value == 1) {
+      return dates.value
+          .expand((e) => e.budgets)
+          .where((e) => e.selected)
+          .map((e) => e.id)
+          .toList();
+    } else if (currentPage.value == 2) {
+      return categories.value
           .expand((e) => e.budgets)
           .where((e) => e.selected)
           .map((e) => e.id)
