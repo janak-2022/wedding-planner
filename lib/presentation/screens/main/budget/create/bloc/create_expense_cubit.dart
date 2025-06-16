@@ -20,6 +20,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   final attachments = ValueNotifier<List<String>>([]);
   final titles = TextEditingController();
   final dueDate = ValueNotifier<DateTime?>(null);
+  final isLoading = ValueNotifier(false);
 
   final CreateExpanseUC _createExpanseUC;
   final GetBudgetDetailsUC _budgetDetailsUC;
