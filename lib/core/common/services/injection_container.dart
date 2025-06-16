@@ -29,7 +29,8 @@ void _diCore() {
     ..registerLazySingleton<AppLocalization>(() => AppLocalization(sl()))
     ..registerLazySingleton<English>(() => English())
     ..registerLazySingleton<German>(() => German())
-    ..registerLazySingleton<LocaleCubit>(() => LocaleCubit(sl()));
+    ..registerLazySingleton<LocaleCubit>(() => LocaleCubit(sl()))
+    ..registerLazySingleton<RecentSearchHelper>(() => RecentSearchHelper(sl()));
 }
 
 ThemeCubit registerThemeCubit(BuildContext context) {
@@ -205,6 +206,8 @@ void _diPresentations() {
     ..registerFactory(() => CreateExpenseCubit())
     ..registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()))
     ..registerFactory(() => CreateChecklistCubit(sl(), sl(), sl(), sl(), sl()))
+    ..registerFactory(() => GuestSearchCubit(sl(), sl()))
+    ..registerFactory(() => SearchChecklistCubit(sl()))
     ..registerLazySingleton(() => CategoriesCubit(sl()))
     ..registerLazySingleton(() => TableCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => MenuCubit(sl(), sl(), sl()))
@@ -213,9 +216,7 @@ void _diPresentations() {
     ..registerLazySingleton(() => AccommodationCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => TagCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => UsersCubit(sl()))
-    ..registerLazySingleton(() => GuestSearchCubit(sl()))
-    ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()))
-    ..registerLazySingleton(() => SearchChecklistCubit(sl()));
+    ..registerLazySingleton(() => ProfileCubit(sl(), sl(), sl()));
 
   sl
     ..registerLazySingleton(SplashScreen.new)

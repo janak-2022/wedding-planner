@@ -2,7 +2,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'guest.freezed.dart';
-
 part 'guest.g.dart';
 
 @freezed
@@ -40,6 +39,11 @@ abstract class Guest with _$Guest {
   }) = _Guest;
 
   factory Guest.fromJson(Map<String, dynamic> json) => _$GuestFromJson(json);
+
+  String getMainGuestId() {
+    final id = (mainGuest?.id.isNotEmpty ?? false) ? mainGuest?.id : this.id;
+    return id ?? this.id;
+  }
 
   bool get isSelected => selected;
 

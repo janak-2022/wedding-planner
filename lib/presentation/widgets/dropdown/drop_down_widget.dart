@@ -97,7 +97,7 @@ class _CustomFormDropdownButton2State<T>
             ),
           ],
         ),
-        value: widget.value,
+        value: items.contains(widget.value) ? widget.value : null,
         items: items,
         validator: widget.validator,
         onChanged: (T? newValue) => widget.onChanged?.call(newValue),
@@ -234,7 +234,7 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
             ),
           ],
         ),
-        value: widget.value,
+        value: items.contains(widget.value) ? widget.value : null,
         items: items,
         onChanged: (T? newValue) => widget.onChanged?.call(newValue),
         selectedItemBuilder: (context) {

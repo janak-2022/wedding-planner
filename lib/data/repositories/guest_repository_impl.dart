@@ -117,9 +117,4 @@ class GuestRepositoryImpl implements GuestRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
-
-  @override
-  Future<List<String>> getRecentSearch() async {
-    return await _dataSource.getRecentSearch();
-  }
 }

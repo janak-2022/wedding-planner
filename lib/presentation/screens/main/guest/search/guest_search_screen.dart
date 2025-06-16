@@ -34,6 +34,7 @@ class _GuestSearchScreenState extends State<GuestSearchScreen> {
         title: Padding(
           padding: const EdgeInsets.only(right: 20),
           child: SearchInputWidget(
+            controller: cubit.controller,
             hintText: context.strings.guestSearchHint,
             onSearch: (value) => cubit.search(text: value),
           ),
@@ -53,7 +54,10 @@ class _GuestSearchScreenState extends State<GuestSearchScreen> {
                         padding: const EdgeInsets.only(bottom: 10),
                         child: ResentSearchWidget(
                           items: snapshot,
-                          onSearch: (value) => cubit.search(text: value),
+                          onSearch: (value) {
+                            cubit.controller.text = value;
+                            cubit.search(text: value);
+                          },
                         ),
                       )
                     : SizedBox.shrink();
@@ -84,14 +88,23 @@ class _SearchListWidget extends StatelessWidget {
             separatorBuilder: (_, _) => SizedBox(height: 10),
             builderDelegate: PagedChildBuilderDelegate(
               itemBuilder: (context, item, index) {
-                return _SearchItemWidget(item: item);
+                return InkWell(
+                  splashColor: Colors.transparent,
+                  onTap: () => cubit.onGuestSelect(context, item),
+                  child: _SearchItemWidget(item: item),
+                );
               },
               noItemsFoundIndicatorBuilder: (_) {
-                return NoDataFoundWidget(
-                  image: AppImages.imgNoGuestResultData,
-                  title: context.strings.noResults,
-                  description: context.strings.noResultsDescription,
-                );
+                if (cubit.params.value.search?.trim().isNotEmpty ?? false) {
+                  if (!cubit.resentSearch.value.isNotEmpty) {
+                    return NoDataFoundWidget(
+                      image: AppImages.imgNoGuestResultData,
+                      title: context.strings.noResults,
+                      description: context.strings.noResultsDescription,
+                    );
+                  }
+                }
+                return SizedBox.shrink();
               },
             ),
           );

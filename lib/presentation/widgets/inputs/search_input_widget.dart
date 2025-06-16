@@ -2,22 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class SearchInputWidget extends StatefulWidget {
+class SearchInputWidget extends StatelessWidget {
   const SearchInputWidget({
     super.key,
     required this.hintText,
+    required this.controller,
     required this.onSearch,
   });
 
   final String hintText;
+  final TextEditingController controller;
   final ValueChanged<String?> onSearch;
-
-  @override
-  State<SearchInputWidget> createState() => _SearchInputWidgetState();
-}
-
-class _SearchInputWidgetState extends State<SearchInputWidget> {
-  final controller = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +22,7 @@ class _SearchInputWidgetState extends State<SearchInputWidget> {
       textInputAction: TextInputAction.search,
       onFieldSubmitted: (value) {
         if (value.trim().isNotEmpty) {
-          widget.onSearch(value.trim());
+          onSearch(value.trim());
         }
       },
       maxLength: 48,
@@ -43,7 +38,7 @@ class _SearchInputWidgetState extends State<SearchInputWidget> {
       decoration: InputDecoration(
         counterText: '',
         isCollapsed: true,
-        hintText: widget.hintText,
+        hintText: hintText,
         fillColor: AppColors.cTabBackground,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
@@ -69,7 +64,7 @@ class _SearchInputWidgetState extends State<SearchInputWidget> {
                     ),
                     onPressed: () {
                       controller.clear();
-                      widget.onSearch(null);
+                      onSearch(null);
                     },
                   )
                 : SizedBox.shrink();

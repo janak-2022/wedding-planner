@@ -10,26 +10,20 @@ part 'guest_search_cubit.freezed.dart';
 part 'guest_search_state.dart';
 
 class GuestSearchCubit extends Cubit<GuestSearchState> {
-  GuestSearchCubit(this._guestSearchUC)
+  GuestSearchCubit(this._guestSearchUC, this._searchHelper)
     : super(const GuestSearchState.initial());
 
   final GuestSearchUC _guestSearchUC;
+  final RecentSearchHelper _searchHelper;
+
+  final controller = TextEditingController();
+
   final params = ValueNotifier(PaginationParams());
 
   final resentSearch = ValueNotifier<List<String>>([]);
 
-  void init() {
-    _getRecentSearch();
-  }
-
-  Future<void> _getRecentSearch() async {
-    resentSearch.value = await _guestSearchUC.getRecentSearch();
-    resentSearch.value = [
-      'Laura Schneider',
-      'Maximilian Schmidt',
-      'Felix Hoffmann',
-      'Lena Weber',
-    ];
+  Future<void> init() async {
+    resentSearch.value = await _searchHelper.getGuestRecentSearch();
   }
 
   late PagingController<int, Guest> pagination = PagingController<int, Guest>(
@@ -55,11 +49,11 @@ class GuestSearchCubit extends Cubit<GuestSearchState> {
         return <Guest>[];
       },
       (response) {
+        resentSearch.value = [];
+
         pagination.value = pagination.value.copyWith(
           hasNextPage: !response.isLastPage(),
         );
-
-        resentSearch.value = [];
 
         return response.docs;
       },
@@ -68,6 +62,22 @@ class GuestSearchCubit extends Cubit<GuestSearchState> {
 
   Future<void> search({String? text}) async {
     params.value = params.value.copyWith(search: text);
+    if (text == null) {
+      init();
+    }
     pagination.refresh();
+  }
+
+  Future<void> onGuestSelect(BuildContext context, Guest item) async {
+    _searchHelper.addGuestRecentSearch(item.fullName);
+    await CreateGuestRoutes(id: item.getMainGuestId()).push<Guest>(context);
+  }
+
+  @override
+  Future<void> close() {
+    params.dispose();
+    resentSearch.dispose();
+    pagination.dispose();
+    return super.close();
   }
 }
