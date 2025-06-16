@@ -1151,4 +1151,7 @@ class English implements Translation {
   @override
   String get checklistSearchDescription =>
       'Type a name in the search bar\nto begin looking through your check list.';
+
+  @override
+  String get budgetAnalytics => 'Budget Analytics';
 }

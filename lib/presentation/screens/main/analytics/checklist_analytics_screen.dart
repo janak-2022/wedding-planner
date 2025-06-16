@@ -69,8 +69,8 @@ class _AnalyticsContentWidget extends StatelessWidget {
           TitleContainerWidget(
             title: context.strings.overview,
             content: _AnalyticsOverviewWidget(
-              totalInvited: data.totalChecklist,
-              totalAttending: data.totalDoneChecklist,
+              totalRemaining: data.totalRemaining,
+              totalCompleted: data.totalDoneChecklist,
             ),
           ),
           SizedBox(height: 10),
@@ -108,12 +108,12 @@ class _AnalyticsContentWidget extends StatelessWidget {
 
 class _AnalyticsOverviewWidget extends StatelessWidget {
   const _AnalyticsOverviewWidget({
-    required this.totalInvited,
-    required this.totalAttending,
+    required this.totalRemaining,
+    required this.totalCompleted,
   });
 
-  final int totalInvited;
-  final int totalAttending;
+  final int totalRemaining;
+  final int totalCompleted;
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +125,7 @@ class _AnalyticsOverviewWidget extends StatelessWidget {
             context,
             icon: AppIcons.icTotalInvited,
             title: context.strings.notSelected,
-            count: totalInvited.toString(),
+            count: totalRemaining.toString(),
           ),
         ),
         Expanded(
@@ -133,7 +133,7 @@ class _AnalyticsOverviewWidget extends StatelessWidget {
             context,
             icon: AppIcons.icTotalAttending,
             title: context.strings.done,
-            count: totalAttending.toString(),
+            count: totalCompleted.toString(),
           ),
         ),
       ],

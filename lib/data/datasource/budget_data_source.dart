@@ -7,6 +7,8 @@ abstract interface class BudgetDataSource {
   Future<GenericResponse<Budget>> createExpense(CreateExpenseParam params);
 
   Future<GenericResponse<Budget>> getBudgetDetails(String params);
+
+  Future<BudgetAnalytics> getAnalytics(AnalyticsParams params);
 }
 
 class BudgetDataSourceImpl implements BudgetDataSource {
@@ -61,6 +63,28 @@ class BudgetDataSourceImpl implements BudgetDataSource {
       });
 
       return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BudgetAnalytics> getAnalytics(AnalyticsParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.getBudgetAnalytics(/*params*/);
+      });
+
+      if (response.data != null) {
+        return response.data!;
+      }
+
+      throw ApiException(
+        statusCode: response.status,
+        message: response.message,
+      );
     } on ApiException {
       rethrow;
     } on NetworkException {

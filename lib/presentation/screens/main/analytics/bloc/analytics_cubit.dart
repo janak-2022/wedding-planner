@@ -1,5 +1,4 @@
 import 'package:bloc/bloc.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -8,16 +7,21 @@ part 'analytics_cubit.freezed.dart';
 part 'analytics_state.dart';
 
 class AnalyticsCubit extends Cubit<AnalyticsState> {
-  AnalyticsCubit(this._getGuestAnalyticsUC, this._getChecklistAnalyticsUC)
-    : super(const AnalyticsState.initial());
+  AnalyticsCubit(
+    this._getGuestAnalyticsUC,
+    this._getChecklistAnalyticsUC,
+    this._getBudgetAnalyticsUC,
+  ) : super(const AnalyticsState.initial());
 
   final GetGuestAnalyticsUC _getGuestAnalyticsUC;
   final GetChecklistAnalyticsUC _getChecklistAnalyticsUC;
+  final GetBudgetAnalyticsUC _getBudgetAnalyticsUC;
 
   final refreshKey = GlobalKey<RefreshIndicatorState>();
 
   final guestData = ValueNotifier<GuestAnalytics?>(null);
   final checklistData = ValueNotifier<ChecklistAnalytics?>(null);
+  final budgetData = ValueNotifier<BudgetAnalytics?>(null);
 
   final date = ValueNotifier<DateTime>(DateTime.now());
 
@@ -55,6 +59,27 @@ class AnalyticsCubit extends Cubit<AnalyticsState> {
       (error) => emit(AnalyticsState.failed()),
       (response) {
         checklistData.value = response;
+        emit(AnalyticsState.success());
+      },
+    );
+  }
+
+  Future<void> getBudgetAnalytics({bool refresh = false, String? year}) async {
+    if (refresh) {
+      emit(AnalyticsState.refresh());
+    } else {
+      emit(AnalyticsState.loading());
+    }
+
+    final params = AnalyticsParams(
+      month: date.value.month.toString(),
+      year: date.value.year.toString(),
+    );
+
+    (await _getBudgetAnalyticsUC(params)).fold(
+      (error) => emit(AnalyticsState.failed()),
+      (response) {
+        budgetData.value = response;
         emit(AnalyticsState.success());
       },
     );

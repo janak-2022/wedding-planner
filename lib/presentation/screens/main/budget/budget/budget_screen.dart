@@ -25,9 +25,9 @@ class _BudgetScreenState extends State<BudgetScreen>
       /*case MenuType.sortFilter:
         cubit.openSortFilterDialog(context);
         break;*/
-      /* case MenuType.analytics:
-        ChecklistAnalyticsRoutes().push<void>(context);
-        break;*/
+      case MenuType.analytics:
+        BudgetAnalyticsRoutes().push<void>(context);
+        break;
       /*  case MenuType.select:
         cubit.selection.value = true;
         MoveDeleteAlertManager.instance.showMoveDeleteDialog(
@@ -76,7 +76,10 @@ class _BudgetScreenState extends State<BudgetScreen>
     ];
 
     return ScaffoldWidget(
-      appBar: AppBarWidget(title: context.strings.budget),
+      appBar: AppBarWidget(
+        title: context.strings.budget,
+        onFilter: (type) => _onMenuChanged(context, type),
+      ),
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.add),
         heroTag: context.strings.budget,
@@ -93,9 +96,8 @@ class _BudgetScreenState extends State<BudgetScreen>
               controller: tabController,
               isScrollable: true,
               physics: ClampingScrollPhysics(),
-              tabs: List.generate(tabs.length, (index) {
-                return Center(child: Tab(text: tabs[index]));
-              }),
+              labelPadding: EdgeInsets.symmetric(horizontal: 32),
+              tabs: tabs.map((label) => Tab(text: label)).toList(),
             ),
           ),
 
