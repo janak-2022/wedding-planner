@@ -33,7 +33,7 @@ class BudgetCubit extends Cubit<BudgetState> {
   }
 
   String getGroupName(int index) {
-    const items = ['status', 'date', 'category', ''];
+    const items = ['status', 'date', 'category'];
     return (index >= 0 && index < items.length) ? items[index] : '';
   }
 

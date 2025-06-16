@@ -120,9 +120,7 @@ class _ChecklistScreenState extends State<ChecklistScreen>
                     decoration: BoxDecoration(color: AppColors.cTabBackground),
                     child: TabBar(
                       controller: _tabController,
-                      isScrollable: true,
-                      physics: ClampingScrollPhysics(),
-                      labelPadding: EdgeInsets.symmetric(horizontal: 32),
+                      tabAlignment: TabAlignment.fill,
                       tabs: tabs.map((label) => Tab(text: label)).toList(),
                       onTap: (index) {
                         if (state.isLoading || state.isRefreshing) {

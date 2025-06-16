@@ -9,14 +9,13 @@ class BudgetScreen extends StatefulWidget {
   State<BudgetScreen> createState() => _BudgetScreenState();
 }
 
-class _BudgetScreenState extends State<BudgetScreen>
-    with SingleTickerProviderStateMixin {
+class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderStateMixin {
   TabController? _tabController;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 4, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
     context.read<BudgetCubit>().getBudgets();
   }
 
@@ -56,12 +55,7 @@ class _BudgetScreenState extends State<BudgetScreen>
   Widget build(BuildContext context) {
     final cubit = context.read<BudgetCubit>();
 
-    final tabs = [
-      context.strings.status,
-      context.strings.date,
-      context.strings.category,
-      context.strings.others,
-    ];
+    final tabs = [context.strings.status, context.strings.date, context.strings.category];
 
     return ValueListenableBuilder(
       valueListenable: cubit.selection,
@@ -71,12 +65,8 @@ class _BudgetScreenState extends State<BudgetScreen>
           builder: (context, count, child) {
             return ScaffoldWidget(
               appBar: AppBarWidget(
-                title: snapshot
-                    ? '${context.strings.selected} ($count)'
-                    : context.strings.budget,
-                onFilter: snapshot
-                    ? null
-                    : (type) => _onMenuChanged(context, type),
+                title: snapshot ? '${context.strings.selected} ($count)' : context.strings.budget,
+                onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
                 onClose: !snapshot
                     ? null
                     : () {
@@ -89,8 +79,7 @@ class _BudgetScreenState extends State<BudgetScreen>
                   : FloatingActionButton(
                       child: const Icon(Icons.add),
                       heroTag: context.strings.budget,
-                      onPressed: () async =>
-                          await CreateExpenseRoute().push<bool>(context),
+                      onPressed: () async => await CreateExpenseRoute().push<bool>(context),
                     ),
               body: Column(
                 children: [
@@ -98,19 +87,14 @@ class _BudgetScreenState extends State<BudgetScreen>
                     builder: (context, state) {
                       return Container(
                         height: kToolbarHeight - 15,
-                        decoration: BoxDecoration(
-                          color: AppColors.cTabBackground,
-                        ),
+                        decoration: BoxDecoration(color: AppColors.cTabBackground),
                         child: TabBar(
                           controller: _tabController,
-                          isScrollable: true,
-                          physics: ClampingScrollPhysics(),
-                          labelPadding: EdgeInsets.symmetric(horizontal: 32),
+                          tabAlignment: TabAlignment.fill,
                           tabs: tabs.map((label) => Tab(text: label)).toList(),
                           onTap: (index) {
                             if (state.isLoading || state.isRefreshing) {
-                              _tabController?.index =
-                                  _tabController?.previousIndex ?? 0;
+                              _tabController?.index = _tabController?.previousIndex ?? 0;
                             } else {
                               cubit.currentPage.value = index;
                               cubit.getBudgets();
@@ -129,7 +113,6 @@ class _BudgetScreenState extends State<BudgetScreen>
                         TabBudgetStatusWidget(),
                         TabBudgetDateWidget(),
                         TabBudgetCategoryWidget(),
-                        TabBudgetOtherWidget(),
                       ],
                     ),
                   ),

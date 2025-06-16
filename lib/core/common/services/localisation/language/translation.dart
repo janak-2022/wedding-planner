@@ -738,4 +738,6 @@ abstract interface class Translation {
   String get budgetAnalytics;
 
   String get completed;
+
+  String get expenses;
 }
