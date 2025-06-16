@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class BudgetScreen extends StatefulWidget {
@@ -16,6 +17,53 @@ class _BudgetScreenState extends State<BudgetScreen>
   void initState() {
     super.initState();
     tabController = TabController(length: 4, vsync: this);
+  }
+
+  Future<void> _onMenuChanged(BuildContext context, MenuType type) async {
+    final cubit = context.read<BudgetCubit>();
+    switch (type) {
+      /*case MenuType.sortFilter:
+        cubit.openSortFilterDialog(context);
+        break;*/
+      /* case MenuType.analytics:
+        ChecklistAnalyticsRoutes().push<void>(context);
+        break;*/
+      /*  case MenuType.select:
+        cubit.selection.value = true;
+        MoveDeleteAlertManager.instance.showMoveDeleteDialog(
+          context,
+          onActionSelected: (action) {
+            if (action == context.strings.moveToButton) {
+              if (cubit
+                  .getTaskIds()
+                  .isNotEmpty) {
+                cubit.onMoveTasks(context);
+              } else {
+                context.strings.erMoveGuestSelect.showToast();
+              }
+            } else if (action == context.strings.delete) {
+              if (cubit
+                  .getTaskIds()
+                  .isNotEmpty) {
+                cubit.onDeleteTasks(context);
+              } else {
+                context.strings.erMoveGuestSelect.showToast();
+              }
+            }
+          },
+        );
+        break;
+      case MenuType.search:
+        SearchChecklistRoute().push<bool>(context);
+        break;
+      case MenuType.export:
+        final result = await showExportFileAlert(context);
+        if (result != null) {
+          cubit.onExportTasks(context, result);
+        }*/
+      default:
+        break;
+    }
   }
 
   @override

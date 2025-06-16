@@ -19,7 +19,7 @@ class GuestMenusWidget extends StatelessWidget {
           builder: (context, snapshot, _) {
             return CustomFormDropdownButton2<DropDown>(
               hint: context.strings.menu,
-              value: snapshot,
+              value: items.contains(snapshot) ? snapshot : null,
               hintIcon: SvgPicture.asset(AppIcons.icMenu),
               dropdownItems: items,
               onChanged: (value) => menu.value = value,

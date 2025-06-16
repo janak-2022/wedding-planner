@@ -21,7 +21,7 @@ class GuestEventWidget extends StatelessWidget {
 
             return CustomFormDropdownButton2<DropDown>(
               hint: context.strings.additionalEvent,
-              value: snapshot,
+              value: items.contains(snapshot) ? snapshot : null,
               hintIcon: SvgPicture.asset(AppIcons.icEvent),
               dropdownItems: items,
               onChanged: (value) => event.value = value,

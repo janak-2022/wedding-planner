@@ -22,7 +22,7 @@ class GuestRelationshipsWidget extends StatelessWidget {
           builder: (context, snapshot, _) {
             return CustomFormDropdownButton2<DropDown>(
               hint: context.strings.relationship,
-              value: snapshot,
+              value: items.contains(snapshot) ? snapshot : null,
               hintIcon: SvgPicture.asset(AppIcons.icUsers),
               dropdownItems: items,
               onChanged: (value) => notifier.value = value,
