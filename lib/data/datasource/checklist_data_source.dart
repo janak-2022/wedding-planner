@@ -22,7 +22,7 @@ abstract interface class ChecklistDataSource {
 
   Future<BaseResponse> deleteCheckLists(MoveDeleteParams params);
 
-  Future<List<Checklist>> searchChecklist(PaginationParams params);
+  Future<PaginationData<Checklist>> searchCheckList(PaginationParams params);
 }
 
 class ChecklistDataSourceImpl implements ChecklistDataSource {
@@ -207,17 +207,24 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   }
 
   @override
-  Future<List<Checklist>> searchChecklist(PaginationParams params) async {
+  Future<PaginationData<Checklist>> searchCheckList(PaginationParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.checklistSearch(
+        return _retrofitService.searchCheckList(
           params.page,
           params.limit,
           params,
         );
       });
 
-      return response.data?.docs ?? [];
+      if (response.data != null) {
+        return response.data!;
+      }
+
+      throw ApiException(
+        statusCode: response.status,
+        message: response.message,
+      );
     } on ApiException {
       rethrow;
     } on NetworkException {

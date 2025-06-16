@@ -8,7 +8,8 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
 
   @override
   ResultFuture<List<ChecklistGroup>> getChecklists(
-      PaginationParams params,) async {
+    PaginationParams params,
+  ) async {
     try {
       final result = await _dataSource.getChecklists(params);
       return Right(result);
@@ -21,7 +22,8 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
 
   @override
   ResultFuture<GenericResponse<Checklist>> createChecklist(
-      ChecklistParams params,) async {
+    ChecklistParams params,
+  ) async {
     try {
       final result = await _dataSource.createChecklist(params);
       return Right(result);
@@ -34,7 +36,8 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
 
   @override
   ResultFuture<GenericResponse<Checklist>> updateChecklist(
-      ChecklistParams params,) async {
+    ChecklistParams params,
+  ) async {
     try {
       final result = await _dataSource.updateChecklist(params);
       return Right(result);
@@ -47,7 +50,8 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
 
   @override
   ResultFuture<GenericResponse<Checklist>> getChecklistDetails(
-      String params,) async {
+    String params,
+  ) async {
     try {
       final result = await _dataSource.getChecklistDetails(params);
       return Right(result);
@@ -71,7 +75,7 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
   }
 
   @override
-  ResultFuture<ChecklistAnalytics> getAnalytics(AnalyticsParams params,) async {
+  ResultFuture<ChecklistAnalytics> getAnalytics(AnalyticsParams params) async {
     try {
       final result = await _dataSource.getAnalytics(params);
       return Right(result);
@@ -107,9 +111,11 @@ class ChecklistRepositoryImpl implements ChecklistRepository {
   }
 
   @override
-  ResultFuture<List<Checklist>> searchChecklist(PaginationParams params) async {
+  ResultFuture<PaginationData<Checklist>> searchCheckList(
+    PaginationParams params,
+  ) async {
     try {
-      final result = await _dataSource.searchChecklist(params);
+      final result = await _dataSource.searchCheckList(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));

@@ -725,7 +725,13 @@ abstract interface class Translation {
 
   String get guestSearchHint;
 
+  String get checklistSearchHint;
+
   String get guestSearchTitle;
 
   String get guestSearchDescription;
+
+  String get checklistSearchTitle;
+
+  String get checklistSearchDescription;
 }

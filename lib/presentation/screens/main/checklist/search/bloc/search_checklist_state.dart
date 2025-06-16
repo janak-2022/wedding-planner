@@ -6,7 +6,7 @@ class SearchChecklistState with _$SearchChecklistState {
 
   const factory SearchChecklistState.loading() = _Loading;
 
-  const factory SearchChecklistState.success(List<Checklist> items) = _Success;
+  const factory SearchChecklistState.success() = _Success;
 
   const factory SearchChecklistState.failed() = _Failed;
 }
@@ -15,13 +15,13 @@ extension SearchChecklistStateX on SearchChecklistState {
   R when<R>({
     required R Function() initial,
     required R Function() loading,
-    required R Function(List<Checklist> items) success,
+    required R Function() success,
     required R Function() failed,
   }) {
     return switch (this) {
       _Initial() => initial(),
       _Loading() => loading(),
-      _Success(:final items) => success(items),
+      _Success() => success(),
       _Failed() => failed(),
       SearchChecklistState() => initial(),
     };
@@ -30,14 +30,14 @@ extension SearchChecklistStateX on SearchChecklistState {
   R maybeWhen<R>({
     R Function()? initial,
     R Function()? loading,
-    R Function(List<Checklist> items)? success,
+    R Function()? success,
     R Function()? failed,
     required R Function() orElse,
   }) {
     return switch (this) {
       _Initial() => initial?.call() ?? orElse(),
       _Loading() => loading?.call() ?? orElse(),
-      _Success(:final items) => success?.call(items) ?? orElse(),
+      _Success() => success?.call() ?? orElse(),
       _Failed() => failed?.call() ?? orElse(),
       SearchChecklistState() => initial?.call() ?? orElse(),
     };

@@ -122,9 +122,8 @@ class _ChecklistScreenState extends State<ChecklistScreen>
                       controller: _tabController,
                       isScrollable: true,
                       physics: ClampingScrollPhysics(),
-                      tabs: List.generate(tabs.length, (index) {
-                        return Center(child: Tab(text: tabs[index]));
-                      }),
+                      labelPadding: EdgeInsets.symmetric(horizontal: 32),
+                      tabs: tabs.map((label) => Tab(text: label)).toList(),
                       onTap: (index) {
                         if (state.isLoading || state.isRefreshing) {
                           _tabController?.index =

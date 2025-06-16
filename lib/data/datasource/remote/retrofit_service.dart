@@ -180,7 +180,7 @@ abstract class RetrofitService {
   );
 
   @POST(epGuestSearch)
-  Future<HttpResponse<GenericResponse<PaginationData<Guest>>>> guestSearch(
+  Future<HttpResponse<GenericResponse<PaginationData<Guest>>>> searchGuest(
     @Query(qkPage) int page,
     @Query(qkLimit) int limit,
     @Body() PaginationParams params,
@@ -249,7 +249,7 @@ abstract class RetrofitService {
 
   @POST(epChecklistSearch)
   Future<HttpResponse<GenericResponse<PaginationData<Checklist>>>>
-  checklistSearch(
+  searchCheckList(
     @Query(qkPage) int page,
     @Query(qkLimit) int limit,
     @Body() PaginationParams params,

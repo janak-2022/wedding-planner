@@ -70,16 +70,17 @@ void _diDataSources() {
     )
     ..registerLazySingleton<TagDataSource>(() => TagDataSourceImpl(sl(), sl()))
     ..registerLazySingleton<GuestDataSource>(
-      () => GuestDataSourceImpl(sl(), sl(), sl()),
+      () => GuestDataSourceImpl(sl(), sl()),
     )
     ..registerLazySingleton<CategoryDataSource>(
       () => CategoryDataSourceImpl(sl(), sl()),
     )
     ..registerLazySingleton<ChecklistDataSource>(
       () => ChecklistDataSourceImpl(sl(), sl()),
-    )..registerLazySingleton<BudgetDataSource>(
-        () => BudgetDataSourceImpl(sl(), sl()),
-  )
+    )
+    ..registerLazySingleton<BudgetDataSource>(
+      () => BudgetDataSourceImpl(sl(), sl()),
+    )
     ..registerLazySingleton<AttachmentDataSource>(
       () => AttachmentDataSourceImpl(sl(), sl()),
     )
@@ -116,7 +117,8 @@ void _diRepositories() {
     )
     ..registerLazySingleton<ChecklistRepository>(
       () => ChecklistRepositoryImpl(sl()),
-    )..registerLazySingleton<BudgetRepository>(() => BudgetRepositoryImpl(sl()))
+    )
+    ..registerLazySingleton<BudgetRepository>(() => BudgetRepositoryImpl(sl()))
     ..registerLazySingleton<AttachmentRepository>(
       () => AttachmentRepositoryImpl(sl()),
     )
@@ -183,13 +185,12 @@ void _diUseCases() {
     ..registerLazySingleton(() => GetChecklistUC(sl()))
     ..registerLazySingleton(() => MoveChecklistsUC(sl()))
     ..registerLazySingleton(() => DeleteChecklistsUC(sl()))
-    ..registerLazySingleton(() => GuestSearchUC(sl()))
-    ..registerLazySingleton(() => GetChecklistAnalyticsUC(sl()))..registerLazySingleton(() =>
-      SearchChecklistUC(sl()))
-  //Budget
-    ..registerLazySingleton(() =>
-        CreateExpanseUC(sl()))..registerLazySingleton(() =>
-      GetBudgetDetailsUC(sl()));
+    ..registerLazySingleton(() => SearchGuestUC(sl()))
+    ..registerLazySingleton(() => GetChecklistAnalyticsUC(sl()))
+    ..registerLazySingleton(() => SearchChecklistUC(sl()))
+    //Budget
+    ..registerLazySingleton(() => CreateExpanseUC(sl()))
+    ..registerLazySingleton(() => GetBudgetDetailsUC(sl()));
 }
 
 void _diPresentations() {
@@ -208,12 +209,12 @@ void _diPresentations() {
     ..registerFactory(() => AnalyticsCubit(sl(), sl()))
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => SupplierCubit())
-    ..registerFactory(() => BudgetCubit())..registerFactory(() =>
-      CreateExpenseCubit(sl(), sl()))
+    ..registerFactory(() => BudgetCubit())
+    ..registerFactory(() => CreateExpenseCubit(sl(), sl()))
     ..registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()))
     ..registerFactory(() => CreateChecklistCubit(sl(), sl(), sl(), sl(), sl()))
     ..registerFactory(() => GuestSearchCubit(sl(), sl()))
-    ..registerFactory(() => SearchChecklistCubit(sl()))
+    ..registerFactory(() => SearchChecklistCubit(sl(), sl()))
     ..registerLazySingleton(() => CategoriesCubit(sl()))
     ..registerLazySingleton(() => TableCubit(sl(), sl(), sl()))
     ..registerLazySingleton(() => MenuCubit(sl(), sl(), sl()))

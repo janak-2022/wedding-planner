@@ -10,16 +10,14 @@ part 'guest_search_cubit.freezed.dart';
 part 'guest_search_state.dart';
 
 class GuestSearchCubit extends Cubit<GuestSearchState> {
-  GuestSearchCubit(this._guestSearchUC, this._searchHelper)
+  GuestSearchCubit(this._searchGuestUC, this._searchHelper)
     : super(const GuestSearchState.initial());
 
-  final GuestSearchUC _guestSearchUC;
+  final SearchGuestUC _searchGuestUC;
   final RecentSearchHelper _searchHelper;
 
   final controller = TextEditingController();
-
   final params = ValueNotifier(PaginationParams());
-
   final resentSearch = ValueNotifier<List<String>>([]);
 
   Future<void> initRecentSearch() async {
@@ -38,7 +36,7 @@ class GuestSearchCubit extends Cubit<GuestSearchState> {
       return <Guest>[];
     }
 
-    final result = await _guestSearchUC(params.value.copyWith(page: pageKey));
+    final result = await _searchGuestUC(params.value.copyWith(page: pageKey));
 
     return result.fold(
       (error) {

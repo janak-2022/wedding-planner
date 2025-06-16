@@ -1133,7 +1133,10 @@ class English implements Translation {
   String get recentSearch => 'Recent search';
 
   @override
-  String get guestSearchHint => 'Search for Guests name, budget...';
+  String get guestSearchHint => 'Search for Guests name...';
+
+  @override
+  String get checklistSearchHint => 'Search for Categories...';
 
   @override
   String get guestSearchTitle => 'Search Guests';
@@ -1141,4 +1144,11 @@ class English implements Translation {
   @override
   String get guestSearchDescription =>
       'Type a name in the search bar\nto begin looking through your guest list.';
+
+  @override
+  String get checklistSearchTitle => 'Search Checklists';
+
+  @override
+  String get checklistSearchDescription =>
+      'Type a name in the search bar\nto begin looking through your check list.';
 }
