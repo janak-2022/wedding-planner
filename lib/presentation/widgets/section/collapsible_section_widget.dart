@@ -14,7 +14,7 @@ class CollapsibleSectionWidget extends StatefulWidget {
   });
 
   final String title;
-  final int count;
+  final String count;
   final Widget content;
   final bool initiallyExpanded;
   final Widget selectionWidget;
