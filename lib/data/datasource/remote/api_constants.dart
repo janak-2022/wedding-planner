@@ -103,3 +103,4 @@ const epBudgets = '$_prefixWeddingBudget';
 const epCreateExpense = '$_prefixWeddingBudget/create';
 const epBudgetDetails = '$_prefixWeddingBudget/{${pkId}}';
 const epBudgetAnalytics = '$_prefixWeddingBudget/analytics';
+const epBudgetSearch = '$_prefixWeddingBudget/search';

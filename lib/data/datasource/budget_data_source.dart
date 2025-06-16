@@ -11,6 +11,8 @@ abstract interface class BudgetDataSource {
   Future<GenericResponse<Budget>> getBudgetDetails(String params);
 
   Future<BudgetAnalytics> getAnalytics(AnalyticsParams params);
+
+  Future<PaginationData<Budget>> searchBudget(PaginationParams params);
 }
 
 class BudgetDataSourceImpl implements BudgetDataSource {
@@ -92,6 +94,32 @@ class BudgetDataSourceImpl implements BudgetDataSource {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.getBudgetAnalytics(params);
+      });
+
+      if (response.data != null) {
+        return response.data!;
+      }
+
+      throw ApiException(
+        statusCode: response.status,
+        message: response.message,
+      );
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<PaginationData<Budget>> searchBudget(PaginationParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.searchBudget(
+          params.page,
+          params.limit,
+          params,
+        );
       });
 
       if (response.data != null) {

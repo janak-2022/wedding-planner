@@ -71,7 +71,7 @@ class _GuestListScreenState extends State<GuestsScreen>
         }
         break;
       case MenuType.search:
-            GuestSearchRoute().push<bool>(context);
+            SearchGuestRoute().push<bool>(context);
         break;
       default:
         break;

@@ -55,4 +55,16 @@ class BudgetRepositoryImpl implements BudgetRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<PaginationData<Budget>> searchBudget(PaginationParams params) async {
+    try {
+      final result = await _dataSource.searchBudget(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }

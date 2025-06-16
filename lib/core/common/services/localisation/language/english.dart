@@ -1153,6 +1153,13 @@ class English implements Translation {
       'Type a name in the search bar\nto begin looking through your check list.';
 
   @override
+  String get budgetSearchTitle => 'Search Budgets';
+
+  @override
+  String get budgetSearchDescription =>
+      'Type a name in the search bar\nto begin looking through your budgets.';
+
+  @override
   String get budgetAnalytics => 'Budget Analytics';
 
   @override

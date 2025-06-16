@@ -46,6 +46,9 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
           },
         );
         break;
+      case MenuType.search:
+        SearchBudgetRoute().push<bool>(context);
+        break;
       default:
         break;
     }

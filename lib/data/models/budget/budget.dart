@@ -14,6 +14,7 @@ abstract class Budget with _$Budget {
     @Default(0) double budgetAllocated,
     @Default(0) double totalPaid,
     @Default(0) double totalPayment,
+    @Default(0) double totalPending,
     BudgetStatus? status,
     Category? category,
     @Default(Payment()) Payment payments,

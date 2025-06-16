@@ -12,4 +12,6 @@ abstract interface class BudgetRepository {
   ResultFuture<GenericResponse<Budget>> getBudgetDetails(String params);
 
   ResultFuture<BudgetAnalytics> getAnalytics(AnalyticsParams params);
+
+  ResultFuture<PaginationData<Budget>> searchBudget(PaginationParams params);
 }

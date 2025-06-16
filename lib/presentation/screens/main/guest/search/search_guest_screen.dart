@@ -4,14 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class GuestSearchScreen extends StatefulWidget {
-  const GuestSearchScreen({super.key});
+class SearchGuestScreen extends StatefulWidget {
+  const SearchGuestScreen({super.key});
 
   @override
-  State<GuestSearchScreen> createState() => _GuestSearchScreenState();
+  State<SearchGuestScreen> createState() => _SearchGuestScreenState();
 }
 
-class _GuestSearchScreenState extends State<GuestSearchScreen> {
+class _SearchGuestScreenState extends State<SearchGuestScreen> {
   @override
   void initState() {
     super.initState();

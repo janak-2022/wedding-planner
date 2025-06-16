@@ -228,10 +228,11 @@ void _diUseCases() {
   _registerSingleton(() => SearchChecklistUC(sl()));
 
   // Budget Use Cases
-  _registerSingleton(() => CreateExpanseUC(sl()));
   _registerSingleton(() => GetBudgetsUC(sl()));
+  _registerSingleton(() => CreateExpanseUC(sl()));
   _registerSingleton(() => GetBudgetDetailsUC(sl()));
   _registerSingleton(() => GetBudgetAnalyticsUC(sl()));
+  _registerSingleton(() => SearchBudgetUC(sl()));
 
   // Attachment Use Cases
   _registerSingleton(() => DeleteAttachmentUC(sl()));
@@ -261,6 +262,7 @@ void _diPresentations() {
   _registerFactory(() => CreateChecklistCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => GuestSearchCubit(sl(), sl()));
   _registerFactory(() => SearchChecklistCubit(sl(), sl()));
+  _registerFactory(() => SearchBudgetCubit(sl(), sl()));
   _registerSingleton(() => CategoriesCubit(sl()));
   _registerSingleton(() => TableCubit(sl(), sl(), sl()));
   _registerSingleton(() => MenuCubit(sl(), sl(), sl()));
@@ -296,6 +298,7 @@ void _diPresentations() {
   _registerSingleton(CategoriesScreen.new);
   _registerSingleton(CreateCategoryScreen.new);
   _registerSingleton(CreateExpenseScreen.new);
-  _registerSingleton(GuestSearchScreen.new);
+  _registerSingleton(SearchGuestScreen.new);
   _registerSingleton(SearchChecklistScreen.new);
+  _registerSingleton(SearchBudgetScreen.new);
 }
