@@ -105,11 +105,11 @@ class GuestRepositoryImpl implements GuestRepository {
   }
 
   @override
-  ResultFuture<PaginationData<Guest>> guestSearch(
+  ResultFuture<PaginationData<Guest>> searchGuest(
     PaginationParams params,
   ) async {
     try {
-      final result = await _dataSource.guestSearch(params);
+      final result = await _dataSource.searchGuest(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));

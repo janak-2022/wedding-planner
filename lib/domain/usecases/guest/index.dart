@@ -6,4 +6,4 @@ export 'get_guest_use_case.dart';
 export 'get_guests_use_case.dart';
 export 'move_guests_use_case.dart';
 export 'update_guest_use_case.dart';
-export 'guest_search_use_case.dart';
+export 'search_guest_use_case.dart';
