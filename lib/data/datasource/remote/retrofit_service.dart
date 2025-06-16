@@ -245,6 +245,12 @@ abstract class RetrofitService {
     @Body() PaginationParams params,
   );
 
+  @PATCH(epBudgetMove)
+  Future<HttpResponse<BaseResponse>> moveBudgets(@Body() MoveDeleteParams params);
+
+  @DELETE(epBudgetDelete)
+  Future<HttpResponse<BaseResponse>> deleteBudgets(@Body() MoveDeleteParams params);
+
   @POST(epBudgetAnalytics)
   Future<HttpResponse<GenericResponse<BudgetAnalytics>>> getBudgetAnalytics(
     @Body() AnalyticsParams params,

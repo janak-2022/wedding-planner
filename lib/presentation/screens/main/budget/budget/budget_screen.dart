@@ -32,15 +32,15 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
           onActionSelected: (action) {
             if (action == context.strings.moveToButton) {
               if (cubit.getBudgetIds().isNotEmpty) {
-                //cubit.onMoveTasks(context);
+                cubit.onMoveBudgets(context);
               } else {
-                context.strings.erMoveGuestSelect.showToast();
+                context.strings.erMoveBudgetSelect.showToast();
               }
             } else if (action == context.strings.delete) {
               if (cubit.getBudgetIds().isNotEmpty) {
-                //cubit.onDeleteTasks(context);
+                cubit.onDeleteBudgets(context);
               } else {
-                context.strings.erMoveGuestSelect.showToast();
+                context.strings.erDeleteBudgetSelect.showToast();
               }
             }
           },

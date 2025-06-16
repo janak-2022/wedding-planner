@@ -1089,6 +1089,12 @@ class English implements Translation {
   String get erDeleteChecklistSelect => 'Please select task to delete.';
 
   @override
+  String get erMoveBudgetSelect => 'Please select budget to move.';
+
+  @override
+  String get erDeleteBudgetSelect => 'Please select budget to delete.';
+
+  @override
   String get erSelectCategoryItemEmpty => 'Please select category to move.';
 
   @override

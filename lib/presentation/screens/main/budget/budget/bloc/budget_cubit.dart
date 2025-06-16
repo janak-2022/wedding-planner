@@ -7,9 +7,12 @@ part 'budget_cubit.freezed.dart';
 part 'budget_state.dart';
 
 class BudgetCubit extends Cubit<BudgetState> {
-  BudgetCubit(this._getBudgetsUC) : super(const BudgetState.initial());
+  BudgetCubit(this._getBudgetsUC, this._moveBudgetsUC, this._deleteBudgetsUC)
+    : super(const BudgetState.initial());
 
   final GetBudgetsUC _getBudgetsUC;
+  final MoveBudgetsUC _moveBudgetsUC;
+  final DeleteBudgetsUC _deleteBudgetsUC;
 
   final filter = ValueNotifier(BudgetFilterData());
   final selection = ValueNotifier(false);
@@ -38,11 +41,7 @@ class BudgetCubit extends Cubit<BudgetState> {
   }
 
   Future<void> getBudgets({bool refresh = false}) async {
-    final filters = [
-      status.value,
-      dates.value,
-      categories.value,
-    ];
+    final filters = [status.value, dates.value, categories.value];
 
     if (filters[currentPage.value].isNotEmpty && !refresh) return;
 
@@ -54,20 +53,19 @@ class BudgetCubit extends Cubit<BudgetState> {
 
     final params = PaginationParams(groupBy: getGroupName(currentPage.value));
 
-    (await _getBudgetsUC(params)).fold(
-      (error) => emit(BudgetState.failed(error.message)),
-      (response) {
-        if (currentPage.value == 0) {
-          _onUpdateStatus(response);
-        } else if (currentPage.value == 1) {
-          dates.value = response;
-        } else if (currentPage.value == 2) {
-          categories.value = response;
-        }
+    (await _getBudgetsUC(params)).fold((error) => emit(BudgetState.failed(error.message)), (
+      response,
+    ) {
+      if (currentPage.value == 0) {
+        _onUpdateStatus(response);
+      } else if (currentPage.value == 1) {
+        dates.value = response;
+      } else if (currentPage.value == 2) {
+        categories.value = response;
+      }
 
-        emit(BudgetState.success());
-      },
-    );
+      emit(BudgetState.success());
+    });
   }
 
   void _onUpdateStatus(List<BudgetGroup> items) {
@@ -122,5 +120,56 @@ class BudgetCubit extends Cubit<BudgetState> {
           .toList();
     }
     return [];
+  }
+
+  Future<void> onMoveBudgets(BuildContext context) async {
+    final result = await showMoveTaskDialog(context, currentPage.value);
+
+    if (result != null) {
+      LoadingDialog(context).show();
+
+      final params = MoveDeleteParams(
+        budgets: getBudgetIds(),
+        field: getGroupName(currentPage.value),
+        value: result,
+      );
+
+      (await _moveBudgetsUC(params)).fold(
+        (error) {
+          LoadingDialog(context).hide();
+        },
+        (response) {
+          LoadingDialog(context).hide();
+          MoveDeleteAlertManager.instance.close();
+          onClearSelection();
+          onRefresh();
+        },
+      );
+    }
+  }
+
+  Future<void> onDeleteBudgets(BuildContext context) async {
+    final result = await showDeleteConfirmationDialog(
+      context,
+      message: context.strings.deleteTaskMessage,
+    );
+
+    if (result == true) {
+      LoadingDialog(context).show();
+
+      final params = MoveDeleteParams(budgets: getBudgetIds());
+
+      (await _deleteBudgetsUC(params)).fold(
+        (error) {
+          LoadingDialog(context).hide();
+        },
+        (response) {
+          LoadingDialog(context).hide();
+          MoveDeleteAlertManager.instance.close();
+          onClearSelection();
+          onRefresh();
+        },
+      );
+    }
   }
 }

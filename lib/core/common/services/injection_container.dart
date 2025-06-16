@@ -231,6 +231,8 @@ void _diUseCases() {
   _registerSingleton(() => GetBudgetsUC(sl()));
   _registerSingleton(() => CreateExpanseUC(sl()));
   _registerSingleton(() => GetBudgetDetailsUC(sl()));
+  _registerSingleton(() => MoveBudgetsUC(sl()));
+  _registerSingleton(() => DeleteBudgetsUC(sl()));
   _registerSingleton(() => GetBudgetAnalyticsUC(sl()));
   _registerSingleton(() => SearchBudgetUC(sl()));
 
@@ -255,7 +257,7 @@ void _diPresentations() {
   _registerFactory(() => GuestsCubit(sl(), sl(), sl(), sl()));
   _registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => AnalyticsCubit(sl(), sl(), sl()));
-  _registerFactory(() => BudgetCubit(sl()));
+  _registerFactory(() => BudgetCubit(sl(), sl(), sl()));
   _registerFactory(() => SupplierCubit());
   _registerFactory(() => CreateExpenseCubit(sl(), sl()));
   _registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()));

@@ -13,5 +13,9 @@ abstract interface class BudgetRepository {
 
   ResultFuture<BudgetAnalytics> getAnalytics(AnalyticsParams params);
 
+  ResultFuture<BaseResponse> moveBudget(MoveDeleteParams params);
+
+  ResultFuture<BaseResponse> deleteBudget(MoveDeleteParams params);
+
   ResultFuture<PaginationData<Budget>> searchBudget(PaginationParams params);
 }

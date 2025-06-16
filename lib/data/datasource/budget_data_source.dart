@@ -12,6 +12,10 @@ abstract interface class BudgetDataSource {
 
   Future<BudgetAnalytics> getAnalytics(AnalyticsParams params);
 
+  Future<BaseResponse> moveBudgets(MoveDeleteParams params);
+
+  Future<BaseResponse> deleteBudgets(MoveDeleteParams params);
+
   Future<PaginationData<Budget>> searchBudget(PaginationParams params);
 }
 
@@ -104,6 +108,36 @@ class BudgetDataSourceImpl implements BudgetDataSource {
         statusCode: response.status,
         message: response.message,
       );
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaseResponse> moveBudgets(MoveDeleteParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.moveBudgets(params);
+      });
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaseResponse> deleteBudgets(MoveDeleteParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.deleteBudgets(params);
+      });
+
+      return response;
     } on ApiException {
       rethrow;
     } on NetworkException {

@@ -57,6 +57,30 @@ class BudgetRepositoryImpl implements BudgetRepository {
   }
 
   @override
+  ResultFuture<BaseResponse> moveBudget(MoveDeleteParams params) async {
+    try {
+      final result = await _dataSource.moveBudgets(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<BaseResponse> deleteBudget(MoveDeleteParams params) async {
+    try {
+      final result = await _dataSource.deleteBudgets(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
   ResultFuture<PaginationData<Budget>> searchBudget(PaginationParams params) async {
     try {
       final result = await _dataSource.searchBudget(params);

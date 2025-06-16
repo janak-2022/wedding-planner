@@ -695,6 +695,10 @@ abstract interface class Translation {
 
   String get erDeleteChecklistSelect;
 
+  String get erMoveBudgetSelect;
+
+  String get erDeleteBudgetSelect;
+
   String get erSelectCategoryItemEmpty;
 
   String get selectDate;
