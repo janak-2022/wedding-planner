@@ -125,6 +125,14 @@ class _SearchItemWidget extends StatelessWidget {
 
   final Guest item;
 
+  String getMainGuestName(BuildContext context, String name) {
+    if (name.isNotEmpty) {
+      return '${name.firstName}\'s ${context.strings.companion}';
+    }
+
+    return '';
+  }
+
   @override
   Widget build(BuildContext context) {
     return ContainerWidget(
@@ -141,17 +149,31 @@ class _SearchItemWidget extends StatelessWidget {
                   height: 1,
                 ),
               ),
-              ...item.relationship != null
+              ...item.mainGuest != null
                   ? [
                       SizedBox(height: 8),
-                      Text(
-                        item.relationship?.name ?? '',
-                        style: context.textStyles.textStyle12.copyWith(
-                          height: 1,
+                      ColoredLabelWidget(
+                        text: getMainGuestName(
+                          context,
+                          item.mainGuest?.fullName ?? '',
                         ),
+                        background: AppColors.bluePrimarySwatch.shade200,
+                        foreground: Theme.of(context).primaryColorDark,
                       ),
                     ]
-                  : [],
+                  : [
+                      ...item.relationship != null
+                          ? [
+                        SizedBox(height: 8),
+                              Text(
+                                item.relationship?.name ?? '',
+                                style: context.textStyles.textStyle12.copyWith(
+                                  height: 1,
+                                ),
+                              ),
+                            ]
+                          : [],
+                    ],
             ],
           ),
           ColoredLabelWidget(text: item.status?.localizedValue(context) ?? ''),
