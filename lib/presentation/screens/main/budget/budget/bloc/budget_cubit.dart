@@ -35,6 +35,21 @@ class BudgetCubit extends Cubit<BudgetState> {
     categoryRefreshKey.currentState?.show();
   }
 
+  Future<void> onUpdateBudget(
+    BuildContext context,
+    List<BudgetGroup> items,
+  ) async {
+    final budget = items.fold(0, (p, c) => p + c.totalAllocated);
+
+    final result = await showCreateBudgetAlert(
+      context,
+      budget: budget.toString(),
+    );
+    if (result?.isNotEmpty ?? false) {
+      //update budget
+    }
+  }
+
   String getGroupName(int index) {
     const items = ['status', 'date', 'category'];
     return (index >= 0 && index < items.length) ? items[index] : '';

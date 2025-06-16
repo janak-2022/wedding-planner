@@ -387,10 +387,13 @@ Future<bool?> showConfirmationAlert(
   );
 }
 
-Future<void> showCreateBudgetAlert(BuildContext context) {
-  return showFixedHeightBottomSheetDialog(
+Future<String?> showCreateBudgetAlert(
+  BuildContext context, {
+  String? budget,
+}) async {
+  return await showFixedHeightBottomSheetDialog<String>(
     context,
     fixedHeight: 250,
-    child: CreateBudgetWidget(),
+    child: CreateBudgetWidget(budget: budget),
   );
 }

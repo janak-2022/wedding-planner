@@ -38,7 +38,8 @@ class TabBudgetStatusWidget extends StatelessWidget {
                         return CountHeaderWidget(
                           suffix: data.getCurrency().symbol,
                           title: context.strings.totalBudget,
-                          onEditTap: () {},
+                          onEditTap: () =>
+                              cubit.onUpdateBudget(context, snapshot),
                           items: List.generate(snapshot.length, (index) {
                             final status = BudgetStatus.fromString(
                               snapshot[index].groupName,
