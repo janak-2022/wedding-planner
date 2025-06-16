@@ -21,6 +21,7 @@ const _prefixWedding = '$_prefixApiApp/wedding';
 const _prefixUserProfile = '$_prefixUser/profile';
 const _prefixWeddingGuest = '$_prefixWedding/${pkWId}/guest';
 const _prefixWeddingChecklist = '$_prefixWedding/${pkWId}/checklist';
+const _prefixWeddingBudget = '$_prefixWedding/${pkWId}/budget';
 
 // Auth EndPoints
 const epLogin = '$_prefixAppAuth/login';
@@ -94,3 +95,8 @@ const epChecklistSearch = '$_prefixWeddingChecklist/search';
 
 //import_export API
 const epExport = '$_prefixWedding/${pkWId}/{${pkExport}}/export';
+
+// budget api
+const epBudgetLists = '$_prefixWeddingBudget';
+const epCreateExpense = '$epBudgetLists/create';
+const epBudgetDetails = '$epBudgetLists/{${pkId}}';

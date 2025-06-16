@@ -74,13 +74,18 @@ class _BudgetCategoryWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CreateExpenseCubit>();
 
-    return InputTextWidget(
-      controller: cubit.category,
-      hintText: context.strings.category,
-      prefixIcon: SvgPicture.asset(AppIcons.icCategory),
-      suffixIcon: Icon(Icons.chevron_right),
-      textInputAction: TextInputAction.next,
-      onTap: () => cubit.navigateToCategoryScreen(context),
+    return ValueListenableBuilder(
+      valueListenable: cubit.category,
+      builder: (context, snapshot, _) {
+        return InputTextWidget(
+          controller: TextEditingController(text: snapshot?.name ?? ''),
+          hintText: context.strings.category,
+          prefixIcon: SvgPicture.asset(AppIcons.icCategory),
+          suffixIcon: Icon(Icons.chevron_right),
+          textInputAction: TextInputAction.next,
+          onTap: () => cubit.onSelectCategory(context),
+        );
+      },
     );
   }
 }
@@ -399,17 +404,26 @@ class _BudgetSupplierWidget extends StatelessWidget {
 class _BudgetBottomBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return BottomContainerWidget(
-      child: ButtonWidget(
-        text: context.strings.save,
-        onPressed: () async {
-          final result = await showConfirmationAlert(
-            context,
-            message: context.strings.confirmationPaymentMessage,
-          );
-        },
-        autoResize: false,
-      ),
+    final cubit = context.read<CreateExpenseCubit>();
+
+    return BlocBuilder<CreateExpenseCubit, CreateExpenseState>(
+      builder: (context, state) {
+        return BottomContainerWidget(
+          child: ButtonWidget(
+            text: context.strings.save,
+            state: state.maybeWhen(
+              submit: () => ButtonState.loading,
+              orElse: () => ButtonState.enable,
+            ),
+            onPressed: () => cubit.onCreateBudget(context),
+            // final result = await showConfirmationAlert(
+            //   context,
+            //   message: context.strings.confirmationPaymentMessage,
+            // );
+            autoResize: false,
+          ),
+        );
+      },
     );
   }
 }

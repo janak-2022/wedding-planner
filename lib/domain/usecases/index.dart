@@ -1,5 +1,6 @@
 export 'attachment/index.dart';
 export 'auth/index.dart';
+export 'budget/index.dart';
 export 'category/index.dart';
 export 'checklist/index.dart';
 export 'dropdown/index.dart';

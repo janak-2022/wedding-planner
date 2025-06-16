@@ -266,4 +266,14 @@ abstract class RetrofitService {
   Future<HttpResponse<GenericResponse<PaginationData<Guest>>>> guestSearch(
     @Body() PaginationParams params,
   );
+
+  @POST(epCreateExpense)
+  Future<HttpResponse<GenericResponse<FileUploadData>>> createExpanse(
+    @Body() CreateExpenseParam params,
+  );
+
+  @GET(epBudgetDetails)
+  Future<HttpResponse<GenericResponse<Budget>>> getBudgetDetails(
+    @Path(pkId) String id,
+  );
 }

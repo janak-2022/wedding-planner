@@ -76,7 +76,9 @@ void _diDataSources() {
     )
     ..registerLazySingleton<ChecklistDataSource>(
       () => ChecklistDataSourceImpl(sl(), sl()),
-    )
+    )..registerLazySingleton<BudgetDataSource>(
+        () => BudgetDataSourceImpl(sl(), sl()),
+  )
     ..registerLazySingleton<AttachmentDataSource>(
       () => AttachmentDataSourceImpl(sl(), sl()),
     )
@@ -113,7 +115,7 @@ void _diRepositories() {
     )
     ..registerLazySingleton<ChecklistRepository>(
       () => ChecklistRepositoryImpl(sl()),
-    )
+    )..registerLazySingleton<BudgetRepository>(() => BudgetRepositoryImpl(sl()))
     ..registerLazySingleton<AttachmentRepository>(
       () => AttachmentRepositoryImpl(sl()),
     )
@@ -181,8 +183,12 @@ void _diUseCases() {
     ..registerLazySingleton(() => MoveChecklistsUC(sl()))
     ..registerLazySingleton(() => DeleteChecklistsUC(sl()))
     ..registerLazySingleton(() => GuestSearchUC(sl()))
-    ..registerLazySingleton(() => GetChecklistAnalyticsUC(sl()))
-    ..registerLazySingleton(() => SearchChecklistUC(sl()));
+    ..registerLazySingleton(() => GetChecklistAnalyticsUC(sl()))..registerLazySingleton(() =>
+      SearchChecklistUC(sl()))
+  //Budget
+    ..registerLazySingleton(() =>
+        CreateExpanseUC(sl()))..registerLazySingleton(() =>
+      GetBudgetDetailsUC(sl()));
 }
 
 void _diPresentations() {
@@ -201,8 +207,8 @@ void _diPresentations() {
     ..registerFactory(() => AnalyticsCubit(sl(), sl()))
     ..registerFactory(() => BudgetCubit())
     ..registerFactory(() => SupplierCubit())
-    ..registerFactory(() => BudgetCubit())
-    ..registerFactory(() => CreateExpenseCubit())
+    ..registerFactory(() => BudgetCubit())..registerFactory(() =>
+      CreateExpenseCubit(sl(), sl()))
     ..registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()))
     ..registerFactory(() => CreateChecklistCubit(sl(), sl(), sl(), sl(), sl()))
     ..registerLazySingleton(() => CategoriesCubit(sl()))

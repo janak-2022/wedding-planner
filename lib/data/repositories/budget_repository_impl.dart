@@ -1,0 +1,34 @@
+import 'package:dartz/dartz.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+class BudgetRepositoryImpl implements BudgetRepository {
+  BudgetRepositoryImpl(this._dataSource);
+
+  final BudgetDataSource _dataSource;
+
+  @override
+  ResultFuture<GenericResponse<Budget>> createExpanse(
+    CreateExpenseParam params,
+  ) async {
+    try {
+      final result = await _dataSource.createExpense(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<GenericResponse<Budget>> getBudgetDetails(String params) async {
+    try {
+      final result = await _dataSource.getBudgetDetails(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+}
