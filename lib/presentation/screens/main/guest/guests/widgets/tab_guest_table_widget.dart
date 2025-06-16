@@ -105,7 +105,7 @@ class _GuestTableContentWidget extends StatelessWidget {
 
         return CollapsibleSectionWidget(
           title: _getTitle(context, item.groupName),
-          count: item.count,
+          count: item.count.toString(),
           selectionWidget: cubit.selection.value
               ? Padding(
                   padding: EdgeInsets.only(right: 10),

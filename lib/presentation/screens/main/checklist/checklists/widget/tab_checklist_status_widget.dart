@@ -116,7 +116,7 @@ class _ChecklistContentWidget extends StatelessWidget {
         return CollapsibleSectionWidget(
           key: ValueKey(item.groupName),
           title: status?.localizedValue(context) ?? '',
-          count: item.count,
+          count: item.count.toString(),
           selectionWidget: cubit.selection.value
               ? Padding(
                   padding: EdgeInsets.only(right: 10),
