@@ -62,7 +62,7 @@ class BarChartMultiLevelWidget extends StatelessWidget {
               sideTitles: SideTitles(
                 showTitles: true,
                 interval: getInterval(data),
-                reservedSize: 20,
+                reservedSize: 26,
                 getTitlesWidget: (value, _) {
                   return Text(
                     value.toInt().toString(),

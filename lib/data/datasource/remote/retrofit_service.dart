@@ -288,8 +288,8 @@ abstract class RetrofitService {
     @Body() PaginationParams params,
   );
 
-  @GET(epBudgetAnalytics)
+  @POST(epBudgetAnalytics)
   Future<HttpResponse<GenericResponse<BudgetAnalytics>>> getBudgetAnalytics(
-    /*@Body() AnalyticsParams params,*/
+    @Body() AnalyticsParams params,
   );
 }

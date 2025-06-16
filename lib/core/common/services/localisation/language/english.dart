@@ -1160,4 +1160,7 @@ class English implements Translation {
 
   @override
   String get expenses => 'Expenses';
+
+  @override
+  String get totalPaid => 'Total Paid';
 }

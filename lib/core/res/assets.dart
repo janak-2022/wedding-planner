@@ -72,6 +72,8 @@ class AppIcons {
   static const icStatusToDo = 'assets/icons/ic_status_todo.svg';
   static const icStatusInProgress = 'assets/icons/ic_status_inprogress.svg';
   static const icExport = 'assets/icons/ic_export.svg';
+  static const icTotalPaid = 'assets/icons/ic_total_paid.svg';
+  static const icTotalBudget = 'assets/icons/ic_total_budget.svg';
 }
 
 class AppImages {

@@ -91,7 +91,7 @@ class BudgetDataSourceImpl implements BudgetDataSource {
   Future<BudgetAnalytics> getAnalytics(AnalyticsParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getBudgetAnalytics(/*params*/);
+        return _retrofitService.getBudgetAnalytics(params);
       });
 
       if (response.data != null) {

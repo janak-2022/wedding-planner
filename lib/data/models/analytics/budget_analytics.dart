@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:perfect_wedding_planner/index.dart';
 
 part 'budget_analytics.freezed.dart';
 part 'budget_analytics.g.dart';
@@ -12,6 +13,9 @@ abstract class BudgetAnalytics with _$BudgetAnalytics {
     @Default(0) int totalCount,
     @Default(0) int totalPaid,
     @Default(0) int totalPending,
+    @Default([]) List<BudgetAnalyticsCount> distinctWeek,
+    @Default([]) List<BudgetAnalyticsCount> distinctStatus,
+    @Default([]) List<BudgetAnalyticsCount> distinctCategory,
   }) = _BudgetAnalytics;
 
   factory BudgetAnalytics.fromJson(Map<String, dynamic> json) =>
@@ -23,8 +27,14 @@ abstract class BudgetAnalyticsCount with _$BudgetAnalyticsCount {
   const BudgetAnalyticsCount._();
 
   const factory BudgetAnalyticsCount({
-    @JsonKey(name: '_id') @Default('') String id,
     @Default('') String name,
+    @Default('') String icon,
+    @Default(0) int count,
+    @Default(0) int weekNumber,
+    @Default(0) int totalPaid,
+    @Default(0) int totalPending,
+    @Default(0) int totalAllocated,
+    BudgetStatus? status,
   }) = _BudgetAnalyticsCount;
 
   factory BudgetAnalyticsCount.fromJson(Map<String, dynamic> json) =>
