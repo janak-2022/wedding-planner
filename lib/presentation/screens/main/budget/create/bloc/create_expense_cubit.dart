@@ -9,7 +9,7 @@ part 'create_expense_state.dart';
 
 class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   CreateExpenseCubit(this._createExpanseUC, this._budgetDetailsUC)
-      : super(const CreateExpenseState.initial());
+    : super(const CreateExpenseState.initial());
 
   final expenseTitle = TextEditingController();
   final budgetAmount = TextEditingController();
@@ -55,12 +55,11 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
     emit(const CreateExpenseState.submit());
 
     (await _createExpanseUC(_getCreateExpenseParams())).fold(
-          (error) =>
-      {
+      (error) => {
         emit(CreateExpenseState.failed()),
         error.message.showSnackBar(),
       },
-          (response) {
+      (response) {
         emit(CreateExpenseState.success());
         context.pop(response.data);
       },
@@ -76,13 +75,13 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
         .toList();
 
     return CreateExpenseParam(
-        title: expenseTitle.text,
-        budgetAllocated: int.parse(budgetAmount.text),
-        category: category.value?.id ?? '',
-        notes: notes.text,
-        status: type.value?.name ?? "",
-        attachments: attachments.isNotEmpty ? attachments : null,
-        payments: []
+      title: expenseTitle.text,
+      budgetAllocated: int.parse(budgetAmount.text),
+      category: category.value?.id ?? '',
+      notes: notes.text,
+      status: type.value?.name ?? "",
+      attachments: attachments.isNotEmpty ? attachments : null,
+      payments: [],
     );
   }
 }

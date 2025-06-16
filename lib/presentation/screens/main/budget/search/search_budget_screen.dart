@@ -165,10 +165,19 @@ class _SearchItemWidget extends StatelessWidget {
           SizedBox(height: 10),
           PrimerProgressBar(
             showLegend: false,
-            maxTotalValue: item.totalPayment == 0 ? 1 : item.totalPayment.toInt(),
-            barStyle: SegmentedBarStyle(gap: 0.1, size: 8, padding: EdgeInsets.zero),
+            maxTotalValue: item.totalPayment == 0
+                ? 1
+                : item.totalPayment.toInt(),
+            barStyle: SegmentedBarStyle(
+              gap: 0.1,
+              size: 8,
+              padding: EdgeInsets.zero,
+            ),
             segments: [
-              Segment(value: item.totalPaid.toInt(), color: Theme.of(context).primaryColor),
+              Segment(
+                value: item.totalPaid.toInt(),
+                color: Theme.of(context).primaryColor,
+              ),
               Segment(
                 value: item.totalPending.toInt(),
                 color: Theme.of(context).primaryColor.getColorShade(10),
@@ -181,11 +190,15 @@ class _SearchItemWidget extends StatelessWidget {
             children: [
               Text(
                 '${context.strings.totalPaid} ${item.totalPaid}',
-                style: context.textStyles.textStyle10.copyWith(color: AppColors.cTextLight),
+                style: context.textStyles.textStyle10.copyWith(
+                  color: AppColors.cTextLight,
+                ),
               ),
               Text(
                 '${context.strings.totalBudget} ${item.budgetAllocated}',
-                style: context.textStyles.textStyle10.copyWith(color: AppColors.cTextLight),
+                style: context.textStyles.textStyle10.copyWith(
+                  color: AppColors.cTextLight,
+                ),
               ),
             ],
           ),

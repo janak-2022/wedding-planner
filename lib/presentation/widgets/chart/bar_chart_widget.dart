@@ -3,10 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class BarChartWidget extends StatelessWidget {
-  const BarChartWidget({
-    super.key,
-    required this.data,
-  });
+  const BarChartWidget({super.key, required this.data});
 
   final List<ChartData> data;
 
@@ -27,6 +24,7 @@ class BarChartWidget extends StatelessWidget {
     if (maxY <= 50) return 10;
     return (maxY / 5).ceilToDouble();
   }
+
   @override
   Widget build(BuildContext context) {
     return AspectRatio(

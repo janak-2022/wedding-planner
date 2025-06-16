@@ -81,7 +81,9 @@ class BudgetRepositoryImpl implements BudgetRepository {
   }
 
   @override
-  ResultFuture<PaginationData<Budget>> searchBudget(PaginationParams params) async {
+  ResultFuture<PaginationData<Budget>> searchBudget(
+    PaginationParams params,
+  ) async {
     try {
       final result = await _dataSource.searchBudget(params);
       return Right(result);

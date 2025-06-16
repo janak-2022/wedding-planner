@@ -135,8 +135,8 @@ class _ChecklistContentWidget extends StatelessWidget {
 
               return _ChecklistTaskWidget(
                 item: item,
-                onTap: ( value) => onTap.call(value),
-                onSelect: ( value) {
+                onTap: (value) => onTap.call(value),
+                onSelect: (value) {
                   final items = [...group.checklists]..[i] = value;
                   onSelect.call(group.copyWith(checklists: items), index);
                 },

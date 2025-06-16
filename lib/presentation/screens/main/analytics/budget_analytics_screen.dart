@@ -94,7 +94,10 @@ class _AnalyticsContentWidget extends StatelessWidget {
 }
 
 class _AnalyticsOverviewWidget extends StatelessWidget {
-  const _AnalyticsOverviewWidget({required this.totalBudget, required this.totalPaid});
+  const _AnalyticsOverviewWidget({
+    required this.totalBudget,
+    required this.totalPaid,
+  });
 
   final int totalBudget;
   final int totalPaid;
@@ -139,13 +142,17 @@ class _AnalyticsOverviewWidget extends StatelessWidget {
           children: [
             Text(
               title,
-              style: context.textStyles.textStyle12.copyWith(color: AppColors.cTextLight),
+              style: context.textStyles.textStyle12.copyWith(
+                color: AppColors.cTextLight,
+              ),
             ),
             ProfileBuilderWidget(
               builder: (context, data) {
                 return Text(
                   '${data.getCurrency().symbol}${count}',
-                  style: context.textStyles.textStyle24.copyWith(fontWeight: FontWeight.w500),
+                  style: context.textStyles.textStyle24.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
                 );
               },
             ),
@@ -175,7 +182,10 @@ class _AnalyticsStatusWidget extends StatelessWidget {
         planning: () => context.strings.remaining,
       );
 
-      return ChartData(value: e.count, label: status ?? context.strings.notSelected);
+      return ChartData(
+        value: e.count,
+        label: status ?? context.strings.notSelected,
+      );
     }).toList();
 
     items.sort((a, b) {
@@ -300,10 +310,10 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
               child: icon != null
                   ? CategoryIconWidget(icon: icon, size: 24)
                   : SvgPicture.asset(
-                AppIcons.icCategory,
-                width: 24,
-                height: 24,
-              ),
+                      AppIcons.icCategory,
+                      width: 24,
+                      height: 24,
+                    ),
             ),
             SizedBox(width: 10),
             Expanded(

@@ -1,6 +1,7 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class SearchBudgetUC extends UseCaseWithParams<PaginationData<Budget>, PaginationParams> {
+class SearchBudgetUC
+    extends UseCaseWithParams<PaginationData<Budget>, PaginationParams> {
   const SearchBudgetUC(this._repository);
 
   final BudgetRepository _repository;

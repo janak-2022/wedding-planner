@@ -67,7 +67,10 @@ class _ItemSelectionBottomSheetWidgetState
                     return SizedBox.shrink();
                   }
                   return IconButton(
-                    icon: Icon(Icons.close_rounded, color: AppColors.cTextLight),
+                    icon: Icon(
+                      Icons.close_rounded,
+                      color: AppColors.cTextLight,
+                    ),
                     style: IconButton.styleFrom(
                       iconSize: 26,
                       padding: EdgeInsets.symmetric(vertical: 6, horizontal: 6),

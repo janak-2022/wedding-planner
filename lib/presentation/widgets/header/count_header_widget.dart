@@ -73,7 +73,11 @@ class CountHeaderWidget extends StatelessWidget {
                 right: 4,
                 child: IconButton(
                   onPressed: onEditTap,
-                  icon: SvgPicture.asset(AppIcons.icEditDropdown, width: 16, height: 16),
+                  icon: SvgPicture.asset(
+                    AppIcons.icEditDropdown,
+                    width: 16,
+                    height: 16,
+                  ),
                   style: IconButton.styleFrom(
                     iconSize: 26,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,

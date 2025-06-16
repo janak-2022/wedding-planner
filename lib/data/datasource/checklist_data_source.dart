@@ -207,7 +207,9 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   }
 
   @override
-  Future<PaginationData<Checklist>> searchCheckList(PaginationParams params) async {
+  Future<PaginationData<Checklist>> searchCheckList(
+    PaginationParams params,
+  ) async {
     try {
       final response = await request(_networkInfo, () {
         return _retrofitService.searchCheckList(

@@ -28,10 +28,7 @@ enum PaymentStatus {
     }
   }
 
-  T when<T>({
-    required T Function() paid,
-    required T Function() pending,
-  }) {
+  T when<T>({required T Function() paid, required T Function() pending}) {
     switch (this) {
       case PaymentStatus.paid:
         return paid();

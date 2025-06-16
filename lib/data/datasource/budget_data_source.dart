@@ -149,11 +149,7 @@ class BudgetDataSourceImpl implements BudgetDataSource {
   Future<PaginationData<Budget>> searchBudget(PaginationParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.searchBudget(
-          params.page,
-          params.limit,
-          params,
-        );
+        return _retrofitService.searchBudget(params.page, params.limit, params);
       });
 
       if (response.data != null) {

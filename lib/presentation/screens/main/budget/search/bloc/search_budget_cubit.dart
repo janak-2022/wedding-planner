@@ -38,13 +38,18 @@ class SearchBudgetCubit extends Cubit<SearchBudgetState> {
 
     return result.fold(
       (error) {
-        pagination.value = pagination.value.copyWith(error: error, isLoading: false);
+        pagination.value = pagination.value.copyWith(
+          error: error,
+          isLoading: false,
+        );
         return <Budget>[];
       },
       (response) {
         resentSearch.value = [];
 
-        pagination.value = pagination.value.copyWith(hasNextPage: !response.isLastPage());
+        pagination.value = pagination.value.copyWith(
+          hasNextPage: !response.isLastPage(),
+        );
 
         return response.docs;
       },

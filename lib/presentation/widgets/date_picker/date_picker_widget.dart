@@ -48,4 +48,3 @@ class DatePickerWidget extends StatelessWidget {
     }
   }
 }
-

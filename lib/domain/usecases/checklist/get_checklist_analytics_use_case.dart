@@ -7,6 +7,6 @@ class GetChecklistAnalyticsUC
   final ChecklistRepository _repository;
 
   @override
-  ResultFuture<ChecklistAnalytics> call(AnalyticsParams params,) =>
+  ResultFuture<ChecklistAnalytics> call(AnalyticsParams params) =>
       _repository.getAnalytics(params);
 }

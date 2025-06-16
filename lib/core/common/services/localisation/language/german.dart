@@ -1090,6 +1090,12 @@ class German implements Translation {
   String get erDeleteChecklistSelect => 'Please select task to delete.';
 
   @override
+  String get erMoveBudgetSelect => 'Please select budget to move.';
+
+  @override
+  String get erDeleteBudgetSelect => 'Please select budget to delete.';
+
+  @override
   String get erSelectCategoryItemEmpty => 'Please select category to move.';
 
   @override
@@ -1146,7 +1152,6 @@ class German implements Translation {
   String get guestSearchDescription =>
       'Type a name in the search bar\nto begin looking through your guest list.';
 
-
   @override
   String get checklistSearchTitle => 'Search Checklists';
 
@@ -1169,7 +1174,6 @@ class German implements Translation {
 
   @override
   String get expenses => 'Expenses';
-
 
   @override
   String get totalPaid => 'Total Paid';

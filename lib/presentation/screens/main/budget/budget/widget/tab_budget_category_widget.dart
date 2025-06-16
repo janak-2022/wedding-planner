@@ -86,7 +86,11 @@ class TabBudgetCategoryWidget extends StatelessWidget {
 }
 
 class _BudgetContentWidget extends StatelessWidget {
-  const _BudgetContentWidget({required this.items, required this.onTap, required this.onSelect});
+  const _BudgetContentWidget({
+    required this.items,
+    required this.onTap,
+    required this.onSelect,
+  });
 
   final List<BudgetGroup> items;
   final void Function(Budget item) onTap;
@@ -155,7 +159,8 @@ class _CollapsibleSectionWidget extends StatefulWidget {
   final Widget selectionWidget;
 
   @override
-  State<_CollapsibleSectionWidget> createState() => _CollapsibleSectionWidgetState();
+  State<_CollapsibleSectionWidget> createState() =>
+      _CollapsibleSectionWidgetState();
 }
 
 class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
@@ -206,8 +211,11 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                               ),
                               Spacer(),
                               ColoredLabelWidget(
-                                text: "+${widget.item.totalAllocated - widget.item.totalPayment}",
-                                background: Theme.of(context).primaryColor.withAlpha(150),
+                                text:
+                                    "+${widget.item.totalAllocated - widget.item.totalPayment}",
+                                background: Theme.of(
+                                  context,
+                                ).primaryColor.withAlpha(150),
                                 foreground: Theme.of(context).primaryColorDark,
                               ),
                               const SizedBox(width: 8),
@@ -236,8 +244,12 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                                 color: Theme.of(context).primaryColor,
                               ),
                               Segment(
-                                value: widget.item.totalAllocated - widget.item.totalPayment,
-                                color: Theme.of(context).primaryColor.getColorShade(10),
+                                value:
+                                    widget.item.totalAllocated -
+                                    widget.item.totalPayment,
+                                color: Theme.of(
+                                  context,
+                                ).primaryColor.getColorShade(10),
                               ),
                             ],
                           ),
@@ -279,7 +291,11 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
 }
 
 class _BudgetCategoryWidget extends StatelessWidget {
-  const _BudgetCategoryWidget({required this.item, required this.onTap, required this.onSelect});
+  const _BudgetCategoryWidget({
+    required this.item,
+    required this.onTap,
+    required this.onSelect,
+  });
 
   final Budget item;
   final void Function(Budget item) onTap;
@@ -340,12 +356,16 @@ class _BudgetCategoryWidget extends StatelessWidget {
                             ),
                             booked: () => ColoredLabelWidget(
                               text: context.strings.planned,
-                              background: Theme.of(context).primaryColor.withAlpha(150),
+                              background: Theme.of(
+                                context,
+                              ).primaryColor.withAlpha(150),
                               foreground: Theme.of(context).primaryColorDark,
                             ),
                             planning: () => ColoredLabelWidget(
                               text: context.strings.remaining,
-                              background: Theme.of(context).primaryColor.withAlpha(200),
+                              background: Theme.of(
+                                context,
+                              ).primaryColor.withAlpha(200),
                               foreground: Theme.of(context).primaryColorDark,
                             ),
                           ) ??

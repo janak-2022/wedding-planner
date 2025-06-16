@@ -386,3 +386,11 @@ Future<bool?> showConfirmationAlert(
     ),
   );
 }
+
+Future<void> showCreateBudgetAlert(BuildContext context) {
+  return showFixedHeightBottomSheetDialog(
+    context,
+    fixedHeight: 250,
+    child: CreateBudgetWidget(),
+  );
+}

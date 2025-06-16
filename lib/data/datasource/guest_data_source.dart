@@ -26,10 +26,7 @@ abstract interface class GuestDataSource {
 }
 
 class GuestDataSourceImpl implements GuestDataSource {
-  GuestDataSourceImpl(
-    this._networkInfo,
-    this._retrofitService,
-  );
+  GuestDataSourceImpl(this._networkInfo, this._retrofitService);
 
   final NetworkInfo _networkInfo;
   final RetrofitService _retrofitService;

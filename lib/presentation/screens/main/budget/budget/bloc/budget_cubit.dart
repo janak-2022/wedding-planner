@@ -53,19 +53,20 @@ class BudgetCubit extends Cubit<BudgetState> {
 
     final params = PaginationParams(groupBy: getGroupName(currentPage.value));
 
-    (await _getBudgetsUC(params)).fold((error) => emit(BudgetState.failed(error.message)), (
-      response,
-    ) {
-      if (currentPage.value == 0) {
-        _onUpdateStatus(response);
-      } else if (currentPage.value == 1) {
-        dates.value = response;
-      } else if (currentPage.value == 2) {
-        categories.value = response;
-      }
+    (await _getBudgetsUC(params)).fold(
+      (error) => emit(BudgetState.failed(error.message)),
+      (response) {
+        if (currentPage.value == 0) {
+          _onUpdateStatus(response);
+        } else if (currentPage.value == 1) {
+          dates.value = response;
+        } else if (currentPage.value == 2) {
+          categories.value = response;
+        }
 
-      emit(BudgetState.success());
-    });
+        emit(BudgetState.success());
+      },
+    );
   }
 
   void _onUpdateStatus(List<BudgetGroup> items) {

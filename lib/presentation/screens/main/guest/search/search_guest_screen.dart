@@ -95,14 +95,14 @@ class _SearchListWidget extends StatelessWidget {
                 );
               },
               noItemsFoundIndicatorBuilder: (_) {
-                if(cubit.resentSearch.value.isEmpty){
-                  if(cubit.params.value.search?.trim().isNotEmpty ?? false){
+                if (cubit.resentSearch.value.isEmpty) {
+                  if (cubit.params.value.search?.trim().isNotEmpty ?? false) {
                     return NoDataFoundWidget(
                       image: AppImages.imgNoGuestResultData,
                       title: context.strings.noResults,
                       description: context.strings.noResultsDescription,
                     );
-                  } else{
+                  } else {
                     return NoDataFoundWidget(
                       image: AppImages.imgNoGuestResultData,
                       title: context.strings.guestSearchTitle,
@@ -164,7 +164,7 @@ class _SearchItemWidget extends StatelessWidget {
                   : [
                       ...item.relationship != null
                           ? [
-                        SizedBox(height: 8),
+                              SizedBox(height: 8),
                               Text(
                                 item.relationship?.name ?? '',
                                 style: context.textStyles.textStyle12.copyWith(
