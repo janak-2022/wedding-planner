@@ -1,42 +1,83 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'guest_search_cubit.freezed.dart';
 part 'guest_search_state.dart';
 
 class GuestSearchCubit extends Cubit<GuestSearchState> {
-  GuestSearchCubit(this._guestSearchUC)
+  GuestSearchCubit(this._guestSearchUC, this._searchHelper)
     : super(const GuestSearchState.initial());
+
+  final GuestSearchUC _guestSearchUC;
+  final RecentSearchHelper _searchHelper;
+
+  final controller = TextEditingController();
+
+  final params = ValueNotifier(PaginationParams());
 
   final resentSearch = ValueNotifier<List<String>>([]);
 
-  final GuestSearchUC _guestSearchUC;
-
-  void init() {
-    _getRecentSearch();
+  Future<void> init() async {
+    resentSearch.value = await _searchHelper.getGuestRecentSearch();
   }
 
-  Future<void> _getRecentSearch() async {
-    resentSearch.value = await _guestSearchUC.getRecentSearch();
-    resentSearch.value = [
-      'Laura Schneider',
-      'Maximilian Schmidt',
-      'Felix Hoffmann',
-      'Lena Weber'
-    ];
-  }
+  late PagingController<int, Guest> pagination = PagingController<int, Guest>(
+    getNextPageKey: (state) => (state.keys?.last ?? 0) + 1,
+    fetchPage: _fetchPage,
+  );
 
-  Future<void> search({String? search}) async {
-    emit(GuestSearchState.loading());
-    (await _guestSearchUC(PaginationParams(search: search))).fold(
+  Future<List<Guest>> _fetchPage(int pageKey) async {
+    final searchText = params.value.search?.trim();
+
+    if (searchText == null || searchText.isEmpty) {
+      return <Guest>[];
+    }
+
+    final result = await _guestSearchUC(params.value.copyWith(page: pageKey));
+
+    return result.fold(
       (error) {
-        emit(GuestSearchState.failed());
+        pagination.value = pagination.value.copyWith(
+          error: error,
+          isLoading: false,
+        );
+        return <Guest>[];
       },
       (response) {
-        emit(GuestSearchState.success());
+        resentSearch.value = [];
+
+        pagination.value = pagination.value.copyWith(
+          hasNextPage: !response.isLastPage(),
+        );
+
+        return response.docs;
       },
     );
+  }
+
+  Future<void> search({String? text}) async {
+    params.value = params.value.copyWith(search: text);
+    if (text == null) {
+      init();
+    }
+    pagination.refresh();
+  }
+
+  Future<void> onGuestSelect(BuildContext context, Guest item) async {
+    _searchHelper.addGuestRecentSearch(item.fullName);
+    await CreateGuestRoutes(id: item.getMainGuestId()).push<Guest>(context);
+  }
+
+  @override
+  Future<void> close() {
+    params.dispose();
+    resentSearch.dispose();
+    pagination.dispose();
+    return super.close();
   }
 }

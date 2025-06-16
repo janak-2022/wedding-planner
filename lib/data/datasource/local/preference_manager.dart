@@ -22,7 +22,9 @@ class PreferenceManager {
   static const String _prefToken = 'token';
   static const String _prefFCMToken = 'fcm-token';
   static const String _prefNotificationCount = 'notification-count';
-  static const String _prefRecentSearch = 'recent-search';
+  static const String _prefGuestRecentSearch = 'guest-recent-search';
+  static const String _prefChecklistRecentSearch = 'checklist-recent-search';
+  static const String _prefBudgetRecentSearch = 'budget-recent-search';
 
   final SharedPreferencesAsync _preferences;
 
@@ -173,15 +175,42 @@ class PreferenceManager {
     return await _getIntPref(_prefNotificationCount);
   }
 
-  Future<List<String>> addRecentSearch(String item) async {
-    final searches = await _getStringListPref(_prefRecentSearch);
-    final items = [...searches.skip(searches.length >= 4 ? 1 : 0), item];
-    _setPref(_prefRecentSearch, items, _prefTypeStringList);
+  Future<List<String>> addGuestRecentSearch(String item) async {
+    final searches = await _getStringListPref(_prefGuestRecentSearch);
+    final filtered = searches.where((e) => e != item).toList();
+    final items = [...filtered.skip(filtered.length >= 4 ? 1 : 0), item];
+    _setPref(_prefGuestRecentSearch, items, _prefTypeStringList);
     return items;
   }
 
-  Future<List<String>> getRecentSearch() async {
-    final items = await _getStringListPref(_prefRecentSearch);
+  Future<List<String>> getGuestRecentSearch() async {
+    final items = await _getStringListPref(_prefGuestRecentSearch);
+    return items;
+  }
+
+  Future<List<String>> addChecklistRecentSearch(String item) async {
+    final searches = await _getStringListPref(_prefChecklistRecentSearch);
+    final filtered = searches.where((e) => e != item).toList();
+    final items = [...filtered.skip(filtered.length >= 4 ? 1 : 0), item];
+    _setPref(_prefChecklistRecentSearch, items, _prefTypeStringList);
+    return items;
+  }
+
+  Future<List<String>> getChecklistRecentSearch() async {
+    final items = await _getStringListPref(_prefChecklistRecentSearch);
+    return items;
+  }
+
+  Future<List<String>> addBudgetRecentSearch(String item) async {
+    final searches = await _getStringListPref(_prefBudgetRecentSearch);
+    final filtered = searches.where((e) => e != item).toList();
+    final items = [...filtered.skip(filtered.length >= 4 ? 1 : 0), item];
+    _setPref(_prefBudgetRecentSearch, items, _prefTypeStringList);
+    return items;
+  }
+
+  Future<List<String>> getBudgetRecentSearch() async {
+    final items = await _getStringListPref(_prefBudgetRecentSearch);
     return items;
   }
 

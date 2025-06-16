@@ -9,6 +9,4 @@ class GuestSearchUC
   @override
   ResultFuture<PaginationData<Guest>> call(PaginationParams params) =>
       _repository.guestSearch(params);
-
-  Future<List<String>> getRecentSearch() => _repository.getRecentSearch();
 }

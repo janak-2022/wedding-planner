@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestSearchScreen extends StatefulWidget {
@@ -33,13 +34,14 @@ class _GuestSearchScreenState extends State<GuestSearchScreen> {
         title: Padding(
           padding: const EdgeInsets.only(right: 20),
           child: SearchInputWidget(
+            controller: cubit.controller,
             hintText: context.strings.guestSearchHint,
-            onSearch: (value) => cubit.search(search: value),
+            onSearch: (value) => cubit.search(text: value),
           ),
         ),
       ),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+      body: Padding(
+        padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -52,7 +54,10 @@ class _GuestSearchScreenState extends State<GuestSearchScreen> {
                         padding: const EdgeInsets.only(bottom: 10),
                         child: ResentSearchWidget(
                           items: snapshot,
-                          onSearch: (value) => cubit.search(search: value),
+                          onSearch: (value) {
+                            cubit.controller.text = value;
+                            cubit.search(text: value);
+                          },
                         ),
                       )
                     : SizedBox.shrink();
@@ -73,18 +78,39 @@ class _SearchListWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<GuestSearchCubit>();
 
-    return Container();
-    /*return Expanded(
-      flex: 8,
-      child: ListView.builder(
-        itemCount: cubit.searchHistory.value.length,
-        itemBuilder: (context, index) {
-          return _SearchItemWidget(
-            item: cubit.searchHistory.value[index],
+    return Expanded(
+      child: PagingListener(
+        controller: cubit.pagination,
+        builder: (context, state, fetchNextPage) {
+          return PagedListView<int, Guest>.separated(
+            state: state,
+            fetchNextPage: fetchNextPage,
+            separatorBuilder: (_, _) => SizedBox(height: 10),
+            builderDelegate: PagedChildBuilderDelegate(
+              itemBuilder: (context, item, index) {
+                return InkWell(
+                  splashColor: Colors.transparent,
+                  onTap: () => cubit.onGuestSelect(context, item),
+                  child: _SearchItemWidget(item: item),
+                );
+              },
+              noItemsFoundIndicatorBuilder: (_) {
+                if (cubit.params.value.search?.trim().isNotEmpty ?? false) {
+                  if (!cubit.resentSearch.value.isNotEmpty) {
+                    return NoDataFoundWidget(
+                      image: AppImages.imgNoGuestResultData,
+                      title: context.strings.noResults,
+                      description: context.strings.noResultsDescription,
+                    );
+                  }
+                }
+                return SizedBox.shrink();
+              },
+            ),
           );
         },
       ),
-    );*/
+    );
   }
 }
 
@@ -97,23 +123,32 @@ class _SearchItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return ContainerWidget(
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            item.fullName,
-            style: context.textStyles.textStyle14.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                item.fullName,
+                style: context.textStyles.textStyle14.copyWith(
+                  fontWeight: FontWeight.w500,
+                  height: 1,
+                ),
+              ),
+              ...item.relationship != null
+                  ? [
+                      SizedBox(height: 8),
+                      Text(
+                        item.relationship?.name ?? '',
+                        style: context.textStyles.textStyle12.copyWith(
+                          height: 1,
+                        ),
+                      ),
+                    ]
+                  : [],
+            ],
           ),
-          Text(
-            item.status?.when(
-                  toInvite: () => context.strings.toInvite,
-                  invited: () => context.strings.invited,
-                  declined: () => context.strings.declined,
-                  attending: () => context.strings.attending,
-                ) ??
-                '',
-            style: context.textStyles.textStyle14.copyWith(),
-          ),
+          ColoredLabelWidget(text: item.status?.localizedValue(context) ?? ''),
         ],
       ),
     );

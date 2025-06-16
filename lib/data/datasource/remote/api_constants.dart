@@ -4,6 +4,8 @@ const pkId = 'id';
 const pkWId = 'w-id';
 const pkAttachment = 'attachment';
 const pkExport = 'import_export';
+const qkPage = "page";
+const qkLimit = "limit";
 
 const pkFCMToken = 'fcm-token';
 

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:collection/collection.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -21,8 +23,6 @@ abstract interface class GuestDataSource {
   Future<BaseResponse> deleteGuests(MoveDeleteParams params);
 
   Future<PaginationData<Guest>> guestSearch(PaginationParams params);
-
-  Future<List<String>> getRecentSearch();
 }
 
 class GuestDataSourceImpl implements GuestDataSource {
@@ -213,19 +213,10 @@ class GuestDataSourceImpl implements GuestDataSource {
   }
 
   @override
-  Future<List<String>> getRecentSearch() async {
-    try {
-      return await _preference.getRecentSearch();
-    } catch (e) {
-      return [];
-    }
-  }
-
-  @override
   Future<PaginationData<Guest>> guestSearch(PaginationParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.guestSearch(params);
+        return _retrofitService.guestSearch(params.page, params.limit, params);
       });
 
       if (response.data != null) {

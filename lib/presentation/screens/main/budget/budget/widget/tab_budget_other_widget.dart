@@ -8,7 +8,7 @@ class TabBudgetOtherWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       child: NoDataFoundWidget(
-        image: AppIcons.icNoBudgetData,
+        image: AppImages.imgNoBudgetData,
         title: context.strings.noBudgetTitle,
         description: context.strings.noBudgetDescription,
       ),

@@ -47,11 +47,6 @@ class AppIcons {
   static const icSearchBar = 'assets/icons/ic_search_bar.svg';
   static const icExportMenu = 'assets/icons/ic_export_menu.svg';
   static const icCapacity = 'assets/icons/ic_capacity.svg';
-  static const icNoGuestData = 'assets/icons/ic_no_guest_found.svg';
-  static const icNoEventData = 'assets/icons/ic_no_event_found.svg';
-  static const icNoBudgetData = 'assets/icons/ic_no_budget_found.svg';
-  static const icNoSupplierData = 'assets/icons/ic_no_supplier_found.svg';
-  static const icNoResultData = 'assets/icons/ic_no_result_found.svg';
   static const icCamera = 'assets/icons/ic_camera.svg';
   static const icCalenderFill = 'assets/icons/ic_calendar_fill.svg';
   static const icFlag = 'assets/icons/ic_flag.svg';
@@ -85,6 +80,13 @@ class AppImages {
   static const String imgIntro3 = 'assets/images/img_intro_3.png';
   static const String imgIntro4 = 'assets/images/img_intro_4.jpg';
   static const String imgIntro5 = 'assets/images/img_intro_5.jpg';
+
+  static const imgNoGuestData = 'assets/images/img_no_guest_found.svg';
+  static const imgNoEventData = 'assets/images/img_no_event_found.svg';
+  static const imgNoBudgetData = 'assets/images/img_no_budget_found.svg';
+  static const imgNoSupplierData = 'assets/images/img_no_supplier_found.svg';
+  static const imgNoGuestResultData =
+      'assets/images/img_no_guest_result_found.svg';
 }
 
 class AppVideos {}

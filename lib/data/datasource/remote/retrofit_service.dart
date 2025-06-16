@@ -179,6 +179,13 @@ abstract class RetrofitService {
     @Body() MoveDeleteParams params,
   );
 
+  @POST(epGuestSearch)
+  Future<HttpResponse<GenericResponse<PaginationData<Guest>>>> guestSearch(
+    @Query(qkPage) int page,
+    @Query(qkLimit) int limit,
+    @Body() PaginationParams params,
+  );
+
   @POST(epCategories)
   Future<HttpResponse<GenericResponse<PaginationData<Category>>>> getCategory(
     @Body() PaginationParams params,

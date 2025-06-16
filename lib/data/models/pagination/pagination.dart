@@ -1,7 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'pagination.freezed.dart';
-
 part 'pagination.g.dart';
 
 @freezed
@@ -30,6 +29,8 @@ abstract class PaginationParams with _$PaginationParams {
     @JsonKey(includeIfNull: false) String? relationship,
     @JsonKey(includeIfNull: false) String? accommodation,
     @JsonKey(includeIfNull: false) List<String>? tag,
+    @JsonKey(includeToJson: false) @Default(0) int page,
+    @JsonKey(includeToJson: false) @Default(20) int limit,
   }) = _PaginationParams;
 
   factory PaginationParams.fromJson(Map<String, Object?> json) =>

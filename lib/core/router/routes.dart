@@ -91,6 +91,7 @@ class Routes {
           },
           failed: (message) {
             if (state.matchedLocation == const SplashRoute().location) {
+              pCubit.emitInitial();
               return const LoginRoute().location;
             }
             return null;

@@ -16,6 +16,9 @@ class GuestEventWidget extends StatelessWidget {
         return ValueListenableBuilder(
           valueListenable: event,
           builder: (context, snapshot, _) {
+
+            logger.fine(snapshot);
+
             return CustomFormDropdownButton2<DropDown>(
               hint: context.strings.additionalEvent,
               value: snapshot,
