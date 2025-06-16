@@ -265,9 +265,9 @@ class _BudgetPaymentList extends StatelessWidget {
   }
 
   Future<void> _showPaymentBottomSheetDialog(BuildContext context) async {
-    await showBottomSheetDialog<dynamic>(
+    final result = await showBottomSheetDialog<PaymentParam>(
       context,
-      child: CreatePaymentWidget(isEdit: false),
+      child: CreatePaymentWidget(),
     );
   }
 }
@@ -341,7 +341,7 @@ class _BudgetPaymentItems extends StatelessWidget {
   Future<void> _showPaymentBottomSheetDialog(BuildContext context) async {
     await showBottomSheetDialog<dynamic>(
       context,
-      child: CreatePaymentWidget(isEdit: true),
+      child: CreatePaymentWidget(),
     );
   }
 }

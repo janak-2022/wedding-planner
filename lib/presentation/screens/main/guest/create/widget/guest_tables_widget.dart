@@ -19,7 +19,7 @@ class GuestTablesWidget extends StatelessWidget {
           builder: (context, snapshot, _) {
             return CustomFormDropdownButton2<DropDown>(
               hint: context.strings.table,
-              value: snapshot,
+              value: items.contains(snapshot) ? snapshot : null,
               hintIcon: SvgPicture.asset(AppIcons.icTable),
               dropdownItems: items,
               onChanged: (value) => table.value = value,

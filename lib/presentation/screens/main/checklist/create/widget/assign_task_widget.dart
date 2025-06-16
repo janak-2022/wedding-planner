@@ -19,7 +19,7 @@ class AssignTaskWidget extends StatelessWidget {
           builder: (context, snapshot, _) {
             return CustomFormDropdownButton2<DropDown>(
               hint: context.strings.assignTask,
-              value: snapshot,
+              value: items.contains(snapshot) ? snapshot : null,
               hintIcon: SvgPicture.asset(AppIcons.icAssignTask),
               dropdownItems: items,
               onChanged: (value) => task.value = value,

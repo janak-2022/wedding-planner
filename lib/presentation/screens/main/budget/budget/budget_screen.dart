@@ -11,19 +11,63 @@ class BudgetScreen extends StatefulWidget {
 
 class _BudgetScreenState extends State<BudgetScreen>
     with SingleTickerProviderStateMixin {
-  TabController? _tabController;
+  TabController? tabController;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 4, vsync: this);
-    context.read<BudgetCubit>().getBudgets();
+    tabController = TabController(length: 4, vsync: this);
+  }
+
+  Future<void> _onMenuChanged(BuildContext context, MenuType type) async {
+    final cubit = context.read<BudgetCubit>();
+    switch (type) {
+      /*case MenuType.sortFilter:
+        cubit.openSortFilterDialog(context);
+        break;*/
+      case MenuType.analytics:
+        BudgetAnalyticsRoutes().push<void>(context);
+        break;
+      /*  case MenuType.select:
+        cubit.selection.value = true;
+        MoveDeleteAlertManager.instance.showMoveDeleteDialog(
+          context,
+          onActionSelected: (action) {
+            if (action == context.strings.moveToButton) {
+              if (cubit
+                  .getTaskIds()
+                  .isNotEmpty) {
+                cubit.onMoveTasks(context);
+              } else {
+                context.strings.erMoveGuestSelect.showToast();
+              }
+            } else if (action == context.strings.delete) {
+              if (cubit
+                  .getTaskIds()
+                  .isNotEmpty) {
+                cubit.onDeleteTasks(context);
+              } else {
+                context.strings.erMoveGuestSelect.showToast();
+              }
+            }
+          },
+        );
+        break;
+      case MenuType.search:
+        SearchChecklistRoute().push<bool>(context);
+        break;
+      case MenuType.export:
+        final result = await showExportFileAlert(context);
+        if (result != null) {
+          cubit.onExportTasks(context, result);
+        }*/
+      default:
+        break;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<BudgetCubit>();
-
     final tabs = [
       context.strings.status,
       context.strings.date,
@@ -32,7 +76,10 @@ class _BudgetScreenState extends State<BudgetScreen>
     ];
 
     return ScaffoldWidget(
-      appBar: AppBarWidget(title: context.strings.budget),
+      appBar: AppBarWidget(
+        title: context.strings.budget,
+        onFilter: (type) => _onMenuChanged(context, type),
+      ),
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.add),
         heroTag: context.strings.budget,
@@ -45,32 +92,18 @@ class _BudgetScreenState extends State<BudgetScreen>
           Container(
             height: kToolbarHeight - 15,
             decoration: BoxDecoration(color: AppColors.cTabBackground),
-            child: BlocBuilder<BudgetCubit, BudgetState>(
-                builder: (context, state) {
-                  return TabBar(
-                    controller: _tabController,
-                    isScrollable: true,
-                    physics: ClampingScrollPhysics(),
-                    tabs: List.generate(tabs.length, (index) {
-                      return Center(child: Tab(text: tabs[index]));
-                    }),
-                    onTap: (index) {
-                      if (state.isLoading || state.isRefreshing) {
-                        _tabController?.index =
-                            _tabController?.previousIndex ?? 0;
-                      } else {
-                        cubit.currentPage.value = index;
-                        cubit.getBudgets();
-                      }
-                    },
-                  );
-                }
+            child: TabBar(
+              controller: tabController,
+              isScrollable: true,
+              physics: ClampingScrollPhysics(),
+              labelPadding: EdgeInsets.symmetric(horizontal: 32),
+              tabs: tabs.map((label) => Tab(text: label)).toList(),
             ),
           ),
 
           Expanded(
             child: TabBarView(
-              controller: _tabController,
+              controller: tabController,
               children: [
                 TabBudgetStatusWidget(),
                 TabBudgetDateWidget(),

@@ -102,3 +102,4 @@ const epExport = '$_prefixWedding/${pkWId}/{${pkExport}}/export';
 const epBudgets = '$_prefixWeddingBudget';
 const epCreateExpense = '$_prefixWeddingBudget/create';
 const epBudgetDetails = '$_prefixWeddingBudget/{${pkId}}';
+const epBudgetAnalytics = '$_prefixWeddingBudget/analytics';

@@ -144,6 +144,8 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     return this.companions.value.map((e) {
       final tags = (e.tag?.isNotEmpty ?? false) ? e.tag : null;
 
+      logger.fine(e.id);
+
       return CompanionParams(
         id: e.id,
         firstName: e.firstName,
@@ -222,6 +224,9 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
       if (guest.value?.id.isNotEmpty ?? false) {
         emit(CreateGuestState.submit());
         final params = _getGuestParams().copyWith(id: guest.value?.id);
+
+        logger.fine(params.toJson());
+
         (await _updateGuestUC(params)).fold(
           (error) {
             error.message.showSnackBar();

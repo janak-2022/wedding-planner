@@ -287,4 +287,9 @@ abstract class RetrofitService {
   Future<HttpResponse<GenericResponse<PaginationData<BudgetGroup>>>> getBudgets(
     @Body() PaginationParams params,
   );
+
+  @GET(epBudgetAnalytics)
+  Future<HttpResponse<GenericResponse<BudgetAnalytics>>> getBudgetAnalytics(
+    /*@Body() AnalyticsParams params,*/
+  );
 }

@@ -11,6 +11,7 @@ abstract class ChecklistAnalytics with _$ChecklistAnalytics {
   const factory ChecklistAnalytics({
     @Default(0) int totalDoneChecklist,
     @Default(0) int totalChecklist,
+    @Default(0) int totalRemaining,
     @Default([]) List<ChecklistAnalyticsCount> distinctAssign,
     @Default([]) List<ChecklistAnalyticsCount> distinctCategory,
     @Default([]) List<ChecklistAnalyticsCount> distinctPriority,

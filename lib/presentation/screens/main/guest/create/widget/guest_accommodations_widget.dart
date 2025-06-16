@@ -23,7 +23,7 @@ class GuestAccommodationsWidget extends StatelessWidget {
             return CustomFormDropdownButton2<DropDown>(
               hint: context.strings.accommodation,
               hintIcon: SvgPicture.asset(AppIcons.icUsers),
-              value: snapshot,
+              value: items.contains(snapshot) ? snapshot : null,
               dropdownItems: items,
               onChanged: (value) => notifier.value = value,
               itemBuilder: (item, index) {

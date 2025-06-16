@@ -137,6 +137,7 @@ class _GuestListScreenState extends State<GuestsScreen>
                             controller: _tabController,
                             isScrollable: true,
                             physics: ClampingScrollPhysics(),
+                            labelPadding: EdgeInsets.symmetric(horizontal: 32),
                             tabs: List.generate(tabs.length, (index) {
                               return Showcase.withWidget(
                                 key: index == 0 ? statusKey : GlobalKey(),

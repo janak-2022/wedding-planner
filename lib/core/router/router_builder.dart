@@ -33,6 +33,7 @@ class RoutesNames {
   static const String createGuest = "create-guest";
   static const String guestAnalytics = "guest-analytics";
   static const String checklistAnalytics = "checklist-analytics";
+  static const String budgetAnalytics = "budget-analytics";
   static const String imageView = 'image-view';
   static const String budget = 'budget';
   static const String createExpense = 'create-expense';
@@ -233,6 +234,22 @@ class ChecklistAnalyticsRoutes extends GoRouteData {
     return BlocProvider(
       create: (context) => sl<AnalyticsCubit>(),
       child: sl<ChecklistAnalyticsScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<BudgetAnalyticsRoutes>(
+  name: RoutesNames.budgetAnalytics,
+  path: '${RoutesNames.root}${RoutesNames.budgetAnalytics}',
+)
+class BudgetAnalyticsRoutes extends GoRouteData {
+  BudgetAnalyticsRoutes();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<AnalyticsCubit>(),
+      child: sl<BudgetAnalyticsScreen>(),
     );
   }
 }

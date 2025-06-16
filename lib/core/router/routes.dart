@@ -33,12 +33,13 @@ class Routes {
         '${RoutesNames.root}${RoutesNames.home}',
         '${RoutesNames.root}${RoutesNames.checklist}',
         '${RoutesNames.root}${RoutesNames.guests}',
-        '${RoutesNames.root}${RoutesNames.createGuest}',
-        '${RoutesNames.root}${RoutesNames.guestAnalytics}',
         '${RoutesNames.root}${RoutesNames.budget}',
         '${RoutesNames.root}${RoutesNames.supplier}',
         '${RoutesNames.root}${RoutesNames.profile}',
         '${RoutesNames.root}${RoutesNames.imageView}',
+        '${RoutesNames.root}${RoutesNames.guestAnalytics}',
+        '${RoutesNames.root}${RoutesNames.checklistAnalytics}',
+        '${RoutesNames.root}${RoutesNames.budgetAnalytics}',
       ];
 
       return aCubit.state.maybeWhen(
