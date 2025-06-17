@@ -343,8 +343,8 @@ class _BudgetCategoryWidget extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      (item.payments.first.dueDate?.isBeforeToday ?? false) &&
-                              item.payments.first.status != PaymentStatus.paid
+                      (item.date?.isBeforeToday ?? false) &&
+                              item.status != PaymentStatus.paid
                           ? ColoredLabelWidget(text: context.strings.overdue)
                           : SizedBox.shrink(),
                       SizedBox(width: 8),

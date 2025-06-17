@@ -42,39 +42,38 @@ class _CreateExpenseScreenState extends State<CreateExpenseScreen> {
         builder: (_, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
-            orElse: () =>
-                SafeArea(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                    child: Form(
-                      key: cubit.formKey,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _BudgetExpanseTitleWidget(),
-                          SizedBox(height: 10),
-                          _BudgetCategoryWidget(),
-                          SizedBox(height: 10),
-                          _BudgetAmountWidget(),
-                          SizedBox(height: 10),
-                          _BudgetPaymentTabsWidget(),
-                          SizedBox(height: 10),
-                          _BudgetNotesWidget(),
-                          SizedBox(height: 10),
-                          _BudgetAddAttachmentWidget(),
-                          SizedBox(height: 10),
-                          _BudgetPaymentWidget(),
-                          SizedBox(height: 10),
-                          _BudgetPendingPaymentWidget(),
-                          SizedBox(height: 10),
-                          _BudgetSupplierWidget(),
-                          SizedBox(height: 32),
-                          _BudgetBottomBarWidget(),
-                        ],
-                      ),
-                    ),
+            orElse: () => SafeArea(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                child: Form(
+                  key: cubit.formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _BudgetExpanseTitleWidget(),
+                      SizedBox(height: 10),
+                      _BudgetCategoryWidget(),
+                      SizedBox(height: 10),
+                      _BudgetAmountWidget(),
+                      SizedBox(height: 10),
+                      _BudgetPaymentTabsWidget(),
+                      SizedBox(height: 10),
+                      _BudgetNotesWidget(),
+                      SizedBox(height: 10),
+                      _BudgetAddAttachmentWidget(),
+                      SizedBox(height: 10),
+                      _BudgetPaymentWidget(),
+                      SizedBox(height: 10),
+                      _BudgetPendingPaymentWidget(),
+                      SizedBox(height: 10),
+                      _BudgetSupplierWidget(),
+                      SizedBox(height: 32),
+                      _BudgetBottomBarWidget(),
+                    ],
                   ),
                 ),
+              ),
+            ),
           );
         },
       ),
@@ -253,18 +252,18 @@ class _BudgetPaymentWidget extends StatelessWidget {
                 children: [
                   ...snapshot.isNotEmpty
                       ? [
-                    ListView.separated(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: snapshot.length,
-                      separatorBuilder: (_, _) =>
-                          Divider(height: 20, thickness: 1,),
-                      itemBuilder: (context, index) {
-                        return _BudgetPaymentItems(snapshot[index]);
-                      },
-                    ),
-                    SizedBox(height: 10),
-                  ]
+                          ListView.separated(
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            itemCount: snapshot.length,
+                            separatorBuilder: (_, _) =>
+                                Divider(height: 20, thickness: 1),
+                            itemBuilder: (context, index) {
+                              return _BudgetPaymentItems(snapshot[index]);
+                            },
+                          ),
+                          SizedBox(height: 10),
+                        ]
                       : [],
                   TextButton.icon(
                     onPressed: () => cubit.showCreatePaymentAlert(context),
@@ -272,9 +271,7 @@ class _BudgetPaymentWidget extends StatelessWidget {
                     icon: Icon(Icons.add_circle_outline),
                     style: TextButton.styleFrom(
                       iconSize: 20,
-                      foregroundColor: Theme
-                          .of(context)
-                          .primaryColorDark,
+                      foregroundColor: Theme.of(context).primaryColorDark,
                       textStyle: context.textStyles.textStyle16.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -328,6 +325,19 @@ class _BudgetPaymentItems extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
+              item.status?.when(
+                    paid: () => ColoredLabelWidget(
+                      text: context.strings.paid,
+                      background: Theme.of(context).primaryColor,
+                      foreground: Colors.white,
+                    ),
+                    pending: () => ColoredLabelWidget(
+                      text: context.strings.pending,
+                      background: Theme.of(context).primaryColor.withAlpha(150),
+                      foreground: Colors.white,
+                    ),
+                  ) ??
+                  SizedBox.shrink(),
               ColoredLabelWidget(
                 text: "Paid",
                 background: AppColors.pinkPrimarySwatch.shade500,
