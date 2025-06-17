@@ -87,8 +87,6 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
 
         final params = _getCreateExpenseParams().copyWith(id: budget.value?.id);
 
-        logger.fine(params);
-
         (await _updateBudgetUC(params)).fold(
           (error) => {
             emit(CreateExpenseState.failed()),
