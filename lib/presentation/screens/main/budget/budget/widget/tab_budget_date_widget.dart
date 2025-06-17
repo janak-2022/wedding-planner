@@ -173,7 +173,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
   @override
   Widget build(BuildContext context) {
     final completed = widget.item.budgets
-        .where((e) => e.payments.status == BudgetStatus.paid)
+        .where((e) => e.status == BudgetStatus.paid)
         .length;
 
     final total = widget.item.budgets.length;
@@ -338,7 +338,7 @@ class _BudgetDateWidget extends StatelessWidget {
                       ProfileBuilderWidget(
                         builder: (context, data) {
                           return Text(
-                            '${item.pa}/${item.totalPayment}${data.getCurrency().symbol}',
+                            '${item.totalPaid}/${item.totalPayment}${data.getCurrency().symbol}',
                             style: context.textStyles.textStyle12.copyWith(
                               fontWeight: FontWeight.w500,
                             ),
