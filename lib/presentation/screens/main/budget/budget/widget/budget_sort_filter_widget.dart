@@ -172,9 +172,9 @@ class _StatusFilterWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final segments = [
-      SegmentData(title: context.strings.planning),
-      SegmentData(title: context.strings.booked),
       SegmentData(title: context.strings.paid),
+      SegmentData(title: context.strings.booked),
+      SegmentData(title: context.strings.planning),
     ];
 
     return Column(
