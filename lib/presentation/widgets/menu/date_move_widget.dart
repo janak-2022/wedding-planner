@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class ChecklistDateMoveWidget extends StatefulWidget {
-  const ChecklistDateMoveWidget({super.key});
+class DateMoveWidget extends StatefulWidget {
+  const DateMoveWidget({super.key});
 
   @override
-  State<ChecklistDateMoveWidget> createState() =>
-      _ChecklistDateMoveWidgetState();
+  State<DateMoveWidget> createState() =>
+      _DateMoveWidgetState();
 }
 
-class _ChecklistDateMoveWidgetState extends State<ChecklistDateMoveWidget> {
+class _DateMoveWidgetState extends State<DateMoveWidget> {
   final formKey = GlobalKey<FormState>();
 
   final date = ValueNotifier<DateTime?>(null);

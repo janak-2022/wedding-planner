@@ -62,7 +62,7 @@ class TabBudgetDateWidget extends StatelessWidget {
                     _BudgetContentWidget(
                       items: snapshot,
                       onTap: (value) {
-                        //cubit.onCreateChecklistTap(context, id: value.id);
+                        cubit.onCreateExpenseRouteTap(context, id: value.id);
                       },
                       onSelect: (value, index) {
                         final items = [...snapshot]..[index] = value;
@@ -173,7 +173,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
   @override
   Widget build(BuildContext context) {
     final completed = widget.item.budgets
-        .where((e) => e.payments.first.status == BudgetStatus.paid)
+        .where((e) => e.status == BudgetStatus.paid)
         .length;
 
     final total = widget.item.budgets.length;
@@ -301,33 +301,33 @@ class _BudgetDateWidget extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      (item.payments.first.dueDate?.isBeforeToday ?? false) &&
-                              item.payments.first.status != PaymentStatus.paid
+                      (item.date?.isBeforeToday ?? false) &&
+                              item.status != PaymentStatus.paid
                           ? ColoredLabelWidget(text: context.strings.overdue)
                           : SizedBox.shrink(),
                       SizedBox(width: 8),
-                      item.payments.first.status?.when(
-                            paid: () => ColoredLabelWidget(
-                              text: context.strings.paid,
-                              background: Theme.of(context).primaryColor,
-                              foreground: Colors.white,
-                            ),
-                            pending: () => ColoredLabelWidget(
-                              text: context.strings.pending,
-                              background: Theme.of(
-                                context,
-                              ).primaryColor.withAlpha(150),
-                              foreground: Colors.white,
-                            ),
-                          ) ??
-                          SizedBox.shrink(),
+                      // item.status?.when(
+                      //       paid: () => ColoredLabelWidget(
+                      //         text: context.strings.paid,
+                      //         background: Theme.of(context).primaryColor,
+                      //         foreground: Colors.white,
+                      //       ),
+                      //       pending: () => ColoredLabelWidget(
+                      //         text: context.strings.pending,
+                      //         background: Theme.of(
+                      //           context,
+                      //         ).primaryColor.withAlpha(150),
+                      //         foreground: Colors.white,
+                      //       ),
+                      //     ) ??
+                      //     SizedBox.shrink(),
                     ],
                   ),
                   SizedBox(height: 8),
                   Row(
                     children: [
                       Text(
-                        item.payments.first.dueDate?.todMMMYy() ?? '',
+                        item.date?.todMMMYy() ?? '',
                         style: context.textStyles.textStyle14.copyWith(
                           color: AppColors.cTextLight,
                           height: 1,
@@ -338,7 +338,7 @@ class _BudgetDateWidget extends StatelessWidget {
                       ProfileBuilderWidget(
                         builder: (context, data) {
                           return Text(
-                            '${item.payments.first.amount}/${item.totalPayment}${data.getCurrency().symbol}',
+                            '${item.totalPaid}/${item.totalPayment}${data.getCurrency().symbol}',
                             style: context.textStyles.textStyle12.copyWith(
                               fontWeight: FontWeight.w500,
                             ),

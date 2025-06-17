@@ -5,8 +5,7 @@ class English implements Translation {
   String get appName => 'Perfect Wedding Planner';
 
   @override
-  String get splashSubtitle =>
-      'We are happy to plan your most exiting day with you';
+  String get splashSubtitle => 'We are happy to plan your most exiting day with you';
 
   @override
   String get yes => 'Yes';
@@ -83,8 +82,7 @@ class English implements Translation {
   String get phoneNumberTitle => 'Verify your phone number';
 
   @override
-  String get phoneNumberSubtitle =>
-      'We\'ll send you a code. It helps keep your account secure';
+  String get phoneNumberSubtitle => 'We\'ll send you a code. It helps keep your account secure';
 
   @override
   String get verifyPhoneTitle => 'We just sent an sms';
@@ -211,15 +209,13 @@ class English implements Translation {
   String get weddingDateTitle1 => 'Do you have a wedding date?';
 
   @override
-  String get weddingDateSubtitle1 =>
-      'Please select your wedding date or simply skip the question';
+  String get weddingDateSubtitle1 => 'Please select your wedding date or simply skip the question';
 
   @override
   String get weddingDateTitle => 'When do you plan on getting married?';
 
   @override
-  String get weddingDateSubtitle =>
-      'Let us know your wedding date or simply skip the question';
+  String get weddingDateSubtitle => 'Let us know your wedding date or simply skip the question';
 
   @override
   String get weddingDate => 'Wedding date';
@@ -263,8 +259,7 @@ class English implements Translation {
       'Tell us your date of marriage or if not sure, click on skip button';
 
   @override
-  String get weddingSeasonTitle =>
-      'Tell us the season you plan your wedding in?';
+  String get weddingSeasonTitle => 'Tell us the season you plan your wedding in?';
 
   @override
   String get weddingSeasonSubtitle => 'Pick your desired wedding season';
@@ -273,15 +268,13 @@ class English implements Translation {
   String get weddingDayTitle => 'Tell us about your wedding day?';
 
   @override
-  String get weddingDaySubtitle =>
-      'Pick the day you plan to getting married on';
+  String get weddingDaySubtitle => 'Pick the day you plan to getting married on';
 
   @override
   String get weddingBudgetTitle => 'Do you have a wedding budget in mind?';
 
   @override
-  String get weddingBudgetSubtitle =>
-      'Enter your budget with flexibility to edit anytime';
+  String get weddingBudgetSubtitle => 'Enter your budget with flexibility to edit anytime';
 
   @override
   String get enterAmount => 'Enter Amount';
@@ -308,15 +301,13 @@ class English implements Translation {
   String get erVerificationCodeEmpty => 'Verification code cannot be empty.';
 
   @override
-  String get erVerificationCodeInvalid =>
-      'Please enter valid 6-digit verification code.';
+  String get erVerificationCodeInvalid => 'Please enter valid 6-digit verification code.';
 
   @override
   String get resetPasswordTitle => 'Create new password';
 
   @override
-  String get resetPasswordSubtitle =>
-      'Your new password must be different from previous';
+  String get resetPasswordSubtitle => 'Your new password must be different from previous';
 
   @override
   String get resetPasswordInfo =>
@@ -467,8 +458,7 @@ class English implements Translation {
   String get erMarriageYearLengthInvalid => 'Please enter a valid 4-digit year';
 
   @override
-  String get erMarriageYearInvalid =>
-      'Year cannot be more than 10 years from now';
+  String get erMarriageYearInvalid => 'Year cannot be more than 10 years from now';
 
   @override
   String get erMarriageYearPast => 'Year cannot be in the past';
@@ -642,8 +632,7 @@ class English implements Translation {
       'Sorry, there are no results for this search.\nPlease try another';
 
   @override
-  String get noBudgetDescription =>
-      'If you have a budget in mind, click on "+" \nsign to add.';
+  String get noBudgetDescription => 'If you have a budget in mind, click on "+" \nsign to add.';
 
   @override
   String get noBudgetTitle => 'No Budget Added';
@@ -938,12 +927,10 @@ class English implements Translation {
   String get erSelectMenuItemEmpty => 'Please select menu to move.';
 
   @override
-  String get erSelectRelationshipItemEmpty =>
-      'Please select relationship to move.';
+  String get erSelectRelationshipItemEmpty => 'Please select relationship to move.';
 
   @override
-  String get erSelectAccommodationItemEmpty =>
-      'Please select accommodation move.';
+  String get erSelectAccommodationItemEmpty => 'Please select accommodation move.';
 
   @override
   String get erSelectCategoryInvalid => 'Please select category.';
@@ -966,6 +953,10 @@ class English implements Translation {
   @override
   String get deleteTaskMessage =>
       'Are you sure you want to delete this Task? This action cannot be undone.';
+
+  @override
+  String get deleteBudgetMessage =>
+      'Are you sure you want to delete this Budget? This action cannot be undone.';
 
   @override
   String get tasksDone => 'Tasks Done';
