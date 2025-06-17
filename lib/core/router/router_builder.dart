@@ -6,6 +6,7 @@ import 'package:perfect_wedding_planner/index.dart';
 part 'router_builder.g.dart';
 
 const String pId = 'id';
+const String pTitle = 'title';
 const String pCode = 'code';
 const String pMobile = 'mobile';
 const String pImage = 'image';
@@ -387,9 +388,10 @@ class SearchBudgetRoute extends GoRouteData {
   path: '${RoutesNames.root}${RoutesNames.createExpense}',
 )
 class CreateExpenseRoute extends GoRouteData {
-  const CreateExpenseRoute({this.id});
+  const CreateExpenseRoute({this.id, this.title});
 
   final String? id;
+  final String? title;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {

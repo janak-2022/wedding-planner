@@ -27,7 +27,7 @@ class _CreateExpenseScreenState extends State<CreateExpenseScreen> {
       builder: (context, snapshot, _) {
         return ScaffoldWidget(
           appBar: AppBarWidget(
-            title: snapshot != null ? context.strings.editExpense : context.strings.addExpense,
+            title: snapshot != null ? snapshot.title : context.strings.addExpense,
             onBack: () => context.pop(snapshot),
           ),
           body: BlocBuilder<CreateExpenseCubit, CreateExpenseState>(
@@ -357,7 +357,7 @@ class _BudgetPendingPaymentWidget extends StatelessWidget {
     final cubit = context.read<CreateExpenseCubit>();
     final pending = cubit.budget.value?.totalPending ?? 0;
 
-    return Padding(
+    return cubit.budget.value != null ? Padding(
       padding: const EdgeInsets.only(top: 10),
       child: ContainerWidget(
         padding: const EdgeInsets.all(12),
@@ -377,7 +377,7 @@ class _BudgetPendingPaymentWidget extends StatelessWidget {
           ],
         ),
       ),
-    );
+    ) : SizedBox.shrink();
   }
 }
 

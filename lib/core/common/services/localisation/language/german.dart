@@ -1053,10 +1053,10 @@ class German implements Translation {
   String get erDueDateEmpty => 'Please enter Due Date.';
 
   @override
-  String get erPaymentDueDateEmpty => 'Please enter Payment Due Date.';
+  String get erPaymentDateEmpty => 'Please enter Payment Date.';
 
   @override
-  String get paymentDueDate => 'Payment Due Date';
+  String get paymentDate => 'Payment Date';
 
   @override
   String get pending => 'Pending';

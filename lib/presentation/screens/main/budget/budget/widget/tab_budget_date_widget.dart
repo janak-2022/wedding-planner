@@ -62,7 +62,7 @@ class TabBudgetDateWidget extends StatelessWidget {
                     _BudgetContentWidget(
                       items: snapshot,
                       onTap: (value) {
-                        cubit.onCreateExpenseRouteTap(context, id: value.id);
+                        cubit.onCreateExpenseRouteTap(context, id: value.id, title: value.title);
                       },
                       onSelect: (value, index) {
                         final items = [...snapshot]..[index] = value;

@@ -671,9 +671,9 @@ abstract interface class Translation {
 
   String get erDueDateEmpty;
 
-  String get paymentDueDate;
+  String get paymentDate;
 
-  String get erPaymentDueDateEmpty;
+  String get erPaymentDateEmpty;
 
   String get pending;
 

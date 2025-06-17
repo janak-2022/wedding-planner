@@ -33,12 +33,11 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   final attachments = ValueNotifier<List<String>>([]);
   final payments = ValueNotifier<List<PaymentParam>>([]);
 
-  //final paymentParam = ValueNotifier<List<PaymentParam>>([]);
-
   void init(BuildContext context) {
     final id = context.getQueryParam(pId);
+    final title = context.getQueryParam(pTitle);
     if (id.isNotEmpty) {
-      budget.value = Budget(id: id);
+      budget.value = Budget(id: id, title: title);
       _getBudgetDetails(id);
     }
   }
@@ -142,7 +141,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   }) async {
     final result = await showFixedHeightBottomSheetDialog<PaymentParam>(
       context,
-      fixedHeight: 500,
+      fixedHeight: 550,
       child: CreatePaymentWidget(payment: item),
     );
 

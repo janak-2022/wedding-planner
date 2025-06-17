@@ -39,6 +39,7 @@ abstract class PaymentParam with _$PaymentParam {
     @Default(0) double amount,
     PaymentStatus? status,
     @JsonKey(toJson: _dateToString) DateTime? dueDate,
+    @JsonKey(toJson: _dateToString) DateTime? paidDate,
     @JsonKey(includeFromJson: false, includeToJson: false)
     @Default(false)
     bool deleted,

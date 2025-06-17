@@ -60,5 +60,6 @@ abstract class Payment with _$Payment {
     amount: amount,
     status: status,
     dueDate: dueDate,
+    paidDate: paidDate,
   );
 }
