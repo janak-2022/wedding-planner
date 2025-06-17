@@ -212,6 +212,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
       (await _moveChecklistsUC(params)).fold(
         (error) {
+          error.message.showSnackBar();
           LoadingDialog(context).hide();
         },
         (response) {
@@ -239,6 +240,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
       (await _deleteChecklistsUC(params)).fold(
         (error) {
+          error.message.showSnackBar();
           LoadingDialog(context).hide();
         },
         (response) {
@@ -258,6 +260,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
     (await _exportUC(params)).fold(
       (error) {
+        error.message.showSnackBar();
         LoadingDialog(context).hide();
       },
       (response) async {

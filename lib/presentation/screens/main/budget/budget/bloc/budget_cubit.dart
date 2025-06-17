@@ -87,10 +87,7 @@ class BudgetCubit extends Cubit<BudgetState> {
       sortBy: filter.value.getSortBy(),
       sort: filter.value.getSort(),
       category: filter.value.category?.id,
-      priceRange: Range(
-        min: filter.value.minPrice ?? 0,
-        max: filter.value.maxPrice ?? 10000,
-      ),
+      priceRange: Range(min: filter.value.minPrice ?? 0, max: filter.value.maxPrice ?? 10000),
       startDate: filter.value.startDate?.toIso8601String(),
       endDate: filter.value.endDate?.toIso8601String(),
       dueDate: filter.value.dueDate?.name,
@@ -182,6 +179,7 @@ class BudgetCubit extends Cubit<BudgetState> {
 
       (await _moveBudgetsUC(params)).fold(
         (error) {
+          error.message.showSnackBar();
           LoadingDialog(context).hide();
         },
         (response) {
@@ -207,6 +205,7 @@ class BudgetCubit extends Cubit<BudgetState> {
 
       (await _deleteBudgetsUC(params)).fold(
         (error) {
+          error.message.showSnackBar();
           LoadingDialog(context).hide();
         },
         (response) {
@@ -226,6 +225,7 @@ class BudgetCubit extends Cubit<BudgetState> {
 
     (await _exportUC(params)).fold(
       (error) {
+        error.message.showSnackBar();
         LoadingDialog(context).hide();
       },
       (response) async {

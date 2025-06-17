@@ -329,6 +329,7 @@ class GuestsCubit extends Cubit<GuestsState> {
 
       (await _moveGuestsUC(params)).fold(
         (error) {
+          error.message.showSnackBar();
           LoadingDialog(context).hide();
         },
         (response) {
@@ -354,6 +355,7 @@ class GuestsCubit extends Cubit<GuestsState> {
 
       (await _deleteGuestsUC(params)).fold(
         (error) {
+          error.message.showSnackBar();
           LoadingDialog(context).hide();
         },
         (response) {
@@ -373,6 +375,7 @@ class GuestsCubit extends Cubit<GuestsState> {
 
     (await _exportUC(params)).fold(
       (error) {
+        error.message.showSnackBar();
         LoadingDialog(context).hide();
       },
       (response) async {
