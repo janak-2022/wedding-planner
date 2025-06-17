@@ -73,6 +73,27 @@ const epGuestAnalytics = '$_prefixWeddingGuest/analytics';
 const epGuestMove = '$_prefixWeddingGuest/move';
 const epGuestDelete = '$_prefixWeddingGuest/delete';
 const epGuestSearch = '$_prefixWeddingGuest/search';
+const epGuestCounts = '$_prefixWeddingGuest/count';
+
+//Checklist API
+const epChecklists = '$_prefixWeddingChecklist';
+const epCreateChecklist = '$_prefixWeddingChecklist/create';
+const epChecklistDetails = '$_prefixWeddingChecklist/{${pkId}}';
+const epChecklistAnalytics = '$_prefixWeddingChecklist/analytics';
+const epChecklistMove = '$_prefixWeddingChecklist/move';
+const epChecklistDelete = '$_prefixWeddingChecklist/delete';
+const epChecklistSearch = '$_prefixWeddingChecklist/search';
+const epChecklistCounts = '$_prefixWeddingChecklist/count';
+
+// budget api
+const epBudgets = '$_prefixWeddingBudget';
+const epCreateExpense = '$_prefixWeddingBudget/create';
+const epBudgetDetails = '$_prefixWeddingBudget/{${pkId}}';
+const epBudgetAnalytics = '$_prefixWeddingBudget/analytics';
+const epBudgetMove = '$_prefixWeddingBudget/move';
+const epBudgetDelete = '$_prefixWeddingBudget/delete';
+const epBudgetSearch = '$_prefixWeddingBudget/search';
+const epBudgetCounts = '$_prefixWeddingBudget/count';
 
 // Category API
 const epCategories = '$_prefixWedding/${pkWId}/category';
@@ -86,23 +107,5 @@ const epGuestAttachment = '$_prefixWedding/${pkWId}/attachment';
 const epWeddingCreate = '$_prefixWedding/create';
 const epWeddingUsers = '$_prefixWedding/${pkWId}/users';
 
-//Checklist API
-const epChecklists = '$_prefixWeddingChecklist';
-const epCreateChecklist = '$_prefixWeddingChecklist/create';
-const epChecklistDetails = '$_prefixWeddingChecklist/{${pkId}}';
-const epChecklistAnalytics = '$_prefixWeddingChecklist/analytics';
-const epChecklistMove = '$_prefixWeddingChecklist/move';
-const epChecklistDelete = '$_prefixWeddingChecklist/delete';
-const epChecklistSearch = '$_prefixWeddingChecklist/search';
-
 //import_export API
 const epExport = '$_prefixWedding/${pkWId}/{${pkExport}}/export';
-
-// budget api
-const epBudgets = '$_prefixWeddingBudget';
-const epCreateExpense = '$_prefixWeddingBudget/create';
-const epBudgetDetails = '$_prefixWeddingBudget/{${pkId}}';
-const epBudgetAnalytics = '$_prefixWeddingBudget/analytics';
-const epBudgetMove = '$_prefixWeddingBudget/move';
-const epBudgetDelete = '$_prefixWeddingBudget/delete';
-const epBudgetSearch = '$_prefixWeddingBudget/search';
