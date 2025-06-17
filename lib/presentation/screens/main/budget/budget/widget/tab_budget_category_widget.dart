@@ -133,7 +133,9 @@ class _BudgetContentWidget extends StatelessWidget {
 
               return _BudgetCategoryWidget(
                 item: item,
-                onTap: (value) => onTap.call(value),
+                onTap: (value) {
+                  cubit.onCreateExpenseRouteTap(context, id: value.id);
+                },
                 onSelect: (value) {
                   final items = [...group.budgets]..[i] = value;
                   onSelect.call(group.copyWith(budgets: items), index);
