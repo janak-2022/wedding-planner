@@ -229,8 +229,9 @@ void _diUseCases() {
 
   // Budget Use Cases
   _registerSingleton(() => GetBudgetsUC(sl()));
-  _registerSingleton(() => CreateExpanseUC(sl()));
+  _registerSingleton(() => CreateBudgetUC(sl()));
   _registerSingleton(() => UpdateBudgetUC(sl()));
+  _registerSingleton(() => DeleteBudgetUC(sl()));
   _registerSingleton(() => GetBudgetDetailsUC(sl()));
   _registerSingleton(() => MoveBudgetsUC(sl()));
   _registerSingleton(() => DeleteBudgetsUC(sl()));
@@ -255,17 +256,21 @@ void _diPresentations() {
   _registerFactory(() => OnboardingQuestionsCubit(sl()));
   _registerFactory(() => HomeCubit());
   _registerFactory(() => ChecklistCubit(sl(), sl(), sl(), sl()));
+  _registerFactory(() => CreateChecklistCubit(sl(), sl(), sl(), sl(), sl()));
+  _registerFactory(() => SearchChecklistCubit(sl(), sl()));
   _registerFactory(() => GuestsCubit(sl(), sl(), sl(), sl()));
   _registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()));
+  _registerFactory(() => GuestSearchCubit(sl(), sl()));
   _registerFactory(() => AnalyticsCubit(sl(), sl(), sl()));
   _registerFactory(() => BudgetCubit(sl(), sl(), sl(), sl()));
-  _registerFactory(() => SupplierCubit());
-  _registerFactory(() => CreateExpenseCubit(sl(), sl(), sl(), sl()));
-  _registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()));
-  _registerFactory(() => CreateChecklistCubit(sl(), sl(), sl(), sl(), sl()));
-  _registerFactory(() => GuestSearchCubit(sl(), sl()));
-  _registerFactory(() => SearchChecklistCubit(sl(), sl()));
+  _registerFactory(() => CreateExpenseCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => SearchBudgetCubit(sl(), sl()));
+  _registerFactory(() => SupplierCubit());
+  _registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()));
+
+
+
+
   _registerSingleton(() => CategoriesCubit(sl()));
   _registerSingleton(() => TableCubit(sl(), sl(), sl()));
   _registerSingleton(() => MenuCubit(sl(), sl(), sl()));

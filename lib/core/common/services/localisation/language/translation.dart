@@ -760,4 +760,6 @@ abstract interface class Translation {
   String get price;
 
   String get pendingPayment;
+
+  String get deleteExpense;
 }

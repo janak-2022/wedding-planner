@@ -357,27 +357,29 @@ class _BudgetPendingPaymentWidget extends StatelessWidget {
     final cubit = context.read<CreateExpenseCubit>();
     final pending = cubit.budget.value?.totalPending ?? 0;
 
-    return cubit.budget.value != null ? Padding(
-      padding: const EdgeInsets.only(top: 10),
-      child: ContainerWidget(
-        padding: const EdgeInsets.all(12),
-        background: Theme.of(context).primaryColor.withAlpha(100),
-        child: Row(
-          children: [
-            SvgPicture.asset(
-              AppIcons.icBudgetActive,
-              colorFilter: ColorFilter.mode(Theme.of(context).primaryColor, BlendMode.srcIn),
+    return cubit.budget.value != null
+        ? Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: ContainerWidget(
+              padding: const EdgeInsets.all(12),
+              background: Theme.of(context).primaryColor.withAlpha(100),
+              child: Row(
+                children: [
+                  SvgPicture.asset(
+                    AppIcons.icBudgetActive,
+                    colorFilter: ColorFilter.mode(Theme.of(context).primaryColor, BlendMode.srcIn),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(context.strings.pendingPayment, style: context.textStyles.textStyle12),
+                  Text(
+                    pending.toString(),
+                    style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
             ),
-            const SizedBox(width: 10),
-            Text(context.strings.pendingPayment, style: context.textStyles.textStyle12),
-            Text(
-              pending.toString(),
-              style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w600),
-            ),
-          ],
-        ),
-      ),
-    ) : SizedBox.shrink();
+          )
+        : SizedBox.shrink();
   }
 }
 
@@ -415,18 +417,49 @@ class _BudgetBottomBarWidget extends StatelessWidget {
 
     return BlocBuilder<CreateExpenseCubit, CreateExpenseState>(
       builder: (context, state) {
-        return ButtonWidget(
-          text: context.strings.save,
-          state: state.maybeWhen(
-            submit: () => ButtonState.loading,
-            orElse: () => ButtonState.enable,
-          ),
-          onPressed: () => cubit.onCreateBudget(context),
-          // final result = await showConfirmationAlert(
-          //   context,
-          //   message: context.strings.confirmationPaymentMessage,
-          // );
-          autoResize: false,
+        return Column(
+          children: [
+            ButtonWidget(
+              text: context.strings.save,
+              state: state.maybeWhen(
+                submit: () => ButtonState.loading,
+                orElse: () => ButtonState.enable,
+              ),
+              onPressed: () => cubit.onCreateBudget(context),
+              autoResize: false,
+            ),
+            ...cubit.budget.value != null
+                ? [
+                    SizedBox(height: 16),
+                    TextButton.icon(
+                      label: Text(context.strings.deleteExpense),
+                      icon: SvgPicture.asset(
+                        AppIcons.icDelete,
+                        width: 18,
+                        height: 18,
+                        colorFilter: ColorFilter.mode(AppColors.cRed, BlendMode.srcIn),
+                      ),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.cRed,
+                        textStyle: context.textStyles.textStyle16.copyWith(
+                          fontWeight: FontWeight.w500,
+                          height: 1.5,
+                        ),
+                        iconColor: AppColors.cRed,
+                      ),
+                      onPressed: () async {
+                        final result = await showDeleteConfirmationDialog(
+                          context,
+                          message: context.strings.deleteBudgetMessage,
+                        );
+                        if (result == true) {
+                          cubit.onDeleteBudget(context, cubit.budget.value?.id);
+                        }
+                      },
+                    ),
+                  ]
+                : [],
+          ],
         );
       },
     );

@@ -1,8 +1,8 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class CreateExpanseUC
+class CreateBudgetUC
     extends UseCaseWithParams<GenericResponse<Budget>, CreateExpenseParam> {
-  const CreateExpanseUC(this._repository);
+  const CreateBudgetUC(this._repository);
 
   final BudgetRepository _repository;
 

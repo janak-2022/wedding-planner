@@ -1193,4 +1193,7 @@ class German implements Translation {
 
   @override
   String get pendingPayment => 'Pending Payment ';
+
+  @override
+  String get deleteExpense => 'Delete Expense';
 }

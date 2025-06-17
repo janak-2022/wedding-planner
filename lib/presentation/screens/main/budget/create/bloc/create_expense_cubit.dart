@@ -10,15 +10,18 @@ part 'create_expense_state.dart';
 
 class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   CreateExpenseCubit(
-    this._createExpanseUC,
-    this._budgetDetailsUC,
+    this._createBudgetUC,
     this._updateBudgetUC,
+    this._deleteBudgetUC,
+    this._budgetDetailsUC,
+
     this._deleteAttachmentUC,
   ) : super(const CreateExpenseState.initial());
 
-  final CreateExpanseUC _createExpanseUC;
-  final GetBudgetDetailsUC _budgetDetailsUC;
+  final CreateBudgetUC _createBudgetUC;
   final UpdateBudgetUC _updateBudgetUC;
+  final DeleteBudgetUC _deleteBudgetUC;
+  final GetBudgetDetailsUC _budgetDetailsUC;
   final DeleteAttachmentUC _deleteAttachmentUC;
 
   final formKey = GlobalKey<FormState>();
@@ -43,9 +46,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   }
 
   Future<void> onSelectCategory(BuildContext context) async {
-    final result = await CategoriesRoute(
-      $extra: category.value,
-    ).push<Category?>(context);
+    final result = await CategoriesRoute($extra: category.value).push<Category?>(context);
     if (result != null) {
       category.value = result;
     }
@@ -87,10 +88,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
         final params = _getCreateExpenseParams().copyWith(id: budget.value?.id);
 
         (await _updateBudgetUC(params)).fold(
-          (error) => {
-            emit(CreateExpenseState.failed()),
-            error.message.showSnackBar(),
-          },
+          (error) => {emit(CreateExpenseState.failed()), error.message.showSnackBar()},
           (response) {
             emit(CreateExpenseState.success());
             context.pop(response.data);
@@ -99,11 +97,8 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
       } else {
         emit(const CreateExpenseState.submit());
 
-        (await _createExpanseUC(_getCreateExpenseParams())).fold(
-          (error) => {
-            emit(CreateExpenseState.failed()),
-            error.message.showSnackBar(),
-          },
+        (await _createBudgetUC(_getCreateExpenseParams())).fold(
+          (error) => {emit(CreateExpenseState.failed()), error.message.showSnackBar()},
           (response) {
             emit(CreateExpenseState.success());
             context.pop(response.data);
@@ -114,10 +109,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   }
 
   CreateExpenseParam _getCreateExpenseParams() {
-    final attachments = this.attachments.value
-        .where((e) => e.isLocalFile)
-        .map((e) => e)
-        .toList();
+    final attachments = this.attachments.value.where((e) => e.isLocalFile).map((e) => e).toList();
 
     final payments = this.payments.value.map((element) {
       final exist = budget.value?.payments.any((e) => e.id == element.id);
@@ -135,10 +127,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
     );
   }
 
-  Future<void> showCreatePaymentAlert(
-    BuildContext context, {
-    PaymentParam? item,
-  }) async {
+  Future<void> showCreatePaymentAlert(BuildContext context, {PaymentParam? item}) async {
     final result = await showFixedHeightBottomSheetDialog<PaymentParam>(
       context,
       fixedHeight: 550,
@@ -148,8 +137,12 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
     if (result != null) {
       final items = [...payments.value];
       if (result.deleted) {
-        // Delete from api
-        items.removeWhere((e) => e.id == result.id);
+        final exist = budget.value?.payments.any((e) => e.id == result.id);
+        if (exist ?? false) {
+          onDeleteBudget(context, result.id);
+        } else {
+          items.removeWhere((e) => e.id == result.id);
+        }
       } else {
         if (items.any((e) => e.id == result.id)) {
           items.updateWhere((e) => e.id == result.id, result);
@@ -161,18 +154,33 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
     }
   }
 
-  Future<void> onDeleteAttachment(BuildContext context, String value) async {
+  Future<void> onDeleteBudget(BuildContext context, String? id) async {
     LoadingDialog(context).show();
-
-    (await _deleteAttachmentUC(value)).fold(
-      (error) => LoadingDialog(context).hide(),
+    (await _deleteBudgetUC(id ?? '')).fold(
+      (error) {
+        LoadingDialog(context).hide();
+      },
       (response) {
         LoadingDialog(context).hide();
-        final item = attachments.value.firstWhereOrNull((e) => e == value);
-        if (item != null && item == value) {
-          attachments.value = [...attachments.value]..remove(item);
+        final item = payments.value.firstWhereOrNull((e) => e.id == id);
+        if (item != null && item.id == id) {
+          payments.value = [...payments.value]..remove(item);
+        } else if (id == budget.value?.id) {
+          context.pop(budget.value);
         }
       },
     );
+  }
+
+  Future<void> onDeleteAttachment(BuildContext context, String value) async {
+    LoadingDialog(context).show();
+
+    (await _deleteAttachmentUC(value)).fold((error) => LoadingDialog(context).hide(), (response) {
+      LoadingDialog(context).hide();
+      final item = attachments.value.firstWhereOrNull((e) => e == value);
+      if (item != null && item == value) {
+        attachments.value = [...attachments.value]..remove(item);
+      }
+    });
   }
 }

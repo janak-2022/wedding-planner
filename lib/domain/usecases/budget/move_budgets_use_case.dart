@@ -7,5 +7,5 @@ class MoveBudgetsUC extends UseCaseWithParams<BaseResponse, MoveDeleteParams> {
 
   @override
   ResultFuture<BaseResponse> call(MoveDeleteParams params) =>
-      _repository.moveBudget(params);
+      _repository.moveBudgets(params);
 }

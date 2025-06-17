@@ -8,5 +8,5 @@ class DeleteBudgetsUC
 
   @override
   ResultFuture<BaseResponse> call(MoveDeleteParams params) =>
-      _repository.deleteBudget(params);
+      _repository.deleteBudgets(params);
 }

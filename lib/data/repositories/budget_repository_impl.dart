@@ -19,11 +19,33 @@ class BudgetRepositoryImpl implements BudgetRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<Budget>> createExpanse(
-    CreateExpenseParam params,
-  ) async {
+  ResultFuture<GenericResponse<Budget>> createExpanse(CreateExpenseParam params) async {
     try {
       final result = await _dataSource.createExpense(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<GenericResponse<Budget>> updateBudget(CreateExpenseParam params) async {
+    try {
+      final result = await _dataSource.updateBudget(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<BaseResponse> deleteBudget(String params) async {
+    try {
+      final result = await _dataSource.deleteBudget(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));
@@ -57,7 +79,7 @@ class BudgetRepositoryImpl implements BudgetRepository {
   }
 
   @override
-  ResultFuture<BaseResponse> moveBudget(MoveDeleteParams params) async {
+  ResultFuture<BaseResponse> moveBudgets(MoveDeleteParams params) async {
     try {
       final result = await _dataSource.moveBudgets(params);
       return Right(result);
@@ -69,7 +91,7 @@ class BudgetRepositoryImpl implements BudgetRepository {
   }
 
   @override
-  ResultFuture<BaseResponse> deleteBudget(MoveDeleteParams params) async {
+  ResultFuture<BaseResponse> deleteBudgets(MoveDeleteParams params) async {
     try {
       final result = await _dataSource.deleteBudgets(params);
       return Right(result);
@@ -81,24 +103,9 @@ class BudgetRepositoryImpl implements BudgetRepository {
   }
 
   @override
-  ResultFuture<PaginationData<Budget>> searchBudget(
-    PaginationParams params,
-  ) async {
+  ResultFuture<PaginationData<Budget>> searchBudget(PaginationParams params) async {
     try {
       final result = await _dataSource.searchBudget(params);
-      return Right(result);
-    } on ApiException catch (e) {
-      return Left(Failure.fromApiException(e));
-    } on NetworkException catch (e) {
-      return Left(Failure.fromNetworkException(e));
-    }
-  }
-
-  @override
-  ResultFuture<GenericResponse<Budget>> updateBudget(
-      CreateExpenseParam params) async {
-    try {
-      final result = await _dataSource.updateBudget(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));
