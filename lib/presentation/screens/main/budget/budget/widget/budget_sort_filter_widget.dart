@@ -31,9 +31,7 @@ class _BudgetSortFilterWidgetState extends State<BudgetSortFilterWidget> {
           SizedBox(height: 20),
           Text(
             context.strings.sortAndFilter,
-            style: context.textStyles.textStyle24.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+            style: context.textStyles.textStyle24.copyWith(fontWeight: FontWeight.w600),
           ),
           SizedBox(height: 20),
           Expanded(
@@ -63,10 +61,7 @@ class _BudgetSortFilterWidgetState extends State<BudgetSortFilterWidget> {
                         startDate: snapshot.startDate,
                         endDate: snapshot.endDate,
                         onSelect: (startDate, endDate) {
-                          data.value = snapshot.copyWith(
-                            startDate: startDate,
-                            endDate: endDate,
-                          );
+                          data.value = snapshot.copyWith(startDate: startDate, endDate: endDate);
                         },
                       ),
                       SizedBox(height: 10),
@@ -86,13 +81,13 @@ class _BudgetSortFilterWidgetState extends State<BudgetSortFilterWidget> {
                       SizedBox(height: 16),
                       _PriceRangeWidget(
                         item: RangeValues(
-                          snapshot.minPrice ?? 0,
-                          snapshot.maxPrice ?? 10000,
+                          (snapshot.minPrice ?? 0).toDouble(),
+                          (snapshot.maxPrice ?? 10000).toDouble(),
                         ),
                         onChange: (values) {
                           data.value = snapshot.copyWith(
-                            minPrice: values.start,
-                            maxPrice: values.end,
+                            minPrice: values.start.toInt(),
+                            maxPrice: values.end.toInt(),
                           );
                         },
                       ),
@@ -151,9 +146,7 @@ class _BudgetSortByWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.sortBy,
-          style: context.textStyles.textStyle16.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 10),
         CustomFormDropdownButton2<DropDown>(
@@ -162,11 +155,7 @@ class _BudgetSortByWidget extends StatelessWidget {
           hint: context.strings.sortByHint,
           onChanged: (value) => onUpdate.call(value),
           itemBuilder: (item, index) {
-            return Row(
-              children: [
-                Text(item.name, style: context.textStyles.textStyle16),
-              ],
-            );
+            return Row(children: [Text(item.name, style: context.textStyles.textStyle16)]);
           },
         ),
       ],
@@ -193,9 +182,7 @@ class _StatusFilterWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.filter,
-          style: context.textStyles.textStyle16.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 10),
         SegmentButtonsWidget(
@@ -205,8 +192,7 @@ class _StatusFilterWidget extends StatelessWidget {
             planning: () => segments[2],
           ),
           segments: segments,
-          onTabSelected: (value, index) =>
-              onSelect.call(BudgetStatus.values[index]),
+          onTabSelected: (value, index) => onSelect.call(BudgetStatus.values[index]),
         ),
       ],
     );
@@ -214,11 +200,7 @@ class _StatusFilterWidget extends StatelessWidget {
 }
 
 class _DateFilterWidget extends StatelessWidget {
-  const _DateFilterWidget({
-    this.startDate,
-    this.endDate,
-    required this.onSelect,
-  });
+  const _DateFilterWidget({this.startDate, this.endDate, required this.onSelect});
 
   final DateTime? startDate;
   final DateTime? endDate;
@@ -231,9 +213,7 @@ class _DateFilterWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.date,
-          style: context.textStyles.textStyle16.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 10),
         Row(
@@ -272,53 +252,70 @@ class _DueDateFilterWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      children: List.generate(DueStatus.values.length, (index) {
-        final selected = item == DueStatus.values[index];
+      children: [
+        _buildDueStatusOption(
+          context,
+          status: DueStatus.overdue,
+          selected: item == DueStatus.overdue,
+          onSelect: onSelect,
+        ),
+        SizedBox(width: 10),
+        _buildDueStatusOption(
+          context,
+          status: DueStatus.dueThisMonth,
+          selected: item == DueStatus.dueThisMonth,
+          onSelect: onSelect,
+        ),
+      ],
+    );
+  }
 
-        return Expanded(
-          child: InkWell(
-            splashColor: Colors.transparent,
-            onTap: () => onSelect.call(DueStatus.values[index]),
-            child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-              decoration: BoxDecoration(
-                color: selected
-                    ? Theme.of(context).primaryColor
-                    : AppColors.cTabBackground,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              alignment: Alignment.center,
-              child: Row(
-                children: [
-                  SvgPicture.asset(
-                    DueStatus.values[index].when(
-                      overdue: () => AppIcons.icFilterOverdue,
-                      dueThisMonth: () => AppIcons.icFilterDueMonth,
-                    ),
-                    width: 20,
-                    height: 20,
-                    colorFilter: ColorFilter.mode(
-                      selected ? Colors.white : AppColors.cTextLight,
-                      BlendMode.srcIn,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Text(
-                    DueStatus.values[index].when(
-                      overdue: () => context.strings.overdue,
-                      dueThisMonth: () => context.strings.dueThisMonth,
-                    ),
-                    style: context.textStyles.textStyle14.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: selected ? Colors.white : AppColors.cTextLight,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+  Widget _buildDueStatusOption(
+    BuildContext context, {
+    required DueStatus status,
+    required bool selected,
+    required void Function(DueStatus) onSelect,
+  }) {
+    return Expanded(
+      child: InkWell(
+        splashColor: Colors.transparent,
+        onTap: () => onSelect.call(status),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+          decoration: BoxDecoration(
+            color: selected ? Theme.of(context).primaryColor : AppColors.cTabBackground,
+            borderRadius: BorderRadius.circular(10),
           ),
-        );
-      }),
+          alignment: Alignment.center,
+          child: Row(
+            children: [
+              SvgPicture.asset(
+                status.when(
+                  overdue: () => AppIcons.icFilterOverdue,
+                  dueThisMonth: () => AppIcons.icFilterDueMonth,
+                ),
+                width: 20,
+                height: 20,
+                colorFilter: ColorFilter.mode(
+                  selected ? Colors.white : AppColors.cTextLight,
+                  BlendMode.srcIn,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                status.when(
+                  overdue: () => context.strings.overdue,
+                  dueThisMonth: () => context.strings.dueThisMonth,
+                ),
+                style: context.textStyles.textStyle14.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: selected ? Colors.white : AppColors.cTextLight,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -387,9 +384,7 @@ class _PriceRangeWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.price,
-          style: context.textStyles.textStyle16.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 10),
         ProfileBuilderWidget(
@@ -398,9 +393,7 @@ class _PriceRangeWidget extends StatelessWidget {
               padding: const EdgeInsets.only(left: 10, right: 3.5),
               child: Text(
                 '${data.getCurrency().symbol}${item.start.round()} - ${data.getCurrency().symbol}${item.end >= 10000 ? '10000' : item.end.round()}',
-                style: context.textStyles.textStyle12.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w600),
               ),
             );
           },

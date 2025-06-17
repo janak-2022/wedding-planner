@@ -14,8 +14,8 @@ abstract class BudgetFilterData with _$BudgetFilterData {
     DateTime? endDate,
     DueStatus? dueDate,
     Category? category,
-    double? minPrice,
-    double? maxPrice,
+    int? minPrice,
+    int? maxPrice,
   }) = _BudgetFilterData;
 
   bool get filtered {

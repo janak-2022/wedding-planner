@@ -7,10 +7,8 @@ part 'budget_cubit.freezed.dart';
 part 'budget_state.dart';
 
 class BudgetCubit extends Cubit<BudgetState> {
-  BudgetCubit(this._getBudgetsUC,
-      this._moveBudgetsUC,
-      this._deleteBudgetsUC,
-      this._exportUC,) : super(const BudgetState.initial());
+  BudgetCubit(this._getBudgetsUC, this._moveBudgetsUC, this._deleteBudgetsUC, this._exportUC)
+    : super(const BudgetState.initial());
 
   final GetBudgetsUC _getBudgetsUC;
   final MoveBudgetsUC _moveBudgetsUC;
@@ -32,8 +30,7 @@ class BudgetCubit extends Cubit<BudgetState> {
 
   void onUpdateCounter() => count.value = getBudgetIds().length;
 
-  Future<void> onCreateExpenseRouteTap(BuildContext context,
-      {String? id}) async {
+  Future<void> onCreateExpenseRouteTap(BuildContext context, {String? id}) async {
     final result = await CreateExpenseRoute(id: id).push<Budget>(context);
     if (result != null) {
       onRefresh();
@@ -51,10 +48,7 @@ class BudgetCubit extends Cubit<BudgetState> {
       context,
       child: BudgetSortFilterWidget(data: filter.value),
       isDraggable: true,
-      fixedHeight: MediaQuery
-          .of(context)
-          .size
-          .height * 0.9,
+      fixedHeight: MediaQuery.of(context).size.height * 0.9,
     );
 
     if (result != null) {
@@ -63,16 +57,10 @@ class BudgetCubit extends Cubit<BudgetState> {
     }
   }
 
-  Future<void> onUpdateBudget(
-    BuildContext context,
-    List<BudgetGroup> items,
-  ) async {
+  Future<void> onUpdateBudget(BuildContext context, List<BudgetGroup> items) async {
     final budget = items.fold(0, (p, c) => p + c.totalAllocated);
 
-    final result = await showCreateBudgetAlert(
-      context,
-      budget: budget.toString(),
-    );
+    final result = await showCreateBudgetAlert(context, budget: budget.toString());
     if (result?.isNotEmpty ?? false) {
       //update budget
     }
@@ -100,15 +88,19 @@ class BudgetCubit extends Cubit<BudgetState> {
       sort: filter.value.getSort(),
       status: filter.value.status?.toJson(),
       category: filter.value.category?.id,
-      priceRange: Range(min: (filter.value.minPrice ?? 0).toInt(),
-          max: (filter.value.maxPrice ?? 10000).toInt()),
+      priceRange: Range(
+        min: filter.value.minPrice ?? 0,
+        max: filter.value.maxPrice ?? 10000,
+      ),
       startDate: filter.value.startDate?.toIso8601String(),
       endDate: filter.value.endDate?.toIso8601String(),
       dueDate: filter.value.dueDate?.name,
     );
 
     (await _getBudgetsUC(params)).fold(
-      (error) => emit(BudgetState.failed(error.message)),
+      (error) {
+        emit(BudgetState.failed(error.message));
+      },
       (response) {
         if (currentPage.value == 0) {
           _onUpdateStatus(response);
@@ -234,10 +226,10 @@ class BudgetCubit extends Cubit<BudgetState> {
     final params = ExportParams(exportType: ExportType.budget, type: fileType);
 
     (await _exportUC(params)).fold(
-          (error) {
+      (error) {
         LoadingDialog(context).hide();
       },
-          (response) async {
+      (response) async {
         LoadingDialog(context).hide();
         final fileName = response.getFileName(ExportType.budget.name);
         final result = await showDownloadAlert(
