@@ -313,20 +313,23 @@ class _BudgetPaymentItems extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              item.status?.when(
-                    paid: () => ColoredLabelWidget(
-                      text: context.strings.paid,
-                      background: Theme.of(context).primaryColor,
-                      foreground: Colors.white,
-                    ),
-                    pending: () => ColoredLabelWidget(
-                      text: context.strings.pending,
-                      background: Theme.of(context).primaryColor.withAlpha(150),
-                      foreground: Colors.white,
-                    ),
-                  ) ??
-                  SizedBox.shrink(),
-              SizedBox(height: 4),
+              SizedBox(
+                width: 70,
+                child: item.status?.when(
+                      paid: () => ColoredLabelWidget(
+                        text: context.strings.paid,
+                        background: Theme.of(context).primaryColor,
+                        foreground: Colors.white,
+                      ),
+                      pending: () => ColoredLabelWidget(
+                        text: context.strings.pending,
+                        background: Theme.of(context).primaryColor.withAlpha(150),
+                        foreground: Colors.white,
+                      ),
+                    ) ??
+                    SizedBox.shrink(),
+              ),
+              SizedBox(height: 6),
               Row(
                 children: [
                   Text(
