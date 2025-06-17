@@ -754,4 +754,6 @@ abstract interface class Translation {
   String get editExpense;
 
   String get addInstallment;
+
+  String get price;
 }

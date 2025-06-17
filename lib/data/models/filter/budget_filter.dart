@@ -14,7 +14,8 @@ abstract class BudgetFilterData with _$BudgetFilterData {
     DateTime? endDate,
     DueStatus? dueDate,
     Category? category,
-    DropDown? owner,
+    double? minPrice,
+    double? maxPrice,
   }) = _BudgetFilterData;
 
   bool get filtered {
@@ -24,7 +25,8 @@ abstract class BudgetFilterData with _$BudgetFilterData {
         endDate != null ||
         dueDate != null ||
         category != null ||
-        owner != null;
+        minPrice != null ||
+        maxPrice != null;
   }
 
   int getSort() {

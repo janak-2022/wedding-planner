@@ -1183,4 +1183,7 @@ class German implements Translation {
 
   @override
   String get addInstallment => 'Add Installment';
+
+  @override
+  String get price => 'Price';
 }

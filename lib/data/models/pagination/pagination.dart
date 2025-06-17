@@ -18,7 +18,7 @@ abstract class PaginationParams with _$PaginationParams {
     @JsonKey(includeIfNull: false) String? startDate,
     @JsonKey(includeIfNull: false) String? endDate,
     @JsonKey(includeIfNull: false) String? assign,
-    @JsonKey(includeIfNull: false) AgeRange? age,
+    @JsonKey(includeIfNull: false) Range? age,
     @JsonKey(includeIfNull: false) String? status,
     @JsonKey(includeIfNull: false) String? priority,
     @JsonKey(includeIfNull: false) String? category,
@@ -31,6 +31,7 @@ abstract class PaginationParams with _$PaginationParams {
     @JsonKey(includeIfNull: false) List<String>? tag,
     @JsonKey(includeToJson: false) @Default(0) int page,
     @JsonKey(includeToJson: false) @Default(20) int limit,
+    @JsonKey(includeIfNull: false) Range? priceRange,
   }) = _PaginationParams;
 
   factory PaginationParams.fromJson(Map<String, Object?> json) =>
@@ -38,13 +39,12 @@ abstract class PaginationParams with _$PaginationParams {
 }
 
 @freezed
-abstract class AgeRange with _$AgeRange {
-  const AgeRange._();
+abstract class Range with _$Range {
+  const Range._();
 
-  const factory AgeRange({required int min, required int max}) = _AgeRange;
+  const factory Range({required int min, required int max}) = _Range;
 
-  factory AgeRange.fromJson(Map<String, dynamic> json) =>
-      _$AgeRangeFromJson(json);
+  factory Range.fromJson(Map<String, dynamic> json) => _$RangeFromJson(json);
 }
 
 @Freezed(genericArgumentFactories: true)

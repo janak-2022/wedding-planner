@@ -23,6 +23,9 @@ class _BudgetScreenState extends State<BudgetScreen>
   Future<void> _onMenuChanged(BuildContext context, MenuType type) async {
     final cubit = context.read<BudgetCubit>();
     switch (type) {
+      case MenuType.sortFilter:
+        cubit.openSortFilterDialog(context);
+        break;
       case MenuType.analytics:
         BudgetAnalyticsRoutes().push<void>(context);
         break;
@@ -49,6 +52,12 @@ class _BudgetScreenState extends State<BudgetScreen>
         break;
       case MenuType.search:
         SearchBudgetRoute().push<bool>(context);
+        break;
+      case MenuType.export:
+        final result = await showExportFileAlert(context);
+        if (result != null) {
+          cubit.onExportBudgets(context, result);
+        }
         break;
       default:
         break;

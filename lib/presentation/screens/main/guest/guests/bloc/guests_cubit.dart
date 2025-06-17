@@ -149,7 +149,7 @@ class GuestsCubit extends Cubit<GuestsState> {
       groupBy: getGroupName(currentPage.value),
       sortBy: filter.value.getSortBy(),
       sort: filter.value.getSort(),
-      age: AgeRange(min: filter.value.minAge, max: filter.value.maxAge),
+      age: Range(min: filter.value.minAge, max: filter.value.maxAge),
       ageGroup: filter.value.ageGroup?.toJson(),
       gender: filter.value.gender?.toJson(),
       table: filter.value.table?.id,
@@ -377,7 +377,7 @@ class GuestsCubit extends Cubit<GuestsState> {
       },
       (response) async {
         LoadingDialog(context).hide();
-        final fileName = response.getFileName(ExportType.checklist.name);
+        final fileName = response.getFileName(ExportType.guest.name);
         final result = await showDownloadAlert(
           context,
           filePath: response.filePath,

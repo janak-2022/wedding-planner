@@ -7,12 +7,15 @@ part 'budget_cubit.freezed.dart';
 part 'budget_state.dart';
 
 class BudgetCubit extends Cubit<BudgetState> {
-  BudgetCubit(this._getBudgetsUC, this._moveBudgetsUC, this._deleteBudgetsUC)
-    : super(const BudgetState.initial());
+  BudgetCubit(this._getBudgetsUC,
+      this._moveBudgetsUC,
+      this._deleteBudgetsUC,
+      this._exportUC,) : super(const BudgetState.initial());
 
   final GetBudgetsUC _getBudgetsUC;
   final MoveBudgetsUC _moveBudgetsUC;
   final DeleteBudgetsUC _deleteBudgetsUC;
+  final ExportUC _exportUC;
 
   final filter = ValueNotifier(BudgetFilterData());
   final selection = ValueNotifier(false);
@@ -41,6 +44,23 @@ class BudgetCubit extends Cubit<BudgetState> {
     statusRefreshKey.currentState?.show();
     dateRefreshKey.currentState?.show();
     categoryRefreshKey.currentState?.show();
+  }
+
+  Future<void> openSortFilterDialog(BuildContext context) async {
+    final result = await showFixedHeightBottomSheetDialog<BudgetFilterData>(
+      context,
+      child: BudgetSortFilterWidget(data: filter.value),
+      isDraggable: true,
+      fixedHeight: MediaQuery
+          .of(context)
+          .size
+          .height * 0.9,
+    );
+
+    if (result != null) {
+      filter.value = result;
+      onRefresh();
+    }
   }
 
   Future<void> onUpdateBudget(
@@ -74,7 +94,18 @@ class BudgetCubit extends Cubit<BudgetState> {
       emit(const BudgetState.loading());
     }
 
-    final params = PaginationParams(groupBy: getGroupName(currentPage.value));
+    final params = PaginationParams(
+      groupBy: getGroupName(currentPage.value),
+      sortBy: filter.value.getSortBy(),
+      sort: filter.value.getSort(),
+      status: filter.value.status?.toJson(),
+      category: filter.value.category?.id,
+      priceRange: Range(min: (filter.value.minPrice ?? 0).toInt(),
+          max: (filter.value.maxPrice ?? 10000).toInt()),
+      startDate: filter.value.startDate?.toIso8601String(),
+      endDate: filter.value.endDate?.toIso8601String(),
+      dueDate: filter.value.dueDate?.name,
+    );
 
     (await _getBudgetsUC(params)).fold(
       (error) => emit(BudgetState.failed(error.message)),
@@ -195,5 +226,33 @@ class BudgetCubit extends Cubit<BudgetState> {
         },
       );
     }
+  }
+
+  Future<void> onExportBudgets(BuildContext context, FileType fileType) async {
+    LoadingDialog(context).show();
+
+    final params = ExportParams(exportType: ExportType.budget, type: fileType);
+
+    (await _exportUC(params)).fold(
+          (error) {
+        LoadingDialog(context).hide();
+      },
+          (response) async {
+        LoadingDialog(context).hide();
+        final fileName = response.getFileName(ExportType.budget.name);
+        final result = await showDownloadAlert(
+          context,
+          filePath: response.filePath,
+          fileName: fileName,
+        );
+        if (result?.isNotEmpty ?? false) {
+          showInformationDialog(
+            context,
+            title: context.strings.exportTitle,
+            message: context.strings.exportMessage.format([fileName]),
+          );
+        }
+      },
+    );
   }
 }

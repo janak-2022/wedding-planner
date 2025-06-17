@@ -258,7 +258,7 @@ void _diPresentations() {
   _registerFactory(() => GuestsCubit(sl(), sl(), sl(), sl()));
   _registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => AnalyticsCubit(sl(), sl(), sl()));
-  _registerFactory(() => BudgetCubit(sl(), sl(), sl()));
+  _registerFactory(() => BudgetCubit(sl(), sl(), sl(), sl()));
   _registerFactory(() => SupplierCubit());
   _registerFactory(() => CreateExpenseCubit(sl(), sl(), sl()));
   _registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()));
