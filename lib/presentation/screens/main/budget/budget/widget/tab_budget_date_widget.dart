@@ -39,7 +39,7 @@ class TabBudgetDateWidget extends StatelessWidget {
                       builder: (BuildContext context, UserProfile data) {
                         return CountHeaderWidget(
                           suffix: data.getCurrency().symbol,
-                          title: context.strings.totalTasks,
+                          title: context.strings.totalBudget,
                           onEditTap: () {},
                           items: [
                             CountData(

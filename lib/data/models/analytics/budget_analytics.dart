@@ -34,6 +34,7 @@ abstract class BudgetAnalyticsCount with _$BudgetAnalyticsCount {
     @Default(0) int totalPaid,
     @Default(0) int totalPending,
     @Default(0) int totalAllocated,
+    @Default(0) int totalUtilized,
     BudgetStatus? status,
   }) = _BudgetAnalyticsCount;
 

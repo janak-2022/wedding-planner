@@ -213,7 +213,7 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
     final items = data.map((e) {
       return MultiChartData(
         label: e.name,
-        values: [e.totalPaid, e.totalPending, e.totalAllocated],
+        values: [e.totalPaid, e.totalPending],
       );
     }).toList();
 
@@ -354,11 +354,11 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                     ),
                     segments: [
                       Segment(
-                        value: item.count,
+                        value: item.totalUtilized,
                         color: Theme.of(context).primaryColor,
                       ),
                       Segment(
-                        value: item.totalAllocated - item.count,
+                        value: item.totalAllocated - item.totalUtilized,
                         color: Theme.of(context).primaryColor.getColorShade(10),
                       ),
                     ],
