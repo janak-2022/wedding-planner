@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
@@ -12,11 +13,13 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
     this._createExpanseUC,
     this._budgetDetailsUC,
     this._updateBudgetUC,
+    this._deleteAttachmentUC,
   ) : super(const CreateExpenseState.initial());
 
   final CreateExpanseUC _createExpanseUC;
   final GetBudgetDetailsUC _budgetDetailsUC;
   final UpdateBudgetUC _updateBudgetUC;
+  final DeleteAttachmentUC _deleteAttachmentUC;
 
   final formKey = GlobalKey<FormState>();
 
@@ -28,7 +31,9 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   final notes = TextEditingController();
   final status = ValueNotifier<BudgetStatus?>(null);
   final attachments = ValueNotifier<List<String>>([]);
-  final payments = ValueNotifier<List<Payment>>([]);
+  final payments = ValueNotifier<List<PaymentParam>>([]);
+
+  //final paymentParam = ValueNotifier<List<PaymentParam>>([]);
 
   void init(BuildContext context) {
     final id = context.getQueryParam(pId);
@@ -58,11 +63,17 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
         budget.value = response.data;
 
         title.text = response.data?.title ?? '';
-        amount.text = response.data?.totalPayment.toString() ?? '';
+        amount.text = response.data?.budgetAllocated.toString() ?? '';
         category.value = response.data?.category;
-        notes.text = response.data?.note ?? '';
+        notes.text = response.data?.notes ?? '';
         status.value = response.data?.status ?? BudgetStatus.paid;
         attachments.value = response.data?.attachments ?? [];
+
+        final payments = response.data?.payments.map((e) {
+          return e.toPaymentParams();
+        }).toList();
+
+        this.payments.value = payments ?? [];
 
         emit(const CreateExpenseState.success());
       },
@@ -76,7 +87,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
 
         final params = _getCreateExpenseParams().copyWith(id: budget.value?.id);
 
-        logger.fine(params.toJson());
+        logger.fine(params);
 
         (await _updateBudgetUC(params)).fold(
           (error) => {
@@ -111,26 +122,17 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
         .map((e) => e)
         .toList();
 
-    final payments = this.payments.value
-        .where((p) => p.title.isNotEmpty && p.amount > 0)
-        .map(
-          (p) => Payment(
-            id: p.id,
-            // keep if exists
-            title: p.title,
-            amount: p.amount,
-            dueDate: p.dueDate,
-            status: p.status,
-          ),
-        )
-        .toList();
+    final payments = this.payments.value.map((element) {
+      final exist = budget.value?.payments.any((e) => e.id == element.id);
+      return (exist ?? false) ? element : element.copyWith(id: null);
+    }).toList();
 
     return CreateExpenseParam(
       title: title.text,
-      budgetAllocated: int.parse(amount.text),
+      budgetAllocated: double.parse(amount.text),
       category: category.value?.id ?? '',
       notes: notes.text,
-      status: status.value?.name ?? "",
+      status: status.value?.name ?? '',
       attachments: attachments.isNotEmpty ? attachments : null,
       payments: payments.isNotEmpty ? payments : null,
     );
@@ -138,9 +140,9 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
 
   Future<void> showCreatePaymentAlert(
     BuildContext context, {
-    Payment? item,
+    PaymentParam? item,
   }) async {
-    final result = await showFixedHeightBottomSheetDialog<Payment>(
+    final result = await showFixedHeightBottomSheetDialog<PaymentParam>(
       context,
       fixedHeight: 500,
       child: CreatePaymentWidget(payment: item),
@@ -148,12 +150,31 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
 
     if (result != null) {
       final items = [...payments.value];
-      if (items.any((e) => e.id == result.id)) {
-        items.updateWhere((e) => e.id == result.id, result);
+      if (result.deleted) {
+        items.removeWhere((e) => e.id == result.id);
       } else {
-        items.add(result);
+        if (items.any((e) => e.id == result.id)) {
+          items.updateWhere((e) => e.id == result.id, result);
+        } else {
+          items.add(result);
+        }
       }
       payments.value = items;
     }
+  }
+
+  Future<void> onDeleteAttachment(BuildContext context, String value) async {
+    LoadingDialog(context).show();
+
+    (await _deleteAttachmentUC(value)).fold(
+      (error) => LoadingDialog(context).hide(),
+      (response) {
+        LoadingDialog(context).hide();
+        final item = attachments.value.firstWhereOrNull((e) => e == value);
+        if (item != null && item == value) {
+          attachments.value = [...attachments.value]..remove(item);
+        }
+      },
+    );
   }
 }

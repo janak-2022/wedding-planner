@@ -243,7 +243,7 @@ class _CheckInfoWidget extends StatelessWidget {
                     SizedBox(width: 5),
                     Spacer(),
                     Text(
-                      '${item.totalPaid}/${item.totalPayment}€',
+                      '${item.totalPaid}/${item.budgetAllocated}€',
                       style: context.textStyles.textStyle12.copyWith(
                         fontWeight: FontWeight.w500,
                       ),

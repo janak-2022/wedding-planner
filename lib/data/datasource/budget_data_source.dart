@@ -52,6 +52,7 @@ class BudgetDataSourceImpl implements BudgetDataSource {
       });
 
       final items = response.data?.details ?? [];
+
       if (items.isNotEmpty) {
         await Future.wait(
           items.mapIndexed((index, item) {

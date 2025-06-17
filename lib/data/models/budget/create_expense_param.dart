@@ -19,10 +19,10 @@ abstract class CreateExpenseParam with _$CreateExpenseParam {
     @Default('') String title,
     @JsonKey(toJson: _emptyToNull) String? category,
     @Default('') String status,
-    @Default(0) int budgetAllocated,
+    @Default(0.0) double budgetAllocated,
     @JsonKey(toJson: _emptyToNull) String? notes,
     @JsonKey(toJson: _toLength) List<String>? attachments,
-    @Default([]) List<Payment>? payments,
+    @Default([]) List<PaymentParam>? payments,
   }) = _CreateExpenseParam;
 
   factory CreateExpenseParam.fromJson(Map<String, dynamic> json) =>
@@ -34,11 +34,14 @@ abstract class PaymentParam with _$PaymentParam {
   const PaymentParam._();
 
   const factory PaymentParam({
-    @JsonKey(includeFromJson: false, includeToJson: false) String? id,
+    @JsonKey(includeIfNull: false) String? id,
     @Default('') String title,
-    @Default('') String amount,
-    @Default('') String status,
+    @Default(0) double amount,
+    PaymentStatus? status,
     @JsonKey(toJson: _dateToString) DateTime? dueDate,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool deleted,
   }) = _PaymentParamm;
 
   factory PaymentParam.fromJson(Map<String, dynamic> json) =>

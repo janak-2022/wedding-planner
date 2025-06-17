@@ -1176,4 +1176,7 @@ class English implements Translation {
 
   @override
   String get price => 'Price';
+
+  @override
+  String get pendingPayment => 'Pending Payment ';
 }

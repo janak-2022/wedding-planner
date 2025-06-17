@@ -18,9 +18,10 @@ abstract class Budget with _$Budget {
     BudgetStatus? status,
     Category? category,
     @Default([]) List<String> attachments,
-    @Default('') String note,
+    @Default('') String notes,
     @JsonKey(fromJson: _fromJson) @Default([]) List<Payment> payments,
     DateTime? date,
+    Wedding? wedding,
     @JsonKey(includeFromJson: false, includeToJson: false)
     @Default(false)
     bool selected,
@@ -31,7 +32,10 @@ abstract class Budget with _$Budget {
 
 List<Payment> _fromJson(dynamic value) {
   if (value is! List) return [];
-  return value.whereType<Map<String, dynamic>>().map((e) => Payment.fromJson(e)).toList();
+  return value
+      .whereType<Map<String, dynamic>>()
+      .map((e) => Payment.fromJson(e))
+      .toList();
 }
 
 @freezed
@@ -45,11 +49,16 @@ abstract class Payment with _$Payment {
     DateTime? paidDate,
     @Default(0) double amount,
     PaymentStatus? status,
-    @JsonKey(includeFromJson: false, includeToJson: false)
-    @Default(false)
-    bool deleted,
   }) = _Payment;
 
   factory Payment.fromJson(Map<String, dynamic> json) =>
       _$PaymentFromJson(json);
+
+  PaymentParam toPaymentParams() => PaymentParam(
+    id: id,
+    title: title,
+    amount: amount,
+    status: status,
+    dueDate: dueDate,
+  );
 }

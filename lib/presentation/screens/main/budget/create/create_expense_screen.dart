@@ -61,7 +61,7 @@ class _CreateExpenseScreenState extends State<CreateExpenseScreen> {
                       _BudgetNotesWidget(),
                       SizedBox(height: 10),
                       _BudgetAddAttachmentWidget(),
-                      SizedBox(height: 10),
+                      SizedBox(height: 16),
                       _BudgetPaymentWidget(),
                       SizedBox(height: 10),
                       _BudgetPendingPaymentWidget(),
@@ -93,6 +93,7 @@ class _BudgetExpanseTitleWidget extends StatelessWidget {
       hintText: context.strings.expenseTitle,
       prefixIcon: SvgPicture.asset(AppIcons.icTaskTitle),
       textInputAction: TextInputAction.next,
+      autoValidateMode: AutovalidateMode.onUserInteraction,
       validator: (value) {
         return context.validator.validateEmptyField(
           value,
@@ -119,6 +120,7 @@ class _BudgetCategoryWidget extends StatelessWidget {
           prefixIcon: SvgPicture.asset(AppIcons.icCategory),
           suffixIcon: Icon(Icons.chevron_right_rounded),
           textInputAction: TextInputAction.next,
+          autoValidateMode: AutovalidateMode.onUserInteraction,
           onTap: () => cubit.onSelectCategory(context),
         );
       },
@@ -138,6 +140,7 @@ class _BudgetAmountWidget extends StatelessWidget {
       hintText: context.strings.budgetAmount,
       prefixIcon: CurrencyIconWidget(),
       textInputAction: TextInputAction.next,
+      autoValidateMode: AutovalidateMode.onUserInteraction,
       validator: (value) {
         return context.validator.validateEmptyField(
           value,
@@ -198,6 +201,7 @@ class _BudgetNotesWidget extends StatelessWidget {
       hintText: context.strings.notes,
       prefixIcon: SvgPicture.asset(AppIcons.icNote),
       textInputAction: TextInputAction.next,
+      autoValidateMode: AutovalidateMode.onUserInteraction,
     );
   }
 }
@@ -213,8 +217,12 @@ class _BudgetAddAttachmentWidget extends StatelessWidget {
       attachments: cubit.attachments,
       foregroundColor: Theme.of(context).primaryColorDark,
       onDelete: (String value, int index) {
-        final items = [...cubit.attachments.value];
-        cubit.attachments.value = items..removeAt(index);
+        if (value.isLocalFile) {
+          final items = [...cubit.attachments.value];
+          cubit.attachments.value = items..removeAt(index);
+        } else {
+          cubit.onDeleteAttachment(context, value);
+        }
       },
     );
   }
@@ -262,7 +270,7 @@ class _BudgetPaymentWidget extends StatelessWidget {
                               return _BudgetPaymentItems(snapshot[index]);
                             },
                           ),
-                          SizedBox(height: 10),
+                    SizedBox(height: 16),
                         ]
                       : [],
                   TextButton.icon(
@@ -291,7 +299,7 @@ class _BudgetPaymentWidget extends StatelessWidget {
 class _BudgetPaymentItems extends StatelessWidget {
   const _BudgetPaymentItems(this.item);
 
-  final Payment item;
+  final PaymentParam item;
 
   @override
   Widget build(BuildContext context) {
@@ -338,11 +346,6 @@ class _BudgetPaymentItems extends StatelessWidget {
                     ),
                   ) ??
                   SizedBox.shrink(),
-              ColoredLabelWidget(
-                text: "Paid",
-                background: AppColors.pinkPrimarySwatch.shade500,
-                foreground: Colors.white,
-              ),
               SizedBox(height: 4),
               Row(
                 children: [
@@ -370,6 +373,8 @@ class _BudgetPendingPaymentWidget extends StatelessWidget {
   const _BudgetPendingPaymentWidget();
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<CreateExpenseCubit>();
+
     return ContainerWidget(
       padding: const EdgeInsets.all(12),
       background: AppColors.pinkPrimarySwatch.shade200,
@@ -380,9 +385,10 @@ class _BudgetPendingPaymentWidget extends StatelessWidget {
             color: AppColors.pinkPrimarySwatch,
           ),
           const SizedBox(width: 10),
-          Text('Pending Payment ', style: context.textStyles.textStyle12),
+          Text(context.strings.pendingPayment,
+              style: context.textStyles.textStyle12),
           Text(
-            '1.500€',
+            cubit.budget.value?.totalPending.toString() ?? '',
             style: context.textStyles.textStyle12.copyWith(
               fontWeight: FontWeight.w600,
             ),

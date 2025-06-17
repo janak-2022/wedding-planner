@@ -977,7 +977,8 @@ class German implements Translation {
       'Are you sure you want to delete this Task? This action cannot be undone.';
 
   @override
-  String get deleteBudgetMessage => 'Are you sure you want to delete this Budget? This action cannot be undone.';
+  String get deleteBudgetMessage =>
+      'Are you sure you want to delete this Budget? This action cannot be undone.';
 
   @override
   String get tasksDone => 'Tasks Done';
@@ -1189,4 +1190,7 @@ class German implements Translation {
 
   @override
   String get price => 'Price';
+
+  @override
+  String get pendingPayment => 'Pending Payment ';
 }

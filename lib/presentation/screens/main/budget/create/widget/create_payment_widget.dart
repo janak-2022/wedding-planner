@@ -6,7 +6,7 @@ import 'package:perfect_wedding_planner/index.dart';
 class CreatePaymentWidget extends StatefulWidget {
   const CreatePaymentWidget({super.key, this.payment});
 
-  final Payment? payment;
+  final PaymentParam? payment;
 
   @override
   State<CreatePaymentWidget> createState() => _CreatePaymentWidgetState();
@@ -41,7 +41,7 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
   Future<void> _onSavePayment(BuildContext context) async {
     final id = DateTime.now().millisecondsSinceEpoch.toString();
 
-    final data = (widget.payment ?? Payment(id: id)).copyWith(
+    final data = (widget.payment ?? PaymentParam(id: id)).copyWith(
       title: title.text.trim(),
       amount: double.tryParse(amount.text.trim()) ?? 0,
       dueDate: dueDate.value,
