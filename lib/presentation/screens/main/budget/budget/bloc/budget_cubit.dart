@@ -29,6 +29,14 @@ class BudgetCubit extends Cubit<BudgetState> {
 
   void onUpdateCounter() => count.value = getBudgetIds().length;
 
+  Future<void> onCreateExpenseRouteTap(BuildContext context,
+      {String? id}) async {
+    final result = await CreateExpenseRoute(id: id).push<Budget>(context);
+    if (result != null) {
+      onRefresh();
+    }
+  }
+
   void onRefresh() {
     statusRefreshKey.currentState?.show();
     dateRefreshKey.currentState?.show();

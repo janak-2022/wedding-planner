@@ -9,6 +9,9 @@ abstract interface class BudgetRepository {
     CreateExpenseParam params,
   );
 
+  ResultFuture<GenericResponse<Budget>> updateBudget(
+      CreateExpenseParam params,);
+
   ResultFuture<GenericResponse<Budget>> getBudgetDetails(String params);
 
   ResultFuture<BudgetAnalytics> getAnalytics(AnalyticsParams params);

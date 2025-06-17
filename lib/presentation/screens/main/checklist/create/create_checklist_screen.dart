@@ -125,7 +125,7 @@ class _CheckListCategoryWidget extends StatelessWidget {
           controller: TextEditingController(text: snapshot?.name ?? ''),
           hintText: context.strings.category,
           prefixIcon: SvgPicture.asset(AppIcons.icCategory),
-          suffixIcon: Icon(Icons.chevron_right),
+          suffixIcon: Icon(Icons.chevron_right_rounded),
           textInputAction: TextInputAction.next,
           onTap: () => cubit.onSelectCategory(context),
         );

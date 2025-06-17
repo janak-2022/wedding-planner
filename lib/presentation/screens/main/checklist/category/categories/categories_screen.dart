@@ -15,7 +15,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<CategoriesCubit>().init();
+    final cubit = context.read<CategoriesCubit>();
+    cubit.selected.value = context.getExtras<Category>();
+    cubit.init();
   }
 
   @override

@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:perfect_wedding_planner/data/index.dart';
 
 part 'create_expense_param.freezed.dart';
 part 'create_expense_param.g.dart';
@@ -21,7 +22,7 @@ abstract class CreateExpenseParam with _$CreateExpenseParam {
     @Default(0) int budgetAllocated,
     @JsonKey(toJson: _emptyToNull) String? notes,
     @JsonKey(toJson: _toLength) List<String>? attachments,
-    @Default([]) List<PaymentParam>? payments,
+    @Default([]) List<Payment>? payments,
   }) = _CreateExpenseParam;
 
   factory CreateExpenseParam.fromJson(Map<String, dynamic> json) =>

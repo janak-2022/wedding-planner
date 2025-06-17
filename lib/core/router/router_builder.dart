@@ -288,7 +288,9 @@ class ProfileRoute extends GoRouteData {
   path: '${RoutesNames.root}${RoutesNames.categories}',
 )
 class CategoriesRoute extends GoRouteData {
-  const CategoriesRoute();
+  const CategoriesRoute({this.$extra});
+
+  final Category? $extra;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
@@ -385,7 +387,9 @@ class SearchBudgetRoute extends GoRouteData {
   path: '${RoutesNames.root}${RoutesNames.createExpense}',
 )
 class CreateExpenseRoute extends GoRouteData {
-  const CreateExpenseRoute();
+  const CreateExpenseRoute({this.id});
+
+  final String? id;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {

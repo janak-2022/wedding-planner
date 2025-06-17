@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class OnboardingQuestionBudgetWidget extends StatelessWidget {
@@ -18,7 +17,7 @@ class OnboardingQuestionBudgetWidget extends StatelessWidget {
         controller: cubit.budget,
         hintText: context.strings.enterAmount,
         keyboardType: TextInputType.number,
-        prefixIcon: SvgPicture.asset(AppIcons.icCurrencyEuro),
+        prefixIcon: CurrencyIconWidget(),
         textInputAction: TextInputAction.done,
         autoValidateMode: AutovalidateMode.onUserInteraction,
         validator: (value) => context.validator.validateBudget(value),

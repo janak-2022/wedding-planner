@@ -150,12 +150,12 @@ class _SearchItemWidget extends StatelessWidget {
                   foreground: Colors.white,
                 ),
                 booked: () => ColoredLabelWidget(
-                  text: context.strings.planned,
+                  text: context.strings.planning,
                   background: Theme.of(context).primaryColor.withAlpha(150),
                   foreground: Theme.of(context).primaryColorDark,
                 ),
                 planning: () => ColoredLabelWidget(
-                  text: context.strings.remaining,
+                  text: context.strings.booked,
                   background: Theme.of(context).primaryColor.withAlpha(200),
                   foreground: Theme.of(context).primaryColorDark,
                 ),

@@ -1,8 +1,8 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
-import 'package:collection/collection.dart';
 import 'package:primer_progress_bar/primer_progress_bar.dart';
 
 class BudgetAnalyticsScreen extends StatefulWidget {
@@ -178,8 +178,8 @@ class _AnalyticsStatusWidget extends StatelessWidget {
     final items = tasks.map((e) {
       final status = e.status?.when(
         paid: () => context.strings.paid,
-        booked: () => context.strings.planned,
-        planning: () => context.strings.remaining,
+        booked: () => context.strings.planning,
+        planning: () => context.strings.booked,
       );
 
       return ChartData(

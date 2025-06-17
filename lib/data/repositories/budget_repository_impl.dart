@@ -93,4 +93,17 @@ class BudgetRepositoryImpl implements BudgetRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<GenericResponse<Budget>> updateBudget(
+      CreateExpenseParam params) async {
+    try {
+      final result = await _dataSource.updateBudget(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }

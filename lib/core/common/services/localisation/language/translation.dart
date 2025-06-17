@@ -563,9 +563,9 @@ abstract interface class Translation {
 
   String get totalBudget;
 
-  String get remaining;
+  String get booked;
 
-  String get planned;
+  String get planning;
 
   String get paid;
 
@@ -591,7 +591,7 @@ abstract interface class Translation {
 
   String get erSelectAccommodationItemEmpty;
 
-  String get addExpanse;
+  String get addExpense;
 
   String get expenseTitle;
 
@@ -750,4 +750,8 @@ abstract interface class Translation {
   String get expenses;
 
   String get totalPaid;
+
+  String get editExpense;
+
+  String get addInstallment;
 }

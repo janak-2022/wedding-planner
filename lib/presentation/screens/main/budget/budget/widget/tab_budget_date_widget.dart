@@ -48,11 +48,11 @@ class TabBudgetDateWidget extends StatelessWidget {
                             ),
                             CountData(
                               count: _countStatus(items, BudgetStatus.booked),
-                              name: context.strings.planned,
+                              name: context.strings.planning,
                             ),
                             CountData(
                               count: _countStatus(items, BudgetStatus.planning),
-                              name: context.strings.remaining,
+                              name: context.strings.booked,
                             ),
                           ],
                         );
@@ -173,7 +173,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
   @override
   Widget build(BuildContext context) {
     final completed = widget.item.budgets
-        .where((e) => e.payments.status == BudgetStatus.paid)
+        .where((e) => e.payments.first.status == BudgetStatus.paid)
         .length;
 
     final total = widget.item.budgets.length;
@@ -301,12 +301,12 @@ class _BudgetDateWidget extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      (item.payments.dueDate?.isBeforeToday ?? false) &&
-                              item.payments.status != PaymentStatus.paid
+                      (item.payments.first.dueDate?.isBeforeToday ?? false) &&
+                              item.payments.first.status != PaymentStatus.paid
                           ? ColoredLabelWidget(text: context.strings.overdue)
                           : SizedBox.shrink(),
                       SizedBox(width: 8),
-                      item.payments.status?.when(
+                      item.payments.first.status?.when(
                             paid: () => ColoredLabelWidget(
                               text: context.strings.paid,
                               background: Theme.of(context).primaryColor,
@@ -327,7 +327,7 @@ class _BudgetDateWidget extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        item.payments.dueDate?.todMMMYy() ?? '',
+                        item.payments.first.dueDate?.todMMMYy() ?? '',
                         style: context.textStyles.textStyle14.copyWith(
                           color: AppColors.cTextLight,
                           height: 1,
@@ -338,7 +338,7 @@ class _BudgetDateWidget extends StatelessWidget {
                       ProfileBuilderWidget(
                         builder: (context, data) {
                           return Text(
-                            '${item.payments.amount}/${item.totalPayment}${data.getCurrency().symbol}',
+                            '${item.payments.first.amount}/${item.totalPayment}${data.getCurrency().symbol}',
                             style: context.textStyles.textStyle12.copyWith(
                               fontWeight: FontWeight.w500,
                             ),

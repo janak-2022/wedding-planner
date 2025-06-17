@@ -18,7 +18,8 @@ class AppIcons {
   static const String icBrideGroom = 'assets/icons/ic_bride_groom.svg';
   static const String icWeddingBudget = 'assets/icons/ic_wedding_budget.svg';
   static const icTimer = 'assets/icons/ic_timer.svg';
-  static const icCurrencyEuro = 'assets/icons/ic_currency_euro.svg';
+
+  //static const icCurrencyEuro = 'assets/icons/ic_currency_euro.svg';
   static const icCalendar = 'assets/icons/ic_calendar.svg';
   static const icHomeActive = 'assets/icons/ic_home_active.svg';
   static const icHomeInactive = 'assets/icons/ic_home_inactive.svg';

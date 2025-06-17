@@ -900,13 +900,13 @@ class German implements Translation {
   String get paid => 'Paid';
 
   @override
-  String get planned => 'Planned';
+  String get planning => 'Planning';
 
   @override
-  String get remaining => 'Remaining';
+  String get booked => 'Booked';
 
   @override
-  String get addExpanse => 'Add Expanse';
+  String get addExpense => 'Add Expense';
 
   @override
   String get expenseTitle => 'Expense Title';
@@ -1177,4 +1177,10 @@ class German implements Translation {
 
   @override
   String get totalPaid => 'Total Paid';
+
+  @override
+  String get editExpense => "Edit Expense";
+
+  @override
+  String get addInstallment => 'Add Installment';
 }

@@ -50,11 +50,11 @@ class TabBudgetCategoryWidget extends StatelessWidget {
                             ),
                             CountData(
                               count: _countStatus(items, BudgetStatus.booked),
-                              name: context.strings.planned,
+                              name: context.strings.planning,
                             ),
                             CountData(
                               count: _countStatus(items, BudgetStatus.planning),
-                              name: context.strings.remaining,
+                              name: context.strings.booked,
                             ),
                           ],
                         );
@@ -259,7 +259,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                               final paid =
                                   '${widget.item.totalPayment}${data.getCurrency().symbol} ${context.strings.paid}';
                               final planned =
-                                  '${widget.item.totalAllocated}${data.getCurrency().symbol} ${context.strings.planned}';
+                                  '${widget.item.totalAllocated}${data.getCurrency().symbol} ${context.strings.planning}';
 
                               return Text(
                                 '${context.strings.expenses} ${paid} / ${planned}',
@@ -343,8 +343,8 @@ class _BudgetCategoryWidget extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      (item.payments.dueDate?.isBeforeToday ?? false) &&
-                              item.payments.status != PaymentStatus.paid
+                      (item.payments.first.dueDate?.isBeforeToday ?? false) &&
+                              item.payments.first.status != PaymentStatus.paid
                           ? ColoredLabelWidget(text: context.strings.overdue)
                           : SizedBox.shrink(),
                       SizedBox(width: 8),
@@ -355,14 +355,14 @@ class _BudgetCategoryWidget extends StatelessWidget {
                               foreground: Colors.white,
                             ),
                             booked: () => ColoredLabelWidget(
-                              text: context.strings.planned,
+                              text: context.strings.planning,
                               background: Theme.of(
                                 context,
                               ).primaryColor.withAlpha(150),
                               foreground: Theme.of(context).primaryColorDark,
                             ),
                             planning: () => ColoredLabelWidget(
-                              text: context.strings.remaining,
+                              text: context.strings.booked,
                               background: Theme.of(
                                 context,
                               ).primaryColor.withAlpha(200),

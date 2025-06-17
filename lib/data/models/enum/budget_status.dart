@@ -26,9 +26,9 @@ enum BudgetStatus {
       case BudgetStatus.paid:
         return context.strings.paid;
       case BudgetStatus.booked:
-        return context.strings.planned;
+        return context.strings.booked;
       case BudgetStatus.planning:
-        return context.strings.remaining;
+        return context.strings.planning;
     }
   }
 
@@ -40,9 +40,9 @@ enum BudgetStatus {
     switch (this) {
       case BudgetStatus.paid:
         return paid();
-      case BudgetStatus.planning:
-        return planning();
       case BudgetStatus.booked:
+        return booked();
+      case BudgetStatus.planning:
         return planning();
     }
   }

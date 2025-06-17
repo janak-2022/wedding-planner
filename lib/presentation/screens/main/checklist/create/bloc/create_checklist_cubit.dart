@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_checklist_cubit.freezed.dart';
-
 part 'create_checklist_state.dart';
 
 class CreateChecklistCubit extends Cubit<CreateChecklistState> {
@@ -47,7 +46,9 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
   }
 
   Future<void> onSelectCategory(BuildContext context) async {
-    final result = await CategoriesRoute().push<Category?>(context);
+    final result = await CategoriesRoute(
+      $extra: category.value,
+    ).push<Category?>(context);
     if (result != null) {
       category.value = result;
     }

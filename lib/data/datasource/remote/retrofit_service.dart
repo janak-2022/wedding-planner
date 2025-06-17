@@ -278,6 +278,12 @@ abstract class RetrofitService {
     @Body() CreateExpenseParam params,
   );
 
+  @PUT(epUpdateBudget)
+  Future<HttpResponse<GenericResponse<FileUploadData>>> updateBudget(
+    @Path(pkId) String id,
+    @Body() CreateExpenseParam params,
+  );
+
   @GET(epBudgetDetails)
   Future<HttpResponse<GenericResponse<Budget>>> getBudgetDetails(
     @Path(pkId) String id,

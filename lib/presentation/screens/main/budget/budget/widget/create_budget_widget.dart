@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -47,7 +46,7 @@ class _CreateBudgetWidgetState extends State<CreateBudgetWidget> {
           InputTextWidget(
             controller: name,
             hintText: context.strings.enterAmount,
-            prefixIcon: SvgPicture.asset(AppIcons.icCurrencyEuro),
+            prefixIcon: CurrencyIconWidget(),
             textInputAction: TextInputAction.done,
             autoValidateMode: AutovalidateMode.onUserInteraction,
             validator: (value) => context.validator.validateEmptyField(

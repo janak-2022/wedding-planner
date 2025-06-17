@@ -57,7 +57,7 @@ class TabBudgetStatusWidget extends StatelessWidget {
                     _BudgetContentWidget(
                       items: items,
                       onTap: (value) {
-                        //cubit.onCreateChecklistTap(context, id: value.id);
+                        cubit.onCreateExpenseRouteTap(context, id: value.id);
                       },
                       onSelect: (value, index) {
                         final index = snapshot.indexWhere(

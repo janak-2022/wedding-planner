@@ -8,6 +8,8 @@ abstract interface class BudgetDataSource {
 
   Future<GenericResponse<Budget>> createExpense(CreateExpenseParam params);
 
+  Future<GenericResponse<Budget>> updateBudget(CreateExpenseParam params);
+
   Future<GenericResponse<Budget>> getBudgetDetails(String params);
 
   Future<BudgetAnalytics> getAnalytics(AnalyticsParams params);
@@ -159,6 +161,44 @@ class BudgetDataSourceImpl implements BudgetDataSource {
       throw ApiException(
         statusCode: response.status,
         message: response.message,
+      );
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<Budget>> updateBudget(
+      CreateExpenseParam params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _retrofitService.updateBudget(params.id ?? '', params);
+      });
+
+      final items = response.data?.details ?? [];
+
+      if (items.isNotEmpty) {
+        await Future.wait(
+          items.mapIndexed((index, item) {
+            return requestUpload(
+              _networkInfo,
+              _retrofitService,
+              endpoint: item.data.url,
+              filePath: params.attachments?[index] ?? '',
+              fields: item.data.fields,
+            );
+          }).toList(),
+          eagerError: true,
+        );
+      }
+
+      final details = await getBudgetDetails(params.id ?? '');
+
+      return GenericResponse.success(
+        message: response.message,
+        data: details.data,
       );
     } on ApiException {
       rethrow;
