@@ -121,6 +121,7 @@ class _ChecklistScreenState extends State<ChecklistScreen>
                     child: TabBar(
                       controller: _tabController,
                       tabAlignment: TabAlignment.fill,
+                      labelPadding: EdgeInsets.zero,
                       tabs: tabs.map((label) => Tab(text: label)).toList(),
                       onTap: (index) {
                         if (state.isLoading || state.isRefreshing) {

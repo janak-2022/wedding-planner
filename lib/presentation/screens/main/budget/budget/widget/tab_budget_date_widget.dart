@@ -40,7 +40,8 @@ class TabBudgetDateWidget extends StatelessWidget {
                         return CountHeaderWidget(
                           suffix: data.getCurrency().symbol,
                           title: context.strings.totalBudget,
-                          onEditTap: () {},
+                          onEditTap: () =>
+                              cubit.onUpdateBudget(context, snapshot),
                           items: [
                             CountData(
                               count: _countStatus(items, BudgetStatus.paid),
