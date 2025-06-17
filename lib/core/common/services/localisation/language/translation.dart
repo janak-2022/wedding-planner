@@ -623,6 +623,8 @@ abstract interface class Translation {
 
   String get deleteTaskMessage;
 
+  String get deleteBudgetMessage;
+
   String get tasksDone;
 
   String get overdue;

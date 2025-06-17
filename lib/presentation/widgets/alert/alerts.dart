@@ -3,15 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-Future<T?> _showAlert<T>({
-  required BuildContext context,
-  required Widget child,
-}) {
-  return showDialog<T>(
-    context: context,
-    barrierDismissible: false,
-    builder: (context) => child,
-  );
+Future<T?> _showAlert<T>({required BuildContext context, required Widget child}) {
+  return showDialog<T>(context: context, barrierDismissible: false, builder: (context) => child);
 }
 
 Future<bool?> showConfirmationDialog(
@@ -26,12 +19,8 @@ Future<bool?> showConfirmationDialog(
     child: AlertDialog(
       title: Text(title ?? context.strings.appName),
       content: Text(message),
-      titleTextStyle: context.textStyles.textStyle22.copyWith(
-        fontWeight: FontWeight.w700,
-      ),
-      contentTextStyle: context.textStyles.textStyle14.copyWith(
-        color: AppColors.cTextLight,
-      ),
+      titleTextStyle: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+      contentTextStyle: context.textStyles.textStyle14.copyWith(color: AppColors.cTextLight),
       backgroundColor: Colors.white,
       titlePadding: EdgeInsets.symmetric(vertical: 16, horizontal: 22),
       contentPadding: EdgeInsets.only(left: 22, right: 22, bottom: 20),
@@ -81,12 +70,8 @@ Future<bool?> showInformationDialog(
       contentPadding: EdgeInsets.only(left: 16, top: 5, right: 16, bottom: 20),
       actionsPadding: EdgeInsets.symmetric(vertical: 14, horizontal: 16),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      titleTextStyle: context.textStyles.textStyle22.copyWith(
-        fontWeight: FontWeight.w700,
-      ),
-      contentTextStyle: context.textStyles.textStyle14.copyWith(
-        color: AppColors.cTextLight,
-      ),
+      titleTextStyle: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+      contentTextStyle: context.textStyles.textStyle14.copyWith(color: AppColors.cTextLight),
       actions: <Widget>[
         ButtonWidget.elevated(
           text: positiveLabel ?? context.strings.yes,
@@ -140,16 +125,12 @@ Future<T?> showCustomDialog<T>(
             SizedBox(height: 10),
             Text(
               title,
-              style: context.textStyles.textStyle22.copyWith(
-                fontWeight: FontWeight.w700,
-              ),
+              style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
             ),
             SizedBox(height: 6),
             Text(
               message,
-              style: context.textStyles.textStyle14.copyWith(
-                color: AppColors.cTextLight,
-              ),
+              style: context.textStyles.textStyle14.copyWith(color: AppColors.cTextLight),
             ),
             SizedBox(height: 20),
             actions,
@@ -170,10 +151,7 @@ Future<bool?> showLogoutDialog(BuildContext context) {
   );
 }
 
-Future<bool?> showInvitationInformationDialog(
-  BuildContext context, {
-  required String message,
-}) {
+Future<bool?> showInvitationInformationDialog(BuildContext context, {required String message}) {
   return showInformationDialog(
     context,
     title: context.strings.information,
@@ -182,10 +160,7 @@ Future<bool?> showInvitationInformationDialog(
   );
 }
 
-Future<bool?> showDeleteConfirmationDialog(
-  BuildContext context, {
-  required String message,
-}) {
+Future<bool?> showDeleteConfirmationDialog(BuildContext context, {required String message}) {
   return showCustomDialog(
     context,
     icon: AppIcons.icDelete,
@@ -291,7 +266,7 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position) async {
 
     return result?.id;
   }
-  return '';
+  return null;
 }
 
 Future<String?> showMoveTaskDialog(BuildContext context, int position) async {
@@ -306,7 +281,7 @@ Future<String?> showMoveTaskDialog(BuildContext context, int position) async {
   } else if (position == 1) {
     final result = await showFixedHeightBottomSheetDialog<DateTime>(
       context,
-      child: ChecklistDateMoveWidget(),
+      child: DateMoveWidget(),
       fixedHeight: 280,
     );
 
@@ -333,7 +308,41 @@ Future<String?> showMoveTaskDialog(BuildContext context, int position) async {
 
     return result?.toJson();
   }
-  return '';
+  return null;
+}
+
+Future<String?> showMoveBudgetDialog(BuildContext context, int position) async {
+  if (position == 0) {
+    final result = await showFixedHeightBottomSheetDialog<BudgetStatus>(
+      context,
+      child: BudgetStatusMoveWidget(),
+      fixedHeight: 450,
+    );
+
+    return result?.toJson();
+  } else if (position == 1) {
+    final result = await showFixedHeightBottomSheetDialog<DateTime>(
+      context,
+      child: DateMoveWidget(),
+      fixedHeight: 280,
+    );
+
+    return result?.toIso8601String();
+  } else if (position == 2) {
+    final cubit = context.read<CategoriesCubit>();
+
+    final result = await showFixedHeightBottomSheetDialog<Category>(
+      context,
+      child: CategorySelectionBottomSheetWidget(
+        items: cubit.items.value,
+        error: context.strings.erSelectCategoryItemEmpty,
+      ),
+      fixedHeight: 500,
+    );
+
+    return result?.id;
+  }
+  return null;
 }
 
 Future<String?> showDownloadAlert(
@@ -345,9 +354,7 @@ Future<String?> showDownloadAlert(
     context: context,
     child: AlertDialog(
       title: Text(context.strings.downloading),
-      titleTextStyle: context.textStyles.textStyle22.copyWith(
-        fontWeight: FontWeight.w700,
-      ),
+      titleTextStyle: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
       backgroundColor: Colors.white,
       titlePadding: EdgeInsets.symmetric(vertical: 16, horizontal: 20),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -356,10 +363,7 @@ Future<String?> showDownloadAlert(
   );
 }
 
-Future<bool?> showConfirmationAlert(
-  BuildContext context, {
-  required String message,
-}) async {
+Future<bool?> showConfirmationAlert(BuildContext context, {required String message}) async {
   return showCustomDialog<bool>(
     context,
     icon: AppIcons.icConfirmation,
@@ -387,10 +391,7 @@ Future<bool?> showConfirmationAlert(
   );
 }
 
-Future<String?> showCreateBudgetAlert(
-  BuildContext context, {
-  String? budget,
-}) async {
+Future<String?> showCreateBudgetAlert(BuildContext context, {String? budget}) async {
   return await showFixedHeightBottomSheetDialog<String>(
     context,
     fixedHeight: 250,

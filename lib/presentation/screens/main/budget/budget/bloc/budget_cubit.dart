@@ -147,7 +147,7 @@ class BudgetCubit extends Cubit<BudgetState> {
   }
 
   Future<void> onMoveBudgets(BuildContext context) async {
-    final result = await showMoveTaskDialog(context, currentPage.value);
+    final result = await showMoveBudgetDialog(context, currentPage.value);
 
     if (result != null) {
       LoadingDialog(context).show();
@@ -175,7 +175,7 @@ class BudgetCubit extends Cubit<BudgetState> {
   Future<void> onDeleteBudgets(BuildContext context) async {
     final result = await showDeleteConfirmationDialog(
       context,
-      message: context.strings.deleteTaskMessage,
+      message: context.strings.deleteBudgetMessage,
     );
 
     if (result == true) {
