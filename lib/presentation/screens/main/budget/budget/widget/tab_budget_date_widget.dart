@@ -84,11 +84,7 @@ class TabBudgetDateWidget extends StatelessWidget {
 }
 
 class _BudgetContentWidget extends StatelessWidget {
-  const _BudgetContentWidget({
-    required this.items,
-    required this.onTap,
-    required this.onSelect,
-  });
+  const _BudgetContentWidget({required this.items, required this.onTap, required this.onSelect});
 
   final List<BudgetGroup> items;
   final void Function(Budget item) onTap;
@@ -157,8 +153,7 @@ class _CollapsibleSectionWidget extends StatefulWidget {
   final Widget selectionWidget;
 
   @override
-  State<_CollapsibleSectionWidget> createState() =>
-      _CollapsibleSectionWidgetState();
+  State<_CollapsibleSectionWidget> createState() => _CollapsibleSectionWidgetState();
 }
 
 class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
@@ -172,12 +167,6 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final completed = widget.item.budgets
-        .where((e) => e.status == BudgetStatus.paid)
-        .length;
-
-    final total = widget.item.budgets.length;
-
     return ValueListenableBuilder(
       valueListenable: _isExpanded,
       builder: (context, snapshot, _) {
@@ -222,7 +211,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            '${completed}/${total} ${context.strings.completed}',
+                            '${widget.item.paidCount}/${widget.item.count} ${context.strings.completed}',
                             style: context.textStyles.textStyle14.copyWith(
                               color: AppColors.cTextLight,
                               height: 1,
@@ -249,11 +238,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
 }
 
 class _BudgetDateWidget extends StatelessWidget {
-  const _BudgetDateWidget({
-    required this.item,
-    required this.onTap,
-    required this.onSelect,
-  });
+  const _BudgetDateWidget({required this.item, required this.onTap, required this.onSelect});
 
   final Budget item;
   final void Function(Budget item) onTap;
@@ -301,26 +286,28 @@ class _BudgetDateWidget extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      (item.date?.isBeforeToday ?? false) &&
-                              item.status != PaymentStatus.paid
+                      (item.date?.isBeforeToday ?? false) && item.status != PaymentStatus.paid
                           ? ColoredLabelWidget(text: context.strings.overdue)
                           : SizedBox.shrink(),
                       SizedBox(width: 8),
-                      // item.status?.when(
-                      //       paid: () => ColoredLabelWidget(
-                      //         text: context.strings.paid,
-                      //         background: Theme.of(context).primaryColor,
-                      //         foreground: Colors.white,
-                      //       ),
-                      //       pending: () => ColoredLabelWidget(
-                      //         text: context.strings.pending,
-                      //         background: Theme.of(
-                      //           context,
-                      //         ).primaryColor.withAlpha(150),
-                      //         foreground: Colors.white,
-                      //       ),
-                      //     ) ??
-                      //     SizedBox.shrink(),
+                      item.status?.when(
+                            paid: () => ColoredLabelWidget(
+                              text: context.strings.paid,
+                              background: Theme.of(context).primaryColor,
+                              foreground: Colors.white,
+                            ),
+                            booked: () => ColoredLabelWidget(
+                              text: context.strings.planning,
+                              background: Theme.of(context).primaryColor.withAlpha(150),
+                              foreground: Theme.of(context).primaryColorDark,
+                            ),
+                            planning: () => ColoredLabelWidget(
+                              text: context.strings.booked,
+                              background: Theme.of(context).primaryColor.withAlpha(200),
+                              foreground: Theme.of(context).primaryColorDark,
+                            ),
+                          ) ??
+                          SizedBox.shrink(),
                     ],
                   ),
                   SizedBox(height: 8),
