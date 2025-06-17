@@ -24,59 +24,55 @@ class _CreateExpenseScreenState extends State<CreateExpenseScreen> {
 
     return ValueListenableBuilder(
       valueListenable: cubit.budget,
-      builder: (context, snapshot, child) {
+      builder: (context, snapshot, _) {
         return ScaffoldWidget(
           appBar: AppBarWidget(
-            title: snapshot != null
-                ? context.strings.editExpense
-                : context.strings.addExpense,
+            title: snapshot != null ? context.strings.editExpense : context.strings.addExpense,
             onBack: () => context.pop(snapshot),
           ),
-          body: child ?? SizedBox.shrink(),
-        );
-      },
-      child: BlocBuilder<CreateExpenseCubit, CreateExpenseState>(
-        buildWhen: (_, state) {
-          return state.maybeWhen(submit: () => false, orElse: () => true);
-        },
-        builder: (_, state) {
-          return state.maybeWhen(
-            loading: () => Center(child: LoadingWidget()),
-            orElse: () => SafeArea(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                child: Form(
-                  key: cubit.formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _BudgetExpanseTitleWidget(),
-                      SizedBox(height: 10),
-                      _BudgetCategoryWidget(),
-                      SizedBox(height: 10),
-                      _BudgetAmountWidget(),
-                      SizedBox(height: 10),
-                      _BudgetPaymentTabsWidget(),
-                      SizedBox(height: 10),
-                      _BudgetNotesWidget(),
-                      SizedBox(height: 10),
-                      _BudgetAddAttachmentWidget(),
-                      SizedBox(height: 16),
-                      _BudgetPaymentWidget(),
-                      SizedBox(height: 10),
-                      _BudgetPendingPaymentWidget(),
-                      SizedBox(height: 10),
-                      _BudgetSupplierWidget(),
-                      SizedBox(height: 32),
-                      _BudgetBottomBarWidget(),
-                    ],
+          body: BlocBuilder<CreateExpenseCubit, CreateExpenseState>(
+            buildWhen: (_, state) {
+              return state.maybeWhen(submit: () => false, orElse: () => true);
+            },
+            builder: (_, state) {
+              return state.maybeWhen(
+                loading: () => Center(child: LoadingWidget()),
+                orElse: () => SafeArea(
+                  child: SingleChildScrollView(
+                    padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                    child: Form(
+                      key: cubit.formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _BudgetExpanseTitleWidget(),
+                          SizedBox(height: 10),
+                          _BudgetCategoryWidget(),
+                          SizedBox(height: 10),
+                          _BudgetAmountWidget(),
+                          SizedBox(height: 10),
+                          _BudgetPaymentTabsWidget(),
+                          SizedBox(height: 10),
+                          _BudgetNotesWidget(),
+                          SizedBox(height: 10),
+                          _BudgetAddAttachmentWidget(),
+                          SizedBox(height: 16),
+                          _BudgetPaymentWidget(),
+                          _BudgetPendingPaymentWidget(),
+                          SizedBox(height: 10),
+                          _BudgetSupplierWidget(),
+                          SizedBox(height: 32),
+                          _BudgetBottomBarWidget(),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-          );
-        },
-      ),
+              );
+            },
+          ),
+        );
+      },
     );
   }
 }
@@ -95,10 +91,7 @@ class _BudgetExpanseTitleWidget extends StatelessWidget {
       textInputAction: TextInputAction.next,
       autoValidateMode: AutovalidateMode.onUserInteraction,
       validator: (value) {
-        return context.validator.validateEmptyField(
-          value,
-          context.strings.erTitleEmpty,
-        );
+        return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
       },
     );
   }
@@ -142,10 +135,7 @@ class _BudgetAmountWidget extends StatelessWidget {
       textInputAction: TextInputAction.next,
       autoValidateMode: AutovalidateMode.onUserInteraction,
       validator: (value) {
-        return context.validator.validateEmptyField(
-          value,
-          context.strings.erTitleEmpty,
-        );
+        return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
       },
     );
   }
@@ -175,10 +165,7 @@ class _BudgetPaymentTabsWidget extends StatelessWidget {
           ),
           segments: segments,
           validator: (value) {
-            return context.validator.validateEmptyField(
-              value,
-              context.strings.erPaymentTypeEmpty,
-            );
+            return context.validator.validateEmptyField(value, context.strings.erPaymentTypeEmpty);
           },
           onTabSelected: (value, index) {
             cubit.status.value = BudgetStatus.values[index];
@@ -245,9 +232,7 @@ class _BudgetPaymentWidget extends StatelessWidget {
               children: [
                 Text(
                   context.strings.payment,
-                  style: context.textStyles.textStyle16.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
                 ),
                 SizedBox(width: 4),
                 InfoIconWidget(size: 16, onTap: () {}),
@@ -264,13 +249,12 @@ class _BudgetPaymentWidget extends StatelessWidget {
                             shrinkWrap: true,
                             physics: NeverScrollableScrollPhysics(),
                             itemCount: snapshot.length,
-                            separatorBuilder: (_, _) =>
-                                Divider(height: 20, thickness: 1),
+                            separatorBuilder: (_, _) => Divider(height: 20, thickness: 1),
                             itemBuilder: (context, index) {
                               return _BudgetPaymentItems(snapshot[index]);
                             },
                           ),
-                    SizedBox(height: 16),
+                          SizedBox(height: 16),
                         ]
                       : [],
                   TextButton.icon(
@@ -317,15 +301,11 @@ class _BudgetPaymentItems extends StatelessWidget {
             children: [
               Text(
                 item.title,
-                style: context.textStyles.textStyle14.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: context.textStyles.textStyle14.copyWith(fontWeight: FontWeight.w600),
               ),
               Text(
                 item.dueDate?.todMMMYy() ?? '',
-                style: context.textStyles.textStyle14.copyWith(
-                  color: AppColors.cTextLight,
-                ),
+                style: context.textStyles.textStyle14.copyWith(color: AppColors.cTextLight),
               ),
             ],
           ),
@@ -371,29 +351,31 @@ class _BudgetPaymentItems extends StatelessWidget {
 
 class _BudgetPendingPaymentWidget extends StatelessWidget {
   const _BudgetPendingPaymentWidget();
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<CreateExpenseCubit>();
+    final pending = cubit.budget.value?.totalPending ?? 0;
 
-    return ContainerWidget(
-      padding: const EdgeInsets.all(12),
-      background: AppColors.pinkPrimarySwatch.shade200,
-      child: Row(
-        children: [
-          SvgPicture.asset(
-            AppIcons.icBudgetActive,
-            color: AppColors.pinkPrimarySwatch,
-          ),
-          const SizedBox(width: 10),
-          Text(context.strings.pendingPayment,
-              style: context.textStyles.textStyle12),
-          Text(
-            cubit.budget.value?.totalPending.toString() ?? '',
-            style: context.textStyles.textStyle12.copyWith(
-              fontWeight: FontWeight.w600,
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: ContainerWidget(
+        padding: const EdgeInsets.all(12),
+        background: Theme.of(context).primaryColor.withAlpha(100),
+        child: Row(
+          children: [
+            SvgPicture.asset(
+              AppIcons.icBudgetActive,
+              colorFilter: ColorFilter.mode(Theme.of(context).primaryColor, BlendMode.srcIn),
             ),
-          ),
-        ],
+            const SizedBox(width: 10),
+            Text(context.strings.pendingPayment, style: context.textStyles.textStyle12),
+            Text(
+              pending.toString(),
+              style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w600),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -404,16 +386,15 @@ class _BudgetSupplierWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return ContainerWidget(
       padding: const EdgeInsets.all(12),
-      background: AppColors.pinkPrimarySwatch.shade200,
+      background: Theme.of(context).primaryColor.withAlpha(100),
       child: Row(
         children: [
           SvgPicture.asset(
             AppIcons.icSupplierActive,
-            color: AppColors.pinkPrimarySwatch,
+            colorFilter: ColorFilter.mode(Theme.of(context).primaryColor, BlendMode.srcIn),
           ),
           const SizedBox(width: 10),
           Text('Go to Supplier ', style: context.textStyles.textStyle12),
-
           Text(
             'Cinderella Dresses',
             style: context.textStyles.textStyle12.copyWith(

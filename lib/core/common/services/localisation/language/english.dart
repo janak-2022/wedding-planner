@@ -1055,7 +1055,7 @@ class English implements Translation {
 
   @override
   String get paymentDeleteConfirmation =>
-      'Are you sure you want to delete this Task? This action cannot be undone.';
+      'Are you sure you want to delete this Payment? This action cannot be undone.';
 
   @override
   String get confirmationPaymentMessage =>

@@ -149,6 +149,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
     if (result != null) {
       final items = [...payments.value];
       if (result.deleted) {
+        // Delete from api
         items.removeWhere((e) => e.id == result.id);
       } else {
         if (items.any((e) => e.id == result.id)) {
