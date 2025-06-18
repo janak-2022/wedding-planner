@@ -353,7 +353,11 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
     final items = data.map((e) {
       return MultiChartData(
         label: e.name,
-        values: [e.todoCount, e.inProgressCount, e.doneCount],
+          values: [
+            ChartData(value: e.todoCount, label: context.strings.todo),
+            ChartData(value: e.inProgressCount, label: context.strings.inProgress),
+            ChartData(value: e.doneCount, label: context.strings.done),
+          ]
       );
     }).toList();
 

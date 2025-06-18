@@ -94,10 +94,7 @@ class _AnalyticsContentWidget extends StatelessWidget {
 }
 
 class _AnalyticsOverviewWidget extends StatelessWidget {
-  const _AnalyticsOverviewWidget({
-    required this.totalBudget,
-    required this.totalPaid,
-  });
+  const _AnalyticsOverviewWidget({required this.totalBudget, required this.totalPaid});
 
   final int totalBudget;
   final int totalPaid;
@@ -142,17 +139,13 @@ class _AnalyticsOverviewWidget extends StatelessWidget {
           children: [
             Text(
               title,
-              style: context.textStyles.textStyle12.copyWith(
-                color: AppColors.cTextLight,
-              ),
+              style: context.textStyles.textStyle12.copyWith(color: AppColors.cTextLight),
             ),
             ProfileBuilderWidget(
               builder: (context, data) {
                 return Text(
                   '${data.getCurrency().symbol}${count}',
-                  style: context.textStyles.textStyle24.copyWith(
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: context.textStyles.textStyle24.copyWith(fontWeight: FontWeight.w500),
                 );
               },
             ),
@@ -182,10 +175,7 @@ class _AnalyticsStatusWidget extends StatelessWidget {
         planning: () => context.strings.booked,
       );
 
-      return ChartData(
-        value: e.count,
-        label: status ?? context.strings.notSelected,
-      );
+      return ChartData(value: e.count, label: status ?? context.strings.notSelected);
     }).toList();
 
     items.sort((a, b) {
@@ -213,7 +203,10 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
     final items = data.map((e) {
       return MultiChartData(
         label: e.name,
-        values: [e.totalPaid, e.totalPending],
+        values: [
+          ChartData(value: e.totalPaid, label: context.strings.paid),
+          ChartData(value: e.totalPending, label: context.strings.pending),
+        ],
       );
     }).toList();
 
@@ -243,9 +236,7 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
                         label: Text(context.strings.date),
                         iconAlignment: IconAlignment.end,
                         icon: InfoIconWidget(size: 16, onTap: () {}),
-                        style: TextButton.styleFrom(
-                          foregroundColor: AppColors.cTextDark,
-                        ),
+                        style: TextButton.styleFrom(foregroundColor: AppColors.cTextDark),
                         onPressed: () {
                           showInvitationInformationDialog(
                             context,
@@ -255,9 +246,7 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
                       ),
                       Text(
                         '${context.strings.date}: ${snapshot.toStartDate()} - ${snapshot.toEndDate()}',
-                        style: context.textStyles.textStyle12.copyWith(
-                          color: AppColors.cTextLight,
-                        ),
+                        style: context.textStyles.textStyle12.copyWith(color: AppColors.cTextLight),
                       ),
                     ],
                   ),
@@ -303,17 +292,10 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: AppColors.cTabBackground,
-                shape: BoxShape.circle,
-              ),
+              decoration: BoxDecoration(color: AppColors.cTabBackground, shape: BoxShape.circle),
               child: icon != null
                   ? CategoryIconWidget(icon: icon, size: 24)
-                  : SvgPicture.asset(
-                      AppIcons.icCategory,
-                      width: 24,
-                      height: 24,
-                    ),
+                  : SvgPicture.asset(AppIcons.icCategory, width: 24, height: 24),
             ),
             SizedBox(width: 10),
             Expanded(
@@ -326,15 +308,11 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        item.name.isNotEmpty
-                            ? item.name
-                            : context.strings.others,
-                        style: context.textStyles.textStyle14.copyWith(
-                          height: 1,
-                        ),
+                        item.name.isNotEmpty ? item.name : context.strings.others,
+                        style: context.textStyles.textStyle14.copyWith(height: 1),
                       ),
                       Text(
-                        '${item.count}/${item.totalAllocated}',
+                        '${item.totalUtilized}/${item.totalAllocated}',
                         style: context.textStyles.textStyle12.copyWith(
                           color: AppColors.cTextLight,
                           fontWeight: FontWeight.w500,
@@ -347,16 +325,9 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                   PrimerProgressBar(
                     showLegend: false,
                     maxTotalValue: item.totalAllocated,
-                    barStyle: SegmentedBarStyle(
-                      gap: 0.1,
-                      size: 6,
-                      padding: EdgeInsets.zero,
-                    ),
+                    barStyle: SegmentedBarStyle(gap: 0.1, size: 6, padding: EdgeInsets.zero),
                     segments: [
-                      Segment(
-                        value: item.totalUtilized,
-                        color: Theme.of(context).primaryColor,
-                      ),
+                      Segment(value: item.totalUtilized, color: Theme.of(context).primaryColor),
                       Segment(
                         value: item.totalAllocated - item.totalUtilized,
                         color: Theme.of(context).primaryColor.getColorShade(10),
