@@ -1182,4 +1182,20 @@ class English implements Translation {
 
   @override
   String get deleteExpense => 'Delete Expense';
+
+  @override
+  String get erTableCapacityMessage =>
+      '%s has only a capacity of %s. You are trying to assign %s guests. Please select another table or reduce the number of guests.';
+
+  @override
+  String get erTableNoCapacityMessage =>
+      '%s has no available capacity. Please select a different table.';
+
+  @override
+  String get erAccommodationCapacityMessage =>
+      '%s has only a capacity of %s. You are trying to assign %s guests. Please select another accommodation or reduce the number of guests.';
+
+  @override
+  String get erAccommodationNoCapacityMessage =>
+      '%s has no available capacity. Please select a different accommodation.';
 }

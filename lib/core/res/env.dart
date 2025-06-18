@@ -13,7 +13,7 @@ enum Flavour {
 // env keys
 const ekEnv = 'env';
 const ekBaseUrl = 'base_url';
-const ekImageHost = 'image_host';
+const ekAppLink = 'app_link';
 
 // env variables
 const String env = String.fromEnvironment(ekEnv);

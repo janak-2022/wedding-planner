@@ -1,4 +1,5 @@
 {
   "env": "prod",
-  "base_url": "https://wedding-planner-backend.apps.openxcell.dev/"
+  "base_url": "https://wedding-planner-backend.apps.openxcell.dev/",
+  "app_link": "https://perfectweddingplanner.de/"
 }

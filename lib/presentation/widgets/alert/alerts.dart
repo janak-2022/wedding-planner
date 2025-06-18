@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -74,7 +75,7 @@ Future<bool?> showInformationDialog(
       contentTextStyle: context.textStyles.textStyle14.copyWith(color: AppColors.cTextLight),
       actions: <Widget>[
         ButtonWidget.elevated(
-          text: positiveLabel ?? context.strings.yes,
+          text: positiveLabel ?? context.strings.okay,
           autoResize: false,
           onPressed: () {
             context.pop(true);
@@ -198,7 +199,7 @@ Future<MenuType?> showMenuDialog(BuildContext context) async {
   );
 }
 
-Future<String?> showMoveGuestDialog(BuildContext context, int position) async {
+Future<String?> showMoveGuestDialog(BuildContext context, int position, int count) async {
   if (position == 0) {
     final result = await showFixedHeightBottomSheetDialog<Status>(
       context,
@@ -215,7 +216,24 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position) async {
       child: ItemSelectionBottomSheetWidget(
         icon: AppIcons.icTable,
         items: cubit.items.value,
+        showCapacity: true,
         error: context.strings.erSelectTableItemEmpty,
+        validate: (value) {
+          final available = value.capacity - value.allocated;
+          if (available < count) {
+            if(available == 0){
+              final values = [value.name];
+              final message = context.strings.erTableNoCapacityMessage.format(values);
+              showInformationDialog(context, title: context.strings.information, message: message);
+            } else {
+              final values = [value.name, available, count];
+              final message = context.strings.erTableCapacityMessage.format(values);
+              showInformationDialog(context, title: context.strings.information, message: message);
+            }
+            return false;
+          }
+          return true;
+        },
       ),
       fixedHeight: 500,
     );
@@ -259,7 +277,24 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position) async {
       child: ItemSelectionBottomSheetWidget(
         icon: AppIcons.icUsers,
         items: cubit.items.value,
+        showCapacity: true,
         error: context.strings.erSelectAccommodationItemEmpty,
+        validate: (value) {
+          final available = value.capacity - value.allocated;
+          if (available < count) {
+            if(available == 0){
+              final values = [value.name];
+              final message = context.strings.erAccommodationNoCapacityMessage.format(values);
+              showInformationDialog(context, title: context.strings.information, message: message);
+            } else {
+              final values = [value.name, available, count];
+              final message = context.strings.erAccommodationCapacityMessage.format(values);
+              showInformationDialog(context, title: context.strings.information, message: message);
+            }
+            return false;
+          }
+          return true;
+        },
       ),
       fixedHeight: 500,
     );

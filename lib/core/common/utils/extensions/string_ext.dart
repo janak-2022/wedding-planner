@@ -3,12 +3,13 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 extension StringExt on String? {
-  void showToast() {
+  void showToast({Toast? toastLength}) {
     if ((this ?? '').isNotEmpty) {
       Fluttertoast.showToast(
         msg: this!,
         backgroundColor: Color(0xFF515151),
         textColor: Colors.white,
+        toastLength: toastLength,
       );
     }
   }
@@ -63,9 +64,7 @@ extension StringExt on String? {
     return value
         .split(' ')
         .map(
-          (word) => word.isNotEmpty
-              ? word[0].toUpperCase() + word.substring(1).toLowerCase()
-              : '',
+          (word) => word.isNotEmpty ? word[0].toUpperCase() + word.substring(1).toLowerCase() : '',
         )
         .join(' ');
   }
@@ -95,7 +94,6 @@ extension StringExt on String? {
   }
 
   bool get isLocalFile {
-    return !(this?.startsWith('http') ?? false) &&
-        !(this?.startsWith('https') ?? false);
+    return !(this?.startsWith('http') ?? false) && !(this?.startsWith('https') ?? false);
   }
 }

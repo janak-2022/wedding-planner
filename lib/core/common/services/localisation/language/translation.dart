@@ -762,4 +762,12 @@ abstract interface class Translation {
   String get pendingPayment;
 
   String get deleteExpense;
+
+  String get erTableCapacityMessage;
+
+  String get erTableNoCapacityMessage;
+
+  String get erAccommodationCapacityMessage;
+
+  String get erAccommodationNoCapacityMessage;
 }
