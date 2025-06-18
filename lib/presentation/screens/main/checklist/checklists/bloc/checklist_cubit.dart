@@ -11,12 +11,14 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     this._getChecklistsUC,
     this._moveChecklistsUC,
     this._deleteChecklistsUC,
+    this._getCountsUC,
     this._exportUC,
   ) : super(const ChecklistState.initial());
 
   final GetChecklistsUC _getChecklistsUC;
   final MoveChecklistsUC _moveChecklistsUC;
   final DeleteChecklistsUC _deleteChecklistsUC;
+  final GetCountsUC _getCountsUC;
   final ExportUC _exportUC;
 
   final filter = ValueNotifier(ChecklistFilterData());
@@ -29,6 +31,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   final categoryRefreshKey = GlobalKey<RefreshIndicatorState>();
   final priorityRefreshKey = GlobalKey<RefreshIndicatorState>();
 
+  final counts = ValueNotifier(CountsData());
   final status = ValueNotifier<List<ChecklistGroup>>([]);
   final dates = ValueNotifier<List<ChecklistGroup>>([]);
   final categories = ValueNotifier<List<ChecklistGroup>>([]);
@@ -56,12 +59,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   }
 
   Future<void> getChecklists({bool refresh = false}) async {
-    final filters = [
-      status.value,
-      dates.value,
-      categories.value,
-      priorities.value,
-    ];
+    final filters = [status.value, dates.value, categories.value, priorities.value];
 
     if (filters[currentPage.value].isNotEmpty && !refresh) return;
 
@@ -83,8 +81,12 @@ class ChecklistCubit extends Cubit<ChecklistState> {
       tag: filter.value.getTags(),
     );
 
+    counts.value = await _getCountsUC.getChecklistCounts();
+
     (await _getChecklistsUC(params)).fold(
-      (error) => emit(ChecklistState.failed(error.message)),
+      (error) {
+        emit(ChecklistState.failed(error.message));
+      },
       (response) {
         if (currentPage.value == 0) {
           _onUpdateStatus(response);
@@ -256,7 +258,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   Future<void> onExportTasks(BuildContext context, FileType fileType) async {
     LoadingDialog(context).show();
 
-    final params = ExportParams(exportType: ExportType.guest, type: fileType);
+    final params = ExportParams(exportType: SegmentType.guest, type: fileType);
 
     (await _exportUC(params)).fold(
       (error) {
@@ -265,7 +267,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
       },
       (response) async {
         LoadingDialog(context).hide();
-        final fileName = response.getFileName(ExportType.checklist.name);
+        final fileName = response.getFileName(SegmentType.checklist.name);
         final result = await showDownloadAlert(
           context,
           filePath: response.filePath,

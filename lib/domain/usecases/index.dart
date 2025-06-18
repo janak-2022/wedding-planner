@@ -5,7 +5,7 @@ export 'category/index.dart';
 export 'checklist/index.dart';
 export 'dropdown/index.dart';
 export 'guest/index.dart';
-export 'import_export/index.dart';
+export 'master/index.dart';
 export 'password/index.dart';
 export 'profile/index.dart';
 export 'setup/index.dart';

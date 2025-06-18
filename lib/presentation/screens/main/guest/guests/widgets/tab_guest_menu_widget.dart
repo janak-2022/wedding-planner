@@ -24,23 +24,10 @@ class TabGuestMenuWidget extends BaseTabContainerWidget {
               return ValueListenableBuilder(
                 valueListenable: cubit.menu,
                 builder: (_, snapshot, child) {
-
-
                   return ListView(
                     padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                     children: [
-                      CountHeaderWidget(
-                        title: context.strings.totalGuests,
-                        items: List.generate(snapshot.length, (index) {
-                          final item = snapshot[index];
-                          return CountData(
-                            count: item.count,
-                            name: item.groupName.isNotEmpty
-                                ? item.groupName
-                                : context.strings.others,
-                          );
-                        }),
-                      ),
+                      _CountsHeaderWidget(),
                       SizedBox(height: 16),
                       _GuestMenuContentWidget(items: snapshot),
                       SizedBox(height: cubit.selection.value ? 80 : 70),
@@ -62,6 +49,32 @@ class TabGuestMenuWidget extends BaseTabContainerWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _CountsHeaderWidget extends StatelessWidget {
+  const _CountsHeaderWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.counts,
+      builder: (context, snapshot, _) {
+        final counts = snapshot.getMenus(context);
+
+        return CountHeaderWidget(
+          title: context.strings.totalGuests,
+          items: List.generate(counts.length, (index) {
+            return CountData(
+              count: counts[index].count,
+              name: counts[index].groupName,
+            );
+          }),
+        );
+      },
     );
   }
 }

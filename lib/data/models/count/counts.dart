@@ -1,0 +1,90 @@
+import 'package:collection/collection.dart';
+import 'package:flutter/material.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+part 'counts.freezed.dart';part 'counts.g.dart';
+
+@freezed
+abstract class CountsData with _$CountsData {
+  const CountsData._();
+
+  const factory CountsData({
+    @Default([]) List<Counts> status,
+    @Default([]) List<Counts> table,
+    @Default([]) List<Counts> menu,
+    @Default([]) List<Counts> relationship,
+    @Default([]) List<Counts> accommodation,
+  }) = _CountsData;
+
+  factory CountsData.fromJson(Map<String, dynamic> json) => _$CountsDataFromJson(json);
+
+  List<Counts> getStatus(BuildContext context) {
+    return Status.values.reversed.map((element) {
+      final item = status.firstWhereOrNull((e) => element == Status.fromString(e.groupName));
+      return item?.copyWith(groupName: element.localizedValue(context)) ??
+          Counts(groupName: element.localizedValue(context));
+    }).toList();
+  }
+
+  List<Counts> getTables(BuildContext context) {
+    return AllocationStatus.values.map((element) {
+      final item = table.firstWhereOrNull(
+        (e) => element == AllocationStatus.fromString(e.groupName),
+      );
+
+      if (item != null) {
+        return item.copyWith(groupName: element.localizedValue(context));
+      }
+      return Counts(groupName: element.localizedValue(context));
+    }).toList();
+  }
+
+  List<Counts> getMenus(BuildContext context) {
+    if (menu.length <= 2) return menu;
+
+    final items = menu.take(2).toList();
+    final count = menu.skip(2).fold<int>(0, (sum, item) => sum + item.count);
+
+    if (count > 0) {
+      items.add(Counts(groupName: context.strings.others, count: count));
+    }
+
+    return items;
+  }
+
+  List<Counts> getRelationship(BuildContext context) {
+    if (relationship.length <= 2) return relationship;
+
+    final items = relationship.take(2).toList();
+    final count = relationship.skip(2).fold<int>(0, (sum, item) => sum + item.count);
+
+    if (count > 0) {
+      items.add(Counts(groupName: context.strings.others, count: count));
+    }
+
+    return items;
+  }
+
+  List<Counts> getAccommodation(BuildContext context) {
+    return AllocationStatus.values.map((element) {
+      final item = accommodation.firstWhereOrNull(
+        (e) => element == AllocationStatus.fromString(e.groupName),
+      );
+
+      if (item != null) {
+        return item.copyWith(groupName: element.localizedValue(context));
+      }
+      return Counts(groupName: element.localizedValue(context));
+    }).toList();
+  }
+}
+
+@freezed
+abstract class Counts with _$Counts {
+  const Counts._();
+
+  const factory Counts({@Default(0) int count, @Default('') String groupName}) = _Counts;
+
+  factory Counts.fromJson(Map<String, dynamic> json) => _$CountsFromJson(json);
+}

@@ -3,7 +3,7 @@ import 'package:perfect_wedding_planner/index.dart';
 const pkId = 'id';
 const pkWId = 'w-id';
 const pkAttachment = 'attachment';
-const pkExport = 'import_export';
+const pkSegment = 'segment';
 const qkPage = "page";
 const qkLimit = "limit";
 
@@ -73,7 +73,6 @@ const epGuestAnalytics = '$_prefixWeddingGuest/analytics';
 const epGuestMove = '$_prefixWeddingGuest/move';
 const epGuestDelete = '$_prefixWeddingGuest/delete';
 const epGuestSearch = '$_prefixWeddingGuest/search';
-const epGuestCounts = '$_prefixWeddingGuest/count';
 
 //Checklist API
 const epChecklists = '$_prefixWeddingChecklist';
@@ -83,7 +82,6 @@ const epChecklistAnalytics = '$_prefixWeddingChecklist/analytics';
 const epChecklistMove = '$_prefixWeddingChecklist/move';
 const epChecklistDelete = '$_prefixWeddingChecklist/delete';
 const epChecklistSearch = '$_prefixWeddingChecklist/search';
-const epChecklistCounts = '$_prefixWeddingChecklist/count';
 
 // budget api
 const epBudgets = '$_prefixWeddingBudget';
@@ -93,7 +91,6 @@ const epBudgetAnalytics = '$_prefixWeddingBudget/analytics';
 const epBudgetMove = '$_prefixWeddingBudget/move';
 const epBudgetDelete = '$_prefixWeddingBudget/delete';
 const epBudgetSearch = '$_prefixWeddingBudget/search';
-const epBudgetCounts = '$_prefixWeddingBudget/count';
 
 // Category API
 const epCategories = '$_prefixWedding/${pkWId}/category';
@@ -108,4 +105,5 @@ const epWeddingCreate = '$_prefixWedding/create';
 const epWeddingUsers = '$_prefixWedding/${pkWId}/users';
 
 //import_export API
-const epExport = '$_prefixWedding/${pkWId}/{${pkExport}}/export';
+const epExport = '$_prefixWedding/${pkWId}/{${pkSegment}}/export';
+const epCounts = '$_prefixWedding/${pkWId}/{${pkSegment}}/count';

@@ -1,0 +1,9 @@
+import 'package:perfect_wedding_planner/index.dart';
+
+abstract interface class MasterRepository {
+  const MasterRepository();
+
+  ResultFuture<CountsData> getCounts(SegmentType params);
+
+  ResultFuture<Export> export(ExportParams params);
+}

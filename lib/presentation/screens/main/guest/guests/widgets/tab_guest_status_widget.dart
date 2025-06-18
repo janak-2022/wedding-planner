@@ -26,7 +26,6 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
               return ValueListenableBuilder(
                 valueListenable: cubit.status,
                 builder: (_, snapshot, _) {
-                  final counts = snapshot.reversed.toList();
                   return ValueListenableBuilder(
                     valueListenable: cubit.filter,
                     builder: (_, filter, _) {
@@ -40,24 +39,9 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
                       }
 
                       return ListView(
-                        padding: EdgeInsets.symmetric(
-                          vertical: 20,
-                          horizontal: 20,
-                        ),
+                        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                         children: [
-                          CountHeaderWidget(
-                            title: context.strings.totalGuests,
-                            items: List.generate(counts.length, (index) {
-                              final status = Status.fromString(
-                                counts[index].groupName,
-                              );
-
-                              return CountData(
-                                count: counts[index].count,
-                                name: status?.localizedValue(context) ?? '',
-                              );
-                            }),
-                          ),
+                          _CountsHeaderWidget(),
                           SizedBox(height: 16),
                           _GuestStatusContentWidget(items: items),
                           SizedBox(height: cubit.selection.value ? 80 : 70),
@@ -81,6 +65,29 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _CountsHeaderWidget extends StatelessWidget {
+  const _CountsHeaderWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.counts,
+      builder: (context, snapshot, _) {
+        final counts = snapshot.getStatus(context);
+
+        return CountHeaderWidget(
+          title: context.strings.totalGuests,
+          items: List.generate(counts.length, (index) {
+            return CountData(count: counts[index].count, name: counts[index].groupName);
+          }),
+        );
+      },
     );
   }
 }
@@ -134,9 +141,7 @@ class _GuestStatusContentWidget extends StatelessWidget {
                 final guests = [...item.guests]..[i] = value;
                 final t = item.copyWith(guests: guests);
 
-                final index = cubit.status.value.indexWhere(
-                  (e) => e.groupName == t.groupName,
-                );
+                final index = cubit.status.value.indexWhere((e) => e.groupName == t.groupName);
 
                 cubit.status.value = [...cubit.status.value]..[index] = t;
                 cubit.onUpdateCounter();
@@ -202,11 +207,7 @@ class _GuestListWidget extends StatelessWidget {
 }
 
 class _GuestInfoWidget extends StatelessWidget {
-  const _GuestInfoWidget({
-    required this.item,
-    required this.expanded,
-    required this.onTap,
-  });
+  const _GuestInfoWidget({required this.item, required this.expanded, required this.onTap});
 
   final Guest item;
   final bool expanded;
@@ -271,9 +272,7 @@ class _GuestInfoWidget extends StatelessWidget {
             child: Icon(
               Icons.arrow_back_ios_new_rounded,
               size: 16,
-              color: item.companions.isNotEmpty
-                  ? AppColors.cInputIcon
-                  : Colors.transparent,
+              color: item.companions.isNotEmpty ? AppColors.cInputIcon : Colors.transparent,
             ),
           ),
         ],
@@ -324,11 +323,7 @@ class _GuestMemberList extends StatelessWidget {
                 return Divider(height: 10, color: Colors.transparent);
               },
               itemBuilder: (context, index) {
-                return _GuestCompanionWidget(
-                  item: items[index],
-                  index: index,
-                  onTap: onTap,
-                );
+                return _GuestCompanionWidget(item: items[index], index: index, onTap: onTap);
               },
             ),
           );
@@ -336,11 +331,7 @@ class _GuestMemberList extends StatelessWidget {
 }
 
 class _GuestCompanionWidget extends StatelessWidget {
-  const _GuestCompanionWidget({
-    required this.item,
-    required this.index,
-    required this.onTap,
-  });
+  const _GuestCompanionWidget({required this.item, required this.index, required this.onTap});
 
   final Guest item;
   final int index;
@@ -399,10 +390,7 @@ class _GuestCompanionWidget extends StatelessWidget {
                     ? [
                         SizedBox(height: 8),
                         ColoredLabelWidget(
-                          text: getMainGuestName(
-                            context,
-                            item.mainGuest?.fullName ?? '',
-                          ),
+                          text: getMainGuestName(context, item.mainGuest?.fullName ?? ''),
                           background: AppColors.bluePrimarySwatch.shade200,
                           foreground: Theme.of(context).primaryColorDark,
                         ),

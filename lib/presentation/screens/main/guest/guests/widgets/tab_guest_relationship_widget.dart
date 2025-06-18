@@ -27,17 +27,7 @@ class TabGuestRelationshipWidget extends BaseTabContainerWidget {
                   return ListView(
                     padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                     children: [
-                      CountHeaderWidget(
-                        title: context.strings.totalGuests,
-                        items: List.generate(snapshot.length, (index) {
-                          return CountData(
-                            count: snapshot[index].count,
-                            name: snapshot[index].groupName.isNotEmpty
-                                ? snapshot[index].groupName
-                                : context.strings.others,
-                          );
-                        }),
-                      ),
+                      _CountsHeaderWidget(),
                       SizedBox(height: 16),
                       _GuestRelationshipContentWidget(items: snapshot),
                       SizedBox(height: cubit.selection.value ? 80 : 70),
@@ -59,6 +49,32 @@ class TabGuestRelationshipWidget extends BaseTabContainerWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _CountsHeaderWidget extends StatelessWidget {
+  const _CountsHeaderWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.counts,
+      builder: (context, snapshot, _) {
+        final counts = snapshot.getRelationship(context);
+
+        return CountHeaderWidget(
+          title: context.strings.totalGuests,
+          items: List.generate(counts.length, (index) {
+            return CountData(
+              count: counts[index].count,
+              name: counts[index].groupName,
+            );
+          }),
+        );
+      },
     );
   }
 }

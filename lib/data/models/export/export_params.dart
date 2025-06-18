@@ -10,7 +10,7 @@ abstract class ExportParams with _$ExportParams {
 
   const factory ExportParams({
     @JsonKey(includeFromJson: false, includeToJson: false)
-    ExportType? exportType,
+    SegmentType? exportType,
     FileType? type,
   }) = _ExportParams;
 

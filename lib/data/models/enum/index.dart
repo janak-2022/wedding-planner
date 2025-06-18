@@ -10,3 +10,4 @@ export 'payment_status.dart';
 export 'status.dart';
 export 'task_priority.dart';
 export 'task_status.dart';
+export 'allocation_status.dart';

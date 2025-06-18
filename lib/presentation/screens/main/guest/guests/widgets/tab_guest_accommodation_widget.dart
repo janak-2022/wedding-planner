@@ -7,17 +7,6 @@ import 'package:perfect_wedding_planner/index.dart';
 class TabGuestAccommodationWidget extends BaseTabContainerWidget {
   const TabGuestAccommodationWidget({super.key});
 
-  String _getTitle(BuildContext context, String name) {
-    if (name == 'notAllocated') {
-      return context.strings.notAllocated;
-    } else if (name == 'partiallyFilled') {
-      return context.strings.partiallyFilled;
-    } else if (name == 'allocatedFully') {
-      return context.strings.allocatedFully;
-    }
-    return context.strings.notSelected;
-  }
-
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<GuestsCubit>();
@@ -37,20 +26,10 @@ class TabGuestAccommodationWidget extends BaseTabContainerWidget {
               return ValueListenableBuilder(
                 valueListenable: cubit.accommodation,
                 builder: (_, snapshot, _) {
-                  final counts = snapshot.reversed.toList();
-
                   return ListView(
                     padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                     children: [
-                      CountHeaderWidget(
-                        title: context.strings.totalGuests,
-                        items: List.generate(snapshot.length, (index) {
-                          return CountData(
-                            count: counts[index].count,
-                            name: _getTitle(context, counts[index].groupName),
-                          );
-                        }),
-                      ),
+                      _CountsHeaderWidget(),
                       SizedBox(height: 16),
                       _GuestAccommodationContentWidget(items: snapshot),
                       SizedBox(height: cubit.selection.value ? 80 : 70),
@@ -76,21 +55,33 @@ class TabGuestAccommodationWidget extends BaseTabContainerWidget {
   }
 }
 
+class _CountsHeaderWidget extends StatelessWidget {
+  const _CountsHeaderWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<GuestsCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.counts,
+      builder: (context, snapshot, _) {
+        final counts = snapshot.getAccommodation(context);
+
+        return CountHeaderWidget(
+          title: context.strings.totalGuests,
+          items: List.generate(counts.length, (index) {
+            return CountData(count: counts[index].count, name: counts[index].groupName);
+          }),
+        );
+      },
+    );
+  }
+}
+
 class _GuestAccommodationContentWidget extends StatelessWidget {
   const _GuestAccommodationContentWidget({required this.items});
 
   final List<GuestGroup> items;
-
-  String _getTitle(BuildContext context, String name) {
-    if (name == 'notAllocated') {
-      return context.strings.notAllocated;
-    } else if (name == 'partiallyFilled') {
-      return context.strings.partiallyFilled;
-    } else if (name == 'allocatedFully') {
-      return context.strings.allocatedFully;
-    }
-    return context.strings.notSelected;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -104,8 +95,10 @@ class _GuestAccommodationContentWidget extends StatelessWidget {
       itemBuilder: (_, index) {
         final item = items[index];
 
+        final status = AllocationStatus.fromString(item.groupName);
+
         return CollapsibleSectionWidget(
-          title: _getTitle(context, item.groupName),
+          title: status?.localizedValue(context) ?? context.strings.notSelected,
           count: item.count.toString(),
           selectionWidget: cubit.selection.value
               ? Padding(
@@ -207,11 +200,7 @@ class _AccommodationListWidget extends StatelessWidget {
 }
 
 class _AccommodationInfoWidget extends StatelessWidget {
-  const _AccommodationInfoWidget({
-    required this.item,
-    required this.expanded,
-    required this.onTap,
-  });
+  const _AccommodationInfoWidget({required this.item, required this.expanded, required this.onTap});
 
   final GuestAccommodation item;
   final bool expanded;
@@ -261,11 +250,7 @@ class _AccommodationInfoWidget extends StatelessWidget {
           ),
           Transform.rotate(
             angle: expanded ? math.pi / 2 : -math.pi / 2,
-            child: Icon(
-              Icons.arrow_back_ios_new_rounded,
-              size: 16,
-              color: AppColors.cInputIcon,
-            ),
+            child: Icon(Icons.arrow_back_ios_new_rounded, size: 16, color: AppColors.cInputIcon),
           ),
         ],
       ),
@@ -344,9 +329,7 @@ class _AccommodationDetailWidget extends StatelessWidget {
                         SizedBox(height: 8),
                         Text(
                           item.relationship?.name ?? '',
-                          style: context.textStyles.textStyle12.copyWith(
-                            height: 1,
-                          ),
+                          style: context.textStyles.textStyle12.copyWith(height: 1),
                         ),
                       ]
                     : [],

@@ -12,12 +12,14 @@ class GuestsCubit extends Cubit<GuestsState> {
     this._getGuestsUC,
     this._moveGuestsUC,
     this._deleteGuestsUC,
+    this._getCountsUC,
     this._exportUC,
   ) : super(const GuestsState.initial());
 
   final GetGuestsUC _getGuestsUC;
   final MoveGuestsUC _moveGuestsUC;
   final DeleteGuestsUC _deleteGuestsUC;
+  final GetCountsUC _getCountsUC;
   final ExportUC _exportUC;
 
   final filter = ValueNotifier(GuestFilterData());
@@ -31,6 +33,7 @@ class GuestsCubit extends Cubit<GuestsState> {
   final relationRefreshKey = GlobalKey<RefreshIndicatorState>();
   final accommodationRefreshKey = GlobalKey<RefreshIndicatorState>();
 
+  final counts = ValueNotifier(CountsData());
   final status = ValueNotifier<List<GuestGroup>>([]);
   final table = ValueNotifier<List<GuestGroup>>([]);
   final menu = ValueNotifier<List<GuestGroup>>([]);
@@ -159,8 +162,13 @@ class GuestsCubit extends Cubit<GuestsState> {
       tag: filter.value.getTags(),
     );
 
+
+    counts.value = await _getCountsUC.getGuestCounts();
+
     (await _getGuestsUC(params)).fold(
-      (error) => emit(GuestsState.failed(error.message)),
+      (error) {
+        emit(GuestsState.failed(error.message));
+      },
       (response) {
         if (currentPage.value == 0) {
           _onUpdateStatus(response.data ?? []);
@@ -308,9 +316,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     } else if (currentPage.value == 3) {
       return relationship.value.expand((e) => e.getGuestSelectedIds()).toList();
     } else if (currentPage.value == 4) {
-      return accommodation.value
-          .expand((e) => e.getAccommodationGuestIds())
-          .toList();
+      return accommodation.value.expand((e) => e.getAccommodationGuestIds()).toList();
     }
     return [];
   }
@@ -371,7 +377,7 @@ class GuestsCubit extends Cubit<GuestsState> {
   Future<void> onExportGuests(BuildContext context, FileType fileType) async {
     LoadingDialog(context).show();
 
-    final params = ExportParams(exportType: ExportType.guest, type: fileType);
+    final params = ExportParams(exportType: SegmentType.guest, type: fileType);
 
     (await _exportUC(params)).fold(
       (error) {
@@ -380,7 +386,7 @@ class GuestsCubit extends Cubit<GuestsState> {
       },
       (response) async {
         LoadingDialog(context).hide();
-        final fileName = response.getFileName(ExportType.guest.name);
+        final fileName = response.getFileName(SegmentType.guest.name);
         final result = await showDownloadAlert(
           context,
           filePath: response.filePath,

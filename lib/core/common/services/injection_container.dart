@@ -91,8 +91,8 @@ void _diDataSources() {
   _registerSingleton<AttachmentDataSource>(() {
     return AttachmentDataSourceImpl(sl(), sl());
   });
-  _registerSingleton<ImportExportDataSource>(() {
-    return ImportExportDataSourceImpl(sl(), sl());
+  _registerSingleton<MasterDataSource>(() {
+    return MasterDataSourceImpl(sl(), sl());
   });
 }
 
@@ -142,8 +142,8 @@ void _diRepositories() {
   _registerSingleton<AttachmentRepository>(() {
     return AttachmentRepositoryImpl(sl());
   });
-  _registerSingleton<ImportExportRepository>(() {
-    return ImportExportRepositoryImpl(sl());
+  _registerSingleton<MasterRepository>(() {
+    return MasterRepositoryImpl(sl());
   });
 }
 
@@ -243,6 +243,7 @@ void _diUseCases() {
 
   // Import/Export Use Cases
   _registerSingleton(() => ExportUC(sl()));
+  _registerSingleton(() => GetCountsUC(sl()));
 }
 
 void _diPresentations() {
@@ -255,14 +256,14 @@ void _diPresentations() {
   _registerFactory(() => PasswordCubit(sl()));
   _registerFactory(() => OnboardingQuestionsCubit(sl()));
   _registerFactory(() => HomeCubit());
-  _registerFactory(() => ChecklistCubit(sl(), sl(), sl(), sl()));
+  _registerFactory(() => ChecklistCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => CreateChecklistCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => SearchChecklistCubit(sl(), sl()));
-  _registerFactory(() => GuestsCubit(sl(), sl(), sl(), sl()));
+  _registerFactory(() => GuestsCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => GuestSearchCubit(sl(), sl()));
   _registerFactory(() => AnalyticsCubit(sl(), sl(), sl()));
-  _registerFactory(() => BudgetCubit(sl(), sl(), sl(), sl()));
+  _registerFactory(() => BudgetCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => CreateExpenseCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => SearchBudgetCubit(sl(), sl()));
   _registerFactory(() => SupplierCubit());

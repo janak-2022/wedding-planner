@@ -7,12 +7,18 @@ part 'budget_cubit.freezed.dart';
 part 'budget_state.dart';
 
 class BudgetCubit extends Cubit<BudgetState> {
-  BudgetCubit(this._getBudgetsUC, this._moveBudgetsUC, this._deleteBudgetsUC, this._exportUC)
-    : super(const BudgetState.initial());
+  BudgetCubit(
+    this._getBudgetsUC,
+    this._moveBudgetsUC,
+    this._deleteBudgetsUC,
+    this._getCountsUC,
+    this._exportUC,
+  ) : super(const BudgetState.initial());
 
   final GetBudgetsUC _getBudgetsUC;
   final MoveBudgetsUC _moveBudgetsUC;
   final DeleteBudgetsUC _deleteBudgetsUC;
+  final GetCountsUC _getCountsUC;
   final ExportUC _exportUC;
 
   final filter = ValueNotifier(BudgetFilterData());
@@ -24,6 +30,7 @@ class BudgetCubit extends Cubit<BudgetState> {
   final dateRefreshKey = GlobalKey<RefreshIndicatorState>();
   final categoryRefreshKey = GlobalKey<RefreshIndicatorState>();
 
+  final counts = ValueNotifier(CountsData());
   final status = ValueNotifier<List<BudgetGroup>>([]);
   final dates = ValueNotifier<List<BudgetGroup>>([]);
   final categories = ValueNotifier<List<BudgetGroup>>([]);
@@ -92,6 +99,8 @@ class BudgetCubit extends Cubit<BudgetState> {
       endDate: filter.value.endDate?.toIso8601String(),
       dueDate: filter.value.dueDate?.name,
     );
+
+    counts.value = await _getCountsUC.getBudgetCounts();
 
     (await _getBudgetsUC(params)).fold(
       (error) {
@@ -221,7 +230,7 @@ class BudgetCubit extends Cubit<BudgetState> {
   Future<void> onExportBudgets(BuildContext context, FileType fileType) async {
     LoadingDialog(context).show();
 
-    final params = ExportParams(exportType: ExportType.budget, type: fileType);
+    final params = ExportParams(exportType: SegmentType.budget, type: fileType);
 
     (await _exportUC(params)).fold(
       (error) {
@@ -230,7 +239,7 @@ class BudgetCubit extends Cubit<BudgetState> {
       },
       (response) async {
         LoadingDialog(context).hide();
-        final fileName = response.getFileName(ExportType.budget.name);
+        final fileName = response.getFileName(SegmentType.budget.name);
         final result = await showDownloadAlert(
           context,
           filePath: response.filePath,
