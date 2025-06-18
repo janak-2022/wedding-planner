@@ -13,7 +13,6 @@ abstract class Budget with _$Budget {
     @Default('') String title,
     @Default(0) double budgetAllocated,
     @Default(0) double totalPaid,
-    @Default(0) double totalPayment,
     @Default(0) double totalPending,
     @Default(0) double totalUtilized,
     BudgetStatus? status,

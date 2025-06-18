@@ -209,9 +209,9 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                               ),
                               Spacer(),
                               ColoredLabelWidget(
-                                text: "+${widget.item.totalAllocated - widget.item.totalPayment}",
-                                background: Theme.of(context).primaryColor.withAlpha(150),
-                                foreground: Theme.of(context).primaryColorDark,
+                                text: "+${widget.item.totalAllocated - widget.item.totalUtilized}",
+                                background: Theme.of(context).primaryColor,
+                                foreground: Colors.white,
                               ),
                               const SizedBox(width: 8),
                               Transform.rotate(
@@ -235,11 +235,11 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                             ),
                             segments: [
                               Segment(
-                                value: widget.item.totalPayment,
+                                value: widget.item.totalUtilized,
                                 color: Theme.of(context).primaryColor,
                               ),
                               Segment(
-                                value: widget.item.totalAllocated - widget.item.totalPayment,
+                                value: widget.item.totalAllocated - widget.item.totalUtilized,
                                 color: Theme.of(context).primaryColor.getColorShade(10),
                               ),
                             ],
@@ -248,7 +248,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                           ProfileBuilderWidget(
                             builder: (context, data) {
                               final paid =
-                                  '${widget.item.totalPayment}${data.getCurrency().symbol} ${context.strings.paid}';
+                                  '${widget.item.totalUtilized}${data.getCurrency().symbol} ${context.strings.paid}';
                               final planned =
                                   '${widget.item.totalAllocated}${data.getCurrency().symbol} ${context.strings.planning}';
 
@@ -330,10 +330,6 @@ class _BudgetCategoryWidget extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      (item.date?.isBeforeToday ?? false) && item.status != PaymentStatus.paid
-                          ? ColoredLabelWidget(text: context.strings.overdue)
-                          : SizedBox.shrink(),
-                      SizedBox(width: 8),
                       item.status?.when(
                             paid: () => ColoredLabelWidget(
                               text: context.strings.paid,
@@ -341,13 +337,13 @@ class _BudgetCategoryWidget extends StatelessWidget {
                               foreground: Colors.white,
                             ),
                             booked: () => ColoredLabelWidget(
-                              text: context.strings.planning,
-                              background: Theme.of(context).primaryColor.withAlpha(150),
+                              text: context.strings.booked,
+                              background: Theme.of(context).primaryColor.getColorShade(10),
                               foreground: Theme.of(context).primaryColorDark,
                             ),
                             planning: () => ColoredLabelWidget(
-                              text: context.strings.booked,
-                              background: Theme.of(context).primaryColor.withAlpha(200),
+                              text: context.strings.planning,
+                              background: Theme.of(context).primaryColor.getColorShade(5),
                               foreground: Theme.of(context).primaryColorDark,
                             ),
                           ) ??
@@ -369,7 +365,7 @@ class _BudgetCategoryWidget extends StatelessWidget {
                       ProfileBuilderWidget(
                         builder: (context, data) {
                           return Text(
-                            '${item.totalPaid}/${item.totalPayment}${data.getCurrency().symbol}',
+                            '${item.totalPaid}/${item.totalUtilized}${data.getCurrency().symbol}',
                             style: context.textStyles.textStyle12.copyWith(
                               fontWeight: FontWeight.w500,
                             ),
