@@ -303,23 +303,27 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.max,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        item.name.isNotEmpty ? item.name : context.strings.others,
-                        style: context.textStyles.textStyle14.copyWith(height: 1),
-                      ),
-                      Text(
-                        '${item.totalUtilized}/${item.totalAllocated}',
-                        style: context.textStyles.textStyle12.copyWith(
-                          color: AppColors.cTextLight,
-                          fontWeight: FontWeight.w500,
-                          height: 1,
-                        ),
-                      ),
-                    ],
+                  ProfileBuilderWidget(
+                    builder: (context, data) {
+                      return Row(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            item.name.isNotEmpty ? item.name : context.strings.others,
+                            style: context.textStyles.textStyle14.copyWith(height: 1),
+                          ),
+                          Text(
+                            '${data.getCurrency().symbol}${item.totalUtilized}/${data.getCurrency().symbol}${item.totalAllocated}',
+                            style: context.textStyles.textStyle12.copyWith(
+                              color: AppColors.cTextLight,
+                              fontWeight: FontWeight.w500,
+                              height: 1,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                   SizedBox(height: 10),
                   PrimerProgressBar(

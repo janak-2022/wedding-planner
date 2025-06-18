@@ -10,6 +10,7 @@ abstract class CountsData with _$CountsData {
   const CountsData._();
 
   const factory CountsData({
+    @Default(0) int budget,
     @Default([]) List<Counts> status,
     @Default([]) List<Counts> table,
     @Default([]) List<Counts> menu,

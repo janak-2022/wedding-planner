@@ -19,6 +19,18 @@ class WeddingRepositoryImpl implements WeddingRepository {
   }
 
   @override
+  ResultFuture<BaseResponse> updateWedding(WeddingParams params) async {
+    try {
+      final result = await _dataSource.updateWedding(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
   ResultFuture<List<WeddingUsers>> getWeddingUsers() async {
     try {
       final result = await _dataSource.getWeddingUsers();

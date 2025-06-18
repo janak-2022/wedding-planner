@@ -37,6 +37,14 @@ abstract class RetrofitService {
   @POST(epWeddingCreate)
   Future<HttpResponse<BaseResponse>> createWedding(@Body() WeddingParams params);
 
+  @PUT(epWeddingDetails)
+  Future<HttpResponse<BaseResponse>> updateWedding(@Body() WeddingParams params);
+
+
+  @GET(epWeddingDetails)
+  Future<HttpResponse<GenericResponse<Wedding>>> getWeddingDetails();
+
+
   @POST(epTables)
   Future<HttpResponse<GenericResponse<PaginationData<DropDown>>>> getTables(
     @Body() PaginationParams params,

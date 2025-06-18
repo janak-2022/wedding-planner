@@ -17,18 +17,12 @@ abstract class UserProfile with _$UserProfile {
     @Default('') String currency,
     @Default('') String language,
     @Default(true) bool weddingCreated,
+    Wedding? wedding,
     @Default([]) List<Wedding> weddings,
   }) = _UserProfile;
 
   factory UserProfile.fromJson(Map<String, dynamic> json) =>
       _$UserProfileFromJson(json);
-
-  Wedding? get wedding {
-    if (weddings.isNotEmpty) {
-      return weddings.first;
-    }
-    return null;
-  }
 
   Currency getCurrency() => Currency.fromKey(currency);
 }
@@ -39,7 +33,8 @@ abstract class Wedding with _$Wedding {
 
   const factory Wedding({
     @JsonKey(name: '_id') @Default('') String id,
-    @Default('') String name,
+    @Default(0) int budget,
+    @Default('') String inviteCode,
   }) = _Wedding;
 
   factory Wedding.fromJson(Map<String, dynamic> json) =>

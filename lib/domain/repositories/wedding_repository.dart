@@ -5,5 +5,7 @@ abstract interface class WeddingRepository {
 
   ResultFuture<BaseResponse> createWedding(WeddingParams params);
 
+  ResultFuture<BaseResponse> updateWedding(WeddingParams params);
+
   ResultFuture<List<WeddingUsers>> getWeddingUsers();
 }

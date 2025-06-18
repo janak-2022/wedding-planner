@@ -19,7 +19,7 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
   final amount = TextEditingController();
   final dueDate = ValueNotifier<DateTime?>(null);
   final paymentType = ValueNotifier<PaymentStatus?>(null);
-  final paymentDate = ValueNotifier<DateTime?>(null);
+  final paymentDate = ValueNotifier<DateTime>(DateTime.now());
 
   @override
   void initState() {
@@ -28,7 +28,7 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
     amount.text = widget.payment?.amount.toString() ?? '';
     dueDate.value = widget.payment?.dueDate;
     paymentType.value = widget.payment?.status;
-    paymentDate.value = widget.payment?.paidDate;
+    paymentDate.value = widget.payment?.paidDate ?? DateTime.now();
   }
 
   @override
@@ -50,7 +50,7 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
         amount: double.tryParse(amount.text.trim()) ?? 0,
         dueDate: dueDate.value,
         status: paymentType.value,
-        paidDate: paymentDate.value,
+        paidDate: paymentType.value == PaymentStatus.paid ? paymentDate.value : null,
       );
 
       context.pop(data);

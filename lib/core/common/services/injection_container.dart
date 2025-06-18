@@ -167,6 +167,7 @@ void _diUseCases() {
 
   // Wedding Use Cases
   _registerSingleton(() => CreateWeddingUC(sl()));
+  _registerSingleton(() => UpdateWeddingUC(sl()));
   _registerSingleton(() => WeddingUsersUC(sl()));
 
   // Table Use Cases
@@ -263,15 +264,11 @@ void _diPresentations() {
   _registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => GuestSearchCubit(sl(), sl()));
   _registerFactory(() => AnalyticsCubit(sl(), sl(), sl()));
-  _registerFactory(() => BudgetCubit(sl(), sl(), sl(), sl(), sl()));
+  _registerFactory(() => BudgetCubit(sl(), sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => CreateExpenseCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => SearchBudgetCubit(sl(), sl()));
   _registerFactory(() => SupplierCubit());
   _registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()));
-
-
-
-
   _registerSingleton(() => CategoriesCubit(sl()));
   _registerSingleton(() => TableCubit(sl(), sl(), sl()));
   _registerSingleton(() => MenuCubit(sl(), sl(), sl()));

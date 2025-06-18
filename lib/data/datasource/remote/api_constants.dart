@@ -97,13 +97,13 @@ const epCategories = '$_prefixWedding/${pkWId}/category';
 const epCategoriesCreate = '$_prefixWedding/${pkWId}/category/create';
 const epCategoriesUpdate = '$_prefixWedding/${pkWId}/category/{${pkId}}';
 
-// Attachment API
-const epGuestAttachment = '$_prefixWedding/${pkWId}/attachment';
-
 // Wedding API
+const epWeddings = '$_prefixWedding';
 const epWeddingCreate = '$_prefixWedding/create';
+const epWeddingDetails = '$_prefixWedding/${pkWId}';
 const epWeddingUsers = '$_prefixWedding/${pkWId}/users';
 
-//import_export API
+// Common API
+const epGuestAttachment = '$_prefixWedding/${pkWId}/attachment';
 const epExport = '$_prefixWedding/${pkWId}/{${pkSegment}}/export';
 const epCounts = '$_prefixWedding/${pkWId}/{${pkSegment}}/count';

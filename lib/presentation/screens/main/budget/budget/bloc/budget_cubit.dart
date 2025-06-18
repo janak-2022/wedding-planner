@@ -1,5 +1,5 @@
-import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -8,6 +8,7 @@ part 'budget_state.dart';
 
 class BudgetCubit extends Cubit<BudgetState> {
   BudgetCubit(
+    this._updateWeddingUC,
     this._getBudgetsUC,
     this._moveBudgetsUC,
     this._deleteBudgetsUC,
@@ -15,6 +16,7 @@ class BudgetCubit extends Cubit<BudgetState> {
     this._exportUC,
   ) : super(const BudgetState.initial());
 
+  final UpdateWeddingUC _updateWeddingUC;
   final GetBudgetsUC _getBudgetsUC;
   final MoveBudgetsUC _moveBudgetsUC;
   final DeleteBudgetsUC _deleteBudgetsUC;
@@ -64,12 +66,21 @@ class BudgetCubit extends Cubit<BudgetState> {
     }
   }
 
-  Future<void> onUpdateBudget(BuildContext context, List<BudgetGroup> items) async {
-    final budget = items.fold(0, (p, c) => p + c.totalAllocated);
+  Future<void> onUpdateBudget(BuildContext context, int? budget) async {
+    //final budget = items.fold(0, (p, c) => p + c.totalAllocated);
 
     final result = await showCreateBudgetAlert(context, budget: budget.toString());
-    if (result?.isNotEmpty ?? false) {
-      //update budget
+
+    if (result != null) {
+      LoadingDialog(context).show();
+      (await _updateWeddingUC(WeddingParams(budget: result))).fold(
+        (error) => LoadingDialog(context).hide(),
+        (response) {
+          LoadingDialog(context).hide();
+          counts.value = counts.value.copyWith(budget: result);
+          context.read<ProfileCubit>().initProfile();
+        },
+      );
     }
   }
 
@@ -94,7 +105,7 @@ class BudgetCubit extends Cubit<BudgetState> {
       sortBy: filter.value.getSortBy(),
       sort: filter.value.getSort(),
       category: filter.value.category?.id,
-      priceRange: Range(min: filter.value.minPrice ?? 0, max: filter.value.maxPrice ?? 10000),
+      priceRange: Range(min: filter.value.minPrice, max: filter.value.maxPrice),
       startDate: filter.value.startDate?.toIso8601String(),
       endDate: filter.value.endDate?.toIso8601String(),
       dueDate: filter.value.dueDate?.name,

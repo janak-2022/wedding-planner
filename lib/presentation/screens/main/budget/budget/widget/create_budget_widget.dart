@@ -31,42 +31,44 @@ class _CreateBudgetWidgetState extends State<CreateBudgetWidget> {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-      child: Form(child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            widget.budget?.isNotEmpty ?? false
-                ? context.strings.editTotalBudget
-                : context.strings.addTotalBudget,
-            style: context.textStyles.textStyle22.copyWith(
-              fontWeight: FontWeight.w700,
+      child: Form(
+        key: formKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              widget.budget?.isNotEmpty ?? false
+                  ? context.strings.editTotalBudget
+                  : context.strings.addTotalBudget,
+              style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
             ),
-          ),
-          SizedBox(height: 16),
-          InputTextWidget(
-            controller: name,
-            hintText: context.strings.enterAmount,
-            prefixIcon: CurrencyIconWidget(),
-            textInputAction: TextInputAction.done,
-            autoValidateMode: AutovalidateMode.onUserInteraction,
-            validator: (value) => context.validator.validateEmptyField(
-              value?.trim(),
-              context.strings.erBudgetAmountEmpty,
+            SizedBox(height: 16),
+            InputTextWidget(
+              controller: name,
+              hintText: context.strings.enterAmount,
+              prefixIcon: CurrencyIconWidget(),
+              textInputAction: TextInputAction.done,
+              keyboardType: TextInputType.number,
+              autoValidateMode: AutovalidateMode.onUserInteraction,
+              validator: (value) => context.validator.validateEmptyField(
+                value?.trim(),
+                context.strings.erBudgetAmountEmpty,
+              ),
             ),
-          ),
-          Spacer(),
-          ButtonWidget(
-            text: context.strings.save,
-            autoResize: false,
-            onPressed: () {
-              if (formKey.currentState?.validate() ?? false) {
-                context.pop(name.text.trim());
-              }
-            },
-          ),
-          SizedBox(height: 10),
-        ],
-      )),
+            Spacer(),
+            ButtonWidget(
+              text: context.strings.save,
+              autoResize: false,
+              onPressed: () {
+                if (formKey.currentState?.validate() ?? false) {
+                  context.pop(name.text.trim());
+                }
+              },
+            ),
+            SizedBox(height: 10),
+          ],
+        ),
+      ),
     );
   }
 }

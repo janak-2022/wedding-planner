@@ -15,11 +15,13 @@ class CountHeaderWidget extends StatelessWidget {
     super.key,
     required this.title,
     required this.items,
+    this.total,
     this.suffix = '',
     this.onEditTap,
   });
 
   final String title;
+  final int? total;
   final String suffix;
   final List<CountData> items;
   final VoidCallback? onEditTap;
@@ -37,13 +39,14 @@ class CountHeaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final total = items.fold(0, (total, e) => total + e.count);
+
     return Stack(
       children: [
         ContainerWidget(
           child: Column(
             children: [
               Text(
-                '${title}: ${total}$suffix',
+                '${title}: ${this.total ?? total}$suffix',
                 style: context.textStyles.textStyle16.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
