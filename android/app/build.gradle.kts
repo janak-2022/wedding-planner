@@ -60,14 +60,20 @@ android {
         create("dev") {
             dimension = "flavour"
             resValue("string", "app_name", "Wedding")
+            resValue 'string', 'schema', 'https'
+            resValue 'string', 'host', 'perfectweddingplanner.de'
         }
         create("uat") {
             dimension = "flavour"
             resValue("string", "app_name", "Wedding")
+            resValue 'string', 'schema', 'https'
+            resValue 'string', 'host', 'perfectweddingplanner.de'
         }
         create("prod") {
             dimension = "flavour"
             resValue("string", "app_name", "Wedding")
+            resValue 'string', 'schema', 'https'
+            resValue 'string', 'host', 'perfectweddingplanner.de'
         }
     }
 }

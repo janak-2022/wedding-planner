@@ -287,35 +287,35 @@ class _BudgetDateWidget extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      (item.date?.isBeforeToday ?? false) && item.status != PaymentStatus.paid
+                      (item.payment?.dueDate?.isBeforeToday ?? false) &&
+                              item.payment?.status != PaymentStatus.paid
                           ? ColoredLabelWidget(text: context.strings.overdue)
                           : SizedBox.shrink(),
-                      SizedBox(width: 8),
-                      item.status?.when(
-                            paid: () => ColoredLabelWidget(
-                              text: context.strings.paid,
-                              background: Theme.of(context).primaryColor,
-                              foreground: Colors.white,
-                            ),
-                            booked: () => ColoredLabelWidget(
-                              text: context.strings.planning,
-                              background: Theme.of(context).primaryColor.withAlpha(150),
-                              foreground: Theme.of(context).primaryColorDark,
-                            ),
-                            planning: () => ColoredLabelWidget(
-                              text: context.strings.booked,
-                              background: Theme.of(context).primaryColor.withAlpha(200),
-                              foreground: Theme.of(context).primaryColorDark,
-                            ),
-                          ) ??
-                          SizedBox.shrink(),
+                      ?item.payment?.status?.when(
+                        paid: () => Padding(
+                          padding: const EdgeInsets.only(left: 8),
+                          child: ColoredLabelWidget(
+                            text: context.strings.paid,
+                            background: Theme.of(context).primaryColor,
+                            foreground: Colors.white,
+                          ),
+                        ),
+                        pending: () => Padding(
+                          padding: const EdgeInsets.only(left: 8),
+                          child: ColoredLabelWidget(
+                            text: context.strings.pending,
+                            background: Theme.of(context).primaryColor.withAlpha(100),
+                            foreground: Theme.of(context).primaryColorDark,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                   SizedBox(height: 8),
                   Row(
                     children: [
                       Text(
-                        item.date?.todMMMYy() ?? '',
+                        (item.payment?.paidDate ?? item.payment?.dueDate)?.todMMMYy() ?? '',
                         style: context.textStyles.textStyle14.copyWith(
                           color: AppColors.cTextLight,
                           height: 1,
@@ -326,7 +326,7 @@ class _BudgetDateWidget extends StatelessWidget {
                       ProfileBuilderWidget(
                         builder: (context, data) {
                           return Text(
-                            '${item.totalPaid}/${item.totalPayment}${data.getCurrency().symbol}',
+                            '${item.payment?.amount}/${item.totalUtilized}${data.getCurrency().symbol}',
                             style: context.textStyles.textStyle12.copyWith(
                               fontWeight: FontWeight.w500,
                             ),

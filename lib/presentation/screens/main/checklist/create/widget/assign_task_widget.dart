@@ -60,7 +60,9 @@ class AssignTaskWidget extends StatelessWidget {
                     ),
                   ],
                 ),
-                onPressed: () {},
+                onPressed: () {
+                  //WebUrl/invite?code=<invitation_code>
+                },
               ),
               selectedItemBuilder: (item, index) {
                 return Row(
