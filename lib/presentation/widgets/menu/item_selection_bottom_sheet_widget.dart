@@ -218,11 +218,11 @@ class _StatusItemWidget extends StatelessWidget {
           SvgPicture.asset(icon),
           SizedBox(width: 8),
           Text(item.name),
-          SizedBox(width: 20),
+          Spacer(),
           showCapacity
               ? Text('(${item.allocated}/${item.capacity})', style: context.textStyles.textStyle16)
               : SizedBox(),
-          Spacer(),
+          SizedBox(width: 20),
           Icon(
             Icons.radio_button_checked_rounded,
             color: checked ? Theme.of(context).primaryColor : Colors.transparent,
