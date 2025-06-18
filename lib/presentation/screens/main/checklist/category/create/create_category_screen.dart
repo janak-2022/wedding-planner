@@ -34,7 +34,7 @@ class _CreateCategoryScreenState extends State<CreateCategoryScreen> {
           body: Padding(
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
             child: Form(
-              key: context.read<CreateCategoryCubit>().formKey,
+              key: cubit.formKey,
               child: Column(
                 children: [
                   _CategoryNameWidget(),

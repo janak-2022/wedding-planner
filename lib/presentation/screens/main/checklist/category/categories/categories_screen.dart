@@ -50,17 +50,22 @@ class _CategoriesListWidget extends StatelessWidget {
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
-            orElse: () => ListView.separated(
-              itemCount: cubit.items.value.length,
-              separatorBuilder: (_, _) => SizedBox(height: 10),
-              itemBuilder: (context, index) {
-                final item = cubit.items.value[index];
+            orElse: () => ValueListenableBuilder(
+              valueListenable: cubit.items,
+              builder: (context, snapshot, _) {
+                return ListView.separated(
+                  itemCount: snapshot.length,
+                  separatorBuilder: (_, _) => SizedBox(height: 10),
+                  itemBuilder: (context, index) {
+                    final item = snapshot[index];
 
-                return InkWell(
-                  onTap: () => cubit.selected.value = item,
-                  child: _CategoryItemWidget(item: item),
+                    return InkWell(
+                      onTap: () => cubit.selected.value = item,
+                      child: _CategoryItemWidget(item: item),
+                    );
+                  },
                 );
-              },
+              }
             ),
           );
         },
