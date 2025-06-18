@@ -117,7 +117,7 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
                       );
                     },
                   ),
-
+                  _BudgetFilterWidget(),
                   Expanded(
                     child: TabBarView(
                       controller: _tabController,
@@ -135,5 +135,118 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
         );
       },
     );
+  }
+}
+
+class _BudgetFilterWidget extends StatelessWidget {
+  const _BudgetFilterWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<BudgetCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.filter,
+      builder: (context, snapshot, _) {
+        return snapshot.filtered
+            ? Padding(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                child: Row(
+                  children: [
+                    InkWell(
+                      splashColor: Colors.transparent,
+                      child: FilterIconWidget(),
+                      onTap: () => cubit.openSortFilterDialog(context),
+                    ),
+                    SizedBox(width: 10),
+                    Expanded(child: _BudgetFiltersWidget(data: snapshot)),
+                  ],
+                ),
+              )
+            : SizedBox.shrink();
+      },
+    );
+  }
+}
+
+class _BudgetFiltersWidget extends StatelessWidget {
+  const _BudgetFiltersWidget({required this.data});
+
+  final BudgetFilterData data;
+
+  void _onFilterUpdated(BuildContext context, BudgetFilterData data) {
+    final cubit = context.read<BudgetCubit>();
+    cubit.filter.value = data;
+    cubit.onRefresh();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Widget> filters = [];
+
+    if (data.sortBy != null) {
+      filters.add(
+        FilterItemWidget(
+          text: data.sortBy!.name,
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(sortBy: null));
+          },
+        ),
+      );
+    }
+
+    if (data.status != null) {
+      filters.add(
+        FilterItemWidget(
+          text: data.status!.localizedValue(context),
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(status: null));
+          },
+        ),
+      );
+    }
+
+    if (data.dueDate != null) {
+      filters.add(
+        FilterItemWidget(
+          text: data.dueDate!.when(
+            overdue: () => context.strings.overdue,
+            dueThisMonth: () => context.strings.dueThisMonth,
+          ),
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(dueDate: null));
+          },
+        ),
+      );
+    }
+
+    if (data.category != null) {
+      filters.add(
+        FilterItemWidget(
+          text: data.category!.name,
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(category: null));
+          },
+        ),
+      );
+    }
+
+    if (data.minPrice > minBudget || data.maxPrice < maxBudget) {
+      filters.add(
+        FilterItemWidget(
+          text: '${context.strings.budget}: ${data.minPrice} - ${data.maxPrice}',
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(minPrice: minBudget, maxPrice: maxBudget));
+          },
+        ),
+      );
+    }
+
+    return filters.isNotEmpty
+        ? SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(children: filters),
+          )
+        : const SizedBox.shrink();
   }
 }

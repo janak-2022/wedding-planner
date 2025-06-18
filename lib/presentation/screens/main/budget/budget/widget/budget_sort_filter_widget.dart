@@ -81,8 +81,8 @@ class _BudgetSortFilterWidgetState extends State<BudgetSortFilterWidget> {
                       SizedBox(height: 16),
                       _PriceRangeWidget(
                         item: RangeValues(
-                          (snapshot.minPrice ?? 0).toDouble(),
-                          (snapshot.maxPrice ?? 10000).toDouble(),
+                          snapshot.minPrice.toDouble(),
+                          snapshot.maxPrice.toDouble(),
                         ),
                         onChange: (values) {
                           data.value = snapshot.copyWith(
@@ -391,9 +391,18 @@ class _PriceRangeWidget extends StatelessWidget {
           builder: (context, data) {
             return Padding(
               padding: const EdgeInsets.only(left: 10, right: 3.5),
-              child: Text(
-                '${data.getCurrency().symbol}${item.start.round()} - ${data.getCurrency().symbol}${item.end >= 10000 ? '10000' : item.end.round()}',
-                style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w600),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('$minBudget', style: context.textStyles.textStyle12),
+                  Text(
+                    '${data.getCurrency().symbol}${item.start.round()} - ${data.getCurrency().symbol}${item.end >= maxBudget ? '${maxBudget}+' : item.end.round()}',
+                    style: context.textStyles.textStyle12.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  Text('${maxBudget}+', style: context.textStyles.textStyle12),
+                ],
               ),
             );
           },
@@ -401,9 +410,9 @@ class _PriceRangeWidget extends StatelessWidget {
         SizedBox(height: 10),
         RangeSlider(
           values: item,
-          min: 0,
-          max: 10000,
-          divisions: 10000,
+          min: minBudget.toDouble(),
+          max: maxBudget.toDouble(),
+          divisions: maxBudget,
           onChanged: (RangeValues values) => onChange.call(values),
         ),
       ],
