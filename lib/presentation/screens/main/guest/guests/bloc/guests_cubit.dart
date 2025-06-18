@@ -322,8 +322,6 @@ class GuestsCubit extends Cubit<GuestsState> {
 
   Future<void> onMoveGuests(BuildContext context) async {
     final result = await showMoveGuestDialog(context, currentPage.value, getGuestIds().length);
-
-    return;
     if (result != null) {
       LoadingDialog(context).show();
 

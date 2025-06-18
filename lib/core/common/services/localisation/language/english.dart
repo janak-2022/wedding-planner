@@ -1198,4 +1198,7 @@ class English implements Translation {
   @override
   String get erAccommodationNoCapacityMessage =>
       '%s has no available capacity. Please select a different accommodation.';
+
+  @override
+  String get inviteSent => 'Invite sent!';
 }

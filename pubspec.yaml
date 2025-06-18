@@ -51,6 +51,7 @@ dependencies:
   permission_handler: ^12.0.0+1
   month_picker_dialog: ^6.2.3
   infinite_scroll_pagination: ^5.0.0
+  share_plus: ^11.0.0
 
 dev_dependencies:
   flutter_test:

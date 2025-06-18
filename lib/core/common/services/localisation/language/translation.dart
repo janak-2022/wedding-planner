@@ -770,4 +770,6 @@ abstract interface class Translation {
   String get erAccommodationCapacityMessage;
 
   String get erAccommodationNoCapacityMessage;
+
+  String get inviteSent;
 }
