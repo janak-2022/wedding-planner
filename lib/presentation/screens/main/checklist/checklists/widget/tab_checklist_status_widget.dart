@@ -24,7 +24,6 @@ class TabChecklistStatusWidget extends StatelessWidget {
             success: () => ValueListenableBuilder(
               valueListenable: cubit.status,
               builder: (_, snapshot, _) {
-                final counts = snapshot.reversed.toList();
                 final status = cubit.filter.value.status;
 
                 final items = snapshot.where((e) {
@@ -35,19 +34,7 @@ class TabChecklistStatusWidget extends StatelessWidget {
                 return ListView(
                   padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                   children: [
-                    CountHeaderWidget(
-                      title: context.strings.totalTasks,
-                      items: List.generate(counts.length, (index) {
-                        final status = TaskStatus.fromString(
-                          counts[index].groupName,
-                        );
-
-                        return CountData(
-                          count: counts[index].count,
-                          name: status?.localizedValue(context) ?? '',
-                        );
-                      }),
-                    ),
+                    _CountsHeaderWidget(),
                     SizedBox(height: 16),
                     _ChecklistContentWidget(
                       items: items,
@@ -84,6 +71,29 @@ class TabChecklistStatusWidget extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _CountsHeaderWidget extends StatelessWidget {
+  const _CountsHeaderWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<ChecklistCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.counts,
+      builder: (context, snapshot, _) {
+        final counts = snapshot.getChecklistStatus(context);
+
+        return CountHeaderWidget(
+          title: context.strings.totalGuests,
+          items: List.generate(counts.length, (index) {
+            return CountData(count: counts[index].count, name: counts[index].groupName);
+          }),
+        );
+      },
     );
   }
 }

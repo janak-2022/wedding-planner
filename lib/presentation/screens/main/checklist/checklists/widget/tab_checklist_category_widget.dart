@@ -9,10 +9,6 @@ import 'package:primer_progress_bar/primer_progress_bar.dart';
 class TabChecklistCategoryWidget extends StatelessWidget {
   const TabChecklistCategoryWidget({super.key});
 
-  int _countStatus(Iterable<Checklist> items, TaskStatus status) {
-    return items.where((e) => e.status == status).length;
-  }
-
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<ChecklistCubit>();
@@ -31,28 +27,10 @@ class TabChecklistCategoryWidget extends StatelessWidget {
             success: () => ValueListenableBuilder(
               valueListenable: cubit.categories,
               builder: (_, snapshot, _) {
-                final items = snapshot.expand((e) => e.checklists).toList();
-
                 return ListView(
                   padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                   children: [
-                    CountHeaderWidget(
-                      title: context.strings.totalTasks,
-                      items: [
-                        CountData(
-                          count: _countStatus(items, TaskStatus.done),
-                          name: context.strings.done,
-                        ),
-                        CountData(
-                          count: _countStatus(items, TaskStatus.inProgress),
-                          name: context.strings.inProgress,
-                        ),
-                        CountData(
-                          count: _countStatus(items, TaskStatus.toDo),
-                          name: context.strings.todo,
-                        ),
-                      ],
-                    ),
+                    _CountsHeaderWidget(),
                     SizedBox(height: 16),
                     _ChecklistContentWidget(
                       items: snapshot,
@@ -83,6 +61,29 @@ class TabChecklistCategoryWidget extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _CountsHeaderWidget extends StatelessWidget {
+  const _CountsHeaderWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<ChecklistCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.counts,
+      builder: (context, snapshot, _) {
+        final counts = snapshot.getChecklistStatus(context);
+
+        return CountHeaderWidget(
+          title: context.strings.totalGuests,
+          items: List.generate(counts.length, (index) {
+            return CountData(count: counts[index].count, name: counts[index].groupName);
+          }),
+        );
+      },
     );
   }
 }

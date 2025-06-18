@@ -34,25 +34,7 @@ class TabChecklistPriorityWidget extends StatelessWidget {
                 return ListView(
                   padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                   children: [
-                    CountHeaderWidget(
-                      title: context.strings.totalTasks,
-                      items: List.generate(snapshot.length, (index) {
-                        final priority = TaskPriority.fromString(
-                          snapshot[index].groupName,
-                        );
-
-                        return CountData(
-                          count: snapshot[index].count,
-                          name:
-                              priority?.when(
-                                low: () => context.strings.low,
-                                medium: () => context.strings.medium,
-                                high: () => context.strings.high,
-                              ) ??
-                              context.strings.others,
-                        );
-                      }),
-                    ),
+                    _CountsHeaderWidget(),
                     SizedBox(height: 16),
                     _ChecklistContentWidget(
                       items: items,
@@ -89,6 +71,29 @@ class TabChecklistPriorityWidget extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _CountsHeaderWidget extends StatelessWidget {
+  const _CountsHeaderWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<ChecklistCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.counts,
+      builder: (context, snapshot, _) {
+        final counts = snapshot.getPriority(context);
+
+        return CountHeaderWidget(
+          title: context.strings.totalGuests,
+          items: List.generate(counts.length, (index) {
+            return CountData(count: counts[index].count, name: counts[index].groupName);
+          }),
+        );
+      },
     );
   }
 }

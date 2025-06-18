@@ -15,11 +15,12 @@ abstract class CountsData with _$CountsData {
     @Default([]) List<Counts> menu,
     @Default([]) List<Counts> relationship,
     @Default([]) List<Counts> accommodation,
+    @Default([]) List<Counts> priority,
   }) = _CountsData;
 
   factory CountsData.fromJson(Map<String, dynamic> json) => _$CountsDataFromJson(json);
 
-  List<Counts> getStatus(BuildContext context) {
+  List<Counts> getGuestStatus(BuildContext context) {
     return Status.values.reversed.map((element) {
       final item = status.firstWhereOrNull((e) => element == Status.fromString(e.groupName));
       return item?.copyWith(groupName: element.localizedValue(context)) ??
@@ -76,6 +77,22 @@ abstract class CountsData with _$CountsData {
         return item.copyWith(groupName: element.localizedValue(context));
       }
       return Counts(groupName: element.localizedValue(context));
+    }).toList();
+  }
+
+  List<Counts> getChecklistStatus(BuildContext context) {
+    return TaskStatus.values.reversed.map((element) {
+      final item = status.firstWhereOrNull((e) => element == TaskStatus.fromString(e.groupName));
+      return item?.copyWith(groupName: element.localizedValue(context)) ??
+          Counts(groupName: element.localizedValue(context));
+    }).toList();
+  }
+
+  List<Counts> getPriority(BuildContext context) {
+    return TaskPriority.values.reversed.map((element) {
+      final item = priority.firstWhereOrNull((e) => element == TaskPriority.fromString(e.groupName));
+      return item?.copyWith(groupName: element.localizedValue(context)) ??
+          Counts(groupName: element.localizedValue(context));
     }).toList();
   }
 }
