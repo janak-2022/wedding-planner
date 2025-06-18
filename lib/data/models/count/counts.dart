@@ -95,6 +95,15 @@ abstract class CountsData with _$CountsData {
           Counts(groupName: element.localizedValue(context));
     }).toList();
   }
+
+  List<Counts> getBudgetStatus(BuildContext context) {
+    return BudgetStatus.values.reversed.map((element) {
+      final item = status.firstWhereOrNull((e) => element == BudgetStatus.fromString(e.groupName));
+      return item?.copyWith(groupName: element.localizedValue(context)) ??
+          Counts(groupName: element.localizedValue(context));
+    }).toList();
+  }
+
 }
 
 @freezed

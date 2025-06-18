@@ -204,9 +204,9 @@ class GuestsCubit extends Cubit<GuestsState> {
 
   void _onUpdateTable(List<GuestGroup> items) {
     final guestTables = [
-      GuestGroup(groupName: 'notAllocated'),
-      GuestGroup(groupName: 'partiallyFilled'),
-      GuestGroup(groupName: 'allocatedFully'),
+      GuestGroup(groupName: AllocationStatus.notAllocated.toJson()),
+      GuestGroup(groupName: AllocationStatus.partiallyFilled.toJson()),
+      GuestGroup(groupName: AllocationStatus.allocatedFully.toJson()),
     ];
 
     table.value = guestTables.map((defaultItem) {
@@ -253,9 +253,9 @@ class GuestsCubit extends Cubit<GuestsState> {
 
   void _onUpdateAccommodation(List<GuestGroup> items) {
     final groupAccommodation = [
-      GuestGroup(groupName: 'notAllocated'),
-      GuestGroup(groupName: 'partiallyFilled'),
-      GuestGroup(groupName: 'allocatedFully'),
+      GuestGroup(groupName: AllocationStatus.notAllocated.toJson()),
+      GuestGroup(groupName: AllocationStatus.partiallyFilled.toJson()),
+      GuestGroup(groupName: AllocationStatus.allocatedFully.toJson()),
     ];
 
     accommodation.value = groupAccommodation.map((defaultItem) {

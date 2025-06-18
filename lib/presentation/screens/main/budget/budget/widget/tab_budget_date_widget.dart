@@ -7,11 +7,6 @@ import 'package:perfect_wedding_planner/index.dart';
 class TabBudgetDateWidget extends StatelessWidget {
   const TabBudgetDateWidget({super.key});
 
-  int _countStatus(Iterable<Budget> items, BudgetStatus status) {
-    final data = items.where((e) => e.status == status).toList();
-    return data.fold(0.0, (double p, c) => p + c.totalPayment).toInt();
-  }
-
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<BudgetCubit>();
@@ -30,35 +25,10 @@ class TabBudgetDateWidget extends StatelessWidget {
             success: () => ValueListenableBuilder(
               valueListenable: cubit.dates,
               builder: (_, snapshot, _) {
-                final items = snapshot.expand((e) => e.budgets).toList();
-
                 return ListView(
                   padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                   children: [
-                    ProfileBuilderWidget(
-                      builder: (BuildContext context, UserProfile data) {
-                        return CountHeaderWidget(
-                          suffix: data.getCurrency().symbol,
-                          title: context.strings.totalBudget,
-                          onEditTap: () =>
-                              cubit.onUpdateBudget(context, snapshot),
-                          items: [
-                            CountData(
-                              count: _countStatus(items, BudgetStatus.paid),
-                              name: context.strings.paid,
-                            ),
-                            CountData(
-                              count: _countStatus(items, BudgetStatus.booked),
-                              name: context.strings.planning,
-                            ),
-                            CountData(
-                              count: _countStatus(items, BudgetStatus.planning),
-                              name: context.strings.booked,
-                            ),
-                          ],
-                        );
-                      },
-                    ),
+                    _CountsHeaderWidget(),
                     SizedBox(height: 16),
                     _BudgetContentWidget(
                       items: snapshot,
@@ -80,6 +50,35 @@ class TabBudgetDateWidget extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _CountsHeaderWidget extends StatelessWidget {
+  const _CountsHeaderWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<BudgetCubit>();
+
+    return ProfileBuilderWidget(
+      builder: (context, data) {
+        return ValueListenableBuilder(
+          valueListenable: cubit.counts,
+          builder: (context, snapshot, _) {
+            final counts = snapshot.getBudgetStatus(context);
+
+            return CountHeaderWidget(
+              suffix: data.getCurrency().symbol,
+              title: context.strings.totalBudget,
+              onEditTap: () => cubit.onUpdateBudget(context, cubit.status.value),
+              items: List.generate(counts.length, (index) {
+                return CountData(count: counts[index].count, name: counts[index].groupName);
+              }),
+            );
+          },
+        );
+      },
     );
   }
 }

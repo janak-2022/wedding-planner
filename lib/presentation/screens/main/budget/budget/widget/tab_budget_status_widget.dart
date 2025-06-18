@@ -33,26 +33,7 @@ class TabBudgetStatusWidget extends StatelessWidget {
                 return ListView(
                   padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                   children: [
-                    ProfileBuilderWidget(
-                      builder: (BuildContext context, UserProfile data) {
-                        return CountHeaderWidget(
-                          suffix: data.getCurrency().symbol,
-                          title: context.strings.totalBudget,
-                          onEditTap: () =>
-                              cubit.onUpdateBudget(context, snapshot),
-                          items: List.generate(snapshot.length, (index) {
-                            final status = BudgetStatus.fromString(
-                              snapshot[index].groupName,
-                            );
-
-                            return CountData(
-                              count: snapshot[index].totalAllocated,
-                              name: status?.localizedValue(context) ?? '',
-                            );
-                          }),
-                        );
-                      },
-                    ),
+                    _CountsHeaderWidget(),
                     SizedBox(height: 16),
                     _BudgetContentWidget(
                       items: items,
@@ -60,9 +41,7 @@ class TabBudgetStatusWidget extends StatelessWidget {
                         cubit.onCreateExpenseRouteTap(context, id: value.id, title: value.title);
                       },
                       onSelect: (value, index) {
-                        final index = snapshot.indexWhere(
-                          (e) => e.groupName == value.groupName,
-                        );
+                        final index = snapshot.indexWhere((e) => e.groupName == value.groupName);
 
                         if (index >= 0) {
                           final data = [...snapshot]..[index] = value;
@@ -93,12 +72,37 @@ class TabBudgetStatusWidget extends StatelessWidget {
   }
 }
 
+class _CountsHeaderWidget extends StatelessWidget {
+  const _CountsHeaderWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<BudgetCubit>();
+
+    return ProfileBuilderWidget(
+      builder: (context, data) {
+        return ValueListenableBuilder(
+          valueListenable: cubit.counts,
+          builder: (context, snapshot, _) {
+            final counts = snapshot.getBudgetStatus(context);
+
+            return CountHeaderWidget(
+              suffix: data.getCurrency().symbol,
+              title: context.strings.totalBudget,
+              onEditTap: () => cubit.onUpdateBudget(context, cubit.status.value),
+              items: List.generate(counts.length, (index) {
+                return CountData(count: counts[index].count, name: counts[index].groupName);
+              }),
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
 class _BudgetContentWidget extends StatelessWidget {
-  const _BudgetContentWidget({
-    required this.items,
-    required this.onTap,
-    required this.onSelect,
-  });
+  const _BudgetContentWidget({required this.items, required this.onTap, required this.onSelect});
 
   final List<BudgetGroup> items;
   final void Function(Budget item) onTap;
@@ -183,10 +187,7 @@ class _BudgetWidget extends StatelessWidget {
               onTap.call(item, index);
             }
           },
-          child: _CheckInfoWidget(
-            item: item,
-            onSelect: (item) => onTap.call(item, index),
-          ),
+          child: _CheckInfoWidget(item: item, onSelect: (item) => onTap.call(item, index)),
         );
       },
     );
@@ -244,9 +245,7 @@ class _CheckInfoWidget extends StatelessWidget {
                     Spacer(),
                     Text(
                       '${item.totalPaid}/${item.budgetAllocated}€',
-                      style: context.textStyles.textStyle12.copyWith(
-                        fontWeight: FontWeight.w500,
-                      ),
+                      style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w500),
                     ),
                   ],
                 ),

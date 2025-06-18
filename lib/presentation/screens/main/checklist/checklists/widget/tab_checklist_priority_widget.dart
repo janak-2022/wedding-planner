@@ -88,7 +88,7 @@ class _CountsHeaderWidget extends StatelessWidget {
         final counts = snapshot.getPriority(context);
 
         return CountHeaderWidget(
-          title: context.strings.totalGuests,
+          title: context.strings.totalTasks,
           items: List.generate(counts.length, (index) {
             return CountData(count: counts[index].count, name: counts[index].groupName);
           }),
