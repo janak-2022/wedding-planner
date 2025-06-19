@@ -655,6 +655,8 @@ abstract interface class Translation {
 
   String get tutorialCheckListDate;
 
+  String get tutorialCheckListAddTitle;
+
   String get tutorialCheckListAddTask;
 
   String get tutorialBudgetStatus;

@@ -1009,6 +1009,8 @@ class German implements Translation {
       'By simple click on the date you can directly see all the date wise checklist data';
 
   @override
+  String get tutorialCheckListAddTitle => 'Add New Task';
+  @override
   String get tutorialCheckListAddTask =>
       'To create a checklist for your wedding, add new tasks you want to complete here.';
 
@@ -1216,5 +1218,6 @@ class German implements Translation {
   String get invitationSubject => 'Join Me on Perfect Wedding Planner!';
 
   @override
-  String get invitationText => '%s has invited you to plan his wedding on Perfect Wedding Planner!\nDownload the app here: %s';
+  String get invitationText =>
+      '%s has invited you to plan his wedding on Perfect Wedding Planner!\nDownload the app here: %s';
 }

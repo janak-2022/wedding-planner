@@ -18,9 +18,8 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
   @override
   void initState() {
     super.initState();
-    final cubit = context.read<GuestsCubit>();
     _tabController = TabController(length: 5, vsync: this);
-    cubit.getGuests();
+    context.read<GuestsCubit>().getGuests();
   }
 
   @override

@@ -9,9 +9,11 @@ class ChecklistScreen extends StatefulWidget {
   State<ChecklistScreen> createState() => _ChecklistScreenState();
 }
 
-class _ChecklistScreenState extends State<ChecklistScreen>
-    with SingleTickerProviderStateMixin {
+class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProviderStateMixin {
   TabController? _tabController;
+
+  final _tabKeys = List.generate(2, (_) => GlobalKey());
+  final GlobalKey _fabKey = GlobalKey();
 
   @override
   void initState() {
@@ -80,78 +82,103 @@ class _ChecklistScreenState extends State<ChecklistScreen>
       context.strings.priority,
     ];
 
-    return ValueListenableBuilder(
-      valueListenable: cubit.selection,
-      builder: (context, snapshot, _) {
+    final descriptions = [
+      context.strings.tutorialCheckListStatus,
+      context.strings.tutorialCheckListDate,
+    ];
+
+    return ShowCaseWrapper(
+      steps: [..._tabKeys, _fabKey],
+      builder: (context, controller) {
         return ValueListenableBuilder(
-          valueListenable: cubit.count,
-          builder: (context, count, child) {
-            return ScaffoldWidget(
-              appBar: AppBarWidget(
-                title: snapshot
-                    ? '${context.strings.selected} ($count)'
-                    : context.strings.checklist,
-                onFilter: snapshot
-                    ? null
-                    : (type) => _onMenuChanged(context, type),
-                onClose: !snapshot
-                    ? null
-                    : () {
-                        MoveDeleteAlertManager.instance.close();
-                        cubit.onClearSelection();
-                      },
-              ),
-              floatingActionButton: snapshot
-                  ? null
-                  : FloatingActionButton(
-                      child: const Icon(Icons.add),
-                      heroTag: context.strings.checklist,
-                      onPressed: () => cubit.onCreateChecklistTap(context),
+          valueListenable: cubit.selection,
+          builder: (context, snapshot, _) {
+            return ValueListenableBuilder(
+              valueListenable: cubit.count,
+              builder: (context, count, child) {
+                return ScaffoldWidget(
+                  appBar: AppBarWidget(
+                    title: snapshot
+                        ? '${context.strings.selected} ($count)'
+                        : context.strings.checklist,
+                    onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
+                    onClose: !snapshot
+                        ? null
+                        : () {
+                            MoveDeleteAlertManager.instance.close();
+                            cubit.onClearSelection();
+                          },
+                  ),
+                  floatingActionButton: snapshot
+                      ? null
+                      : CircleShowCase(
+                          showcaseKey: _fabKey,
+                          title: context.strings.tutorialCheckListAddTitle,
+                          description: context.strings.tutorialCheckListAddTask,
+                          controller: controller,
+                          child: FloatingActionButton(
+                            child: const Icon(Icons.add),
+                            heroTag: context.strings.checklist,
+                            onPressed: () => cubit.onCreateChecklistTap(context),
+                          ),
+                        ),
+                  body: child ?? SizedBox.shrink(),
+                );
+              },
+              child: Column(
+                children: [
+                  BlocBuilder<ChecklistCubit, ChecklistState>(
+                    builder: (context, state) {
+                      return Container(
+                        height: kToolbarHeight - 15,
+                        decoration: BoxDecoration(color: AppColors.cTabBackground),
+                        child: TabBar(
+                          controller: _tabController,
+                          tabAlignment: TabAlignment.fill,
+                          labelPadding: EdgeInsets.zero,
+                          tabs: List.generate(tabs.length, (index) {
+                            return index == 0 || index == 1
+                                ? RectShowcaseWidget(
+                                    showcaseKey: index == 0 ? _tabKeys.first : _tabKeys.last,
+                                    title: tabs[index],
+                                    description: index == 0
+                                        ? descriptions.first
+                                        : descriptions.last,
+                                    controller: controller,
+                                    child: Tab(text: tabs[index]),
+                                  )
+                                : Tab(text: tabs[index]);
+                          }),
+                          onTap: (index) {
+                            if (state.isLoading || state.isRefreshing) {
+                              _tabController?.index = _tabController?.previousIndex ?? 0;
+                            } else {
+                              cubit.currentPage.value = index;
+                              cubit.getChecklists();
+                            }
+                            cubit.onUpdateCounter();
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                  _ChecklistFilterWidget(),
+                  Expanded(
+                    child: TabBarView(
+                      controller: _tabController,
+                      physics: const NeverScrollableScrollPhysics(),
+                      children: [
+                        TabChecklistStatusWidget(),
+                        TabChecklistDateWidget(),
+                        TabChecklistCategoryWidget(),
+                        TabChecklistPriorityWidget(),
+                      ],
                     ),
-              body: child ?? SizedBox.shrink(),
+                  ),
+                ],
+              ),
             );
           },
-          child: Column(
-            children: [
-              BlocBuilder<ChecklistCubit, ChecklistState>(
-                builder: (context, state) {
-                  return Container(
-                    height: kToolbarHeight - 15,
-                    decoration: BoxDecoration(color: AppColors.cTabBackground),
-                    child: TabBar(
-                      controller: _tabController,
-                      tabAlignment: TabAlignment.fill,
-                      labelPadding: EdgeInsets.zero,
-                      tabs: tabs.map((label) => Tab(text: label)).toList(),
-                      onTap: (index) {
-                        if (state.isLoading || state.isRefreshing) {
-                          _tabController?.index =
-                              _tabController?.previousIndex ?? 0;
-                        } else {
-                          cubit.currentPage.value = index;
-                          cubit.getChecklists();
-                        }
-                        cubit.onUpdateCounter();
-                      },
-                    ),
-                  );
-                },
-              ),
-              _ChecklistFilterWidget(),
-              Expanded(
-                child: TabBarView(
-                  controller: _tabController,
-                  physics: const NeverScrollableScrollPhysics(),
-                  children: [
-                    TabChecklistStatusWidget(),
-                    TabChecklistDateWidget(),
-                    TabChecklistCategoryWidget(),
-                    TabChecklistPriorityWidget(),
-                  ],
-                ),
-              ),
-            ],
-          ),
         );
       },
     );

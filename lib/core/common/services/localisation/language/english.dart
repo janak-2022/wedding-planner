@@ -1009,6 +1009,9 @@ class English implements Translation {
       'By simple click on the date you can directly see all the date wise checklist data';
 
   @override
+  String get tutorialCheckListAddTitle => 'Add New Task';
+
+  @override
   String get tutorialCheckListAddTask =>
       'To create a checklist for your wedding, add new tasks you want to complete here.';
 
