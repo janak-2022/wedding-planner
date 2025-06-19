@@ -176,14 +176,14 @@ class _AccommodationCreateWidgetState
                       if (widget.item == null) {
                         cubit.onCreateAccommodation(
                           context,
-                          name: name.text,
+                          name: name.text.trim(),
                           capacity: capacity.text,
                         );
                       } else {
                         cubit.onUpdateAccommodation(
                           context,
                           id: widget.item?.id ?? '',
-                          name: name.text,
+                          name: name.text.trim(),
                           capacity: capacity.text,
                         );
                       }

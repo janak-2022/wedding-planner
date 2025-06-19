@@ -174,14 +174,14 @@ class _TableCreateWidgetState extends State<_TableCreateWidget> {
                       if (widget.item == null) {
                         cubit.onCreateTable(
                           context,
-                          name: name.text,
+                          name: name.text.trim(),
                           capacity: capacity.text,
                         );
                       } else {
                         cubit.onUpdateTable(
                           context,
                           id: widget.item?.id ?? '',
-                          name: name.text,
+                          name: name.text.trim(),
                           capacity: capacity.text,
                         );
                       }

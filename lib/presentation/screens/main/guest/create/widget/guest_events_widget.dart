@@ -143,12 +143,12 @@ class _EventCreateWidgetState extends State<_EventCreateWidget> {
                   onPressed: () {
                     if (formKey.currentState?.validate() ?? false) {
                       if (widget.item == null) {
-                        cubit.onCreateEvent(context, name: name.text);
+                        cubit.onCreateEvent(context, name: name.text.trim());
                       } else {
                         cubit.onUpdateEvent(
                           context,
                           id: widget.item?.id ?? '',
-                          name: name.text,
+                          name: name.text.trim(),
                         );
                       }
                     }

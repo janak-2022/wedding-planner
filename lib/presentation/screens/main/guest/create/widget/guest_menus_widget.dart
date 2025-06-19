@@ -147,12 +147,12 @@ class _MenuCreateWidgetState extends State<_MenuCreateWidget> {
                   onPressed: () {
                     if (formKey.currentState?.validate() ?? false) {
                       if (widget.item == null) {
-                        cubit.onCreateMenu(context, name: name.text);
+                        cubit.onCreateMenu(context, name: name.text.trim());
                       } else {
                         cubit.onUpdateMenu(
                           context,
                           id: widget.item?.id ?? '',
-                          name: name.text,
+                          name: name.text.trim(),
                         );
                       }
                     }

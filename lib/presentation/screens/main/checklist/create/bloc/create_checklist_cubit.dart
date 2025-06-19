@@ -94,13 +94,13 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
         .toList();
 
     return ChecklistParams(
-      title: taskTitle.text,
+      title: taskTitle.text.trim(),
       status: status.value,
       category: category.value?.id,
       priority: priority.value,
       assign: assignTask.value?.id,
       dueDate: dueDate.value,
-      note: notes.text,
+      note: notes.text.trim(),
       attachments: attachments.isNotEmpty ? attachments : null,
       tag: tagList.isNotEmpty ? tagList : null,
     );

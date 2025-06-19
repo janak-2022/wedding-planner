@@ -291,12 +291,12 @@ class _TagCreateWidgetState extends State<_TagCreateWidget> {
                   onPressed: () {
                     if (formKey.currentState?.validate() ?? false) {
                       if (widget.item == null) {
-                        cubit.onCreateTag(context, name: name.text);
+                        cubit.onCreateTag(context, name: name.text.trim());
                       } else {
                         cubit.onUpdateTag(
                           context,
                           id: widget.item?.id ?? '',
-                          name: name.text,
+                          name: name.text.trim(),
                         );
                       }
                     }
