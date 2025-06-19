@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
-import 'package:showcaseview/showcaseview.dart';
 
 class GuestsScreen extends StatefulWidget {
   const GuestsScreen({super.key});
@@ -21,10 +20,6 @@ class _GuestListScreenState extends State<GuestsScreen>
     final cubit = context.read<GuestsCubit>();
     _tabController = TabController(length: 5, vsync: this);
     cubit.getGuests();
-
-    // WidgetsBinding.instance.addPostFrameCallback(
-    //   (_) => ShowCaseWidget.of(context).startShowCase([statusKey]),
-    // );
   }
 
   @override
@@ -90,109 +85,87 @@ class _GuestListScreenState extends State<GuestsScreen>
       context.strings.accommodation,
     ];
 
-    return ShowCaseWidget(
-      builder: (context) => Builder(
-        builder: (context) {
-          return ValueListenableBuilder(
-            valueListenable: cubit.selection,
-            builder: (context, snapshot, _) {
-              return ValueListenableBuilder(
-                valueListenable: cubit.count,
-                builder: (context, count, child) {
-                  return ScaffoldWidget(
-                    appBar: AppBarWidget(
-                      title: snapshot
-                          ? '${context.strings.selected} ($count)'
-                          : context.strings.guestList,
-                      onFilter: snapshot
-                          ? null
-                          : (type) => _onMenuChanged(context, type),
-                      onClose: !snapshot
-                          ? null
-                          : () {
-                              MoveDeleteAlertManager.instance.close();
-                              cubit.onClearSelection();
-                            },
-                    ),
-                    floatingActionButton: snapshot
+    return Builder(
+      builder: (context) {
+        return ValueListenableBuilder(
+          valueListenable: cubit.selection,
+          builder: (context, snapshot, _) {
+            return ValueListenableBuilder(
+              valueListenable: cubit.count,
+              builder: (context, count, child) {
+                return ScaffoldWidget(
+                  appBar: AppBarWidget(
+                    title: snapshot
+                        ? '${context.strings.selected} ($count)'
+                        : context.strings.guestList,
+                    onFilter: snapshot
                         ? null
-                        : FloatingActionButton(
-                            child: const Icon(Icons.add),
-                            heroTag: context.strings.guestList,
-                            onPressed: () => cubit.onCreateGuestTap(context),
-                          ),
-                    body: child ?? SizedBox.shrink(),
-                  );
-                },
-                child: Column(
-                  children: [
-                    BlocBuilder<GuestsCubit, GuestsState>(
-                      builder: (context, state) {
-                        return Container(
-                          height: kToolbarHeight - 15,
-                          decoration: BoxDecoration(
-                            color: AppColors.cTabBackground,
-                          ),
-                          child: TabBar(
-                            controller: _tabController,
-                            isScrollable: true,
-                            physics: ClampingScrollPhysics(),
-                            labelPadding: EdgeInsets.symmetric(horizontal: 32),
-                            tabs: List.generate(tabs.length, (index) {
-                              return Showcase.withWidget(
-                                key: index == 0 ? statusKey : GlobalKey(),
-                                // textColor: Colors.red,
-                                // title: context.strings.status,
-                                // description:
-                                //     context.strings.tutorialGuestStatus,
-                                // targetPadding: const EdgeInsets.all(5),
-                                // tooltipPadding: const EdgeInsets.all(8),
-                                width: null,
-                                height: 50,
-                                container: TutorialContentWidget(
-                                  title: context.strings.status,
-                                  description:
-                                      context.strings.tutorialGuestStatus,
-                                ),
-                                child: Center(child: Tab(text: tabs[index])),
-                              );
-                            }),
-                            onTap: (index) {
-                              if (state.isLoading || state.isRefreshing) {
-                                _tabController?.index =
-                                    _tabController?.previousIndex ?? 0;
-                              } else {
-                                cubit.currentPage.value = index;
-                                cubit.getGuests();
-                              }
-                              cubit.onUpdateCounter();
-                            },
-                          ),
-                        );
-                      },
+                        : (type) => _onMenuChanged(context, type),
+                    onClose: !snapshot
+                        ? null
+                        : () {
+                            MoveDeleteAlertManager.instance.close();
+                            cubit.onClearSelection();
+                          },
+                  ),
+                  floatingActionButton: snapshot
+                      ? null
+                      : FloatingActionButton(
+                          child: const Icon(Icons.add),
+                          heroTag: context.strings.guestList,
+                          onPressed: () => cubit.onCreateGuestTap(context),
+                        ),
+                  body: child ?? SizedBox.shrink(),
+                );
+              },
+              child: Column(
+                children: [
+                  BlocBuilder<GuestsCubit, GuestsState>(
+                    builder: (context, state) {
+                      return Container(
+                        height: kToolbarHeight - 15,
+                        decoration: BoxDecoration(
+                          color: AppColors.cTabBackground,
+                        ),
+                        child: TabBar(
+                          controller: _tabController,
+                          isScrollable: true,
+                          tabs: tabs.map((label) => Tab(text: label)).toList(),
+                          onTap: (index) {
+                            if (state.isLoading || state.isRefreshing) {
+                              _tabController?.index =
+                                  _tabController?.previousIndex ?? 0;
+                            } else {
+                              cubit.currentPage.value = index;
+                              cubit.getGuests();
+                            }
+                            cubit.onUpdateCounter();
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                  _GuestFilterWidget(),
+                  Expanded(
+                    child: TabBarView(
+                      controller: _tabController,
+                      physics: const NeverScrollableScrollPhysics(),
+                      children: [
+                        TabGuestStatusWidget(),
+                        TabGuestTableWidget(),
+                        TabGuestMenuWidget(),
+                        TabGuestRelationshipWidget(),
+                        TabGuestAccommodationWidget(),
+                      ],
                     ),
-                    _GuestFilterWidget(),
-                    Expanded(
-                      child: TabBarView(
-                        controller: _tabController,
-                        physics: const NeverScrollableScrollPhysics(),
-                        children: [
-                          TabGuestStatusWidget(),
-                          TabGuestTableWidget(),
-                          TabGuestMenuWidget(),
-                          TabGuestRelationshipWidget(),
-                          TabGuestAccommodationWidget(),
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: 0),
-                  ],
-                ),
-              );
-            },
-          );
-        },
-      ),
+                  ),
+                  SizedBox(height: 0),
+                ],
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }
