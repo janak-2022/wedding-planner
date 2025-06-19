@@ -31,7 +31,6 @@ abstract class Guest with _$Guest {
     @Default([]) List<DynamicField> dynamicField,
     @Default([]) List<String> attachments,
     DateTime? createdAt,
-    @Default(false) bool isCompanion,
     Guest? mainGuest,
     @JsonKey(includeFromJson: false, includeToJson: false)
     @Default(false)

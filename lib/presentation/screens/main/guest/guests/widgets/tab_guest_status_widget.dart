@@ -146,7 +146,7 @@ class _GuestStatusContentWidget extends StatelessWidget {
                 cubit.status.value = [...cubit.status.value]..[index] = t;
                 cubit.onUpdateCounter();
               } else {
-                if (value.isCompanion) {
+                if (value.mainGuest != null) {
                   cubit.onGuestDetails(context, id: value.mainGuest?.id);
                 } else {
                   cubit.onGuestDetails(context, id: value.id);
@@ -194,7 +194,7 @@ class _GuestListWidget extends StatelessWidget {
                   },
                 ),
               )
-            : item.isCompanion
+            : item.mainGuest != null
             ? _GuestCompanionWidget(item: item, index: index, onTap: onTap)
             : _GuestInfoWidget(
                 item: item,
