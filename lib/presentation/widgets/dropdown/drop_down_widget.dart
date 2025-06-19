@@ -74,6 +74,7 @@ class _CustomFormDropdownButton2State<T>
     }
 
     return DropdownButtonHideUnderline(
+      key: ValueKey(widget.dropdownItems),
       child: DropdownButtonFormField2<T>(
         autovalidateMode: AutovalidateMode.onUserInteraction,
         isExpanded: true,
