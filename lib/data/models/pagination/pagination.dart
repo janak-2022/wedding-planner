@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:perfect_wedding_planner/data/index.dart';
 
 part 'pagination.freezed.dart';
 part 'pagination.g.dart';
@@ -18,7 +19,7 @@ abstract class PaginationParams with _$PaginationParams {
     @JsonKey(includeIfNull: false) String? startDate,
     @JsonKey(includeIfNull: false) String? endDate,
     @JsonKey(includeIfNull: false) String? assign,
-    @JsonKey(includeIfNull: false) Range? age,
+    @JsonKey(includeIfNull: false, toJson: _ageToJson) Range? age,
     @JsonKey(includeIfNull: false) String? status,
     @JsonKey(includeIfNull: false) String? priority,
     @JsonKey(includeIfNull: false) String? category,
@@ -31,11 +32,20 @@ abstract class PaginationParams with _$PaginationParams {
     @JsonKey(includeIfNull: false) List<String>? tag,
     @JsonKey(includeToJson: false) @Default(0) int page,
     @JsonKey(includeToJson: false) @Default(20) int limit,
-    @JsonKey(includeIfNull: false) Range? priceRange,
+    @JsonKey(includeIfNull: false, toJson: _priceToJson) Range? priceRange,
   }) = _PaginationParams;
 
-  factory PaginationParams.fromJson(Map<String, Object?> json) =>
-      _$PaginationParamsFromJson(json);
+  factory PaginationParams.fromJson(Map<String, Object?> json) => _$PaginationParamsFromJson(json);
+}
+
+Map<String, dynamic>? _ageToJson(Range? value) {
+  if (value?.min == 0 && value?.max == 100) return null;
+  return value?.toJson();
+}
+
+Map<String, dynamic>? _priceToJson(Range? value) {
+  if (value?.min == minBudget && value?.max == maxBudget) return null;
+  return value?.toJson();
 }
 
 @freezed
@@ -59,10 +69,8 @@ abstract class PaginationData<T> with _$PaginationData<T> {
     @Default([]) List<T> docs,
   }) = _PaginationData;
 
-  factory PaginationData.fromJson(
-    Map<String, dynamic> json,
-    T Function(Object?) fromJsonT,
-  ) => _$PaginationDataFromJson(json, fromJsonT);
+  factory PaginationData.fromJson(Map<String, dynamic> json, T Function(Object?) fromJsonT) =>
+      _$PaginationDataFromJson(json, fromJsonT);
 
   bool isLastPage() {
     return page >= totalPages;

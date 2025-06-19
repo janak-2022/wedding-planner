@@ -141,10 +141,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         .whereIndexed((index, item) => item.value?.isNotEmpty ?? false)
         .toList();
 
-    final items = fields.map((element) {
-      final exist = guest.value?.dynamicField.any((e) => e.id == element.id);
-      return (exist ?? false) ? element : element.copyWith(id: null);
-    }).toList();
+    final items = fields.map((element) => element.copyWith(id: null)).toList();
 
     return items.isNotEmpty ? items : null;
   }

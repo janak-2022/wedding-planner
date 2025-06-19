@@ -84,7 +84,7 @@ abstract class DynamicFieldParams with _$DynamicFieldParams {
   const DynamicFieldParams._();
 
   const factory DynamicFieldParams({
-    @JsonKey(includeIfNull: false) String? id,
+    @JsonKey(includeToJson: false) String? id,
     @JsonKey(toJson: _emptyToNull) String? key,
     @JsonKey(toJson: _emptyToNull) String? value,
   }) = _DynamicFieldParams;
