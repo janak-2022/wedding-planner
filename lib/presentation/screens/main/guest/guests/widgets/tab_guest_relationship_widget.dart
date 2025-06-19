@@ -126,7 +126,7 @@ class _GuestRelationshipContentWidget extends StatelessWidget {
                 cubit.relationship.value = items;
                 cubit.onUpdateCounter();
               } else {
-                cubit.onGuestDetails(context, id: value.id);
+                cubit.onGuestDetails(context, id: value.mainGuest?.id ?? value.id);
               }
             },
           ),

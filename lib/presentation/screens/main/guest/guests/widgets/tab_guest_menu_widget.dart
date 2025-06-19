@@ -126,7 +126,7 @@ class _GuestMenuContentWidget extends StatelessWidget {
                 cubit.menu.value = items;
                 cubit.onUpdateCounter();
               } else {
-                cubit.onGuestDetails(context, id: value.id);
+                cubit.onGuestDetails(context, id: value.mainGuest?.id ?? value.id);
               }
             },
           ),

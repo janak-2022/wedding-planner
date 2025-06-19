@@ -125,7 +125,7 @@ class _GuestAccommodationContentWidget extends StatelessWidget {
               cubit.onUpdateCounter();
             },
             onGuestTap: (value, index) {
-              cubit.onGuestDetails(context, id: value.id);
+              cubit.onGuestDetails(context, id: value.mainGuest?.id ?? value.id);
             },
           ),
         );
