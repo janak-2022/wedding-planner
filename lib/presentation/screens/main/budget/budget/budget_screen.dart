@@ -12,6 +12,9 @@ class BudgetScreen extends StatefulWidget {
 class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderStateMixin {
   TabController? _tabController;
 
+  final _tabKeys = List.generate(2, (_) => GlobalKey());
+  final GlobalKey _fabKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -69,67 +72,94 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
 
     final tabs = [context.strings.status, context.strings.date, context.strings.category];
 
-    return ValueListenableBuilder(
-      valueListenable: cubit.selection,
-      builder: (context, snapshot, _) {
+    final descriptions = [context.strings.tutorialBudgetStatus, context.strings.tutorialBudgetDate];
+
+    return ShowCaseWrapper(
+      steps: [..._tabKeys, _fabKey],
+      builder: (context, controller) {
         return ValueListenableBuilder(
-          valueListenable: cubit.count,
-          builder: (context, count, child) {
-            return ScaffoldWidget(
-              appBar: AppBarWidget(
-                title: snapshot ? '${context.strings.selected} ($count)' : context.strings.budget,
-                onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
-                onClose: !snapshot
-                    ? null
-                    : () {
-                        MoveDeleteAlertManager.instance.close();
-                        cubit.onClearSelection();
-                      },
-              ),
-              floatingActionButton: snapshot
-                  ? null
-                  : FloatingActionButton(
-                      child: const Icon(Icons.add),
-                      heroTag: context.strings.budget,
-                      onPressed: () => cubit.onCreateExpenseRouteTap(context),
-                    ),
-              body: Column(
-                children: [
-                  BlocBuilder<BudgetCubit, BudgetState>(
-                    builder: (context, state) {
-                      return Container(
-                        height: kToolbarHeight - 15,
-                        decoration: BoxDecoration(color: AppColors.cTabBackground),
-                        child: TabBar(
-                          controller: _tabController,
-                          tabAlignment: TabAlignment.fill,
-                          tabs: tabs.map((label) => Tab(text: label)).toList(),
-                          onTap: (index) {
-                            if (state.isLoading || state.isRefreshing) {
-                              _tabController?.index = _tabController?.previousIndex ?? 0;
-                            } else {
-                              cubit.currentPage.value = index;
-                              cubit.getBudgets();
-                            }
-                            cubit.onUpdateCounter();
+          valueListenable: cubit.selection,
+          builder: (context, snapshot, _) {
+            return ValueListenableBuilder(
+              valueListenable: cubit.count,
+              builder: (context, count, child) {
+                return ScaffoldWidget(
+                  appBar: AppBarWidget(
+                    title: snapshot
+                        ? '${context.strings.selected} ($count)'
+                        : context.strings.budget,
+                    onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
+                    onClose: !snapshot
+                        ? null
+                        : () {
+                            MoveDeleteAlertManager.instance.close();
+                            cubit.onClearSelection();
                           },
+                  ),
+                  floatingActionButton: snapshot
+                      ? null
+                      : CircleShowCase(
+                          showcaseKey: _fabKey,
+                          title: context.strings.tutorialBudgetAddTitle,
+                          description: context.strings.tutorialBudgetAddMessage,
+                          controller: controller,
+                          child: FloatingActionButton(
+                            child: const Icon(Icons.add),
+                            heroTag: context.strings.budget,
+                            onPressed: () => cubit.onCreateExpenseRouteTap(context),
+                          ),
                         ),
-                      );
-                    },
+                  body: Column(
+                    children: [
+                      BlocBuilder<BudgetCubit, BudgetState>(
+                        builder: (context, state) {
+                          return Container(
+                            height: kToolbarHeight - 15,
+                            decoration: BoxDecoration(color: AppColors.cTabBackground),
+                            child: TabBar(
+                              controller: _tabController,
+                              tabAlignment: TabAlignment.fill,
+                              tabs: List.generate(tabs.length, (index) {
+                                return index == 0 || index == 1
+                                    ? RectShowcaseWidget(
+                                        showcaseKey: index == 0 ? _tabKeys.first : _tabKeys.last,
+                                        title: tabs[index],
+                                        description: index == 0
+                                            ? descriptions.first
+                                            : descriptions.last,
+                                        controller: controller,
+                                        child: Tab(text: tabs[index]),
+                                      )
+                                    : Tab(text: tabs[index]);
+                              }),
+                              onTap: (index) {
+                                if (state.isLoading || state.isRefreshing) {
+                                  _tabController?.index = _tabController?.previousIndex ?? 0;
+                                } else {
+                                  cubit.currentPage.value = index;
+                                  cubit.getBudgets();
+                                }
+                                cubit.onUpdateCounter();
+                              },
+                            ),
+                          );
+                        },
+                      ),
+                      _BudgetFilterWidget(),
+                      Expanded(
+                        child: TabBarView(
+                          controller: _tabController,
+                          children: [
+                            TabBudgetStatusWidget(),
+                            TabBudgetDateWidget(),
+                            TabBudgetCategoryWidget(),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                  _BudgetFilterWidget(),
-                  Expanded(
-                    child: TabBarView(
-                      controller: _tabController,
-                      children: [
-                        TabBudgetStatusWidget(),
-                        TabBudgetDateWidget(),
-                        TabBudgetCategoryWidget(),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
+                );
+              },
             );
           },
         );

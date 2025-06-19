@@ -114,7 +114,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
                       : CircleShowCase(
                           showcaseKey: _fabKey,
                           title: context.strings.tutorialCheckListAddTitle,
-                          description: context.strings.tutorialCheckListAddTask,
+                          description: context.strings.tutorialCheckListAddTaskMessage,
                           controller: controller,
                           child: FloatingActionButton(
                             child: const Icon(Icons.add),

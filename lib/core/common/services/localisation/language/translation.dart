@@ -657,13 +657,15 @@ abstract interface class Translation {
 
   String get tutorialCheckListAddTitle;
 
-  String get tutorialCheckListAddTask;
+  String get tutorialCheckListAddTaskMessage;
 
   String get tutorialBudgetStatus;
 
   String get tutorialBudgetDate;
 
-  String get tutorialBudgetAdd;
+  String get tutorialBudgetAddTitle;
+
+  String get tutorialBudgetAddMessage;
 
   String get tutorialSupplierStatus;
 
