@@ -88,6 +88,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
     ];
 
     return ShowCaseWrapper(
+      tag: TutorialTag.checklist,
       steps: [..._tabKeys, _fabKey],
       builder: (context, controller) {
         return ValueListenableBuilder(

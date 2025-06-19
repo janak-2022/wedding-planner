@@ -91,6 +91,7 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
     ];
 
     return ShowCaseWrapper(
+      tag: TutorialTag.guests,
       steps: [..._tabKeys, _fabKey],
       builder: (context, controller) {
         return ValueListenableBuilder(

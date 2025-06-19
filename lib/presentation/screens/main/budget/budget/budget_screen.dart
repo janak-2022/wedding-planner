@@ -75,6 +75,7 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
     final descriptions = [context.strings.tutorialBudgetStatus, context.strings.tutorialBudgetDate];
 
     return ShowCaseWrapper(
+      tag: TutorialTag.budget,
       steps: [..._tabKeys, _fabKey],
       builder: (context, controller) {
         return ValueListenableBuilder(

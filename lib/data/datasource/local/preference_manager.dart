@@ -25,6 +25,9 @@ class PreferenceManager {
   static const String _prefGuestRecentSearch = 'guest-recent-search';
   static const String _prefChecklistRecentSearch = 'checklist-recent-search';
   static const String _prefBudgetRecentSearch = 'budget-recent-search';
+  static const String _prefGuestTutorial = 'guest-tutorial';
+  static const String _prefCheckListTutorial = 'checklist-tutorial';
+  static const String _prefBudgetTutorial = 'budget-tutorial';
 
   final SharedPreferencesAsync _preferences;
 
@@ -212,6 +215,27 @@ class PreferenceManager {
   Future<List<String>> getBudgetRecentSearch() async {
     final items = await _getStringListPref(_prefBudgetRecentSearch);
     return items;
+  }
+
+  Future<void> setTutorialCompleted(TutorialTag tag, bool value) async {
+    final key = _getTutorialPrefKey(tag);
+    await _setPref(key, value, _prefTypeBool);
+  }
+
+  Future<bool> isTutorialCompleted(TutorialTag tag) async {
+    final key = _getTutorialPrefKey(tag);
+    return await _getBoolPref(key);
+  }
+
+  String _getTutorialPrefKey(TutorialTag tag) {
+    switch (tag) {
+      case TutorialTag.guests:
+        return _prefGuestTutorial;
+      case TutorialTag.checklist:
+        return _prefCheckListTutorial;
+      case TutorialTag.budget:
+        return _prefBudgetTutorial;
+    }
   }
 
   Future<void> clearUser() async {
