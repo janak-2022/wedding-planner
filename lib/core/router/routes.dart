@@ -22,6 +22,7 @@ class Routes {
     refreshListenable: GoRouterRefreshStream([
       sl<AuthCubit>().stream,
       sl<ProfileCubit>().stream,
+      sl<RouterStateNotifier>().stream,
     ]),
     redirect: (context, state) {
       state.logger.fine('ROUTE: ${state.matchedLocation}');

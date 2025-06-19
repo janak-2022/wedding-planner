@@ -36,7 +36,9 @@ void _diCore() {
   _registerSingleton<English>(() => English());
   _registerSingleton<German>(() => German());
   _registerSingleton<LocaleCubit>(() => LocaleCubit(sl()));
-  _registerSingleton<RecentSearchHelper>(() => RecentSearchHelper(sl()));
+  _registerSingleton(() => RecentSearchHelper(sl()));
+  _registerSingleton(() => RouterStateNotifier());
+  _registerSingleton(() => AppLinkService(sl()));
 }
 
 ThemeCubit registerThemeCubit(BuildContext context) {

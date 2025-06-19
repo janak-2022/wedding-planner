@@ -4,8 +4,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class WeddingPlannerApp extends StatelessWidget {
+class WeddingPlannerApp extends StatefulWidget {
   const WeddingPlannerApp({super.key});
+
+  @override
+  State<WeddingPlannerApp> createState() => _WeddingPlannerAppState();
+}
+
+class _WeddingPlannerAppState extends State<WeddingPlannerApp> {
+  @override
+  void initState() {
+    super.initState();
+    sl<AppLinkService>().init();
+  }
+
+  @override
+  void dispose() {
+    sl<AppLinkService>().dispose();
+    super.dispose();
+  }
 
   BlocProvider _createBloc<T extends Cubit<Object>>(T Function() create) {
     return BlocProvider<T>(lazy: false, create: (context) => create());
@@ -42,9 +59,7 @@ class WeddingPlannerApp extends StatelessWidget {
             theme: tCubit.state,
             locale: lCubit.locale,
             localizationsDelegates: AppLocalization.delegates,
-            supportedLocales: AppLocalization.supportedLanguages.map(
-              (e) => e.locale,
-            ),
+            supportedLocales: AppLocalization.supportedLanguages.map((e) => e.locale),
             routerConfig: Routes().router,
           );
         },
