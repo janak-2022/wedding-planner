@@ -223,9 +223,9 @@ class _ChecklistAssignTaskWidget extends StatelessWidget {
 
   final ValueNotifier<DropDown?> assignTask;
 
-  Future<void> _onSendInvitation(BuildContext context, String inviteCode) async {
-    if(inviteCode.isNotEmpty){
-      final result = await ShareHelper().shareInvitation(context, inviteCode);
+  Future<void> _onSendInvitation(BuildContext context, String name, String inviteCode) async {
+    if (inviteCode.isNotEmpty) {
+      final result = await ShareHelper().shareInvitation(context, name, inviteCode);
       if (result.status == ShareResultStatus.success) {
         context.strings.inviteSent.showToast();
       }
@@ -238,7 +238,7 @@ class _ChecklistAssignTaskWidget extends StatelessWidget {
       builder: (context, data) {
         return AssignTaskWidget(
           task: assignTask,
-          onInvite: () => _onSendInvitation(context, data.wedding?.inviteCode ?? ''),
+          onInvite: () => _onSendInvitation(context, data.name, data.wedding?.inviteCode ?? ''),
         );
       },
     );

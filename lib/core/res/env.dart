@@ -17,6 +17,7 @@ const ekAppLink = 'app_link';
 
 // env variables
 const String env = String.fromEnvironment(ekEnv);
+const String appLink = String.fromEnvironment(ekAppLink);
 
 bool get dev => env == Flavour.dev.value;
 

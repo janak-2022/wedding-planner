@@ -9,14 +9,14 @@ class ShareHelper {
 
   factory ShareHelper() => _instance;
 
-  Future<ShareResult> shareInvitation(BuildContext context, String inviteCode) async {
-    final link = '$ekAppLink/invite?code=$inviteCode';
+  Future<ShareResult> shareInvitation(BuildContext context, String name, String inviteCode) async {
+    final link = '$appLink/invite?code=$inviteCode';
 
     final box = context.findRenderObject() as RenderBox?;
 
     final params = ShareParams(
-      text: 'Join me! Use this link: $link',
-      subject: 'Invitation to join our app',
+      text: context.strings.invitationText.format([name, link]),
+      subject: context.strings.invitationSubject,
       sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
     );
 

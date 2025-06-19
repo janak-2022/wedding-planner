@@ -1201,4 +1201,10 @@ class German implements Translation {
 
   @override
   String get inviteSent => 'Invite sent!';
+
+  @override
+  String get invitationSubject => 'Join Me on Perfect Wedding Planner!';
+
+  @override
+  String get invitationText => '%s has invited you to plan his wedding on Perfect Wedding Planner!\nDownload the app here: %s';
 }

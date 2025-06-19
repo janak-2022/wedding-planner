@@ -15,10 +15,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   final formKey = GlobalKey<FormState>();
 
-  final phone = MobileController(
-    CountryItem.defaultCountry(),
-    initialNumber: '7656789068',
-  );
+  final phone = MobileController(CountryItem.defaultCountry(), initialNumber: '7656789068');
   final email = TextEditingController();
   final password = TextEditingController(text: 'Admin@1234');
 
@@ -61,10 +58,7 @@ class AuthCubit extends Cubit<AuthState> {
               countryDialCode: phone.plusDialCode,
               password: password.text.trim(),
             )
-          : LoginParams(
-              email: email.text.trim(),
-              password: password.text.trim(),
-            );
+          : LoginParams(email: email.text.trim(), password: password.text.trim());
 
       (await _loginUc(params)).fold(
         (error) {
@@ -72,10 +66,7 @@ class AuthCubit extends Cubit<AuthState> {
           if (error is ApiFailure && !(error.body?.isVerified ?? true)) {
             error.message.showToast();
 
-            final params = VerificationParams(
-              mobile: phone.mobileNumber,
-              dialCode: phone.dialCode,
-            );
+            final params = VerificationParams(mobile: phone.mobileNumber, dialCode: phone.dialCode);
 
             PhoneVerifyRoute($extra: params).push<bool>(context);
           } else {
