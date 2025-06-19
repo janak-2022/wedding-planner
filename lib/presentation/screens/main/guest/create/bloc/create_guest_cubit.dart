@@ -97,19 +97,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         tags.value = response.data?.tag ?? [];
 
         final companions = response.data?.companions.map((e) {
-          return CompanionParams(
-            id: e.id,
-            firstName: e.firstName,
-            lastName: e.lastName,
-            status: e.status,
-            age: e.age,
-            gender: e.gender,
-            ageGroup: e.ageGroup,
-            table: e.table,
-            menu: e.menu,
-            event: e.event,
-            tag: e.tag,
-          );
+          return e.toCompanionParams();
         }).toList();
 
         this.companions.value = companions ?? [];
@@ -143,53 +131,33 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   List<CompanionParams> _getGuestCompanions() {
     return this.companions.value.map((e) {
       final tags = (e.tag?.isNotEmpty ?? false) ? e.tag : null;
-
-      logger.fine(e.id);
-
-      return CompanionParams(
-        id: e.id,
-        firstName: e.firstName,
-        lastName: e.lastName,
-        status: e.status,
-        age: e.age,
-        gender: e.gender,
-        ageGroup: e.ageGroup,
-        table: e.table,
-        menu: e.menu,
-        event: e.event,
-        tag: tags,
-      );
+      return e.copyWith(tag: tags);
     }).toList();
   }
 
   List<DynamicFieldParams>? _getDynamicFields() {
     final fields = this.fields.value
-        .whereIndexed((index, item) {
-          return fieldControllers[index].text.trim().isNotEmpty;
-        })
-        .mapIndexed((index, item) {
-          return item.copyWith(value: fieldControllers[index].text.trim());
-        })
+        .mapIndexed((index, item) => item.copyWith(value: fieldControllers[index].text.trim()))
+        .whereIndexed((index, item) => item.value?.isNotEmpty ?? false)
         .toList();
 
-    return fields.isNotEmpty ? fields : null;
+    final items = fields.map((element) {
+      final exist = guest.value?.dynamicField.any((e) => e.id == element.id);
+      return (exist ?? false) ? element : element.copyWith(id: null);
+    }).toList();
+
+    return items.isNotEmpty ? items : null;
   }
 
   GiftParams? _getGift() {
     if (giftDescription.text.trim().isEmpty || giftValue.text.trim().isEmpty) {
       return null;
     }
-    return GiftParams(
-      description: giftDescription.text.trim(),
-      value: giftValue.text.trim(),
-    );
+    return GiftParams(description: giftDescription.text.trim(), value: giftValue.text.trim());
   }
 
   List<String>? _getAttachments() {
-    final items = attachments.value
-        .where((e) => e.isLocalFile)
-        .map((e) => e)
-        .toList();
+    final items = attachments.value.where((e) => e.isLocalFile).map((e) => e).toList();
 
     return items.isNotEmpty ? items : null;
   }
@@ -223,11 +191,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     if (formKey.currentState?.validate() ?? false) {
       if (guest.value?.id.isNotEmpty ?? false) {
         emit(CreateGuestState.submit());
-        final params = _getGuestParams().copyWith(id: guest.value?.id);
-
-        logger.fine(params.toJson());
-
-        (await _updateGuestUC(params)).fold(
+        (await _updateGuestUC(_getGuestParams().copyWith(id: guest.value?.id))).fold(
           (error) {
             error.message.showSnackBar();
             emit(CreateGuestState.failed());
@@ -263,34 +227,28 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
     if (result == true) {
       LoadingDialog(context).show();
-      (await _deleteGuestUC(id ?? '')).fold(
-        (error) => LoadingDialog(context).hide(),
-        (response) {
-          LoadingDialog(context).hide();
-          final item = companions.value.firstWhereOrNull((e) => e.id == id);
-          if (item != null && item.id == id) {
-            companions.value = [...companions.value]..remove(item);
-          } else if (id == guest.value?.id) {
-            context.pop(guest.value);
-          }
-        },
-      );
+      (await _deleteGuestUC(id ?? '')).fold((error) => LoadingDialog(context).hide(), (response) {
+        LoadingDialog(context).hide();
+        final item = companions.value.firstWhereOrNull((e) => e.id == id);
+        if (item != null && item.id == id) {
+          companions.value = [...companions.value]..remove(item);
+        } else if (id == guest.value?.id) {
+          context.pop(guest.value);
+        }
+      });
     }
   }
 
   Future<void> onDeleteAttachment(BuildContext context, String value) async {
     LoadingDialog(context).show();
 
-    (await _deleteAttachmentUC(value)).fold(
-      (error) => LoadingDialog(context).hide(),
-      (response) {
-        LoadingDialog(context).hide();
-        final item = attachments.value.firstWhereOrNull((e) => e == value);
-        if (item != null && item == value) {
-          attachments.value = [...attachments.value]..remove(item);
-        }
-      },
-    );
+    (await _deleteAttachmentUC(value)).fold((error) => LoadingDialog(context).hide(), (response) {
+      LoadingDialog(context).hide();
+      final item = attachments.value.firstWhereOrNull((e) => e == value);
+      if (item != null && item == value) {
+        attachments.value = [...attachments.value]..remove(item);
+      }
+    });
   }
 
   @override
