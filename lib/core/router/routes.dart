@@ -86,7 +86,7 @@ class Routes {
               unawaited(context.read<UsersCubit>().init());
               unawaited(context.read<CategoriesCubit>().init());
 
-              return const GuestsRoute().location;
+              return const HomeRoute().location;
             }
 
             return null;

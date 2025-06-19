@@ -9,10 +9,11 @@ class GuestsScreen extends StatefulWidget {
   State<GuestsScreen> createState() => _GuestListScreenState();
 }
 
-class _GuestListScreenState extends State<GuestsScreen>
-    with SingleTickerProviderStateMixin {
+class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProviderStateMixin {
   TabController? _tabController;
-  final GlobalKey statusKey = GlobalKey();
+
+  final _tabKeys = List.generate(2, (_) => GlobalKey());
+  final GlobalKey _fabKey = GlobalKey();
 
   @override
   void initState() {
@@ -85,8 +86,14 @@ class _GuestListScreenState extends State<GuestsScreen>
       context.strings.accommodation,
     ];
 
-    return Builder(
-      builder: (context) {
+    final descriptions = [
+      context.strings.tutorialGuestStatus,
+      context.strings.tutorialGuestRelationship,
+    ];
+
+    return ShowCaseWrapper(
+      steps: [..._tabKeys, _fabKey],
+      builder: (context, controller) {
         return ValueListenableBuilder(
           valueListenable: cubit.selection,
           builder: (context, snapshot, _) {
@@ -98,9 +105,7 @@ class _GuestListScreenState extends State<GuestsScreen>
                     title: snapshot
                         ? '${context.strings.selected} ($count)'
                         : context.strings.guestList,
-                    onFilter: snapshot
-                        ? null
-                        : (type) => _onMenuChanged(context, type),
+                    onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
                     onClose: !snapshot
                         ? null
                         : () {
@@ -110,10 +115,16 @@ class _GuestListScreenState extends State<GuestsScreen>
                   ),
                   floatingActionButton: snapshot
                       ? null
-                      : FloatingActionButton(
-                          child: const Icon(Icons.add),
-                          heroTag: context.strings.guestList,
-                          onPressed: () => cubit.onCreateGuestTap(context),
+                      : CircleShowCase(
+                          showcaseKey: _fabKey,
+                          title: context.strings.tutorialGuestAddTitle,
+                          description: context.strings.tutorialGuestAddMessage,
+                          controller: controller,
+                          child: FloatingActionButton(
+                            child: const Icon(Icons.add),
+                            heroTag: context.strings.guestList,
+                            onPressed: () => cubit.onCreateGuestTap(context),
+                          ),
                         ),
                   body: child ?? SizedBox.shrink(),
                 );
@@ -124,17 +135,26 @@ class _GuestListScreenState extends State<GuestsScreen>
                     builder: (context, state) {
                       return Container(
                         height: kToolbarHeight - 15,
-                        decoration: BoxDecoration(
-                          color: AppColors.cTabBackground,
-                        ),
+                        decoration: BoxDecoration(color: AppColors.cTabBackground),
                         child: TabBar(
                           controller: _tabController,
                           isScrollable: true,
-                          tabs: tabs.map((label) => Tab(text: label)).toList(),
+                          tabs: List.generate(tabs.length, (index) {
+                            return index == 0 || index == 3
+                                ? RectShowcaseWidget(
+                                    showcaseKey: index == 0 ? _tabKeys.first : _tabKeys.last,
+                                    title: tabs[index],
+                                    description: index == 0
+                                        ? descriptions.first
+                                        : descriptions.last,
+                                    controller: controller,
+                                    child: Tab(text: tabs[index]),
+                                  )
+                                : Tab(text: tabs[index]);
+                          }),
                           onTap: (index) {
                             if (state.isLoading || state.isRefreshing) {
-                              _tabController?.index =
-                                  _tabController?.previousIndex ?? 0;
+                              _tabController?.index = _tabController?.previousIndex ?? 0;
                             } else {
                               cubit.currentPage.value = index;
                               cubit.getGuests();

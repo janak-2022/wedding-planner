@@ -203,6 +203,9 @@ class German implements Translation {
   String get next => 'Next';
 
   @override
+  String get close => 'Close';
+
+  @override
   String get iDoNotKnowYet => 'I don\'t know yet';
 
   @override
@@ -945,6 +948,13 @@ class German implements Translation {
   @override
   String get tutorialGuestRelationship =>
       'By simple click on the relationship you can directly see all the Guests relationship data.';
+
+  @override
+  String get tutorialGuestAddTitle => 'Add New Guests';
+
+  @override
+  String get tutorialGuestAddMessage =>
+      'Add Guests to your invitation list by clicking on the "+" sign below and find the list of your invited Guests.';
 
   @override
   String get personNotFound => 'Person not found?';

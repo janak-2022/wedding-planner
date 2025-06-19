@@ -40,48 +40,6 @@ class GuestsCubit extends Cubit<GuestsState> {
   final relationship = ValueNotifier<List<GuestGroup>>([]);
   final accommodation = ValueNotifier<List<GuestGroup>>([]);
 
-  final GlobalKey statusKey = GlobalKey();
-  final manager = TutorialManager();
-  final steps = List<TutorialData>.empty(growable: true);
-
-  void initTutorials(BuildContext context) {
-    steps.addAll([
-      TutorialData(
-        id: context.strings.status,
-        key: GlobalKey(),
-        title: context.strings.status,
-        description: context.strings.tutorialGuestStatus,
-      ),
-      TutorialData(
-        id: context.strings.table,
-        key: GlobalKey(),
-        title: context.strings.status,
-        description: context.strings.tutorialGuestStatus,
-      ),
-      TutorialData(
-        id: context.strings.menu,
-        key: GlobalKey(),
-        title: context.strings.status,
-        description: context.strings.tutorialGuestStatus,
-      ),
-      TutorialData(
-        id: context.strings.relationship,
-        key: GlobalKey(),
-        title: context.strings.status,
-        description: context.strings.tutorialGuestStatus,
-      ),
-      TutorialData(
-        id: context.strings.accommodation,
-        key: GlobalKey(),
-        title: context.strings.status,
-        description: context.strings.tutorialGuestStatus,
-      ),
-    ]);
-
-    manager.registerTutorial(context.strings.guestList, steps);
-    manager.startTutorial(context.strings.guestList, context);
-  }
-
   void onUpdateCounter() {
     count.value = getGuestIds().length;
   }

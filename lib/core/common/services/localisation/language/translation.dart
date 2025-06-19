@@ -127,6 +127,8 @@ abstract interface class Translation {
 
   String get next;
 
+  String get close;
+
   String get iDoNotKnowYet;
 
   String get weddingDateTitle1;
@@ -644,6 +646,10 @@ abstract interface class Translation {
   String get tutorialGuestStatus;
 
   String get tutorialGuestRelationship;
+
+  String get tutorialGuestAddTitle;
+
+  String get tutorialGuestAddMessage;
 
   String get tutorialCheckListStatus;
 
