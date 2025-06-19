@@ -7,5 +7,6 @@ export 'extensions/index.dart';
 export 'logger.dart';
 export 'mixins/index.dart';
 export 'share_helper.dart';
+export 'snackbar_helper.dart';
 export 'typedefs.dart';
 export 'validations/index.dart';

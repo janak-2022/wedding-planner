@@ -51,6 +51,7 @@ class _WeddingPlannerAppState extends State<WeddingPlannerApp> {
           final lCubit = context.watch<LocaleCubit>();
 
           return MaterialApp.router(
+            scaffoldMessengerKey: SnackBarHelper.instance.key,
             scrollBehavior: const MaterialScrollBehavior().copyWith(
               dragDevices: {PointerDeviceKind.mouse, PointerDeviceKind.touch},
             ),
