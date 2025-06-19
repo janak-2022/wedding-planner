@@ -27,7 +27,9 @@ class _CreateExpenseScreenState extends State<CreateExpenseScreen> {
       builder: (context, snapshot, _) {
         return ScaffoldWidget(
           appBar: AppBarWidget(
-            title: snapshot != null ? snapshot.title : context.strings.addExpense,
+            title: snapshot != null
+                ? snapshot.title
+                : context.strings.addExpense,
             onBack: () => context.pop(snapshot),
           ),
           body: BlocBuilder<CreateExpenseCubit, CreateExpenseState>(
@@ -91,7 +93,10 @@ class _BudgetExpanseTitleWidget extends StatelessWidget {
       textInputAction: TextInputAction.next,
       autoValidateMode: AutovalidateMode.onUserInteraction,
       validator: (value) {
-        return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
+        return context.validator.validateEmptyField(
+          value,
+          context.strings.erTitleEmpty,
+        );
       },
     );
   }
@@ -135,7 +140,10 @@ class _BudgetAmountWidget extends StatelessWidget {
       textInputAction: TextInputAction.next,
       autoValidateMode: AutovalidateMode.onUserInteraction,
       validator: (value) {
-        return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
+        return context.validator.validateEmptyField(
+          value,
+          context.strings.erTitleEmpty,
+        );
       },
     );
   }
@@ -165,7 +173,10 @@ class _BudgetPaymentTabsWidget extends StatelessWidget {
           ),
           segments: segments,
           validator: (value) {
-            return context.validator.validateEmptyField(value, context.strings.erPaymentTypeEmpty);
+            return context.validator.validateEmptyField(
+              value,
+              context.strings.erPaymentTypeEmpty,
+            );
           },
           onTabSelected: (value, index) {
             cubit.status.value = BudgetStatus.values[index];
@@ -232,7 +243,9 @@ class _BudgetPaymentWidget extends StatelessWidget {
               children: [
                 Text(
                   context.strings.payment,
-                  style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+                  style: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 SizedBox(width: 4),
                 InfoIconWidget(size: 16, onTap: () {}),
@@ -249,7 +262,8 @@ class _BudgetPaymentWidget extends StatelessWidget {
                             shrinkWrap: true,
                             physics: NeverScrollableScrollPhysics(),
                             itemCount: snapshot.length,
-                            separatorBuilder: (_, _) => Divider(height: 20, thickness: 1),
+                            separatorBuilder: (_, _) =>
+                                Divider(height: 20, thickness: 1),
                             itemBuilder: (context, index) {
                               return _BudgetPaymentItems(snapshot[index]);
                             },
@@ -301,11 +315,15 @@ class _BudgetPaymentItems extends StatelessWidget {
             children: [
               Text(
                 item.title,
-                style: context.textStyles.textStyle14.copyWith(fontWeight: FontWeight.w600),
+                style: context.textStyles.textStyle14.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               Text(
                 item.dueDate?.todMMMYy() ?? '',
-                style: context.textStyles.textStyle14.copyWith(color: AppColors.cTextLight),
+                style: context.textStyles.textStyle14.copyWith(
+                  color: AppColors.cTextLight,
+                ),
               ),
             ],
           ),
@@ -315,7 +333,8 @@ class _BudgetPaymentItems extends StatelessWidget {
             children: [
               SizedBox(
                 width: 70,
-                child: item.status?.when(
+                child:
+                    item.status?.when(
                       paid: () => ColoredLabelWidget(
                         text: context.strings.paid,
                         background: Theme.of(context).primaryColor,
@@ -323,8 +342,10 @@ class _BudgetPaymentItems extends StatelessWidget {
                       ),
                       pending: () => ColoredLabelWidget(
                         text: context.strings.pending,
-                        background: Theme.of(context).primaryColor.withAlpha(150),
-                        foreground: Colors.white,
+                        background: Theme.of(
+                          context,
+                        ).primaryColor.withAlpha(150),
+                        foreground: AppColors.pinkPrimaryDark,
                       ),
                     ) ??
                     SizedBox.shrink(),
@@ -370,13 +391,27 @@ class _BudgetPendingPaymentWidget extends StatelessWidget {
                 children: [
                   SvgPicture.asset(
                     AppIcons.icBudgetActive,
-                    colorFilter: ColorFilter.mode(Theme.of(context).primaryColor, BlendMode.srcIn),
+                    colorFilter: ColorFilter.mode(
+                      Theme.of(context).primaryColor,
+                      BlendMode.srcIn,
+                    ),
                   ),
                   const SizedBox(width: 10),
-                  Text(context.strings.pendingPayment, style: context.textStyles.textStyle12),
                   Text(
-                    pending.toString(),
-                    style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w600),
+                    context.strings.pendingPayment,
+                    style: context.textStyles.textStyle12,
+                  ),
+
+                  Row(
+                    children: [
+                      Text(
+                        pending.toString(),
+                        style: context.textStyles.textStyle12.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      CurrencyIconWidget(size: 12, color: AppColors.cTextDark),
+                    ],
                   ),
                 ],
               ),
@@ -396,7 +431,10 @@ class _BudgetSupplierWidget extends StatelessWidget {
         children: [
           SvgPicture.asset(
             AppIcons.icSupplierActive,
-            colorFilter: ColorFilter.mode(Theme.of(context).primaryColor, BlendMode.srcIn),
+            colorFilter: ColorFilter.mode(
+              Theme.of(context).primaryColor,
+              BlendMode.srcIn,
+            ),
           ),
           const SizedBox(width: 10),
           Text('Go to Supplier ', style: context.textStyles.textStyle12),
@@ -440,7 +478,10 @@ class _BudgetBottomBarWidget extends StatelessWidget {
                         AppIcons.icDelete,
                         width: 18,
                         height: 18,
-                        colorFilter: ColorFilter.mode(AppColors.cRed, BlendMode.srcIn),
+                        colorFilter: ColorFilter.mode(
+                          AppColors.cRed,
+                          BlendMode.srcIn,
+                        ),
                       ),
                       style: TextButton.styleFrom(
                         foregroundColor: AppColors.cRed,
