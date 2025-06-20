@@ -269,11 +269,33 @@ class _CheckListFiltersWidget extends StatelessWidget {
       );
     }
 
+    if (data.startDate != null) {
+      filters.add(
+        FilterItemWidget(
+          text: '${context.strings.startDate}: ${data.startDate?.todMMMYy()}',
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(startDate: null));
+          },
+        ),
+      );
+    }
+
+    if (data.endDate != null) {
+      filters.add(
+        FilterItemWidget(
+          text: '${context.strings.endDate}: ${data.endDate?.todMMMYy()}',
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(endDate: null));
+          },
+        ),
+      );
+    }
+
     if (data.dueDate != null) {
       filters.add(
         FilterItemWidget(
           text: data.dueDate!.when(
-            overdue: () => context.strings.overdue,
+            overDue: () => context.strings.overdue,
             dueThisMonth: () => context.strings.dueThisMonth,
           ),
           onRemove: () {
