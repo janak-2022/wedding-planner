@@ -127,11 +127,15 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
     );
   }
 
-  Future<void> showCreatePaymentAlert(BuildContext context, {PaymentParam? item}) async {
+  Future<void> showCreatePaymentAlert(
+    BuildContext context, {
+    BudgetStatus? status,
+    PaymentParam? item,
+  }) async {
     final result = await showFixedHeightBottomSheetDialog<PaymentParam>(
       context,
       fixedHeight: 550,
-      child: CreatePaymentWidget(payment: item),
+      child: CreatePaymentWidget(payment: item, status: status),
     );
 
     if (result != null) {

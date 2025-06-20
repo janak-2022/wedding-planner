@@ -1084,6 +1084,9 @@ class German implements Translation {
   String get addTotalBudget => 'Add Total Budget';
 
   @override
+  String get addBudget => 'Add Budget';
+
+  @override
   String get amount => "amount";
 
   @override
@@ -1224,4 +1227,7 @@ class German implements Translation {
   @override
   String get invitationText =>
       '%s has invited you to plan his wedding on Perfect Wedding Planner!\nDownload the app here: %s';
+
+  @override
+  String get erPlanningPaymentStatus => 'Please change the budget status to Booked or Paid to add the payment.';
 }

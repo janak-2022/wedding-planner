@@ -699,6 +699,8 @@ abstract interface class Translation {
 
   String get addTotalBudget;
 
+  String get addBudget;
+
   String get editTotalBudget;
 
   String get amount;
@@ -786,4 +788,6 @@ abstract interface class Translation {
   String get invitationSubject;
 
   String get invitationText;
+
+  String get erPlanningPaymentStatus;
 }

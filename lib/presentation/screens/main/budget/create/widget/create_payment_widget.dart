@@ -4,9 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CreatePaymentWidget extends StatefulWidget {
-  const CreatePaymentWidget({super.key, this.payment});
+  const CreatePaymentWidget({super.key, this.payment, this.status});
 
   final PaymentParam? payment;
+  final BudgetStatus? status;
 
   @override
   State<CreatePaymentWidget> createState() => _CreatePaymentWidgetState();
@@ -142,7 +143,13 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
                         Expanded(
                           child: ButtonWidget(
                             text: context.strings.paid,
-                            onPressed: () => paymentType.value = PaymentStatus.paid,
+                            onPressed: () {
+                              if(widget.status == BudgetStatus.planning){
+                                 context.strings.erPlanningPaymentStatus.showToast();
+                              } else {
+                                paymentType.value = PaymentStatus.paid;
+                              }
+                            },
                             autoResize: false,
                             type: snapshot == PaymentStatus.paid
                                 ? ButtonType.elevated

@@ -79,10 +79,12 @@ class _CountsHeaderWidget extends StatelessWidget {
           builder: (context, snapshot, _) {
             final counts = snapshot.getBudgetStatus(context);
 
+            final budget = data.wedding?.budget ?? 0;
+
             return CountHeaderWidget(
               suffix: data.getCurrency().symbol,
-              title: context.strings.totalBudget,
-              total: data.wedding?.budget ?? 0,
+              title: budget > 0 ? context.strings.totalBudget : context.strings.addBudget,
+              total: budget,
               onEditTap: () => cubit.onUpdateBudget(context, data.wedding?.budget),
               items: List.generate(counts.length, (index) {
                 return CountData(count: counts[index].count, name: counts[index].groupName);
