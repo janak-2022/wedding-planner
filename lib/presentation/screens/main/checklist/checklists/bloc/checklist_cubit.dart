@@ -40,6 +40,12 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   void onUpdateCounter() => count.value = getTaskIds().length;
 
   void onRefresh() {
+    status.value = [];
+    dates.value = [];
+    categories.value = [];
+    priorities.value = [];
+    counts.value = CountsData();
+
     statusRefreshKey.currentState?.show();
     dateRefreshKey.currentState?.show();
     categoryRefreshKey.currentState?.show();
@@ -59,7 +65,12 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   }
 
   Future<void> getChecklists({bool refresh = false}) async {
-    final filters = [status.value, dates.value, categories.value, priorities.value];
+    final filters = [
+      status.value,
+      dates.value,
+      categories.value,
+      priorities.value,
+    ];
 
     if (filters[currentPage.value].isNotEmpty && !refresh) return;
 
@@ -73,6 +84,8 @@ class ChecklistCubit extends Cubit<ChecklistState> {
       groupBy: getGroupName(currentPage.value),
       sortBy: filter.value.getSortBy(),
       sort: filter.value.getSort(),
+      status: filter.value.status?.toJson(),
+      priority: filter.value.priority?.toJson(),
       startDate: filter.value.startDate?.toIso8601String(),
       endDate: filter.value.endDate?.toIso8601String(),
       dueDate: filter.value.dueDate?.name,

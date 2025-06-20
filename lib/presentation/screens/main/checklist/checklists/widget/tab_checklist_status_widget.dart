@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class TabChecklistStatusWidget extends StatelessWidget {
+class TabChecklistStatusWidget extends BaseTabContainerWidget {
   const TabChecklistStatusWidget({super.key});
 
   @override
@@ -24,20 +24,13 @@ class TabChecklistStatusWidget extends StatelessWidget {
             success: () => ValueListenableBuilder(
               valueListenable: cubit.status,
               builder: (_, snapshot, _) {
-                final status = cubit.filter.value.status;
-
-                final items = snapshot.where((e) {
-                  if (status == null) return true;
-                  return e.groupName == status.toJson();
-                }).toList();
-
                 return ListView(
                   padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                   children: [
                     _CountsHeaderWidget(),
                     SizedBox(height: 16),
                     _ChecklistContentWidget(
-                      items: items,
+                      items: snapshot,
                       onTap: (value) {
                         cubit.onCreateChecklistTap(context, id: value.id);
                       },

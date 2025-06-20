@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class TabBudgetStatusWidget extends StatelessWidget {
+class TabBudgetStatusWidget extends BaseTabContainerWidget {
   const TabBudgetStatusWidget({super.key});
 
   @override
@@ -23,20 +23,13 @@ class TabBudgetStatusWidget extends StatelessWidget {
             success: () => ValueListenableBuilder(
               valueListenable: cubit.status,
               builder: (_, snapshot, _) {
-                final status = cubit.filter.value.status;
-
-                final items = snapshot.where((e) {
-                  if (status == null) return true;
-                  return e.groupName == status.toJson();
-                }).toList();
-
                 return ListView(
                   padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                   children: [
                     _CountsHeaderWidget(),
                     SizedBox(height: 16),
                     _BudgetContentWidget(
-                      items: items,
+                      items: snapshot,
                       onTap: (value) {
                         cubit.onCreateExpenseRouteTap(context, id: value.id, title: value.title);
                       },

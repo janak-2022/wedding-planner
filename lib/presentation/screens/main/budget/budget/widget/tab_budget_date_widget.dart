@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class TabBudgetDateWidget extends StatelessWidget {
+class TabBudgetDateWidget extends BaseTabContainerWidget {
   const TabBudgetDateWidget({super.key});
 
   @override

@@ -47,6 +47,11 @@ class BudgetCubit extends Cubit<BudgetState> {
   }
 
   void onRefresh() {
+    status.value = [];
+    dates.value = [];
+    categories.value = [];
+    counts.value = CountsData();
+
     statusRefreshKey.currentState?.show();
     dateRefreshKey.currentState?.show();
     categoryRefreshKey.currentState?.show();

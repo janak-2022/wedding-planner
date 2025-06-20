@@ -45,6 +45,13 @@ class GuestsCubit extends Cubit<GuestsState> {
   }
 
   void onRefresh() {
+    status.value = [];
+    table.value = [];
+    menu.value = [];
+    relationship.value = [];
+    accommodation.value = [];
+    counts.value = CountsData();
+
     statusRefreshKey.currentState?.show();
     tableRefreshKey.currentState?.show();
     menuRefreshKey.currentState?.show();

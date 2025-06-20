@@ -6,7 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:primer_progress_bar/primer_progress_bar.dart';
 
-class TabBudgetCategoryWidget extends StatelessWidget {
+class TabBudgetCategoryWidget extends BaseTabContainerWidget {
   const TabBudgetCategoryWidget({super.key});
 
   @override
