@@ -19,7 +19,7 @@ abstract class CreateExpenseParam with _$CreateExpenseParam {
     @Default('') String title,
     @JsonKey(toJson: _emptyToNull) String? category,
     @Default('') String status,
-    @Default(0.0) double budgetAllocated,
+    @Default(0) int budgetAllocated,
     @JsonKey(toJson: _emptyToNull) String? notes,
     @JsonKey(toJson: _toLength) List<String>? attachments,
     @Default([]) List<PaymentParam>? payments,
@@ -36,7 +36,7 @@ abstract class PaymentParam with _$PaymentParam {
   const factory PaymentParam({
     @JsonKey(includeIfNull: false) String? id,
     @Default('') String title,
-    @Default(0) double amount,
+    @Default(0) int amount,
     PaymentStatus? status,
     @JsonKey(toJson: _dateToString) DateTime? dueDate,
     @JsonKey(toJson: _dateToString) DateTime? paidDate,

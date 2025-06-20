@@ -48,7 +48,7 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
 
       final data = (widget.payment ?? PaymentParam(id: id)).copyWith(
         title: title.text.trim(),
-        amount: double.tryParse(amount.text.trim()) ?? 0,
+        amount: int.tryParse(amount.text.trim()) ?? 0,
         dueDate: dueDate.value,
         status: paymentType.value,
         paidDate: paymentType.value == PaymentStatus.paid ? paymentDate.value : null,

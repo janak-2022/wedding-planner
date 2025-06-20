@@ -330,24 +330,23 @@ class _BudgetCategoryWidget extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      item.status?.when(
-                            paid: () => ColoredLabelWidget(
-                              text: context.strings.paid,
-                              background: Theme.of(context).primaryColor,
-                              foreground: Colors.white,
-                            ),
-                            booked: () => ColoredLabelWidget(
-                              text: context.strings.booked,
-                              background: Theme.of(context).primaryColor.getColorShade(10),
-                              foreground: Theme.of(context).primaryColorDark,
-                            ),
-                            planning: () => ColoredLabelWidget(
-                              text: context.strings.planning,
-                              background: Theme.of(context).primaryColor.getColorShade(5),
-                              foreground: Theme.of(context).primaryColorDark,
-                            ),
-                          ) ??
-                          SizedBox.shrink(),
+                      ?item.status?.when(
+                        paid: () => ColoredLabelWidget(
+                          text: context.strings.paid,
+                          background: Theme.of(context).primaryColor,
+                          foreground: Colors.white,
+                        ),
+                        booked: () => ColoredLabelWidget(
+                          text: context.strings.pending,
+                          background: Theme.of(context).primaryColor.withAlpha(100),
+                          foreground: Theme.of(context).primaryColorDark,
+                        ),
+                        planning: () => ColoredLabelWidget(
+                          text: context.strings.pending,
+                          background: Theme.of(context).primaryColor.withAlpha(100),
+                          foreground: Theme.of(context).primaryColorDark,
+                        ),
+                      ),
                     ],
                   ),
                   SizedBox(height: 8),
@@ -362,16 +361,11 @@ class _BudgetCategoryWidget extends StatelessWidget {
                       ),
                       SizedBox(width: 5),
                       Spacer(),
-                      ProfileBuilderWidget(
-                        builder: (context, data) {
-                          return Text(
-                            '${item.totalPaid}/${item.totalUtilized}${data.getCurrency().symbol}',
-                            style: context.textStyles.textStyle12.copyWith(
-                              fontWeight: FontWeight.w500,
-                            ),
-                          );
-                        },
+                      Text(
+                        '${item.totalPaid} / ${item.totalUtilized}',
+                        style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w500),
                       ),
+                      CurrencyIconWidget(size: 12, color: AppColors.cTextDark),
                     ],
                   ),
                 ],

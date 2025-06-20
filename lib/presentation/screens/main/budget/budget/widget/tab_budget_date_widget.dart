@@ -323,16 +323,11 @@ class _BudgetDateWidget extends StatelessWidget {
                       ),
                       SizedBox(width: 5),
                       Spacer(),
-                      ProfileBuilderWidget(
-                        builder: (context, data) {
-                          return Text(
-                            '${item.payment?.amount}/${item.totalUtilized}${data.getCurrency().symbol}',
-                            style: context.textStyles.textStyle12.copyWith(
-                              fontWeight: FontWeight.w500,
-                            ),
-                          );
-                        },
+                      Text(
+                        '${item.payment?.amount} / ${item.totalUtilized}',
+                        style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w500),
                       ),
+                      CurrencyIconWidget(size: 12, color: AppColors.cTextDark),
                     ],
                   ),
                 ],

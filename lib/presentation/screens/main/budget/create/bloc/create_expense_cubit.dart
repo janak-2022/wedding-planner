@@ -118,7 +118,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
 
     return CreateExpenseParam(
       title: title.text.trim(),
-      budgetAllocated: double.parse(amount.text.trim()),
+      budgetAllocated: int.parse(amount.text.trim()),
       category: category.value?.id ?? '',
       notes: notes.text.trim(),
       status: status.value?.name ?? '',

@@ -61,7 +61,7 @@ class _CreateBudgetWidgetState extends State<CreateBudgetWidget> {
               autoResize: false,
               onPressed: () {
                 if (formKey.currentState?.validate() ?? false) {
-                  context.pop(name.text.trim());
+                  context.pop(int.tryParse(name.text.trim()));
                 }
               },
             ),

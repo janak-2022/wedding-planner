@@ -11,10 +11,10 @@ abstract class Budget with _$Budget {
   const factory Budget({
     @JsonKey(name: '_id') @Default('') String id,
     @Default('') String title,
-    @Default(0) double budgetAllocated,
-    @Default(0) double totalPaid,
-    @Default(0) double totalPending,
-    @Default(0) double totalUtilized,
+    @Default(0) int budgetAllocated,
+    @Default(0) int totalPaid,
+    @Default(0) int totalPending,
+    @Default(0) int totalUtilized,
     BudgetStatus? status,
     Category? category,
     @Default([]) List<String> attachments,
@@ -40,7 +40,7 @@ abstract class Payment with _$Payment {
     @Default('') String title,
     DateTime? dueDate,
     DateTime? paidDate,
-    @Default(0) double amount,
+    @Default(0) int amount,
     PaymentStatus? status,
   }) = _Payment;
 

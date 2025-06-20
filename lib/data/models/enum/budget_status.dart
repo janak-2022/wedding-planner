@@ -6,12 +6,12 @@ part 'budget_status.g.dart';
 
 @JsonEnum(alwaysCreate: true)
 enum BudgetStatus {
-  @JsonValue('paid')
-  paid,
+  @JsonValue('planning')
+  planning,
   @JsonValue('booked')
   booked,
-  @JsonValue('planning')
-  planning;
+  @JsonValue('paid')
+  paid;
 
   static BudgetStatus? fromString(String value) {
     return BudgetStatus.values.firstWhere((e) {
