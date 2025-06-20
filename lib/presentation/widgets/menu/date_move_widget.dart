@@ -94,6 +94,7 @@ class _DateMoveWidgetState extends State<DateMoveWidget> {
                   SizedBox(width: 20),
                 ],
               ),
+              SizedBox(height: 20),
             ],
           );
         },

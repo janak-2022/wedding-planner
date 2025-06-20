@@ -109,6 +109,7 @@ class _ItemSelectionBottomSheetWidgetState extends State<ItemSelectionBottomShee
               }
             },
           ),
+          SizedBox(height: 20),
         ],
       ),
     );

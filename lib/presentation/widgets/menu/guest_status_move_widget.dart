@@ -95,6 +95,7 @@ class _GuestStatusMoveWidgetState extends State<GuestStatusMoveWidget> {
                   SizedBox(width: 20),
                 ],
               ),
+              SizedBox(height: 20),
             ],
           );
         },

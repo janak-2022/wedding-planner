@@ -145,6 +145,7 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
               SizedBox(width: 20),
             ],
           ),
+          SizedBox(height: 20),
         ],
       ),
     );

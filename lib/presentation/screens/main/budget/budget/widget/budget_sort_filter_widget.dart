@@ -120,6 +120,7 @@ class _BudgetSortFilterWidgetState extends State<BudgetSortFilterWidget> {
               SizedBox(width: 20),
             ],
           ),
+          SizedBox(height: 20),
         ],
       ),
     );

@@ -66,6 +66,7 @@ class MenuBottomSheetWidget extends StatelessWidget {
             menuIcon: AppIcons.icExportMenu,
             onTap: () => context.pop(MenuType.export),
           ),
+          SizedBox(height: 20),
         ],
       ),
     );

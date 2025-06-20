@@ -90,6 +90,7 @@ class _BudgetStatusMoveWidgetState extends State<BudgetStatusMoveWidget> {
                   SizedBox(width: 20),
                 ],
               ),
+              SizedBox(height: 20),
             ],
           );
         },

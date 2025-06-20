@@ -29,7 +29,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       ),
       bottomNavigationBar: const _CategoryButtonWidget(),
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         child: Column(
           children: [_CategoriesListWidget(), SizedBox(height: 10)],
         ),

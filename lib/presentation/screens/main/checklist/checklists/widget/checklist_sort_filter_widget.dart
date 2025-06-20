@@ -132,6 +132,7 @@ class _ChecklistSortFilterWidgetState extends State<ChecklistSortFilterWidget> {
               SizedBox(width: 20),
             ],
           ),
+          SizedBox(height: 20),
         ],
       ),
     );

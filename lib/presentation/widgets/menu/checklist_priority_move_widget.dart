@@ -99,6 +99,7 @@ class _ChecklistPriorityMoveWidgetState
                   SizedBox(width: 20),
                 ],
               ),
+              SizedBox(height: 20),
             ],
           );
         },

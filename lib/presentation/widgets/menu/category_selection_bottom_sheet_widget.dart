@@ -104,6 +104,7 @@ class _CategorySelectionBottomSheetWidgetState
               }
             },
           ),
+          SizedBox(height: 20),
         ],
       ),
     );
