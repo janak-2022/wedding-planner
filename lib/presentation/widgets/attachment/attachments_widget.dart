@@ -41,7 +41,10 @@ class AttachmentWidget extends StatelessWidget {
                         key: ValueKey(item),
                         index: index,
                         filePath: item,
-                        onView: () => ImageViewRoutes(item).push<void>(context),
+                        onView: () =>
+                            ImageViewRoutes(item,
+                                '${context.strings.attachment} ${index + 1}')
+                                .push<void>(context),
                         onDelete: () => onDelete.call(item, index),
                       );
                     },

@@ -258,12 +258,13 @@ class BudgetAnalyticsRoutes extends GoRouteData {
 
 @TypedGoRoute<ImageViewRoutes>(
   name: RoutesNames.imageView,
-  path: '${RoutesNames.root}${RoutesNames.imageView}/:${pImage}',
+  path: '${RoutesNames.root}${RoutesNames.imageView}/:${pImage}/:${pTitle}',
 )
 class ImageViewRoutes extends GoRouteData {
-  const ImageViewRoutes(this.image);
+  const ImageViewRoutes(this.image, this.title);
 
   final String image;
+  final String title;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {

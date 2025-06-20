@@ -8,13 +8,15 @@ class ImageViewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final imagePath = context.getPathParam(pImage);
+    final title = context.getPathParam(pTitle);
 
     logger.fine('Image path: $imagePath');
 
     return ScaffoldWidget(
-      appBar: AppBarWidget(automaticallyBackButton: true),
+      appBar: AppBarWidget(title: title, automaticallyBackButton: true),
       body: InteractiveViewer(
-        child: Center(child: _ImageSelectorWidget(imagePath: imagePath)),
+        child: Center(
+            child: _ImageSelectorWidget(imagePath: imagePath, title: title)),
       ),
     );
   }
@@ -22,8 +24,9 @@ class ImageViewScreen extends StatelessWidget {
 
 class _ImageSelectorWidget extends StatelessWidget {
   final String? imagePath;
+  final String? title;
 
-  const _ImageSelectorWidget({required this.imagePath});
+  const _ImageSelectorWidget({required this.imagePath, required this.title});
 
   @override
   Widget build(BuildContext context) {
