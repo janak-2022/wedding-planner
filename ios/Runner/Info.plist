@@ -42,7 +42,9 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
     <key>NSCameraUsageDescription</key>
-    <string>Allow access to camera to capture photos</string>
+    <string>Perfect Wedding Planner needs access to your camera and photo library to let you take or choose photos for your profile or event planning.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Perfect Wedding Planner needs access to your camera and photo library to let you take or choose photos for your profile or event planning.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>

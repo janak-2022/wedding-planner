@@ -11,6 +11,7 @@ class CurrencyScreen extends StatelessWidget {
 
     return ScaffoldWidget(
       appBar: AppBarWidget(),
+      safeArea: true,
       bottomNavigationBar: BottomContainerWidget(
         child: ButtonWidget(
           text: context.strings.savePreferences,
