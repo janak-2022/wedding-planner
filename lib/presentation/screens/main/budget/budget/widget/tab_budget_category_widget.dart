@@ -177,6 +177,8 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
     return ValueListenableBuilder(
       valueListenable: _isExpanded,
       builder: (context, snapshot, _) {
+        final amount = widget.item.totalAllocated - widget.item.totalUtilized;
+
         return Column(
           children: [
             InkWell(
@@ -208,11 +210,13 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                                 ),
                               ),
                               Spacer(),
-                              ColoredLabelWidget(
-                                text: "+${widget.item.totalAllocated - widget.item.totalUtilized}",
-                                background: Theme.of(context).primaryColor,
-                                foreground: Colors.white,
-                              ),
+                              amount > 0
+                                  ? ColoredLabelWidget(
+                                      text: "+${amount}",
+                                      background: Theme.of(context).primaryColor,
+                                      foreground: Colors.white,
+                                    )
+                                  : SizedBox.shrink(),
                               const SizedBox(width: 8),
                               Transform.rotate(
                                 angle: snapshot ? math.pi / 2 : -math.pi / 2,
@@ -330,23 +334,24 @@ class _BudgetCategoryWidget extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      ?item.status?.when(
-                        paid: () => ColoredLabelWidget(
-                          text: context.strings.paid,
-                          background: Theme.of(context).primaryColor,
-                          foreground: Colors.white,
-                        ),
-                        booked: () => ColoredLabelWidget(
-                          text: context.strings.pending,
-                          background: Theme.of(context).primaryColor.withAlpha(100),
-                          foreground: Theme.of(context).primaryColorDark,
-                        ),
-                        planning: () => ColoredLabelWidget(
-                          text: context.strings.pending,
-                          background: Theme.of(context).primaryColor.withAlpha(100),
-                          foreground: Theme.of(context).primaryColorDark,
-                        ),
-                      ),
+                      item.status?.when(
+                            paid: () => ColoredLabelWidget(
+                              text: context.strings.paid,
+                              background: Theme.of(context).primaryColor,
+                              foreground: Colors.white,
+                            ),
+                            booked: () => ColoredLabelWidget(
+                              text: context.strings.pending,
+                              background: Theme.of(context).primaryColor.withAlpha(100),
+                              foreground: Theme.of(context).primaryColorDark,
+                            ),
+                            planning: () => ColoredLabelWidget(
+                              text: context.strings.pending,
+                              background: Theme.of(context).primaryColor.withAlpha(100),
+                              foreground: Theme.of(context).primaryColorDark,
+                            ),
+                          ) ??
+                          SizedBox.shrink(),
                     ],
                   ),
                   SizedBox(height: 8),
