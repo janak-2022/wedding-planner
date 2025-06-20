@@ -15,9 +15,12 @@ class AuthCubit extends Cubit<AuthState> {
 
   final formKey = GlobalKey<FormState>();
 
-  final phone = MobileController(CountryItem.defaultCountry(), initialNumber: '7656789068');
   final email = TextEditingController();
-  final password = TextEditingController(text: 'Admin@1234');
+  final phone = MobileController();
+  final password = TextEditingController();
+
+  /*final phone = MobileController(initialNumber: '7656789068');
+  final password = TextEditingController(text: 'Admin@1234');*/
 
   final isPhoneSelected = ValueNotifier<bool>(true);
 

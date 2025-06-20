@@ -24,7 +24,7 @@ class PhoneCubit extends Cubit<PhoneState> {
   final ValidateCodeUC _validateCodeUC;
   final ForgotPasswordUC _forgotPasswordUC;
 
-  final phone = MobileController(CountryItem.defaultCountry());
+  final phone = MobileController();
   final verificationCode = TextEditingController();
 
   final resendTimer = CountdownTimer(initialSeconds: 30);
