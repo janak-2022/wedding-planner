@@ -57,6 +57,35 @@ class RectShowcaseWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // return Showcase(
+    //   key: showcaseKey,
+    //   title: title,
+    //   description: description,
+    //   child: child,
+    //   titleAlignment: Alignment.centerLeft,
+    //   titleTextStyle: context.textStyles.textStyle16.copyWith(
+    //     fontWeight: FontWeight.w700,
+    //   ),
+    //   descTextStyle: context.textStyles.textStyle12.copyWith(
+    //     color: AppColors.cTextLight,
+    //   ),
+    //   titlePadding: EdgeInsets.symmetric(vertical: 0, horizontal: 10),
+    //   descriptionPadding: EdgeInsets.symmetric(vertical: 0, horizontal: 10),
+    //   tooltipActions: [
+    //     TooltipActionButton(
+    //       type: TooltipDefaultActionType.previous,
+    //       backgroundColor: Colors.transparent,
+    //         padding: EdgeInsets.symmetric(vertical: 8, horizontal: 10)
+    //     ),
+    //     TooltipActionButton(
+    //       type: TooltipDefaultActionType.next,
+    //       backgroundColor: Colors.transparent,
+    //
+    //       padding: EdgeInsets.symmetric(vertical: 8, horizontal: 10)
+    //     ),
+    //   ],
+    // );
+
     return Showcase.withWidget(
       key: showcaseKey,
       height: 0,
@@ -97,11 +126,18 @@ class _ShowcaseContent extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w700)),
+          Text(
+            title,
+            style: context.textStyles.textStyle16.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           const SizedBox(height: 8),
           Text(
             description,
-            style: context.textStyles.textStyle12.copyWith(color: AppColors.cTextLight),
+            style: context.textStyles.textStyle12.copyWith(
+              color: AppColors.cTextLight,
+            ),
           ),
           const SizedBox(height: 10),
           Row(
@@ -109,13 +145,21 @@ class _ShowcaseContent extends StatelessWidget {
                 ? MainAxisAlignment.end
                 : MainAxisAlignment.spaceBetween,
             children: position.whenOr(
-              first: () => [_TextButtonWidget(title: context.strings.next, onTap: onNext)],
+              first: () => [
+                _TextButtonWidget(title: context.strings.next, onTap: onNext),
+              ],
               last: () => [
-                _TextButtonWidget(title: context.strings.previous, onTap: onPrevious),
+                _TextButtonWidget(
+                  title: context.strings.previous,
+                  onTap: onPrevious,
+                ),
                 _TextButtonWidget(title: context.strings.close, onTap: onNext),
               ],
               orElse: () => [
-                _TextButtonWidget(title: context.strings.previous, onTap: onPrevious),
+                _TextButtonWidget(
+                  title: context.strings.previous,
+                  onTap: onPrevious,
+                ),
                 _TextButtonWidget(title: context.strings.next, onTap: onNext),
               ],
             ),
@@ -138,7 +182,9 @@ class _TextButtonWidget extends StatelessWidget {
       onPressed: onTap,
       child: Text(title),
       style: TextButton.styleFrom(
-        textStyle: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w700),
+        textStyle: context.textStyles.textStyle12.copyWith(
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }
