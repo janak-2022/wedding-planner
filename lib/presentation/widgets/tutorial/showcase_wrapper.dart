@@ -45,7 +45,7 @@ class _ShowCaseWrapperState extends State<ShowCaseWrapper> {
     return ShowCaseWidget(
       onFinish: () async {
         final preference = sl<PreferenceManager>();
-        await preference.setTutorialCompleted(widget.tag, false);
+        await preference.setTutorialCompleted(widget.tag, true);
       },
       builder: (context) {
         _controller = ShowCaseController(steps: widget.steps, context: context);

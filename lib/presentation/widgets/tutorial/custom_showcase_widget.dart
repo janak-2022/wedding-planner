@@ -57,35 +57,6 @@ class RectShowcaseWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // return Showcase(
-    //   key: showcaseKey,
-    //   title: title,
-    //   description: description,
-    //   child: child,
-    //   titleAlignment: Alignment.centerLeft,
-    //   titleTextStyle: context.textStyles.textStyle16.copyWith(
-    //     fontWeight: FontWeight.w700,
-    //   ),
-    //   descTextStyle: context.textStyles.textStyle12.copyWith(
-    //     color: AppColors.cTextLight,
-    //   ),
-    //   titlePadding: EdgeInsets.symmetric(vertical: 0, horizontal: 10),
-    //   descriptionPadding: EdgeInsets.symmetric(vertical: 0, horizontal: 10),
-    //   tooltipActions: [
-    //     TooltipActionButton(
-    //       type: TooltipDefaultActionType.previous,
-    //       backgroundColor: Colors.transparent,
-    //         padding: EdgeInsets.symmetric(vertical: 8, horizontal: 10)
-    //     ),
-    //     TooltipActionButton(
-    //       type: TooltipDefaultActionType.next,
-    //       backgroundColor: Colors.transparent,
-    //
-    //       padding: EdgeInsets.symmetric(vertical: 8, horizontal: 10)
-    //     ),
-    //   ],
-    // );
-
     return Showcase.withWidget(
       key: showcaseKey,
       height: 0,
