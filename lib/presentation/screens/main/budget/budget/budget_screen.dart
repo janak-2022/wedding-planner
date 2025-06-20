@@ -237,6 +237,28 @@ class _BudgetFiltersWidget extends StatelessWidget {
       );
     }
 
+    if (data.startDate != null) {
+      filters.add(
+        FilterItemWidget(
+          text: '${context.strings.startDate}: ${data.startDate?.todMMMYy()}',
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(startDate: null));
+          },
+        ),
+      );
+    }
+
+    if (data.endDate != null) {
+      filters.add(
+        FilterItemWidget(
+          text: '${context.strings.endDate}: ${data.endDate?.todMMMYy()}',
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(endDate: null));
+          },
+        ),
+      );
+    }
+
     if (data.dueDate != null) {
       filters.add(
         FilterItemWidget(
@@ -246,6 +268,17 @@ class _BudgetFiltersWidget extends StatelessWidget {
           ),
           onRemove: () {
             _onFilterUpdated(context, data.copyWith(dueDate: null));
+          },
+        ),
+      );
+    }
+
+    if (data.minPrice > minBudget || data.maxPrice < maxBudget) {
+      filters.add(
+        FilterItemWidget(
+          text: '${context.strings.budget}: ${data.minPrice} - ${data.maxPrice}',
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(minPrice: minBudget, maxPrice: maxBudget));
           },
         ),
       );

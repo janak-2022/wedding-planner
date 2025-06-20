@@ -44,7 +44,7 @@ abstract class BudgetFilterData with _$BudgetFilterData {
       return 'name';
     }
     if (sortBy?.id == '1' || sortBy?.id == '2') {
-      return 'createdAt';
+      return 'date';
     }
     return 'groupName';
   }

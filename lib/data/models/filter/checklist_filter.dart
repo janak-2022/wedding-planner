@@ -43,7 +43,7 @@ abstract class ChecklistFilterData with _$ChecklistFilterData {
       return 'name';
     }
     if (sortBy?.id == '1' || sortBy?.id == '2') {
-      return 'createdAt';
+      return 'dueDate';
     }
     return 'groupName';
   }

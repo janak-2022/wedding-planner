@@ -30,7 +30,7 @@ class DioClient {
           requestBody: true,
           responseBody: true,
           logPrint: (Object object) {
-            //LoggerHelper.getLogger(WeddingPlannerApp).fine(object);
+            LoggerHelper.getLogger(WeddingPlannerApp).fine(object);
           },
         ),
       );
