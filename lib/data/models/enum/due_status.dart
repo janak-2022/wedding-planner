@@ -1,14 +1,14 @@
 enum DueStatus {
-  overdue,
+  overDue,
   dueThisMonth;
 
   T when<T>({
-    required T Function() overdue,
+    required T Function() overDue,
     required T Function() dueThisMonth,
   }) {
     switch (this) {
-      case DueStatus.overdue:
-        return overdue();
+      case DueStatus.overDue:
+        return overDue();
       case DueStatus.dueThisMonth:
         return dueThisMonth();
     }

@@ -255,8 +255,8 @@ class _DueDateFilterWidget extends StatelessWidget {
       children: [
         _buildDueStatusOption(
           context,
-          status: DueStatus.overdue,
-          selected: item == DueStatus.overdue,
+          status: DueStatus.overDue,
+          selected: item == DueStatus.overDue,
           onSelect: onSelect,
         ),
         SizedBox(width: 10),
@@ -291,7 +291,7 @@ class _DueDateFilterWidget extends StatelessWidget {
             children: [
               SvgPicture.asset(
                 status.when(
-                  overdue: () => AppIcons.icFilterOverdue,
+                  overDue: () => AppIcons.icFilterOverdue,
                   dueThisMonth: () => AppIcons.icFilterDueMonth,
                 ),
                 width: 20,
@@ -304,7 +304,7 @@ class _DueDateFilterWidget extends StatelessWidget {
               const SizedBox(width: 10),
               Text(
                 status.when(
-                  overdue: () => context.strings.overdue,
+                  overDue: () => context.strings.overdue,
                   dueThisMonth: () => context.strings.dueThisMonth,
                 ),
                 style: context.textStyles.textStyle14.copyWith(

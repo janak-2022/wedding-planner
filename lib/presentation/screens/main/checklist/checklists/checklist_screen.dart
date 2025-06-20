@@ -295,7 +295,7 @@ class _CheckListFiltersWidget extends StatelessWidget {
       filters.add(
         FilterItemWidget(
           text: data.dueDate!.when(
-            overdue: () => context.strings.overdue,
+            overDue: () => context.strings.overdue,
             dueThisMonth: () => context.strings.dueThisMonth,
           ),
           onRemove: () {
