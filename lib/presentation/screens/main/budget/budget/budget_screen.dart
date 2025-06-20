@@ -150,6 +150,7 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
                       Expanded(
                         child: TabBarView(
                           controller: _tabController,
+                          physics: const NeverScrollableScrollPhysics(),
                           children: [
                             TabBudgetStatusWidget(),
                             TabBudgetDateWidget(),
