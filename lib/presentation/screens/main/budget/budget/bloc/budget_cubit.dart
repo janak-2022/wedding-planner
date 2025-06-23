@@ -47,11 +47,6 @@ class BudgetCubit extends Cubit<BudgetState> {
   }
 
   void onRefresh() {
-    status.value = [];
-    dates.value = [];
-    categories.value = [];
-    counts.value = CountsData();
-
     statusRefreshKey.currentState?.show();
     dateRefreshKey.currentState?.show();
     categoryRefreshKey.currentState?.show();
@@ -72,8 +67,6 @@ class BudgetCubit extends Cubit<BudgetState> {
   }
 
   Future<void> onUpdateBudget(BuildContext context, int? budget) async {
-    //final budget = items.fold(0, (p, c) => p + c.totalAllocated);
-
     final result = await showCreateBudgetAlert(context, budget: budget.toString());
 
     if (result != null) {
@@ -153,7 +146,10 @@ class BudgetCubit extends Cubit<BudgetState> {
 
   void onClearSelection() {
     selection.value = false;
+    onResetSelection();
+  }
 
+  void onResetSelection(){
     status.value = status.value.map((e) {
       return e.toggleSelection(false);
     }).toList();

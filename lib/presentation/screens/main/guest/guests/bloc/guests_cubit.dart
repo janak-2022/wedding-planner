@@ -254,7 +254,6 @@ class GuestsCubit extends Cubit<GuestsState> {
     this.accommodation.value = this.accommodation.value.map((e) {
       return e.toggleAccommodationSelection(false);
     }).toList();
-    onUpdateCounter();
   }
 
   List<String> getGuestIds() {

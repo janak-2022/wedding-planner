@@ -40,12 +40,6 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   void onUpdateCounter() => count.value = getTaskIds().length;
 
   void onRefresh() {
-    status.value = [];
-    dates.value = [];
-    categories.value = [];
-    priorities.value = [];
-    counts.value = CountsData();
-
     statusRefreshKey.currentState?.show();
     dateRefreshKey.currentState?.show();
     categoryRefreshKey.currentState?.show();
@@ -65,15 +59,6 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   }
 
   Future<void> getChecklists({bool refresh = false}) async {
-    final filters = [
-      status.value,
-      dates.value,
-      categories.value,
-      priorities.value,
-    ];
-
-    if (filters[currentPage.value].isNotEmpty && !refresh) return;
-
     if (refresh) {
       emit(const ChecklistState.refresh());
     } else {
@@ -152,7 +137,10 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
   void onClearSelection() {
     selection.value = false;
+    onResetSelection();
+  }
 
+  void onResetSelection(){
     status.value = status.value.map((e) {
       return e.toggleSelection(false);
     }).toList();

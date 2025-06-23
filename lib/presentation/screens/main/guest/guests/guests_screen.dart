@@ -173,6 +173,7 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
                                   cubit.getGuests();
                                 }
                               }
+                              cubit.onUpdateCounter();
                             }
                           },
                         ),

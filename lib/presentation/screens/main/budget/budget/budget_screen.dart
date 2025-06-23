@@ -137,10 +137,20 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
                                 if (state.isLoading || state.isRefreshing) {
                                   _tabController?.index = _tabController?.previousIndex ?? 0;
                                 } else {
-                                  cubit.currentPage.value = index;
-                                  cubit.getBudgets();
+                                  if (cubit.currentPage.value != index) {
+                                    cubit.onResetSelection();
+                                    cubit.currentPage.value = index;
+                                    if(index == 0 && cubit.status.value.isNotEmpty){
+                                      cubit.statusRefreshKey.currentState?.show();
+                                    } else if(index == 1 && cubit.dates.value.isNotEmpty){
+                                      cubit.dateRefreshKey.currentState?.show();
+                                    } else if(index == 2 && cubit.categories.value.isNotEmpty){
+                                      cubit.categoryRefreshKey.currentState?.show();
+                                    }  else {
+                                      cubit.getBudgets();
+                                    }
+                                  }
                                 }
-                                cubit.onUpdateCounter();
                               },
                             ),
                           );
