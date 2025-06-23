@@ -7,12 +7,13 @@ part 'profile_cubit.freezed.dart';
 part 'profile_state.dart';
 
 class ProfileCubit extends Cubit<ProfileState> {
-  ProfileCubit(this._logoutUc, this._getProfileUC, this._getLocalProfileUC)
+  ProfileCubit(this._logoutUc, this._getProfileUC, this._getLocalProfileUC, this._authManager)
     : super(const ProfileState.initial());
 
   final LogoutUC _logoutUc;
   final GetProfileUC _getProfileUC;
   final GetLocalProfileUC _getLocalProfileUC;
+  final SocialAuthManager _authManager;
 
   Future<void> initProfile() async {
     emit(ProfileState.loading());
@@ -54,6 +55,8 @@ class ProfileCubit extends Cubit<ProfileState> {
 
     if (result ?? false) {
       LoadingDialog(context).show(cancelable: false);
+
+      await _authManager.signOut();
 
       (await _logoutUc()).fold(
         (error) {

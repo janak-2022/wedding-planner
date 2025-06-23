@@ -1,17 +1,18 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'auth_cubit.freezed.dart';
-
 part 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit(this._authUc, this._loginUc) : super(const AuthState.initial());
+  AuthCubit(this._authUc, this._loginUc, this._authManager) : super(const AuthState.initial());
 
   final AuthUC _authUc;
   final LoginUC _loginUc;
+  final SocialAuthManager _authManager;
 
   final formKey = GlobalKey<FormState>();
 
@@ -51,7 +52,7 @@ class AuthCubit extends Cubit<AuthState> {
     emit(AuthState.failed(initial: data));
   }
 
-  Future<void> login(BuildContext context) async {
+  Future<void> login(BuildContext context, {AuthType type = AuthType.normal}) async {
     if (formKey.currentState?.validate() ?? false) {
       emit(AuthState.loading());
 
@@ -82,6 +83,31 @@ class AuthCubit extends Cubit<AuthState> {
         },
       );
     }
+  }
+
+  Future<void> onSocialAuth(BuildContext context, {required AuthType type}) async {
+    /*try {
+      if (type == AuthType.facebook) {
+        final data = await _authManager.signInWithFacebook();
+        socialLogin(context, type: type, data: data);
+      } else if (type == AuthType.google) {
+        final data = await _authManager.signInWithGoogle();
+        socialLogin(context, type: type, data: data);
+      } else if (type == AuthType.apple) {
+        final data = await _authManager.signInWithApple();
+        socialLogin(context, type: type, data: data);
+      }
+    } catch (e, st) {
+      logger.fine(e, st);
+    }*/
+  }
+
+  Future<void> socialLogin(
+    BuildContext context, {
+    required AuthType type,
+    UserCredential? data,
+  }) async {
+    if (data != null) {}
   }
 
   Future<void> logout() async {

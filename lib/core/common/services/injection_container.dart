@@ -38,6 +38,7 @@ void _diCore() {
   _registerSingleton(() => RecentSearchHelper(sl()));
   _registerSingleton(() => RouterStateNotifier());
   _registerSingleton(() => AppLinkService(sl()));
+  _registerSingleton(() => SocialAuthManager());
 }
 
 ThemeCubit registerThemeCubit(BuildContext context) {
@@ -250,7 +251,7 @@ void _diUseCases() {
 
 void _diPresentations() {
   // Cubits
-  _registerSingleton(() => AuthCubit(sl(), sl()));
+  _registerSingleton(() => AuthCubit(sl(), sl(), sl()));
   _registerFactory(() => LandingCubit(sl()));
   _registerFactory(() => CurrencyCubit(sl()));
   _registerFactory(() => RegisterCubit());
@@ -278,7 +279,7 @@ void _diPresentations() {
   _registerSingleton(() => AccommodationCubit(sl(), sl(), sl()));
   _registerSingleton(() => TagCubit(sl(), sl(), sl()));
   _registerSingleton(() => UsersCubit(sl()));
-  _registerSingleton(() => ProfileCubit(sl(), sl(), sl()));
+  _registerSingleton(() => ProfileCubit(sl(), sl(), sl(), sl()));
 
   // Screens
   _registerSingleton(SplashScreen.new);

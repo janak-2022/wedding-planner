@@ -224,9 +224,9 @@
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
-				099AD1C4EA912B38B0363D72 /* FlutterFire: "flutterfire upload-crashlytics-symbols" */,
 				719713D5377FF5C792F5A6C5 /* [CP] Embed Pods Frameworks */,
 				4F6AF0830547D71162A34957 /* [CP] Copy Pods Resources */,
+				04FC370DEE7C5ED00E35666D /* FlutterFire: "flutterfire upload-crashlytics-symbols" */,
 			);
 			buildRules = (
 			);
@@ -299,7 +299,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		099AD1C4EA912B38B0363D72 /* FlutterFire: "flutterfire upload-crashlytics-symbols" */ = {
+		04FC370DEE7C5ED00E35666D /* FlutterFire: "flutterfire upload-crashlytics-symbols" */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
