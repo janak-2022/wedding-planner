@@ -137,11 +137,7 @@ class _GuestStatusContentWidget extends StatelessWidget {
                 cubit.status.value = [...cubit.status.value]..[index] = t;
                 cubit.onUpdateCounter();
               } else {
-                if (value.mainGuest != null) {
-                  cubit.onGuestDetails(context, id: value.mainGuest?.id);
-                } else {
-                  cubit.onGuestDetails(context, id: value.id);
-                }
+                cubit.onGuestDetails(context, id: value.mainGuest?.id ?? value.id);
               }
             },
           ),
