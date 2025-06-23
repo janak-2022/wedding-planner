@@ -39,7 +39,6 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> _onCheckAuthentication() async {
     (await _authUc()).fold((error) => emit(AuthState.failed()), (response) {
-      logger.fine('AuthCubit: _onCheckAuthentication: $response');
       if (response.isAuthenticated) {
         emit(AuthState.success());
       } else {

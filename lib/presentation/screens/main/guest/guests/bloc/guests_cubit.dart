@@ -45,13 +45,6 @@ class GuestsCubit extends Cubit<GuestsState> {
   }
 
   void onRefresh() {
-    status.value = [];
-    table.value = [];
-    menu.value = [];
-    relationship.value = [];
-    accommodation.value = [];
-    counts.value = CountsData();
-
     statusRefreshKey.currentState?.show();
     tableRefreshKey.currentState?.show();
     menuRefreshKey.currentState?.show();
@@ -97,16 +90,6 @@ class GuestsCubit extends Cubit<GuestsState> {
   }
 
   Future<void> getGuests({bool refresh = false}) async {
-    final filters = [
-      status.value,
-      table.value,
-      menu.value,
-      relationship.value,
-      accommodation.value,
-    ];
-
-    if (filters[currentPage.value].isNotEmpty && !refresh) return;
-
     if (refresh) {
       emit(const GuestsState.refresh());
     } else {
@@ -248,7 +231,10 @@ class GuestsCubit extends Cubit<GuestsState> {
 
   void onClearSelection() {
     selection.value = false;
+    onResetSelection();
+  }
 
+  void onResetSelection(){
     this.status.value = this.status.value.map((e) {
       return e.toggleGuestSelection(false);
     }).toList();
@@ -268,6 +254,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     this.accommodation.value = this.accommodation.value.map((e) {
       return e.toggleAccommodationSelection(false);
     }).toList();
+    onUpdateCounter();
   }
 
   List<String> getGuestIds() {

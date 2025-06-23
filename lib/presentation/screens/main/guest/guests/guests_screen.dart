@@ -156,10 +156,24 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
                             if (state.isLoading || state.isRefreshing) {
                               _tabController?.index = _tabController?.previousIndex ?? 0;
                             } else {
-                              cubit.currentPage.value = index;
-                              cubit.getGuests();
+                              if(cubit.currentPage.value != index){
+                                cubit.onResetSelection();
+                                cubit.currentPage.value = index;
+                                if (index == 0 && cubit.status.value.isNotEmpty) {
+                                  cubit.statusRefreshKey.currentState?.show();
+                                } else if (index == 1 && cubit.table.value.isNotEmpty) {
+                                  cubit.tableRefreshKey.currentState?.show();
+                                } else if (index == 2 && cubit.menu.value.isNotEmpty) {
+                                  cubit.menuRefreshKey.currentState?.show();
+                                } else if (index == 3 && cubit.relationship.value.isNotEmpty) {
+                                  cubit.relationRefreshKey.currentState?.show();
+                                } else if (index == 4 && cubit.accommodation.value.isNotEmpty) {
+                                  cubit.accommodationRefreshKey.currentState?.show();
+                                } else {
+                                  cubit.getGuests();
+                                }
+                              }
                             }
-                            cubit.onUpdateCounter();
                           },
                         ),
                       );

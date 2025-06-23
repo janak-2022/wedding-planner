@@ -27,8 +27,7 @@ void _registerFactory<T extends Object>(T Function() factory) {
 void _diCore() {
   _registerSingleton<NetworkInfo>(() => NetworkInfoImpl());
   _registerSingleton(() => AuthInterceptor(sl()));
-  _registerSingleton(() => LoggingInterceptor());
-  _registerSingleton<Dio>(() => DioClient(sl(), sl()).getDioClient());
+  _registerSingleton<Dio>(() => DioClient(sl()).getDioClient());
   _registerSingleton(() => RetrofitService(sl(), baseUrl: baseUrl));
   _registerSingleton(SharedPreferencesAsync.new);
   _registerSingleton<PreferenceManager>(() => PreferenceManager(sl()));

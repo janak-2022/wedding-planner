@@ -99,9 +99,6 @@ class _LanguageDropDownWidget extends StatelessWidget {
               onChanged: (item) {
                 if (item != null) {
                   cubit.language.value = item;
-
-                  logger.fine(item);
-
                   if (item == Language.english) {
                     cubit.currency.value = Currency.usd;
                   } else if (item == Language.russian) {

@@ -3,11 +3,9 @@ import 'package:perfect_wedding_planner/index.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 class DioClient {
-  DioClient(this.authInterceptor, this.loggingInterceptor);
+  DioClient(this.authInterceptor);
 
   final AuthInterceptor authInterceptor;
-  final LoggingInterceptor loggingInterceptor;
-
   Dio getDioClient() {
     final timeout = ekEnv == Flavour.dev.value ? 60 : 120;
 
@@ -23,11 +21,19 @@ class DioClient {
       ),
     );
 
-    dio.interceptors.add(authInterceptor);
-    dio.interceptors.add(PrettyDioLogger(enabled: flavour != Flavour.prod, requestBody: true));
-
     dio.interceptors.add(
       InterceptorsWrapper(
+        onRequest: (options, handler) {
+          final data = options.data;
+          if (data != null && data is! FormData) {
+            try {
+              if (data is! Map && data is! List && data.toJson is Function) {
+                options.data = data.toJson();
+              }
+            } catch (_) {}
+          }
+          handler.next(options);
+        },
         onError: (DioException error, ErrorInterceptorHandler handler) {
           switch (error.type) {
             case DioExceptionType.connectionTimeout:
@@ -99,6 +105,17 @@ class DioClient {
           }
           return handler.next(error);
         },
+      ),
+    );
+
+    dio.interceptors.add(authInterceptor);
+
+    dio.interceptors.add(
+      PrettyDioLogger(
+        requestBody: true,
+        responseBody: true,
+        enabled: flavour != Flavour.prod,
+        logPrint: logger.fine,
       ),
     );
 

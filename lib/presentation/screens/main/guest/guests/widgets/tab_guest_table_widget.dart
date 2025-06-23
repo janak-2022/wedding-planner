@@ -66,8 +66,6 @@ class _CountsHeaderWidget extends StatelessWidget {
       valueListenable: cubit.counts,
       builder: (context, snapshot, _) {
         final counts = snapshot.getTables(context);
-        
-        logger.fine(counts);
 
         return CountHeaderWidget(
           title: context.strings.totalGuests,
