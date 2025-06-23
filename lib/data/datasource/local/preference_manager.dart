@@ -21,7 +21,6 @@ class PreferenceManager {
   static const String _prefUser = 'user';
   static const String _prefToken = 'token';
   static const String _prefFCMToken = 'fcm-token';
-  static const String _prefNotificationCount = 'notification-count';
   static const String _prefGuestRecentSearch = 'guest-recent-search';
   static const String _prefChecklistRecentSearch = 'checklist-recent-search';
   static const String _prefBudgetRecentSearch = 'budget-recent-search';
@@ -170,14 +169,6 @@ class PreferenceManager {
     }
   }
 
-  Future<void> setNotificationCount(int count) async {
-    await _setPref(_prefNotificationCount, count, _prefTypeInteger);
-  }
-
-  Future<int> getNotificationCount() async {
-    return await _getIntPref(_prefNotificationCount);
-  }
-
   Future<List<String>> addGuestRecentSearch(String item) async {
     final searches = await _getStringListPref(_prefGuestRecentSearch);
     final filtered = searches.where((e) => e != item).toList();
@@ -238,17 +229,16 @@ class PreferenceManager {
     }
   }
 
-  Future<void> clearUser() async {
+  Future<void> logout() async {
     try {
-      return await _removePreference(_prefUser);
-    } catch (error) {
-      throw CacheException(message: error.toString());
-    }
-  }
+      final language = await getLanguage();
+      final currency = await getCurrency();
 
-  Future<void> clearNotifications() async {
-    try {
-      return await _removePreference(_prefNotificationCount);
+      await clearAll();
+
+      await setIntroduction(true);
+      await setLanguage(language);
+      await setCurrency(currency);
     } catch (error) {
       throw CacheException(message: error.toString());
     }

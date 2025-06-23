@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -42,7 +43,11 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
           IconButton(
             onPressed: () async {
               final result = await showMenuDialog(context);
-              onFilter?.call(result ?? MenuType.none);
+              if (result != MenuType.logout) {
+                onFilter?.call(result ?? MenuType.none);
+              } else {
+                context.read<ProfileCubit>().onLogout(context);
+              }
             },
             icon: SvgPicture.asset(AppIcons.icBottomMenu),
             style: IconButton.styleFrom(minimumSize: Size(40, 40)),

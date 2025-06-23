@@ -20,7 +20,7 @@ class English implements Translation {
   String get logout => 'Logout';
 
   @override
-  String get logoutMessage => 'Are you sure you want to logout?';
+  String get logoutMessage => 'Oh no! You\'re leaving...Are you sure you want to logout?';
 
   @override
   String get erPhoneNumberEmpty => 'Phone number cannot be empty.';

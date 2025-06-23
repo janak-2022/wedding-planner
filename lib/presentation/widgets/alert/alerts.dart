@@ -142,16 +142,6 @@ Future<T?> showCustomDialog<T>(
   );
 }
 
-Future<bool?> showLogoutDialog(BuildContext context) {
-  return showConfirmationDialog(
-    context,
-    title: context.strings.logout,
-    message: context.strings.logoutMessage,
-    negativeLabel: context.strings.cancel,
-    positiveLabel: context.strings.logout,
-  );
-}
-
 Future<bool?> showInvitationInformationDialog(BuildContext context, {required String message}) {
   return showInformationDialog(
     context,
@@ -189,6 +179,37 @@ Future<bool?> showDeleteConfirmationDialog(BuildContext context, {required Strin
     ),
   );
 }
+
+
+Future<bool?> showLogoutDialog(BuildContext context) {
+  return showCustomDialog(
+    context,
+    icon: AppIcons.icLogout,
+    iconColor: AppColors.cRed,
+    title: context.strings.logout,
+    message: context.strings.logoutMessage,
+    actions: Row(
+      children: [
+        Expanded(
+          child: ButtonWidget.outline(
+            text: context.strings.no,
+            autoResize: false,
+            onPressed: () => context.pop(false),
+          ),
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          child: ButtonWidget.elevated(
+            text: context.strings.yes,
+            autoResize: false,
+            onPressed: () => context.pop(true),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 
 Future<MenuType?> showMenuDialog(BuildContext context) async {
   return await showBottomSheetDialog<MenuType>(

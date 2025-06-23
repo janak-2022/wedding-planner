@@ -20,7 +20,7 @@ class German implements Translation {
   String get logout => 'Abmelden';
 
   @override
-  String get logoutMessage => 'Sind Sie sicher, dass Sie sich abmelden möchten?';
+  String get logoutMessage => 'Oh no! You\'re leaving...Are you sure you want to logout?';
 
   @override
   String get erPhoneNumberEmpty => 'Phone number cannot be empty.';

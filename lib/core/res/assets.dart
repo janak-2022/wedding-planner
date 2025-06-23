@@ -75,6 +75,8 @@ class AppIcons {
   static const icExport = 'assets/icons/ic_export.svg';
   static const icTotalPaid = 'assets/icons/ic_total_paid.svg';
   static const icTotalBudget = 'assets/icons/ic_total_budget.svg';
+  static const icLogout = 'assets/icons/ic_logout.svg';
+  static const icLogoutMenu = 'assets/icons/ic_logout_menu.svg';
 }
 
 class AppImages {

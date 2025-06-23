@@ -69,7 +69,7 @@ class ProfileDataSourceImpl implements ProfileDataSource {
   @override
   Future<bool> logout() async {
     try {
-      await _preference.clearAll();
+      await _preference.logout();
       return true;
     } on CacheException {
       rethrow;
