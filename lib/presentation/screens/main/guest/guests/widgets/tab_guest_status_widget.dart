@@ -69,6 +69,7 @@ class _CountsHeaderWidget extends StatelessWidget {
 
         return CountHeaderWidget(
           title: context.strings.totalGuests,
+          total: snapshot.total,
           items: List.generate(counts.length, (index) {
             return CountData(
               count: counts[index].count,
@@ -263,9 +264,7 @@ class _GuestInfoWidget extends StatelessWidget {
             child: Icon(
               Icons.arrow_back_ios_new_rounded,
               size: 16,
-              color: item.companions.isNotEmpty
-                  ? AppColors.cInputIcon
-                  : Colors.transparent,
+              color: item.companions.isNotEmpty ? AppColors.cInputIcon : Colors.transparent,
             ),
           ),
         ],

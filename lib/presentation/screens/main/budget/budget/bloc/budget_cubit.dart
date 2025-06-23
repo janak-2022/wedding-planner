@@ -75,7 +75,7 @@ class BudgetCubit extends Cubit<BudgetState> {
         (error) => LoadingDialog(context).hide(),
         (response) {
           LoadingDialog(context).hide();
-          counts.value = counts.value.copyWith(budget: result);
+          counts.value = counts.value.copyWith(total: result);
           context.read<ProfileCubit>().initProfile();
         },
       );
