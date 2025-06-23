@@ -1,4 +1,4 @@
-package de.wedding.planner.wedding_planner_app
+package de.perfect.weddingplanner
 
 import io.flutter.embedding.android.FlutterActivity
 
