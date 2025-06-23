@@ -27,6 +27,7 @@ class PreferenceManager {
   static const String _prefGuestTutorial = 'guest-tutorial';
   static const String _prefCheckListTutorial = 'checklist-tutorial';
   static const String _prefBudgetTutorial = 'budget-tutorial';
+  static const String _prefLoginParams = 'login-params';
 
   final SharedPreferencesAsync _preferences;
 
@@ -104,17 +105,33 @@ class PreferenceManager {
     return _getStringPref(_prefCurrency);
   }
 
+  Future<void> setLoginParams(LoginParams data) async {
+    if (data.rememberMe) {
+      return await _setPref(_prefLoginParams, jsonEncode(data.toJson()), _prefTypeString);
+    }
+    return await _removePreference(_prefLoginParams);
+  }
+
+  Future<LoginParams> getLoginParams() {
+    return _getStringPref(_prefLoginParams).then((value) {
+      if (value.isNotEmpty) {
+        return LoginParams.fromJson(jsonDecode(value) as Map<String, dynamic>);
+      }
+      return LoginParams(password: '');
+    });
+  }
+
   Future<void> setUserProfile(UserProfile data) async {
     return _setPref(_prefUser, jsonEncode(data.toJson()), _prefTypeString);
   }
 
   Future<UserProfile?> getUserProfile() async {
-    final data = await _getStringPref(_prefUser);
-    if (data.isNotEmpty) {
-      return UserProfile.fromJson(jsonDecode(data) as Map<String, dynamic>);
-    } else {
+    return _getStringPref(_prefUser).then((value) {
+      if (value.isNotEmpty) {
+        return UserProfile.fromJson(jsonDecode(value) as Map<String, dynamic>);
+      }
       return null;
-    }
+    });
   }
 
   Future<Wedding?> getWedding() async {
@@ -233,12 +250,14 @@ class PreferenceManager {
     try {
       final language = await getLanguage();
       final currency = await getCurrency();
+      final params = await getLoginParams();
 
       await clearAll();
 
       await setIntroduction(true);
       await setLanguage(language);
       await setCurrency(currency);
+      await setLoginParams(params);
     } catch (error) {
       throw CacheException(message: error.toString());
     }

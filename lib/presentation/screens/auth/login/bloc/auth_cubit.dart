@@ -18,11 +18,13 @@ class AuthCubit extends Cubit<AuthState> {
 
   final email = TextEditingController();
 
-  /* final phone = MobileController();
-  final password = TextEditingController();*/
+  final phone = MobileController();
+  final password = TextEditingController();
 
-  final phone = MobileController(initialNumber: '7656789068');
-  final password = TextEditingController(text: 'Admin@1234');
+  /*final phone = MobileController(initialNumber: '7656789068');
+  final password = TextEditingController(text: 'Admin@1234');*/
+
+  final rememberMe = ValueNotifier(false);
 
   final isPhoneSelected = ValueNotifier<bool>(true);
 
@@ -36,7 +38,25 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
-  void init() => _onCheckAuthentication();
+  void init() {
+    _onCheckAuthentication();
+  }
+
+  Future<void> initParams() async {
+    final params = await _loginUc.getLoginParams();
+
+    if(params.countryDialCode?.isNotEmpty ?? false){
+      phone.dialCode = params.countryDialCode ?? '';
+    } else {
+      phone.updateCountry(country: CountryItem.defaultCountry());
+    }
+
+    email.text = params.email ?? '';
+    password.text = params.password;
+    phone.mobileNumber = params.mobile ?? '';
+
+    rememberMe.value = params.rememberMe;
+  }
 
   Future<void> _onCheckAuthentication() async {
     (await _authUc()).fold((error) => emit(AuthState.failed()), (response) {
@@ -56,15 +76,16 @@ class AuthCubit extends Cubit<AuthState> {
     if (formKey.currentState?.validate() ?? false) {
       emit(AuthState.loading());
 
-      final params = isPhoneSelected.value
-          ? LoginParams(
+      final params = LoginParams(password: password.text.trim(), rememberMe: rememberMe.value);
+
+      final body = isPhoneSelected.value
+          ? params.copyWith(
               mobile: phone.mobileNumber,
               countryDialCode: phone.plusDialCode,
-              password: password.text.trim(),
             )
-          : LoginParams(email: email.text.trim(), password: password.text.trim());
+          : params.copyWith(email: email.text.trim());
 
-      (await _loginUc(params)).fold(
+      (await _loginUc(body)).fold(
         (error) {
           emit(AuthState.failed());
           if (error is ApiFailure && !(error.body?.isVerified ?? true)) {

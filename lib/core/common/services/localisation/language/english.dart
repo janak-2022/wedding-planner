@@ -175,6 +175,9 @@ class English implements Translation {
   String get loginSubtitle => 'Continue your wedding journey with us.';
 
   @override
+  String get rememberMe => 'Remember Me';
+
+  @override
   String get forgotPassword => 'Forgot Password?';
 
   @override

@@ -109,6 +109,8 @@ abstract interface class Translation {
 
   String get loginSubtitle;
 
+  String get rememberMe;
+
   String get forgotPassword;
 
   String get or;

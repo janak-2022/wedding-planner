@@ -178,6 +178,9 @@ class German implements Translation {
   String get loginSubtitle => 'Setzen Sie Ihre Hochzeitsreise mit uns fort.';
 
   @override
+  String get rememberMe => 'Erinnere dich an mich';
+
+  @override
   String get forgotPassword => 'Passwort vergessen?';
 
   @override

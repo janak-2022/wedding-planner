@@ -36,6 +36,11 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<LoginParams> getLoginParams() async {
+    return await _dataSource.getLoginParams();
+  }
+
+  @override
   ResultFuture<BaseResponse> login(LoginParams params) async {
     try {
       final result = await _dataSource.login(params);

@@ -11,6 +11,13 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStateMixin {
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<AuthCubit>().initParams();
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<AuthCubit>();
@@ -43,17 +50,34 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                   SizedBox(height: 20),
                   _UserDetailsWidget(),
                   const SizedBox(height: 16),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: TextButton(
-                      onPressed: () => PhoneNumberRoute().push<bool>(context),
-                      style: TextButton.styleFrom(
-                        foregroundColor: AppColors.cTextDark,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      ValueListenableBuilder(
+                        valueListenable: cubit.rememberMe,
+                        builder: (context, snapshot, _) {
+                          return TextButton.icon(
+                            onPressed: () => cubit.rememberMe.value = !snapshot,
+                            label: Text(context.strings.rememberMe),
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppColors.cTextDark,
+                            ),
+                            icon: IgnorePointer(
+                              child: CheckboxWidget(value: snapshot, onChanged: (value) {}),
+                            ),
+                          );
+                        },
                       ),
-                      child: Text(context.strings.forgotPassword),
-                    ),
+                      TextButton(
+                        onPressed: () => PhoneNumberRoute().push<bool>(context),
+                        style: TextButton.styleFrom(
+                          foregroundColor: AppColors.cTextDark,
+                        ),
+                        child: Text(context.strings.forgotPassword),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 26),
                   ButtonWidget(
                     text: context.strings.login,
                     autoResize: false,
@@ -210,20 +234,20 @@ class _UserDetailsWidget extends StatelessWidget {
           children: [
             snapshot
                 ? MobileNumberInputWidget(
-                    controller: cubit.phone,
-                    enabled: cubit.isLoading(context) ? false : true,
-                    validator: (value) => context.validator.validatePhoneNumber(value),
-                  )
+              controller: cubit.phone,
+              enabled: cubit.isLoading(context) ? false : true,
+              validator: (value) => context.validator.validatePhoneNumber(value),
+            )
                 : InputTextWidget(
-                    controller: cubit.email,
-                    hintText: context.strings.email,
-                    keyboardType: TextInputType.emailAddress,
-                    textInputAction: TextInputAction.next,
-                    autoValidateMode: AutovalidateMode.onUserInteraction,
-                    prefixIcon: SvgPicture.asset(AppIcons.icMail),
-                    enabled: cubit.isLoading(context) ? false : true,
-                    validator: (value) => context.validator.validateEmail(value),
-                  ),
+              controller: cubit.email,
+              hintText: context.strings.email,
+              keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.next,
+              autoValidateMode: AutovalidateMode.onUserInteraction,
+              prefixIcon: SvgPicture.asset(AppIcons.icMail),
+              enabled: cubit.isLoading(context) ? false : true,
+              validator: (value) => context.validator.validateEmail(value),
+            ),
             SizedBox(height: 16),
             child ?? SizedBox.shrink(),
           ],
@@ -246,6 +270,7 @@ class _UserDetailsWidget extends StatelessWidget {
 
 class _SocialIcon extends StatelessWidget {
   const _SocialIcon({required this.icon, required this.onTap});
+
   final String icon;
   final VoidCallback onTap;
 

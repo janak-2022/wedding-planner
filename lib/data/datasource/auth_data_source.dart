@@ -9,6 +9,8 @@ abstract interface class AuthDataSource {
 
   Future<InitialData> setLanguageAndCurrency(LanguageAndCurrency params);
 
+  Future<LoginParams> getLoginParams();
+
   Future<BaseResponse> login(LoginParams params);
 
   Future<BaseResponse> signup(RegisterParams params);
@@ -65,12 +67,20 @@ class AuthDataSourceImpl implements AuthDataSource {
   }
 
   @override
+  Future<LoginParams> getLoginParams() async {
+    return await _preference.getLoginParams();
+  }
+
+  @override
   Future<BaseResponse> login(LoginParams params) async {
     try {
       final response = await request<BaseResponse>(
         _networkInfo,
         () => _retrofitService.login(params),
       );
+
+      final countryCode = params.countryDialCode?.replaceAll('+', '');
+      _preference.setLoginParams(params.copyWith(countryDialCode: countryCode));
 
       await _preference.setToken(response.token);
 
