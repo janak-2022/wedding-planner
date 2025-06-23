@@ -48,7 +48,7 @@ class RoutesNames {
   name: RoutesNames.splash,
   path: '${RoutesNames.root}${RoutesNames.splash}',
 )
-class SplashRoute extends GoRouteData {
+class SplashRoute extends GoRouteData with _$SplashRoute {
   const SplashRoute();
 
   @override
@@ -61,7 +61,7 @@ class SplashRoute extends GoRouteData {
   name: RoutesNames.landing,
   path: '${RoutesNames.root}${RoutesNames.landing}',
 )
-class LandingRoute extends GoRouteData {
+class LandingRoute extends GoRouteData with _$LandingRoute {
   const LandingRoute();
 
   @override
@@ -77,7 +77,7 @@ class LandingRoute extends GoRouteData {
   name: RoutesNames.currency,
   path: '${RoutesNames.root}${RoutesNames.currency}',
 )
-class CurrencyRoute extends GoRouteData {
+class CurrencyRoute extends GoRouteData  with _$CurrencyRoute {
   const CurrencyRoute();
 
   @override
@@ -93,7 +93,7 @@ class CurrencyRoute extends GoRouteData {
   name: RoutesNames.login,
   path: '${RoutesNames.root}${RoutesNames.login}',
 )
-class LoginRoute extends GoRouteData {
+class LoginRoute extends GoRouteData  with _$LoginRoute {
   const LoginRoute();
 
   @override
@@ -106,7 +106,7 @@ class LoginRoute extends GoRouteData {
   name: RoutesNames.register,
   path: '${RoutesNames.root}${RoutesNames.register}',
 )
-class RegisterRoute extends GoRouteData {
+class RegisterRoute extends GoRouteData  with _$RegisterRoute {
   const RegisterRoute();
 
   @override
@@ -122,7 +122,7 @@ class RegisterRoute extends GoRouteData {
   name: RoutesNames.phoneNumber,
   path: '${RoutesNames.root}${RoutesNames.phoneNumber}',
 )
-class PhoneNumberRoute extends GoRouteData {
+class PhoneNumberRoute extends GoRouteData  with _$PhoneNumberRoute {
   const PhoneNumberRoute({this.$extra});
 
   final RegisterParams? $extra;
@@ -140,7 +140,7 @@ class PhoneNumberRoute extends GoRouteData {
   name: RoutesNames.phoneVerify,
   path: '${RoutesNames.root}${RoutesNames.phoneVerify}',
 )
-class PhoneVerifyRoute extends GoRouteData {
+class PhoneVerifyRoute extends GoRouteData  with _$PhoneVerifyRoute {
   const PhoneVerifyRoute({this.$extra});
 
   final VerificationParams? $extra;
@@ -158,7 +158,7 @@ class PhoneVerifyRoute extends GoRouteData {
   name: RoutesNames.resetPassword,
   path: '${RoutesNames.root}${RoutesNames.resetPassword}',
 )
-class ResetPasswordRoute extends GoRouteData {
+class ResetPasswordRoute extends GoRouteData  with _$ResetPasswordRoute {
   const ResetPasswordRoute({this.$extra});
 
   final VerificationParams? $extra;
@@ -176,7 +176,7 @@ class ResetPasswordRoute extends GoRouteData {
   name: RoutesNames.onboardingQuestions,
   path: '${RoutesNames.root}${RoutesNames.onboardingQuestions}',
 )
-class OnboardingQuestionsRoute extends GoRouteData {
+class OnboardingQuestionsRoute extends GoRouteData  with _$OnboardingQuestionsRoute {
   const OnboardingQuestionsRoute();
 
   @override
@@ -192,7 +192,7 @@ class OnboardingQuestionsRoute extends GoRouteData {
   name: RoutesNames.createGuest,
   path: '${RoutesNames.root}${RoutesNames.createGuest}',
 )
-class CreateGuestRoutes extends GoRouteData {
+class CreateGuestRoutes extends GoRouteData  with _$CreateGuestRoutes {
   CreateGuestRoutes({this.id, this.firstName, this.lastName});
 
   final String? id;
@@ -212,7 +212,7 @@ class CreateGuestRoutes extends GoRouteData {
   name: RoutesNames.guestAnalytics,
   path: '${RoutesNames.root}${RoutesNames.guestAnalytics}',
 )
-class GuestAnalyticsRoutes extends GoRouteData {
+class GuestAnalyticsRoutes extends GoRouteData  with _$GuestAnalyticsRoutes {
   GuestAnalyticsRoutes();
 
   @override
@@ -228,7 +228,7 @@ class GuestAnalyticsRoutes extends GoRouteData {
   name: RoutesNames.checklistAnalytics,
   path: '${RoutesNames.root}${RoutesNames.checklistAnalytics}',
 )
-class ChecklistAnalyticsRoutes extends GoRouteData {
+class ChecklistAnalyticsRoutes extends GoRouteData  with _$ChecklistAnalyticsRoutes {
   ChecklistAnalyticsRoutes();
 
   @override
@@ -244,7 +244,7 @@ class ChecklistAnalyticsRoutes extends GoRouteData {
   name: RoutesNames.budgetAnalytics,
   path: '${RoutesNames.root}${RoutesNames.budgetAnalytics}',
 )
-class BudgetAnalyticsRoutes extends GoRouteData {
+class BudgetAnalyticsRoutes extends GoRouteData  with _$BudgetAnalyticsRoutes {
   BudgetAnalyticsRoutes();
 
   @override
@@ -260,7 +260,7 @@ class BudgetAnalyticsRoutes extends GoRouteData {
   name: RoutesNames.imageView,
   path: '${RoutesNames.root}${RoutesNames.imageView}/:${pImage}/:${pTitle}',
 )
-class ImageViewRoutes extends GoRouteData {
+class ImageViewRoutes extends GoRouteData  with _$ImageViewRoutes {
   const ImageViewRoutes(this.image, this.title);
 
   final String image;
@@ -276,7 +276,7 @@ class ImageViewRoutes extends GoRouteData {
   name: RoutesNames.profile,
   path: '${RoutesNames.root}${RoutesNames.profile}',
 )
-class ProfileRoute extends GoRouteData {
+class ProfileRoute extends GoRouteData  with _$ProfileRoute {
   const ProfileRoute();
 
   @override
@@ -289,7 +289,7 @@ class ProfileRoute extends GoRouteData {
   name: RoutesNames.categories,
   path: '${RoutesNames.root}${RoutesNames.categories}',
 )
-class CategoriesRoute extends GoRouteData {
+class CategoriesRoute extends GoRouteData  with _$CategoriesRoute {
   const CategoriesRoute({this.$extra});
 
   final Category? $extra;
@@ -304,7 +304,7 @@ class CategoriesRoute extends GoRouteData {
   name: RoutesNames.createChecklist,
   path: '${RoutesNames.root}${RoutesNames.createChecklist}',
 )
-class CreateChecklistRoute extends GoRouteData {
+class CreateChecklistRoute extends GoRouteData  with _$CreateChecklistRoute {
   const CreateChecklistRoute({this.id});
 
   final String? id;
@@ -322,7 +322,7 @@ class CreateChecklistRoute extends GoRouteData {
   name: RoutesNames.createCategories,
   path: '${RoutesNames.root}${RoutesNames.createCategories}',
 )
-class CreateCategoryRoute extends GoRouteData {
+class CreateCategoryRoute extends GoRouteData  with _$CreateCategoryRoute {
   const CreateCategoryRoute({this.$extra});
 
   final Category? $extra;
@@ -340,7 +340,7 @@ class CreateCategoryRoute extends GoRouteData {
   name: RoutesNames.searchGuest,
   path: '${RoutesNames.root}${RoutesNames.searchGuest}',
 )
-class SearchGuestRoute extends GoRouteData {
+class SearchGuestRoute extends GoRouteData  with _$SearchGuestRoute {
   const SearchGuestRoute();
 
   @override
@@ -356,7 +356,7 @@ class SearchGuestRoute extends GoRouteData {
   name: RoutesNames.searchChecklist,
   path: '${RoutesNames.root}${RoutesNames.searchChecklist}',
 )
-class SearchChecklistRoute extends GoRouteData {
+class SearchChecklistRoute extends GoRouteData  with _$SearchChecklistRoute {
   const SearchChecklistRoute();
 
   @override
@@ -372,7 +372,7 @@ class SearchChecklistRoute extends GoRouteData {
   name: RoutesNames.searchBudget,
   path: '${RoutesNames.root}${RoutesNames.searchBudget}',
 )
-class SearchBudgetRoute extends GoRouteData {
+class SearchBudgetRoute extends GoRouteData  with _$SearchBudgetRoute {
   const SearchBudgetRoute();
 
   @override
@@ -388,7 +388,7 @@ class SearchBudgetRoute extends GoRouteData {
   name: RoutesNames.createExpense,
   path: '${RoutesNames.root}${RoutesNames.createExpense}',
 )
-class CreateExpenseRoute extends GoRouteData {
+class CreateExpenseRoute extends GoRouteData  with _$CreateExpenseRoute {
   const CreateExpenseRoute({this.id, this.title});
 
   final String? id;
@@ -456,7 +456,7 @@ class RootShellRoute extends StatefulShellRouteData {
   }
 }
 
-class HomeRoute extends GoRouteData {
+class HomeRoute extends GoRouteData  with _$HomeRoute {
   const HomeRoute();
 
   @override
@@ -468,7 +468,7 @@ class HomeRoute extends GoRouteData {
   }
 }
 
-class ChecklistRoute extends GoRouteData {
+class ChecklistRoute extends GoRouteData  with _$ChecklistRoute {
   const ChecklistRoute();
 
   @override
@@ -480,7 +480,7 @@ class ChecklistRoute extends GoRouteData {
   }
 }
 
-class GuestsRoute extends GoRouteData {
+class GuestsRoute extends GoRouteData  with _$GuestsRoute {
   const GuestsRoute();
 
   @override
@@ -492,7 +492,7 @@ class GuestsRoute extends GoRouteData {
   }
 }
 
-class BudgetRoute extends GoRouteData {
+class BudgetRoute extends GoRouteData  with _$BudgetRoute {
   const BudgetRoute();
 
   @override
@@ -504,7 +504,7 @@ class BudgetRoute extends GoRouteData {
   }
 }
 
-class SupplierRoute extends GoRouteData {
+class SupplierRoute extends GoRouteData  with _$SupplierRoute {
   const SupplierRoute();
 
   @override

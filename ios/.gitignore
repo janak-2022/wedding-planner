@@ -33,3 +33,4 @@ Runner/GeneratedPluginRegistrant.*
 !default.pbxuser
 !default.perspectivev3
 !Runner.xcworkspace/xcshareddata/xcschemes/*.xcscheme  # Include shared schemes
+/build/

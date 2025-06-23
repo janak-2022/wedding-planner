@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 class DioClient {
   DioClient(this.authInterceptor, this.loggingInterceptor);
@@ -23,18 +24,7 @@ class DioClient {
     );
 
     dio.interceptors.add(authInterceptor);
-    if (flavour != Flavour.prod) {
-      dio.interceptors.add(loggingInterceptor);
-      dio.interceptors.add(
-        LogInterceptor(
-          requestBody: true,
-          responseBody: true,
-          logPrint: (Object object) {
-            LoggerHelper.getLogger(WeddingPlannerApp).fine(object);
-          },
-        ),
-      );
-    }
+    dio.interceptors.add(PrettyDioLogger(enabled: flavour != Flavour.prod, requestBody: true));
 
     dio.interceptors.add(
       InterceptorsWrapper(
@@ -45,8 +35,7 @@ class DioClient {
             case DioExceptionType.receiveTimeout:
               error = DioException(
                 requestOptions: error.requestOptions,
-                error:
-                    'Connection timeout. Please check your internet connection.',
+                error: 'Connection timeout. Please check your internet connection.',
                 type: error.type,
               );
               break;
@@ -71,8 +60,7 @@ class DioClient {
                 case 403:
                   error = DioException(
                     requestOptions: error.requestOptions,
-                    error:
-                        'Forbidden. You don\'t have permission to access this resource.',
+                    error: 'Forbidden. You don\'t have permission to access this resource.',
                     type: error.type,
                     response: error.response,
                   );
