@@ -11,19 +11,28 @@ class OnboardingQuestionDayWidget extends StatelessWidget {
 
     final days = [context.strings.monToThurs, context.strings.friToSun];
 
-    return WeddingQuestionWidget(
-      title: context.strings.weddingDayTitle,
-      description: context.strings.weddingDaySubtitle,
-      child: ValueListenableBuilder(
-        valueListenable: cubit.day,
-        builder: (context, snapshot, _) {
-          return ItemSelectionListWidget(
-            items: days,
-            value: snapshot.text,
-            onChanged: (value, index) => cubit.day.text = value,
-          );
-        },
-      ),
+    return Column(
+      children: [
+        WeddingQuestionWidget(
+          title: context.strings.weddingDayTitle,
+          description: context.strings.weddingDaySubtitle,
+          child: ValueListenableBuilder(
+            valueListenable: cubit.day,
+            builder: (context, snapshot, _) {
+              return ItemSelectionListWidget(
+                items: days,
+                value: snapshot.text,
+                onChanged: (value, index) {
+                  cubit.day.text = value;
+                  cubit.onNextPressed(context);
+                },
+              );
+            },
+          ),
+        ),
+        Spacer(),
+        QuestionsBottomButtonWidget(submit: false),
+      ],
     );
   }
 }

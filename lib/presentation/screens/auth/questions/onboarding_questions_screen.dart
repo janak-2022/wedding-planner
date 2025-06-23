@@ -15,7 +15,7 @@ class OnboardingQuestionsScreen extends StatelessWidget {
           onPressed: () => cubit.onBackPressed(context),
         ),
       ),
-      bottomNavigationBar: QuestionsBottomButtonWidget(),
+      /*bottomNavigationBar: QuestionsBottomButtonWidget(),*/
       body: Form(
         key: cubit.formKey,
         child: ValueListenableBuilder(

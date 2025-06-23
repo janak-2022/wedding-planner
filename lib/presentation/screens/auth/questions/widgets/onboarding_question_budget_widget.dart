@@ -9,19 +9,25 @@ class OnboardingQuestionBudgetWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<OnboardingQuestionsCubit>();
 
-    return WeddingQuestionWidget(
-      image: AppIcons.icWeddingBudget,
-      title: context.strings.weddingBudgetTitle,
-      description: context.strings.weddingBudgetSubtitle,
-      child: InputTextWidget(
-        controller: cubit.budget,
-        hintText: context.strings.enterAmount,
-        keyboardType: TextInputType.number,
-        prefixIcon: CurrencyIconWidget(),
-        textInputAction: TextInputAction.done,
-        autoValidateMode: AutovalidateMode.onUserInteraction,
-        validator: (value) => context.validator.validateBudget(value),
-      ),
+    return Column(
+      children: [
+        WeddingQuestionWidget(
+          image: AppIcons.icWeddingBudget,
+          title: context.strings.weddingBudgetTitle,
+          description: context.strings.weddingBudgetSubtitle,
+          child: InputTextWidget(
+            controller: cubit.budget,
+            hintText: context.strings.enterAmount,
+            keyboardType: TextInputType.number,
+            prefixIcon: CurrencyIconWidget(),
+            textInputAction: TextInputAction.done,
+            autoValidateMode: AutovalidateMode.onUserInteraction,
+            validator: (value) => context.validator.validateBudget(value),
+          ),
+        ),
+        Spacer(),
+        QuestionsBottomButtonWidget(),
+      ],
     );
   }
 }
