@@ -91,7 +91,7 @@ class PreferenceManager {
   }
 
   /// Returns current language of the app
-  Future<String> getLanguage({bool defValue = true}) async {
+  Future<String> getLanguage() async {
     return _getStringPref(_prefLanguage);
   }
 
