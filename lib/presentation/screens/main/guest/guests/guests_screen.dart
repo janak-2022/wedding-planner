@@ -19,7 +19,15 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
   void initState() {
     super.initState();
     _tabController = TabController(length: 5, vsync: this);
-    context.read<GuestsCubit>().getGuests();
+
+    final cubit = context.read<GuestsCubit>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (cubit.status.value.isEmpty) cubit.getGuests(index: 0);
+      if (cubit.table.value.isEmpty) cubit.getGuests(index: 1);
+      if (cubit.menu.value.isEmpty) cubit.getGuests(index: 2);
+      if (cubit.relationship.value.isEmpty) cubit.getGuests(index: 3);
+      if (cubit.accommodation.value.isEmpty) cubit.getGuests(index: 4);
+    });
   }
 
   @override
@@ -158,15 +166,8 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
                             } else {
                               if (cubit.currentPage.value != index) {
                                 cubit.currentPage.value = index;
-                                if ((index == 0 && cubit.status.value.isEmpty) ||
-                                    (index == 1 && cubit.table.value.isEmpty) ||
-                                    (index == 2 && cubit.menu.value.isEmpty) ||
-                                    (index == 3 && cubit.relationship.value.isEmpty) ||
-                                    (index == 4 && cubit.accommodation.value.isEmpty)) {
-                                  cubit.getGuests(index: index);
-                                }
+                                cubit.onUpdateCounter();
                               }
-                              cubit.onUpdateCounter();
                             }
                           },
                         ),

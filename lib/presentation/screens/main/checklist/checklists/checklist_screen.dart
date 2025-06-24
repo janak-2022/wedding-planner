@@ -19,7 +19,14 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
   void initState() {
     super.initState();
     _tabController = TabController(length: 4, vsync: this);
-    context.read<ChecklistCubit>().getChecklists();
+
+    final cubit = context.read<ChecklistCubit>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (cubit.status.value.isEmpty) cubit.getChecklists(index: 0);
+      if (cubit.dates.value.isEmpty) cubit.getChecklists(index: 1);
+      if (cubit.categories.value.isEmpty) cubit.getChecklists(index: 2);
+      if (cubit.priorities.value.isEmpty) cubit.getChecklists(index: 3);
+    });
   }
 
   @override
@@ -156,14 +163,8 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
                             } else {
                               if (cubit.currentPage.value != index) {
                                 cubit.currentPage.value = index;
-                                if ((index == 0 && cubit.status.value.isEmpty) ||
-                                    (index == 1 && cubit.dates.value.isEmpty) ||
-                                    (index == 2 && cubit.categories.value.isEmpty) ||
-                                    (index == 3 && cubit.priorities.value.isEmpty)) {
-                                  cubit.getChecklists(index: index);
-                                }
+                                cubit.onUpdateCounter();
                               }
-                              cubit.onUpdateCounter();
                             }
                           },
                         ),

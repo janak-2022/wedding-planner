@@ -19,7 +19,13 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
-    context.read<BudgetCubit>().getBudgets();
+
+    final cubit = context.read<BudgetCubit>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (cubit.status.value.isEmpty) cubit.getBudgets(index: 0);
+      if (cubit.dates.value.isEmpty) cubit.getBudgets(index: 1);
+      if (cubit.categories.value.isEmpty) cubit.getBudgets(index: 2);
+    });
   }
 
   Future<void> _onMenuChanged(BuildContext context, MenuType type) async {
@@ -139,13 +145,8 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
                                 } else {
                                   if (cubit.currentPage.value != index) {
                                     cubit.currentPage.value = index;
-                                    if ((index == 0 && cubit.status.value.isEmpty) ||
-                                        (index == 1 && cubit.dates.value.isEmpty) ||
-                                        (index == 2 && cubit.categories.value.isEmpty)) {
-                                      cubit.getBudgets(index: index);
-                                    }
+                                    cubit.onUpdateCounter();
                                   }
-                                  cubit.onUpdateCounter();
                                 }
                               },
                             ),
