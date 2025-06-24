@@ -98,6 +98,7 @@ class BudgetCubit extends Cubit<BudgetState> {
       groupBy: getGroupName(index),
       sortBy: filter.value.getSortBy(),
       sort: filter.value.getSort(),
+      status: filter.value.status?.toJson(),
       category: filter.value.category?.id,
       priceRange: Range(min: filter.value.minPrice, max: filter.value.maxPrice),
       startDate: filter.value.startDate?.toIso8601String(),

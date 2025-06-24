@@ -11,7 +11,7 @@ class TabGuestRelationshipWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.relationRefreshKey,
-      onRefresh: () => cubit.getGuests(index: 3,refresh: true),
+      onRefresh: () => cubit.getGuests(index: 3, refresh: true),
       child: BlocBuilder<GuestsCubit, GuestsState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.relationship.value.isEmpty,
@@ -29,7 +29,16 @@ class TabGuestRelationshipWidget extends BaseTabContainerWidget {
                     children: [
                       _CountsHeaderWidget(),
                       SizedBox(height: 16),
-                      _GuestRelationshipContentWidget(items: snapshot),
+                      snapshot.isNotEmpty
+                          ? _GuestRelationshipContentWidget(items: snapshot)
+                          : Padding(
+                              padding: const EdgeInsets.only(top: 100),
+                              child: NoDataFoundWidget(
+                                image: AppImages.imgNoGuestData,
+                                title: context.strings.noGuestTitle,
+                                description: context.strings.noGuestDescription,
+                              ),
+                            ),
                       SizedBox(height: cubit.selection.value ? 80 : 70),
                     ],
                   );
@@ -98,9 +107,7 @@ class _GuestRelationshipContentWidget extends StatelessWidget {
         final item = items[index];
 
         return CollapsibleSectionWidget(
-          title: item.groupName.isNotEmpty
-              ? item.groupName
-              : context.strings.others,
+          title: item.groupName.isNotEmpty ? item.groupName : context.strings.others,
           count: item.count.toString(),
           selectionWidget: cubit.selection.value
               ? Padding(

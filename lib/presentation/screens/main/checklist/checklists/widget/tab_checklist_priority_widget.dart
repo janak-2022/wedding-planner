@@ -29,23 +29,32 @@ class TabChecklistPriorityWidget extends BaseTabContainerWidget {
                   children: [
                     _CountsHeaderWidget(),
                     SizedBox(height: 16),
-                    _ChecklistContentWidget(
-                      items: snapshot,
-                      onTap: (value) {
-                        cubit.onCreateChecklistTap(context, id: value.id);
-                      },
-                      onSelect: (value, index) {
-                        final index = snapshot.indexWhere(
-                          (e) => e.groupName == value.groupName,
-                        );
+                    snapshot.isNotEmpty
+                        ? _ChecklistContentWidget(
+                            items: snapshot,
+                            onTap: (value) {
+                              cubit.onCreateChecklistTap(context, id: value.id);
+                            },
+                            onSelect: (value, index) {
+                              final index = snapshot.indexWhere(
+                                (e) => e.groupName == value.groupName,
+                              );
 
-                        if (index >= 0) {
-                          final data = [...snapshot]..[index] = value;
-                          cubit.priorities.value = data;
-                          cubit.onUpdateCounter();
-                        }
-                      },
-                    ),
+                              if (index >= 0) {
+                                final data = [...snapshot]..[index] = value;
+                                cubit.priorities.value = data;
+                                cubit.onUpdateCounter();
+                              }
+                            },
+                          )
+                        : Padding(
+                            padding: const EdgeInsets.only(top: 100),
+                            child: NoDataFoundWidget(
+                              image: AppImages.imgNoEventData,
+                              title: context.strings.noEventTitle,
+                              description: context.strings.noEventDescription,
+                            ),
+                          ),
                     SizedBox(height: cubit.selection.value ? 80 : 70),
                   ],
                 );

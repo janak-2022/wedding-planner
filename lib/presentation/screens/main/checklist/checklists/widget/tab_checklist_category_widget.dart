@@ -32,17 +32,26 @@ class TabChecklistCategoryWidget extends BaseTabContainerWidget {
                   children: [
                     _CountsHeaderWidget(),
                     SizedBox(height: 16),
-                    _ChecklistContentWidget(
-                      items: snapshot,
-                      onTap: (value) {
-                        cubit.onCreateChecklistTap(context, id: value.id);
-                      },
-                      onSelect: (value, index) {
-                        final items = [...snapshot]..[index] = value;
-                        cubit.categories.value = items;
-                        cubit.onUpdateCounter();
-                      },
-                    ),
+                    snapshot.isNotEmpty
+                        ? _ChecklistContentWidget(
+                            items: snapshot,
+                            onTap: (value) {
+                              cubit.onCreateChecklistTap(context, id: value.id);
+                            },
+                            onSelect: (value, index) {
+                              final items = [...snapshot]..[index] = value;
+                              cubit.categories.value = items;
+                              cubit.onUpdateCounter();
+                            },
+                          )
+                        : Padding(
+                            padding: const EdgeInsets.only(top: 100),
+                            child: NoDataFoundWidget(
+                              image: AppImages.imgNoEventData,
+                              title: context.strings.noEventTitle,
+                              description: context.strings.noEventDescription,
+                            ),
+                          ),
                     SizedBox(height: cubit.selection.value ? 80 : 70),
                   ],
                 );

@@ -28,21 +28,36 @@ class TabBudgetStatusWidget extends BaseTabContainerWidget {
                   children: [
                     _CountsHeaderWidget(),
                     SizedBox(height: 16),
-                    _BudgetContentWidget(
-                      items: snapshot,
-                      onTap: (value) {
-                        cubit.onCreateExpenseRouteTap(context, id: value.id, title: value.title);
-                      },
-                      onSelect: (value, index) {
-                        final index = snapshot.indexWhere((e) => e.groupName == value.groupName);
+                    snapshot.isNotEmpty
+                        ? _BudgetContentWidget(
+                            items: snapshot,
+                            onTap: (value) {
+                              cubit.onCreateExpenseRouteTap(
+                                context,
+                                id: value.id,
+                                title: value.title,
+                              );
+                            },
+                            onSelect: (value, index) {
+                              final index = snapshot.indexWhere(
+                                (e) => e.groupName == value.groupName,
+                              );
 
-                        if (index >= 0) {
-                          final data = [...snapshot]..[index] = value;
-                          cubit.status.value = data;
-                          cubit.onUpdateCounter();
-                        }
-                      },
-                    ),
+                              if (index >= 0) {
+                                final data = [...snapshot]..[index] = value;
+                                cubit.status.value = data;
+                                cubit.onUpdateCounter();
+                              }
+                            },
+                          )
+                        : Padding(
+                            padding: const EdgeInsets.only(top: 100),
+                            child: NoDataFoundWidget(
+                              image: AppImages.imgNoBudgetData,
+                              title: context.strings.noBudgetTitle,
+                              description: context.strings.noBudgetDescription,
+                            ),
+                          ),
                     SizedBox(height: cubit.selection.value ? 80 : 70),
                   ],
                 );

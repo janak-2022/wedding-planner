@@ -29,7 +29,16 @@ class TabGuestMenuWidget extends BaseTabContainerWidget {
                     children: [
                       _CountsHeaderWidget(),
                       SizedBox(height: 16),
-                      _GuestMenuContentWidget(items: snapshot),
+                      snapshot.isNotEmpty
+                          ? _GuestMenuContentWidget(items: snapshot)
+                          : Padding(
+                              padding: const EdgeInsets.only(top: 100),
+                              child: NoDataFoundWidget(
+                                image: AppImages.imgNoGuestData,
+                                title: context.strings.noGuestTitle,
+                                description: context.strings.noGuestDescription,
+                              ),
+                            ),
                       SizedBox(height: cubit.selection.value ? 80 : 70),
                     ],
                   );

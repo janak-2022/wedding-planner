@@ -173,9 +173,9 @@ class _StatusFilterWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final segments = [
-      SegmentData(title: context.strings.paid),
-      SegmentData(title: context.strings.booked),
       SegmentData(title: context.strings.planning),
+      SegmentData(title: context.strings.booked),
+      SegmentData(title: context.strings.paid),
     ];
 
     return Column(
@@ -188,9 +188,9 @@ class _StatusFilterWidget extends StatelessWidget {
         SizedBox(height: 10),
         SegmentButtonsWidget(
           selected: item?.when(
-            paid: () => segments[0],
+            planning: () => segments[0],
             booked: () => segments[1],
-            planning: () => segments[2],
+            paid: () => segments[2],
           ),
           segments: segments,
           onTabSelected: (value, index) => onSelect.call(BudgetStatus.values[index]),

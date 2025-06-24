@@ -13,7 +13,7 @@ class TabGuestAccommodationWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.accommodationRefreshKey,
-      onRefresh: () => cubit.getGuests(index: 4,refresh: true),
+      onRefresh: () => cubit.getGuests(index: 4, refresh: true),
       child: BlocBuilder<GuestsCubit, GuestsState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.accommodation.value.isEmpty,
@@ -31,7 +31,16 @@ class TabGuestAccommodationWidget extends BaseTabContainerWidget {
                     children: [
                       _CountsHeaderWidget(),
                       SizedBox(height: 16),
-                      _GuestAccommodationContentWidget(items: snapshot),
+                      snapshot.isNotEmpty
+                          ? _GuestAccommodationContentWidget(items: snapshot)
+                          : Padding(
+                              padding: const EdgeInsets.only(top: 100),
+                              child: NoDataFoundWidget(
+                                image: AppImages.imgNoGuestData,
+                                title: context.strings.noGuestTitle,
+                                description: context.strings.noGuestDescription,
+                              ),
+                            ),
                       SizedBox(height: cubit.selection.value ? 80 : 70),
                     ],
                   );
