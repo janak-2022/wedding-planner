@@ -46,11 +46,14 @@ abstract class CountsData with _$CountsData {
   List<Counts> getMenus(BuildContext context) {
     if (menu.length <= 3) return List.of(menu);
 
-    final sorted = List<Counts>.from(menu)..sort((a, b) => b.count.compareTo(a.count));
+    final sorted = List<Counts>.from(menu)/*..sort((a, b) => b.count.compareTo(a.count))*/;
 
     final items = sorted.take(2).toList();
     final otherCount = sorted.skip(2).fold(0, (sum, item) => sum + item.count);
-    items.add(Counts(groupName: context.strings.others, count: otherCount));
+
+    if(otherCount > 0) {
+      items.add(Counts(groupName: context.strings.others, count: otherCount));
+    }
 
     return items;
   }
@@ -58,11 +61,14 @@ abstract class CountsData with _$CountsData {
   List<Counts> getRelationship(BuildContext context) {
     if (relationship.length <= 3) return List.of(relationship);
 
-    final sorted = List<Counts>.from(relationship)..sort((a, b) => b.count.compareTo(a.count));
+    final sorted = List<Counts>.from(relationship)/*..sort((a, b) => b.count.compareTo(a.count))*/;
 
     final items = sorted.take(2).toList();
     final otherCount = sorted.skip(2).fold(0, (sum, item) => sum + item.count);
-    items.add(Counts(groupName: context.strings.others, count: otherCount));
+
+    if(otherCount > 0) {
+      items.add(Counts(groupName: context.strings.others, count: otherCount));
+    }
 
     return items;
   }

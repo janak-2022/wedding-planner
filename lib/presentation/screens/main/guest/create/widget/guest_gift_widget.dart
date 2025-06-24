@@ -57,7 +57,7 @@ class GuestGiftWidget extends StatelessWidget {
                           child: InputTextWidget(
                             controller: cubit.giftValue,
                             hintText: context.strings.value,
-                            prefixIcon: Icon(Icons.euro),
+                            prefixIcon: CurrencyIconWidget(),
                             textInputAction: TextInputAction.done,
                           ),
                         ),
