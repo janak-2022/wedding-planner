@@ -44,12 +44,12 @@ class GuestsCubit extends Cubit<GuestsState> {
     count.value = getGuestIds().length;
   }
 
-  Future<void> onRefresh() async {
-    await statusRefreshKey.currentState?.show();
-    await tableRefreshKey.currentState?.show();
-    await menuRefreshKey.currentState?.show();
-    await relationRefreshKey.currentState?.show();
-    await accommodationRefreshKey.currentState?.show();
+  void onRefresh() {
+    statusRefreshKey.currentState?.show();
+    tableRefreshKey.currentState?.show();
+    menuRefreshKey.currentState?.show();
+    relationRefreshKey.currentState?.show();
+    accommodationRefreshKey.currentState?.show();
   }
 
   Future<void> onCreateGuestTap(BuildContext context) async {

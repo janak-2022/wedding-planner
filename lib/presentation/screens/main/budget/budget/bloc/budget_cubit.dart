@@ -46,10 +46,10 @@ class BudgetCubit extends Cubit<BudgetState> {
     }
   }
 
-  Future<void> onRefresh() async {
-    await statusRefreshKey.currentState?.show();
-    await dateRefreshKey.currentState?.show();
-    await categoryRefreshKey.currentState?.show();
+  void onRefresh() {
+    statusRefreshKey.currentState?.show();
+    dateRefreshKey.currentState?.show();
+    categoryRefreshKey.currentState?.show();
   }
 
   Future<void> openSortFilterDialog(BuildContext context) async {

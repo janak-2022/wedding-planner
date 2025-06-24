@@ -39,11 +39,11 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
   void onUpdateCounter() => count.value = getTaskIds().length;
 
-  Future<void> onRefresh() async {
-    await statusRefreshKey.currentState?.show();
-    await dateRefreshKey.currentState?.show();
-    await categoryRefreshKey.currentState?.show();
-    await priorityRefreshKey.currentState?.show();
+  void onRefresh() {
+    statusRefreshKey.currentState?.show();
+    dateRefreshKey.currentState?.show();
+    categoryRefreshKey.currentState?.show();
+    priorityRefreshKey.currentState?.show();
   }
 
   Future<void> onCreateChecklistTap(BuildContext context, {String? id}) async {
