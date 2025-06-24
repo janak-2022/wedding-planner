@@ -212,6 +212,7 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
     }
 
     return DropdownButtonHideUnderline(
+      key: ValueKey(widget.dropdownItems),
       child: DropdownButton2<T>(
         customButton: widget.customButton,
         isExpanded: true,
