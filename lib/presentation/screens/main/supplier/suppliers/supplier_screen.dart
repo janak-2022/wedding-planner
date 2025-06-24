@@ -95,7 +95,7 @@ class _SupplierScreenState extends State<SupplierScreen>
           valueListenable: cubit.selection,
           builder: (context, snapshot, _) {
             return ValueListenableBuilder(
-              valueListenable: cubit.counts,
+              valueListenable: cubit.count,
               builder: (context, count, child) {
                 return ScaffoldWidget(
                   appBar: AppBarWidget(
