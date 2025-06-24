@@ -1042,8 +1042,11 @@ class English implements Translation {
       'By simple click on the Category you can directly see all the status of the supplier data.';
 
   @override
-  String get tutorialSupplierAdd =>
-      'Lorem Ipsum is simply dummy text of the printing and typesetting industry here..';
+  String get tutorialSupplierAddTitle => 'Add New Supplier';
+
+  @override
+  String get tutorialSupplierAddMessage =>
+      'Add the desired supplier you have set for the wedding to plan things further.';
 
   @override
   String get previous => 'Previous';
@@ -1237,4 +1240,16 @@ class English implements Translation {
 
   @override
   String get outOf => '%s out of %s';
+
+  @override
+  String get favourite => 'Favourite';
+
+  @override
+  String get identified => 'Identified';
+
+  @override
+  String get requested => 'Requested';
+
+  @override
+  String get rejected => 'Rejected';
 }

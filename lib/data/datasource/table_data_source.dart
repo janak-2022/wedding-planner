@@ -11,16 +11,16 @@ abstract interface class TableDataSource {
 }
 
 class TableDataSourceImpl implements TableDataSource {
-  TableDataSourceImpl(this._networkInfo, this._retrofitService);
+  TableDataSourceImpl(this._networkInfo, this._apis);
 
   final NetworkInfo _networkInfo;
-  final RetrofitService _retrofitService;
+  final MasterService _apis;
 
   @override
   Future<List<DropDown>> getTables() async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getTables(PaginationParams(pagination: false));
+        return _apis.getTables(PaginationParams(pagination: false));
       });
 
       return response.data?.docs ?? [];
@@ -35,7 +35,7 @@ class TableDataSourceImpl implements TableDataSource {
   Future<GenericResponse<DropDown>> createTable(DropDownParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.createTable(params);
+        return _apis.createTable(params);
       });
 
       final data = DropDown(
@@ -56,7 +56,7 @@ class TableDataSourceImpl implements TableDataSource {
   Future<GenericResponse<DropDown>> updateTable(DropDownParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateTable(params.id ?? '', params);
+        return _apis.updateTable(params.id ?? '', params);
       });
 
       final data = DropDown(

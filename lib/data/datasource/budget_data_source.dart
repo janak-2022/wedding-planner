@@ -24,16 +24,17 @@ abstract interface class BudgetDataSource {
 }
 
 class BudgetDataSourceImpl implements BudgetDataSource {
-  BudgetDataSourceImpl(this._retrofitService, this._networkInfo);
+  BudgetDataSourceImpl(this._networkInfo,this._apis, this._service);
 
   final NetworkInfo _networkInfo;
-  final RetrofitService _retrofitService;
+  final BudgetService _apis;
+  final MasterService _service;
 
   @override
   Future<List<BudgetGroup>> getBudgets(PaginationParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getBudgets(params);
+        return _apis.getBudgets(params);
       });
 
       return response.data?.docs ?? [];
@@ -48,7 +49,7 @@ class BudgetDataSourceImpl implements BudgetDataSource {
   Future<GenericResponse<Budget>> createExpense(CreateExpenseParam params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.createExpanse(params);
+        return _apis.createExpanse(params);
       });
 
       final items = response.data?.details ?? [];
@@ -58,7 +59,7 @@ class BudgetDataSourceImpl implements BudgetDataSource {
           items.mapIndexed((index, item) {
             return requestUpload(
               _networkInfo,
-              _retrofitService,
+              _service,
               endpoint: item.data.url,
               filePath: params.attachments?[index] ?? '',
               fields: item.data.fields,
@@ -82,7 +83,7 @@ class BudgetDataSourceImpl implements BudgetDataSource {
   Future<GenericResponse<Budget>> updateBudget(CreateExpenseParam params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateBudget(params.id ?? '', params);
+        return _apis.updateBudget(params.id ?? '', params);
       });
 
       final items = response.data?.details ?? [];
@@ -92,7 +93,7 @@ class BudgetDataSourceImpl implements BudgetDataSource {
           items.mapIndexed((index, item) {
             return requestUpload(
               _networkInfo,
-              _retrofitService,
+              _service,
               endpoint: item.data.url,
               filePath: params.attachments?[index] ?? '',
               fields: item.data.fields,
@@ -116,7 +117,7 @@ class BudgetDataSourceImpl implements BudgetDataSource {
   Future<BaseResponse> deleteBudget(String params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.deleteBudget(params);
+        return _apis.deleteBudget(params);
       });
 
       return response;
@@ -131,7 +132,7 @@ class BudgetDataSourceImpl implements BudgetDataSource {
   Future<GenericResponse<Budget>> getBudgetDetails(String params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getBudgetDetails(params);
+        return _apis.getBudgetDetails(params);
       });
 
       return response;
@@ -146,7 +147,7 @@ class BudgetDataSourceImpl implements BudgetDataSource {
   Future<BudgetAnalytics> getAnalytics(AnalyticsParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getBudgetAnalytics(params);
+        return _apis.getBudgetAnalytics(params);
       });
 
       if (response.data != null) {
@@ -165,7 +166,7 @@ class BudgetDataSourceImpl implements BudgetDataSource {
   Future<BaseResponse> moveBudgets(MoveDeleteParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.moveBudgets(params);
+        return _apis.moveBudgets(params);
       });
 
       return response;
@@ -180,7 +181,7 @@ class BudgetDataSourceImpl implements BudgetDataSource {
   Future<BaseResponse> deleteBudgets(MoveDeleteParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.deleteBudgets(params);
+        return _apis.deleteBudgets(params);
       });
 
       return response;
@@ -195,7 +196,7 @@ class BudgetDataSourceImpl implements BudgetDataSource {
   Future<PaginationData<Budget>> searchBudget(PaginationParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.searchBudget(params.page, params.limit, params);
+        return _apis.searchBudget(params.page, params.limit, params);
       });
 
       if (response.data != null) {

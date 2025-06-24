@@ -1053,8 +1053,11 @@ class German implements Translation {
       'Mit einem einfachen Klick auf die Kategorie können Sie direkt alle Statusdaten des Lieferanten einsehen.';
 
   @override
-  String get tutorialSupplierAdd =>
-      'Lorem Ipsum ist einfach ein Blindtext der Druck- und Satzindustrie hier..';
+  String get tutorialSupplierAddTitle => 'Neuen Lieferanten hinzufügen';
+
+  @override
+  String get tutorialSupplierAddMessage =>
+      'Fügen Sie den gewünschten Lieferanten hinzu, den Sie für die Hochzeit festgelegt haben, um die weiteren Planungen durchzuführen.';
 
   @override
   String get previous => 'Zurück';
@@ -1248,4 +1251,16 @@ class German implements Translation {
 
   @override
   String get outOf => '%s von %s';
+
+  @override
+  String get favourite => 'Favorit';
+
+  @override
+  String get identified => 'Identifiziert';
+
+  @override
+  String get requested => 'Angefordert';
+
+  @override
+  String get rejected => 'Abgelehnt';
 }

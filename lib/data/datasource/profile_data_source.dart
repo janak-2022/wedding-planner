@@ -16,12 +16,12 @@ class ProfileDataSourceImpl implements ProfileDataSource {
   ProfileDataSourceImpl(
     this._networkInfo,
     this._preference,
-    this._retrofitService,
+    this._apis,
   );
 
   final NetworkInfo _networkInfo;
   final PreferenceManager _preference;
-  final RetrofitService _retrofitService;
+  final AuthService _apis;
 
   @override
   Future<UserProfile> getLocalProfile() async {
@@ -45,7 +45,7 @@ class ProfileDataSourceImpl implements ProfileDataSource {
 
       final response = await request<GenericResponse<UserProfile>>(
         _networkInfo,
-        () => _retrofitService.getProfile(),
+        () => _apis.getProfile(),
       );
 
       if (response.data != null) {

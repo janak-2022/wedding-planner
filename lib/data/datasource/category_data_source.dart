@@ -11,16 +11,16 @@ abstract interface class CategoryDataSource {
 }
 
 class CategoryDataSourceImpl implements CategoryDataSource {
-  CategoryDataSourceImpl(this._networkInfo, this._retrofitService);
+  CategoryDataSourceImpl(this._networkInfo, this._apis);
 
   final NetworkInfo _networkInfo;
-  final RetrofitService _retrofitService;
+  final MasterService _apis;
 
   @override
   Future<List<Category>> getCategory() async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getCategory(
+        return _apis.getCategory(
           PaginationParams(pagination: false),
         );
       });
@@ -37,7 +37,7 @@ class CategoryDataSourceImpl implements CategoryDataSource {
   Future<GenericResponse<Category>> createCategory(Category params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.createCategory(params);
+        return _apis.createCategory(params);
       });
 
       final data = response.data?.copyWith(
@@ -57,7 +57,7 @@ class CategoryDataSourceImpl implements CategoryDataSource {
   Future<GenericResponse<Category>> updateCategory(Category params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateCategory(params.id ?? '', params);
+        return _apis.updateCategory(params.id ?? '', params);
       });
 
       return response.copyWith(data: params);
@@ -72,7 +72,7 @@ class CategoryDataSourceImpl implements CategoryDataSource {
   Future<GenericResponse<Category>> deleteCategory(String param) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.deleteCategory(param);
+        return _apis.deleteCategory(param);
       });
 
       return response;

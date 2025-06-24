@@ -26,16 +26,17 @@ abstract interface class ChecklistDataSource {
 }
 
 class ChecklistDataSourceImpl implements ChecklistDataSource {
-  ChecklistDataSourceImpl(this._networkInfo, this._retrofitService);
+  ChecklistDataSourceImpl(this._networkInfo, this._apis, this._service);
 
   final NetworkInfo _networkInfo;
-  final RetrofitService _retrofitService;
+  final ChecklistService _apis;
+  final MasterService _service;
 
   @override
   Future<List<ChecklistGroup>> getChecklists(PaginationParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getChecklists(params);
+        return _apis.getChecklists(params);
       });
 
       return response.data?.docs ?? [];
@@ -52,7 +53,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   ) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.createChecklist(params);
+        return _apis.createChecklist(params);
       });
 
       final items = response.data?.details ?? [];
@@ -62,7 +63,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
           items.mapIndexed((index, item) {
             return requestUpload(
               _networkInfo,
-              _retrofitService,
+              _service,
               endpoint: item.data.url,
               filePath: params.attachments?[index] ?? '',
               fields: item.data.fields,
@@ -91,7 +92,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   ) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateChecklist(params.id ?? '', params);
+        return _apis.updateChecklist(params.id ?? '', params);
       });
 
       final items = response.data?.details ?? [];
@@ -101,7 +102,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
           items.mapIndexed((index, item) {
             return requestUpload(
               _networkInfo,
-              _retrofitService,
+              _service,
               endpoint: item.data.url,
               filePath: params.attachments?[index] ?? '',
               fields: item.data.fields,
@@ -128,7 +129,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   Future<GenericResponse<Checklist>> getChecklistDetails(String params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getChecklistDetails(params);
+        return _apis.getChecklistDetails(params);
       });
 
       return response;
@@ -143,7 +144,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   Future<BaseResponse> deleteChecklist(String params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.deleteChecklist(params);
+        return _apis.deleteChecklist(params);
       });
 
       return response;
@@ -158,7 +159,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   Future<ChecklistAnalytics> getAnalytics(AnalyticsParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getChecklistAnalytics(params);
+        return _apis.getChecklistAnalytics(params);
       });
 
       if (response.data != null) {
@@ -180,7 +181,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   Future<BaseResponse> moveCheckLists(MoveDeleteParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.moveCheckLists(params);
+        return _apis.moveCheckLists(params);
       });
 
       return response;
@@ -195,7 +196,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   Future<BaseResponse> deleteCheckLists(MoveDeleteParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.deleteCheckLists(params);
+        return _apis.deleteCheckLists(params);
       });
 
       return response;
@@ -212,7 +213,7 @@ class ChecklistDataSourceImpl implements ChecklistDataSource {
   ) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.searchCheckList(
+        return _apis.searchCheckList(
           params.page,
           params.limit,
           params,

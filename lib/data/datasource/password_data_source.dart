@@ -9,16 +9,16 @@ abstract interface class PasswordDataSource {
 }
 
 class PasswordDataSourceImpl implements PasswordDataSource {
-  PasswordDataSourceImpl(this._networkInfo, this._retrofitService);
+  PasswordDataSourceImpl(this._networkInfo, this._apis);
 
   final NetworkInfo _networkInfo;
-  final RetrofitService _retrofitService;
+  final AuthService _apis;
 
   @override
   Future<BaseResponse> forgotPassword(VerificationParams params) async {
     try {
       final response = await request<BaseResponse>(_networkInfo, () {
-        return _retrofitService.forgotPassword(params);
+        return _apis.forgotPassword(params);
       });
 
       return response;
@@ -33,7 +33,7 @@ class PasswordDataSourceImpl implements PasswordDataSource {
   Future<BaseResponse> resetPassword(VerificationParams params) async {
     try {
       final response = await request<BaseResponse>(_networkInfo, () {
-        return _retrofitService.resetPassword(params);
+        return _apis.resetPassword(params);
       });
 
       return response;

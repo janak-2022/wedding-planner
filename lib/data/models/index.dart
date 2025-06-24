@@ -14,6 +14,7 @@ export 'guest/index.dart';
 export 'mobile/index.dart';
 export 'move_delete/index.dart';
 export 'pagination/index.dart';
+export 'supplier/index.dart';
 export 'upload/index.dart';
 export 'user/index.dart';
 export 'wedding/index.dart';

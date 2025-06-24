@@ -28,7 +28,6 @@ void _diCore() {
   _registerSingleton<NetworkInfo>(() => NetworkInfoImpl());
   _registerSingleton(() => AuthInterceptor(sl()));
   _registerSingleton<Dio>(() => DioClient(sl()).getDioClient());
-  _registerSingleton(() => RetrofitService(sl(), baseUrl: baseUrl));
   _registerSingleton(SharedPreferencesAsync.new);
   _registerSingleton<PreferenceManager>(() => PreferenceManager(sl()));
   _registerSingleton<AppLocalization>(() => AppLocalization(sl()));
@@ -39,6 +38,14 @@ void _diCore() {
   _registerSingleton(() => RouterStateNotifier());
   _registerSingleton(() => AppLinkService(sl()));
   _registerSingleton(() => SocialAuthManager());
+  //Services
+  _registerSingleton(() => AuthService(sl(), baseUrl: baseUrl));
+  _registerSingleton(() => BudgetService(sl(), baseUrl: baseUrl));
+  _registerSingleton(() => ChecklistService(sl(), baseUrl: baseUrl));
+  _registerSingleton(() => GuestService(sl(), baseUrl: baseUrl));
+  _registerSingleton(() => SupplierService(sl(), baseUrl: baseUrl));
+  _registerSingleton(() => MasterService(sl(), baseUrl: baseUrl));
+  _registerSingleton(() => WeddingService(sl(), baseUrl: baseUrl));
 }
 
 ThemeCubit registerThemeCubit(BuildContext context) {
@@ -79,16 +86,19 @@ void _diDataSources() {
     return TagDataSourceImpl(sl(), sl());
   });
   _registerSingleton<GuestDataSource>(() {
-    return GuestDataSourceImpl(sl(), sl());
+    return GuestDataSourceImpl(sl(), sl(), sl());
   });
   _registerSingleton<CategoryDataSource>(() {
     return CategoryDataSourceImpl(sl(), sl());
   });
   _registerSingleton<ChecklistDataSource>(() {
-    return ChecklistDataSourceImpl(sl(), sl());
+    return ChecklistDataSourceImpl(sl(), sl(), sl());
   });
   _registerSingleton<BudgetDataSource>(() {
-    return BudgetDataSourceImpl(sl(), sl());
+    return BudgetDataSourceImpl(sl(), sl(), sl());
+  });
+  _registerSingleton<SupplierDataSource>(() {
+    return SupplierDataSourceImpl(sl(), sl(), sl());
   });
   _registerSingleton<AttachmentDataSource>(() {
     return AttachmentDataSourceImpl(sl(), sl());
@@ -140,6 +150,9 @@ void _diRepositories() {
   });
   _registerSingleton<BudgetRepository>(() {
     return BudgetRepositoryImpl(sl());
+  });
+  _registerSingleton<SupplierRepository>(() {
+    return SupplierRepositoryImpl(sl());
   });
   _registerSingleton<AttachmentRepository>(() {
     return AttachmentRepositoryImpl(sl());
@@ -269,7 +282,7 @@ void _diPresentations() {
   _registerFactory(() => BudgetCubit(sl(), sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => CreateExpenseCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => SearchBudgetCubit(sl(), sl()));
-  _registerFactory(() => SupplierCubit());
+  _registerFactory(() => SupplierCubit(sl()));
   _registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()));
   _registerSingleton(() => CategoriesCubit(sl()));
   _registerSingleton(() => TableCubit(sl(), sl(), sl()));

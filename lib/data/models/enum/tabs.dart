@@ -102,3 +102,32 @@ enum BudgetTabs {
     }
   }
 }
+
+@JsonEnum(alwaysCreate: true)
+enum SupplierTabs {
+  @JsonValue('status')
+  status,
+  @JsonValue('category')
+  category,
+  @JsonValue('favorites')
+  favorites;
+
+  static SupplierTabs? fromString(String value) {
+    return SupplierTabs.values.firstWhere((e) {
+      return _$SupplierTabsEnumMap[e] == value;
+    });
+  }
+
+  String toJson() => _$SupplierTabsEnumMap[this]!;
+
+  String localizedValue(BuildContext context) {
+    switch (this) {
+      case SupplierTabs.status:
+        return context.strings.status;
+      case SupplierTabs.category:
+        return context.strings.category;
+      case SupplierTabs.favorites:
+        return context.strings.favourite;
+    }
+  }
+}

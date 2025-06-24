@@ -11,16 +11,16 @@ abstract interface class EventDataSource {
 }
 
 class EventDataSourceImpl implements EventDataSource {
-  EventDataSourceImpl(this._networkInfo, this._retrofitService);
+  EventDataSourceImpl(this._networkInfo, this._apis);
 
   final NetworkInfo _networkInfo;
-  final RetrofitService _retrofitService;
+  final MasterService _apis;
 
   @override
   Future<List<DropDown>> getEvents() async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getEvent(PaginationParams(pagination: false));
+        return _apis.getEvent(PaginationParams(pagination: false));
       });
 
       return response.data?.docs ?? [];
@@ -35,7 +35,7 @@ class EventDataSourceImpl implements EventDataSource {
   Future<GenericResponse<DropDown>> createEvent(DropDownParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.createEvent(params);
+        return _apis.createEvent(params);
       });
 
       final data = DropDown(id: response.data?.id ?? '', name: params.name);
@@ -52,7 +52,7 @@ class EventDataSourceImpl implements EventDataSource {
   Future<GenericResponse<DropDown>> updateEvent(DropDownParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateEvent(params.id ?? '', params);
+        return _apis.updateEvent(params.id ?? '', params);
       });
 
       final data = DropDown(id: params.id ?? '', name: params.name);

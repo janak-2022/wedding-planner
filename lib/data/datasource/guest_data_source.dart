@@ -26,16 +26,17 @@ abstract interface class GuestDataSource {
 }
 
 class GuestDataSourceImpl implements GuestDataSource {
-  GuestDataSourceImpl(this._networkInfo, this._retrofitService);
+  GuestDataSourceImpl(this._networkInfo, this._apis, this._service);
 
   final NetworkInfo _networkInfo;
-  final RetrofitService _retrofitService;
+  final GuestService _apis;
+  final MasterService _service;
 
   @override
   Future<GenericResponse<Guest>> createGuest(GuestParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.createGuest(params);
+        return _apis.createGuest(params);
       });
 
       final items = response.data?.details ?? [];
@@ -45,7 +46,7 @@ class GuestDataSourceImpl implements GuestDataSource {
           items.mapIndexed((index, item) {
             return requestUpload(
               _networkInfo,
-              _retrofitService,
+              _service,
               endpoint: item.data.url,
               filePath: params.attachments?[index] ?? '',
               fields: item.data.fields,
@@ -74,7 +75,7 @@ class GuestDataSourceImpl implements GuestDataSource {
   ) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getGuests(params);
+        return _apis.getGuests(params);
       });
 
       return GenericResponse.success(
@@ -92,7 +93,7 @@ class GuestDataSourceImpl implements GuestDataSource {
   Future<GenericResponse<Guest>> updateGuest(GuestParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateGuest(params.id ?? '', params);
+        return _apis.updateGuest(params.id ?? '', params);
       });
 
       final items = response.data?.details ?? [];
@@ -102,7 +103,7 @@ class GuestDataSourceImpl implements GuestDataSource {
           items.mapIndexed((index, item) {
             return requestUpload(
               _networkInfo,
-              _retrofitService,
+              _service,
               endpoint: item.data.url,
               filePath: params.attachments?[index] ?? '',
               fields: item.data.fields,
@@ -129,7 +130,7 @@ class GuestDataSourceImpl implements GuestDataSource {
   Future<BaseResponse> deleteGuest(String params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.deleteGuest(params);
+        return _apis.deleteGuest(params);
       });
 
       return response;
@@ -144,7 +145,7 @@ class GuestDataSourceImpl implements GuestDataSource {
   Future<GenericResponse<Guest>> getGuestDetails(String params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getGuestDetails(params);
+        return _apis.getGuestDetails(params);
       });
 
       return response;
@@ -159,7 +160,7 @@ class GuestDataSourceImpl implements GuestDataSource {
   Future<GuestAnalytics> getAnalytics() async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getGuestAnalytics();
+        return _apis.getGuestAnalytics();
       });
 
       if (response.data != null) {
@@ -181,7 +182,7 @@ class GuestDataSourceImpl implements GuestDataSource {
   Future<BaseResponse> moveGuests(MoveDeleteParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.moveGuests(params);
+        return _apis.moveGuests(params);
       });
 
       return response;
@@ -196,7 +197,7 @@ class GuestDataSourceImpl implements GuestDataSource {
   Future<BaseResponse> deleteGuests(MoveDeleteParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.deleteGuests(params);
+        return _apis.deleteGuests(params);
       });
 
       return response;
@@ -211,7 +212,7 @@ class GuestDataSourceImpl implements GuestDataSource {
   Future<PaginationData<Guest>> searchGuest(PaginationParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.searchGuest(params.page, params.limit, params);
+        return _apis.searchGuest(params.page, params.limit, params);
       });
 
       if (response.data != null) {

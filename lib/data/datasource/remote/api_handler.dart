@@ -41,7 +41,7 @@ Future<T> request<T>(
 
 Future<void> requestUpload(
   NetworkInfo networkInfo,
-  RetrofitService retrofit, {
+  MasterService retrofit, {
   required String endpoint,
   required String filePath,
   required Map<String, dynamic> fields,

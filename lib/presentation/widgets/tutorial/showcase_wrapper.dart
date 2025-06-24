@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:showcaseview/showcaseview.dart';
 
-enum TutorialTag { guests, checklist, budget }
+enum TutorialTag { guests, checklist, budget, supplier }
 
 typedef ShowCaseBuilder = Widget Function(BuildContext context, ShowCaseController controller);
 

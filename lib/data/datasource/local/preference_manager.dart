@@ -27,6 +27,7 @@ class PreferenceManager {
   static const String _prefGuestTutorial = 'guest-tutorial';
   static const String _prefCheckListTutorial = 'checklist-tutorial';
   static const String _prefBudgetTutorial = 'budget-tutorial';
+  static const String _prefSupplierTutorial = 'supplier-tutorial';
   static const String _prefLoginParams = 'login-params';
 
   final SharedPreferencesAsync _preferences;
@@ -243,6 +244,8 @@ class PreferenceManager {
         return _prefCheckListTutorial;
       case TutorialTag.budget:
         return _prefBudgetTutorial;
+      case TutorialTag.supplier:
+        return _prefSupplierTutorial;
     }
   }
 

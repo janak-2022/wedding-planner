@@ -11,16 +11,16 @@ abstract interface class RelationshipDataSource {
 }
 
 class RelationshipDataSourceImpl implements RelationshipDataSource {
-  RelationshipDataSourceImpl(this._networkInfo, this._retrofitService);
+  RelationshipDataSourceImpl(this._networkInfo, this._apis);
 
   final NetworkInfo _networkInfo;
-  final RetrofitService _retrofitService;
+  final MasterService _apis;
 
   @override
   Future<List<DropDown>> getRelationships() async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getRelationship(
+        return _apis.getRelationship(
           PaginationParams(pagination: false),
         );
       });
@@ -39,7 +39,7 @@ class RelationshipDataSourceImpl implements RelationshipDataSource {
   ) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.createRelationship(params);
+        return _apis.createRelationship(params);
       });
 
       final data = DropDown(id: response.data?.id ?? '', name: params.name);
@@ -58,7 +58,7 @@ class RelationshipDataSourceImpl implements RelationshipDataSource {
   ) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateRelationship(params.id ?? '', params);
+        return _apis.updateRelationship(params.id ?? '', params);
       });
 
       final data = DropDown(id: params.id ?? '', name: params.name);

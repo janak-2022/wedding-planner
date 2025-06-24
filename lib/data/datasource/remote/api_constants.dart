@@ -24,6 +24,7 @@ const _prefixUserProfile = '$_prefixUser/profile';
 const _prefixWeddingGuest = '$_prefixWedding/${pkWId}/guest';
 const _prefixWeddingChecklist = '$_prefixWedding/${pkWId}/checklist';
 const _prefixWeddingBudget = '$_prefixWedding/${pkWId}/budget';
+const _prefixWeddingSupplier = '$_prefixWedding/${pkWId}/supplier';
 
 // Auth EndPoints
 const epLogin = '$_prefixAppAuth/login';
@@ -74,7 +75,7 @@ const epGuestMove = '$_prefixWeddingGuest/move';
 const epGuestDelete = '$_prefixWeddingGuest/delete';
 const epGuestSearch = '$_prefixWeddingGuest/search';
 
-//Checklist API
+// Checklist API
 const epChecklists = '$_prefixWeddingChecklist';
 const epCreateChecklist = '$_prefixWeddingChecklist/create';
 const epChecklistDetails = '$_prefixWeddingChecklist/{${pkId}}';
@@ -83,7 +84,7 @@ const epChecklistMove = '$_prefixWeddingChecklist/move';
 const epChecklistDelete = '$_prefixWeddingChecklist/delete';
 const epChecklistSearch = '$_prefixWeddingChecklist/search';
 
-// budget api
+// Budget api
 const epBudgets = '$_prefixWeddingBudget';
 const epCreateExpense = '$_prefixWeddingBudget/create';
 const epBudgetDetails = '$_prefixWeddingBudget/{${pkId}}';
@@ -91,6 +92,15 @@ const epBudgetAnalytics = '$_prefixWeddingBudget/analytics';
 const epBudgetMove = '$_prefixWeddingBudget/move';
 const epBudgetDelete = '$_prefixWeddingBudget/delete';
 const epBudgetSearch = '$_prefixWeddingBudget/search';
+
+// Supplier api
+const epSuppliers = '$_prefixWeddingSupplier';
+const epCreateSupplier = '$_prefixWeddingSupplier/create';
+const epSupplierDetails = '$_prefixWeddingSupplier/{${pkId}}';
+const epSupplierAnalytics = '$_prefixWeddingSupplier/analytics';
+const epSupplierMove = '$_prefixWeddingSupplier/move';
+const epSupplierDelete = '$_prefixWeddingSupplier/delete';
+const epSupplierSearch = '$_prefixWeddingSupplier/search';
 
 // Category API
 const epCategories = '$_prefixWedding/${pkWId}/category';

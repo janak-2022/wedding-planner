@@ -673,7 +673,9 @@ abstract interface class Translation {
 
   String get tutorialSupplierCategory;
 
-  String get tutorialSupplierAdd;
+  String get tutorialSupplierAddTitle;
+
+  String get tutorialSupplierAddMessage;
 
   String get previous;
 
@@ -794,4 +796,12 @@ abstract interface class Translation {
   String get erPlanningPaymentStatus;
 
   String get outOf;
+
+  String get favourite;
+
+  String get identified;
+
+  String get requested;
+
+  String get rejected;
 }
