@@ -12,7 +12,7 @@ class TabChecklistPriorityWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.priorityRefreshKey,
-      onRefresh: () => cubit.getChecklists(refresh: true),
+      onRefresh: () => cubit.getChecklists(index: 3, refresh: true),
       child: BlocBuilder<ChecklistCubit, ChecklistState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.priorities.value.isEmpty,

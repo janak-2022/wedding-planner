@@ -15,7 +15,7 @@ class TabChecklistCategoryWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.categoryRefreshKey,
-      onRefresh: () => cubit.getChecklists(refresh: true),
+      onRefresh: () => cubit.getChecklists(index: 2, refresh: true),
       child: BlocBuilder<ChecklistCubit, ChecklistState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.categories.value.isEmpty,
@@ -163,8 +163,7 @@ class _CollapsibleSectionWidget extends StatefulWidget {
   final Widget selectionWidget;
 
   @override
-  State<_CollapsibleSectionWidget> createState() =>
-      _CollapsibleSectionWidgetState();
+  State<_CollapsibleSectionWidget> createState() => _CollapsibleSectionWidgetState();
 }
 
 class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
@@ -178,9 +177,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final completed = widget.item.checklists
-        .where((e) => e.status == TaskStatus.done)
-        .length;
+    final completed = widget.item.checklists.where((e) => e.status == TaskStatus.done).length;
 
     final total = widget.item.checklists.length;
 
@@ -364,8 +361,7 @@ class _ChecklistTaskWidget extends StatelessWidget {
                           ? ShortNameWidget(name: item.assign?.name ?? '')
                           : SizedBox.shrink(),
                       Spacer(),
-                      (item.dueDate?.isBeforeToday ?? false) &&
-                              item.status != TaskStatus.done
+                      (item.dueDate?.isBeforeToday ?? false) && item.status != TaskStatus.done
                           ? ColoredLabelWidget(text: context.strings.overdue)
                           : SizedBox.shrink(),
                       SizedBox(width: 5),

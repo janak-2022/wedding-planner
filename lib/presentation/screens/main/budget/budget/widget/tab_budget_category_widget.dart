@@ -15,7 +15,7 @@ class TabBudgetCategoryWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.categoryRefreshKey,
-      onRefresh: () => cubit.getBudgets(refresh: true),
+      onRefresh: () => cubit.getBudgets(index: 2, refresh: true),
       child: BlocBuilder<BudgetCubit, BudgetState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.categories.value.isEmpty,

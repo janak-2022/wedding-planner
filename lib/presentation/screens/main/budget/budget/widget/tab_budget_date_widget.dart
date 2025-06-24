@@ -13,7 +13,7 @@ class TabBudgetDateWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.dateRefreshKey,
-      onRefresh: () => cubit.getBudgets(refresh: true),
+      onRefresh: () => cubit.getBudgets(index: 1, refresh: true),
       child: BlocBuilder<BudgetCubit, BudgetState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.dates.value.isEmpty,

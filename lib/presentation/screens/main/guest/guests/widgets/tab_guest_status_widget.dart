@@ -13,7 +13,7 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.statusRefreshKey,
-      onRefresh: () => cubit.getGuests(refresh: true),
+      onRefresh: () => cubit.getGuests(index: 0,refresh: true),
       child: BlocBuilder<GuestsCubit, GuestsState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.status.value.isEmpty,

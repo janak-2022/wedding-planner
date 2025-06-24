@@ -87,7 +87,7 @@ class BudgetCubit extends Cubit<BudgetState> {
     return (index >= 0 && index < items.length) ? items[index] : '';
   }
 
-  Future<void> getBudgets({bool refresh = false}) async {
+  Future<void> getBudgets({int index = 0, bool refresh = false}) async {
     final filters = [status.value, dates.value, categories.value];
 
     if (filters[currentPage.value].isNotEmpty && !refresh) return;
@@ -112,9 +112,7 @@ class BudgetCubit extends Cubit<BudgetState> {
     counts.value = await _getCountsUC.getBudgetCounts();
 
     (await _getBudgetsUC(params)).fold(
-      (error) {
-        emit(BudgetState.failed(error.message));
-      },
+      (error) => emit(BudgetState.failed(error.message)),
       (response) {
         if (currentPage.value == 0) {
           _onUpdateStatus(response);
@@ -146,10 +144,7 @@ class BudgetCubit extends Cubit<BudgetState> {
 
   void onClearSelection() {
     selection.value = false;
-    onResetSelection();
-  }
 
-  void onResetSelection(){
     status.value = status.value.map((e) {
       return e.toggleSelection(false);
     }).toList();
@@ -161,6 +156,8 @@ class BudgetCubit extends Cubit<BudgetState> {
     categories.value = categories.value.map((e) {
       return e.toggleSelection(false);
     }).toList();
+
+    onUpdateCounter();
   }
 
   List<String> getBudgetIds() {

@@ -11,7 +11,7 @@ class TabGuestMenuWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.menuRefreshKey,
-      onRefresh: () => cubit.getGuests(refresh: true),
+      onRefresh: () => cubit.getGuests(index: 2, refresh: true),
       child: BlocBuilder<GuestsCubit, GuestsState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.menu.value.isEmpty,
@@ -98,9 +98,7 @@ class _GuestMenuContentWidget extends StatelessWidget {
         final item = items[index];
 
         return CollapsibleSectionWidget(
-          title: item.groupName.isNotEmpty
-              ? item.groupName
-              : context.strings.others,
+          title: item.groupName.isNotEmpty ? item.groupName : context.strings.others,
           count: item.count.toString(),
           selectionWidget: cubit.selection.value
               ? Padding(

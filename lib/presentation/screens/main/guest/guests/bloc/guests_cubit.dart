@@ -89,7 +89,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     return (index >= 0 && index < items.length) ? items[index] : '';
   }
 
-  Future<void> getGuests({bool refresh = false}) async {
+  Future<void> getGuests({int index = 0, bool refresh = false}) async {
     if (refresh) {
       emit(const GuestsState.refresh());
     } else {
@@ -97,9 +97,10 @@ class GuestsCubit extends Cubit<GuestsState> {
     }
 
     final params = PaginationParams(
-      groupBy: getGroupName(currentPage.value),
+      groupBy: getGroupName(index),
       sortBy: filter.value.getSortBy(),
       sort: filter.value.getSort(),
+      status: filter.value.status?.toJson(),
       age: Range(min: filter.value.minAge, max: filter.value.maxAge),
       ageGroup: filter.value.ageGroup?.toJson(),
       gender: filter.value.gender?.toJson(),
@@ -113,19 +114,17 @@ class GuestsCubit extends Cubit<GuestsState> {
     counts.value = await _getCountsUC.getGuestCounts();
 
     (await _getGuestsUC(params)).fold(
-      (error) {
-        emit(GuestsState.failed(error.message));
-      },
+      (error) => emit(GuestsState.failed(error.message)),
       (response) {
-        if (currentPage.value == 0) {
+        if (index == 0) {
           _onUpdateStatus(response.data ?? []);
-        } else if (currentPage.value == 1) {
+        } else if (index == 1) {
           _onUpdateTable(response.data ?? []);
-        } else if (currentPage.value == 2) {
+        } else if (index == 2) {
           _onUpdateMenu(response.data ?? []);
-        } else if (currentPage.value == 3) {
+        } else if (index == 3) {
           _onUpdateRelationship(response.data ?? []);
-        } else if (currentPage.value == 4) {
+        } else if (index == 4) {
           _onUpdateAccommodation(response.data ?? []);
         }
 
@@ -231,10 +230,7 @@ class GuestsCubit extends Cubit<GuestsState> {
 
   void onClearSelection() {
     selection.value = false;
-    onResetSelection();
-  }
 
-  void onResetSelection(){
     this.status.value = this.status.value.map((e) {
       return e.toggleGuestSelection(false);
     }).toList();
@@ -254,6 +250,8 @@ class GuestsCubit extends Cubit<GuestsState> {
     this.accommodation.value = this.accommodation.value.map((e) {
       return e.toggleAccommodationSelection(false);
     }).toList();
+
+    onUpdateCounter();
   }
 
   List<String> getGuestIds() {
