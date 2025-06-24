@@ -134,7 +134,7 @@ class _AnalyticsOverviewWidget extends StatelessWidget {
           child: _buildDataWidget(
             context,
             icon: AppIcons.icTotalAttending,
-            title: context.strings.done,
+            title: context.strings.totalAttending,
             count: totalAttending.toString(),
           ),
         ),
