@@ -32,7 +32,49 @@ class _SupplierScreenState extends State<SupplierScreen>
     });
   }
 
-  Future<void> _onMenuChanged(BuildContext context, MenuType type) async {}
+  Future<void> _onMenuChanged(BuildContext context, MenuType type) async {
+    final cubit = context.read<SupplierCubit>();
+    switch (type) {
+      case MenuType.sortFilter:
+        cubit.openSortFilterDialog(context);
+        break;
+      case MenuType.analytics:
+        //BudgetAnalyticsRoutes().push<void>(context);
+        break;
+      case MenuType.select:
+        cubit.selection.value = true;
+        MoveDeleteAlertManager.instance.showMoveDeleteDialog(
+          context,
+          onActionSelected: (action) {
+            if (action == context.strings.moveToButton) {
+              if (cubit.getSupplierIds().isNotEmpty) {
+                cubit.onMoveSuppliers(context);
+              } else {
+                context.strings.erMoveBudgetSelect.showToast();
+              }
+            } else if (action == context.strings.delete) {
+              if (cubit.getSupplierIds().isNotEmpty) {
+                cubit.onDeleteSuppliers(context);
+              } else {
+                context.strings.erDeleteBudgetSelect.showToast();
+              }
+            }
+          },
+        );
+        break;
+      case MenuType.search:
+        SearchBudgetRoute().push<bool>(context);
+        break;
+      case MenuType.export:
+        final result = await showExportFileAlert(context);
+        if (result != null) {
+          cubit.onExportSuppliers(context, result);
+        }
+        break;
+      default:
+        break;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

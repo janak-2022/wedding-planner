@@ -36,7 +36,19 @@ class SupplierCubit extends Cubit<SupplierState> {
 
   void onCreateSupplierTap(BuildContext context) {}
 
-  Future<void> openSortFilterDialog(BuildContext context) async {}
+  Future<void> openSortFilterDialog(BuildContext context) async {
+    final result = await showFixedHeightBottomSheetDialog<SupplierFilterData>(
+      context,
+      child: SupplierSortFilterWidget(data: filter.value),
+      isDraggable: true,
+      fixedHeight: MediaQuery.of(context).size.height * 0.9,
+    );
+
+    if (result != null) {
+      filter.value = result;
+      onRefresh();
+    }
+  }
 
   void getSuppliers({required SupplierTabs tab}) {}
 
