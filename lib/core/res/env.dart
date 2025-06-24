@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:package_info_plus/package_info_plus.dart';
 
 enum Flavour {
@@ -14,10 +16,16 @@ enum Flavour {
 const ekEnv = 'env';
 const ekBaseUrl = 'base_url';
 const ekAppLink = 'app_link';
+const ekIOSClientId = 'ios_client_id';
+const ekAndroidClientId = 'android_client_id';
 
 // env variables
 const String env = String.fromEnvironment(ekEnv);
 const String appLink = String.fromEnvironment(ekAppLink);
+
+String get clientId => Platform.isAndroid
+    ? const String.fromEnvironment(ekAndroidClientId)
+    : const String.fromEnvironment(ekIOSClientId);
 
 bool get dev => env == Flavour.dev.value;
 

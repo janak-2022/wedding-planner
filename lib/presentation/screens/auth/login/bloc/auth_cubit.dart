@@ -107,20 +107,20 @@ class AuthCubit extends Cubit<AuthState> {
   }
 
   Future<void> onSocialAuth(BuildContext context, {required AuthType type}) async {
-    /*try {
-      if (type == AuthType.facebook) {
-        final data = await _authManager.signInWithFacebook();
-        socialLogin(context, type: type, data: data);
-      } else if (type == AuthType.google) {
-        final data = await _authManager.signInWithGoogle();
-        socialLogin(context, type: type, data: data);
-      } else if (type == AuthType.apple) {
-        final data = await _authManager.signInWithApple();
-        socialLogin(context, type: type, data: data);
-      }
-    } catch (e, st) {
-      logger.fine(e, st);
-    }*/
+    // try {
+    //   if (type == AuthType.facebook) {
+    //     final data = await _authManager.signInWithFacebook();
+    //     socialLogin(context, type: type, data: data);
+    //   } else if (type == AuthType.google) {
+    //     final data = await _authManager.signInWithGoogle();
+    //     socialLogin(context, type: type, data: data);
+    //   } else if (type == AuthType.apple) {
+    //     final data = await _authManager.signInWithApple();
+    //     socialLogin(context, type: type, data: data);
+    //   }
+    // } catch (e, st) {
+    //   logger.severe(e, st);
+    // }
   }
 
   Future<void> socialLogin(

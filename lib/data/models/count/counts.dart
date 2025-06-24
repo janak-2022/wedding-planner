@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-part 'counts.freezed.dart';part 'counts.g.dart';
+part 'counts.freezed.dart';
+part 'counts.g.dart';
 
 @freezed
 abstract class CountsData with _$CountsData {
@@ -43,29 +44,25 @@ abstract class CountsData with _$CountsData {
   }
 
   List<Counts> getMenus(BuildContext context) {
-    if (menu.length <= 3) return menu;
+    if (menu.length <= 3) return List.of(menu);
 
-    final sorted = [...menu]..sort((a, b) => b.count.compareTo(a.count));
+    final sorted = List<Counts>.from(menu)..sort((a, b) => b.count.compareTo(a.count));
+
     final items = sorted.take(2).toList();
-    final count = sorted.skip(2).fold<int>(0, (sum, item) => sum + item.count);
-
-    if (count > 0) {
-      items.add(Counts(groupName: context.strings.others, count: count));
-    }
+    final otherCount = sorted.skip(2).fold(0, (sum, item) => sum + item.count);
+    items.add(Counts(groupName: context.strings.others, count: otherCount));
 
     return items;
   }
 
   List<Counts> getRelationship(BuildContext context) {
-    if (relationship.length <= 3) return relationship;
+    if (relationship.length <= 3) return List.of(relationship);
 
-    final sorted = [...relationship]..sort((a, b) => b.count.compareTo(a.count));
+    final sorted = List<Counts>.from(relationship)..sort((a, b) => b.count.compareTo(a.count));
+
     final items = sorted.take(2).toList();
-    final count = sorted.skip(2).fold<int>(0, (sum, item) => sum + item.count);
-
-    if (count > 0) {
-      items.add(Counts(groupName: context.strings.others, count: count));
-    }
+    final otherCount = sorted.skip(2).fold(0, (sum, item) => sum + item.count);
+    items.add(Counts(groupName: context.strings.others, count: otherCount));
 
     return items;
   }
@@ -93,7 +90,9 @@ abstract class CountsData with _$CountsData {
 
   List<Counts> getPriority(BuildContext context) {
     return TaskPriority.values.reversed.map((element) {
-      final item = priority.firstWhereOrNull((e) => element == TaskPriority.fromString(e.groupName));
+      final item = priority.firstWhereOrNull(
+        (e) => element == TaskPriority.fromString(e.groupName),
+      );
       return item?.copyWith(groupName: element.localizedValue(context)) ??
           Counts(groupName: element.localizedValue(context));
     }).toList();
@@ -106,7 +105,6 @@ abstract class CountsData with _$CountsData {
           Counts(groupName: element.localizedValue(context));
     }).toList();
   }
-
 }
 
 @freezed
