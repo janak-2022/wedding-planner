@@ -62,11 +62,15 @@ class GuestRelationshipsWidget extends StatelessWidget {
   }
 
   Future<void> _showRelationshipBottomSheetDialog(BuildContext context, {DropDown? item}) async {
-    await showFixedHeightBottomSheetDialog<DropDown>(
+    final result = await showFixedHeightBottomSheetDialog<DropDown>(
       context,
       fixedHeight: 250,
       child: _RelationshipCreateWidget(item: item),
     );
+
+    if (result != null) {
+      notifier.value = result;
+    }
   }
 }
 

@@ -79,11 +79,15 @@ class GuestAccommodationsWidget extends StatelessWidget {
     BuildContext context, {
     DropDown? item,
   }) async {
-    await showFixedHeightBottomSheetDialog<DropDown>(
+    final result = await showFixedHeightBottomSheetDialog<DropDown>(
       context,
       fixedHeight: 320,
       child: _AccommodationCreateWidget(item: item),
     );
+
+    if (result != null) {
+      notifier.value = result;
+    }
   }
 }
 
@@ -93,12 +97,10 @@ class _AccommodationCreateWidget extends StatefulWidget {
   final DropDown? item;
 
   @override
-  State<_AccommodationCreateWidget> createState() =>
-      _AccommodationCreateWidgetState();
+  State<_AccommodationCreateWidget> createState() => _AccommodationCreateWidgetState();
 }
 
-class _AccommodationCreateWidgetState
-    extends State<_AccommodationCreateWidget> {
+class _AccommodationCreateWidgetState extends State<_AccommodationCreateWidget> {
   final formKey = GlobalKey<FormState>();
 
   final name = TextEditingController();
