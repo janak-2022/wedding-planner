@@ -50,8 +50,13 @@ class TagsWidget extends StatelessWidget {
                       borderColor: Theme.of(context).primaryColor,
                       foregroundColor: Theme.of(context).primaryColorDark,
                       onSelect: (value) {
-                        if (value != null && !tags.value.contains(value)) {
-                          tags.value = [...snapshot, value];
+                        if (value != null) {
+                          final index = tags.value.indexWhere((e) => e.id == value.id);
+                          if (index == -1) {
+                            tags.value = [...snapshot, value];
+                          } else {
+                            tags.value = [...snapshot]..[index] = value;
+                          }
                         }
                       },
                     ),
