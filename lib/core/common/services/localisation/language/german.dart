@@ -1245,4 +1245,7 @@ class German implements Translation {
   @override
   String get erPlanningPaymentStatus =>
       'Bitte ändern Sie den Budgetstatus auf „Gebucht“ oder „Bezahlt“, um die Zahlung hinzuzufügen.';
+
+  @override
+  String get outOf => '%s von %s';
 }

@@ -1234,4 +1234,7 @@ class English implements Translation {
   @override
   String get erPlanningPaymentStatus =>
       'Please change the budget status to Booked or Paid to add the payment.';
+
+  @override
+  String get outOf => '%s out of %s';
 }
