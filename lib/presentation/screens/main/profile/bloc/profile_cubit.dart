@@ -62,11 +62,13 @@ class ProfileCubit extends Cubit<ProfileState> {
         (error) {
           LoadingDialog(context).hide();
           emit(ProfileState.initial());
+          context.read<ThemeCubit>().changeTheme(ThemeType.green);
           context.read<AuthCubit>().logout();
         },
         (response) {
           LoadingDialog(context).hide();
           emit(ProfileState.initial());
+          context.read<ThemeCubit>().changeTheme(ThemeType.green);
           context.read<AuthCubit>().logout();
         },
       );
@@ -74,6 +76,8 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   void emitInitial() {
-    emit(const ProfileState.initial());
+    if(!(state is _Initial)){
+      emit(const ProfileState.initial());
+    }
   }
 }
