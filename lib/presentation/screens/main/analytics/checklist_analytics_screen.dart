@@ -83,7 +83,6 @@ class _AnalyticsContentWidget extends StatelessWidget {
           SizedBox(height: 10),
           TitleContainerWidget(
             title: context.strings.priority,
-            subTitle: '${context.strings.totalTask}: ${data.totalChecklist}',
             onInfoTap: () {},
             content: _AnalyticsPriorityWidget(data: data.distinctPriority),
           ),
