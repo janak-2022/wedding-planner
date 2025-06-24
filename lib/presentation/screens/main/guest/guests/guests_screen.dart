@@ -155,7 +155,7 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
                                 : Tab(text: tabs[index].localizedValue(context));
                           }),
                           onTap: (index) {
-                            if (state.isLoading || state.isRefreshing) {
+                            if (state.isLoading) {
                               _tabController?.index = _tabController?.previousIndex ?? 0;
                             } else {
                               if (cubit.tab.value != tabs[index]) {

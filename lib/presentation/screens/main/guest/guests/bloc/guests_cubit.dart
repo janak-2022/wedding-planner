@@ -44,39 +44,12 @@ class GuestsCubit extends Cubit<GuestsState> {
     count.value = getGuestIds().length;
   }
 
-  Future<void> onRefresh() async {
-    switch (tab.value) {
-      case GuestTabs.status:
-        await statusRefreshKey.currentState?.show();
-        break;
-      case GuestTabs.table:
-        await tableRefreshKey.currentState?.show();
-        break;
-      case GuestTabs.menu:
-        await menuRefreshKey.currentState?.show();
-        break;
-      case GuestTabs.relationship:
-        await relationRefreshKey.currentState?.show();
-        break;
-      case GuestTabs.accommodation:
-        await accommodationRefreshKey.currentState?.show();
-        break;
-    }
-    if (tab.value != GuestTabs.status) {
-      await statusRefreshKey.currentState?.show();
-    }
-    if (tab.value != GuestTabs.table) {
-      await tableRefreshKey.currentState?.show();
-    }
-    if (tab.value != GuestTabs.menu) {
-      await menuRefreshKey.currentState?.show();
-    }
-    if (tab.value != GuestTabs.relationship) {
-      await relationRefreshKey.currentState?.show();
-    }
-    if (tab.value != GuestTabs.accommodation) {
-      await accommodationRefreshKey.currentState?.show();
-    }
+  void onRefresh() {
+    statusRefreshKey.currentState?.show();
+    tableRefreshKey.currentState?.show();
+    menuRefreshKey.currentState?.show();
+    relationRefreshKey.currentState?.show();
+    accommodationRefreshKey.currentState?.show();
   }
 
   Future<void> onCreateGuestTap(BuildContext context) async {
