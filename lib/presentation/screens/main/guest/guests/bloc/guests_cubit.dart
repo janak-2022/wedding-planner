@@ -22,9 +22,9 @@ class GuestsCubit extends Cubit<GuestsState> {
   final GetCountsUC _getCountsUC;
   final ExportUC _exportUC;
 
+  final tab = ValueNotifier(GuestTabs.status);
   final filter = ValueNotifier(GuestFilterData());
   final selection = ValueNotifier(false);
-  final currentPage = ValueNotifier(0);
   final count = ValueNotifier(0);
 
   final statusRefreshKey = GlobalKey<RefreshIndicatorState>();
@@ -44,12 +44,12 @@ class GuestsCubit extends Cubit<GuestsState> {
     count.value = getGuestIds().length;
   }
 
-  void onRefresh() {
-    statusRefreshKey.currentState?.show();
-    tableRefreshKey.currentState?.show();
-    menuRefreshKey.currentState?.show();
-    relationRefreshKey.currentState?.show();
-    accommodationRefreshKey.currentState?.show();
+  Future<void> onRefresh() async {
+    await statusRefreshKey.currentState?.show();
+    await tableRefreshKey.currentState?.show();
+    await menuRefreshKey.currentState?.show();
+    await relationRefreshKey.currentState?.show();
+    await accommodationRefreshKey.currentState?.show();
   }
 
   Future<void> onCreateGuestTap(BuildContext context) async {
@@ -84,12 +84,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     }
   }
 
-  String getGroupName(int index) {
-    const items = ['status', 'table', 'menu', 'relationship', 'accommodation'];
-    return (index >= 0 && index < items.length) ? items[index] : '';
-  }
-
-  Future<void> getGuests({int index = 0, bool refresh = false}) async {
+  Future<void> getGuests({GuestTabs? tab, bool refresh = false}) async {
     if (refresh) {
       emit(const GuestsState.refresh());
     } else {
@@ -97,7 +92,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     }
 
     final params = PaginationParams(
-      groupBy: getGroupName(index),
+      groupBy: (tab ?? this.tab.value).toJson(),
       sortBy: filter.value.getSortBy(),
       sort: filter.value.getSort(),
       status: filter.value.status?.toJson(),
@@ -116,15 +111,15 @@ class GuestsCubit extends Cubit<GuestsState> {
     (await _getGuestsUC(params)).fold(
       (error) => emit(GuestsState.failed(error.message)),
       (response) {
-        if (index == 0) {
+        if (tab == GuestTabs.status) {
           _onUpdateStatus(response.data ?? []);
-        } else if (index == 1) {
+        } else if (tab == GuestTabs.table) {
           _onUpdateTable(response.data ?? []);
-        } else if (index == 2) {
+        } else if (tab == GuestTabs.menu) {
           _onUpdateMenu(response.data ?? []);
-        } else if (index == 3) {
+        } else if (tab == GuestTabs.relationship) {
           _onUpdateRelationship(response.data ?? []);
-        } else if (index == 4) {
+        } else if (tab == GuestTabs.accommodation) {
           _onUpdateAccommodation(response.data ?? []);
         }
 
@@ -141,7 +136,7 @@ class GuestsCubit extends Cubit<GuestsState> {
 
       status.value = guestGroups.map((defaultItem) {
         final item = items.firstWhere(
-              (e) => e.groupName == defaultItem.groupName,
+          (e) => e.groupName == defaultItem.groupName,
           orElse: () => defaultItem,
         );
 
@@ -259,28 +254,28 @@ class GuestsCubit extends Cubit<GuestsState> {
   }
 
   List<String> getGuestIds() {
-    if (currentPage.value == 0) {
+    if (tab.value == GuestTabs.status) {
       return status.value.expand((e) => e.getGuestSelectedIds()).toList();
-    } else if (currentPage.value == 1) {
+    } else if (tab.value == GuestTabs.table) {
       return table.value.expand((e) => e.getTableGuestIds()).toList();
-    } else if (currentPage.value == 2) {
+    } else if (tab.value == GuestTabs.menu) {
       return menu.value.expand((e) => e.getGuestSelectedIds()).toList();
-    } else if (currentPage.value == 3) {
+    } else if (tab.value == GuestTabs.relationship) {
       return relationship.value.expand((e) => e.getGuestSelectedIds()).toList();
-    } else if (currentPage.value == 4) {
+    } else if (tab.value == GuestTabs.accommodation) {
       return accommodation.value.expand((e) => e.getAccommodationGuestIds()).toList();
     }
     return [];
   }
 
   Future<void> onMoveGuests(BuildContext context) async {
-    final result = await showMoveGuestDialog(context, currentPage.value, getGuestIds().length);
+    final result = await showMoveGuestDialog(context, tab.value, getGuestIds().length);
     if (result != null) {
       LoadingDialog(context).show();
 
       final params = MoveDeleteParams(
         guests: getGuestIds(),
-        field: getGroupName(currentPage.value),
+        field: tab.value.toJson(),
         value: result,
       );
 

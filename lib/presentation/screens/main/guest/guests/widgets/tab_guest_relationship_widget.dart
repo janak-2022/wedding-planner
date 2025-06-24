@@ -11,7 +11,7 @@ class TabGuestRelationshipWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.relationRefreshKey,
-      onRefresh: () => cubit.getGuests(index: 3, refresh: true),
+      onRefresh: () async => await cubit.getGuests(tab: GuestTabs.relationship, refresh: true),
       child: BlocBuilder<GuestsCubit, GuestsState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.relationship.value.isEmpty,

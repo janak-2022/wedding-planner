@@ -22,9 +22,9 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
 
     final cubit = context.read<BudgetCubit>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (cubit.status.value.isEmpty) cubit.getBudgets(index: 0);
-      if (cubit.dates.value.isEmpty) cubit.getBudgets(index: 1);
-      if (cubit.categories.value.isEmpty) cubit.getBudgets(index: 2);
+      if (cubit.status.value.isEmpty) cubit.getBudgets(tab: BudgetTabs.status);
+      if (cubit.dates.value.isEmpty) cubit.getBudgets(tab: BudgetTabs.date);
+      if (cubit.categories.value.isEmpty) cubit.getBudgets(tab: BudgetTabs.category);
     });
   }
 
@@ -76,7 +76,7 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
   Widget build(BuildContext context) {
     final cubit = context.read<BudgetCubit>();
 
-    final tabs = [context.strings.status, context.strings.date, context.strings.category];
+    final tabs = BudgetTabs.values;
 
     final descriptions = [context.strings.tutorialBudgetStatus, context.strings.tutorialBudgetDate];
 
@@ -130,21 +130,21 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
                                 return index == 0 || index == 1
                                     ? RectShowcaseWidget(
                                         showcaseKey: index == 0 ? _tabKeys.first : _tabKeys.last,
-                                        title: tabs[index],
+                                        title: tabs[index].localizedValue(context),
                                         description: index == 0
                                             ? descriptions.first
                                             : descriptions.last,
                                         controller: controller,
-                                        child: Tab(text: tabs[index]),
+                                        child: Tab(text: tabs[index].localizedValue(context)),
                                       )
-                                    : Tab(text: tabs[index]);
+                                    : Tab(text: tabs[index].localizedValue(context));
                               }),
                               onTap: (index) {
                                 if (state.isLoading || state.isRefreshing) {
                                   _tabController?.index = _tabController?.previousIndex ?? 0;
                                 } else {
-                                  if (cubit.currentPage.value != index) {
-                                    cubit.currentPage.value = index;
+                                  if (cubit.tab.value != tabs[index]) {
+                                    cubit.tab.value = tabs[index];
                                     cubit.onUpdateCounter();
                                   }
                                 }

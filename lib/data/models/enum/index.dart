@@ -12,3 +12,4 @@ export 'task_priority.dart';
 export 'task_status.dart';
 export 'allocation_status.dart';
 export 'auth_type.dart';
+export 'tabs.dart';

@@ -11,7 +11,7 @@ class TabGuestMenuWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.menuRefreshKey,
-      onRefresh: () => cubit.getGuests(index: 2, refresh: true),
+      onRefresh: () async => await cubit.getGuests(tab: GuestTabs.menu, refresh: true),
       child: BlocBuilder<GuestsCubit, GuestsState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.menu.value.isEmpty,

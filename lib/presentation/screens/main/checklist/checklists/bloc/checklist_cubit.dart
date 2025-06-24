@@ -21,9 +21,9 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   final GetCountsUC _getCountsUC;
   final ExportUC _exportUC;
 
+  final tab = ValueNotifier(CheckListTabs.status);
   final filter = ValueNotifier(ChecklistFilterData());
   final selection = ValueNotifier(false);
-  final currentPage = ValueNotifier(0);
   final count = ValueNotifier(0);
 
   final statusRefreshKey = GlobalKey<RefreshIndicatorState>();
@@ -39,11 +39,11 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
   void onUpdateCounter() => count.value = getTaskIds().length;
 
-  void onRefresh() {
-    statusRefreshKey.currentState?.show();
-    dateRefreshKey.currentState?.show();
-    categoryRefreshKey.currentState?.show();
-    priorityRefreshKey.currentState?.show();
+  Future<void> onRefresh() async {
+    await statusRefreshKey.currentState?.show();
+    await dateRefreshKey.currentState?.show();
+    await categoryRefreshKey.currentState?.show();
+    await priorityRefreshKey.currentState?.show();
   }
 
   Future<void> onCreateChecklistTap(BuildContext context, {String? id}) async {
@@ -53,12 +53,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     }
   }
 
-  String getGroupName(int index) {
-    const items = ['status', 'date', 'category', 'priority'];
-    return (index >= 0 && index < items.length) ? items[index] : '';
-  }
-
-  Future<void> getChecklists({int index = 0, bool refresh = false}) async {
+  Future<void> getChecklists({CheckListTabs? tab, bool refresh = false}) async {
     if (refresh) {
       emit(const ChecklistState.refresh());
     } else {
@@ -66,7 +61,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     }
 
     final params = PaginationParams(
-      groupBy: getGroupName(index),
+      groupBy: (tab ?? this.tab.value).toJson(),
       sortBy: filter.value.getSortBy(),
       sort: filter.value.getSort(),
       status: filter.value.status?.toJson(),
@@ -84,13 +79,13 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     (await _getChecklistsUC(params)).fold(
       (error) => emit(ChecklistState.failed(error.message)),
       (response) {
-        if (index == 0) {
+        if (tab == CheckListTabs.status) {
           _onUpdateStatus(response);
-        } else if (index == 1) {
+        } else if (tab == CheckListTabs.date) {
           dates.value = response;
-        } else if (index == 2) {
+        } else if (tab == CheckListTabs.category) {
           categories.value = response;
-        } else if (index == 3) {
+        } else if (tab == CheckListTabs.priority) {
           _onUpdatePriorities(response);
         }
 
@@ -164,25 +159,25 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   }
 
   List<String> getTaskIds() {
-    if (currentPage.value == 0) {
+    if (tab.value == CheckListTabs.status) {
       return status.value
           .expand((e) => e.checklists)
           .where((e) => e.selected)
           .map((e) => e.id)
           .toList();
-    } else if (currentPage.value == 1) {
+    } else if (tab.value == CheckListTabs.date) {
       return dates.value
           .expand((e) => e.checklists)
           .where((e) => e.selected)
           .map((e) => e.id)
           .toList();
-    } else if (currentPage.value == 2) {
+    } else if (tab.value == CheckListTabs.category) {
       return categories.value
           .expand((e) => e.checklists)
           .where((e) => e.selected)
           .map((e) => e.id)
           .toList();
-    } else if (currentPage.value == 3) {
+    } else if (tab.value == CheckListTabs.priority) {
       return priorities.value
           .expand((e) => e.checklists)
           .where((e) => e.selected)
@@ -207,14 +202,14 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   }
 
   Future<void> onMoveTasks(BuildContext context) async {
-    final result = await showMoveTaskDialog(context, currentPage.value);
+    final result = await showMoveTaskDialog(context, tab.value);
 
     if (result != null) {
       LoadingDialog(context).show();
 
       final params = MoveDeleteParams(
         checklist: getTaskIds(),
-        field: getGroupName(currentPage.value),
+        field: tab.value.toJson(),
         value: result,
       );
 

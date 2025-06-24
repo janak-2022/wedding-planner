@@ -15,7 +15,7 @@ class TabChecklistDateWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.dateRefreshKey,
-      onRefresh: () => cubit.getChecklists(index: 1, refresh: true),
+      onRefresh: () async => await cubit.getChecklists(tab: CheckListTabs.date, refresh: true),
       child: BlocBuilder<ChecklistCubit, ChecklistState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.dates.value.isEmpty,

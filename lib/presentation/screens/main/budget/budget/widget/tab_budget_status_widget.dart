@@ -11,7 +11,7 @@ class TabBudgetStatusWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.statusRefreshKey,
-      onRefresh: () => cubit.getBudgets(index: 0, refresh: true),
+      onRefresh: () async => await cubit.getBudgets(tab: BudgetTabs.status, refresh: true),
       child: BlocBuilder<BudgetCubit, BudgetState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.status.value.isEmpty,

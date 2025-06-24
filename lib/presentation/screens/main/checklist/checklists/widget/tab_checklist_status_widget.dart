@@ -12,7 +12,7 @@ class TabChecklistStatusWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.statusRefreshKey,
-      onRefresh: () => cubit.getChecklists(index: 0, refresh: true),
+      onRefresh: () async => await cubit.getChecklists(tab: CheckListTabs.status, refresh: true),
       child: BlocBuilder<ChecklistCubit, ChecklistState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.status.value.isEmpty,
