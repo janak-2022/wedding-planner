@@ -88,10 +88,6 @@ class BudgetCubit extends Cubit<BudgetState> {
   }
 
   Future<void> getBudgets({int index = 0, bool refresh = false}) async {
-    final filters = [status.value, dates.value, categories.value];
-
-    if (filters[currentPage.value].isNotEmpty && !refresh) return;
-
     if (refresh) {
       emit(const BudgetState.refresh());
     } else {
@@ -99,7 +95,7 @@ class BudgetCubit extends Cubit<BudgetState> {
     }
 
     final params = PaginationParams(
-      groupBy: getGroupName(currentPage.value),
+      groupBy: getGroupName(index),
       sortBy: filter.value.getSortBy(),
       sort: filter.value.getSort(),
       category: filter.value.category?.id,
@@ -114,11 +110,11 @@ class BudgetCubit extends Cubit<BudgetState> {
     (await _getBudgetsUC(params)).fold(
       (error) => emit(BudgetState.failed(error.message)),
       (response) {
-        if (currentPage.value == 0) {
+        if (index == 0) {
           _onUpdateStatus(response);
-        } else if (currentPage.value == 1) {
+        } else if (index == 1) {
           dates.value = response;
-        } else if (currentPage.value == 2) {
+        } else if (index == 2) {
           categories.value = response;
         }
 
@@ -128,18 +124,22 @@ class BudgetCubit extends Cubit<BudgetState> {
   }
 
   void _onUpdateStatus(List<BudgetGroup> items) {
-    final budgets = BudgetStatus.values.map((e) {
-      return BudgetGroup(groupName: e.toJson());
-    }).toList();
+    if (filter.value.status == null) {
+      final budgets = BudgetStatus.values.map((e) {
+        return BudgetGroup(groupName: e.toJson());
+      }).toList();
 
-    status.value = budgets.map((defaultItem) {
-      final item = items.firstWhere(
-        (e) => e.groupName == defaultItem.groupName,
-        orElse: () => defaultItem,
-      );
+      status.value = budgets.map((defaultItem) {
+        final item = items.firstWhere(
+          (e) => e.groupName == defaultItem.groupName,
+          orElse: () => defaultItem,
+        );
 
-      return item.groupName == defaultItem.groupName ? item : defaultItem;
-    }).toList();
+        return item.groupName == defaultItem.groupName ? item : defaultItem;
+      }).toList();
+    } else {
+      status.value = items;
+    }
   }
 
   void onClearSelection() {

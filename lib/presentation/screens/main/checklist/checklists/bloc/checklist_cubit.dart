@@ -66,7 +66,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     }
 
     final params = PaginationParams(
-      groupBy: getGroupName(currentPage.value),
+      groupBy: getGroupName(index),
       sortBy: filter.value.getSortBy(),
       sort: filter.value.getSort(),
       status: filter.value.status?.toJson(),
@@ -84,13 +84,13 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     (await _getChecklistsUC(params)).fold(
       (error) => emit(ChecklistState.failed(error.message)),
       (response) {
-        if (currentPage.value == 0) {
+        if (index == 0) {
           _onUpdateStatus(response);
-        } else if (currentPage.value == 1) {
+        } else if (index == 1) {
           dates.value = response;
-        } else if (currentPage.value == 2) {
+        } else if (index == 2) {
           categories.value = response;
-        } else if (currentPage.value == 3) {
+        } else if (index == 3) {
           _onUpdatePriorities(response);
         }
 
@@ -100,37 +100,45 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   }
 
   void _onUpdateStatus(List<ChecklistGroup> items) {
-    final checklists = TaskStatus.values.map((e) {
-      return ChecklistGroup(groupName: e.toJson());
-    }).toList();
+    if (filter.value.status == null) {
+      final checklists = TaskStatus.values.map((e) {
+        return ChecklistGroup(groupName: e.toJson());
+      }).toList();
 
-    status.value = checklists.map((defaultItem) {
-      final item = items.firstWhere(
-        (e) => e.groupName == defaultItem.groupName,
-        orElse: () => defaultItem,
-      );
+      status.value = checklists.map((defaultItem) {
+        final item = items.firstWhere(
+          (e) => e.groupName == defaultItem.groupName,
+          orElse: () => defaultItem,
+        );
 
-      return item.groupName == defaultItem.groupName ? item : defaultItem;
-    }).toList();
+        return item.groupName == defaultItem.groupName ? item : defaultItem;
+      }).toList();
+    } else {
+      status.value = items;
+    }
   }
 
   void _onUpdatePriorities(List<ChecklistGroup> items) {
-    final checklists = TaskPriority.values.map((e) {
-      return ChecklistGroup(groupName: e.toJson());
-    }).toList();
+    if (filter.value.priority == null) {
+      final checklists = TaskPriority.values.map((e) {
+        return ChecklistGroup(groupName: e.toJson());
+      }).toList();
 
-    if (items.any((e) => e.groupName.isEmpty)) {
-      checklists.add(ChecklistGroup());
+      if (items.any((e) => e.groupName.isEmpty)) {
+        checklists.add(ChecklistGroup());
+      }
+
+      priorities.value = checklists.map((defaultItem) {
+        final item = items.firstWhere(
+          (e) => e.groupName == defaultItem.groupName,
+          orElse: () => defaultItem,
+        );
+
+        return item.groupName == defaultItem.groupName ? item : defaultItem;
+      }).toList();
+    } else {
+      priorities.value = items;
     }
-
-    priorities.value = checklists.map((defaultItem) {
-      final item = items.firstWhere(
-        (e) => e.groupName == defaultItem.groupName,
-        orElse: () => defaultItem,
-      );
-
-      return item.groupName == defaultItem.groupName ? item : defaultItem;
-    }).toList();
   }
 
   void onClearSelection() {

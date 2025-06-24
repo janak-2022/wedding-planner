@@ -134,18 +134,22 @@ class GuestsCubit extends Cubit<GuestsState> {
   }
 
   void _onUpdateStatus(List<GuestGroup> items) {
-    final guestGroups = Status.values.map((status) {
-      return GuestGroup(groupName: status.toJson());
-    }).toList();
+    if (filter.value.status == null) {
+      final guestGroups = Status.values.map((status) {
+        return GuestGroup(groupName: status.toJson());
+      }).toList();
 
-    status.value = guestGroups.map((defaultItem) {
-      final item = items.firstWhere(
-        (e) => e.groupName == defaultItem.groupName,
-        orElse: () => defaultItem,
-      );
+      status.value = guestGroups.map((defaultItem) {
+        final item = items.firstWhere(
+              (e) => e.groupName == defaultItem.groupName,
+          orElse: () => defaultItem,
+        );
 
-      return item.groupName == defaultItem.groupName ? item : defaultItem;
-    }).toList();
+        return item.groupName == defaultItem.groupName ? item : defaultItem;
+      }).toList();
+    } else {
+      status.value = items;
+    }
   }
 
   void _onUpdateTable(List<GuestGroup> items) {
