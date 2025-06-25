@@ -8,8 +8,7 @@ class SupplierSortFilterWidget extends StatefulWidget {
   final SupplierFilterData data;
 
   @override
-  State<SupplierSortFilterWidget> createState() =>
-      _SupplierSortFilterWidgetState();
+  State<SupplierSortFilterWidget> createState() => _SupplierSortFilterWidgetState();
 }
 
 class _SupplierSortFilterWidgetState extends State<SupplierSortFilterWidget> {
@@ -43,7 +42,21 @@ class _SupplierSortFilterWidgetState extends State<SupplierSortFilterWidget> {
                   padding: EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [],
+                    children: [
+                      _SupplierSortByWidget(
+                        data: snapshot.sortBy,
+                        onUpdate: (value) {
+                          data.value = snapshot.copyWith(sortBy: value);
+                        },
+                      ),
+                      SizedBox(height: 16),
+                      _StatusFilterWidget(
+                        item: snapshot.status,
+                        onSelect: (value) {
+                          data.value = snapshot.copyWith(status: value);
+                        },
+                      ),
+                    ],
                   ),
                 );
               },
@@ -74,6 +87,81 @@ class _SupplierSortFilterWidgetState extends State<SupplierSortFilterWidget> {
           SizedBox(height: 20),
         ],
       ),
+    );
+  }
+}
+
+class _SupplierSortByWidget extends StatelessWidget {
+  const _SupplierSortByWidget({this.data, required this.onUpdate});
+
+  final DropDown? data;
+  final void Function(DropDown? value) onUpdate;
+
+  @override
+  Widget build(BuildContext context) {
+    final List<DropDown> guests = [
+      DropDown(id: '1', name: context.strings.sortNewestFirst),
+      DropDown(id: '2', name: context.strings.sortOldestFirst),
+      DropDown(id: '3', name: context.strings.sortNameAToZ),
+      DropDown(id: '4', name: context.strings.sortNameZToA),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          context.strings.sortBy,
+          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+        ),
+        SizedBox(height: 10),
+        CustomFormDropdownButton2<DropDown>(
+          value: data,
+          dropdownItems: guests,
+          hint: context.strings.sortByHint,
+          onChanged: (value) => onUpdate.call(value),
+          itemBuilder: (item, index) {
+            return Row(children: [Text(item.name, style: context.textStyles.textStyle16)]);
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _StatusFilterWidget extends StatelessWidget {
+  const _StatusFilterWidget({this.item, required this.onSelect});
+
+  final SupplierStatus? item;
+  final void Function(SupplierStatus value) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final segments = [
+      SegmentData(title: context.strings.identified),
+      SegmentData(title: context.strings.requested),
+      SegmentData(title: context.strings.rejected),
+      SegmentData(title: context.strings.booked),
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          context.strings.filter,
+          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+        ),
+        SizedBox(height: 10),
+        SegmentButtonsWidget(
+          selected: item?.when(
+            identified: () => segments[0],
+            requested: () => segments[1],
+            rejected: () => segments[2],
+            booked: () => segments[3],
+          ),
+          segments: segments,
+          onTabSelected: (value, index) => onSelect.call(SupplierStatus.values[index]),
+        ),
+      ],
     );
   }
 }

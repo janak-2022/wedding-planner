@@ -390,20 +390,10 @@ class _PriceRangeWidget extends StatelessWidget {
         SizedBox(height: 10),
         ProfileBuilderWidget(
           builder: (context, data) {
-            return Padding(
-              padding: const EdgeInsets.only(left: 10, right: 3.5),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('$minBudget', style: context.textStyles.textStyle12),
-                  Text(
-                    '${data.getCurrency().symbol}${item.start.round()} - ${data.getCurrency().symbol}${item.end >= maxBudget ? '${maxBudget}+' : item.end.round()}',
-                    style: context.textStyles.textStyle12.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  Text('${maxBudget}+', style: context.textStyles.textStyle12),
-                ],
+            return Text(
+              '${data.getCurrency().symbol}${item.start.round()} - ${data.getCurrency().symbol}${item.end >= maxBudgetPrice ? '${maxBudgetPrice}+' : item.end.round()}',
+              style: context.textStyles.textStyle12.copyWith(
+                fontWeight: FontWeight.w600,
               ),
             );
           },
@@ -411,9 +401,9 @@ class _PriceRangeWidget extends StatelessWidget {
         SizedBox(height: 10),
         RangeSlider(
           values: item,
-          min: minBudget.toDouble(),
-          max: maxBudget.toDouble(),
-          divisions: maxBudget,
+          min: minBudgetPrice.toDouble(),
+          max: maxBudgetPrice.toDouble(),
+          divisions: maxBudgetPrice,
           onChanged: (RangeValues values) => onChange.call(values),
         ),
       ],

@@ -29,7 +29,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
   final firstname = TextEditingController();
   final lastname = TextEditingController();
-  final status = ValueNotifier<Status?>(null);
+  final status = ValueNotifier<Status>(Status.toInvite);
   final details = ValueNotifier(false);
   final age = TextEditingController();
   final gender = ValueNotifier<Gender?>(null);
@@ -87,7 +87,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
         firstname.text = response.data?.firstName ?? '';
         lastname.text = response.data?.lastName ?? '';
-        status.value = response.data?.status;
+        status.value = response.data?.status ?? Status.toInvite;
         age.text = response.data?.age.toString() ?? '';
         gender.value = response.data?.gender;
         ageGroup.value = response.data?.ageGroup;

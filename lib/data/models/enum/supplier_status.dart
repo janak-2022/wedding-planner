@@ -35,4 +35,22 @@ enum SupplierStatus {
         return context.strings.booked;
     }
   }
+
+  T when<T>({
+    required T Function() identified,
+    required T Function() requested,
+    required T Function() rejected,
+    required T Function() booked,
+  }) {
+    switch (this) {
+      case SupplierStatus.identified:
+        return identified();
+      case SupplierStatus.requested:
+        return requested();
+      case SupplierStatus.rejected:
+        return rejected();
+      case SupplierStatus.booked:
+        return booked();
+    }
+  }
 }

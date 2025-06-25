@@ -44,7 +44,7 @@ Map<String, dynamic>? _ageToJson(Range? value) {
 }
 
 Map<String, dynamic>? _priceToJson(Range? value) {
-  if (value?.min == minBudget && value?.max == maxBudget) return null;
+  if (value?.min == minBudgetPrice && value?.max == maxBudgetPrice) return null;
   return value?.toJson();
 }
 

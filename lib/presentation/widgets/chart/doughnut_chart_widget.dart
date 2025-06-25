@@ -63,7 +63,7 @@ class DoughnutChartWidget extends StatelessWidget {
               ),
               padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
               child: Text(
-                '${data[index].label ?? ''} ${data[index].value}',
+                '${data[index].label} ${data[index].value}',
                 style: context.textStyles.textStyle12,
               ),
             );

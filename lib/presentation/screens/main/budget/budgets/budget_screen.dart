@@ -281,17 +281,6 @@ class _BudgetFiltersWidget extends StatelessWidget {
       );
     }
 
-    if (data.minPrice > minBudget || data.maxPrice < maxBudget) {
-      filters.add(
-        FilterItemWidget(
-          text: '${context.strings.budget}: ${data.minPrice} - ${data.maxPrice}',
-          onRemove: () {
-            _onFilterUpdated(context, data.copyWith(minPrice: minBudget, maxPrice: maxBudget));
-          },
-        ),
-      );
-    }
-
     if (data.category != null) {
       filters.add(
         FilterItemWidget(
@@ -303,12 +292,15 @@ class _BudgetFiltersWidget extends StatelessWidget {
       );
     }
 
-    if (data.minPrice > minBudget || data.maxPrice < maxBudget) {
+    if (data.minPrice > minBudgetPrice || data.maxPrice < maxBudgetPrice) {
       filters.add(
         FilterItemWidget(
           text: '${context.strings.budget}: ${data.minPrice} - ${data.maxPrice}',
           onRemove: () {
-            _onFilterUpdated(context, data.copyWith(minPrice: minBudget, maxPrice: maxBudget));
+            _onFilterUpdated(
+              context,
+              data.copyWith(minPrice: minBudgetPrice, maxPrice: maxBudgetPrice),
+            );
           },
         ),
       );

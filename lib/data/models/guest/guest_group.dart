@@ -101,13 +101,6 @@ abstract class GuestGroup with _$GuestGroup {
   }
 }
 
-String _fromJson(dynamic value) {
-  if (value is Map<String, dynamic>) {
-    return value['name'] as String;
-  }
-  return (value as String?) ?? '';
-}
-
 @freezed
 abstract class GuestTable with _$GuestTable {
   const GuestTable._();

@@ -3,16 +3,33 @@ import 'package:perfect_wedding_planner/index.dart';
 
 part 'supplier_filter.freezed.dart';
 
+const minSupplierRating = 0;
+const maxSupplierRating = 5;
+
 @freezed
 abstract class SupplierFilterData with _$SupplierFilterData {
   const SupplierFilterData._();
 
   const factory SupplierFilterData({
     DropDown? sortBy,
+    SupplierStatus? status,
+    String? payment,
+    Category? category,
+    @Default(minBudgetPrice) int minPrice,
+    @Default(maxBudgetPrice) int maxPrice,
+    @Default(minSupplierRating) int minRating,
+    @Default(maxSupplierRating) int maxRating,
   }) = _SupplierFilterData;
 
   bool get filtered {
-    return sortBy != null;
+    return sortBy != null ||
+        status != null ||
+        payment != null ||
+        category != null ||
+        minPrice > minBudgetPrice ||
+        maxPrice < maxBudgetPrice ||
+        minRating > minSupplierRating ||
+        maxRating < maxSupplierRating;
   }
 
   int getSort() {
