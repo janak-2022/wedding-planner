@@ -836,4 +836,20 @@ abstract interface class Translation {
   String get supplierSearchTitle;
 
   String get supplierSearchDescription;
+
+  String get addSupplier;
+
+  String get editSupplier;
+
+  String get deleteSupplier;
+
+  String get supplierName;
+
+  String get socialMedia;
+
+  String get website;
+
+  String get markAsFavourite;
+
+  String get rating;
 }

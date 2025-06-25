@@ -52,7 +52,6 @@ class _CreateGuestScreenState extends State<CreateGuestScreen> {
                       firstname: cubit.firstname,
                       lastname: cubit.lastname,
                       status: cubit.status,
-                      details: cubit.details,
                       age: cubit.age,
                       gender: cubit.gender,
                       ageGroup: cubit.ageGroup,

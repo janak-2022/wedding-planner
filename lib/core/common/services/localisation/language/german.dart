@@ -1314,4 +1314,28 @@ class German implements Translation {
   @override
   String get supplierSearchDescription =>
       'Type a name in the search bar\nto begin looking through your suppliers.';
+
+  @override
+  String get addSupplier => 'Add Supplier';
+
+  @override
+  String get editSupplier => 'Edit Supplier';
+
+  @override
+  String get deleteSupplier => 'Delete Supplier';
+
+  @override
+  String get supplierName => 'Supplier Name';
+
+  @override
+  String get socialMedia => 'Social Media';
+
+  @override
+  String get website => 'Website';
+
+  @override
+  String get markAsFavourite => 'Mark as Favourite';
+
+  @override
+  String get rating => 'Rating';
 }

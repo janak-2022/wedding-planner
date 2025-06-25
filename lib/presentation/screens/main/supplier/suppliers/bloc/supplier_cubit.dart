@@ -41,7 +41,12 @@ class SupplierCubit extends Cubit<SupplierState> {
     favouriteRefreshKey.currentState?.show();
   }
 
-  void onCreateSupplierTap(BuildContext context) {}
+  Future<void> onCreateSupplierTap(BuildContext context, {String? id}) async {
+    final result = await CreateSupplierRoute(id: id).push<Supplier>(context);
+    if (result != null) {
+      onRefresh();
+    }
+  }
 
   Future<void> openSortFilterDialog(BuildContext context) async {
     final result = await showFixedHeightBottomSheetDialog<SupplierFilterData>(

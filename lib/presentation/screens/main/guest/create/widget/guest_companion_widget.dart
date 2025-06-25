@@ -7,7 +7,6 @@ class GuestCompanionWidget extends StatelessWidget {
     required this.firstname,
     required this.lastname,
     required this.status,
-    required this.details,
     required this.age,
     required this.gender,
     required this.ageGroup,
@@ -21,7 +20,6 @@ class GuestCompanionWidget extends StatelessWidget {
   final TextEditingController firstname;
   final TextEditingController lastname;
   final ValueNotifier<Status?> status;
-  final ValueNotifier<bool> details;
   final TextEditingController age;
   final ValueNotifier<Gender?> gender;
   final ValueNotifier<AgeGroup?> ageGroup;
@@ -41,7 +39,6 @@ class GuestCompanionWidget extends StatelessWidget {
         _GuestInvitationTabsWidget(status: status),
         SizedBox(height: 10),
         _GuestDetailsWidget(
-          details: details,
           age: age,
           gender: gender,
           ageGroup: ageGroup,
@@ -138,7 +135,6 @@ class _GuestInvitationTabsWidget extends StatelessWidget {
 
 class _GuestDetailsWidget extends StatelessWidget {
   const _GuestDetailsWidget({
-    required this.details,
     required this.age,
     required this.gender,
     required this.ageGroup,
@@ -150,7 +146,6 @@ class _GuestDetailsWidget extends StatelessWidget {
   });
 
   final bool expandable;
-  final ValueNotifier<bool> details;
   final TextEditingController age;
   final ValueNotifier<Gender?> gender;
   final ValueNotifier<AgeGroup?> ageGroup;
@@ -162,59 +157,25 @@ class _GuestDetailsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return expandable
-        ? ValueListenableBuilder(
-            valueListenable: details,
-            builder: (context, snapshot, _) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  TextButton(
-                    onPressed: () =>
-                        expandable ? details.value = !snapshot : null,
-                    style: TextButton.styleFrom(
-                      foregroundColor: Theme.of(context).primaryColorDark,
-                      textStyle: context.textStyles.textStyle16.copyWith(
-                        color: Theme.of(context).primaryColorDark,
-                        fontWeight: FontWeight.w700,
-                      ),
-                      iconSize: 26,
-                      padding: EdgeInsets.symmetric(vertical: 5),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          snapshot
-                              ? context.strings.less
-                              : context.strings.more,
-                        ),
-                        Spacer(),
-                        Icon(
-                          snapshot ? Icons.expand_less : Icons.expand_more,
-                          size: 26,
-                        ),
-                      ],
-                    ),
-                  ),
-                  ...snapshot
-                      ? [
-                          GuestAgeGenderWidget(age: age, gender: gender),
-                          SizedBox(height: 10),
-                          _GuestTypeWidget(ageGroup: ageGroup),
-                          SizedBox(height: 10),
-                          GuestTablesWidget(table: table),
-                          SizedBox(height: 10),
-                          GuestMenusWidget(menu: menu),
-                          SizedBox(height: 10),
-                          GuestEventWidget(event: event),
-                          SizedBox(height: 10),
-                          TagsWidget(tags: tags),
-                          SizedBox(height: 10),
-                        ]
-                      : [],
-                ],
-              );
-            },
+        ? LabelSectionWidget(
+            title: (snapshot) => snapshot ? context.strings.less : context.strings.more,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                GuestAgeGenderWidget(age: age, gender: gender),
+                SizedBox(height: 10),
+                _GuestTypeWidget(ageGroup: ageGroup),
+                SizedBox(height: 10),
+                GuestTablesWidget(table: table),
+                SizedBox(height: 10),
+                GuestMenusWidget(menu: menu),
+                SizedBox(height: 10),
+                GuestEventWidget(event: event),
+                SizedBox(height: 10),
+                TagsWidget(tags: tags),
+                SizedBox(height: 10),
+              ],
+            ),
           )
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,

@@ -9,66 +9,35 @@ class GuestGiftWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CreateGuestCubit>();
 
-    return ValueListenableBuilder(
-      valueListenable: cubit.giftDetails,
-      builder: (BuildContext context, snapshot, Widget? child) {
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            TextButton(
-              onPressed: () => cubit.giftDetails.value = !snapshot,
-              style: TextButton.styleFrom(
-                foregroundColor: Theme.of(context).primaryColorDark,
-                textStyle: context.textStyles.textStyle16.copyWith(
-                  color: Theme.of(context).primaryColorDark,
-                  fontWeight: FontWeight.w700,
+    return LabelSectionWidget(
+      title: (_) => context.strings.gifts,
+      child: Column(
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: InputTextWidget(
+                  controller: cubit.giftDescription,
+                  hintText: context.strings.description,
+                  prefixIcon: Icon(Icons.card_giftcard_outlined),
+                  textInputAction: TextInputAction.next,
                 ),
-                iconSize: 26,
-                padding: EdgeInsets.symmetric(vertical: 5),
               ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(context.strings.gifts),
-                  Spacer(),
-                  Icon(
-                    snapshot ? Icons.expand_less : Icons.expand_more,
-                    size: 26,
-                  ),
-                ],
+              SizedBox(width: 10),
+              Expanded(
+                child: InputTextWidget(
+                  controller: cubit.giftValue,
+                  hintText: context.strings.value,
+                  prefixIcon: CurrencyIconWidget(),
+                  textInputAction: TextInputAction.done,
+                ),
               ),
-            ),
-            ...snapshot
-                ? [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: InputTextWidget(
-                            controller: cubit.giftDescription,
-                            hintText: context.strings.description,
-                            prefixIcon: Icon(Icons.card_giftcard_outlined),
-                            textInputAction: TextInputAction.next,
-                          ),
-                        ),
-                        SizedBox(width: 10),
-                        Expanded(
-                          child: InputTextWidget(
-                            controller: cubit.giftValue,
-                            hintText: context.strings.value,
-                            prefixIcon: CurrencyIconWidget(),
-                            textInputAction: TextInputAction.done,
-                          ),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: 10),
-                  ]
-                : [],
-          ],
-        );
-      },
+            ],
+          ),
+          SizedBox(height: 10),
+        ],
+      ),
     );
   }
 }

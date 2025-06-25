@@ -259,7 +259,7 @@ void _diUseCases() {
   _registerSingleton(() => CreateSupplierUC(sl()));
   _registerSingleton(() => UpdateSupplierUC(sl()));
   _registerSingleton(() => DeleteSupplierUC(sl()));
-  _registerSingleton(() => GetSupplierDetailsUC(sl()));
+  _registerSingleton(() => GetSupplierUC(sl()));
   _registerSingleton(() => MoveSuppliersUC(sl()));
   _registerSingleton(() => DeleteSuppliersUC(sl()));
   _registerSingleton(() => GetSupplierAnalyticsUC(sl()));
@@ -315,6 +315,7 @@ void _diPresentations() {
 
   // Suppliers Cubit
   _registerFactory(() => SupplierCubit(sl(), sl(), sl(), sl()));
+  _registerFactory(() => CreateSupplierCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => SearchSupplierCubit(sl(), sl()));
 
 
@@ -360,8 +361,9 @@ void _diPresentations() {
   _registerSingleton(BudgetAnalyticsScreen.new);
   _registerSingleton(SearchBudgetScreen.new);
 
-  // Budget Screen
+  // Supplier Screen
   _registerSingleton(SupplierScreen.new);
+  _registerSingleton(CreateSupplierScreen.new);
   _registerSingleton(SupplierAnalyticsScreen.new);
   _registerSingleton(SearchSupplierScreen.new);
 

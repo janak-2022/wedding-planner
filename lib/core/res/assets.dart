@@ -77,6 +77,10 @@ class AppIcons {
   static const icTotalBudget = 'assets/icons/ic_total_budget.svg';
   static const icLogout = 'assets/icons/ic_logout.svg';
   static const icLogoutMenu = 'assets/icons/ic_logout_menu.svg';
+  static const icGlobe = 'assets/icons/ic_globe.svg';
+  static const icHash = 'assets/icons/ic_hash.svg';
+  static const icHeartFill = 'assets/icons/ic_heart_fill.svg';
+  static const icHeartOutline = 'assets/icons/ic_heart_outline.svg';
 }
 
 class AppImages {

@@ -537,6 +537,25 @@ class SupplierRoute extends GoRouteData with _$SupplierRoute {
   }
 }
 
+@TypedGoRoute<CreateSupplierRoute>(
+  name: RoutesNames.createSupplier,
+  path: '${RoutesNames.root}${RoutesNames.createSupplier}',
+)
+class CreateSupplierRoute extends GoRouteData with _$CreateSupplierRoute {
+  const CreateSupplierRoute({this.id, this.title});
+
+  final String? id;
+  final String? title;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CreateSupplierCubit>(),
+      child: sl<CreateSupplierScreen>(),
+    );
+  }
+}
+
 @TypedGoRoute<SupplierAnalyticsRoutes>(
   name: RoutesNames.supplierAnalytics,
   path: '${RoutesNames.root}${RoutesNames.supplierAnalytics}',

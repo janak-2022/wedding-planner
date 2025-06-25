@@ -239,7 +239,6 @@ class _CompanionDetailsWidgetState extends State<_CompanionDetailsWidget> {
                         firstname: firstname,
                         lastname: lastname,
                         status: status,
-                        details: details,
                         age: age,
                         gender: gender,
                         ageGroup: ageGroup,

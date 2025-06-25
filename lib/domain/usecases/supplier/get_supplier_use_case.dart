@@ -1,7 +1,7 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class GetSupplierDetailsUC extends UseCaseWithParams<GenericResponse<Supplier>, String> {
-  const GetSupplierDetailsUC(this._repository);
+class GetSupplierUC extends UseCaseWithParams<GenericResponse<Supplier>, String> {
+  const GetSupplierUC(this._repository);
 
   final SupplierRepository _repository;
 
