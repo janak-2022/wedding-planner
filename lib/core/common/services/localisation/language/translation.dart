@@ -852,4 +852,10 @@ abstract interface class Translation {
   String get markAsFavourite;
 
   String get rating;
+
+  String get budgetAlreadyAdded;
+
+  String get linkNow;
+
+  String get gotoSupplier;
 }

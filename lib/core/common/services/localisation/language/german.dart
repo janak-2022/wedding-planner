@@ -1338,4 +1338,14 @@ class German implements Translation {
 
   @override
   String get rating => 'Rating';
+
+
+  @override
+  String get budgetAlreadyAdded => 'Budget already added?';
+
+  @override
+  String get linkNow => 'Link Now';
+
+  @override
+  String get gotoSupplier => 'Go to Supplier';
 }

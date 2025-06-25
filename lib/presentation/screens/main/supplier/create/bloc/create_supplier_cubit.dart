@@ -36,8 +36,10 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   final socialMedia = ValueNotifier<String?>(null);
   final website = TextEditingController();
   final favourite = ValueNotifier(false);
+  final rating = ValueNotifier<double>(0);
   final status = ValueNotifier<SupplierStatus?>(null);
   final attachments = ValueNotifier<List<String>>([]);
+  final payments = ValueNotifier<List<PaymentParam>>([]);
 
   void init(BuildContext context) {
     final id = context.getQueryParam(pId);

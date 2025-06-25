@@ -55,7 +55,7 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
                       prefixIcon: SvgPicture.asset(AppIcons.icPersonMale),
                       validator: (value) => context.validator.validateName(value),
                     ),
-                    SizedBox(height: 10),
+                    SizedBox(height: 12),
                     ValueListenableBuilder(
                       valueListenable: cubit.category,
                       builder: (context, snapshot, _) {
@@ -73,17 +73,61 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
                         );
                       },
                     ),
-                    SizedBox(height: 10),
+                    SizedBox(height: 12),
                     InputTextWidget(
                       controller: cubit.notes,
                       hintText: context.strings.notes,
                       prefixIcon: SvgPicture.asset(AppIcons.icNote),
                       textInputAction: TextInputAction.next,
                     ),
-                    SizedBox(height: 10),
+                    SizedBox(height: 12),
                     _MoreDetailsWidget(),
-                    SizedBox(height: 10),
+                    SizedBox(height: 12),
                     _OtherDetailsWidget(),
+                    SizedBox(height: 20),
+                    SizedBox(
+                      width: double.infinity,
+                      child: TextButton.icon(
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.all(12),
+                          alignment: Alignment.centerLeft,
+                          backgroundColor: Theme
+                              .of(context)
+                              .primaryColor
+                              .withAlpha(80),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        onPressed: () {},
+                        icon: SvgPicture.asset(
+                          AppIcons.icBudgetActive,
+                          colorFilter: ColorFilter.mode(
+                            Theme
+                                .of(context)
+                                .primaryColor,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                        label: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              context.strings.budgetAlreadyAdded,
+                              style: context.textStyles.textStyle12,
+                            ),
+                            SizedBox(width: 6),
+                            Text(
+                              context.strings.linkNow,
+                              style: context.textStyles.textStyle12.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.cBlueColor,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                     SizedBox(height: 32),
                     _ButtonContainerWidget(),
                   ],
@@ -113,7 +157,7 @@ class _MoreDetailsWidget extends StatelessWidget {
             controller: cubit.mobile,
             validator: (value) => context.validator.validatePhoneNumber(value),
           ),
-          SizedBox(height: 10),
+          SizedBox(height: 12),
           InputTextWidget(
             controller: cubit.email,
             hintText: context.strings.email,
@@ -123,16 +167,16 @@ class _MoreDetailsWidget extends StatelessWidget {
             prefixIcon: SvgPicture.asset(AppIcons.icMail),
             validator: (value) => context.validator.validateEmail(value),
           ),
-          SizedBox(height: 10),
+          SizedBox(height: 12),
           InputTextWidget(
             controller: cubit.address,
             hintText: context.strings.address,
             prefixIcon: Icon(Icons.location_on_outlined),
             textInputAction: TextInputAction.next,
           ),
-          SizedBox(height: 10),
+          SizedBox(height: 12),
           _SocialMediaWidget(),
-          SizedBox(height: 10),
+          SizedBox(height: 12),
         ],
       ),
     );
@@ -182,7 +226,7 @@ class _SocialMediaWidget extends StatelessWidget {
             ),
             ...snapshot != null
                 ? [
-                    const SizedBox(height: 10),
+              const SizedBox(height: 12),
                     InputTextWidget(
                       controller: cubit.website,
                       hintText: context.strings.website,
@@ -208,6 +252,7 @@ class _OtherDetailsWidget extends StatelessWidget {
     return LabelSectionWidget(
       title: (_) => context.strings.others,
       foreground: AppColors.cTextDark,
+      expanded: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -230,11 +275,32 @@ class _OtherDetailsWidget extends StatelessWidget {
               );
             },
           ),
-          SizedBox(height: 10),
+          SizedBox(height: 12),
           _SupplierStatusWidget(),
-          SizedBox(height: 10),
+          SizedBox(height: 12),
           _SupplierRatingWidget(),
-          SizedBox(height: 10),
+          SizedBox(height: 12),
+          AttachmentWidget(
+            attachments: cubit.attachments,
+            onDelete: (String value, int index) {
+              if (value.isLocalFile) {
+                final items = [...cubit.attachments.value];
+                cubit.attachments.value = items..removeAt(index);
+              } else {
+                cubit.onDeleteAttachment(context, value);
+              }
+            },
+          ),
+          SizedBox(height: 12),
+          ValueListenableBuilder(
+            valueListenable: cubit.payments,
+            builder: (context, snapshot, _) {
+              return PaymentsWidget(
+                items: snapshot,
+                onTap: (item) {},
+              );
+            },
+          ),
         ],
       ),
     );
@@ -280,15 +346,18 @@ class _SupplierRatingWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<CreateSupplierCubit>();
+
     return BorderedContainerWidget(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
+      borderRadius: BorderRadius.circular(10),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           TextButton.icon(
             onPressed: null,
             label: Text(context.strings.rating),
-            icon: Icon(Icons.star_border),
+            icon: SvgPicture.asset(AppIcons.icStarOutline),
             style: TextButton.styleFrom(
               foregroundColor: AppColors.cTextLight,
               textStyle: context.textStyles.textStyle16.copyWith(
@@ -298,21 +367,28 @@ class _SupplierRatingWidget extends StatelessWidget {
               iconSize: 30,
             ),
           ),
-          RatingBar.builder(
-            initialRating: 3,
-            minRating: 1,
-            direction: Axis.horizontal,
-            allowHalfRating: true,
-            itemCount: 5,
-            itemSize: 30,
-            itemPadding: EdgeInsets.symmetric(horizontal: 4),
-            itemBuilder: (context, _) => Icon(
-              Icons.star,
-              color: Colors.amber,
-            ),
-            onRatingUpdate: (rating) {
-              print(rating);
-            },
+          ValueListenableBuilder(
+              valueListenable: cubit.rating,
+              builder: (context, snapshot, _) {
+                return RatingBar.builder(
+                  initialRating: snapshot,
+                  minRating: 1,
+                  direction: Axis.horizontal,
+                  allowHalfRating: true,
+                  itemCount: 5,
+                  itemSize: 30,
+                  unratedColor: AppColors.cDivider,
+                  itemPadding: EdgeInsets.symmetric(horizontal: 4),
+                  itemBuilder: (context, _) =>
+                      SvgPicture.asset(
+                        AppIcons.icStarFill,
+                        colorFilter: ColorFilter.mode(Theme
+                            .of(context)
+                            .primaryColor, BlendMode.srcATop),
+                      ),
+                  onRatingUpdate: (rating) => cubit.rating.value = rating,
+                );
+              }
           ),
         ],
       ),
@@ -342,7 +418,7 @@ class _ButtonContainerWidget extends StatelessWidget {
             ),
             ...cubit.supplier.value != null
                 ? [
-                    SizedBox(height: 16),
+              SizedBox(height: 12),
                     TextButton.icon(
                       label: Text(context.strings.deleteSupplier),
                       icon: SvgPicture.asset(

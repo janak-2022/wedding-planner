@@ -81,6 +81,8 @@ class AppIcons {
   static const icHash = 'assets/icons/ic_hash.svg';
   static const icHeartFill = 'assets/icons/ic_heart_fill.svg';
   static const icHeartOutline = 'assets/icons/ic_heart_outline.svg';
+  static const icStarFill = 'assets/icons/ic_star_fill.svg';
+  static const icStarOutline = 'assets/icons/ic_star_outline.svg';
 }
 
 class AppImages {

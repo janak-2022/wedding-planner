@@ -7,11 +7,13 @@ class LabelSectionWidget extends StatefulWidget {
     required this.title,
     required this.child,
     this.foreground,
+    this.expanded = false,
   });
 
   final String Function(bool value) title;
   final Widget child;
   final Color? foreground;
+  final bool expanded;
 
   @override
   State<LabelSectionWidget> createState() => _LabelSectionWidgetState();
@@ -19,6 +21,12 @@ class LabelSectionWidget extends StatefulWidget {
 
 class _LabelSectionWidgetState extends State<LabelSectionWidget> {
   final expanded = ValueNotifier(false);
+
+  @override
+  void initState() {
+    super.initState();
+    expanded.value = widget.expanded;
+  }
 
   @override
   Widget build(BuildContext context) {
