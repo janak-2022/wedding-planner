@@ -94,7 +94,7 @@ class GuestsCubit extends Cubit<GuestsState> {
       sortBy: filter.value.getSortBy(),
       sort: filter.value.getSort(),
       status: filter.value.status?.toJson(),
-      age: Range(min: filter.value.minAge, max: filter.value.maxAge),
+      age: filter.value.age,
       ageGroup: filter.value.ageGroup?.toJson(),
       gender: filter.value.gender?.toJson(),
       table: filter.value.table?.id,

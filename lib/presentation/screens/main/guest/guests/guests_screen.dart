@@ -261,12 +261,12 @@ class _GuestFiltersWidget extends StatelessWidget {
       );
     }
 
-    if (data.minAge > 0 || data.maxAge < 100) {
+    if (data.age != Constants.age) {
       filters.add(
         FilterItemWidget(
-          text: '${context.strings.age}: ${data.minAge} - ${data.maxAge}',
+          text: '${context.strings.age}: ${data.age.min} - ${data.age.max}',
           onRemove: () {
-            _onFilterUpdated(context, data.copyWith(minAge: 0, maxAge: 100));
+            _onFilterUpdated(context, data.copyWith(age: Constants.age));
           },
         ),
       );

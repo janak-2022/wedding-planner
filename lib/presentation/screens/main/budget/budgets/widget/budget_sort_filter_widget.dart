@@ -80,15 +80,9 @@ class _BudgetSortFilterWidgetState extends State<BudgetSortFilterWidget> {
                       ),
                       SizedBox(height: 16),
                       _PriceRangeWidget(
-                        item: RangeValues(
-                          snapshot.minPrice.toDouble(),
-                          snapshot.maxPrice.toDouble(),
-                        ),
+                        item: snapshot.price,
                         onChange: (values) {
-                          data.value = snapshot.copyWith(
-                            minPrice: values.start.toInt(),
-                            maxPrice: values.end.toInt(),
-                          );
+                          data.value = snapshot.copyWith(price: values);
                         },
                       ),
                       SizedBox(height: 30),
@@ -375,8 +369,8 @@ class _CategoryFilterWidget extends StatelessWidget {
 class _PriceRangeWidget extends StatelessWidget {
   const _PriceRangeWidget({required this.item, required this.onChange});
 
-  final RangeValues item;
-  final void Function(RangeValues value) onChange;
+  final Range item;
+  final void Function(Range value) onChange;
 
   @override
   Widget build(BuildContext context) {
@@ -388,23 +382,28 @@ class _PriceRangeWidget extends StatelessWidget {
           style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
         ),
         SizedBox(height: 10),
-        ProfileBuilderWidget(
-          builder: (context, data) {
-            return Text(
-              '${data.getCurrency().symbol}${item.start.round()} - ${data.getCurrency().symbol}${item.end >= maxBudgetPrice ? '${maxBudgetPrice}+' : item.end.round()}',
-              style: context.textStyles.textStyle12.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
-            );
-          },
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 6),
+          child: ProfileBuilderWidget(
+            builder: (context, data) {
+              return Text(
+                '${data.getCurrency().symbol}${item.min} - ${data.getCurrency().symbol}${item.max}',
+                style: context.textStyles.textStyle12.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              );
+            },
+          ),
         ),
-        SizedBox(height: 10),
+        SizedBox(height: 5),
         RangeSlider(
-          values: item,
-          min: minBudgetPrice.toDouble(),
-          max: maxBudgetPrice.toDouble(),
-          divisions: maxBudgetPrice,
-          onChanged: (RangeValues values) => onChange.call(values),
+          values: RangeValues(item.min.toDouble(), item.max.toDouble()),
+          min: Constants.budget.min.toDouble(),
+          max: Constants.budget.max.toDouble(),
+          divisions: Constants.budget.max,
+          onChanged: (RangeValues values) {
+            onChange.call(Range(min: values.start.toInt(), max: values.end.toInt()));
+          },
         ),
       ],
     );

@@ -292,14 +292,14 @@ class _BudgetFiltersWidget extends StatelessWidget {
       );
     }
 
-    if (data.minPrice > minBudgetPrice || data.maxPrice < maxBudgetPrice) {
+    if (data.price != Constants.budget) {
       filters.add(
         FilterItemWidget(
-          text: '${context.strings.budget}: ${data.minPrice} - ${data.maxPrice}',
+          text: '${context.strings.budget}: ${data.price.min} - ${data.price.max}',
           onRemove: () {
             _onFilterUpdated(
               context,
-              data.copyWith(minPrice: minBudgetPrice, maxPrice: maxBudgetPrice),
+              data.copyWith(price: Constants.budget),
             );
           },
         ),

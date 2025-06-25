@@ -812,4 +812,12 @@ abstract interface class Translation {
   String get budgetsExported;
 
   String get suppliersExported;
+
+  String get noPayment;
+
+  String get partial;
+
+  String get fullPayment;
+
+  String get ourRating;
 }

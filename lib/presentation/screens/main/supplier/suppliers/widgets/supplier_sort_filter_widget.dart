@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -56,6 +58,35 @@ class _SupplierSortFilterWidgetState extends State<SupplierSortFilterWidget> {
                           data.value = snapshot.copyWith(status: value);
                         },
                       ),
+                      SizedBox(height: 16),
+                      _PaymentFilterWidget(
+                        item: snapshot.payment,
+                        onSelect: (value) {
+                          data.value = snapshot.copyWith(payment: value);
+                        },
+                      ),
+                      SizedBox(height: 16),
+                      _CategoryFilterWidget(
+                        item: snapshot.category,
+                        onSelect: (value) {
+                          data.value = snapshot.copyWith(category: value);
+                        },
+                      ),
+                      SizedBox(height: 16),
+                      _RatingFilterWidget(
+                        item: snapshot.rating,
+                        onChange: (values) {
+                          data.value = snapshot.copyWith(rating: values);
+                        },
+                      ),
+                      SizedBox(height: 16),
+                      _PriceRangeWidget(
+                        item: snapshot.price,
+                        onChange: (values) {
+                          data.value = snapshot.copyWith(price: values);
+                        },
+                      ),
+                      SizedBox(height: 30),
                     ],
                   ),
                 );
@@ -160,6 +191,224 @@ class _StatusFilterWidget extends StatelessWidget {
           ),
           segments: segments,
           onTabSelected: (value, index) => onSelect.call(SupplierStatus.values[index]),
+        ),
+      ],
+    );
+  }
+}
+
+class _PaymentFilterWidget extends StatelessWidget {
+  const _PaymentFilterWidget({this.item, required this.onSelect});
+
+  final PaymentType? item;
+  final void Function(PaymentType value) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          context.strings.payment,
+          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+        ),
+        SizedBox(height: 10),
+        Row(
+          children: [
+            _buildDueStatusOption(
+              context,
+              status: PaymentType.noPayment,
+              selected: item == PaymentType.noPayment,
+              onSelect: onSelect,
+            ),
+            SizedBox(width: 10),
+            _buildDueStatusOption(
+              context,
+              status: PaymentType.partial,
+              selected: item == PaymentType.partial,
+              onSelect: onSelect,
+            ),
+            SizedBox(width: 10),
+            _buildDueStatusOption(
+              context,
+              status: PaymentType.fullPayment,
+              selected: item == PaymentType.fullPayment,
+              onSelect: onSelect,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDueStatusOption(
+    BuildContext context, {
+    required PaymentType status,
+    required bool selected,
+    required void Function(PaymentType) onSelect,
+  }) {
+    return Expanded(
+      child: InkWell(
+        splashColor: Colors.transparent,
+        onTap: () => onSelect.call(status),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+          decoration: BoxDecoration(
+            color: selected ? Theme.of(context).primaryColor : AppColors.cTabBackground,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            status.when(
+              noPayment: () => context.strings.noPayment,
+              partial: () => context.strings.partial,
+              fullPayment: () => context.strings.fullPayment,
+            ),
+            style: context.textStyles.textStyle14.copyWith(
+              fontWeight: FontWeight.w600,
+              color: selected ? Colors.white : AppColors.cTextLight,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CategoryFilterWidget extends StatelessWidget {
+  const _CategoryFilterWidget({this.item, required this.onSelect});
+
+  final Category? item;
+  final void Function(Category? value) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<CategoriesCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.items,
+      builder: (context, snapshot, _) {
+        return CustomFormDropdownButton2<Category>(
+          hint: context.strings.selectCategory,
+          value: item,
+          hintIcon: SvgPicture.asset(AppIcons.icCategory),
+          dropdownItems: snapshot,
+          onChanged: (value) => onSelect.call(value),
+          itemBuilder: (item, index) {
+            final icons = CategoryIcon.fromName(item.icon);
+
+            return Row(
+              children: [
+                icons != null
+                    ? CategoryIconWidget(icon: icons, size: 24)
+                    : SvgPicture.asset(AppIcons.icCategory),
+                const SizedBox(width: 10),
+                Text(item.name, style: context.textStyles.textStyle16),
+              ],
+            );
+          },
+          selectedItemBuilder: (item, index) {
+            final icons = CategoryIcon.fromName(item.icon);
+
+            return Row(
+              children: [
+                icons != null
+                    ? CategoryIconWidget(icon: icons)
+                    : SvgPicture.asset(AppIcons.icCategory),
+                const SizedBox(width: 10),
+                Text(item.name, style: context.textStyles.textStyle16),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+}
+
+class _RatingFilterWidget extends StatelessWidget {
+  const _RatingFilterWidget({required this.item, required this.onChange});
+
+  final Range item;
+  final void Function(Range value) onChange;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          context.strings.ourRating,
+          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+        ),
+        SizedBox(height: 10),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 10),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: List.generate(Constants.rating.max + 1, (i) {
+              return Text(
+                '$i',
+                style: context.textStyles.textStyle12.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              );
+            }),
+          ),
+        ),
+        SizedBox(height: 5),
+        RangeSlider(
+          values: RangeValues(item.min.toDouble(), item.max.toDouble()),
+          min: Constants.rating.min.toDouble(),
+          max: Constants.rating.max.toDouble(),
+          divisions: Constants.rating.max,
+          onChanged: (RangeValues values) {
+            onChange.call(Range(min: values.start.toInt(), max: values.end.toInt()));
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _PriceRangeWidget extends StatelessWidget {
+  const _PriceRangeWidget({required this.item, required this.onChange});
+
+  final Range item;
+  final void Function(Range value) onChange;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          context.strings.price,
+          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+        ),
+        SizedBox(height: 10),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 6),
+          child: ProfileBuilderWidget(
+            builder: (context, data) {
+              return Text(
+                '${data.getCurrency().symbol}${item.min} - ${data.getCurrency().symbol}${item.max}',
+                style: context.textStyles.textStyle12.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              );
+            },
+          ),
+        ),
+        SizedBox(height: 5),
+        RangeSlider(
+          values: RangeValues(item.min.toDouble(), item.max.toDouble()),
+          min: Constants.budget.min.toDouble(),
+          max: Constants.budget.max.toDouble(),
+          divisions: Constants.budget.max,
+          onChanged: (RangeValues values) {
+            onChange.call(Range(min: values.start.toInt(), max: values.end.toInt()));
+          },
         ),
       ],
     );

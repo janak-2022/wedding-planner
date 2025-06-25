@@ -1275,4 +1275,16 @@ class German implements Translation {
 
   @override
   String get suppliersExported => 'Suppliers Exported';
+
+  @override
+  String get noPayment => 'No Payment';
+
+  @override
+  String get partial => 'Partial';
+
+  @override
+  String get fullPayment => 'Full Payment';
+
+  @override
+  String get ourRating => 'Our Rating';
 }
