@@ -107,4 +107,11 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
       },
     );
   }
+
+  Future<void> onLinkBudget(BuildContext context) async {
+    final result = await showBudgetLinkAlert(context);
+    if(result == true){
+      final budget = await showSelectBudgetAlert(context);
+    }
+  }
 }

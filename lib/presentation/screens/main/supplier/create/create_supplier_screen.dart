@@ -91,21 +91,16 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
                         style: TextButton.styleFrom(
                           padding: const EdgeInsets.all(12),
                           alignment: Alignment.centerLeft,
-                          backgroundColor: Theme
-                              .of(context)
-                              .primaryColor
-                              .withAlpha(80),
+                          backgroundColor: Theme.of(context).primaryColor.withAlpha(80),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        onPressed: () {},
+                        onPressed: () => cubit.onLinkBudget(context),
                         icon: SvgPicture.asset(
                           AppIcons.icBudgetActive,
                           colorFilter: ColorFilter.mode(
-                            Theme
-                                .of(context)
-                                .primaryColor,
+                            Theme.of(context).primaryColor,
                             BlendMode.srcIn,
                           ),
                         ),
@@ -226,7 +221,7 @@ class _SocialMediaWidget extends StatelessWidget {
             ),
             ...snapshot != null
                 ? [
-              const SizedBox(height: 12),
+                    const SizedBox(height: 12),
                     InputTextWidget(
                       controller: cubit.website,
                       hintText: context.strings.website,
@@ -368,27 +363,24 @@ class _SupplierRatingWidget extends StatelessWidget {
             ),
           ),
           ValueListenableBuilder(
-              valueListenable: cubit.rating,
-              builder: (context, snapshot, _) {
-                return RatingBar.builder(
-                  initialRating: snapshot,
-                  minRating: 1,
-                  direction: Axis.horizontal,
-                  allowHalfRating: true,
-                  itemCount: 5,
-                  itemSize: 30,
-                  unratedColor: AppColors.cDivider,
-                  itemPadding: EdgeInsets.symmetric(horizontal: 4),
-                  itemBuilder: (context, _) =>
-                      SvgPicture.asset(
-                        AppIcons.icStarFill,
-                        colorFilter: ColorFilter.mode(Theme
-                            .of(context)
-                            .primaryColor, BlendMode.srcATop),
-                      ),
-                  onRatingUpdate: (rating) => cubit.rating.value = rating,
-                );
-              }
+            valueListenable: cubit.rating,
+            builder: (context, snapshot, _) {
+              return RatingBar.builder(
+                initialRating: snapshot,
+                minRating: 1,
+                direction: Axis.horizontal,
+                allowHalfRating: true,
+                itemCount: 5,
+                itemSize: 30,
+                unratedColor: AppColors.cDivider,
+                itemPadding: EdgeInsets.symmetric(horizontal: 4),
+                itemBuilder: (context, _) => SvgPicture.asset(
+                  AppIcons.icStarFill,
+                  colorFilter: ColorFilter.mode(Theme.of(context).primaryColor, BlendMode.srcATop),
+                ),
+                onRatingUpdate: (rating) => cubit.rating.value = rating,
+              );
+            },
           ),
         ],
       ),
@@ -418,7 +410,7 @@ class _ButtonContainerWidget extends StatelessWidget {
             ),
             ...cubit.supplier.value != null
                 ? [
-              SizedBox(height: 12),
+                    SizedBox(height: 12),
                     TextButton.icon(
                       label: Text(context.strings.deleteSupplier),
                       icon: SvgPicture.asset(

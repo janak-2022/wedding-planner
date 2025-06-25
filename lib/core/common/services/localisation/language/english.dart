@@ -1335,4 +1335,24 @@ class English implements Translation {
 
   @override
   String get gotoSupplier => 'Go to Supplier';
+
+  @override
+  String get linkToBudget => 'Link to Budget';
+
+  @override
+  String get linkToBudgetConfirmationMessage =>
+      'Do you want to merge the item with the existing budget?';
+
+  @override
+  String get yesMergeWithExisting => 'Yes, Merge with Existing Item';
+
+  @override
+  String get noCreateNewBudget => 'No. Create a New Budget';
+
+  @override
+  String get linkToBudgetMessage =>
+      'Link this supplier with the existing budget, Please search for budget title';
+
+  @override
+  String get selectYourBudget => 'Select your budget';
 }

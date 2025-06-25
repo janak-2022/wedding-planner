@@ -858,4 +858,16 @@ abstract interface class Translation {
   String get linkNow;
 
   String get gotoSupplier;
+
+  String get linkToBudget;
+
+  String  get linkToBudgetConfirmationMessage;
+
+  String get yesMergeWithExisting;
+
+  String get noCreateNewBudget;
+
+  String get linkToBudgetMessage;
+
+  String get selectYourBudget;
 }
