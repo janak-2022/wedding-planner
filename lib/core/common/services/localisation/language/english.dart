@@ -1276,4 +1276,17 @@ class English implements Translation {
 
   @override
   String get ourRating => 'Our Rating';
+
+  @override
+  String get supplierAnalytics => 'Supplier Analytics';
+
+  @override
+  String get erMoveSupplierSelect => 'Please select suppliers to move.';
+
+  @override
+  String get erDeleteSupplierSelect => 'Please select suppliers to delete.';
+
+  @override
+  String get deleteSupplierMessage =>
+      'Are you sure you want to delete this Supplier? This action cannot be undone.';
 }

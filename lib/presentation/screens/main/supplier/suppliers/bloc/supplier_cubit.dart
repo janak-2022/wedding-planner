@@ -4,12 +4,19 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'supplier_cubit.freezed.dart';
-
 part 'supplier_state.dart';
 
 class SupplierCubit extends Cubit<SupplierState> {
-  SupplierCubit(this._exportUC) : super(const SupplierState.initial());
+  SupplierCubit(
+    this._moveSuppliersUC,
+    this._deleteSuppliersUC,
+    this._getCountsUC,
+    this._exportUC,
+  ) : super(const SupplierState.initial());
 
+  final MoveSuppliersUC _moveSuppliersUC;
+  final DeleteSuppliersUC _deleteSuppliersUC;
+  final GetCountsUC _getCountsUC;
   final ExportUC _exportUC;
 
   final tab = ValueNotifier(SupplierTabs.status);
@@ -53,6 +60,8 @@ class SupplierCubit extends Cubit<SupplierState> {
   void getSuppliers({required SupplierTabs tab}) {}
 
   void onClearSelection() {
+    MoveDeleteAlertManager.instance.close();
+
     selection.value = false;
 
     status.value = status.value.map((e) {
@@ -93,9 +102,56 @@ class SupplierCubit extends Cubit<SupplierState> {
     return [];
   }
 
-  Future<void> onMoveSuppliers(BuildContext context) async {}
+  Future<void> onMoveSuppliers(BuildContext context) async {
+    final result = await showMoveSupplierDialog(context, tab.value);
 
-  Future<void> onDeleteSuppliers(BuildContext context) async {}
+    if (result != null) {
+      LoadingDialog(context).show();
+
+      final params = MoveDeleteParams(
+        suppliers: getSupplierIds(),
+        field: tab.value.toJson(),
+        value: result,
+      );
+
+      (await _moveSuppliersUC(params)).fold(
+        (error) {
+          error.message.showSnackBar();
+          LoadingDialog(context).hide();
+        },
+        (response) {
+          LoadingDialog(context).hide();
+          onClearSelection();
+          onRefresh();
+        },
+      );
+    }
+  }
+
+  Future<void> onDeleteSuppliers(BuildContext context) async {
+    final result = await showDeleteConfirmationDialog(
+      context,
+      message: context.strings.deleteSupplierMessage,
+    );
+
+    if (result == true) {
+      LoadingDialog(context).show();
+
+      final params = MoveDeleteParams(budgets: getSupplierIds());
+
+      (await _deleteSuppliersUC(params)).fold(
+        (error) {
+          error.message.showSnackBar();
+          LoadingDialog(context).hide();
+        },
+        (response) {
+          LoadingDialog(context).hide();
+          onClearSelection();
+          onRefresh();
+        },
+      );
+    }
+  }
 
   Future<void> onExportSuppliers(
     BuildContext context,

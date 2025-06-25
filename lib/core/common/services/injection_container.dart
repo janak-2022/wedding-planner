@@ -254,6 +254,17 @@ void _diUseCases() {
   _registerSingleton(() => GetBudgetAnalyticsUC(sl()));
   _registerSingleton(() => SearchBudgetUC(sl()));
 
+  // Supplier Use Cases
+  _registerSingleton(() => GetSuppliersUC(sl()));
+  _registerSingleton(() => CreateSupplierUC(sl()));
+  _registerSingleton(() => UpdateSupplierUC(sl()));
+  _registerSingleton(() => DeleteSupplierUC(sl()));
+  _registerSingleton(() => GetSupplierDetailsUC(sl()));
+  _registerSingleton(() => MoveSuppliersUC(sl()));
+  _registerSingleton(() => DeleteSuppliersUC(sl()));
+  _registerSingleton(() => GetSupplierAnalyticsUC(sl()));
+  _registerSingleton(() => SearchSupplierUC(sl()));
+
   // Attachment Use Cases
   _registerSingleton(() => DeleteAttachmentUC(sl()));
 
@@ -271,20 +282,7 @@ void _diPresentations() {
   _registerFactory(() => PhoneCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => PasswordCubit(sl()));
   _registerFactory(() => OnboardingQuestionsCubit(sl()));
-  _registerFactory(() => HomeCubit());
-  _registerFactory(() => ChecklistCubit(sl(), sl(), sl(), sl(), sl()));
-  _registerFactory(() => CreateChecklistCubit(sl(), sl(), sl(), sl(), sl()));
-  _registerFactory(() => SearchChecklistCubit(sl(), sl()));
-  _registerFactory(() => GuestsCubit(sl(), sl(), sl(), sl(), sl()));
-  _registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()));
-  _registerFactory(() => GuestSearchCubit(sl(), sl()));
-  _registerFactory(() => AnalyticsCubit(sl(), sl(), sl()));
-  _registerFactory(() => BudgetCubit(sl(), sl(), sl(), sl(), sl(), sl()));
-  _registerFactory(() => CreateExpenseCubit(sl(), sl(), sl(), sl(), sl()));
-  _registerFactory(() => SearchBudgetCubit(sl(), sl()));
-  _registerFactory(() => SupplierCubit(sl()));
-  _registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()));
-  _registerSingleton(() => CategoriesCubit(sl()));
+
   _registerSingleton(() => TableCubit(sl(), sl(), sl()));
   _registerSingleton(() => MenuCubit(sl(), sl(), sl()));
   _registerSingleton(() => EventCubit(sl(), sl(), sl()));
@@ -292,6 +290,36 @@ void _diPresentations() {
   _registerSingleton(() => AccommodationCubit(sl(), sl(), sl()));
   _registerSingleton(() => TagCubit(sl(), sl(), sl()));
   _registerSingleton(() => UsersCubit(sl()));
+
+  // Category Cubit
+  _registerFactory(() => CreateCategoryCubit(sl(), sl(), sl()));
+  _registerSingleton(() => CategoriesCubit(sl()));
+
+  // Home Cubit
+  _registerFactory(() => HomeCubit());
+
+  // CheckList Cubit
+  _registerFactory(() => ChecklistCubit(sl(), sl(), sl(), sl(), sl()));
+  _registerFactory(() => CreateChecklistCubit(sl(), sl(), sl(), sl(), sl()));
+  _registerFactory(() => SearchChecklistCubit(sl(), sl()));
+
+  // GuestList Cubit
+  _registerFactory(() => GuestsCubit(sl(), sl(), sl(), sl(), sl()));
+  _registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()));
+  _registerFactory(() => GuestSearchCubit(sl(), sl()));
+
+  // Budgets Cubit
+  _registerFactory(() => BudgetCubit(sl(), sl(), sl(), sl(), sl(), sl()));
+  _registerFactory(() => CreateExpenseCubit(sl(), sl(), sl(), sl(), sl()));
+  _registerFactory(() => SearchBudgetCubit(sl(), sl()));
+
+  // Suppliers Cubit
+  _registerFactory(() => SupplierCubit(sl(), sl(), sl(), sl()));
+
+  // Analytics Cubit
+  _registerFactory(() => AnalyticsCubit(sl(), sl(), sl(), sl()));
+
+  // Profile Cubit
   _registerSingleton(() => ProfileCubit(sl(), sl(), sl(), sl()));
 
   // Screens
@@ -304,22 +332,37 @@ void _diPresentations() {
   _registerSingleton(PhoneVerifyScreen.new);
   _registerSingleton(ResetPasswordScreen.new);
   _registerSingleton(OnboardingQuestionsScreen.new);
+
+  // Categories Screen
+  _registerSingleton(CategoriesScreen.new);
+  _registerSingleton(CreateCategoryScreen.new);
+
+  // Home Screen
   _registerSingleton(HomeScreen.new);
+
+  // CheckList Screen
   _registerSingleton(ChecklistScreen.new);
+  _registerSingleton(CreateChecklistScreen.new);
+  _registerSingleton(ChecklistAnalyticsScreen.new);
+  _registerSingleton(SearchChecklistScreen.new);
+
+  // GuestList Screen
   _registerSingleton(GuestsScreen.new);
   _registerSingleton(CreateGuestScreen.new);
   _registerSingleton(GuestAnalyticsScreen.new);
-  _registerSingleton(ChecklistAnalyticsScreen.new);
-  _registerSingleton(BudgetAnalyticsScreen.new);
+  _registerSingleton(SearchGuestScreen.new);
+
+  // Budget Screen
   _registerSingleton(BudgetScreen.new);
+  _registerSingleton(CreateExpenseScreen.new);
+  _registerSingleton(BudgetAnalyticsScreen.new);
+  _registerSingleton(SearchBudgetScreen.new);
+
+  // Budget Screen
   _registerSingleton(SupplierScreen.new);
+  _registerSingleton(SupplierAnalyticsScreen.new);
+
+  // Profile Screen
   _registerSingleton(ProfileScreen.new);
   _registerSingleton(ImageViewScreen.new);
-  _registerSingleton(CreateChecklistScreen.new);
-  _registerSingleton(CategoriesScreen.new);
-  _registerSingleton(CreateCategoryScreen.new);
-  _registerSingleton(CreateExpenseScreen.new);
-  _registerSingleton(SearchGuestScreen.new);
-  _registerSingleton(SearchChecklistScreen.new);
-  _registerSingleton(SearchBudgetScreen.new);
 }

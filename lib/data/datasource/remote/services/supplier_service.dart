@@ -6,8 +6,7 @@ part 'supplier_service.g.dart';
 
 @RestApi()
 abstract class SupplierService {
-  factory SupplierService(Dio dio, {required String baseUrl}) =
-      _SupplierService;
+  factory SupplierService(Dio dio, {required String baseUrl}) = _SupplierService;
 
   @POST(epCreateSupplier)
   Future<HttpResponse<GenericResponse<FileUploadData>>> createSupplier(
@@ -29,8 +28,7 @@ abstract class SupplierService {
   );
 
   @POST(epSuppliers)
-  Future<HttpResponse<GenericResponse<PaginationData<SupplierGroup>>>>
-  getSuppliers(
+  Future<HttpResponse<GenericResponse<PaginationData<SupplierGroup>>>> getSuppliers(
     @Body() PaginationParams params,
   );
 
@@ -45,13 +43,10 @@ abstract class SupplierService {
   );
 
   @POST(epSupplierAnalytics)
-  Future<HttpResponse<GenericResponse<SupplierAnalytics>>> getSupplierAnalytics(
-    @Body() AnalyticsParams params,
-  );
+  Future<HttpResponse<GenericResponse<SupplierAnalytics>>> getSupplierAnalytics();
 
   @POST(epSupplierSearch)
-  Future<HttpResponse<GenericResponse<PaginationData<Supplier>>>>
-  searchSupplier(
+  Future<HttpResponse<GenericResponse<PaginationData<Supplier>>>> searchSupplier(
     @Query(qkPage) int page,
     @Query(qkLimit) int limit,
     @Body() PaginationParams params,

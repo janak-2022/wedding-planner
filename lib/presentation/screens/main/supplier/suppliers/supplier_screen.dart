@@ -9,8 +9,7 @@ class SupplierScreen extends StatefulWidget {
   State<SupplierScreen> createState() => _SupplierScreenState();
 }
 
-class _SupplierScreenState extends State<SupplierScreen>
-    with SingleTickerProviderStateMixin {
+class _SupplierScreenState extends State<SupplierScreen> with SingleTickerProviderStateMixin {
   TabController? _tabController;
 
   final _tabKeys = List.generate(2, (_) => GlobalKey());
@@ -23,12 +22,9 @@ class _SupplierScreenState extends State<SupplierScreen>
 
     final cubit = context.read<SupplierCubit>();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (cubit.status.value.isEmpty)
-        cubit.getSuppliers(tab: SupplierTabs.status);
-      if (cubit.categories.value.isEmpty)
-        cubit.getSuppliers(tab: SupplierTabs.category);
-      if (cubit.favourites.value.isEmpty)
-        cubit.getSuppliers(tab: SupplierTabs.favorites);
+      if (cubit.status.value.isEmpty) cubit.getSuppliers(tab: SupplierTabs.status);
+      if (cubit.categories.value.isEmpty) cubit.getSuppliers(tab: SupplierTabs.category);
+      if (cubit.favourites.value.isEmpty) cubit.getSuppliers(tab: SupplierTabs.favorites);
     });
   }
 
@@ -39,7 +35,7 @@ class _SupplierScreenState extends State<SupplierScreen>
         cubit.openSortFilterDialog(context);
         break;
       case MenuType.analytics:
-        //BudgetAnalyticsRoutes().push<void>(context);
+        SupplierAnalyticsRoutes().push<void>(context);
         break;
       case MenuType.select:
         cubit.selection.value = true;
@@ -47,16 +43,16 @@ class _SupplierScreenState extends State<SupplierScreen>
           context,
           onActionSelected: (action) {
             if (action == context.strings.moveToButton) {
-              if (cubit.getSupplierIds().isNotEmpty) {
-                cubit.onMoveSuppliers(context);
-              } else {
-                context.strings.erMoveBudgetSelect.showToast();
-              }
+              //if (cubit.getSupplierIds().isNotEmpty) {
+              cubit.onMoveSuppliers(context);
+              // } else {
+              //   context.strings.erMoveSupplierSelect.showToast();
+              // }
             } else if (action == context.strings.delete) {
               if (cubit.getSupplierIds().isNotEmpty) {
                 cubit.onDeleteSuppliers(context);
               } else {
-                context.strings.erDeleteBudgetSelect.showToast();
+                context.strings.erDeleteSupplierSelect.showToast();
               }
             }
           },
@@ -102,23 +98,15 @@ class _SupplierScreenState extends State<SupplierScreen>
                     title: snapshot
                         ? '${context.strings.selected} ($count)'
                         : context.strings.supplier,
-                    onFilter: snapshot
-                        ? null
-                        : (type) => _onMenuChanged(context, type),
-                    onClose: !snapshot
-                        ? null
-                        : () {
-                            MoveDeleteAlertManager.instance.close();
-                            cubit.onClearSelection();
-                          },
+                    onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
+                    onClose: !snapshot ? null : () => cubit.onClearSelection(),
                   ),
                   floatingActionButton: snapshot
                       ? null
                       : CircleShowCase(
                           showcaseKey: _fabKey,
                           title: context.strings.tutorialSupplierAddTitle,
-                          description:
-                              context.strings.tutorialSupplierAddMessage,
+                          description: context.strings.tutorialSupplierAddMessage,
                           controller: controller,
                           child: FloatingActionButton(
                             child: const Icon(Icons.add),
@@ -141,9 +129,7 @@ class _SupplierScreenState extends State<SupplierScreen>
                               tabs: List.generate(tabs.length, (index) {
                                 return index == 0 || index == 1
                                     ? RectShowcaseWidget(
-                                        showcaseKey: index == 0
-                                            ? _tabKeys.first
-                                            : _tabKeys.last,
+                                        showcaseKey: index == 0 ? _tabKeys.first : _tabKeys.last,
                                         title: tabs[index].localizedValue(
                                           context,
                                         ),
@@ -151,26 +137,21 @@ class _SupplierScreenState extends State<SupplierScreen>
                                             ? descriptions.first
                                             : descriptions.last,
                                         controller: controller,
-                                        child: Tab(
-                                          text: tabs[index].localizedValue(
-                                            context,
-                                          ),
-                                        ),
+                                        child: Tab(text: tabs[index].localizedValue(context)),
                                       )
-                                    : Tab(
-                                        text: tabs[index].localizedValue(
-                                          context,
-                                        ),
-                                      );
+                                    : Tab(text: tabs[index].localizedValue(context));
                               }),
                               onTap: (index) {
                                 if (state.isLoading) {
-                                  _tabController?.index =
-                                      _tabController?.previousIndex ?? 0;
+                                  _tabController?.index = _tabController?.previousIndex ?? 0;
                                 } else {
                                   if (cubit.tab.value != tabs[index]) {
                                     cubit.tab.value = tabs[index];
-                                    cubit.onUpdateCounter();
+                                    if (cubit.tab.value == SupplierTabs.favorites) {
+                                      cubit.onClearSelection();
+                                    } else {
+                                      cubit.onUpdateCounter();
+                                    }
                                   }
                                 }
                               },

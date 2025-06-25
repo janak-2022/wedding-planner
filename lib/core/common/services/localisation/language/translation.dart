@@ -820,4 +820,12 @@ abstract interface class Translation {
   String get fullPayment;
 
   String get ourRating;
+
+  String get supplierAnalytics;
+
+  String get erMoveSupplierSelect;
+
+  String get erDeleteSupplierSelect;
+
+  String get deleteSupplierMessage;
 }

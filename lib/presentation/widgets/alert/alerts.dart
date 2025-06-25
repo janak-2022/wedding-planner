@@ -400,6 +400,32 @@ Future<String?> showMoveBudgetDialog(BuildContext context, BudgetTabs tab) async
   return null;
 }
 
+Future<String?> showMoveSupplierDialog(BuildContext context, SupplierTabs tab) async {
+  if (tab == SupplierTabs.status) {
+    final result = await showFixedHeightBottomSheetDialog<BudgetStatus>(
+      context,
+      child: SupplierStatusMoveWidget(),
+      fixedHeight: 450,
+    );
+
+    return result?.toJson();
+  } else if (tab == SupplierTabs.category) {
+    final cubit = context.read<CategoriesCubit>();
+
+    final result = await showFixedHeightBottomSheetDialog<Category>(
+      context,
+      child: CategorySelectionBottomSheetWidget(
+        items: cubit.items.value,
+        error: context.strings.erSelectCategoryItemEmpty,
+      ),
+      fixedHeight: 500,
+    );
+
+    return result?.id;
+  }
+  return null;
+}
+
 Future<String?> showDownloadAlert(
   BuildContext context, {
   required String filePath,
