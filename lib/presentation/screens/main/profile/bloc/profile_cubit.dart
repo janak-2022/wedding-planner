@@ -17,22 +17,17 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   Future<void> initProfile() async {
     emit(ProfileState.loading());
-    (await _getLocalProfileUC()).fold((error) {
-      error.message.showSnackBar();
-      emit(ProfileState.failed(error.message));
-    }, (response) => emit(ProfileState.success(response)));
+    (await _getLocalProfileUC()).fold(
+      (error) => emit(ProfileState.failed(error.message)),
+      (response) => emit(ProfileState.success(response)),
+    );
   }
 
   Future<void> getProfile() async {
     emit(ProfileState.loading());
     (await _getProfileUC()).fold(
-      (error) {
-        error.message.showSnackBar();
-        emit(ProfileState.failed(error.message));
-      },
-      (response) {
-        emit(ProfileState.success(response));
-      },
+      (error) => initProfile(),
+      (response) => emit(ProfileState.success(response)),
     );
   }
 
@@ -76,7 +71,7 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   void emitInitial() {
-    if(!(state is _Initial)){
+    if (!(state is _Initial)) {
       emit(const ProfileState.initial());
     }
   }
