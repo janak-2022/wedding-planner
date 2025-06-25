@@ -40,9 +40,7 @@ class GuestsCubit extends Cubit<GuestsState> {
   final relationship = ValueNotifier<List<GuestGroup>>([]);
   final accommodation = ValueNotifier<List<GuestGroup>>([]);
 
-  void onUpdateCounter() {
-    count.value = getGuestIds().length;
-  }
+  void onUpdateCounter() => count.value = getGuestIds().length;
 
   void onRefresh() {
     statusRefreshKey.currentState?.show();
@@ -52,7 +50,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     accommodationRefreshKey.currentState?.show();
   }
 
-  Future<void> onCreateGuestTap(BuildContext context) async {
+  Future<void> onCreateGuest(BuildContext context) async {
     final result = await showContactAlert(context);
     if (result == ContactType.contact) {
       final picker = FlutterNativeContactPicker();
@@ -213,20 +211,6 @@ class GuestsCubit extends Cubit<GuestsState> {
     }).toList();
   }
 
-  Future<void> openSortFilterDialog(BuildContext context) async {
-    final result = await showFixedHeightBottomSheetDialog<GuestFilterData>(
-      context,
-      child: GuestSortFilterWidget(data: filter.value),
-      isDraggable: true,
-      fixedHeight: MediaQuery.of(context).size.height * 0.9,
-    );
-
-    if (result != null) {
-      filter.value = result;
-      onRefresh();
-    }
-  }
-
   void onClearSelection() {
     selection.value = false;
 
@@ -266,6 +250,20 @@ class GuestsCubit extends Cubit<GuestsState> {
       return accommodation.value.expand((e) => e.getAccommodationGuestIds()).toList();
     }
     return [];
+  }
+
+  Future<void> openSortFilterDialog(BuildContext context) async {
+    final result = await showFixedHeightBottomSheetDialog<GuestFilterData>(
+      context,
+      child: GuestSortFilterWidget(data: filter.value),
+      isDraggable: true,
+      fixedHeight: MediaQuery.of(context).size.height * 0.9,
+    );
+
+    if (result != null) {
+      filter.value = result;
+      onRefresh();
+    }
   }
 
   Future<void> onMoveGuests(BuildContext context) async {

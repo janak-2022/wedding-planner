@@ -33,4 +33,8 @@ abstract class BudgetGroup with _$BudgetGroup {
 
     return copyWith(budgets: items);
   }
+
+  List<String> getSelectedIds(){
+    return budgets.where((e) => e.selected).map((e) => e.id).toList();
+  }
 }

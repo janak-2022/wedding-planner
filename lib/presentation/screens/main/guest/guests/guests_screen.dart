@@ -125,7 +125,7 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
                           child: FloatingActionButton(
                             child: const Icon(Icons.add),
                             heroTag: context.strings.guestList,
-                            onPressed: () => cubit.onCreateGuestTap(context),
+                            onPressed: () => cubit.onCreateGuest(context),
                           ),
                         ),
                   body: child ?? SizedBox.shrink(),

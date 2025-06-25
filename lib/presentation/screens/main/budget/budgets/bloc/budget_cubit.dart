@@ -39,29 +39,15 @@ class BudgetCubit extends Cubit<BudgetState> {
 
   void onUpdateCounter() => count.value = getBudgetIds().length;
 
-  Future<void> onCreateExpenseRouteTap(BuildContext context, {String? id, String? title}) async {
-    final result = await CreateExpenseRoute(id: id, title: title).push<Budget>(context);
-    if (result != null) {
-      onRefresh();
-    }
-  }
-
   void onRefresh() {
     statusRefreshKey.currentState?.show();
     dateRefreshKey.currentState?.show();
     categoryRefreshKey.currentState?.show();
   }
 
-  Future<void> openSortFilterDialog(BuildContext context) async {
-    final result = await showFixedHeightBottomSheetDialog<BudgetFilterData>(
-      context,
-      child: BudgetSortFilterWidget(data: filter.value),
-      isDraggable: true,
-      fixedHeight: MediaQuery.of(context).size.height * 0.9,
-    );
-
+  Future<void> onCreateBudget(BuildContext context, {String? id, String? title}) async {
+    final result = await CreateExpenseRoute(id: id, title: title).push<Budget>(context);
     if (result != null) {
-      filter.value = result;
       onRefresh();
     }
   }
@@ -158,25 +144,27 @@ class BudgetCubit extends Cubit<BudgetState> {
 
   List<String> getBudgetIds() {
     if (tab.value == BudgetTabs.status) {
-      return status.value
-          .expand((e) => e.budgets)
-          .where((e) => e.selected)
-          .map((e) => e.id)
-          .toList();
+      return status.value.expand((e) => e.getSelectedIds()).toList();
     } else if (tab.value == BudgetTabs.date) {
-      return dates.value
-          .expand((e) => e.budgets)
-          .where((e) => e.selected)
-          .map((e) => e.id)
-          .toList();
+      return dates.value.expand((e) => e.getSelectedIds()).toList();
     } else if (tab.value == BudgetTabs.category) {
-      return categories.value
-          .expand((e) => e.budgets)
-          .where((e) => e.selected)
-          .map((e) => e.id)
-          .toList();
+      return categories.value.expand((e) => e.getSelectedIds()).toList();
     }
     return [];
+  }
+
+  Future<void> openSortFilterDialog(BuildContext context) async {
+    final result = await showFixedHeightBottomSheetDialog<BudgetFilterData>(
+      context,
+      child: BudgetSortFilterWidget(data: filter.value),
+      isDraggable: true,
+      fixedHeight: MediaQuery.of(context).size.height * 0.9,
+    );
+
+    if (result != null) {
+      filter.value = result;
+      onRefresh();
+    }
   }
 
   Future<void> onMoveBudgets(BuildContext context) async {

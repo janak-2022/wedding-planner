@@ -46,7 +46,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     priorityRefreshKey.currentState?.show();
   }
 
-  Future<void> onCreateChecklistTap(BuildContext context, {String? id}) async {
+  Future<void> onCreateCheckList(BuildContext context, {String? id}) async {
     final result = await CreateChecklistRoute(id: id).push<Checklist>(context);
     if (result != null) {
       onRefresh();
@@ -160,29 +160,13 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
   List<String> getTaskIds() {
     if (tab.value == CheckListTabs.status) {
-      return status.value
-          .expand((e) => e.checklists)
-          .where((e) => e.selected)
-          .map((e) => e.id)
-          .toList();
+      return status.value.expand((e) => e.getSelectedIds()).toList();
     } else if (tab.value == CheckListTabs.date) {
-      return dates.value
-          .expand((e) => e.checklists)
-          .where((e) => e.selected)
-          .map((e) => e.id)
-          .toList();
+      return dates.value.expand((e) => e.getSelectedIds()).toList();
     } else if (tab.value == CheckListTabs.category) {
-      return categories.value
-          .expand((e) => e.checklists)
-          .where((e) => e.selected)
-          .map((e) => e.id)
-          .toList();
+      return categories.value.expand((e) => e.getSelectedIds()).toList();
     } else if (tab.value == CheckListTabs.priority) {
-      return priorities.value
-          .expand((e) => e.checklists)
-          .where((e) => e.selected)
-          .map((e) => e.id)
-          .toList();
+      return priorities.value.expand((e) => e.getSelectedIds()).toList();
     }
     return [];
   }

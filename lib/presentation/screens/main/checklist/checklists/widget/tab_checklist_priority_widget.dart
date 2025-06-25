@@ -33,7 +33,7 @@ class TabChecklistPriorityWidget extends BaseTabContainerWidget {
                         ? _ChecklistContentWidget(
                             items: snapshot,
                             onTap: (value) {
-                              cubit.onCreateChecklistTap(context, id: value.id);
+                              cubit.onCreateCheckList(context, id: value.id);
                             },
                             onSelect: (value, index) {
                               final index = snapshot.indexWhere(

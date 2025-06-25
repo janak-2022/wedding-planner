@@ -122,7 +122,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
                           child: FloatingActionButton(
                             child: const Icon(Icons.add),
                             heroTag: context.strings.checklist,
-                            onPressed: () => cubit.onCreateChecklistTap(context),
+                            onPressed: () => cubit.onCreateCheckList(context),
                           ),
                         ),
                   body: child ?? SizedBox.shrink(),

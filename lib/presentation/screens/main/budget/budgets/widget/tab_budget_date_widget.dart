@@ -34,7 +34,7 @@ class TabBudgetDateWidget extends BaseTabContainerWidget {
                         ? _BudgetContentWidget(
                             items: snapshot,
                             onTap: (value) {
-                              cubit.onCreateExpenseRouteTap(
+                              cubit.onCreateBudget(
                                 context,
                                 id: value.id,
                                 title: value.title,

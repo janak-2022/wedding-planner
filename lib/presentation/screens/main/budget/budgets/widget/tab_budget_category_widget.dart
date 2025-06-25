@@ -140,7 +140,7 @@ class _BudgetContentWidget extends StatelessWidget {
               return _BudgetCategoryWidget(
                 item: item,
                 onTap: (value) {
-                  cubit.onCreateExpenseRouteTap(context, id: value.id, title: item.title);
+                  cubit.onCreateBudget(context, id: value.id, title: item.title);
                 },
                 onSelect: (value) {
                   final items = [...group.budgets]..[i] = value;

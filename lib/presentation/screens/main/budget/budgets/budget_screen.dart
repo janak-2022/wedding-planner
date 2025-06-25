@@ -113,7 +113,7 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
                           child: FloatingActionButton(
                             child: const Icon(Icons.add),
                             heroTag: context.strings.budget,
-                            onPressed: () => cubit.onCreateExpenseRouteTap(context),
+                            onPressed: () => cubit.onCreateBudget(context),
                           ),
                         ),
                   body: Column(
