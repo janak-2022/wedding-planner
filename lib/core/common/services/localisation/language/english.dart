@@ -1252,4 +1252,16 @@ class English implements Translation {
 
   @override
   String get rejected => 'Rejected';
+
+  @override
+  String get guestListExported => 'Guest List Exported';
+
+  @override
+  String get checkListExported => 'Check List Exported';
+
+  @override
+  String get budgetsExported => 'Budgets Exported';
+
+  @override
+  String get suppliersExported => 'Suppliers Exported';
 }

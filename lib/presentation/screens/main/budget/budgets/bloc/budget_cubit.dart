@@ -232,18 +232,15 @@ class BudgetCubit extends Cubit<BudgetState> {
       },
       (response) async {
         LoadingDialog(context).hide();
-        final fileName = response.getFileName(SegmentType.budget.name);
+
         final result = await showDownloadAlert(
           context,
           filePath: response.filePath,
-          fileName: fileName,
+          fileName: response.getFileName(SegmentType.budget.name),
         );
+
         if (result?.isNotEmpty ?? false) {
-          showInformationDialog(
-            context,
-            title: context.strings.exportTitle,
-            message: context.strings.exportMessage.format([fileName]),
-          );
+          ShareHelper().shareFile(context, context.strings.budgetsExported, result ?? '');
         }
       },
     );

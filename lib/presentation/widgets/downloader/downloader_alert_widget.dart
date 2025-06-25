@@ -25,9 +25,7 @@ class _DownloaderAlertWidgetState extends State<DownloaderAlertWidget> {
     downloader.start(
       widget.filePath,
       filename: widget.fileName,
-      onComplete: (path) {
-        context.pop(widget.filePath);
-      },
+      onComplete: (path) => context.pop(path),
     );
   }
 

@@ -804,4 +804,12 @@ abstract interface class Translation {
   String get requested;
 
   String get rejected;
+
+  String get guestListExported;
+
+  String get checkListExported;
+
+  String get budgetsExported;
+
+  String get suppliersExported;
 }

@@ -252,18 +252,15 @@ class ChecklistCubit extends Cubit<ChecklistState> {
       },
       (response) async {
         LoadingDialog(context).hide();
-        final fileName = response.getFileName(SegmentType.checklist.name);
+
         final result = await showDownloadAlert(
           context,
           filePath: response.filePath,
-          fileName: fileName,
+          fileName: response.getFileName(SegmentType.checklist.name),
         );
+
         if (result?.isNotEmpty ?? false) {
-          showInformationDialog(
-            context,
-            title: context.strings.exportTitle,
-            message: context.strings.exportMessage.format([fileName]),
-          );
+          ShareHelper().shareFile(context, context.strings.checkListExported, result ?? '');
         }
       },
     );

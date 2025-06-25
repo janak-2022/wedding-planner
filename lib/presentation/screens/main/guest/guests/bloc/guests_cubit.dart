@@ -330,18 +330,15 @@ class GuestsCubit extends Cubit<GuestsState> {
       },
       (response) async {
         LoadingDialog(context).hide();
-        final fileName = response.getFileName(SegmentType.guest.name);
+
         final result = await showDownloadAlert(
           context,
           filePath: response.filePath,
-          fileName: fileName,
+          fileName: response.getFileName(SegmentType.guest.name),
         );
+
         if (result?.isNotEmpty ?? false) {
-          showInformationDialog(
-            context,
-            title: context.strings.exportTitle,
-            message: context.strings.exportMessage.format([fileName]),
-          );
+          ShareHelper().shareFile(context, context.strings.guestListExported, result ?? '');
         }
       },
     );
