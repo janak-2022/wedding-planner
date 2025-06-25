@@ -1,14 +1,14 @@
-part of 'guest_search_cubit.dart';
+part of 'search_guest_cubit.dart';
 
 @freezed
-class GuestSearchState with _$GuestSearchState {
-  const factory GuestSearchState.initial() = _Initial;
-  const factory GuestSearchState.loading() = _Loading;
-  const factory GuestSearchState.success() = _Success;
-  const factory GuestSearchState.failed() = _Failed;
+class SearchGuestState with _$SearchGuestState {
+  const factory SearchGuestState.initial() = _Initial;
+  const factory SearchGuestState.loading() = _Loading;
+  const factory SearchGuestState.success() = _Success;
+  const factory SearchGuestState.failed() = _Failed;
 }
 
-extension GuestSearchStateX on GuestSearchState {
+extension SearchGuestStateX on SearchGuestState {
   R when<R>({
     required R Function() initial,
     required R Function() loading,
@@ -20,7 +20,7 @@ extension GuestSearchStateX on GuestSearchState {
       _Loading() => loading(),
       _Success() => success(),
       _Failed() => failed(),
-      GuestSearchState() => initial(),
+      SearchGuestState() => initial(),
     };
   }
 
@@ -36,7 +36,7 @@ extension GuestSearchStateX on GuestSearchState {
       _Loading() => loading?.call() ?? orElse(),
       _Success() => success?.call() ?? orElse(),
       _Failed() => failed?.call() ?? orElse(),
-      GuestSearchState() => initial?.call() ?? orElse(),
+      SearchGuestState() => initial?.call() ?? orElse(),
     };
   }
 

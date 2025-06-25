@@ -749,6 +749,8 @@ abstract interface class Translation {
 
   String get checklistSearchHint;
 
+  String get budgetSearchHint;
+
   String get guestSearchTitle;
 
   String get guestSearchDescription;
@@ -828,4 +830,10 @@ abstract interface class Translation {
   String get erDeleteSupplierSelect;
 
   String get deleteSupplierMessage;
+
+  String get supplierSearchHint;
+
+  String get supplierSearchTitle;
+
+  String get supplierSearchDescription;
 }

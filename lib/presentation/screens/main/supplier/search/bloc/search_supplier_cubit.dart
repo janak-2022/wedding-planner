@@ -1,19 +1,17 @@
-import 'dart:async';
-
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-part 'guest_search_cubit.freezed.dart';
-part 'guest_search_state.dart';
+part 'search_supplier_state.dart';
+part 'search_supplier_cubit.freezed.dart';
 
-class GuestSearchCubit extends Cubit<GuestSearchState> {
-  GuestSearchCubit(this._searchGuestUC, this._searchHelper)
-    : super(const GuestSearchState.initial());
+class SearchSupplierCubit extends Cubit<SearchSupplierState> {
+  SearchSupplierCubit(this._searchSupplierUC, this._searchHelper)
+    : super(const SearchSupplierState.initial());
 
-  final SearchGuestUC _searchGuestUC;
+  final SearchSupplierUC _searchSupplierUC;
   final RecentSearchHelper _searchHelper;
 
   final controller = TextEditingController();
@@ -21,22 +19,22 @@ class GuestSearchCubit extends Cubit<GuestSearchState> {
   final resentSearch = ValueNotifier<List<String>>([]);
 
   Future<void> initRecentSearch() async {
-    resentSearch.value = await _searchHelper.getGuestRecentSearch();
+    resentSearch.value = await _searchHelper.getSupplierRecentSearch();
   }
 
-  late PagingController<int, Guest> pagination = PagingController<int, Guest>(
+  late PagingController<int, Supplier> pagination = PagingController<int, Supplier>(
     getNextPageKey: (state) => (state.keys?.last ?? 0) + 1,
     fetchPage: _fetchPage,
   );
 
-  Future<List<Guest>> _fetchPage(int pageKey) async {
+  Future<List<Supplier>> _fetchPage(int pageKey) async {
     final searchText = params.value.search?.trim();
 
     if (searchText == null || searchText.isEmpty) {
-      return <Guest>[];
+      return <Supplier>[];
     }
 
-    final result = await _searchGuestUC(params.value.copyWith(page: pageKey));
+    final result = await _searchSupplierUC(params.value.copyWith(page: pageKey));
 
     return result.fold(
       (error) {
@@ -44,7 +42,7 @@ class GuestSearchCubit extends Cubit<GuestSearchState> {
           error: error,
           isLoading: false,
         );
-        return <Guest>[];
+        return <Supplier>[];
       },
       (response) {
         resentSearch.value = [];
@@ -66,9 +64,9 @@ class GuestSearchCubit extends Cubit<GuestSearchState> {
     pagination.refresh();
   }
 
-  Future<void> onGuestSelect(BuildContext context, Guest item) async {
-    _searchHelper.addGuestRecentSearch(item.fullName);
-    await CreateGuestRoutes(id: item.getMainGuestId()).push<Guest>(context);
+  Future<void> onSupplierSelect(BuildContext context, Supplier item) async {
+    _searchHelper.addSupplierRecentSearch(item.fullName);
+    //await CreateSupplierRoutes(id: item.getMainGuestId()).push<Guest>(context);
   }
 
   @override

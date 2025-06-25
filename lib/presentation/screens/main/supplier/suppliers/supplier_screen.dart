@@ -43,11 +43,11 @@ class _SupplierScreenState extends State<SupplierScreen> with SingleTickerProvid
           context,
           onActionSelected: (action) {
             if (action == context.strings.moveToButton) {
-              //if (cubit.getSupplierIds().isNotEmpty) {
-              cubit.onMoveSuppliers(context);
-              // } else {
-              //   context.strings.erMoveSupplierSelect.showToast();
-              // }
+              if (cubit.getSupplierIds().isNotEmpty) {
+                cubit.onMoveSuppliers(context);
+              } else {
+                context.strings.erMoveSupplierSelect.showToast();
+              }
             } else if (action == context.strings.delete) {
               if (cubit.getSupplierIds().isNotEmpty) {
                 cubit.onDeleteSuppliers(context);
@@ -59,7 +59,7 @@ class _SupplierScreenState extends State<SupplierScreen> with SingleTickerProvid
         );
         break;
       case MenuType.search:
-        //SearchBudgetRoute().push<bool>(context);
+        SearchSupplierRoute().push<bool>(context);
         break;
       case MenuType.export:
         final result = await showExportFileAlert(context);
@@ -84,7 +84,7 @@ class _SupplierScreenState extends State<SupplierScreen> with SingleTickerProvid
     ];
 
     return ShowCaseWrapper(
-      tag: TutorialTag.supplier,
+      tag: ScreenTag.supplier,
       steps: [..._tabKeys, _fabKey],
       builder: (context, controller) {
         return ValueListenableBuilder(

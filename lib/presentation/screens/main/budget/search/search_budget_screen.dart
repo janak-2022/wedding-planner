@@ -36,7 +36,7 @@ class _SearchBudgetScreenState extends State<SearchBudgetScreen> {
           padding: const EdgeInsets.only(right: 20),
           child: SearchInputWidget(
             controller: cubit.controller,
-            hintText: context.strings.checklistSearchHint,
+            hintText: context.strings.budgetSearchHint,
             onSearch: (value) => cubit.search(text: value),
           ),
         ),

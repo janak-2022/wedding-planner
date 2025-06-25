@@ -454,7 +454,7 @@ class SearchGuestRoute extends GoRouteData with _$SearchGuestRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => sl<GuestSearchCubit>(),
+      create: (context) => sl<SearchGuestCubit>(),
       child: sl<SearchGuestScreen>(),
     );
   }
@@ -549,6 +549,22 @@ class SupplierAnalyticsRoutes extends GoRouteData with _$SupplierAnalyticsRoutes
     return BlocProvider(
       create: (context) => sl<AnalyticsCubit>(),
       child: sl<SupplierAnalyticsScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<SearchSupplierRoute>(
+  name: RoutesNames.searchSupplier,
+  path: '${RoutesNames.root}${RoutesNames.searchSupplier}',
+)
+class SearchSupplierRoute extends GoRouteData with _$SearchSupplierRoute {
+  SearchSupplierRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<SearchSupplierCubit>(),
+      child: sl<SearchSupplierScreen>(),
     );
   }
 }

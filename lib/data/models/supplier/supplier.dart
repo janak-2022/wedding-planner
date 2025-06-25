@@ -10,7 +10,7 @@ abstract class Supplier with _$Supplier {
 
   const factory Supplier({
     @JsonKey(name: '_id') @Default('') String id,
-    @Default('') String title,
+    @Default('') String fullName,
     SupplierStatus? status,
     @JsonKey(includeFromJson: false, includeToJson: false)
     @Default(false)

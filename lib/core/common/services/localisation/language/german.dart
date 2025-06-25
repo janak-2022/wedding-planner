@@ -1172,6 +1172,10 @@ class German implements Translation {
   String get checklistSearchHint => 'Suchen nach Kategorien...';
 
   @override
+  String get budgetSearchHint => 'Search for budgets...';
+
+
+  @override
   String get guestSearchTitle => 'Gäste suchen';
 
   @override
@@ -1300,4 +1304,14 @@ class German implements Translation {
   @override
   String get deleteSupplierMessage =>
       'Are you sure you want to delete this Supplier? This action cannot be undone.';
+
+  @override
+  String get supplierSearchHint => 'Search for suppliers...';
+
+  @override
+  String get supplierSearchTitle => 'Search Suppliers';
+
+  @override
+  String get supplierSearchDescription =>
+      'Type a name in the search bar\nto begin looking through your suppliers.';
 }

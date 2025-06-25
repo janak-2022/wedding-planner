@@ -306,7 +306,7 @@ void _diPresentations() {
   // GuestList Cubit
   _registerFactory(() => GuestsCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()));
-  _registerFactory(() => GuestSearchCubit(sl(), sl()));
+  _registerFactory(() => SearchGuestCubit(sl(), sl()));
 
   // Budgets Cubit
   _registerFactory(() => BudgetCubit(sl(), sl(), sl(), sl(), sl(), sl()));
@@ -315,6 +315,8 @@ void _diPresentations() {
 
   // Suppliers Cubit
   _registerFactory(() => SupplierCubit(sl(), sl(), sl(), sl()));
+  _registerFactory(() => SearchSupplierCubit(sl(), sl()));
+
 
   // Analytics Cubit
   _registerFactory(() => AnalyticsCubit(sl(), sl(), sl(), sl()));
@@ -361,6 +363,7 @@ void _diPresentations() {
   // Budget Screen
   _registerSingleton(SupplierScreen.new);
   _registerSingleton(SupplierAnalyticsScreen.new);
+  _registerSingleton(SearchSupplierScreen.new);
 
   // Profile Screen
   _registerSingleton(ProfileScreen.new);

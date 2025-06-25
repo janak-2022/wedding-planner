@@ -90,8 +90,7 @@ class AppImages {
   static const imgNoEventData = 'assets/images/img_no_event_found.svg';
   static const imgNoBudgetData = 'assets/images/img_no_budget_found.svg';
   static const imgNoSupplierData = 'assets/images/img_no_supplier_found.svg';
-  static const imgNoGuestResultData =
-      'assets/images/img_no_guest_result_found.svg';
+  static const imgNoGuestResultData = 'assets/images/img_no_guest_result_found.svg';
 }
 
 class AppVideos {}

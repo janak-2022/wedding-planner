@@ -15,12 +15,12 @@ class _SearchGuestScreenState extends State<SearchGuestScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<GuestSearchCubit>().initRecentSearch();
+    context.read<SearchGuestCubit>().initRecentSearch();
   }
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<GuestSearchCubit>();
+    final cubit = context.read<SearchGuestCubit>();
 
     return Scaffold(
       appBar: AppBar(
@@ -76,7 +76,7 @@ class _SearchListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<GuestSearchCubit>();
+    final cubit = context.read<SearchGuestCubit>();
 
     return Expanded(
       child: PagingListener(

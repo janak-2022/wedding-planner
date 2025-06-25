@@ -24,6 +24,7 @@ class PreferenceManager {
   static const String _prefGuestRecentSearch = 'guest-recent-search';
   static const String _prefChecklistRecentSearch = 'checklist-recent-search';
   static const String _prefBudgetRecentSearch = 'budget-recent-search';
+  static const String _prefSupplierRecentSearch = 'supplier-recent-search';
   static const String _prefGuestTutorial = 'guest-tutorial';
   static const String _prefCheckListTutorial = 'checklist-tutorial';
   static const String _prefBudgetTutorial = 'budget-tutorial';
@@ -187,64 +188,52 @@ class PreferenceManager {
     }
   }
 
-  Future<List<String>> addGuestRecentSearch(String item) async {
-    final searches = await _getStringListPref(_prefGuestRecentSearch);
+  Future<List<String>> addRecentSearch(ScreenTag type, String item) async {
+    final key = _getSearchPrefKey(type);
+    final searches = await _getStringListPref(key);
     final filtered = searches.where((e) => e != item).toList();
     final items = [...filtered.skip(filtered.length >= 4 ? 1 : 0), item];
-    _setPref(_prefGuestRecentSearch, items, _prefTypeStringList);
+    await _setPref(key, items, _prefTypeStringList);
     return items;
   }
 
-  Future<List<String>> getGuestRecentSearch() async {
-    final items = await _getStringListPref(_prefGuestRecentSearch);
-    return items;
+  Future<List<String>> getRecentSearch(ScreenTag type) async {
+    final key = _getSearchPrefKey(type);
+    return await _getStringListPref(key);
   }
 
-  Future<List<String>> addChecklistRecentSearch(String item) async {
-    final searches = await _getStringListPref(_prefChecklistRecentSearch);
-    final filtered = searches.where((e) => e != item).toList();
-    final items = [...filtered.skip(filtered.length >= 4 ? 1 : 0), item];
-    _setPref(_prefChecklistRecentSearch, items, _prefTypeStringList);
-    return items;
+  String _getSearchPrefKey(ScreenTag type) {
+    switch (type) {
+      case ScreenTag.guests:
+        return _prefGuestRecentSearch;
+      case ScreenTag.checklist:
+        return _prefChecklistRecentSearch;
+      case ScreenTag.budget:
+        return _prefBudgetRecentSearch;
+      case ScreenTag.supplier:
+        return _prefSupplierRecentSearch;
+    }
   }
 
-  Future<List<String>> getChecklistRecentSearch() async {
-    final items = await _getStringListPref(_prefChecklistRecentSearch);
-    return items;
-  }
-
-  Future<List<String>> addBudgetRecentSearch(String item) async {
-    final searches = await _getStringListPref(_prefBudgetRecentSearch);
-    final filtered = searches.where((e) => e != item).toList();
-    final items = [...filtered.skip(filtered.length >= 4 ? 1 : 0), item];
-    _setPref(_prefBudgetRecentSearch, items, _prefTypeStringList);
-    return items;
-  }
-
-  Future<List<String>> getBudgetRecentSearch() async {
-    final items = await _getStringListPref(_prefBudgetRecentSearch);
-    return items;
-  }
-
-  Future<void> setTutorialCompleted(TutorialTag tag, bool value) async {
+  Future<void> setTutorialCompleted(ScreenTag tag, bool value) async {
     final key = _getTutorialPrefKey(tag);
     await _setPref(key, value, _prefTypeBool);
   }
 
-  Future<bool> isTutorialCompleted(TutorialTag tag) async {
+  Future<bool> isTutorialCompleted(ScreenTag tag) async {
     final key = _getTutorialPrefKey(tag);
     return await _getBoolPref(key);
   }
 
-  String _getTutorialPrefKey(TutorialTag tag) {
+  String _getTutorialPrefKey(ScreenTag tag) {
     switch (tag) {
-      case TutorialTag.guests:
+      case ScreenTag.guests:
         return _prefGuestTutorial;
-      case TutorialTag.checklist:
+      case ScreenTag.checklist:
         return _prefCheckListTutorial;
-      case TutorialTag.budget:
+      case ScreenTag.budget:
         return _prefBudgetTutorial;
-      case TutorialTag.supplier:
+      case ScreenTag.supplier:
         return _prefSupplierTutorial;
     }
   }
