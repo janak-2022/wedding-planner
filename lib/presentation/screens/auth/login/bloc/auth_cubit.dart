@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -126,9 +125,7 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> socialLogin(
     BuildContext context, {
     required AuthType type,
-    UserCredential? data,
   }) async {
-    if (data != null) {}
   }
 
   Future<void> logout() async {

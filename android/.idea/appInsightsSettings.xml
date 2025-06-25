@@ -22,10 +22,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="de.perfect.weddingplanner" />
+                  <option name="mobileSdkAppId" value="1:978934128534:android:036339a44c4837eb7747b7" />
+                  <option name="projectId" value="perfact-wedding-planner" />
+                  <option name="projectNumber" value="978934128534" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

@@ -51,7 +51,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     if (result ?? false) {
       LoadingDialog(context).show(cancelable: false);
 
-      await _authManager.signOut();
+      //await _authManager.signOut();
 
       (await _logoutUc()).fold(
         (error) {
