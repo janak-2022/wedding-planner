@@ -790,4 +790,14 @@ abstract interface class Translation {
   String get invitationText;
 
   String get erPlanningPaymentStatus;
+
+  String get favorites;
+
+  String get totalSuppliers;
+
+  String get requested;
+
+  String get rejected;
+
+  String get identified;
 }

@@ -1231,4 +1231,19 @@ class English implements Translation {
   @override
   String get erPlanningPaymentStatus =>
       'Please change the budget status to Booked or Paid to add the payment.';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get totalSuppliers => 'Total Suppliers';
+
+  @override
+  String get identified => 'identified';
+
+  @override
+  String get rejected => 'rejected';
+
+  @override
+  String get requested => 'requested';
 }
