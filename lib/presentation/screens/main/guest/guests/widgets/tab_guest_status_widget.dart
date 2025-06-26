@@ -13,7 +13,7 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.statusRefreshKey,
-      onRefresh: () => cubit.getGuests(refresh: true),
+      onRefresh: () async => await cubit.getGuests(tab: GuestTabs.status, refresh: true),
       child: BlocBuilder<GuestsCubit, GuestsState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.status.value.isEmpty,
@@ -31,7 +31,16 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
                     children: [
                       _CountsHeaderWidget(),
                       SizedBox(height: 16),
-                      _GuestStatusContentWidget(items: snapshot),
+                      snapshot.isNotEmpty
+                          ? _GuestStatusContentWidget(items: snapshot)
+                          : Padding(
+                              padding: const EdgeInsets.only(top: 100),
+                              child: NoDataFoundWidget(
+                                image: AppImages.imgNoGuestData,
+                                title: context.strings.noGuestTitle,
+                                description: context.strings.noGuestDescription,
+                              ),
+                            ),
                       SizedBox(height: cubit.selection.value ? 80 : 70),
                     ],
                   );
@@ -69,6 +78,7 @@ class _CountsHeaderWidget extends StatelessWidget {
 
         return CountHeaderWidget(
           title: context.strings.totalGuests,
+          total: snapshot.total,
           items: List.generate(counts.length, (index) {
             return CountData(
               count: counts[index].count,
@@ -137,11 +147,7 @@ class _GuestStatusContentWidget extends StatelessWidget {
                 cubit.status.value = [...cubit.status.value]..[index] = t;
                 cubit.onUpdateCounter();
               } else {
-                if (value.mainGuest != null) {
-                  cubit.onGuestDetails(context, id: value.mainGuest?.id);
-                } else {
-                  cubit.onGuestDetails(context, id: value.id);
-                }
+                cubit.onGuestDetails(context, id: value.mainGuest?.id ?? value.id);
               }
             },
           ),
@@ -267,9 +273,7 @@ class _GuestInfoWidget extends StatelessWidget {
             child: Icon(
               Icons.arrow_back_ios_new_rounded,
               size: 16,
-              color: item.companions.isNotEmpty
-                  ? AppColors.cInputIcon
-                  : Colors.transparent,
+              color: item.companions.isNotEmpty ? AppColors.cInputIcon : Colors.transparent,
             ),
           ),
         ],

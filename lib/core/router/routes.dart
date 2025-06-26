@@ -32,15 +32,31 @@ class Routes {
 
       final protectedRoutes = [
         '${RoutesNames.root}${RoutesNames.home}',
+
         '${RoutesNames.root}${RoutesNames.checklist}',
+        '${RoutesNames.root}${RoutesNames.createChecklist}',
+        '${RoutesNames.root}${RoutesNames.checklistAnalytics}',
+        '${RoutesNames.root}${RoutesNames.searchChecklist}',
+
         '${RoutesNames.root}${RoutesNames.guests}',
+        '${RoutesNames.root}${RoutesNames.createGuest}',
+        '${RoutesNames.root}${RoutesNames.guestAnalytics}',
+        '${RoutesNames.root}${RoutesNames.searchGuest}',
+
         '${RoutesNames.root}${RoutesNames.budget}',
+        '${RoutesNames.root}${RoutesNames.createExpense}',
+        '${RoutesNames.root}${RoutesNames.budgetAnalytics}',
+        '${RoutesNames.root}${RoutesNames.searchBudget}',
+
         '${RoutesNames.root}${RoutesNames.supplier}',
+        '${RoutesNames.root}${RoutesNames.createSupplier}',
+        '${RoutesNames.root}${RoutesNames.supplierAnalytics}',
+        '${RoutesNames.root}${RoutesNames.searchSupplier}',
+
         '${RoutesNames.root}${RoutesNames.profile}',
         '${RoutesNames.root}${RoutesNames.imageView}',
-        '${RoutesNames.root}${RoutesNames.guestAnalytics}',
-        '${RoutesNames.root}${RoutesNames.checklistAnalytics}',
-        '${RoutesNames.root}${RoutesNames.budgetAnalytics}',
+        '${RoutesNames.root}${RoutesNames.categories}',
+        '${RoutesNames.root}${RoutesNames.createCategories}',
       ];
 
       return aCubit.state.maybeWhen(

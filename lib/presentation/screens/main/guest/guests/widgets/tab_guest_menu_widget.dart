@@ -11,7 +11,7 @@ class TabGuestMenuWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.menuRefreshKey,
-      onRefresh: () => cubit.getGuests(refresh: true),
+      onRefresh: () async => await cubit.getGuests(tab: GuestTabs.menu, refresh: true),
       child: BlocBuilder<GuestsCubit, GuestsState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.menu.value.isEmpty,
@@ -29,7 +29,16 @@ class TabGuestMenuWidget extends BaseTabContainerWidget {
                     children: [
                       _CountsHeaderWidget(),
                       SizedBox(height: 16),
-                      _GuestMenuContentWidget(items: snapshot),
+                      snapshot.isNotEmpty
+                          ? _GuestMenuContentWidget(items: snapshot)
+                          : Padding(
+                              padding: const EdgeInsets.only(top: 100),
+                              child: NoDataFoundWidget(
+                                image: AppImages.imgNoGuestData,
+                                title: context.strings.noGuestTitle,
+                                description: context.strings.noGuestDescription,
+                              ),
+                            ),
                       SizedBox(height: cubit.selection.value ? 80 : 70),
                     ],
                   );
@@ -67,6 +76,7 @@ class _CountsHeaderWidget extends StatelessWidget {
 
         return CountHeaderWidget(
           title: context.strings.totalGuests,
+          total: snapshot.total,
           items: List.generate(counts.length, (index) {
             return CountData(
               count: counts[index].count,
@@ -97,9 +107,7 @@ class _GuestMenuContentWidget extends StatelessWidget {
         final item = items[index];
 
         return CollapsibleSectionWidget(
-          title: item.groupName.isNotEmpty
-              ? item.groupName
-              : context.strings.others,
+          title: item.groupName.isNotEmpty ? item.groupName : context.strings.others,
           count: item.count.toString(),
           selectionWidget: cubit.selection.value
               ? Padding(

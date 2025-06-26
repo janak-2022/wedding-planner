@@ -14,7 +14,7 @@ class GuestSortFilterWidget extends StatefulWidget {
 class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
   final sortBy = ValueNotifier<DropDown?>(null);
   final status = ValueNotifier<Status?>(null);
-  final ageRange = ValueNotifier(const RangeValues(0, 100));
+  final ageRange = ValueNotifier(Constants.age);
   final ageGroup = ValueNotifier<AgeGroup?>(null);
   final gender = ValueNotifier<Gender?>(null);
   final table = ValueNotifier<DropDown?>(null);
@@ -29,10 +29,7 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
 
     sortBy.value = widget.data.sortBy;
     status.value = widget.data.status;
-    ageRange.value = RangeValues(
-      widget.data.minAge.toDouble(),
-      widget.data.maxAge.toDouble(),
-    );
+    ageRange.value = widget.data.age;
     ageGroup.value = widget.data.ageGroup;
     gender.value = widget.data.gender;
     table.value = widget.data.table;
@@ -45,7 +42,7 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
   void _onResetFilter() {
     sortBy.value = null;
     status.value = null;
-    ageRange.value = const RangeValues(0, 100);
+    ageRange.value = Constants.age;
     ageGroup.value = null;
     gender.value = null;
     table.value = null;
@@ -59,8 +56,7 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
     final data = GuestFilterData(
       sortBy: sortBy.value,
       status: status.value,
-      minAge: ageRange.value.start.toInt(),
-      maxAge: ageRange.value.end.toInt(),
+      age: ageRange.value,
       ageGroup: ageGroup.value,
       gender: gender.value,
       table: table.value,
@@ -253,7 +249,7 @@ class _StatusFilterWidget extends StatelessWidget {
 class _AgeRangeWidget extends StatelessWidget {
   const _AgeRangeWidget({required this.valueNotifier});
 
-  final ValueNotifier<RangeValues> valueNotifier;
+  final ValueNotifier<Range> valueNotifier;
 
   @override
   Widget build(BuildContext context) {
@@ -277,7 +273,7 @@ class _AgeRangeWidget extends StatelessWidget {
                 children: [
                   Text('0', style: context.textStyles.textStyle12),
                   Text(
-                    '${context.strings.age}: ${snapshot.start.round()} - ${snapshot.end >= 100 ? '100+' : snapshot.end.round()}',
+                    '${context.strings.age}: ${snapshot.min} - ${snapshot.max >= 100 ? '100+' : snapshot.max}',
                     style: context.textStyles.textStyle12.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -288,16 +284,12 @@ class _AgeRangeWidget extends StatelessWidget {
             ),
             SizedBox(height: 10),
             RangeSlider(
-              values: snapshot,
+              values: RangeValues(snapshot.min.toDouble(), snapshot.max.toDouble()),
               min: 0,
               max: 100,
               divisions: 100,
-              labels: RangeLabels(
-                snapshot.start.round().toString(),
-                snapshot.end >= 100 ? '100+' : snapshot.end.round().toString(),
-              ),
               onChanged: (RangeValues values) {
-                valueNotifier.value = values;
+                valueNotifier.value = Range(min: values.start.toInt(), max: values.end.toInt());
               },
             ),
           ],

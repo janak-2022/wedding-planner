@@ -31,4 +31,8 @@ abstract class ChecklistGroup with _$ChecklistGroup {
 
     return copyWith(checklists: items);
   }
+
+  List<String> getSelectedIds(){
+    return checklists.where((e) => e.selected).map((e) => e.id).toList();
+  }
 }

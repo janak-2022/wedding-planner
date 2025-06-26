@@ -16,19 +16,28 @@ class OnboardingQuestionSeasonWidget extends StatelessWidget {
       context.strings.spring,
     ];
 
-    return WeddingQuestionWidget(
-      title: context.strings.weddingSeasonTitle,
-      description: context.strings.weddingSeasonSubtitle,
-      child: ValueListenableBuilder(
-        valueListenable: cubit.season,
-        builder: (context, snapshot, _) {
-          return ItemSelectionListWidget(
-            items: seasons,
-            value: snapshot.text,
-            onChanged: (value, index) => cubit.season.text = value,
-          );
-        },
-      ),
+    return Column(
+      children: [
+        WeddingQuestionWidget(
+          title: context.strings.weddingSeasonTitle,
+          description: context.strings.weddingSeasonSubtitle,
+          child: ValueListenableBuilder(
+            valueListenable: cubit.season,
+            builder: (context, snapshot, _) {
+              return ItemSelectionListWidget(
+                items: seasons,
+                value: snapshot.text,
+                onChanged: (value, index) {
+                  cubit.season.text = value;
+                  cubit.onNextPressed(context);
+                },
+              );
+            },
+          ),
+        ),
+        Spacer(),
+        QuestionsBottomButtonWidget(submit: false),
+      ],
     );
   }
 }

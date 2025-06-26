@@ -19,7 +19,14 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
   void initState() {
     super.initState();
     _tabController = TabController(length: 4, vsync: this);
-    context.read<ChecklistCubit>().getChecklists();
+
+    final cubit = context.read<ChecklistCubit>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (cubit.status.value.isEmpty) cubit.getChecklists(tab: CheckListTabs.status);
+      if (cubit.dates.value.isEmpty) cubit.getChecklists(tab: CheckListTabs.date);
+      if (cubit.categories.value.isEmpty) cubit.getChecklists(tab: CheckListTabs.category);
+      if (cubit.priorities.value.isEmpty) cubit.getChecklists(tab: CheckListTabs.priority);
+    });
   }
 
   @override
@@ -75,12 +82,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
   Widget build(BuildContext context) {
     final cubit = context.read<ChecklistCubit>();
 
-    final tabs = [
-      context.strings.status,
-      context.strings.date,
-      context.strings.category,
-      context.strings.priority,
-    ];
+    final tabs = CheckListTabs.values;
 
     final descriptions = [
       context.strings.tutorialCheckListStatus,
@@ -88,7 +90,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
     ];
 
     return ShowCaseWrapper(
-      tag: TutorialTag.checklist,
+      tag: ScreenTag.checklist,
       steps: [..._tabKeys, _fabKey],
       builder: (context, controller) {
         return ValueListenableBuilder(
@@ -120,7 +122,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
                           child: FloatingActionButton(
                             child: const Icon(Icons.add),
                             heroTag: context.strings.checklist,
-                            onPressed: () => cubit.onCreateChecklistTap(context),
+                            onPressed: () => cubit.onCreateCheckList(context),
                           ),
                         ),
                   body: child ?? SizedBox.shrink(),
@@ -141,23 +143,24 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
                             return index == 0 || index == 1
                                 ? RectShowcaseWidget(
                                     showcaseKey: index == 0 ? _tabKeys.first : _tabKeys.last,
-                                    title: tabs[index],
+                                    title: tabs[index].localizedValue(context),
                                     description: index == 0
                                         ? descriptions.first
                                         : descriptions.last,
                                     controller: controller,
-                                    child: Tab(text: tabs[index]),
+                                    child: Tab(text: tabs[index].localizedValue(context)),
                                   )
-                                : Tab(text: tabs[index]);
+                                : Tab(text: tabs[index].localizedValue(context));
                           }),
                           onTap: (index) {
-                            if (state.isLoading || state.isRefreshing) {
+                            if (state.isLoading) {
                               _tabController?.index = _tabController?.previousIndex ?? 0;
                             } else {
-                              cubit.currentPage.value = index;
-                              cubit.getChecklists();
+                              if (cubit.tab.value != tabs[index]) {
+                                cubit.tab.value = tabs[index];
+                                cubit.onUpdateCounter();
+                              }
                             }
-                            cubit.onUpdateCounter();
                           },
                         ),
                       );

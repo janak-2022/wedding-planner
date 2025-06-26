@@ -58,7 +58,7 @@ class _WeddingPlannerAppState extends State<WeddingPlannerApp> {
             debugShowCheckedModeBanner: false,
             onGenerateTitle: (context) => context.strings.appName,
             theme: tCubit.state,
-            locale: lCubit.locale,
+            locale: lCubit.state,
             localizationsDelegates: AppLocalization.delegates,
             supportedLocales: AppLocalization.supportedLanguages.map((e) => e.locale),
             routerConfig: Routes().router,

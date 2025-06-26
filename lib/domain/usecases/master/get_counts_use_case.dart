@@ -19,4 +19,8 @@ class GetCountsUC extends UseCaseWithParams<CountsData, SegmentType> {
   Future<CountsData> getBudgetCounts() async {
     return (await call(SegmentType.budget)).fold((e) => CountsData(), (response) => response);
   }
+
+  Future<CountsData> getSupplierCounts() async {
+    return (await call(SegmentType.supplier)).fold((e) => CountsData(), (response) => response);
+  }
 }

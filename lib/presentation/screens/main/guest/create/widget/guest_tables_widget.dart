@@ -56,6 +56,12 @@ class GuestTablesWidget extends StatelessWidget {
                     SvgPicture.asset(AppIcons.icTable),
                     const SizedBox(width: 10),
                     Text(item.name, style: context.textStyles.textStyle16),
+                    Spacer(),
+                    Text(
+                      context.strings.outOf.format([item.allocated, item.capacity]),
+                      style: context.textStyles.textStyle16,
+                    ),
+                    SizedBox(width: 10),
                   ],
                 );
               },
@@ -73,11 +79,15 @@ class GuestTablesWidget extends StatelessWidget {
   }
 
   Future<void> _showTableBottomSheetDialog(BuildContext context, {DropDown? item}) async {
-    await showFixedHeightBottomSheetDialog<DropDown>(
+    final result = await showFixedHeightBottomSheetDialog<DropDown>(
       context,
       fixedHeight: 320,
       child: _TableCreateWidget(item: item),
     );
+
+    if (result != null) {
+      table.value = result;
+    }
   }
 }
 

@@ -109,6 +109,8 @@ abstract interface class Translation {
 
   String get loginSubtitle;
 
+  String get rememberMe;
+
   String get forgotPassword;
 
   String get or;
@@ -671,7 +673,9 @@ abstract interface class Translation {
 
   String get tutorialSupplierCategory;
 
-  String get tutorialSupplierAdd;
+  String get tutorialSupplierAddTitle;
+
+  String get tutorialSupplierAddMessage;
 
   String get previous;
 
@@ -745,6 +749,8 @@ abstract interface class Translation {
 
   String get checklistSearchHint;
 
+  String get budgetSearchHint;
+
   String get guestSearchTitle;
 
   String get guestSearchDescription;
@@ -791,13 +797,77 @@ abstract interface class Translation {
 
   String get erPlanningPaymentStatus;
 
-  String get favorites;
+  String get outOf;
 
-  String get totalSuppliers;
+  String get favourite;
+
+  String get identified;
 
   String get requested;
 
   String get rejected;
 
-  String get identified;
+  String get guestListExported;
+
+  String get checkListExported;
+
+  String get budgetsExported;
+
+  String get suppliersExported;
+
+  String get noPayment;
+
+  String get partial;
+
+  String get fullPayment;
+
+  String get ourRating;
+
+  String get supplierAnalytics;
+
+  String get erMoveSupplierSelect;
+
+  String get erDeleteSupplierSelect;
+
+  String get deleteSupplierMessage;
+
+  String get supplierSearchHint;
+
+  String get supplierSearchTitle;
+
+  String get supplierSearchDescription;
+
+  String get addSupplier;
+
+  String get editSupplier;
+
+  String get deleteSupplier;
+
+  String get supplierName;
+
+  String get socialMedia;
+
+  String get website;
+
+  String get markAsFavourite;
+
+  String get rating;
+
+  String get budgetAlreadyAdded;
+
+  String get linkNow;
+
+  String get gotoSupplier;
+
+  String get linkToBudget;
+
+  String  get linkToBudgetConfirmationMessage;
+
+  String get yesMergeWithExisting;
+
+  String get noCreateNewBudget;
+
+  String get linkToBudgetMessage;
+
+  String get selectYourBudget;
 }

@@ -20,7 +20,7 @@ class English implements Translation {
   String get logout => 'Logout';
 
   @override
-  String get logoutMessage => 'Are you sure you want to logout?';
+  String get logoutMessage => 'Oh no! You\'re leaving...Are you sure you want to logout?';
 
   @override
   String get erPhoneNumberEmpty => 'Phone number cannot be empty.';
@@ -173,6 +173,9 @@ class English implements Translation {
 
   @override
   String get loginSubtitle => 'Continue your wedding journey with us.';
+
+  @override
+  String get rememberMe => 'Remember Me';
 
   @override
   String get forgotPassword => 'Forgot Password?';
@@ -1039,8 +1042,11 @@ class English implements Translation {
       'By simple click on the Category you can directly see all the status of the supplier data.';
 
   @override
-  String get tutorialSupplierAdd =>
-      'Lorem Ipsum is simply dummy text of the printing and typesetting industry here..';
+  String get tutorialSupplierAddTitle => 'Add New Supplier';
+
+  @override
+  String get tutorialSupplierAddMessage =>
+      'Add the desired supplier you have set for the wedding to plan things further.';
 
   @override
   String get previous => 'Previous';
@@ -1155,6 +1161,9 @@ class English implements Translation {
   String get checklistSearchHint => 'Search for Categories...';
 
   @override
+  String get budgetSearchHint => 'Search for budgets...';
+
+  @override
   String get guestSearchTitle => 'Search Guests';
 
   @override
@@ -1233,17 +1242,117 @@ class English implements Translation {
       'Please change the budget status to Booked or Paid to add the payment.';
 
   @override
-  String get favorites => 'Favorites';
+  String get outOf => '%s out of %s';
 
   @override
-  String get totalSuppliers => 'Total Suppliers';
+  String get favourite => 'Favourite';
 
   @override
-  String get identified => 'identified';
+  String get identified => 'Identified';
 
   @override
-  String get rejected => 'rejected';
+  String get requested => 'Requested';
 
   @override
-  String get requested => 'requested';
+  String get rejected => 'Rejected';
+
+  @override
+  String get guestListExported => 'Guest List Exported';
+
+  @override
+  String get checkListExported => 'Check List Exported';
+
+  @override
+  String get budgetsExported => 'Budgets Exported';
+
+  @override
+  String get suppliersExported => 'Suppliers Exported';
+
+  @override
+  String get noPayment => 'No Payment';
+
+  @override
+  String get partial => 'Partial';
+
+  @override
+  String get fullPayment => 'Full Payment';
+
+  @override
+  String get ourRating => 'Our Rating';
+
+  @override
+  String get supplierAnalytics => 'Supplier Analytics';
+
+  @override
+  String get erMoveSupplierSelect => 'Please select suppliers to move.';
+
+  @override
+  String get erDeleteSupplierSelect => 'Please select suppliers to delete.';
+
+  @override
+  String get deleteSupplierMessage =>
+      'Are you sure you want to delete this Supplier? This action cannot be undone.';
+
+  @override
+  String get supplierSearchHint => 'Search for suppliers...';
+
+  @override
+  String get supplierSearchTitle => 'Search Suppliers';
+
+  @override
+  String get supplierSearchDescription =>
+      'Type a name in the search bar\nto begin looking through your suppliers.';
+
+  @override
+  String get addSupplier => 'Add Supplier';
+
+  @override
+  String get editSupplier => 'Edit Supplier';
+
+  @override
+  String get deleteSupplier => 'Delete Supplier';
+
+  @override
+  String get supplierName => 'Supplier Name';
+
+  @override
+  String get socialMedia => 'Social Media';
+
+  @override
+  String get website => 'Website';
+
+  @override
+  String get markAsFavourite => 'Mark as Favourite';
+
+  @override
+  String get rating => 'Rating';
+
+  @override
+  String get budgetAlreadyAdded => 'Budget already added?';
+
+  @override
+  String get linkNow => 'Link Now';
+
+  @override
+  String get gotoSupplier => 'Go to Supplier';
+
+  @override
+  String get linkToBudget => 'Link to Budget';
+
+  @override
+  String get linkToBudgetConfirmationMessage =>
+      'Do you want to merge the item with the existing budget?';
+
+  @override
+  String get yesMergeWithExisting => 'Yes, Merge with Existing Item';
+
+  @override
+  String get noCreateNewBudget => 'No. Create a New Budget';
+
+  @override
+  String get linkToBudgetMessage =>
+      'Link this supplier with the existing budget, Please search for budget title';
+
+  @override
+  String get selectYourBudget => 'Select your budget';
 }

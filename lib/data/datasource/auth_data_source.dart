@@ -9,6 +9,8 @@ abstract interface class AuthDataSource {
 
   Future<InitialData> setLanguageAndCurrency(LanguageAndCurrency params);
 
+  Future<LoginParams> getLoginParams();
+
   Future<BaseResponse> login(LoginParams params);
 
   Future<BaseResponse> signup(RegisterParams params);
@@ -26,12 +28,12 @@ class AuthDataSourceImpl implements AuthDataSource {
   AuthDataSourceImpl(
     this._networkInfo,
     this._preference,
-    this._retrofitService,
+    this._apis,
   );
 
   final NetworkInfo _networkInfo;
   final PreferenceManager _preference;
-  final RetrofitService _retrofitService;
+  final AuthService _apis;
 
   @override
   Future<InitialData> setIntroCompleted() async {
@@ -65,12 +67,20 @@ class AuthDataSourceImpl implements AuthDataSource {
   }
 
   @override
+  Future<LoginParams> getLoginParams() async {
+    return await _preference.getLoginParams();
+  }
+
+  @override
   Future<BaseResponse> login(LoginParams params) async {
     try {
       final response = await request<BaseResponse>(
         _networkInfo,
-        () => _retrofitService.login(params),
+        () => _apis.login(params),
       );
+
+      final countryCode = params.countryDialCode?.replaceAll('+', '');
+      _preference.setLoginParams(params.copyWith(countryDialCode: countryCode));
 
       await _preference.setToken(response.token);
 
@@ -92,7 +102,7 @@ class AuthDataSourceImpl implements AuthDataSource {
 
       final response = await request<BaseResponse>(
         _networkInfo,
-        () => _retrofitService.signup(body),
+        () => _apis.signup(body),
       );
 
       await _preference.setToken(response.token);
@@ -109,7 +119,7 @@ class AuthDataSourceImpl implements AuthDataSource {
   Future<BaseResponse> resendCode(VerificationParams params) async {
     try {
       final response = await request<BaseResponse>(_networkInfo, () {
-        return _retrofitService.resendCode(params);
+        return _apis.resendCode(params);
       });
 
       return response;
@@ -124,7 +134,7 @@ class AuthDataSourceImpl implements AuthDataSource {
   Future<BaseResponse> verifyCode(VerificationParams params) async {
     try {
       final response = await request<BaseResponse>(_networkInfo, () {
-        return _retrofitService.verifyCode(params);
+        return _apis.verifyCode(params);
       });
 
       await _preference.setToken(response.token);
@@ -144,7 +154,7 @@ class AuthDataSourceImpl implements AuthDataSource {
     try {
       final response = await request<GenericResponse<VerificationData>>(
         _networkInfo,
-        () => _retrofitService.validateCode(params),
+        () => _apis.validateCode(params),
       );
 
       await _preference.setToken(response.token);

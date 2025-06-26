@@ -11,16 +11,16 @@ abstract interface class AccommodationDataSource {
 }
 
 class AccommodationDataSourceImpl implements AccommodationDataSource {
-  AccommodationDataSourceImpl(this._networkInfo, this._retrofitService);
+  AccommodationDataSourceImpl(this._networkInfo, this._apis);
 
   final NetworkInfo _networkInfo;
-  final RetrofitService _retrofitService;
+  final MasterService _apis;
 
   @override
   Future<List<DropDown>> getAccommodations() async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getAccommodation(
+        return _apis.getAccommodation(
           PaginationParams(pagination: false),
         );
       });
@@ -39,7 +39,7 @@ class AccommodationDataSourceImpl implements AccommodationDataSource {
   ) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.createAccommodation(params);
+        return _apis.createAccommodation(params);
       });
 
       final data = DropDown(
@@ -62,7 +62,7 @@ class AccommodationDataSourceImpl implements AccommodationDataSource {
   ) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateAccommodation(params.id ?? '', params);
+        return _apis.updateAccommodation(params.id ?? '', params);
       });
 
       final data = DropDown(

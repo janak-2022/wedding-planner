@@ -15,17 +15,17 @@ abstract interface class WeddingDataSource {
 }
 
 class WeddingDataSourceImpl implements WeddingDataSource {
-  WeddingDataSourceImpl(this._networkInfo, this._preference, this._retrofitService);
+  WeddingDataSourceImpl(this._networkInfo, this._preference, this._apis);
 
   final NetworkInfo _networkInfo;
   final PreferenceManager _preference;
-  final RetrofitService _retrofitService;
+  final WeddingService _apis;
 
   @override
   Future<GenericResponse<Wedding>> getWeddingDetails() async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getWeddingDetails();
+        return _apis.getWeddingDetails();
       });
 
       final data = await _preference.getUserProfile();
@@ -46,7 +46,7 @@ class WeddingDataSourceImpl implements WeddingDataSource {
   Future<BaseResponse> createWedding(WeddingParams params) async {
     try {
       final response = await request<BaseResponse>(_networkInfo, () {
-        return _retrofitService.createWedding(params);
+        return _apis.createWedding(params);
       });
 
       final data = await _preference.getUserProfile();
@@ -66,7 +66,7 @@ class WeddingDataSourceImpl implements WeddingDataSource {
   Future<BaseResponse> updateWedding(WeddingParams params) async {
     try {
       final response = await request<BaseResponse>(_networkInfo, () {
-        return _retrofitService.updateWedding(params);
+        return _apis.updateWedding(params);
       });
 
       await getWeddingDetails();
@@ -83,7 +83,7 @@ class WeddingDataSourceImpl implements WeddingDataSource {
   Future<List<WeddingUsers>> getWeddingUsers() async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getWeddingUsers();
+        return _apis.getWeddingUsers();
       });
 
       return response.data ?? [];

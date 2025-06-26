@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -142,16 +141,6 @@ Future<T?> showCustomDialog<T>(
   );
 }
 
-Future<bool?> showLogoutDialog(BuildContext context) {
-  return showConfirmationDialog(
-    context,
-    title: context.strings.logout,
-    message: context.strings.logoutMessage,
-    negativeLabel: context.strings.cancel,
-    positiveLabel: context.strings.logout,
-  );
-}
-
 Future<bool?> showInvitationInformationDialog(BuildContext context, {required String message}) {
   return showInformationDialog(
     context,
@@ -190,6 +179,37 @@ Future<bool?> showDeleteConfirmationDialog(BuildContext context, {required Strin
   );
 }
 
+
+Future<bool?> showLogoutDialog(BuildContext context) {
+  return showCustomDialog(
+    context,
+    icon: AppIcons.icLogout,
+    iconColor: AppColors.cRed,
+    title: context.strings.logout,
+    message: context.strings.logoutMessage,
+    actions: Row(
+      children: [
+        Expanded(
+          child: ButtonWidget.outline(
+            text: context.strings.no,
+            autoResize: false,
+            onPressed: () => context.pop(false),
+          ),
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          child: ButtonWidget.elevated(
+            text: context.strings.yes,
+            autoResize: false,
+            onPressed: () => context.pop(true),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+
 Future<MenuType?> showMenuDialog(BuildContext context) async {
   return await showBottomSheetDialog<MenuType>(
     context,
@@ -199,8 +219,8 @@ Future<MenuType?> showMenuDialog(BuildContext context) async {
   );
 }
 
-Future<String?> showMoveGuestDialog(BuildContext context, int position, int count) async {
-  if (position == 0) {
+Future<String?> showMoveGuestDialog(BuildContext context, GuestTabs tab, int count) async {
+  if (tab == GuestTabs.status) {
     final result = await showFixedHeightBottomSheetDialog<Status>(
       context,
       child: GuestStatusMoveWidget(),
@@ -208,7 +228,7 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position, int coun
     );
 
     return result?.toJson();
-  } else if (position == 1) {
+  } else if (tab == GuestTabs.table) {
     final cubit = context.read<TableCubit>();
 
     final result = await showFixedHeightBottomSheetDialog<DropDown>(
@@ -239,7 +259,7 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position, int coun
     );
 
     return result?.id;
-  } else if (position == 2) {
+  } else if (tab == GuestTabs.menu) {
     final cubit = context.read<MenuCubit>();
 
     final result = await showFixedHeightBottomSheetDialog<DropDown>(
@@ -254,7 +274,7 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position, int coun
     );
 
     return result?.id;
-  } else if (position == 3) {
+  } else if (tab == GuestTabs.relationship) {
     final cubit = context.read<RelationshipCubit>();
 
     final result = await showFixedHeightBottomSheetDialog<DropDown>(
@@ -269,7 +289,7 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position, int coun
     );
 
     return result?.id;
-  } else if (position == 4) {
+  } else if (tab == GuestTabs.accommodation) {
     final cubit = context.read<AccommodationCubit>();
 
     final result = await showFixedHeightBottomSheetDialog<DropDown>(
@@ -304,8 +324,8 @@ Future<String?> showMoveGuestDialog(BuildContext context, int position, int coun
   return null;
 }
 
-Future<String?> showMoveTaskDialog(BuildContext context, int position) async {
-  if (position == 0) {
+Future<String?> showMoveTaskDialog(BuildContext context, CheckListTabs tab) async {
+  if (tab == CheckListTabs.status) {
     final result = await showFixedHeightBottomSheetDialog<TaskStatus>(
       context,
       child: ChecklistStatusMoveWidget(),
@@ -313,7 +333,7 @@ Future<String?> showMoveTaskDialog(BuildContext context, int position) async {
     );
 
     return result?.toJson();
-  } else if (position == 1) {
+  } else if (tab == CheckListTabs.date) {
     final result = await showFixedHeightBottomSheetDialog<DateTime>(
       context,
       child: DateMoveWidget(),
@@ -321,7 +341,7 @@ Future<String?> showMoveTaskDialog(BuildContext context, int position) async {
     );
 
     return result?.toIso8601String();
-  } else if (position == 2) {
+  } else if (tab == CheckListTabs.category) {
     final cubit = context.read<CategoriesCubit>();
 
     final result = await showFixedHeightBottomSheetDialog<Category>(
@@ -334,7 +354,7 @@ Future<String?> showMoveTaskDialog(BuildContext context, int position) async {
     );
 
     return result?.id;
-  } else if (position == 3) {
+  } else if (tab == CheckListTabs.priority) {
     final result = await showFixedHeightBottomSheetDialog<TaskPriority>(
       context,
       child: ChecklistPriorityMoveWidget(),
@@ -346,8 +366,8 @@ Future<String?> showMoveTaskDialog(BuildContext context, int position) async {
   return null;
 }
 
-Future<String?> showMoveBudgetDialog(BuildContext context, int position) async {
-  if (position == 0) {
+Future<String?> showMoveBudgetDialog(BuildContext context, BudgetTabs tab) async {
+  if (tab == BudgetTabs.status) {
     final result = await showFixedHeightBottomSheetDialog<BudgetStatus>(
       context,
       child: BudgetStatusMoveWidget(),
@@ -355,7 +375,7 @@ Future<String?> showMoveBudgetDialog(BuildContext context, int position) async {
     );
 
     return result?.toJson();
-  } else if (position == 1) {
+  } else if (tab == BudgetTabs.date) {
     final result = await showFixedHeightBottomSheetDialog<DateTime>(
       context,
       child: DateMoveWidget(),
@@ -363,7 +383,33 @@ Future<String?> showMoveBudgetDialog(BuildContext context, int position) async {
     );
 
     return result?.toIso8601String();
-  } else if (position == 2) {
+  } else if (tab == BudgetTabs.category) {
+    final cubit = context.read<CategoriesCubit>();
+
+    final result = await showFixedHeightBottomSheetDialog<Category>(
+      context,
+      child: CategorySelectionBottomSheetWidget(
+        items: cubit.items.value,
+        error: context.strings.erSelectCategoryItemEmpty,
+      ),
+      fixedHeight: 500,
+    );
+
+    return result?.id;
+  }
+  return null;
+}
+
+Future<String?> showMoveSupplierDialog(BuildContext context, SupplierTabs tab) async {
+  if (tab == SupplierTabs.status) {
+    final result = await showFixedHeightBottomSheetDialog<BudgetStatus>(
+      context,
+      child: SupplierStatusMoveWidget(),
+      fixedHeight: 450,
+    );
+
+    return result?.toJson();
+  } else if (tab == SupplierTabs.category) {
     final cubit = context.read<CategoriesCubit>();
 
     final result = await showFixedHeightBottomSheetDialog<Category>(

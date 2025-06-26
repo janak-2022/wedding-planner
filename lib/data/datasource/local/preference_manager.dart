@@ -21,13 +21,15 @@ class PreferenceManager {
   static const String _prefUser = 'user';
   static const String _prefToken = 'token';
   static const String _prefFCMToken = 'fcm-token';
-  static const String _prefNotificationCount = 'notification-count';
   static const String _prefGuestRecentSearch = 'guest-recent-search';
   static const String _prefChecklistRecentSearch = 'checklist-recent-search';
   static const String _prefBudgetRecentSearch = 'budget-recent-search';
+  static const String _prefSupplierRecentSearch = 'supplier-recent-search';
   static const String _prefGuestTutorial = 'guest-tutorial';
   static const String _prefCheckListTutorial = 'checklist-tutorial';
   static const String _prefBudgetTutorial = 'budget-tutorial';
+  static const String _prefSupplierTutorial = 'supplier-tutorial';
+  static const String _prefLoginParams = 'login-params';
 
   final SharedPreferencesAsync _preferences;
 
@@ -92,7 +94,7 @@ class PreferenceManager {
   }
 
   /// Returns current language of the app
-  Future<String> getLanguage({bool defValue = true}) async {
+  Future<String> getLanguage() async {
     return _getStringPref(_prefLanguage);
   }
 
@@ -105,17 +107,33 @@ class PreferenceManager {
     return _getStringPref(_prefCurrency);
   }
 
+  Future<void> setLoginParams(LoginParams data) async {
+    if (data.rememberMe) {
+      return await _setPref(_prefLoginParams, jsonEncode(data.toJson()), _prefTypeString);
+    }
+    return await _removePreference(_prefLoginParams);
+  }
+
+  Future<LoginParams> getLoginParams() {
+    return _getStringPref(_prefLoginParams).then((value) {
+      if (value.isNotEmpty) {
+        return LoginParams.fromJson(jsonDecode(value) as Map<String, dynamic>);
+      }
+      return LoginParams(password: '');
+    });
+  }
+
   Future<void> setUserProfile(UserProfile data) async {
     return _setPref(_prefUser, jsonEncode(data.toJson()), _prefTypeString);
   }
 
   Future<UserProfile?> getUserProfile() async {
-    final data = await _getStringPref(_prefUser);
-    if (data.isNotEmpty) {
-      return UserProfile.fromJson(jsonDecode(data) as Map<String, dynamic>);
-    } else {
+    return _getStringPref(_prefUser).then((value) {
+      if (value.isNotEmpty) {
+        return UserProfile.fromJson(jsonDecode(value) as Map<String, dynamic>);
+      }
       return null;
-    }
+    });
   }
 
   Future<Wedding?> getWedding() async {
@@ -170,85 +188,68 @@ class PreferenceManager {
     }
   }
 
-  Future<void> setNotificationCount(int count) async {
-    await _setPref(_prefNotificationCount, count, _prefTypeInteger);
-  }
-
-  Future<int> getNotificationCount() async {
-    return await _getIntPref(_prefNotificationCount);
-  }
-
-  Future<List<String>> addGuestRecentSearch(String item) async {
-    final searches = await _getStringListPref(_prefGuestRecentSearch);
+  Future<List<String>> addRecentSearch(ScreenTag type, String item) async {
+    final key = _getSearchPrefKey(type);
+    final searches = await _getStringListPref(key);
     final filtered = searches.where((e) => e != item).toList();
     final items = [...filtered.skip(filtered.length >= 4 ? 1 : 0), item];
-    _setPref(_prefGuestRecentSearch, items, _prefTypeStringList);
+    await _setPref(key, items, _prefTypeStringList);
     return items;
   }
 
-  Future<List<String>> getGuestRecentSearch() async {
-    final items = await _getStringListPref(_prefGuestRecentSearch);
-    return items;
+  Future<List<String>> getRecentSearch(ScreenTag type) async {
+    final key = _getSearchPrefKey(type);
+    return await _getStringListPref(key);
   }
 
-  Future<List<String>> addChecklistRecentSearch(String item) async {
-    final searches = await _getStringListPref(_prefChecklistRecentSearch);
-    final filtered = searches.where((e) => e != item).toList();
-    final items = [...filtered.skip(filtered.length >= 4 ? 1 : 0), item];
-    _setPref(_prefChecklistRecentSearch, items, _prefTypeStringList);
-    return items;
+  String _getSearchPrefKey(ScreenTag type) {
+    switch (type) {
+      case ScreenTag.guests:
+        return _prefGuestRecentSearch;
+      case ScreenTag.checklist:
+        return _prefChecklistRecentSearch;
+      case ScreenTag.budget:
+        return _prefBudgetRecentSearch;
+      case ScreenTag.supplier:
+        return _prefSupplierRecentSearch;
+    }
   }
 
-  Future<List<String>> getChecklistRecentSearch() async {
-    final items = await _getStringListPref(_prefChecklistRecentSearch);
-    return items;
-  }
-
-  Future<List<String>> addBudgetRecentSearch(String item) async {
-    final searches = await _getStringListPref(_prefBudgetRecentSearch);
-    final filtered = searches.where((e) => e != item).toList();
-    final items = [...filtered.skip(filtered.length >= 4 ? 1 : 0), item];
-    _setPref(_prefBudgetRecentSearch, items, _prefTypeStringList);
-    return items;
-  }
-
-  Future<List<String>> getBudgetRecentSearch() async {
-    final items = await _getStringListPref(_prefBudgetRecentSearch);
-    return items;
-  }
-
-  Future<void> setTutorialCompleted(TutorialTag tag, bool value) async {
+  Future<void> setTutorialCompleted(ScreenTag tag, bool value) async {
     final key = _getTutorialPrefKey(tag);
     await _setPref(key, value, _prefTypeBool);
   }
 
-  Future<bool> isTutorialCompleted(TutorialTag tag) async {
+  Future<bool> isTutorialCompleted(ScreenTag tag) async {
     final key = _getTutorialPrefKey(tag);
     return await _getBoolPref(key);
   }
 
-  String _getTutorialPrefKey(TutorialTag tag) {
+  String _getTutorialPrefKey(ScreenTag tag) {
     switch (tag) {
-      case TutorialTag.guests:
+      case ScreenTag.guests:
         return _prefGuestTutorial;
-      case TutorialTag.checklist:
+      case ScreenTag.checklist:
         return _prefCheckListTutorial;
-      case TutorialTag.budget:
+      case ScreenTag.budget:
         return _prefBudgetTutorial;
+      case ScreenTag.supplier:
+        return _prefSupplierTutorial;
     }
   }
 
-  Future<void> clearUser() async {
+  Future<void> logout() async {
     try {
-      return await _removePreference(_prefUser);
-    } catch (error) {
-      throw CacheException(message: error.toString());
-    }
-  }
+      final language = await getLanguage();
+      final currency = await getCurrency();
+      final params = await getLoginParams();
 
-  Future<void> clearNotifications() async {
-    try {
-      return await _removePreference(_prefNotificationCount);
+      await clearAll();
+
+      await setIntroduction(true);
+      await setLanguage(language);
+      await setCurrency(currency);
+      await setLoginParams(params);
     } catch (error) {
       throw CacheException(message: error.toString());
     }

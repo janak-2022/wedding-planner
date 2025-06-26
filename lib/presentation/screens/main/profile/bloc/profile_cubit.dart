@@ -7,31 +7,27 @@ part 'profile_cubit.freezed.dart';
 part 'profile_state.dart';
 
 class ProfileCubit extends Cubit<ProfileState> {
-  ProfileCubit(this._logoutUc, this._getProfileUC, this._getLocalProfileUC)
+  ProfileCubit(this._logoutUc, this._getProfileUC, this._getLocalProfileUC, this._authManager)
     : super(const ProfileState.initial());
 
   final LogoutUC _logoutUc;
   final GetProfileUC _getProfileUC;
   final GetLocalProfileUC _getLocalProfileUC;
+  final SocialAuthManager _authManager;
 
   Future<void> initProfile() async {
     emit(ProfileState.loading());
-    (await _getLocalProfileUC()).fold((error) {
-      error.message.showSnackBar();
-      emit(ProfileState.failed(error.message));
-    }, (response) => emit(ProfileState.success(response)));
+    (await _getLocalProfileUC()).fold(
+      (error) => emit(ProfileState.failed(error.message)),
+      (response) => emit(ProfileState.success(response)),
+    );
   }
 
   Future<void> getProfile() async {
     emit(ProfileState.loading());
     (await _getProfileUC()).fold(
-      (error) {
-        error.message.showSnackBar();
-        emit(ProfileState.failed(error.message));
-      },
-      (response) {
-        emit(ProfileState.success(response));
-      },
+      (error) => initProfile(),
+      (response) => emit(ProfileState.success(response)),
     );
   }
 
@@ -55,15 +51,19 @@ class ProfileCubit extends Cubit<ProfileState> {
     if (result ?? false) {
       LoadingDialog(context).show(cancelable: false);
 
+      //await _authManager.signOut();
+
       (await _logoutUc()).fold(
         (error) {
           LoadingDialog(context).hide();
           emit(ProfileState.initial());
+          context.read<ThemeCubit>().changeTheme(ThemeType.green);
           context.read<AuthCubit>().logout();
         },
         (response) {
           LoadingDialog(context).hide();
           emit(ProfileState.initial());
+          context.read<ThemeCubit>().changeTheme(ThemeType.green);
           context.read<AuthCubit>().logout();
         },
       );
@@ -71,6 +71,8 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   void emitInitial() {
-    emit(const ProfileState.initial());
+    if (!(state is _Initial)) {
+      emit(const ProfileState.initial());
+    }
   }
 }

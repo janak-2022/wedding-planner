@@ -10,8 +10,6 @@ class ImageViewScreen extends StatelessWidget {
     final imagePath = context.getPathParam(pImage);
     final title = context.getPathParam(pTitle);
 
-    logger.fine('Image path: $imagePath');
-
     return ScaffoldWidget(
       appBar: AppBarWidget(title: title, automaticallyBackButton: true),
       body: InteractiveViewer(

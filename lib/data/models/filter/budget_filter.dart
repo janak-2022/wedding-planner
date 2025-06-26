@@ -3,9 +3,6 @@ import 'package:perfect_wedding_planner/index.dart';
 
 part 'budget_filter.freezed.dart';
 
-const minBudget = 0;
-const maxBudget = 10000;
-
 @freezed
 abstract class BudgetFilterData with _$BudgetFilterData {
   const BudgetFilterData._();
@@ -17,8 +14,7 @@ abstract class BudgetFilterData with _$BudgetFilterData {
     DateTime? endDate,
     DueStatus? dueDate,
     Category? category,
-    @Default(minBudget) int minPrice,
-    @Default(maxBudget) int maxPrice,
+    @Default(Constants.budget) Range price,
   }) = _BudgetFilterData;
 
   bool get filtered {
@@ -28,8 +24,7 @@ abstract class BudgetFilterData with _$BudgetFilterData {
         endDate != null ||
         dueDate != null ||
         category != null ||
-        minPrice > minBudget ||
-        maxPrice < maxBudget;
+        price != Constants.budget;
   }
 
   int getSort() {

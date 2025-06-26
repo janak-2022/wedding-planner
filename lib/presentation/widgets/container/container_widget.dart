@@ -30,17 +30,19 @@ class BorderedContainerWidget extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+    this.borderRadius = const BorderRadius.all(Radius.circular(14)),
   });
 
   final Widget child;
   final EdgeInsets? padding;
+  final BorderRadius borderRadius;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: AppColors.cDivider),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: borderRadius,
       ),
       padding: padding,
       child: child,

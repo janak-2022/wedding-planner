@@ -16,8 +16,6 @@ class GuestEventWidget extends StatelessWidget {
         return ValueListenableBuilder(
           valueListenable: event,
           builder: (context, snapshot, _) {
-            logger.fine(snapshot);
-
             return CustomFormDropdownButton2<DropDown>(
               hint: context.strings.additionalEvent,
               value: items.contains(snapshot) ? snapshot : null,
@@ -66,11 +64,15 @@ class GuestEventWidget extends StatelessWidget {
     BuildContext context, {
     DropDown? item,
   }) async {
-    await showFixedHeightBottomSheetDialog<DropDown>(
+    final result = await showFixedHeightBottomSheetDialog<DropDown>(
       context,
       fixedHeight: 250,
       child: _EventCreateWidget(item: item),
     );
+
+    if (result != null) {
+      event.value = result;
+    }
   }
 }
 
@@ -115,9 +117,7 @@ class _EventCreateWidgetState extends State<_EventCreateWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  widget.item != null
-                      ? context.strings.editEvent
-                      : context.strings.addNewEvent,
+                  widget.item != null ? context.strings.editEvent : context.strings.addNewEvent,
                   style: context.textStyles.textStyle22.copyWith(
                     fontWeight: FontWeight.w700,
                   ),

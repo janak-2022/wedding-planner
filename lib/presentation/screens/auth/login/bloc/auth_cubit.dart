@@ -4,24 +4,26 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'auth_cubit.freezed.dart';
-
 part 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit(this._authUc, this._loginUc) : super(const AuthState.initial());
+  AuthCubit(this._authUc, this._loginUc, this._authManager) : super(const AuthState.initial());
 
   final AuthUC _authUc;
   final LoginUC _loginUc;
+  final SocialAuthManager _authManager;
 
   final formKey = GlobalKey<FormState>();
 
   final email = TextEditingController();
 
-  /* final phone = MobileController();
-  final password = TextEditingController();*/
+  final phone = MobileController();
+  final password = TextEditingController();
 
-  final phone = MobileController(initialNumber: '7656789068');
-  final password = TextEditingController(text: 'Admin@1234');
+  /*final phone = MobileController(initialNumber: '7656789068');
+  final password = TextEditingController(text: 'Admin@1234');*/
+
+  final rememberMe = ValueNotifier(false);
 
   final isPhoneSelected = ValueNotifier<bool>(true);
 
@@ -35,11 +37,28 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
-  void init() => _onCheckAuthentication();
+  void init() {
+    _onCheckAuthentication();
+  }
+
+  Future<void> initParams() async {
+    final params = await _loginUc.getLoginParams();
+
+    if(params.countryDialCode?.isNotEmpty ?? false){
+      phone.dialCode = params.countryDialCode ?? '';
+    } else {
+      phone.updateCountry(country: CountryItem.defaultCountry());
+    }
+
+    email.text = params.email ?? '';
+    password.text = params.password;
+    phone.mobileNumber = params.mobile ?? '';
+
+    rememberMe.value = params.rememberMe;
+  }
 
   Future<void> _onCheckAuthentication() async {
     (await _authUc()).fold((error) => emit(AuthState.failed()), (response) {
-      logger.fine('AuthCubit: _onCheckAuthentication: $response');
       if (response.isAuthenticated) {
         emit(AuthState.success());
       } else {
@@ -52,19 +71,20 @@ class AuthCubit extends Cubit<AuthState> {
     emit(AuthState.failed(initial: data));
   }
 
-  Future<void> login(BuildContext context) async {
+  Future<void> login(BuildContext context, {AuthType type = AuthType.normal}) async {
     if (formKey.currentState?.validate() ?? false) {
       emit(AuthState.loading());
 
-      final params = isPhoneSelected.value
-          ? LoginParams(
+      final params = LoginParams(password: password.text.trim(), rememberMe: rememberMe.value);
+
+      final body = isPhoneSelected.value
+          ? params.copyWith(
               mobile: phone.mobileNumber,
               countryDialCode: phone.plusDialCode,
-              password: password.text.trim(),
             )
-          : LoginParams(email: email.text.trim(), password: password.text.trim());
+          : params.copyWith(email: email.text.trim());
 
-      (await _loginUc(params)).fold(
+      (await _loginUc(body)).fold(
         (error) {
           emit(AuthState.failed());
           if (error is ApiFailure && !(error.body?.isVerified ?? true)) {
@@ -83,6 +103,29 @@ class AuthCubit extends Cubit<AuthState> {
         },
       );
     }
+  }
+
+  Future<void> onSocialAuth(BuildContext context, {required AuthType type}) async {
+    // try {
+    //   if (type == AuthType.facebook) {
+    //     final data = await _authManager.signInWithFacebook();
+    //     socialLogin(context, type: type, data: data);
+    //   } else if (type == AuthType.google) {
+    //     final data = await _authManager.signInWithGoogle();
+    //     socialLogin(context, type: type, data: data);
+    //   } else if (type == AuthType.apple) {
+    //     final data = await _authManager.signInWithApple();
+    //     socialLogin(context, type: type, data: data);
+    //   }
+    // } catch (e, st) {
+    //   logger.severe(e, st);
+    // }
+  }
+
+  Future<void> socialLogin(
+    BuildContext context, {
+    required AuthType type,
+  }) async {
   }
 
   Future<void> logout() async {

@@ -10,8 +10,7 @@ abstract class GuestFilterData with _$GuestFilterData {
   const factory GuestFilterData({
     DropDown? sortBy,
     Status? status,
-    @Default(0) int minAge,
-    @Default(100) int maxAge,
+    @Default(Constants.age) Range age,
     AgeGroup? ageGroup,
     Gender? gender,
     DropDown? table,
@@ -24,8 +23,7 @@ abstract class GuestFilterData with _$GuestFilterData {
   bool get filtered {
     return sortBy != null ||
         status != null ||
-        minAge > 0 ||
-        maxAge < 100 ||
+        age != Constants.age ||
         ageGroup != null ||
         gender != null ||
         table != null ||

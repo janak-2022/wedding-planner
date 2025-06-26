@@ -19,7 +19,15 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
   void initState() {
     super.initState();
     _tabController = TabController(length: 5, vsync: this);
-    context.read<GuestsCubit>().getGuests();
+
+    final cubit = context.read<GuestsCubit>();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (cubit.status.value.isEmpty) cubit.getGuests(tab: GuestTabs.status);
+      if (cubit.table.value.isEmpty) cubit.getGuests(tab: GuestTabs.table);
+      if (cubit.menu.value.isEmpty) cubit.getGuests(tab: GuestTabs.menu);
+      if (cubit.relationship.value.isEmpty) cubit.getGuests(tab: GuestTabs.relationship);
+      if (cubit.accommodation.value.isEmpty) cubit.getGuests(tab: GuestTabs.accommodation);
+    });
   }
 
   @override
@@ -77,13 +85,7 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
   Widget build(BuildContext context) {
     final cubit = context.read<GuestsCubit>();
 
-    final tabs = [
-      context.strings.status,
-      context.strings.table,
-      context.strings.menu,
-      context.strings.relationship,
-      context.strings.accommodation,
-    ];
+    final tabs = GuestTabs.values;
 
     final descriptions = [
       context.strings.tutorialGuestStatus,
@@ -91,7 +93,7 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
     ];
 
     return ShowCaseWrapper(
-      tag: TutorialTag.guests,
+      tag: ScreenTag.guests,
       steps: [..._tabKeys, _fabKey],
       builder: (context, controller) {
         return ValueListenableBuilder(
@@ -123,7 +125,7 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
                           child: FloatingActionButton(
                             child: const Icon(Icons.add),
                             heroTag: context.strings.guestList,
-                            onPressed: () => cubit.onCreateGuestTap(context),
+                            onPressed: () => cubit.onCreateGuest(context),
                           ),
                         ),
                   body: child ?? SizedBox.shrink(),
@@ -143,23 +145,24 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
                             return index == 0 || index == 3
                                 ? RectShowcaseWidget(
                                     showcaseKey: index == 0 ? _tabKeys.first : _tabKeys.last,
-                                    title: tabs[index],
+                                    title: tabs[index].localizedValue(context),
                                     description: index == 0
                                         ? descriptions.first
                                         : descriptions.last,
                                     controller: controller,
-                                    child: Tab(text: tabs[index]),
+                                    child: Tab(text: tabs[index].localizedValue(context)),
                                   )
-                                : Tab(text: tabs[index]);
+                                : Tab(text: tabs[index].localizedValue(context));
                           }),
                           onTap: (index) {
-                            if (state.isLoading || state.isRefreshing) {
+                            if (state.isLoading) {
                               _tabController?.index = _tabController?.previousIndex ?? 0;
                             } else {
-                              cubit.currentPage.value = index;
-                              cubit.getGuests();
+                              if (cubit.tab.value != tabs[index]) {
+                                cubit.tab.value = tabs[index];
+                                cubit.onUpdateCounter();
+                              }
                             }
-                            cubit.onUpdateCounter();
                           },
                         ),
                       );
@@ -258,12 +261,12 @@ class _GuestFiltersWidget extends StatelessWidget {
       );
     }
 
-    if (data.minAge > 0 || data.maxAge < 100) {
+    if (data.age != Constants.age) {
       filters.add(
         FilterItemWidget(
-          text: '${context.strings.age}: ${data.minAge} - ${data.maxAge}',
+          text: '${context.strings.age}: ${data.age.min} - ${data.age.max}',
           onRemove: () {
-            _onFilterUpdated(context, data.copyWith(minAge: 0, maxAge: 100));
+            _onFilterUpdated(context, data.copyWith(age: Constants.age));
           },
         ),
       );

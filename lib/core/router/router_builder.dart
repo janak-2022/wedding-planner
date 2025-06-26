@@ -15,33 +15,49 @@ const String pLastName = 'last-name';
 
 class RoutesNames {
   static const String root = '/';
+
   static const String splash = 'splash';
   static const String landing = 'landing';
   static const String currency = 'currency';
   static const String login = 'login';
-  static const String profile = 'profile';
   static const String register = "register";
   static const String phoneNumber = "phone-number";
   static const String phoneVerify = "phone-verify";
   static const String resetPassword = "reset-password";
   static const String onboardingQuestions = "onboarding-questions";
-  static const String home = 'home';
-  static const String checklist = 'checklist';
-  static const String createChecklist = 'create-checklist';
+  static const String profile = 'profile';
+  static const String imageView = 'image-view';
+
+  // Categories Routes
   static const String categories = 'categories';
   static const String createCategories = 'create-categories';
+
+  // Home Routes
+  static const String home = 'home';
+
+  // CheckList Routes
+  static const String checklist = 'checklist';
+  static const String createChecklist = 'create-checklist';
+  static const String checklistAnalytics = "checklist-analytics";
+  static const String searchChecklist = 'search-checklist';
+
+  // GuestList Routes
   static const String guests = 'guests';
   static const String createGuest = "create-guest";
   static const String guestAnalytics = "guest-analytics";
-  static const String checklistAnalytics = "checklist-analytics";
-  static const String budgetAnalytics = "budget-analytics";
-  static const String imageView = 'image-view';
+  static const String searchGuest = 'search-guest';
+
+  // Budget Routes
   static const String budget = 'budget';
   static const String createExpense = 'create-expense';
-  static const String supplier = 'supplier';
-  static const String searchGuest = 'search-guest';
-  static const String searchChecklist = 'search-checklist';
+  static const String budgetAnalytics = "budget-analytics";
   static const String searchBudget = 'search-budget';
+
+  // Supplier Routes
+  static const String supplier = 'supplier';
+  static const String createSupplier = "create-supplier";
+  static const String supplierAnalytics = "supplier-analytics";
+  static const String searchSupplier = 'search-supplier';
 }
 
 @TypedGoRoute<SplashRoute>(
@@ -188,74 +204,6 @@ class OnboardingQuestionsRoute extends GoRouteData  with _$OnboardingQuestionsRo
   }
 }
 
-@TypedGoRoute<CreateGuestRoutes>(
-  name: RoutesNames.createGuest,
-  path: '${RoutesNames.root}${RoutesNames.createGuest}',
-)
-class CreateGuestRoutes extends GoRouteData  with _$CreateGuestRoutes {
-  CreateGuestRoutes({this.id, this.firstName, this.lastName});
-
-  final String? id;
-  final String? firstName;
-  final String? lastName;
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<CreateGuestCubit>(),
-      child: sl<CreateGuestScreen>(),
-    );
-  }
-}
-
-@TypedGoRoute<GuestAnalyticsRoutes>(
-  name: RoutesNames.guestAnalytics,
-  path: '${RoutesNames.root}${RoutesNames.guestAnalytics}',
-)
-class GuestAnalyticsRoutes extends GoRouteData  with _$GuestAnalyticsRoutes {
-  GuestAnalyticsRoutes();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<AnalyticsCubit>(),
-      child: sl<GuestAnalyticsScreen>(),
-    );
-  }
-}
-
-@TypedGoRoute<ChecklistAnalyticsRoutes>(
-  name: RoutesNames.checklistAnalytics,
-  path: '${RoutesNames.root}${RoutesNames.checklistAnalytics}',
-)
-class ChecklistAnalyticsRoutes extends GoRouteData  with _$ChecklistAnalyticsRoutes {
-  ChecklistAnalyticsRoutes();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<AnalyticsCubit>(),
-      child: sl<ChecklistAnalyticsScreen>(),
-    );
-  }
-}
-
-@TypedGoRoute<BudgetAnalyticsRoutes>(
-  name: RoutesNames.budgetAnalytics,
-  path: '${RoutesNames.root}${RoutesNames.budgetAnalytics}',
-)
-class BudgetAnalyticsRoutes extends GoRouteData  with _$BudgetAnalyticsRoutes {
-  BudgetAnalyticsRoutes();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<AnalyticsCubit>(),
-      child: sl<BudgetAnalyticsScreen>(),
-    );
-  }
-}
-
 @TypedGoRoute<ImageViewRoutes>(
   name: RoutesNames.imageView,
   path: '${RoutesNames.root}${RoutesNames.imageView}/:${pImage}/:${pTitle}',
@@ -300,24 +248,6 @@ class CategoriesRoute extends GoRouteData  with _$CategoriesRoute {
   }
 }
 
-@TypedGoRoute<CreateChecklistRoute>(
-  name: RoutesNames.createChecklist,
-  path: '${RoutesNames.root}${RoutesNames.createChecklist}',
-)
-class CreateChecklistRoute extends GoRouteData  with _$CreateChecklistRoute {
-  const CreateChecklistRoute({this.id});
-
-  final String? id;
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<CreateChecklistCubit>(),
-      child: sl<CreateChecklistScreen>(),
-    );
-  }
-}
-
 @TypedGoRoute<CreateCategoryRoute>(
   name: RoutesNames.createCategories,
   path: '${RoutesNames.root}${RoutesNames.createCategories}',
@@ -332,73 +262,6 @@ class CreateCategoryRoute extends GoRouteData  with _$CreateCategoryRoute {
     return BlocProvider(
       create: (context) => sl<CreateCategoryCubit>(),
       child: sl<CreateCategoryScreen>(),
-    );
-  }
-}
-
-@TypedGoRoute<SearchGuestRoute>(
-  name: RoutesNames.searchGuest,
-  path: '${RoutesNames.root}${RoutesNames.searchGuest}',
-)
-class SearchGuestRoute extends GoRouteData  with _$SearchGuestRoute {
-  const SearchGuestRoute();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<GuestSearchCubit>(),
-      child: sl<SearchGuestScreen>(),
-    );
-  }
-}
-
-@TypedGoRoute<SearchChecklistRoute>(
-  name: RoutesNames.searchChecklist,
-  path: '${RoutesNames.root}${RoutesNames.searchChecklist}',
-)
-class SearchChecklistRoute extends GoRouteData  with _$SearchChecklistRoute {
-  const SearchChecklistRoute();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<SearchChecklistCubit>(),
-      child: sl<SearchChecklistScreen>(),
-    );
-  }
-}
-
-@TypedGoRoute<SearchBudgetRoute>(
-  name: RoutesNames.searchBudget,
-  path: '${RoutesNames.root}${RoutesNames.searchBudget}',
-)
-class SearchBudgetRoute extends GoRouteData  with _$SearchBudgetRoute {
-  const SearchBudgetRoute();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<SearchBudgetCubit>(),
-      child: sl<SearchBudgetScreen>(),
-    );
-  }
-}
-
-@TypedGoRoute<CreateExpenseRoute>(
-  name: RoutesNames.createExpense,
-  path: '${RoutesNames.root}${RoutesNames.createExpense}',
-)
-class CreateExpenseRoute extends GoRouteData  with _$CreateExpenseRoute {
-  const CreateExpenseRoute({this.id, this.title});
-
-  final String? id;
-  final String? title;
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<CreateExpenseCubit>(),
-      child: sl<CreateExpenseScreen>(),
     );
   }
 }
@@ -456,7 +319,8 @@ class RootShellRoute extends StatefulShellRouteData {
   }
 }
 
-class HomeRoute extends GoRouteData  with _$HomeRoute {
+/* Home Routes */
+class HomeRoute extends GoRouteData with _$HomeRoute {
   const HomeRoute();
 
   @override
@@ -468,7 +332,8 @@ class HomeRoute extends GoRouteData  with _$HomeRoute {
   }
 }
 
-class ChecklistRoute extends GoRouteData  with _$ChecklistRoute {
+/* Checklist Routes */
+class ChecklistRoute extends GoRouteData with _$ChecklistRoute {
   const ChecklistRoute();
 
   @override
@@ -480,7 +345,58 @@ class ChecklistRoute extends GoRouteData  with _$ChecklistRoute {
   }
 }
 
-class GuestsRoute extends GoRouteData  with _$GuestsRoute {
+@TypedGoRoute<CreateChecklistRoute>(
+  name: RoutesNames.createChecklist,
+  path: '${RoutesNames.root}${RoutesNames.createChecklist}',
+)
+class CreateChecklistRoute extends GoRouteData with _$CreateChecklistRoute {
+  const CreateChecklistRoute({this.id});
+
+  final String? id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CreateChecklistCubit>(),
+      child: sl<CreateChecklistScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<ChecklistAnalyticsRoutes>(
+  name: RoutesNames.checklistAnalytics,
+  path: '${RoutesNames.root}${RoutesNames.checklistAnalytics}',
+)
+class ChecklistAnalyticsRoutes extends GoRouteData with _$ChecklistAnalyticsRoutes {
+  ChecklistAnalyticsRoutes();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<AnalyticsCubit>(),
+      child: sl<ChecklistAnalyticsScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<SearchChecklistRoute>(
+  name: RoutesNames.searchChecklist,
+  path: '${RoutesNames.root}${RoutesNames.searchChecklist}',
+)
+class SearchChecklistRoute extends GoRouteData with _$SearchChecklistRoute {
+  const SearchChecklistRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<SearchChecklistCubit>(),
+      child: sl<SearchChecklistScreen>(),
+    );
+  }
+}
+
+/* Guest Routes */
+class GuestsRoute extends GoRouteData with _$GuestsRoute {
   const GuestsRoute();
 
   @override
@@ -492,7 +408,60 @@ class GuestsRoute extends GoRouteData  with _$GuestsRoute {
   }
 }
 
-class BudgetRoute extends GoRouteData  with _$BudgetRoute {
+@TypedGoRoute<CreateGuestRoutes>(
+  name: RoutesNames.createGuest,
+  path: '${RoutesNames.root}${RoutesNames.createGuest}',
+)
+class CreateGuestRoutes extends GoRouteData with _$CreateGuestRoutes {
+  CreateGuestRoutes({this.id, this.firstName, this.lastName});
+
+  final String? id;
+  final String? firstName;
+  final String? lastName;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CreateGuestCubit>(),
+      child: sl<CreateGuestScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<GuestAnalyticsRoutes>(
+  name: RoutesNames.guestAnalytics,
+  path: '${RoutesNames.root}${RoutesNames.guestAnalytics}',
+)
+class GuestAnalyticsRoutes extends GoRouteData with _$GuestAnalyticsRoutes {
+  GuestAnalyticsRoutes();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<AnalyticsCubit>(),
+      child: sl<GuestAnalyticsScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<SearchGuestRoute>(
+  name: RoutesNames.searchGuest,
+  path: '${RoutesNames.root}${RoutesNames.searchGuest}',
+)
+class SearchGuestRoute extends GoRouteData with _$SearchGuestRoute {
+  const SearchGuestRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<SearchGuestCubit>(),
+      child: sl<SearchGuestScreen>(),
+    );
+  }
+}
+
+/* Budget Routes */
+class BudgetRoute extends GoRouteData with _$BudgetRoute {
   const BudgetRoute();
 
   @override
@@ -504,7 +473,59 @@ class BudgetRoute extends GoRouteData  with _$BudgetRoute {
   }
 }
 
-class SupplierRoute extends GoRouteData  with _$SupplierRoute {
+@TypedGoRoute<CreateExpenseRoute>(
+  name: RoutesNames.createExpense,
+  path: '${RoutesNames.root}${RoutesNames.createExpense}',
+)
+class CreateExpenseRoute extends GoRouteData with _$CreateExpenseRoute {
+  const CreateExpenseRoute({this.id, this.title});
+
+  final String? id;
+  final String? title;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CreateExpenseCubit>(),
+      child: sl<CreateExpenseScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<BudgetAnalyticsRoutes>(
+  name: RoutesNames.budgetAnalytics,
+  path: '${RoutesNames.root}${RoutesNames.budgetAnalytics}',
+)
+class BudgetAnalyticsRoutes extends GoRouteData with _$BudgetAnalyticsRoutes {
+  BudgetAnalyticsRoutes();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<AnalyticsCubit>(),
+      child: sl<BudgetAnalyticsScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<SearchBudgetRoute>(
+  name: RoutesNames.searchBudget,
+  path: '${RoutesNames.root}${RoutesNames.searchBudget}',
+)
+class SearchBudgetRoute extends GoRouteData with _$SearchBudgetRoute {
+  const SearchBudgetRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<SearchBudgetCubit>(),
+      child: sl<SearchBudgetScreen>(),
+    );
+  }
+}
+
+/* Supplier Routes */
+class SupplierRoute extends GoRouteData with _$SupplierRoute {
   const SupplierRoute();
 
   @override
@@ -512,6 +533,57 @@ class SupplierRoute extends GoRouteData  with _$SupplierRoute {
     return BlocProvider(
       create: (context) => sl<SupplierCubit>(),
       child: sl<SupplierScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<CreateSupplierRoute>(
+  name: RoutesNames.createSupplier,
+  path: '${RoutesNames.root}${RoutesNames.createSupplier}',
+)
+class CreateSupplierRoute extends GoRouteData with _$CreateSupplierRoute {
+  const CreateSupplierRoute({this.id, this.title});
+
+  final String? id;
+  final String? title;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CreateSupplierCubit>(),
+      child: sl<CreateSupplierScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<SupplierAnalyticsRoutes>(
+  name: RoutesNames.supplierAnalytics,
+  path: '${RoutesNames.root}${RoutesNames.supplierAnalytics}',
+)
+class SupplierAnalyticsRoutes extends GoRouteData with _$SupplierAnalyticsRoutes {
+  SupplierAnalyticsRoutes();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<AnalyticsCubit>(),
+      child: sl<SupplierAnalyticsScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<SearchSupplierRoute>(
+  name: RoutesNames.searchSupplier,
+  path: '${RoutesNames.root}${RoutesNames.searchSupplier}',
+)
+class SearchSupplierRoute extends GoRouteData with _$SearchSupplierRoute {
+  SearchSupplierRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<SearchSupplierCubit>(),
+      child: sl<SearchSupplierScreen>(),
     );
   }
 }

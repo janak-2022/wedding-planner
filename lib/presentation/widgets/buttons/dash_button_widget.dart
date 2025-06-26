@@ -37,7 +37,7 @@ class DashButtonWidget extends StatelessWidget {
           label: Text(text),
           icon: prefixIcon,
           style: TextButton.styleFrom(
-            foregroundColor: foregroundColor ?? Theme.of(context).primaryColor,
+            foregroundColor: foregroundColor ?? Theme.of(context).primaryColorDark,
             textStyle: context.textStyles.textStyle16.copyWith(
               fontWeight: FontWeight.w600,
             ),

@@ -29,8 +29,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
   final firstname = TextEditingController();
   final lastname = TextEditingController();
-  final status = ValueNotifier<Status?>(null);
-  final details = ValueNotifier(false);
+  final status = ValueNotifier<Status>(Status.toInvite);
   final age = TextEditingController();
   final gender = ValueNotifier<Gender?>(null);
   final ageGroup = ValueNotifier<AgeGroup?>(null);
@@ -43,7 +42,6 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   final address = TextEditingController();
   final notes = TextEditingController();
   final accommodation = ValueNotifier<DropDown?>(null);
-  final giftDetails = ValueNotifier(false);
   final giftDescription = TextEditingController();
   final giftValue = TextEditingController();
   final fields = ValueNotifier<List<DynamicFieldParams>>([]);
@@ -87,7 +85,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
         firstname.text = response.data?.firstName ?? '';
         lastname.text = response.data?.lastName ?? '';
-        status.value = response.data?.status;
+        status.value = response.data?.status ?? Status.toInvite;
         age.text = response.data?.age.toString() ?? '';
         gender.value = response.data?.gender;
         ageGroup.value = response.data?.ageGroup;

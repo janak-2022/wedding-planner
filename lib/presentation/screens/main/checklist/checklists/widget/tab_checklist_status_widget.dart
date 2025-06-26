@@ -12,7 +12,7 @@ class TabChecklistStatusWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.statusRefreshKey,
-      onRefresh: () => cubit.getChecklists(refresh: true),
+      onRefresh: () async => await cubit.getChecklists(tab: CheckListTabs.status, refresh: true),
       child: BlocBuilder<ChecklistCubit, ChecklistState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.status.value.isEmpty,
@@ -29,23 +29,32 @@ class TabChecklistStatusWidget extends BaseTabContainerWidget {
                   children: [
                     _CountsHeaderWidget(),
                     SizedBox(height: 16),
-                    _ChecklistContentWidget(
-                      items: snapshot,
-                      onTap: (value) {
-                        cubit.onCreateChecklistTap(context, id: value.id);
-                      },
-                      onSelect: (value, index) {
-                        final index = snapshot.indexWhere(
-                          (e) => e.groupName == value.groupName,
-                        );
+                    snapshot.isNotEmpty
+                        ? _ChecklistContentWidget(
+                            items: snapshot,
+                            onTap: (value) {
+                              cubit.onCreateCheckList(context, id: value.id);
+                            },
+                            onSelect: (value, index) {
+                              final index = snapshot.indexWhere(
+                                (e) => e.groupName == value.groupName,
+                              );
 
-                        if (index >= 0) {
-                          final data = [...snapshot]..[index] = value;
-                          cubit.status.value = data;
-                          cubit.onUpdateCounter();
-                        }
-                      },
-                    ),
+                              if (index >= 0) {
+                                final data = [...snapshot]..[index] = value;
+                                cubit.status.value = data;
+                                cubit.onUpdateCounter();
+                              }
+                            },
+                          )
+                        : Padding(
+                            padding: const EdgeInsets.only(top: 100),
+                            child: NoDataFoundWidget(
+                              image: AppImages.imgNoEventData,
+                              title: context.strings.noEventTitle,
+                              description: context.strings.noEventDescription,
+                            ),
+                          ),
                     SizedBox(height: cubit.selection.value ? 80 : 70),
                   ],
                 );
@@ -82,6 +91,7 @@ class _CountsHeaderWidget extends StatelessWidget {
 
         return CountHeaderWidget(
           title: context.strings.totalTasks,
+          total: snapshot.total,
           items: List.generate(counts.length, (index) {
             return CountData(count: counts[index].count, name: counts[index].groupName);
           }),

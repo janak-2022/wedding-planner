@@ -11,16 +11,16 @@ abstract interface class TagDataSource {
 }
 
 class TagDataSourceImpl implements TagDataSource {
-  TagDataSourceImpl(this._networkInfo, this._retrofitService);
+  TagDataSourceImpl(this._networkInfo, this._apis);
 
   final NetworkInfo _networkInfo;
-  final RetrofitService _retrofitService;
+  final MasterService _apis;
 
   @override
   Future<List<DropDown>> getTags() async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getTag(PaginationParams(pagination: false));
+        return _apis.getTag(PaginationParams(pagination: false));
       });
 
       return response.data?.docs ?? [];
@@ -35,7 +35,7 @@ class TagDataSourceImpl implements TagDataSource {
   Future<GenericResponse<DropDown>> createTag(DropDownParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.createTag(params);
+        return _apis.createTag(params);
       });
 
       final data = DropDown(id: response.data?.id ?? '', name: params.name);
@@ -52,7 +52,7 @@ class TagDataSourceImpl implements TagDataSource {
   Future<GenericResponse<DropDown>> updateTag(DropDownParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.updateTag(params.id ?? '', params);
+        return _apis.updateTag(params.id ?? '', params);
       });
 
       final data = DropDown(id: params.id ?? '', name: params.name);

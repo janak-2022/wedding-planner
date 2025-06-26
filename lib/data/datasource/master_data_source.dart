@@ -9,16 +9,16 @@ abstract interface class MasterDataSource {
 }
 
 class MasterDataSourceImpl implements MasterDataSource {
-  MasterDataSourceImpl(this._networkInfo, this._retrofitService);
+  MasterDataSourceImpl(this._networkInfo, this._apis);
 
   final NetworkInfo _networkInfo;
-  final RetrofitService _retrofitService;
+  final MasterService _apis;
 
   @override
   Future<CountsData> getCounts(SegmentType params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.getCounts(params.name);
+        return _apis.getCounts(params.name);
       });
 
       return response.data ?? CountsData();
@@ -33,7 +33,7 @@ class MasterDataSourceImpl implements MasterDataSource {
   Future<Export> export(ExportParams params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _retrofitService.export(params.exportType?.name ?? '', params);
+        return _apis.export(params.exportType?.name ?? '', params);
       });
 
       if (response.data != null) {

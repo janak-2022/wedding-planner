@@ -11,6 +11,7 @@ abstract class MoveDeleteParams with _$MoveDeleteParams {
     @JsonKey(includeIfNull: false) List<String>? guests,
     @JsonKey(includeIfNull: false) List<String>? checklist,
     @JsonKey(includeIfNull: false) List<String>? budgets,
+    @JsonKey(includeIfNull: false) List<String>? suppliers,
     @JsonKey(includeIfNull: false) String? field,
     @JsonKey(includeIfNull: false) String? value,
   }) = _MoveDeleteParams;

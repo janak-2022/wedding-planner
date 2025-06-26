@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:perfect_wedding_planner/data/index.dart';
+import 'package:perfect_wedding_planner/index.dart';
 
 part 'pagination.freezed.dart';
 part 'pagination.g.dart';
@@ -39,12 +39,12 @@ abstract class PaginationParams with _$PaginationParams {
 }
 
 Map<String, dynamic>? _ageToJson(Range? value) {
-  if (value?.min == 0 && value?.max == 100) return null;
+  if (value == Constants.age) return null;
   return value?.toJson();
 }
 
 Map<String, dynamic>? _priceToJson(Range? value) {
-  if (value?.min == minBudget && value?.max == maxBudget) return null;
+  if (value == Constants.budget) return null;
   return value?.toJson();
 }
 

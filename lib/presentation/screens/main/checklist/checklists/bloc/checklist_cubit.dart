@@ -21,9 +21,9 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   final GetCountsUC _getCountsUC;
   final ExportUC _exportUC;
 
+  final tab = ValueNotifier(CheckListTabs.status);
   final filter = ValueNotifier(ChecklistFilterData());
   final selection = ValueNotifier(false);
-  final currentPage = ValueNotifier(0);
   final count = ValueNotifier(0);
 
   final statusRefreshKey = GlobalKey<RefreshIndicatorState>();
@@ -40,40 +40,20 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   void onUpdateCounter() => count.value = getTaskIds().length;
 
   void onRefresh() {
-    status.value = [];
-    dates.value = [];
-    categories.value = [];
-    priorities.value = [];
-    counts.value = CountsData();
-
     statusRefreshKey.currentState?.show();
     dateRefreshKey.currentState?.show();
     categoryRefreshKey.currentState?.show();
     priorityRefreshKey.currentState?.show();
   }
 
-  Future<void> onCreateChecklistTap(BuildContext context, {String? id}) async {
+  Future<void> onCreateCheckList(BuildContext context, {String? id}) async {
     final result = await CreateChecklistRoute(id: id).push<Checklist>(context);
     if (result != null) {
       onRefresh();
     }
   }
 
-  String getGroupName(int index) {
-    const items = ['status', 'date', 'category', 'priority'];
-    return (index >= 0 && index < items.length) ? items[index] : '';
-  }
-
-  Future<void> getChecklists({bool refresh = false}) async {
-    final filters = [
-      status.value,
-      dates.value,
-      categories.value,
-      priorities.value,
-    ];
-
-    if (filters[currentPage.value].isNotEmpty && !refresh) return;
-
+  Future<void> getChecklists({CheckListTabs? tab, bool refresh = false}) async {
     if (refresh) {
       emit(const ChecklistState.refresh());
     } else {
@@ -81,7 +61,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     }
 
     final params = PaginationParams(
-      groupBy: getGroupName(currentPage.value),
+      groupBy: (tab ?? this.tab.value).toJson(),
       sortBy: filter.value.getSortBy(),
       sort: filter.value.getSort(),
       status: filter.value.status?.toJson(),
@@ -97,17 +77,15 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     counts.value = await _getCountsUC.getChecklistCounts();
 
     (await _getChecklistsUC(params)).fold(
-      (error) {
-        emit(ChecklistState.failed(error.message));
-      },
+      (error) => emit(ChecklistState.failed(error.message)),
       (response) {
-        if (currentPage.value == 0) {
+        if (tab == CheckListTabs.status) {
           _onUpdateStatus(response);
-        } else if (currentPage.value == 1) {
+        } else if (tab == CheckListTabs.date) {
           dates.value = response;
-        } else if (currentPage.value == 2) {
+        } else if (tab == CheckListTabs.category) {
           categories.value = response;
-        } else if (currentPage.value == 3) {
+        } else if (tab == CheckListTabs.priority) {
           _onUpdatePriorities(response);
         }
 
@@ -117,37 +95,45 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   }
 
   void _onUpdateStatus(List<ChecklistGroup> items) {
-    final checklists = TaskStatus.values.map((e) {
-      return ChecklistGroup(groupName: e.toJson());
-    }).toList();
+    if (filter.value.status == null) {
+      final checklists = TaskStatus.values.map((e) {
+        return ChecklistGroup(groupName: e.toJson());
+      }).toList();
 
-    status.value = checklists.map((defaultItem) {
-      final item = items.firstWhere(
-        (e) => e.groupName == defaultItem.groupName,
-        orElse: () => defaultItem,
-      );
+      status.value = checklists.map((defaultItem) {
+        final item = items.firstWhere(
+          (e) => e.groupName == defaultItem.groupName,
+          orElse: () => defaultItem,
+        );
 
-      return item.groupName == defaultItem.groupName ? item : defaultItem;
-    }).toList();
+        return item.groupName == defaultItem.groupName ? item : defaultItem;
+      }).toList();
+    } else {
+      status.value = items;
+    }
   }
 
   void _onUpdatePriorities(List<ChecklistGroup> items) {
-    final checklists = TaskPriority.values.map((e) {
-      return ChecklistGroup(groupName: e.toJson());
-    }).toList();
+    if (filter.value.priority == null) {
+      final checklists = TaskPriority.values.map((e) {
+        return ChecklistGroup(groupName: e.toJson());
+      }).toList();
 
-    if (items.any((e) => e.groupName.isEmpty)) {
-      checklists.add(ChecklistGroup());
+      if (items.any((e) => e.groupName.isEmpty)) {
+        checklists.add(ChecklistGroup());
+      }
+
+      priorities.value = checklists.map((defaultItem) {
+        final item = items.firstWhere(
+          (e) => e.groupName == defaultItem.groupName,
+          orElse: () => defaultItem,
+        );
+
+        return item.groupName == defaultItem.groupName ? item : defaultItem;
+      }).toList();
+    } else {
+      priorities.value = items;
     }
-
-    priorities.value = checklists.map((defaultItem) {
-      final item = items.firstWhere(
-        (e) => e.groupName == defaultItem.groupName,
-        orElse: () => defaultItem,
-      );
-
-      return item.groupName == defaultItem.groupName ? item : defaultItem;
-    }).toList();
   }
 
   void onClearSelection() {
@@ -168,33 +154,19 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     priorities.value = priorities.value.map((e) {
       return e.toggleSelection(false);
     }).toList();
+
+    onUpdateCounter();
   }
 
   List<String> getTaskIds() {
-    if (currentPage.value == 0) {
-      return status.value
-          .expand((e) => e.checklists)
-          .where((e) => e.selected)
-          .map((e) => e.id)
-          .toList();
-    } else if (currentPage.value == 1) {
-      return dates.value
-          .expand((e) => e.checklists)
-          .where((e) => e.selected)
-          .map((e) => e.id)
-          .toList();
-    } else if (currentPage.value == 2) {
-      return categories.value
-          .expand((e) => e.checklists)
-          .where((e) => e.selected)
-          .map((e) => e.id)
-          .toList();
-    } else if (currentPage.value == 3) {
-      return priorities.value
-          .expand((e) => e.checklists)
-          .where((e) => e.selected)
-          .map((e) => e.id)
-          .toList();
+    if (tab.value == CheckListTabs.status) {
+      return status.value.expand((e) => e.getSelectedIds()).toList();
+    } else if (tab.value == CheckListTabs.date) {
+      return dates.value.expand((e) => e.getSelectedIds()).toList();
+    } else if (tab.value == CheckListTabs.category) {
+      return categories.value.expand((e) => e.getSelectedIds()).toList();
+    } else if (tab.value == CheckListTabs.priority) {
+      return priorities.value.expand((e) => e.getSelectedIds()).toList();
     }
     return [];
   }
@@ -214,14 +186,14 @@ class ChecklistCubit extends Cubit<ChecklistState> {
   }
 
   Future<void> onMoveTasks(BuildContext context) async {
-    final result = await showMoveTaskDialog(context, currentPage.value);
+    final result = await showMoveTaskDialog(context, tab.value);
 
     if (result != null) {
       LoadingDialog(context).show();
 
       final params = MoveDeleteParams(
         checklist: getTaskIds(),
-        field: getGroupName(currentPage.value),
+        field: tab.value.toJson(),
         value: result,
       );
 
@@ -280,18 +252,15 @@ class ChecklistCubit extends Cubit<ChecklistState> {
       },
       (response) async {
         LoadingDialog(context).hide();
-        final fileName = response.getFileName(SegmentType.checklist.name);
+
         final result = await showDownloadAlert(
           context,
           filePath: response.filePath,
-          fileName: fileName,
+          fileName: response.getFileName(SegmentType.checklist.name),
         );
+
         if (result?.isNotEmpty ?? false) {
-          showInformationDialog(
-            context,
-            title: context.strings.exportTitle,
-            message: context.strings.exportMessage.format([fileName]),
-          );
+          ShareHelper().shareFile(context, context.strings.checkListExported, result ?? '');
         }
       },
     );

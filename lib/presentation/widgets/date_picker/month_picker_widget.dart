@@ -69,7 +69,7 @@ Future<DateTime?> showMonthPickerDialog(
             .copyWith(fontWeight: FontWeight.w600, color: Colors.white),
       ),
       dialogSettings: PickerDialogSettings(
-        locale: context.read<LocaleCubit>().locale,
+        locale: context.read<LocaleCubit>().state,
         dialogRoundedCornersRadius: 10,
         dialogBackgroundColor: Colors.white,
         insetPadding: EdgeInsets.zero,

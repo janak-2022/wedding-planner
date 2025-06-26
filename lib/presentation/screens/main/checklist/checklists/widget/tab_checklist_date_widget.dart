@@ -15,7 +15,7 @@ class TabChecklistDateWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.dateRefreshKey,
-      onRefresh: () => cubit.getChecklists(refresh: true),
+      onRefresh: () async => await cubit.getChecklists(tab: CheckListTabs.date, refresh: true),
       child: BlocBuilder<ChecklistCubit, ChecklistState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.dates.value.isEmpty,
@@ -32,17 +32,26 @@ class TabChecklistDateWidget extends BaseTabContainerWidget {
                   children: [
                     _CountsHeaderWidget(),
                     SizedBox(height: 16),
-                    _ChecklistContentWidget(
-                      items: snapshot,
-                      onTap: (value) {
-                        cubit.onCreateChecklistTap(context, id: value.id);
-                      },
-                      onSelect: (value, index) {
-                        final items = [...snapshot]..[index] = value;
-                        cubit.dates.value = items;
-                        cubit.onUpdateCounter();
-                      },
-                    ),
+                    snapshot.isNotEmpty
+                        ? _ChecklistContentWidget(
+                            items: snapshot,
+                            onTap: (value) {
+                              cubit.onCreateCheckList(context, id: value.id);
+                            },
+                            onSelect: (value, index) {
+                              final items = [...snapshot]..[index] = value;
+                              cubit.dates.value = items;
+                              cubit.onUpdateCounter();
+                            },
+                          )
+                        : Padding(
+                            padding: const EdgeInsets.only(top: 100),
+                            child: NoDataFoundWidget(
+                              image: AppImages.imgNoEventData,
+                              title: context.strings.noEventTitle,
+                              description: context.strings.noEventDescription,
+                            ),
+                          ),
                     SizedBox(height: cubit.selection.value ? 80 : 70),
                   ],
                 );
@@ -79,6 +88,7 @@ class _CountsHeaderWidget extends StatelessWidget {
 
         return CountHeaderWidget(
           title: context.strings.totalTasks,
+          total: snapshot.total,
           items: List.generate(counts.length, (index) {
             return CountData(count: counts[index].count, name: counts[index].groupName);
           }),
@@ -162,8 +172,7 @@ class _CollapsibleSectionWidget extends StatefulWidget {
   final Widget selectionWidget;
 
   @override
-  State<_CollapsibleSectionWidget> createState() =>
-      _CollapsibleSectionWidgetState();
+  State<_CollapsibleSectionWidget> createState() => _CollapsibleSectionWidgetState();
 }
 
 class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
@@ -177,9 +186,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final completed = widget.item.checklists
-        .where((e) => e.status == TaskStatus.done)
-        .length;
+    final completed = widget.item.checklists.where((e) => e.status == TaskStatus.done).length;
 
     final total = widget.item.checklists.length;
 
@@ -359,8 +366,7 @@ class _ChecklistTaskWidget extends StatelessWidget {
                           ? ShortNameWidget(name: item.assign?.name ?? '')
                           : SizedBox.shrink(),
                       Spacer(),
-                      (item.dueDate?.isBeforeToday ?? false) &&
-                              item.status != TaskStatus.done
+                      (item.dueDate?.isBeforeToday ?? false) && item.status != TaskStatus.done
                           ? ColoredLabelWidget(text: context.strings.overdue)
                           : SizedBox.shrink(),
                       SizedBox(width: 5),

@@ -7,16 +7,8 @@ import 'package:perfect_wedding_planner/index.dart';
 class AppLocalization {
   AppLocalization(this.preferences);
 
-  static const supportedLanguages = [
-    Language.english,
-    Language.french,
-    Language.german,
-    Language.spanish,
-    Language.dutch,
-    Language.italian,
-    Language.russian,
-    Language.french,
-  ];
+  static const language = Language.german;
+  static const supportedLanguages = Language.values;
 
   static const delegate = AppLocalizationsDelegate();
 
@@ -46,7 +38,7 @@ class AppLocalization {
   Future<Locale> getAppLocale() async {
     final appLocale = await preferences.getLanguage();
     if (appLocale.isEmpty) {
-      return Language.english.locale;
+      return language.locale;
     }
     return Locale(appLocale);
   }
@@ -81,9 +73,7 @@ class AppLocalizationsDelegate extends LocalizationsDelegate<Translation> {
 
   @override
   bool isSupported(Locale locale) {
-    return Language.values
-        .map((e) => e.languageCode)
-        .contains(locale.languageCode);
+    return Language.values.map((e) => e.languageCode).contains(locale.languageCode);
   }
 
   @override

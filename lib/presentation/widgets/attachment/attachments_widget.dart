@@ -98,7 +98,7 @@ class _AttachmentItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ContainerWidget(
-      padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+      padding: EdgeInsets.symmetric(vertical: 6, horizontal: 10),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [

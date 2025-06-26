@@ -11,17 +11,20 @@ class AnalyticsCubit extends Cubit<AnalyticsState> {
     this._getGuestAnalyticsUC,
     this._getChecklistAnalyticsUC,
     this._getBudgetAnalyticsUC,
+    this._getSupplierAnalyticsUC,
   ) : super(const AnalyticsState.initial());
 
   final GetGuestAnalyticsUC _getGuestAnalyticsUC;
   final GetChecklistAnalyticsUC _getChecklistAnalyticsUC;
   final GetBudgetAnalyticsUC _getBudgetAnalyticsUC;
+  final GetSupplierAnalyticsUC _getSupplierAnalyticsUC;
 
   final refreshKey = GlobalKey<RefreshIndicatorState>();
 
   final guestData = ValueNotifier<GuestAnalytics?>(null);
   final checklistData = ValueNotifier<ChecklistAnalytics?>(null);
   final budgetData = ValueNotifier<BudgetAnalytics?>(null);
+  final supplierData = ValueNotifier<SupplierAnalytics?>(null);
 
   final date = ValueNotifier<DateTime>(DateTime.now());
 
@@ -80,6 +83,22 @@ class AnalyticsCubit extends Cubit<AnalyticsState> {
       (error) => emit(AnalyticsState.failed()),
       (response) {
         budgetData.value = response;
+        emit(AnalyticsState.success());
+      },
+    );
+  }
+
+  Future<void> getSupplierAnalytics({bool refresh = false, String? year}) async {
+    if (refresh) {
+      emit(AnalyticsState.refresh());
+    } else {
+      emit(AnalyticsState.loading());
+    }
+
+    (await _getSupplierAnalyticsUC()).fold(
+      (error) => emit(AnalyticsState.failed()),
+      (response) {
+        supplierData.value = response;
         emit(AnalyticsState.success());
       },
     );

@@ -70,11 +70,15 @@ class GuestMenusWidget extends StatelessWidget {
     BuildContext context, {
     DropDown? item,
   }) async {
-    await showFixedHeightBottomSheetDialog<DropDown>(
+    final result = await showFixedHeightBottomSheetDialog<DropDown>(
       context,
       fixedHeight: 250,
       child: _MenuCreateWidget(item: item),
     );
+
+    if (result != null) {
+      menu.value = result;
+    }
   }
 }
 
@@ -119,9 +123,7 @@ class _MenuCreateWidgetState extends State<_MenuCreateWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  widget.item != null
-                      ? context.strings.editMenu
-                      : context.strings.addNewMenu,
+                  widget.item != null ? context.strings.editMenu : context.strings.addNewMenu,
                   style: context.textStyles.textStyle22.copyWith(
                     fontWeight: FontWeight.w700,
                   ),

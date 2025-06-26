@@ -22,9 +22,9 @@ class GuestsCubit extends Cubit<GuestsState> {
   final GetCountsUC _getCountsUC;
   final ExportUC _exportUC;
 
+  final tab = ValueNotifier(GuestTabs.status);
   final filter = ValueNotifier(GuestFilterData());
   final selection = ValueNotifier(false);
-  final currentPage = ValueNotifier(0);
   final count = ValueNotifier(0);
 
   final statusRefreshKey = GlobalKey<RefreshIndicatorState>();
@@ -40,18 +40,9 @@ class GuestsCubit extends Cubit<GuestsState> {
   final relationship = ValueNotifier<List<GuestGroup>>([]);
   final accommodation = ValueNotifier<List<GuestGroup>>([]);
 
-  void onUpdateCounter() {
-    count.value = getGuestIds().length;
-  }
+  void onUpdateCounter() => count.value = getGuestIds().length;
 
   void onRefresh() {
-    status.value = [];
-    table.value = [];
-    menu.value = [];
-    relationship.value = [];
-    accommodation.value = [];
-    counts.value = CountsData();
-
     statusRefreshKey.currentState?.show();
     tableRefreshKey.currentState?.show();
     menuRefreshKey.currentState?.show();
@@ -59,7 +50,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     accommodationRefreshKey.currentState?.show();
   }
 
-  Future<void> onCreateGuestTap(BuildContext context) async {
+  Future<void> onCreateGuest(BuildContext context) async {
     final result = await showContactAlert(context);
     if (result == ContactType.contact) {
       final picker = FlutterNativeContactPicker();
@@ -91,22 +82,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     }
   }
 
-  String getGroupName(int index) {
-    const items = ['status', 'table', 'menu', 'relationship', 'accommodation'];
-    return (index >= 0 && index < items.length) ? items[index] : '';
-  }
-
-  Future<void> getGuests({bool refresh = false}) async {
-    final filters = [
-      status.value,
-      table.value,
-      menu.value,
-      relationship.value,
-      accommodation.value,
-    ];
-
-    if (filters[currentPage.value].isNotEmpty && !refresh) return;
-
+  Future<void> getGuests({GuestTabs? tab, bool refresh = false}) async {
     if (refresh) {
       emit(const GuestsState.refresh());
     } else {
@@ -114,10 +90,11 @@ class GuestsCubit extends Cubit<GuestsState> {
     }
 
     final params = PaginationParams(
-      groupBy: getGroupName(currentPage.value),
+      groupBy: (tab ?? this.tab.value).toJson(),
       sortBy: filter.value.getSortBy(),
       sort: filter.value.getSort(),
-      age: Range(min: filter.value.minAge, max: filter.value.maxAge),
+      status: filter.value.status?.toJson(),
+      age: filter.value.age,
       ageGroup: filter.value.ageGroup?.toJson(),
       gender: filter.value.gender?.toJson(),
       table: filter.value.table?.id,
@@ -130,19 +107,17 @@ class GuestsCubit extends Cubit<GuestsState> {
     counts.value = await _getCountsUC.getGuestCounts();
 
     (await _getGuestsUC(params)).fold(
-      (error) {
-        emit(GuestsState.failed(error.message));
-      },
+      (error) => emit(GuestsState.failed(error.message)),
       (response) {
-        if (currentPage.value == 0) {
+        if (tab == GuestTabs.status) {
           _onUpdateStatus(response.data ?? []);
-        } else if (currentPage.value == 1) {
+        } else if (tab == GuestTabs.table) {
           _onUpdateTable(response.data ?? []);
-        } else if (currentPage.value == 2) {
+        } else if (tab == GuestTabs.menu) {
           _onUpdateMenu(response.data ?? []);
-        } else if (currentPage.value == 3) {
+        } else if (tab == GuestTabs.relationship) {
           _onUpdateRelationship(response.data ?? []);
-        } else if (currentPage.value == 4) {
+        } else if (tab == GuestTabs.accommodation) {
           _onUpdateAccommodation(response.data ?? []);
         }
 
@@ -152,18 +127,22 @@ class GuestsCubit extends Cubit<GuestsState> {
   }
 
   void _onUpdateStatus(List<GuestGroup> items) {
-    final guestGroups = Status.values.map((status) {
-      return GuestGroup(groupName: status.toJson());
-    }).toList();
+    if (filter.value.status == null) {
+      final guestGroups = Status.values.map((status) {
+        return GuestGroup(groupName: status.toJson());
+      }).toList();
 
-    status.value = guestGroups.map((defaultItem) {
-      final item = items.firstWhere(
-        (e) => e.groupName == defaultItem.groupName,
-        orElse: () => defaultItem,
-      );
+      status.value = guestGroups.map((defaultItem) {
+        final item = items.firstWhere(
+          (e) => e.groupName == defaultItem.groupName,
+          orElse: () => defaultItem,
+        );
 
-      return item.groupName == defaultItem.groupName ? item : defaultItem;
-    }).toList();
+        return item.groupName == defaultItem.groupName ? item : defaultItem;
+      }).toList();
+    } else {
+      status.value = items;
+    }
   }
 
   void _onUpdateTable(List<GuestGroup> items) {
@@ -232,20 +211,6 @@ class GuestsCubit extends Cubit<GuestsState> {
     }).toList();
   }
 
-  Future<void> openSortFilterDialog(BuildContext context) async {
-    final result = await showFixedHeightBottomSheetDialog<GuestFilterData>(
-      context,
-      child: GuestSortFilterWidget(data: filter.value),
-      isDraggable: true,
-      fixedHeight: MediaQuery.of(context).size.height * 0.9,
-    );
-
-    if (result != null) {
-      filter.value = result;
-      onRefresh();
-    }
-  }
-
   void onClearSelection() {
     selection.value = false;
 
@@ -268,31 +233,47 @@ class GuestsCubit extends Cubit<GuestsState> {
     this.accommodation.value = this.accommodation.value.map((e) {
       return e.toggleAccommodationSelection(false);
     }).toList();
+
+    onUpdateCounter();
   }
 
   List<String> getGuestIds() {
-    if (currentPage.value == 0) {
+    if (tab.value == GuestTabs.status) {
       return status.value.expand((e) => e.getGuestSelectedIds()).toList();
-    } else if (currentPage.value == 1) {
+    } else if (tab.value == GuestTabs.table) {
       return table.value.expand((e) => e.getTableGuestIds()).toList();
-    } else if (currentPage.value == 2) {
+    } else if (tab.value == GuestTabs.menu) {
       return menu.value.expand((e) => e.getGuestSelectedIds()).toList();
-    } else if (currentPage.value == 3) {
+    } else if (tab.value == GuestTabs.relationship) {
       return relationship.value.expand((e) => e.getGuestSelectedIds()).toList();
-    } else if (currentPage.value == 4) {
+    } else if (tab.value == GuestTabs.accommodation) {
       return accommodation.value.expand((e) => e.getAccommodationGuestIds()).toList();
     }
     return [];
   }
 
+  Future<void> openSortFilterDialog(BuildContext context) async {
+    final result = await showFixedHeightBottomSheetDialog<GuestFilterData>(
+      context,
+      child: GuestSortFilterWidget(data: filter.value),
+      isDraggable: true,
+      fixedHeight: MediaQuery.of(context).size.height * 0.9,
+    );
+
+    if (result != null) {
+      filter.value = result;
+      onRefresh();
+    }
+  }
+
   Future<void> onMoveGuests(BuildContext context) async {
-    final result = await showMoveGuestDialog(context, currentPage.value, getGuestIds().length);
+    final result = await showMoveGuestDialog(context, tab.value, getGuestIds().length);
     if (result != null) {
       LoadingDialog(context).show();
 
       final params = MoveDeleteParams(
         guests: getGuestIds(),
-        field: getGroupName(currentPage.value),
+        field: tab.value.toJson(),
         value: result,
       );
 
@@ -349,18 +330,15 @@ class GuestsCubit extends Cubit<GuestsState> {
       },
       (response) async {
         LoadingDialog(context).hide();
-        final fileName = response.getFileName(SegmentType.guest.name);
+
         final result = await showDownloadAlert(
           context,
           filePath: response.filePath,
-          fileName: fileName,
+          fileName: response.getFileName(SegmentType.guest.name),
         );
+
         if (result?.isNotEmpty ?? false) {
-          showInformationDialog(
-            context,
-            title: context.strings.exportTitle,
-            message: context.strings.exportMessage.format([fileName]),
-          );
+          ShareHelper().shareFile(context, context.strings.guestListExported, result ?? '');
         }
       },
     );
