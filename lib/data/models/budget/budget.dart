@@ -23,12 +23,12 @@ abstract class Budget with _$Budget {
     Payment? payment,
     DateTime? date,
     Wedding? wedding,
-    @JsonKey(includeFromJson: false, includeToJson: false)
-    @Default(false)
-    bool selected,
+    @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool selected,
   }) = _Budget;
 
   factory Budget.fromJson(Map<String, dynamic> json) => _$BudgetFromJson(json);
+
+  List<PaymentParam> get paymentParams => payments.map((e) => e.toPaymentParams()).toList();
 }
 
 @freezed
@@ -44,8 +44,7 @@ abstract class Payment with _$Payment {
     PaymentStatus? status,
   }) = _Payment;
 
-  factory Payment.fromJson(Map<String, dynamic> json) =>
-      _$PaymentFromJson(json);
+  factory Payment.fromJson(Map<String, dynamic> json) => _$PaymentFromJson(json);
 
   PaymentParam toPaymentParams() => PaymentParam(
     id: id,

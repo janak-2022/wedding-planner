@@ -288,11 +288,21 @@ class _OtherDetailsWidget extends StatelessWidget {
           ),
           SizedBox(height: 12),
           ValueListenableBuilder(
-            valueListenable: cubit.payments,
+            valueListenable: cubit.budgets,
             builder: (context, snapshot, _) {
-              return PaymentsWidget(
-                items: snapshot,
-                onTap: (item) {},
+              return ListView.separated(
+                itemCount: snapshot.length,
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                separatorBuilder: (_, _) => SizedBox(height: 10),
+                itemBuilder: (context, index) {
+                  return PaymentsWidget(
+                    items: snapshot[index].paymentParams,
+                    onTap: (item) {
+                      // create or update selected payment
+                    },
+                  );
+                },
               );
             },
           ),

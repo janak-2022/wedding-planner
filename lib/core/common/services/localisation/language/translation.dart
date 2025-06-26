@@ -870,4 +870,6 @@ abstract interface class Translation {
   String get linkToBudgetMessage;
 
   String get selectYourBudget;
+
+  String get erSelectBudget;
 }

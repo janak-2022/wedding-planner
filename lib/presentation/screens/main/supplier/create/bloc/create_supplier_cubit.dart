@@ -1,6 +1,6 @@
-import 'package:bloc/bloc.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -10,6 +10,7 @@ part 'create_supplier_state.dart';
 
 class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   CreateSupplierCubit(
+    this._getBudgetsUC,
     this._getSupplierUC,
     this._createSupplierUC,
     this._updateSupplierUC,
@@ -17,6 +18,7 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
     this._deleteAttachmentUC,
   ) : super(const CreateSupplierState.initial());
 
+  final GetBudgetsUC _getBudgetsUC;
   final GetSupplierUC _getSupplierUC;
   final CreateSupplierUC _createSupplierUC;
   final UpdateSupplierUC _updateSupplierUC;
@@ -39,7 +41,8 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   final rating = ValueNotifier<double>(0);
   final status = ValueNotifier<SupplierStatus?>(null);
   final attachments = ValueNotifier<List<String>>([]);
-  final payments = ValueNotifier<List<PaymentParam>>([]);
+
+  final budgets = ValueNotifier<List<Budget>>([]);
 
   void init(BuildContext context) {
     final id = context.getQueryParam(pId);
@@ -60,6 +63,7 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
 
   Future<void> _getSupplierDetails(String id) async {
     emit(const CreateSupplierState.loading());
+
     (await _getSupplierUC(id)).fold(
       (error) {
         error.message.showSnackBar();
@@ -110,8 +114,28 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
 
   Future<void> onLinkBudget(BuildContext context) async {
     final result = await showBudgetLinkAlert(context);
-    if(result == true){
-      final budget = await showSelectBudgetAlert(context);
+    if (result == true) {
+      final budget = await showSelectBudgetAlert(context, _getBudgetsUC);
+      if(budget != null){
+        _onBudgetSelected(budget);
+      }
+    } else if (result == false) {
+      context.read<ThemeCubit>().changeTheme(ThemeType.pink);
+      final budget = await CreateExpenseRoute().push<Budget>(context);
+      context.read<ThemeCubit>().changeTheme(ThemeType.orange);
+      if(budget != null){
+        _onBudgetSelected(budget);
+      }
     }
+  }
+
+  void _onBudgetSelected(Budget item){
+    final items = List<Budget>.from(budgets.value);
+    if(items.any((e) => e.id == item.id)){
+      items.updateWhere((e) => e.id == item.id, item);
+    } else {
+      items.add(item);
+    }
+    budgets.value = items;
   }
 }

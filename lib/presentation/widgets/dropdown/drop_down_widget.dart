@@ -14,8 +14,6 @@ class CustomFormDropdownButton2<T> extends StatefulWidget {
     required this.itemBuilder,
     this.hintIcon,
     this.selectedItemBuilder,
-    this.buttonHeight,
-    this.buttonWidth,
     this.buttonPadding,
     this.itemHeight,
     this.validator,
@@ -29,7 +27,6 @@ class CustomFormDropdownButton2<T> extends StatefulWidget {
   final ValueChanged<T?>? onChanged;
   final Widget Function(T, int)? selectedItemBuilder;
   final Widget Function(T, int) itemBuilder;
-  final double? buttonHeight, buttonWidth;
   final EdgeInsetsGeometry? buttonPadding;
   final double? itemHeight;
   final Widget? bottomWidget;
@@ -136,6 +133,7 @@ class _CustomFormDropdownButton2State<T>
           ),
         ),
         menuItemStyleData: MenuItemStyleData(
+          height: widget.itemHeight ?? kMinInteractiveDimension,
           padding: const EdgeInsets.only(left: 0, right: 0),
         ),
       ),
@@ -153,8 +151,6 @@ class CustomDropdownButton2<T> extends StatefulWidget {
     required this.itemBuilder,
     this.hintIcon,
     this.selectedItemBuilder,
-    this.buttonHeight,
-    this.buttonWidth,
     this.buttonPadding,
     this.itemHeight,
     this.bottomWidget,
@@ -168,7 +164,6 @@ class CustomDropdownButton2<T> extends StatefulWidget {
   final ValueChanged<T?>? onChanged;
   final Widget Function(T, int)? selectedItemBuilder;
   final Widget Function(T, int) itemBuilder;
-  final double? buttonHeight, buttonWidth;
   final EdgeInsetsGeometry? buttonPadding;
   final double? itemHeight;
   final Widget? bottomWidget;
@@ -273,6 +268,7 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
           ),
         ),
         menuItemStyleData: MenuItemStyleData(
+          height: widget.itemHeight ?? kMinInteractiveDimension,
           padding: const EdgeInsets.only(left: 0, right: 0),
         ),
       ),

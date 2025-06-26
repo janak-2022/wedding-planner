@@ -7,9 +7,21 @@ class BudgetRepositoryImpl implements BudgetRepository {
   final BudgetDataSource _dataSource;
 
   @override
-  ResultFuture<List<BudgetGroup>> getBudgets(PaginationParams params) async {
+  ResultFuture<List<Budget>> getBudgets(PaginationParams params) async {
     try {
       final result = await _dataSource.getBudgets(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<List<BudgetGroup>> getBudgetGroups(PaginationParams params) async {
+    try {
+      final result = await _dataSource.getBudgetGroups(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));

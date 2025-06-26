@@ -1355,4 +1355,7 @@ class English implements Translation {
 
   @override
   String get selectYourBudget => 'Select your budget';
+
+  @override
+  String get erSelectBudget => 'Please select budget to link with supplier.';
 }

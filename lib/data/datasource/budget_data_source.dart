@@ -4,7 +4,9 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class BudgetDataSource {
   const BudgetDataSource();
 
-  Future<List<BudgetGroup>> getBudgets(PaginationParams params);
+  Future<List<Budget>> getBudgets(PaginationParams params);
+
+  Future<List<BudgetGroup>> getBudgetGroups(PaginationParams params);
 
   Future<GenericResponse<Budget>> createExpense(CreateExpenseParam params);
 
@@ -24,17 +26,32 @@ abstract interface class BudgetDataSource {
 }
 
 class BudgetDataSourceImpl implements BudgetDataSource {
-  BudgetDataSourceImpl(this._networkInfo,this._apis, this._service);
+  BudgetDataSourceImpl(this._networkInfo, this._apis, this._service);
 
   final NetworkInfo _networkInfo;
   final BudgetService _apis;
   final MasterService _service;
 
   @override
-  Future<List<BudgetGroup>> getBudgets(PaginationParams params) async {
+  Future<List<Budget>> getBudgets(PaginationParams params) async {
     try {
       final response = await request(_networkInfo, () {
         return _apis.getBudgets(params);
+      });
+
+      return response.data?.docs ?? [];
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<BudgetGroup>> getBudgetGroups(PaginationParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _apis.getBudgetGroups(params);
       });
 
       return response.data?.docs ?? [];

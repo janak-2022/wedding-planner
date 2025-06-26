@@ -17,7 +17,7 @@ class BudgetCubit extends Cubit<BudgetState> {
   ) : super(const BudgetState.initial());
 
   final UpdateWeddingUC _updateWeddingUC;
-  final GetBudgetsUC _getBudgetsUC;
+  final GetBudgetGroupsUC _getBudgetsUC;
   final MoveBudgetsUC _moveBudgetsUC;
   final DeleteBudgetsUC _deleteBudgetsUC;
   final GetCountsUC _getCountsUC;

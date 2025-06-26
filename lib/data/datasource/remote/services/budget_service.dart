@@ -28,7 +28,12 @@ abstract class BudgetService {
   );
 
   @POST(epBudgets)
-  Future<HttpResponse<GenericResponse<PaginationData<BudgetGroup>>>> getBudgets(
+  Future<HttpResponse<GenericResponse<PaginationData<Budget>>>> getBudgets(
+    @Body() PaginationParams params,
+  );
+
+  @POST(epBudgets)
+  Future<HttpResponse<GenericResponse<PaginationData<BudgetGroup>>>> getBudgetGroups(
     @Body() PaginationParams params,
   );
 
