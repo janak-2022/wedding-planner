@@ -79,7 +79,12 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
                               : SvgPicture.asset(AppIcons.icCategory),
                           suffixIcon: Icon(Icons.chevron_right_rounded),
                           textInputAction: TextInputAction.next,
+                          autoValidateMode: AutovalidateMode.onUserInteraction,
                           onTap: () => _onSelectCategory(context, snapshot),
+                          validator: (value) => context.validator.validateEmptyField(
+                            value,
+                            context.strings.erSelectCategoryInvalid,
+                          ),
                         );
                       },
                     ),
@@ -239,7 +244,7 @@ class _SocialMediaWidget extends StatelessWidget {
                           focusedBorder: InputBorder.none,
                           disabledBorder: InputBorder.none,
                           contentPadding: EdgeInsets.symmetric(vertical: 14),
-                          enabled: snapshot != null
+                          enabled: snapshot != null,
                         ),
                       ),
                     ),
@@ -383,6 +388,8 @@ class _SupplierStatusWidget extends StatelessWidget {
           onTabSelected: (value, index) {
             cubit.status.value = SupplierStatus.values[index];
           },
+          validator: (value) =>
+              context.validator.validateEmptyField(value, context.strings.erSupplierStatus),
         );
       },
     );

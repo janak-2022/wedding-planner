@@ -882,4 +882,6 @@ abstract interface class Translation {
   String get totalActive;
 
   String get ratingStar;
+
+  String get erSupplierStatus;
 }

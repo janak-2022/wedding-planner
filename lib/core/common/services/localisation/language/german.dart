@@ -1384,4 +1384,7 @@ class German implements Translation {
 
   @override
   String get ratingStar => '%s Star';
+
+  @override
+  String get erSupplierStatus => 'Please select your order status.';
 }
