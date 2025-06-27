@@ -10,13 +10,37 @@ abstract class Supplier with _$Supplier {
 
   const factory Supplier({
     @JsonKey(name: '_id') @Default('') String id,
-    @Default('') String fullName,
+    @JsonKey(name: 'name') @Default('') String fullName,
+    @Default('') String address,
+    @Default([]) List<String> attachments,
+    Budget? budget,
+    Category? category,
+    @Default('') String email,
+    @Default(false) bool isFavorite,
+    @Default('') String notes,
+    @Default('') String phone,
+    @Default(0) int rating,
+    @Default([]) List<SocialMedia> socialMedia,
     SupplierStatus? status,
-    @JsonKey(includeFromJson: false, includeToJson: false)
-    @Default(false)
-    bool selected,
+    @Default('') String website,
+    Wedding? wedding,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool selected,
   }) = _Supplier;
 
-  factory Supplier.fromJson(Map<String, dynamic> json) =>
-      _$SupplierFromJson(json);
+  factory Supplier.fromJson(Map<String, dynamic> json) => _$SupplierFromJson(json);
+}
+
+@freezed
+abstract class SocialMedia with _$SocialMedia {
+  const SocialMedia._();
+
+  const factory SocialMedia({
+    @JsonKey(name: '_id', includeToJson: false) @Default('') String id,
+    @Default('') String name,
+    @Default('') String link,
+  }) = _SocialMedia;
+
+  factory SocialMedia.fromJson(Map<String, dynamic> json) => _$SocialMediaFromJson(json);
 }

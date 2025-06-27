@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:perfect_wedding_planner/data/index.dart';
+import 'package:perfect_wedding_planner/index.dart';
 
 part 'supplier_params.freezed.dart';
 part 'supplier_params.g.dart';
@@ -33,17 +33,4 @@ abstract class SupplierParams with _$SupplierParams {
 
   factory SupplierParams.fromJson(Map<String, dynamic> json) =>
       _$SupplierParamsFromJson(json);
-}
-
-@freezed
-abstract class SocialMedia with _$SocialMedia {
-  const SocialMedia._();
-
-  const factory SocialMedia({
-    @Default('') String name,
-    @Default('') String link,
-  }) = _SocialMedia;
-
-  factory SocialMedia.fromJson(Map<String, dynamic> json) =>
-      _$SocialMediaFromJson(json);
 }
