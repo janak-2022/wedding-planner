@@ -28,6 +28,23 @@ abstract class Budget with _$Budget {
 
   factory Budget.fromJson(Map<String, dynamic> json) => _$BudgetFromJson(json);
 
+  CreateExpenseParam toParams(){
+    final attachments = this.attachments.where((e) => e.isLocalFile).map((e) => e).toList();
+
+    final payments = this.payments.map((e) => e.toPaymentParams()).toList();
+
+    return CreateExpenseParam(
+      id: id,
+      title: title,
+      budgetAllocated: budgetAllocated,
+      category: category?.id,
+      notes: notes,
+      status: status?.name ?? '',
+      attachments: attachments.isNotEmpty ? attachments : null,
+      payments: payments.isNotEmpty ? payments : null,
+    );
+  }
+
   List<PaymentParam> get paymentParams => payments.map((e) => e.toPaymentParams()).toList();
 }
 

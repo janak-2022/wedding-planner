@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:perfect_wedding_planner/data/index.dart';
+import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_expense_param.freezed.dart';
 part 'create_expense_param.g.dart';
@@ -27,6 +27,7 @@ abstract class CreateExpenseParam with _$CreateExpenseParam {
 
   factory CreateExpenseParam.fromJson(Map<String, dynamic> json) =>
       _$CreateExpenseParamFromJson(json);
+
 }
 
 @freezed
@@ -47,6 +48,15 @@ abstract class PaymentParam with _$PaymentParam {
 
   factory PaymentParam.fromJson(Map<String, dynamic> json) =>
       _$PaymentParamFromJson(json);
+
+  Payment toPayment() => Payment(
+    id: id ?? '',
+    title: title,
+    amount: amount,
+    status: status,
+    dueDate: dueDate,
+    paidDate: paidDate,
+  );
 }
 
 String? _dateToString(DateTime? value) => value?.toIso8601String();

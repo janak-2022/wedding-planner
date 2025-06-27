@@ -88,7 +88,10 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
         final params = _getCreateExpenseParams().copyWith(id: budget.value?.id);
 
         (await _updateBudgetUC(params)).fold(
-          (error) => {emit(CreateExpenseState.failed()), error.message.showSnackBar()},
+          (error) {
+            emit(CreateExpenseState.failed());
+            error.message.showSnackBar();
+          },
           (response) {
             emit(CreateExpenseState.success());
             context.pop(response.data);
@@ -98,7 +101,10 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
         emit(const CreateExpenseState.submit());
 
         (await _createBudgetUC(_getCreateExpenseParams())).fold(
-          (error) => {emit(CreateExpenseState.failed()), error.message.showSnackBar()},
+          (error) {
+            emit(CreateExpenseState.failed());
+            error.message.showSnackBar();
+          },
           (response) {
             emit(CreateExpenseState.success());
             context.pop(response.data);

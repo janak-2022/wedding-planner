@@ -10,6 +10,7 @@ class AttachmentWidget extends StatelessWidget {
   const AttachmentWidget({
     required this.attachments,
     required this.onDelete,
+    this.onCreate,
     this.borderColor,
     this.foregroundColor,
   });
@@ -18,6 +19,7 @@ class AttachmentWidget extends StatelessWidget {
   final Color? foregroundColor;
   final ValueNotifier<List<String>> attachments;
   final void Function(String value, int index) onDelete;
+  final void Function(String value, int index)? onCreate;
 
   @override
   Widget build(BuildContext context) {
@@ -41,10 +43,10 @@ class AttachmentWidget extends StatelessWidget {
                         key: ValueKey(item),
                         index: index,
                         filePath: item,
-                        onView: () =>
-                            ImageViewRoutes(item,
-                                '${context.strings.attachment} ${index + 1}')
-                                .push<void>(context),
+                        onView: () => ImageViewRoutes(
+                          item,
+                          '${context.strings.attachment} ${index + 1}',
+                        ).push<void>(context),
                         onDelete: () => onDelete.call(item, index),
                       );
                     },
@@ -69,13 +71,12 @@ class AttachmentWidget extends StatelessWidget {
 
     if ([ImageType.camera, ImageType.gallery].contains(result)) {
       final file = await ImagePicker().pickImage(
-        source: result == ImageType.gallery
-            ? ImageSource.gallery
-            : ImageSource.camera,
+        source: result == ImageType.gallery ? ImageSource.gallery : ImageSource.camera,
       );
 
       if (file != null) {
         attachments.value = [...attachments.value, file.path];
+        onCreate?.call(file.path, attachments.value.length);
       }
     }
   }

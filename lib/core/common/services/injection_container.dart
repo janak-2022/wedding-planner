@@ -316,7 +316,7 @@ void _diPresentations() {
 
   // Suppliers Cubit
   _registerFactory(() => SupplierCubit(sl(), sl(), sl(), sl()));
-  _registerFactory(() => CreateSupplierCubit(sl(), sl(), sl(), sl(), sl(), sl()));
+  _registerFactory(() => CreateSupplierCubit(sl(), sl(), sl(), sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => SearchSupplierCubit(sl(), sl()));
 
 

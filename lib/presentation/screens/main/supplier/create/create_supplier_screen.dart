@@ -19,6 +19,14 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
     context.read<CreateSupplierCubit>().init(context);
   }
 
+  Future<void> _onSelectCategory(BuildContext context, Category? item) async {
+    final cubit = context.read<CreateSupplierCubit>();
+    final result = await CategoriesRoute($extra: item).push<Category?>(context);
+    if (result != null) {
+      cubit.category.value = result;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<CreateSupplierCubit>();
@@ -69,7 +77,7 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
                               : SvgPicture.asset(AppIcons.icCategory),
                           suffixIcon: Icon(Icons.chevron_right_rounded),
                           textInputAction: TextInputAction.next,
-                          onTap: () => cubit.onSelectCategory(context),
+                          onTap: () => _onSelectCategory(context, snapshot),
                         );
                       },
                     ),
@@ -277,34 +285,23 @@ class _OtherDetailsWidget extends StatelessWidget {
           SizedBox(height: 12),
           AttachmentWidget(
             attachments: cubit.attachments,
-            onDelete: (String value, int index) {
-              if (value.isLocalFile) {
-                final items = [...cubit.attachments.value];
-                cubit.attachments.value = items..removeAt(index);
-              } else {
-                cubit.onDeleteAttachment(context, value);
-              }
-            },
+            onDelete: (String value, int index) => cubit.onDeleteAttachment(context, value),
           ),
           SizedBox(height: 12),
           ValueListenableBuilder(
-            valueListenable: cubit.budgets,
-            builder: (context, snapshot, _) {
-              return ListView.separated(
-                itemCount: snapshot.length,
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                separatorBuilder: (_, _) => SizedBox(height: 10),
-                itemBuilder: (context, index) {
-                  return PaymentsWidget(
-                    items: snapshot[index].paymentParams,
-                    onTap: (item) {
-                      // create or update selected payment
-                    },
-                  );
-                },
-              );
+            valueListenable: cubit.budget,
+            builder: (context, snapshot, child) {
+              return snapshot != null && child != null ? child : SizedBox.shrink();
             },
+            child: ValueListenableBuilder(
+              valueListenable: cubit.payments,
+              builder: (context, snapshot, _) {
+                return PaymentsWidget(
+                  items: snapshot,
+                  onTap: (item) => cubit.showCreatePaymentAlert(context, item: item),
+                );
+              },
+            ),
           ),
         ],
       ),
@@ -379,7 +376,6 @@ class _SupplierRatingWidget extends StatelessWidget {
                 initialRating: snapshot,
                 minRating: 1,
                 direction: Axis.horizontal,
-                allowHalfRating: true,
                 itemCount: 5,
                 itemSize: 30,
                 unratedColor: AppColors.cDivider,

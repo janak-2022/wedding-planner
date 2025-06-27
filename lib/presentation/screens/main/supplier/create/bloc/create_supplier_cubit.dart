@@ -11,6 +11,8 @@ part 'create_supplier_state.dart';
 class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   CreateSupplierCubit(
     this._getBudgetsUC,
+    this._updateBudgetUC,
+    this._deleteBudgetUC,
     this._getSupplierUC,
     this._createSupplierUC,
     this._updateSupplierUC,
@@ -19,6 +21,8 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   ) : super(const CreateSupplierState.initial());
 
   final GetBudgetsUC _getBudgetsUC;
+  final UpdateBudgetUC _updateBudgetUC;
+  final DeleteBudgetUC _deleteBudgetUC;
   final GetSupplierUC _getSupplierUC;
   final CreateSupplierUC _createSupplierUC;
   final UpdateSupplierUC _updateSupplierUC;
@@ -40,24 +44,16 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   final favourite = ValueNotifier(false);
   final rating = ValueNotifier<double>(0);
   final status = ValueNotifier<SupplierStatus?>(null);
-  final attachments = ValueNotifier<List<String>>([]);
 
-  final budgets = ValueNotifier<List<Budget>>([]);
+  final budget = ValueNotifier<Budget?>(null);
+  final attachments = ValueNotifier<List<String>>([]);
+  final payments = ValueNotifier<List<PaymentParam>>([]);
 
   void init(BuildContext context) {
     final id = context.getQueryParam(pId);
     if (id.isNotEmpty) {
       supplier.value = Supplier(id: id);
       _getSupplierDetails(id);
-    }
-  }
-
-  Future<void> onSelectCategory(BuildContext context) async {
-    final result = await CategoriesRoute(
-      $extra: category.value,
-    ).push<Category?>(context);
-    if (result != null) {
-      category.value = result;
     }
   }
 
@@ -76,8 +72,56 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
     );
   }
 
+  SupplierParams _getCreateSupplierParams() {
+    final attachments = this.attachments.value.where((e) => e.isLocalFile).map((e) => e).toList();
+
+    return SupplierParams(
+      name: name.text.trim(),
+      category: category.value?.id ?? '',
+      notes: notes.text.trim(),
+      phone: mobile.text.trim(),
+      email: email.text.trim(),
+      address: address.text.trim(),
+      website: website.text.trim(),
+      isFavorite: favourite.value,
+      rating: rating.value.toInt(),
+      attachments: attachments.isNotEmpty ? attachments : null,
+      budget: budget.value?.id,
+    );
+  }
+
   Future<void> onCreateSupplier(BuildContext context) async {
-    if (formKey.currentState?.validate() ?? false) {}
+    if (formKey.currentState?.validate() ?? false) {
+      if (supplier.value?.id.isNotEmpty ?? false) {
+        emit(const CreateSupplierState.submit());
+
+        final params = _getCreateSupplierParams().copyWith(id: budget.value?.id);
+
+        (await _updateSupplierUC(params)).fold(
+          (error) {
+            emit(CreateSupplierState.failed());
+            error.message.showSnackBar();
+          },
+          (response) {
+            emit(CreateSupplierState.success());
+            context.pop(response.data);
+          },
+        );
+      } else {
+        emit(const CreateSupplierState.submit());
+
+        (await _createSupplierUC(_getCreateSupplierParams())).fold(
+          (error) {
+            emit(CreateSupplierState.failed());
+            error.message.showSnackBar();
+          },
+          (response) {
+            emit(CreateSupplierState.success());
+            context.pop(response.data);
+          },
+        );
+      }
+    }
   }
 
   Future<void> onDeleteSupplier(BuildContext context) async {
@@ -116,26 +160,76 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
     final result = await showBudgetLinkAlert(context);
     if (result == true) {
       final budget = await showSelectBudgetAlert(context, _getBudgetsUC);
-      if(budget != null){
-        _onBudgetSelected(budget);
+      if (budget != null) {
+        this.budget.value = budget;
+        this.payments.value = budget.paymentParams;
       }
     } else if (result == false) {
       context.read<ThemeCubit>().changeTheme(ThemeType.pink);
       final budget = await CreateExpenseRoute().push<Budget>(context);
       context.read<ThemeCubit>().changeTheme(ThemeType.orange);
-      if(budget != null){
-        _onBudgetSelected(budget);
+      if (budget != null) {
+        this.budget.value = budget;
+        this.payments.value = budget.paymentParams;
       }
     }
   }
 
-  void _onBudgetSelected(Budget item){
-    final items = List<Budget>.from(budgets.value);
-    if(items.any((e) => e.id == item.id)){
-      items.updateWhere((e) => e.id == item.id, item);
-    } else {
-      items.add(item);
+  Future<void> showCreatePaymentAlert(BuildContext context, {PaymentParam? item}) async {
+    final result = await showFixedHeightBottomSheetDialog<PaymentParam>(
+      context,
+      fixedHeight: 550,
+      child: CreatePaymentWidget(payment: item, status: budget.value?.status),
+    );
+
+    if (result != null) {
+      if (result.deleted && (budget.value?.payments.any((e) => e.id == result.id) ?? false)) {
+        LoadingDialog(context).show();
+        (await _deleteBudgetUC(result.id ?? '')).fold(
+          (error) => LoadingDialog(context).hide(),
+          (response) {
+            final payments = [...budget.value?.payments ?? []];
+            payments.removeWhere((e) => e.id == result.id);
+            this.budget.value = budget.value?.copyWith(payments: [...payments]);
+            this.payments.value = this.budget.value?.paymentParams ?? [];
+            LoadingDialog(context).hide();
+          },
+        );
+      } else {
+        final items = [...this.payments.value];
+        if (items.any((e) => e.id == result.id)) {
+          items.updateWhere((e) => e.id == result.id, result);
+        } else {
+          items.add(result);
+        }
+        this.payments.value = items;
+        _onUpdateBudget(context);
+      }
     }
-    budgets.value = items;
+  }
+
+  Future<void> _onUpdateBudget(BuildContext context) async {
+    LoadingDialog(context).show();
+
+    final payments = this.payments.value.map((element) {
+      final exist = budget.value?.payments.any((e) => e.id == element.id);
+      return (exist ?? false) ? element : element.copyWith(id: null);
+    }).toList();
+
+    final params = budget.value?.toParams().copyWith(
+      attachments: null,
+      payments: payments.isNotEmpty ? payments : null,
+    );
+
+    (await _updateBudgetUC(params ?? CreateExpenseParam())).fold(
+      (error) {
+        LoadingDialog(context).hide();
+        error.message.showSnackBar();
+      },
+      (response) {
+        this.budget.value = response.data;
+        LoadingDialog(context).hide();
+      },
+    );
   }
 }
