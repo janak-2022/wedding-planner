@@ -338,7 +338,7 @@ class _OtherDetailsWidget extends StatelessWidget {
             attachments: cubit.attachments,
             onDelete: (String value, int index) => cubit.onDeleteAttachment(context, value),
           ),
-          SizedBox(height: 12),
+          SizedBox(height: 16),
           ValueListenableBuilder(
             valueListenable: cubit.budget,
             builder: (context, snapshot, child) {

@@ -19,6 +19,7 @@ abstract class SupplierParams with _$SupplierParams {
     @Default('') String name,
     @JsonKey(toJson: _emptyToNull) String? category,
     @JsonKey(toJson: _emptyToNull) String? notes,
+    @JsonKey(toJson: _emptyToNull) String? countryDialCode,
     @JsonKey(toJson: _emptyToNull) String? phone,
     @JsonKey(toJson: _emptyToNull) String? email,
     @JsonKey(toJson: _emptyToNull) String? address,
@@ -31,6 +32,5 @@ abstract class SupplierParams with _$SupplierParams {
     @JsonKey(toJson: _emptyToNull) String? budget,
   }) = _SupplierParams;
 
-  factory SupplierParams.fromJson(Map<String, dynamic> json) =>
-      _$SupplierParamsFromJson(json);
+  factory SupplierParams.fromJson(Map<String, dynamic> json) => _$SupplierParamsFromJson(json);
 }

@@ -31,7 +31,7 @@ class MobileController extends TextEditingController {
 
   // Sets the phone code and triggers a listener update
   set dialCode(String dialCode) {
-    _country = _country.copyWith(dialCode: dialCode);
+    _country = _country.copyWith(dialCode: dialCode.replaceAll('+', ''));
     notifyListeners(); // Notify listeners of the change
   }
 

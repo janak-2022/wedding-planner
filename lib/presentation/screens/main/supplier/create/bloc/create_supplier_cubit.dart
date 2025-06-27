@@ -68,6 +68,30 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
       },
       (response) {
         supplier.value = response.data;
+
+        name.text = response.data?.fullName ?? '';
+        category.value = response.data?.category;
+        notes.text = response.data?.notes ?? '';
+
+        if(response.data?.countryDialCode.isNotEmpty ?? false){
+          mobile.dialCode = response.data?.countryDialCode ?? '';
+        } else {
+          mobile.updateCountry(country: CountryItem.defaultCountry());
+        }
+
+        mobile.text = response.data?.phone ?? '';
+        email.text = response.data?.email ?? '';
+        address.text = response.data?.address ?? '';
+        socialMediaType.value = response.data?.socialMedia.first.name;
+        socialMediaLink.text = response.data?.socialMedia.first.link ?? '';
+        website.text = response.data?.website ?? '';
+        favourite.value = response.data?.isFavorite ?? false;
+        rating.value = ratingToJson(response.data?.rating ?? Rating.none).toDouble();
+        status.value = response.data?.status;
+        budget.value = response.data?.budget;
+        attachments.value = response.data?.attachments ?? [];
+        payments.value = response.data?.budget?.paymentParams ?? [];
+
         emit(const CreateSupplierState.success());
       },
     );
@@ -85,7 +109,8 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
       name: name.text.trim(),
       category: category.value?.id ?? '',
       notes: notes.text.trim(),
-      phone: mobile.text.trim(),
+      countryDialCode: mobile.plusDialCode,
+      phone: mobile.mobileNumber,
       email: email.text.trim(),
       address: address.text.trim(),
       socialMedia: [socialMedia],
