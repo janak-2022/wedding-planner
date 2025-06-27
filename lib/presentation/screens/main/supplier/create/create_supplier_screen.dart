@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
@@ -179,6 +181,13 @@ class _MoreDetailsWidget extends StatelessWidget {
           ),
           SizedBox(height: 12),
           _SocialMediaWidget(),
+          const SizedBox(height: 12),
+          InputTextWidget(
+            controller: cubit.website,
+            hintText: context.strings.website,
+            prefixIcon: SvgPicture.asset(AppIcons.icGlobe),
+            textInputAction: TextInputAction.next,
+          ),
           SizedBox(height: 12),
         ],
       ),
@@ -193,17 +202,59 @@ class _SocialMediaWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CreateSupplierCubit>();
     return ValueListenableBuilder(
-      valueListenable: cubit.socialMedia,
+      valueListenable: cubit.socialMediaType,
       builder: (context, snapshot, _) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CustomFormDropdownButton2<String>(
+            CustomDropdownButton2(
               hint: context.strings.socialMedia,
               value: snapshot,
               hintIcon: SvgPicture.asset(AppIcons.icHash),
               dropdownItems: ['Facebook', 'Instagram'],
-              onChanged: (value) => cubit.socialMedia.value = value,
+              onChanged: (value) => cubit.socialMediaType.value = value,
+              customButton: BorderedContainerWidget(
+                background: Colors.white,
+                padding: EdgeInsets.symmetric(horizontal: 14),
+                borderRadius: BorderRadius.circular(10),
+                child: Row(
+                  children: [
+                    SvgPicture.asset(AppIcons.icHash),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: TextFormField(
+                        controller: cubit.socialMediaLink,
+                        maxLength: 48,
+                        cursorHeight: 16,
+                        autofocus: true,
+                        style: context.textStyles.textStyle16.copyWith(
+                          fontWeight: FontWeight.w500,
+                        ),
+                        decoration: InputDecoration(
+                          counterText: '',
+                          hintText: snapshot ?? context.strings.socialMedia,
+                          fillColor: Colors.transparent,
+                          border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          disabledBorder: InputBorder.none,
+                          contentPadding: EdgeInsets.symmetric(vertical: 14),
+                          enabled: snapshot != null
+                        ),
+                      ),
+                    ),
+                    SizedBox(width: 30),
+                    Transform.rotate(
+                      angle: -math.pi / 2,
+                      child: Icon(
+                        Icons.arrow_back_ios_new_rounded,
+                        size: 18,
+                        color: AppColors.cInputIcon,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               itemBuilder: (value, int) {
                 return Row(
                   children: [
@@ -217,27 +268,22 @@ class _SocialMediaWidget extends StatelessWidget {
                   ],
                 );
               },
-              selectedItemBuilder: (item, index) {
+              selectedItemBuilder: (value, int) {
                 return Row(
                   children: [
                     SvgPicture.asset(AppIcons.icHash),
-                    const SizedBox(width: 10),
-                    Text(item, style: context.textStyles.textStyle16),
+                    SizedBox(width: 10),
+                    Text(
+                      value,
+                      style: context.textStyles.textStyle16.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: snapshot == value ? AppColors.cTextDark : AppColors.cTextLight,
+                      ),
+                    ),
                   ],
                 );
               },
             ),
-            ...snapshot != null
-                ? [
-                    const SizedBox(height: 12),
-                    InputTextWidget(
-                      controller: cubit.website,
-                      hintText: context.strings.website,
-                      prefixIcon: SvgPicture.asset(AppIcons.icGlobe),
-                      textInputAction: TextInputAction.next,
-                    ),
-                  ]
-                : [],
           ],
         );
       },

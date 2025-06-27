@@ -267,6 +267,9 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
             borderRadius: BorderRadius.circular(14),
           ),
         ),
+        buttonStyleData: ButtonStyleData(
+          overlayColor: MaterialStateProperty.all(Colors.transparent),
+        ),
         menuItemStyleData: MenuItemStyleData(
           height: widget.itemHeight ?? kMinInteractiveDimension,
           padding: const EdgeInsets.only(left: 0, right: 0),

@@ -69,11 +69,7 @@ class _InputTextWidgetState extends State<InputTextWidget> {
       onChanged: widget.onChanged,
       enabled: widget.enabled,
       maxLength: widget.maxLength,
-      onTap: () {
-        if (widget.onTap != null) {
-          widget.onTap!();
-        }
-      },
+      onTap: () => widget.onTap?.call(),
       autofocus: widget.autoFocus,
       textAlign: widget.textAlign,
       readOnly: widget.onTap != null,

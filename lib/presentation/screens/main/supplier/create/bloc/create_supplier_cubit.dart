@@ -39,7 +39,8 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   final mobile = MobileController();
   final email = TextEditingController();
   final address = TextEditingController();
-  final socialMedia = ValueNotifier<String?>(null);
+  final socialMediaType = ValueNotifier<String?>(null);
+  final socialMediaLink = TextEditingController();
   final website = TextEditingController();
   final favourite = ValueNotifier(false);
   final rating = ValueNotifier<double>(0);
@@ -75,6 +76,11 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   SupplierParams _getCreateSupplierParams() {
     final attachments = this.attachments.value.where((e) => e.isLocalFile).map((e) => e).toList();
 
+    final socialMedia = SocialMedia(
+      name: socialMediaType.value ?? '',
+      link: socialMediaLink.text.trim(),
+    );
+
     return SupplierParams(
       name: name.text.trim(),
       category: category.value?.id ?? '',
@@ -82,8 +88,10 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
       phone: mobile.text.trim(),
       email: email.text.trim(),
       address: address.text.trim(),
+      socialMedia: [socialMedia],
       website: website.text.trim(),
       isFavorite: favourite.value,
+      status: status.value?.name ?? '',
       rating: rating.value.toInt(),
       attachments: attachments.isNotEmpty ? attachments : null,
       budget: budget.value?.id,
