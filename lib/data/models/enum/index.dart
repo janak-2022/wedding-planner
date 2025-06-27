@@ -9,6 +9,7 @@ export 'gender.dart';
 export 'import_export_types.dart';
 export 'language.dart';
 export 'payment_status.dart';
+export 'rating.dart';
 export 'status.dart';
 export 'supplier_status.dart';
 export 'tabs.dart';

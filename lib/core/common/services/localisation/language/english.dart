@@ -1364,4 +1364,13 @@ class English implements Translation {
 
   @override
   String get totalSuppliers => 'Total Suppliers';
+
+  @override
+  String get totalSupplier => 'Total Supplier';
+
+  @override
+  String get totalActive => 'Total Active';
+
+  @override
+  String get ratingStar => '%s Star';
 }

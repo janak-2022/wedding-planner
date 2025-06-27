@@ -84,6 +84,8 @@ class AppIcons {
   static const icStarFill = 'assets/icons/ic_star_fill.svg';
   static const icStarOutline = 'assets/icons/ic_star_outline.svg';
   static const icBudgetOutline = 'assets/icons/ic_budget_outline.svg';
+  static const icTotalSupplier = 'assets/icons/ic_total_supplier.svg';
+  static const icTotalSupplierActive = 'assets/icons/ic_total_suppliers_active.svg';
 }
 
 class AppImages {

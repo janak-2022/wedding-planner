@@ -876,4 +876,10 @@ abstract interface class Translation {
   String get enterLinkHere;
 
   String get totalSuppliers;
+
+  String get totalSupplier;
+
+  String get totalActive;
+
+  String get ratingStar;
 }

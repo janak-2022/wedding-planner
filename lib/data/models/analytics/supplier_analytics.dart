@@ -9,12 +9,12 @@ abstract class SupplierAnalytics with _$SupplierAnalytics {
   const SupplierAnalytics._();
 
   const factory SupplierAnalytics({
-    @Default(0) int totalSupplier,
-    @Default(0) int totalActive,
-    @Default([]) List<SupplierAnalyticsCount> distinctPayment,
-    @Default([]) List<SupplierAnalyticsCount> distinctMenu,
+    @Default(0) int totalSuppliers,
+    @Default(0) int totalActiveSuppliers,
+    @Default([]) List<SupplierAnalyticsCount> distinctRating,
     @Default([]) List<SupplierAnalyticsCount> distinctStatus,
     @Default([]) List<SupplierAnalyticsCount> distinctCategory,
+    @Default([]) List<SupplierAnalyticsCount> distinctPayment,
   }) = _SupplierAnalytics;
 
   factory SupplierAnalytics.fromJson(Map<String, dynamic> json) =>
@@ -29,7 +29,9 @@ abstract class SupplierAnalyticsCount with _$SupplierAnalyticsCount {
     @Default('') String name,
     @Default('') String icon,
     @Default(0) int count,
+    @Default(0) int booked,
     SupplierStatus? status,
+    @JsonKey(fromJson: ratingFromJson, toJson: ratingToJson) @Default(Rating.none) Rating rating,
   }) = _SupplierAnalyticsCount;
 
   factory SupplierAnalyticsCount.fromJson(Map<String, dynamic> json) =>
