@@ -17,6 +17,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     super.initState();
     final cubit = context.read<CategoriesCubit>();
     cubit.selected.value = context.getExtras<Category>();
+    logger.fine(context.getExtras<Category>());
     cubit.init();
   }
 
@@ -65,7 +66,7 @@ class _CategoriesListWidget extends StatelessWidget {
                     );
                   },
                 );
-              }
+              },
             ),
           );
         },
@@ -91,13 +92,11 @@ class _CategoryItemWidget extends StatelessWidget {
         return Container(
           padding: EdgeInsets.symmetric(vertical: 10, horizontal: 14),
           decoration: BoxDecoration(
-            color: snapshot == item
+            color: snapshot?.id == item.id
                 ? Theme.of(context).primaryColor.withValues(alpha: 0.1)
                 : AppColors.cTabBackground,
             border: Border.all(
-              color: snapshot == item
-                  ? Theme.of(context).primaryColor
-                  : AppColors.cDivider,
+              color: snapshot?.id == item.id ? Theme.of(context).primaryColor : AppColors.cDivider,
             ),
             borderRadius: BorderRadius.circular(10),
           ),
@@ -146,45 +145,42 @@ class _CategoryButtonWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CategoriesCubit>();
 
-    return BlocBuilder<CategoriesCubit, CategoriesState>(
-      builder: (context, state) {
-        return state.maybeWhen(
-          success: () => BottomContainerWidget(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                DashButtonWidget(
-                  autoResize: false,
-                  prefixIcon: Icon(Icons.add_circle_outline),
-                  text: context.strings.addNewCategory,
-                  onPressed: () => cubit.onCreateCategory(context),
-                ),
-                SizedBox(height: 20),
-                ValueListenableBuilder(
-                  valueListenable: cubit.selected,
-                  builder: (context, snapshot, _) {
-                    return ButtonWidget(
-                      text: context.strings.save,
-                      state: snapshot != null
-                          ? ButtonState.enable
-                          : ButtonState.disable,
-                      onPressed: () {
-                        if (snapshot != null) {
-                          context.pop(cubit.selected.value);
-                        } else {
-                          context.strings.erSelectCategoryInvalid.showToast();
-                        }
-                      },
-                      autoResize: false,
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
-          orElse: () => SizedBox.shrink(),
-        );
+    return ValueListenableBuilder(
+      valueListenable: cubit.items,
+      builder: (context, snapshot, child) {
+        return snapshot.isNotEmpty && child != null ? child : SizedBox.shrink();
       },
+      child: BottomContainerWidget(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            DashButtonWidget(
+              autoResize: false,
+              prefixIcon: Icon(Icons.add_circle_outline),
+              text: context.strings.addNewCategory,
+              onPressed: () => cubit.onCreateCategory(context),
+            ),
+            SizedBox(height: 20),
+            ValueListenableBuilder(
+              valueListenable: cubit.selected,
+              builder: (context, snapshot, _) {
+                return ButtonWidget(
+                  text: context.strings.save,
+                  state: snapshot != null ? ButtonState.enable : ButtonState.disable,
+                  onPressed: () {
+                    if (snapshot != null) {
+                      context.pop(cubit.selected.value);
+                    } else {
+                      context.strings.erSelectCategoryInvalid.showToast();
+                    }
+                  },
+                  autoResize: false,
+                );
+              },
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
