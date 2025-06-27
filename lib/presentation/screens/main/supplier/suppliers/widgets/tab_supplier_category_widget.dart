@@ -266,7 +266,7 @@ class _SupplierInfoWidget extends StatelessWidget {
                         SizedBox.shrink(),
                   ],
                 ),
-                SizedBox(height: 6),
+                SizedBox(height: (item.rating != Rating.none || item.isFavorite) ? 6 : 8),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
@@ -279,37 +279,43 @@ class _SupplierInfoWidget extends StatelessWidget {
                     ),
                     CurrencyIconWidget(size: 14, color: AppColors.cTextLight),
                     Spacer(),
-                    ContainerWidget(
-                      padding: EdgeInsets.fromLTRB(8, 2, 6, 2),
-                      background: Theme.of(context).primaryColor.withAlpha(60),
-                      child: Row(
-                        children: [
-                          Text(
-                            item.rating.toString(),
-                            style: context.textStyles.textStyle12.copyWith(
-                              height: 1,
-                              letterSpacing: 1,
-                            ),
-                          ),
-                          SizedBox(width: 2),
-                          SvgPicture.asset(
-                            AppIcons.icStarFill,
-                            colorFilter: ColorFilter.mode(
-                              Theme.of(context).primaryColor,
-                              BlendMode.srcIn,
+                    item.rating != Rating.none
+                        ? ContainerWidget(
+                            padding: EdgeInsets.fromLTRB(8, 2, 6, 2),
+                            background: Theme.of(context).primaryColor.withAlpha(60),
+                            child: Row(
+                              children: [
+                                Text(
+                                  ratingToJson(item.rating).toString(),
+                                  style: context.textStyles.textStyle12.copyWith(
+                                    height: 1,
+                                    letterSpacing: 1,
+                                  ),
+                                ),
+                                SizedBox(width: 2),
+                                SvgPicture.asset(
+                                  AppIcons.icStarFill,
+                                  colorFilter: ColorFilter.mode(
+                                    Theme.of(context).primaryColor,
+                                    BlendMode.srcIn,
                             ),
                             width: 12,
                             height: 12,
                           ),
                         ],
                       ),
-                    ),
-                    SizedBox(width: 6),
-                    ContainerWidget(
-                      padding: EdgeInsets.symmetric(vertical: 2, horizontal: 2),
-                      background: Theme.of(context).primaryColor.withAlpha(60),
-                      child: SvgPicture.asset(AppIcons.icHeartFill, width: 12, height: 12),
-                    ),
+                          )
+                        : SizedBox.shrink(),
+                    ...item.isFavorite
+                        ? [
+                            SizedBox(width: 6),
+                            ContainerWidget(
+                              padding: EdgeInsets.symmetric(vertical: 2, horizontal: 2),
+                              background: Theme.of(context).primaryColor.withAlpha(60),
+                              child: SvgPicture.asset(AppIcons.icHeartFill, width: 12, height: 12),
+                            ),
+                          ]
+                        : [],
                   ],
                 ),
               ],

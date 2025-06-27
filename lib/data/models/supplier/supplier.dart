@@ -19,7 +19,7 @@ abstract class Supplier with _$Supplier {
     @Default(false) bool isFavorite,
     @Default('') String notes,
     @Default('') String phone,
-    @Default(0) int rating,
+    @JsonKey(fromJson: ratingFromJson, toJson: ratingToJson) @Default(Rating.none) Rating rating,
     @Default([]) List<SocialMedia> socialMedia,
     SupplierStatus? status,
     @Default('') String website,
