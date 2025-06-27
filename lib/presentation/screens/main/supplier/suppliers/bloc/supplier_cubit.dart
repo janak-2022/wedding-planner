@@ -90,8 +90,8 @@ class SupplierCubit extends Cubit<SupplierState> {
           _onUpdateStatus(response);
         } else if (tab == SupplierTabs.category) {
           categories.value = response;
-        } else if (tab == SupplierTabs.category) {
-
+        } else if (tab == SupplierTabs.favorite) {
+          favourites.value = response;
         }
 
         emit(SupplierState.success());

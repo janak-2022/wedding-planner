@@ -266,7 +266,7 @@ class _SupplierInfoWidget extends StatelessWidget {
                         SizedBox.shrink(),
                   ],
                 ),
-                SizedBox(height: (item.rating != Rating.none || item.isFavorite) ? 6 : 8),
+                SizedBox(height: 8),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
@@ -298,12 +298,12 @@ class _SupplierInfoWidget extends StatelessWidget {
                                   colorFilter: ColorFilter.mode(
                                     Theme.of(context).primaryColor,
                                     BlendMode.srcIn,
+                                  ),
+                                  width: 12,
+                                  height: 12,
+                                ),
+                              ],
                             ),
-                            width: 12,
-                            height: 12,
-                          ),
-                        ],
-                      ),
                           )
                         : SizedBox.shrink(),
                     ...item.isFavorite
