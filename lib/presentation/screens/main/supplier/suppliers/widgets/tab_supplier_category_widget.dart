@@ -32,9 +32,7 @@ class TabSupplierCategoryWidget extends BaseTabContainerWidget {
                     snapshot.isNotEmpty
                         ? _SupplierContentWidget(
                             items: snapshot,
-                            onTap: (value) {
-                              // Goto Details on Supplier Select
-                            },
+                            onTap: (value) => cubit.onCreateSupplierTap(context, id: value.id),
                             onSelect: (value, index) {
                               final index = snapshot.indexWhere(
                                 (e) => e.groupName == value.groupName,

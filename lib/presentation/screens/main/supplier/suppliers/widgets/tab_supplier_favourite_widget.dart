@@ -33,7 +33,10 @@ class TabSupplierFavouriteWidget extends StatelessWidget {
                   children: [
                     _CountsHeaderWidget(),
                     SizedBox(height: 16),
-                    _SuppliersWidget(items: items, onTap: (value, index) {}),
+                    _SuppliersWidget(
+                      items: items,
+                      onTap: (value, index) => cubit.onCreateSupplierTap(context, id: value.id),
+                    ),
                     SizedBox(height: 70),
                   ],
                 );
@@ -88,8 +91,6 @@ class _SuppliersWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<SupplierCubit>();
-
     return ListView.separated(
       itemCount: items.length,
       shrinkWrap: true,
