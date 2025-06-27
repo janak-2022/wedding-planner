@@ -41,7 +41,7 @@ class TabSupplierFavouriteWidget extends StatelessWidget {
                 ),
               );
             },
-            orElse: () => SizedBox.shrink(),
+            orElse: () => Center(child: LoadingWidget()),
           );
         },
       ),

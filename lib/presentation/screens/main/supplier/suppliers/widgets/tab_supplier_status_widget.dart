@@ -69,7 +69,7 @@ class TabSupplierStatusWidget extends BaseTabContainerWidget {
                 ),
               );
             },
-            orElse: () => SizedBox.shrink(),
+            orElse: () => Center(child: LoadingWidget()),
           );
         },
       ),
@@ -225,6 +225,7 @@ class _SupplierInfoWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       item.fullName,
@@ -235,7 +236,7 @@ class _SupplierInfoWidget extends StatelessWidget {
                     ),
                     Spacer(),
                     ContainerWidget(
-                      padding: EdgeInsets.fromLTRB(8, 4, 6, 4),
+                      padding: EdgeInsets.fromLTRB(8, 2, 6, 2),
                       background: Theme.of(context).primaryColor.withAlpha(60),
                       child: Row(
                         children: [
@@ -253,21 +254,21 @@ class _SupplierInfoWidget extends StatelessWidget {
                               Theme.of(context).primaryColor,
                               BlendMode.srcIn,
                             ),
-                            width: 14,
-                            height: 14,
+                            width: 12,
+                            height: 12,
                           ),
                         ],
                       ),
                     ),
                     SizedBox(width: 6),
                     ContainerWidget(
-                      padding: EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+                      padding: EdgeInsets.symmetric(vertical: 2, horizontal: 2),
                       background: Theme.of(context).primaryColor.withAlpha(60),
-                      child: SvgPicture.asset(AppIcons.icHeartFill, width: 14, height: 14),
+                      child: SvgPicture.asset(AppIcons.icHeartFill, width: 12, height: 12),
                     ),
                   ],
                 ),
-                SizedBox(height: 8),
+                SizedBox(height: 6),
                 Row(
                   children: [
                     Text(

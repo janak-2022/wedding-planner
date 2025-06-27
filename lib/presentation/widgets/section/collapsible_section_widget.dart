@@ -22,8 +22,7 @@ class CollapsibleSectionWidget extends StatefulWidget {
   final Widget selectionWidget;
 
   @override
-  State<CollapsibleSectionWidget> createState() =>
-      _CollapsibleSectionWidgetState();
+  State<CollapsibleSectionWidget> createState() => _CollapsibleSectionWidgetState();
 }
 
 class _CollapsibleSectionWidgetState extends State<CollapsibleSectionWidget> {
@@ -61,7 +60,7 @@ class _CollapsibleSectionWidgetState extends State<CollapsibleSectionWidget> {
                 child: Row(
                   children: [
                     widget.selectionWidget,
-                    widget. icon != null ? widget.icon! : SizedBox.shrink(),
+                    widget.icon != null ? widget.icon! : SizedBox.shrink(),
                     Expanded(
                       child: Text(
                         '${widget.title} (${widget.count})',
