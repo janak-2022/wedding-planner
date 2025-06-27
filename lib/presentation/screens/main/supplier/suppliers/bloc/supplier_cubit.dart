@@ -8,12 +8,14 @@ part 'supplier_state.dart';
 
 class SupplierCubit extends Cubit<SupplierState> {
   SupplierCubit(
+    this._getSuppliersUC,
     this._moveSuppliersUC,
     this._deleteSuppliersUC,
     this._getCountsUC,
     this._exportUC,
   ) : super(const SupplierState.initial());
 
+  final GetSuppliersUC _getSuppliersUC;
   final MoveSuppliersUC _moveSuppliersUC;
   final DeleteSuppliersUC _deleteSuppliersUC;
   final GetCountsUC _getCountsUC;
@@ -62,7 +64,59 @@ class SupplierCubit extends Cubit<SupplierState> {
     }
   }
 
-  void getSuppliers({required SupplierTabs tab}) {}
+  Future<void> getSuppliers({required SupplierTabs? tab, bool refresh = false}) async {
+    if (refresh) {
+      emit(const SupplierState.refresh());
+    } else {
+      emit(const SupplierState.loading());
+    }
+
+    final params = PaginationParams(
+      groupBy: (tab ?? this.tab.value).toJson(),
+      sortBy: filter.value.getSortBy(),
+      sort: filter.value.getSort(),
+      status: filter.value.status?.toJson(),
+      category: filter.value.category?.id,
+      priceRange: filter.value.price,
+      dueDate: filter.value.payment?.name,
+    );
+
+    counts.value = await _getCountsUC.getSupplierCounts();
+
+    (await _getSuppliersUC(params)).fold(
+      (error) => emit(SupplierState.failed(error.message)),
+      (response) {
+        if (tab == SupplierTabs.status) {
+          _onUpdateStatus(response);
+        } else if (tab == SupplierTabs.category) {
+          categories.value = response;
+        } else if (tab == SupplierTabs.category) {
+
+        }
+
+        emit(SupplierState.success());
+      },
+    );
+  }
+
+  void _onUpdateStatus(List<SupplierGroup> items) {
+    if (filter.value.status == null) {
+      final budgets = SupplierStatus.values.map((e) {
+        return SupplierGroup(groupName: e.toJson());
+      }).toList();
+
+      status.value = budgets.map((defaultItem) {
+        final item = items.firstWhere(
+              (e) => e.groupName == defaultItem.groupName,
+          orElse: () => defaultItem,
+        );
+
+        return item.groupName == defaultItem.groupName ? item : defaultItem;
+      }).toList();
+    } else {
+      status.value = items;
+    }
+  }
 
   void onClearSelection() {
     MoveDeleteAlertManager.instance.close();
@@ -97,7 +151,7 @@ class SupplierCubit extends Cubit<SupplierState> {
           .where((e) => e.selected)
           .map((e) => e.id)
           .toList();
-    } else if (tab.value == SupplierTabs.favorites) {
+    } else if (tab.value == SupplierTabs.favorite) {
       return favourites.value
           .expand((e) => e.suppliers)
           .where((e) => e.selected)

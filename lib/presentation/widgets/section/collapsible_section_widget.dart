@@ -9,10 +9,12 @@ class CollapsibleSectionWidget extends StatefulWidget {
     required this.title,
     required this.count,
     required this.content,
+    this.icon,
     this.initiallyExpanded = false,
     this.selectionWidget = const SizedBox.shrink(),
   });
 
+  final Widget? icon;
   final String title;
   final String count;
   final Widget content;
@@ -59,6 +61,7 @@ class _CollapsibleSectionWidgetState extends State<CollapsibleSectionWidget> {
                 child: Row(
                   children: [
                     widget.selectionWidget,
+                    widget. icon != null ? widget.icon! : SizedBox.shrink(),
                     Expanded(
                       child: Text(
                         '${widget.title} (${widget.count})',

@@ -1372,4 +1372,7 @@ class German implements Translation {
 
   @override
   String get enterLinkHere => 'Enter %s link here';
+
+  @override
+  String get totalSuppliers => 'Total Suppliers';
 }

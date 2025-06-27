@@ -111,6 +111,14 @@ abstract class CountsData with _$CountsData {
           Counts(groupName: element.localizedValue(context));
     }).toList();
   }
+
+  List<Counts> getSupplierStatus(BuildContext context) {
+    return SupplierStatus.values.reversed.map((element) {
+      final item = status.firstWhereOrNull((e) => element == SupplierStatus.fromString(e.groupName));
+      return item?.copyWith(groupName: element.localizedValue(context)) ??
+          Counts(groupName: element.localizedValue(context));
+    }).toList();
+  }
 }
 
 @freezed

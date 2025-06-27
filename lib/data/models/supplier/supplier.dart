@@ -26,6 +26,7 @@ abstract class Supplier with _$Supplier {
     Wedding? wedding,
     DateTime? createdAt,
     DateTime? updatedAt,
+    @Default(0) int amount,
     @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool selected,
   }) = _Supplier;
 

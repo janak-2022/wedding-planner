@@ -7,9 +7,7 @@ class SupplierRepositoryImpl implements SupplierRepository {
   final SupplierDataSource _dataSource;
 
   @override
-  ResultFuture<GenericResponse<List<SupplierGroup>>> getSuppliers(
-    PaginationParams params,
-  ) async {
+  ResultFuture<List<SupplierGroup>> getSuppliers(PaginationParams params) async {
     try {
       final result = await _dataSource.getSuppliers(params);
       return Right(result);

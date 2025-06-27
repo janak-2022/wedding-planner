@@ -4,7 +4,7 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class SupplierDataSource {
   const SupplierDataSource();
 
-  Future<GenericResponse<List<SupplierGroup>>> getSuppliers(PaginationParams params);
+  Future<List<SupplierGroup>> getSuppliers(PaginationParams params);
 
   Future<GenericResponse<Supplier>> createSupplier(SupplierParams params);
 
@@ -31,16 +31,13 @@ class SupplierDataSourceImpl implements SupplierDataSource {
   final MasterService _service;
 
   @override
-  Future<GenericResponse<List<SupplierGroup>>> getSuppliers(PaginationParams params) async {
+  Future<List<SupplierGroup>> getSuppliers(PaginationParams params) async {
     try {
       final response = await request(_networkInfo, () {
         return _apis.getSuppliers(params);
       });
 
-      return GenericResponse.success(
-        message: response.message,
-        data: response.data?.docs,
-      );
+      return response.data?.docs ?? [];
     } on ApiException {
       rethrow;
     } on NetworkException {

@@ -109,8 +109,8 @@ enum SupplierTabs {
   status,
   @JsonValue('category')
   category,
-  @JsonValue('favorites')
-  favorites;
+  @JsonValue('favorite')
+  favorite;
 
   static SupplierTabs? fromString(String value) {
     return SupplierTabs.values.firstWhere((e) {
@@ -126,7 +126,7 @@ enum SupplierTabs {
         return context.strings.status;
       case SupplierTabs.category:
         return context.strings.category;
-      case SupplierTabs.favorites:
+      case SupplierTabs.favorite:
         return context.strings.favourite;
     }
   }

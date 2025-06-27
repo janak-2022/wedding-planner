@@ -24,7 +24,7 @@ class _SupplierScreenState extends State<SupplierScreen> with SingleTickerProvid
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (cubit.status.value.isEmpty) cubit.getSuppliers(tab: SupplierTabs.status);
       if (cubit.categories.value.isEmpty) cubit.getSuppliers(tab: SupplierTabs.category);
-      if (cubit.favourites.value.isEmpty) cubit.getSuppliers(tab: SupplierTabs.favorites);
+      //if (cubit.favourites.value.isEmpty) cubit.getSuppliers(tab: SupplierTabs.favorite);
     });
   }
 
@@ -147,7 +147,7 @@ class _SupplierScreenState extends State<SupplierScreen> with SingleTickerProvid
                                 } else {
                                   if (cubit.tab.value != tabs[index]) {
                                     cubit.tab.value = tabs[index];
-                                    if (cubit.tab.value == SupplierTabs.favorites) {
+                                    if (cubit.tab.value == SupplierTabs.favorite) {
                                       cubit.onClearSelection();
                                     } else {
                                       cubit.onUpdateCounter();
