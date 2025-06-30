@@ -8,18 +8,22 @@ class ScaffoldWidget extends StatelessWidget {
     super.key,
     this.appBar,
     this.backgroundColor,
+    this.drawer,
     this.safeArea = true,
     this.extendBody = false,
     this.bottomNavigationBar,
     this.floatingActionButton,
     this.resizeToAvoidBottomInset = true,
     this.extendBodyBehindAppBar = false,
+    this.scaffoldKey,
   });
 
+  final GlobalKey<ScaffoldState>? scaffoldKey;
   final AppBarWidget? appBar;
   final Widget body;
   final Widget? bottomNavigationBar;
   final Widget? floatingActionButton;
+  final Widget? drawer;
   final Color? backgroundColor;
   final bool safeArea;
   final bool extendBody;
@@ -42,9 +46,11 @@ class ScaffoldWidget extends StatelessWidget {
           }
         },
         child: Scaffold(
+          key: scaffoldKey,
           backgroundColor: backgroundColor,
           resizeToAvoidBottomInset: resizeToAvoidBottomInset,
           appBar: appBar,
+          drawer: drawer,
           floatingActionButton: floatingActionButton,
           extendBodyBehindAppBar: extendBodyBehindAppBar,
           bottomNavigationBar: bottomNavigationBar,

@@ -22,6 +22,7 @@ class AppColors {
   static const cInfoBackground = Color(0xFFFCB6CA);
   static const cTabBackground = Color(0xFFF8F8F8);
   static const cBlueColor = Color(0xFFF5282F0);
+  static const cDrawerBackground = Color(0xFFFBFBFB);
 
   static MaterialColor get pinkPrimarySwatch => _getSwatchColor(pinkPrimary);
 

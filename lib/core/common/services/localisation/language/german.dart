@@ -5,7 +5,8 @@ class German implements Translation {
   String get appName => 'Perfekter Hochzeitsplaner';
 
   @override
-  String get splashSubtitle => 'Wir freuen uns, Ihren aufregendsten Tag mit Ihnen zu planen';
+  String get splashSubtitle =>
+      'Wir freuen uns, Ihren aufregendsten Tag mit Ihnen zu planen';
 
   @override
   String get yes => 'Ja';
@@ -27,7 +28,8 @@ class German implements Translation {
   String get erPhoneNumberEmpty => 'Telefonnummer darf nicht leer sein.';
 
   @override
-  String get erPhoneNumberInvalid => 'Bitte geben Sie eine gültige Telefonnummer ein.';
+  String get erPhoneNumberInvalid =>
+      'Bitte geben Sie eine gültige Telefonnummer ein.';
 
   @override
   String get erNameEmpty => 'Name darf nicht leer sein.';
@@ -36,7 +38,8 @@ class German implements Translation {
   String get erEmailEmpty => 'E-Mail darf nicht leer sein.';
 
   @override
-  String get erEmailInvalid => 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+  String get erEmailInvalid =>
+      'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
 
   @override
   String get erPasswordEmpty => 'Passwort darf nicht leer sein.';
@@ -106,14 +109,16 @@ class German implements Translation {
   String get phoneNumber => 'Telefonnummer';
 
   @override
-  String get introTitle1 => 'Verwalten Sie Ihre Hochzeitspläne in einfachen Schritten';
+  String get introTitle1 =>
+      'Verwalten Sie Ihre Hochzeitspläne in einfachen Schritten';
 
   @override
   String get introMessage1 =>
       'Dieser Hochzeitsplaner hilft Ihnen, Ihre Planung nach Datum, Monat und Jahr zu verwalten. Erledigen Sie Aufgaben mit Leichtigkeit mit unserem Planer.';
 
   @override
-  String get introTitle2 => 'Erledigen Sie Ihre Checkliste und verwalten Sie Aufgaben';
+  String get introTitle2 =>
+      'Erledigen Sie Ihre Checkliste und verwalten Sie Aufgaben';
 
   @override
   String get introMessage2 =>
@@ -127,7 +132,8 @@ class German implements Translation {
       'Behalten Sie den Überblick über Ihr Budget, indem Sie es in die App einfügen. Dies hilft Ihnen, Ihre Hochzeit zu planen und Aufgaben von Ihrer Checkliste zu streichen.';
 
   @override
-  String get introTitle4 => 'Strategisches Zuweisen von Tischen für den Komfort der Gäste';
+  String get introTitle4 =>
+      'Strategisches Zuweisen von Tischen für den Komfort der Gäste';
 
   @override
   String get introMessage4 =>
@@ -235,7 +241,8 @@ class German implements Translation {
   String get erWeddingDateEmpty => 'Bitte wählen Sie Ihr Hochzeitsdatum';
 
   @override
-  String get aboutSoulMateTitle => 'Erzählen Sie uns von Ihnen und Ihrem Seelenverwandten';
+  String get aboutSoulMateTitle =>
+      'Erzählen Sie uns von Ihnen und Ihrem Seelenverwandten';
 
   @override
   String get aboutSoulMateSubtitle =>
@@ -270,16 +277,19 @@ class German implements Translation {
       'Teilen Sie uns Ihr Hochzeitsdatum mit oder klicken Sie auf Überspringen, wenn Sie unsicher sind';
 
   @override
-  String get weddingSeasonTitle => 'In welcher Jahreszeit planen Sie Ihre Hochzeit?';
+  String get weddingSeasonTitle =>
+      'In welcher Jahreszeit planen Sie Ihre Hochzeit?';
 
   @override
-  String get weddingSeasonSubtitle => 'Wählen Sie Ihre gewünschte Hochzeitsjahreszeit';
+  String get weddingSeasonSubtitle =>
+      'Wählen Sie Ihre gewünschte Hochzeitsjahreszeit';
 
   @override
   String get weddingDayTitle => 'Erzählen Sie uns von Ihrem Hochzeitstag?';
 
   @override
-  String get weddingDaySubtitle => 'Wählen Sie den Tag, an dem Sie heiraten möchten';
+  String get weddingDaySubtitle =>
+      'Wählen Sie den Tag, an dem Sie heiraten möchten';
 
   @override
   String get weddingBudgetTitle => 'Haben Sie ein Hochzeitsbudget im Sinn?';
@@ -310,7 +320,8 @@ class German implements Translation {
   String get erAmountInvalid => 'Betrag muss größer als 0 sein.';
 
   @override
-  String get erVerificationCodeEmpty => 'Verifizierungscode darf nicht leer sein.';
+  String get erVerificationCodeEmpty =>
+      'Verifizierungscode darf nicht leer sein.';
 
   @override
   String get erVerificationCodeInvalid =>
@@ -320,7 +331,8 @@ class German implements Translation {
   String get resetPasswordTitle => 'Neues Passwort erstellen';
 
   @override
-  String get resetPasswordSubtitle => 'Ihr neues Passwort muss sich vom vorherigen unterscheiden';
+  String get resetPasswordSubtitle =>
+      'Ihr neues Passwort muss sich vom vorherigen unterscheiden';
 
   @override
   String get resetPasswordInfo =>
@@ -465,22 +477,28 @@ class German implements Translation {
   String get erMarriageYearEmpty => 'Bitte wählen Sie Ihr Hochzeitsjahr';
 
   @override
-  String get erMarriageYearOtherEmpty => 'Bitte geben Sie Ihr Hochzeitsjahr ein';
+  String get erMarriageYearOtherEmpty =>
+      'Bitte geben Sie Ihr Hochzeitsjahr ein';
 
   @override
-  String get erMarriageYearLengthInvalid => 'Bitte geben Sie ein gültiges 4-stelliges Jahr ein';
+  String get erMarriageYearLengthInvalid =>
+      'Bitte geben Sie ein gültiges 4-stelliges Jahr ein';
 
   @override
-  String get erMarriageYearInvalid => 'Das Jahr darf nicht mehr als 10 Jahre in der Zukunft liegen';
+  String get erMarriageYearInvalid =>
+      'Das Jahr darf nicht mehr als 10 Jahre in der Zukunft liegen';
 
   @override
-  String get erMarriageYearPast => 'Das Jahr darf nicht in der Vergangenheit liegen';
+  String get erMarriageYearPast =>
+      'Das Jahr darf nicht in der Vergangenheit liegen';
 
   @override
-  String get erPartnerTypeEmpty => 'Bitte wählen Sie zwischen Bräutigam oder Braut';
+  String get erPartnerTypeEmpty =>
+      'Bitte wählen Sie zwischen Bräutigam oder Braut';
 
   @override
-  String get erMarriageSeasonEmpty => 'Bitte wählen Sie Ihre Hochzeitsjahreszeit';
+  String get erMarriageSeasonEmpty =>
+      'Bitte wählen Sie Ihre Hochzeitsjahreszeit';
 
   @override
   String get erMarriageDayEmpty => 'Bitte wählen Sie Ihren Hochzeitstag';
@@ -755,7 +773,8 @@ class German implements Translation {
   String get attachment => 'Anhang';
 
   @override
-  String get erInvitationStatusEmpty => 'Bitte wählen Sie den Einladungsstatus aus.';
+  String get erInvitationStatusEmpty =>
+      'Bitte wählen Sie den Einladungsstatus aus.';
 
   @override
   String get deleteGuestMessage =>
@@ -861,7 +880,8 @@ class German implements Translation {
   String get editCategory => 'Kategorie bearbeiten';
 
   @override
-  String get erCategoryIconEmpty => 'Bitte wählen Sie ein Kategorien-Symbol aus.';
+  String get erCategoryIconEmpty =>
+      'Bitte wählen Sie ein Kategorien-Symbol aus.';
 
   @override
   String get moveToButton => 'Verschieben nach...';
@@ -889,19 +909,24 @@ class German implements Translation {
   String get booked => 'Gebucht';
 
   @override
-  String get erSelectStatusInvalid => 'Bitte wählen Sie den Status zum Verschieben aus.';
+  String get erSelectStatusInvalid =>
+      'Bitte wählen Sie den Status zum Verschieben aus.';
 
   @override
-  String get erSelectPriorityInvalid => 'Bitte wählen Sie die Priorität zum Verschieben aus.';
+  String get erSelectPriorityInvalid =>
+      'Bitte wählen Sie die Priorität zum Verschieben aus.';
 
   @override
-  String get erSelectItemEmpty => 'Bitte wählen Sie ein Element zum Verschieben aus.';
+  String get erSelectItemEmpty =>
+      'Bitte wählen Sie ein Element zum Verschieben aus.';
 
   @override
-  String get erMoveGuestSelect => 'Bitte wählen Sie den Gast zum Verschieben aus.';
+  String get erMoveGuestSelect =>
+      'Bitte wählen Sie den Gast zum Verschieben aus.';
 
   @override
-  String get erDeleteGuestSelect => 'Bitte wählen Sie den Gast zum Löschen aus.';
+  String get erDeleteGuestSelect =>
+      'Bitte wählen Sie den Gast zum Löschen aus.';
 
   @override
   String get selected => 'Ausgewählt';
@@ -937,13 +962,16 @@ class German implements Translation {
   String get title => 'Titel';
 
   @override
-  String get erSelectTableItemEmpty => 'Bitte wählen Sie den Tisch zum Verschieben aus.';
+  String get erSelectTableItemEmpty =>
+      'Bitte wählen Sie den Tisch zum Verschieben aus.';
 
   @override
-  String get erSelectMenuItemEmpty => 'Bitte wählen Sie das Menü zum Verschieben aus.';
+  String get erSelectMenuItemEmpty =>
+      'Bitte wählen Sie das Menü zum Verschieben aus.';
 
   @override
-  String get erSelectRelationshipItemEmpty => 'Bitte wählen Sie die Beziehung zum Verschieben aus.';
+  String get erSelectRelationshipItemEmpty =>
+      'Bitte wählen Sie die Beziehung zum Verschieben aus.';
 
   @override
   String get erSelectAccommodationItemEmpty =>
@@ -962,7 +990,8 @@ class German implements Translation {
   String get invite => 'Einladen';
 
   @override
-  String get erTaskDueDateEmpty => 'Bitte wählen Sie das Fälligkeitsdatum der Aufgabe aus.';
+  String get erTaskDueDateEmpty =>
+      'Bitte wählen Sie das Fälligkeitsdatum der Aufgabe aus.';
 
   @override
   String get deleteCheckList => 'Checkliste löschen';
@@ -1110,25 +1139,31 @@ class German implements Translation {
   String get editTotalBudget => 'Gesamtbudget bearbeiten';
 
   @override
-  String get erMoveChecklistSelect => 'Bitte wählen Sie die Aufgabe zum Verschieben auswählen aus.';
+  String get erMoveChecklistSelect =>
+      'Bitte wählen Sie die Aufgabe zum Verschieben auswählen aus.';
 
   @override
-  String get erDeleteChecklistSelect => 'Bitte wählen Sie die Aufgabe zum Löschen aus.';
+  String get erDeleteChecklistSelect =>
+      'Bitte wählen Sie die Aufgabe zum Löschen aus.';
 
   @override
-  String get erMoveBudgetSelect => 'Bitte wählen Sie das Budget zum Verschieben aus.';
+  String get erMoveBudgetSelect =>
+      'Bitte wählen Sie das Budget zum Verschieben aus.';
 
   @override
-  String get erDeleteBudgetSelect => 'Bitte wählen Sie das Budget zum Löschen aus.';
+  String get erDeleteBudgetSelect =>
+      'Bitte wählen Sie das Budget zum Löschen aus.';
 
   @override
-  String get erSelectCategoryItemEmpty => 'Bitte wählen Sie die Kategorie zum Verschieben aus.';
+  String get erSelectCategoryItemEmpty =>
+      'Bitte wählen Sie die Kategorie zum Verschieben aus.';
 
   @override
   String get selectDate => 'Datum wählen';
 
   @override
-  String get erSelectDateEmpty => 'Bitte wählen Sie das Datum zum Verschieben aus.';
+  String get erSelectDateEmpty =>
+      'Bitte wählen Sie das Datum zum Verschieben aus.';
 
   @override
   String get exportData => 'Daten exportieren';
@@ -1173,7 +1208,6 @@ class German implements Translation {
 
   @override
   String get budgetSearchHint => 'Search for budgets...';
-
 
   @override
   String get guestSearchTitle => 'Gäste suchen';
@@ -1243,7 +1277,8 @@ class German implements Translation {
   String get inviteSent => 'Einladung gesendet!';
 
   @override
-  String get invitationSubject => 'Schließe dich mir beim Perfekten Hochzeitsplaner an!';
+  String get invitationSubject =>
+      'Schließe dich mir beim Perfekten Hochzeitsplaner an!';
 
   @override
   String get invitationText =>
@@ -1339,7 +1374,6 @@ class German implements Translation {
   @override
   String get rating => 'Rating';
 
-
   @override
   String get budgetAlreadyAdded => 'Budget already added?';
 
@@ -1353,7 +1387,8 @@ class German implements Translation {
   String get linkToBudget => 'Link to Budget';
 
   @override
-  String get linkToBudgetConfirmationMessage => 'Do you want to merge the item with the existing budget?';
+  String get linkToBudgetConfirmationMessage =>
+      'Do you want to merge the item with the existing budget?';
 
   @override
   String get yesMergeWithExisting => 'Yes, Merge with Existing Item';
@@ -1362,7 +1397,8 @@ class German implements Translation {
   String get noCreateNewBudget => 'No. Create a New Budget';
 
   @override
-  String get linkToBudgetMessage => 'Link this supplier with the existing budget, Please search for budget title';
+  String get linkToBudgetMessage =>
+      'Link this supplier with the existing budget, Please search for budget title';
 
   @override
   String get selectYourBudget => 'Select your budget';
@@ -1387,4 +1423,29 @@ class German implements Translation {
 
   @override
   String get erSupplierStatus => 'Please select your order status.';
+
+  @override
+  String get countdown => "Countdown";
+
+  @override
+  String get myAccount => "My Account";
+
+  @override
+  String get planTogether => "Plan Together";
+
+  @override
+  String get settingManagement => "Setting Management";
+
+  @override
+  String get timetable => "Timetable";
+
+  @override
+  String get usefulInformation => "Useful Information";
+
+  @override
+  String get buyPremiumDescription =>
+      "Buy Premium To Get Unlimited Access To All Features";
+
+  @override
+  String get buy => "Buy";
 }

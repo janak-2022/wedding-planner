@@ -260,7 +260,11 @@ class ChecklistCubit extends Cubit<ChecklistState> {
         );
 
         if (result?.isNotEmpty ?? false) {
-          ShareHelper().shareFile(context, context.strings.checkListExported, result ?? '');
+          ShareHelper().shareFile(
+            context,
+            context.strings.checkListExported,
+            result ?? '',
+          );
         }
       },
     );

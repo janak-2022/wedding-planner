@@ -7,7 +7,8 @@ part 'auth_cubit.freezed.dart';
 part 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit(this._authUc, this._loginUc, this._authManager) : super(const AuthState.initial());
+  AuthCubit(this._authUc, this._loginUc, this._authManager)
+    : super(const AuthState.initial());
 
   final AuthUC _authUc;
   final LoginUC _loginUc;
@@ -44,7 +45,7 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> initParams() async {
     final params = await _loginUc.getLoginParams();
 
-    if(params.countryDialCode?.isNotEmpty ?? false){
+    if (params.countryDialCode?.isNotEmpty ?? false) {
       phone.dialCode = params.countryDialCode ?? '';
     } else {
       phone.updateCountry(country: CountryItem.defaultCountry());
@@ -71,11 +72,17 @@ class AuthCubit extends Cubit<AuthState> {
     emit(AuthState.failed(initial: data));
   }
 
-  Future<void> login(BuildContext context, {AuthType type = AuthType.normal}) async {
+  Future<void> login(
+    BuildContext context, {
+    AuthType type = AuthType.normal,
+  }) async {
     if (formKey.currentState?.validate() ?? false) {
       emit(AuthState.loading());
 
-      final params = LoginParams(password: password.text.trim(), rememberMe: rememberMe.value);
+      final params = LoginParams(
+        password: password.text.trim(),
+        rememberMe: rememberMe.value,
+      );
 
       final body = isPhoneSelected.value
           ? params.copyWith(
@@ -90,7 +97,10 @@ class AuthCubit extends Cubit<AuthState> {
           if (error is ApiFailure && !(error.body?.isVerified ?? true)) {
             error.message.showToast();
 
-            final params = VerificationParams(mobile: phone.mobileNumber, dialCode: phone.dialCode);
+            final params = VerificationParams(
+              mobile: phone.mobileNumber,
+              dialCode: phone.dialCode,
+            );
 
             PhoneVerifyRoute($extra: params).push<bool>(context);
           } else {
@@ -105,7 +115,10 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  Future<void> onSocialAuth(BuildContext context, {required AuthType type}) async {
+  Future<void> onSocialAuth(
+    BuildContext context, {
+    required AuthType type,
+  }) async {
     // try {
     //   if (type == AuthType.facebook) {
     //     final data = await _authManager.signInWithFacebook();
@@ -125,8 +138,7 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> socialLogin(
     BuildContext context, {
     required AuthType type,
-  }) async {
-  }
+  }) async {}
 
   Future<void> logout() async {
     emit(const AuthState.failed());

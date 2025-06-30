@@ -86,6 +86,13 @@ class AppIcons {
   static const icBudgetOutline = 'assets/icons/ic_budget_outline.svg';
   static const icTotalSupplier = 'assets/icons/ic_total_supplier.svg';
   static const icTotalSupplierActive = 'assets/icons/ic_total_suppliers_active.svg';
+  static const icCountdown = 'assets/icons/ic_countdown.svg';
+  static const icTimetable = 'assets/icons/ic_timetable.svg';
+  static const icUsefulInformation = 'assets/icons/ic_useful_information.svg';
+  static const icMyAccount = 'assets/icons/ic_my_account.svg';
+  static const icPlanTogether = 'assets/icons/ic_plan_together.svg';
+  static const icSetting = 'assets/icons/ic_setting.svg';
+  static const icBuyPremium = 'assets/icons/ic_buy_premium.svg';
 }
 
 class AppImages {

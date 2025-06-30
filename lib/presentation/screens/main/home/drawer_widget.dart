@@ -1,0 +1,239 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+class DrawerWidget extends StatelessWidget {
+  const DrawerWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Drawer(
+      backgroundColor: AppColors.cDrawerBackground,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: 40),
+          _BuildProfileSection(),
+          const SizedBox(height: 16),
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              children: [
+                _BuildSection(
+                  items: [
+                    _BuildNavItem(
+                      icon: AppIcons.icHomeInactive,
+                      label: context.strings.home,
+                    ),
+                    _BuildNavItem(
+                      icon: AppIcons.icChecklistInactive,
+                      label: context.strings.checklist,
+                    ),
+                    _BuildNavItem(
+                      icon: AppIcons.icGuestsInactive,
+                      label: context.strings.guestList,
+                    ),
+                    _BuildNavItem(
+                      icon: AppIcons.icBudgetInactive,
+                      label: context.strings.budget,
+                    ),
+                    _BuildNavItem(
+                      icon: AppIcons.icSupplierInactive,
+                      label: context.strings.supplier,
+                    ),
+                    _BuildNavItem(
+                      icon: AppIcons.icCountdown,
+                      label: context.strings.countdown,
+                    ),
+                    _BuildNavItem(
+                      icon: AppIcons.icTimetable,
+                      label: context.strings.timetable,
+                    ),
+                    _BuildNavItem(
+                      icon: AppIcons.icNote,
+                      label: context.strings.notes,
+                    ),
+                    _BuildNavItem(
+                      icon: AppIcons.icUsefulInformation,
+                      label: context.strings.usefulInformation,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                _BuildSection(
+                  items: [
+                    _BuildNavItem(
+                      icon: AppIcons.icMyAccount,
+                      label: context.strings.myAccount,
+                    ),
+                    _BuildNavItem(
+                      icon: AppIcons.icPlanTogether,
+                      label: context.strings.planTogether,
+                    ),
+                    _BuildNavItem(
+                      icon: AppIcons.icSetting,
+                      label: context.strings.settingManagement,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 24),
+                _BuildPremiumBox(),
+                const SizedBox(height: 16),
+                _BuildFooter(),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BuildProfileSection extends StatelessWidget {
+  const _BuildProfileSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 30, left: 16),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 24,
+            child: SvgPicture.asset(AppIcons.icUsers),
+          ),
+          const SizedBox(width: 12),
+          Text(
+            'Hello Rahul !',
+            style: context.textStyles.textStyle20.copyWith(
+              fontWeight: FontWeight.w600,
+              height: 1,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BuildSection extends StatelessWidget {
+  const _BuildSection({super.key, required this.items});
+
+  final List<Widget> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withOpacity(0.1),
+            blurRadius: 5,
+            offset: const Offset(0, 1),
+          ),
+        ],
+      ),
+      child: Column(children: items),
+    );
+    ;
+  }
+}
+
+class _BuildNavItem extends StatelessWidget {
+  const _BuildNavItem({super.key, required this.icon, required this.label});
+
+  final String icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: SvgPicture.asset(icon),
+      title: Text(
+        label,
+        style: context.textStyles.textStyle14.copyWith(
+          color: AppColors.cTextLight,
+        ),
+      ),
+      onTap: () {},
+      dense: true,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+    );
+    ;
+  }
+}
+
+class _BuildPremiumBox extends StatelessWidget {
+  const _BuildPremiumBox({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.green.shade100),
+      ),
+      child: Row(
+        children: [
+          SvgPicture.asset(AppIcons.icBuyPremium),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              context.strings.buyPremiumDescription,
+              style: context.textStyles.textStyle12.copyWith(
+                color: AppColors.cTextLight,
+              ),
+            ),
+          ),
+          ButtonWidget(
+            text: context.strings.buy,
+            onPressed: () {},
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BuildFooter extends StatelessWidget {
+  const _BuildFooter({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text(
+          '${context.strings.appName}\n${context.strings.buy}',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            TextButton(
+              onPressed: () {},
+              child: const Text(
+                'Give Feedback',
+                style: TextStyle(fontSize: 12),
+              ),
+            ),
+            const Text('|', style: TextStyle(fontSize: 12)),
+            TextButton(
+              onPressed: () {},
+              child: const Text(
+                'Rate This App',
+                style: TextStyle(fontSize: 12),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

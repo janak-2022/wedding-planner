@@ -884,4 +884,20 @@ abstract interface class Translation {
   String get ratingStar;
 
   String get erSupplierStatus;
+
+  String get countdown;
+
+  String get timetable;
+
+  String get usefulInformation;
+
+  String get myAccount;
+
+  String get planTogether;
+
+  String get settingManagement;
+
+  String get buyPremiumDescription;
+
+  String get buy;
 }
