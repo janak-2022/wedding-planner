@@ -8,6 +8,9 @@ class DrawerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.zero,
+      ),
       backgroundColor: AppColors.cDrawerBackground,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,7 +141,6 @@ class _BuildSection extends StatelessWidget {
       ),
       child: Column(children: items),
     );
-    ;
   }
 }
 
@@ -162,7 +164,6 @@ class _BuildNavItem extends StatelessWidget {
       dense: true,
       contentPadding: const EdgeInsets.symmetric(horizontal: 8),
     );
-    ;
   }
 }
 
@@ -206,31 +207,71 @@ class _BuildFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        Text(
-          '${context.strings.appName}\n${context.strings.buy}',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+        Row(
+          children: [
+            SvgPicture.asset(AppIcons.icDrawerAppLogo),
+            const SizedBox(width: 8),
+            Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  '${context.strings.appName}',
+                  textAlign: TextAlign.center,
+                  style: context.textStyles.textStyle14.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Row(
+                  children: [
+                    Text(
+                      context.strings.madeWith,
+                      style: context.textStyles.textStyle12,
+                    ),
+                    Icon(
+                      Icons.favorite,
+                      color: Color(0xFF6A9D94), // Custom teal/greenish color
+                      size: 16,
+                    ),
+                    Text(
+                      context.strings.inMunich,
+                      style: context.textStyles.textStyle12,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ],
         ),
+        const SizedBox(height: 8),
+        Divider(),
         const SizedBox(height: 8),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             TextButton(
               onPressed: () {},
-              child: const Text(
-                'Give Feedback',
-                style: TextStyle(fontSize: 12),
+              child: Text(
+                context.strings.giveFeedback,
+                style: context.textStyles.textStyle10.copyWith(
+                  color: AppColors.greenPrimary,
+                ),
               ),
             ),
+            const SizedBox(width: 8),
             const Text('|', style: TextStyle(fontSize: 12)),
+            const SizedBox(width: 8),
             TextButton(
               onPressed: () {},
-              child: const Text(
-                'Rate This App',
-                style: TextStyle(fontSize: 12),
+              child: Text(
+                context.strings.rateThisApp,
+                style: context.textStyles.textStyle10.copyWith(
+                  color: AppColors.greenPrimary,
+                ),
               ),
             ),
+            const SizedBox(height: 24),
           ],
         ),
       ],

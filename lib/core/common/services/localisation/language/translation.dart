@@ -900,4 +900,12 @@ abstract interface class Translation {
   String get buyPremiumDescription;
 
   String get buy;
+
+  String get madeWith;
+
+  String get inMunich;
+
+  String get giveFeedback;
+
+  String get rateThisApp;
 }

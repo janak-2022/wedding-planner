@@ -93,6 +93,7 @@ class AppIcons {
   static const icPlanTogether = 'assets/icons/ic_plan_together.svg';
   static const icSetting = 'assets/icons/ic_setting.svg';
   static const icBuyPremium = 'assets/icons/ic_buy_premium.svg';
+  static const icDrawerAppLogo = 'assets/icons/ic_drawer_app_logo.svg';
 }
 
 class AppImages {
