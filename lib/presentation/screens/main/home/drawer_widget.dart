@@ -93,7 +93,7 @@ class DrawerWidget extends StatelessWidget {
 }
 
 class _BuildProfileSection extends StatelessWidget {
-  const _BuildProfileSection({super.key});
+  const _BuildProfileSection();
 
   @override
   Widget build(BuildContext context) {
@@ -120,7 +120,7 @@ class _BuildProfileSection extends StatelessWidget {
 }
 
 class _BuildSection extends StatelessWidget {
-  const _BuildSection({super.key, required this.items});
+  const _BuildSection({required this.items});
 
   final List<Widget> items;
 
@@ -145,7 +145,7 @@ class _BuildSection extends StatelessWidget {
 }
 
 class _BuildNavItem extends StatelessWidget {
-  const _BuildNavItem({super.key, required this.icon, required this.label});
+  const _BuildNavItem({required this.icon, required this.label});
 
   final String icon;
   final String label;
@@ -168,7 +168,7 @@ class _BuildNavItem extends StatelessWidget {
 }
 
 class _BuildPremiumBox extends StatelessWidget {
-  const _BuildPremiumBox({super.key});
+  const _BuildPremiumBox();
 
   @override
   Widget build(BuildContext context) {
@@ -202,7 +202,7 @@ class _BuildPremiumBox extends StatelessWidget {
 }
 
 class _BuildFooter extends StatelessWidget {
-  const _BuildFooter({super.key});
+  const _BuildFooter();
 
   @override
   Widget build(BuildContext context) {
@@ -231,8 +231,8 @@ class _BuildFooter extends StatelessWidget {
                     ),
                     Icon(
                       Icons.favorite,
-                      color: Color(0xFF6A9D94), // Custom teal/greenish color
-                      size: 16,
+                      color: AppColors.greenPrimary,
+                      size: 12,
                     ),
                     Text(
                       context.strings.inMunich,
@@ -247,6 +247,25 @@ class _BuildFooter extends StatelessWidget {
         const SizedBox(height: 8),
         Divider(),
         const SizedBox(height: 8),
+        Text(
+          context.strings.followPerfectWeddingPlannerOnSocialMedia,
+          textAlign: TextAlign.center,
+          style: context.textStyles.textStyle10.copyWith(
+            fontWeight: FontWeight.w500,
+            color: AppColors.cTextLight,
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(AppIcons.icTiktok),
+            const SizedBox(width: 16),
+            SvgPicture.asset(AppIcons.icInstagram),
+          ],
+        ),
+
+        const SizedBox(height: 8),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -256,11 +275,12 @@ class _BuildFooter extends StatelessWidget {
                 context.strings.giveFeedback,
                 style: context.textStyles.textStyle10.copyWith(
                   color: AppColors.greenPrimary,
+                  decoration: TextDecoration.underline,
                 ),
               ),
             ),
             const SizedBox(width: 8),
-            const Text('|', style: TextStyle(fontSize: 12)),
+            const Text(' • ', style: TextStyle(color: AppColors.greenPrimary)),
             const SizedBox(width: 8),
             TextButton(
               onPressed: () {},
@@ -268,6 +288,7 @@ class _BuildFooter extends StatelessWidget {
                 context.strings.rateThisApp,
                 style: context.textStyles.textStyle10.copyWith(
                   color: AppColors.greenPrimary,
+                  decoration: TextDecoration.underline,
                 ),
               ),
             ),

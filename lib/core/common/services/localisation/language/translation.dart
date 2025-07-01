@@ -908,4 +908,6 @@ abstract interface class Translation {
   String get giveFeedback;
 
   String get rateThisApp;
+
+  String get followPerfectWeddingPlannerOnSocialMedia;
 }

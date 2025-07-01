@@ -1427,4 +1427,8 @@ class English implements Translation {
 
   @override
   String get rateThisApp => 'Rate This App';
+
+  @override
+  String get followPerfectWeddingPlannerOnSocialMedia =>
+      'Follow Perfect wedding Planner\non Social Media';
 }
