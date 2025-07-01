@@ -25,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
       key: _scaffoldKey,
       appBar: AppBarWidget(),
       drawer: DrawerWidget(),
-      body: Container(),
+      body: ConstructionWidget(),
     );
   }
 }
