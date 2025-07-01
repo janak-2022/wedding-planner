@@ -177,7 +177,6 @@ class _BuildPremiumBox extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.green.shade100),
       ),
       child: Row(
         children: [
@@ -210,6 +209,7 @@ class _BuildFooter extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SvgPicture.asset(AppIcons.icDrawerAppLogo),
             const SizedBox(width: 8),
