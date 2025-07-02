@@ -51,6 +51,9 @@ class DrawerWidget extends StatelessWidget {
                     _BuildNavItem(
                       icon: AppIcons.icTimetable,
                       label: context.strings.timetable,
+                      onTap: () {
+                        TimetableRoute().push<void>(context);
+                      },
                     ),
                     _BuildNavItem(
                       icon: AppIcons.icNote,
@@ -133,7 +136,7 @@ class _BuildSection extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withValues(alpha: 0.1),
             blurRadius: 5,
             offset: const Offset(0, 1),
           ),
@@ -145,10 +148,11 @@ class _BuildSection extends StatelessWidget {
 }
 
 class _BuildNavItem extends StatelessWidget {
-  const _BuildNavItem({required this.icon, required this.label});
+  const _BuildNavItem({required this.icon, required this.label, this.onTap});
 
   final String icon;
   final String label;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -160,7 +164,7 @@ class _BuildNavItem extends StatelessWidget {
           color: AppColors.cTextLight,
         ),
       ),
-      onTap: () {},
+      onTap: onTap,
       dense: true,
       contentPadding: const EdgeInsets.symmetric(horizontal: 8),
     );

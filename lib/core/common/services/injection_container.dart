@@ -326,6 +326,10 @@ void _diPresentations() {
   // Profile Cubit
   _registerSingleton(() => ProfileCubit(sl(), sl(), sl(), sl()));
 
+  // Timetable Cubit
+  _registerSingleton(() => TimetableCubit());
+  _registerSingleton(() => EventDetailsCubit());
+
   // Screens
   _registerSingleton(SplashScreen.new);
   _registerSingleton(LoginScreen.new);
@@ -371,4 +375,8 @@ void _diPresentations() {
   // Profile Screen
   _registerSingleton(ProfileScreen.new);
   _registerSingleton(ImageViewScreen.new);
+
+  // Timetable Screen
+  _registerSingleton(TimetableScreen.new);
+  _registerSingleton(EventDetailsScreen.new);
 }

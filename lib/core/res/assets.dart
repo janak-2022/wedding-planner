@@ -96,6 +96,8 @@ class AppIcons {
   static const icDrawerAppLogo = 'assets/icons/ic_drawer_app_logo.svg';
   static const icInstagram = 'assets/icons/ic_instagram.svg';
   static const icTiktok = 'assets/icons/ic_tiktok.svg';
+  static const icEventTimer = 'assets/icons/ic_event_timer.svg';
+  static const icCalenderFilled = 'assets/icons/ic_calendar_filled.svg';
 }
 
 class AppImages {
