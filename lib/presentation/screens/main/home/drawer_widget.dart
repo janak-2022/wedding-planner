@@ -18,6 +18,8 @@ class DrawerWidget extends StatelessWidget {
           const SizedBox(height: 40),
           _BuildProfileSection(),
           const SizedBox(height: 16),
+          Divider(),
+          const SizedBox(height: 16),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -116,6 +118,7 @@ class _BuildProfileSection extends StatelessWidget {
               height: 1,
             ),
           ),
+
         ],
       ),
     );
@@ -133,7 +136,7 @@ class _BuildSection extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         boxShadow: [
           BoxShadow(
             color: Colors.grey.withValues(alpha: 0.1),
@@ -180,7 +183,7 @@ class _BuildPremiumBox extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
         children: [
@@ -194,6 +197,7 @@ class _BuildPremiumBox extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(width: 8),
           ButtonWidget(
             text: context.strings.buy,
             onPressed: () {},
@@ -209,97 +213,105 @@ class _BuildFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(AppIcons.icDrawerAppLogo),
-            const SizedBox(width: 8),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text(
-                  '${context.strings.appName}',
-                  textAlign: TextAlign.center,
-                  style: context.textStyles.textStyle14.copyWith(
-                    fontWeight: FontWeight.w700,
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SvgPicture.asset(AppIcons.icDrawerAppLogo),
+              const SizedBox(width: 8),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Text(
+                    '${context.strings.appName}',
+                    textAlign: TextAlign.center,
+                    style: context.textStyles.textStyle14.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Row(
+                    children: [
+                      Text(
+                        context.strings.madeWith,
+                        style: context.textStyles.textStyle12,
+                      ),
+                      Icon(
+                        Icons.favorite,
+                        color: AppColors.greenPrimary,
+                        size: 12,
+                      ),
+                      Text(
+                        context.strings.inMunich,
+                        style: context.textStyles.textStyle12,
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Divider(),
+          const SizedBox(height: 8),
+          Text(
+            context.strings.followPerfectWeddingPlannerOnSocialMedia,
+            textAlign: TextAlign.center,
+            style: context.textStyles.textStyle10.copyWith(
+              fontWeight: FontWeight.w500,
+              color: AppColors.cTextLight,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SvgPicture.asset(AppIcons.icTiktok),
+              const SizedBox(width: 16),
+              SvgPicture.asset(AppIcons.icInstagram),
+            ],
+          ),
+
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              TextButton(
+                onPressed: () {},
+                child: Text(
+                  context.strings.giveFeedback,
+                  style: context.textStyles.textStyle10.copyWith(
+                    color: AppColors.greenPrimary,
+                    decoration: TextDecoration.underline,
                   ),
                 ),
-                Row(
-                  children: [
-                    Text(
-                      context.strings.madeWith,
-                      style: context.textStyles.textStyle12,
-                    ),
-                    Icon(
-                      Icons.favorite,
-                      color: AppColors.greenPrimary,
-                      size: 12,
-                    ),
-                    Text(
-                      context.strings.inMunich,
-                      style: context.textStyles.textStyle12,
-                    ),
-                  ],
+              ),
+              const SizedBox(width: 8),
+              const Text(
+                  ' • ', style: TextStyle(color: AppColors.greenPrimary)),
+              const SizedBox(width: 8),
+              TextButton(
+                onPressed: () {},
+                child: Text(
+                  context.strings.rateThisApp,
+                  style: context.textStyles.textStyle10.copyWith(
+                    color: AppColors.greenPrimary,
+                    decoration: TextDecoration.underline,
+                  ),
                 ),
-              ],
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Divider(),
-        const SizedBox(height: 8),
-        Text(
-          context.strings.followPerfectWeddingPlannerOnSocialMedia,
-          textAlign: TextAlign.center,
-          style: context.textStyles.textStyle10.copyWith(
-            fontWeight: FontWeight.w500,
-            color: AppColors.cTextLight,
+              ),
+              const SizedBox(height: 24),
+            ],
           ),
-        ),
-        const SizedBox(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(AppIcons.icTiktok),
-            const SizedBox(width: 16),
-            SvgPicture.asset(AppIcons.icInstagram),
-          ],
-        ),
-
-        const SizedBox(height: 8),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TextButton(
-              onPressed: () {},
-              child: Text(
-                context.strings.giveFeedback,
-                style: context.textStyles.textStyle10.copyWith(
-                  color: AppColors.greenPrimary,
-                  decoration: TextDecoration.underline,
-                ),
-              ),
-            ),
-            const SizedBox(width: 8),
-            const Text(' • ', style: TextStyle(color: AppColors.greenPrimary)),
-            const SizedBox(width: 8),
-            TextButton(
-              onPressed: () {},
-              child: Text(
-                context.strings.rateThisApp,
-                style: context.textStyles.textStyle10.copyWith(
-                  color: AppColors.greenPrimary,
-                  decoration: TextDecoration.underline,
-                ),
-              ),
-            ),
-            const SizedBox(height: 24),
-          ],
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
