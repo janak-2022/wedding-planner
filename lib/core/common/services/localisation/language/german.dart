@@ -1464,4 +1464,13 @@ class German implements Translation {
   @override
   String get followPerfectWeddingPlannerOnSocialMedia =>
       'Follow Perfect wedding Planner\non Social Media';
+
+  @override
+  String get addNewActivity => 'Add New Activity';
+
+  @override
+  String get readMore => 'Read More';
+
+  @override
+  String get readLess => 'Read Less';
 }

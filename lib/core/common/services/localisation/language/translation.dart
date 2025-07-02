@@ -910,4 +910,10 @@ abstract interface class Translation {
   String get rateThisApp;
 
   String get followPerfectWeddingPlannerOnSocialMedia;
+
+  String get addNewActivity;
+
+  String get readMore;
+
+  String get readLess;
 }

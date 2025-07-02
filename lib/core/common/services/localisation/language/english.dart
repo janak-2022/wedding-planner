@@ -138,7 +138,7 @@ class English implements Translation {
 
   @override
   String get introMessage5 =>
-      'Meet potential wedding Supplier to ensure they match your needs, budget, discuss details and save their contracts in your our.';
+      'Meet potential wedding Supplier to ensure they match your needs, budget, discuss events and save their contracts in your our.';
 
   @override
   String get skip => 'SKIP';
@@ -1431,4 +1431,13 @@ class English implements Translation {
   @override
   String get followPerfectWeddingPlannerOnSocialMedia =>
       'Follow Perfect wedding Planner\non Social Media';
+
+  @override
+  String get addNewActivity => 'Add New Activity';
+
+  @override
+  String get readMore => 'Read More';
+
+  @override
+  String get readLess => 'Read Less';
 }

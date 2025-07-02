@@ -38,7 +38,7 @@ class EventHeaderWidget extends StatelessWidget {
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
-                'Edit Event',
+                context.strings.editEvent,
                 style: context.textStyles.textStyle12.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.w500,

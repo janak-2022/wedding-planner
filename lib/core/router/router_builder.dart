@@ -61,7 +61,7 @@ class RoutesNames {
 
   // Timetable Routes
   static const String timetable = 'timetable';
-  static const String eventDetails = 'event-details';
+  static const String eventDetails = 'event-events';
 }
 
 @TypedGoRoute<SplashRoute>(
