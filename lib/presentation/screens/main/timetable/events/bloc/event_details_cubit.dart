@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -23,4 +24,15 @@ class EventDetailsCubit extends Cubit<EventDetailsState> {
       description: 'Add a Notes...',
     ),
   ];
+
+  Future<void> openEditEventDialog(BuildContext context) async {
+    final result = await showFixedHeightBottomSheetDialog<GuestFilterData>(
+      context,
+      child: EditEventWidget(),
+      isDraggable: true,
+      fixedHeight: MediaQuery.of(context).size.height * 0.6,
+    );
+
+    if (result != null) {}
+  }
 }

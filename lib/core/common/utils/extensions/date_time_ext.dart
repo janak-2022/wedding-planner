@@ -68,6 +68,23 @@ extension DateTimeExt on DateTime {
     final target = DateTime(year, month, day);
     return target.isBefore(today);
   }
+
+  // Time formatting methods
+  String toHHmm() {
+    return _formatDateTo('HH:mm');
+  }
+
+  String toHHmmss() {
+    return _formatDateTo('HH:mm:ss');
+  }
+
+  String toHmma() {
+    return _formatDateTo('h:mm a');
+  }
+
+  String toHmmssa() {
+    return _formatDateTo('h:mm:ss a');
+  }
 }
 
 extension DurationExtensions on Duration {
