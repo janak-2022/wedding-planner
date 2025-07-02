@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:perfect_wedding_planner/presentation/screens/main/countdown/create/bloc/create_countdown_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final sl = GetIt.instance;
@@ -330,6 +331,9 @@ void _diPresentations() {
   _registerSingleton(() => TimetableCubit());
   _registerSingleton(() => EventDetailsCubit());
 
+  // Countdown Cubit
+  _registerSingleton(() => CountdownCubit());
+  _registerSingleton(() => CreateCountdownCubit());
   // Screens
   _registerSingleton(SplashScreen.new);
   _registerSingleton(LoginScreen.new);
@@ -379,4 +383,8 @@ void _diPresentations() {
   // Timetable Screen
   _registerSingleton(TimetableScreen.new);
   _registerSingleton(EventDetailsScreen.new);
+
+  // Countdown Screen
+  _registerSingleton(CountdownScreen.new);
+  _registerSingleton(CreateCountdownScreen.new);
 }

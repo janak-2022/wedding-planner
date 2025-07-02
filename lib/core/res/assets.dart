@@ -98,6 +98,7 @@ class AppIcons {
   static const icTiktok = 'assets/icons/ic_tiktok.svg';
   static const icEventTimer = 'assets/icons/ic_event_timer.svg';
   static const icCalenderFilled = 'assets/icons/ic_calendar_filled.svg';
+  static const icEditCountdown = 'assets/icons/ic_edit_countdown.svg';
   static const icTimerInput = 'assets/icons/ic_timer_input.svg';
 }
 
