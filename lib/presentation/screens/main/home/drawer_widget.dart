@@ -49,6 +49,9 @@ class DrawerWidget extends StatelessWidget {
                     _BuildNavItem(
                       icon: AppIcons.icCountdown,
                       label: context.strings.countdown,
+                      onTap: () {
+                        CountdownRoute().push<void>(context);
+                      },
                     ),
                     _BuildNavItem(
                       icon: AppIcons.icTimetable,

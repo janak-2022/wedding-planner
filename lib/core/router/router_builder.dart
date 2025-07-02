@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:perfect_wedding_planner/presentation/screens/main/countdown/create/bloc/index.dart';
 
 part 'router_builder.g.dart';
 
@@ -62,6 +63,10 @@ class RoutesNames {
   // Timetable Routes
   static const String timetable = 'timetable';
   static const String eventDetails = 'event-details';
+
+  // Countdown Routes
+  static const String countdown = 'countdown';
+  static const String createCountdown = 'create-countdown';
 }
 
 @TypedGoRoute<SplashRoute>(
@@ -623,6 +628,38 @@ class SearchSupplierRoute extends GoRouteData with _$SearchSupplierRoute {
     return BlocProvider(
       create: (context) => sl<SearchSupplierCubit>(),
       child: sl<SearchSupplierScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<CountdownRoute>(
+  name: RoutesNames.countdown,
+  path: '${RoutesNames.root}${RoutesNames.countdown}',
+)
+class CountdownRoute extends GoRouteData with _$CountdownRoute {
+  CountdownRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CountdownCubit>(),
+      child: sl<CountdownScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<CreateCountdownRoute>(
+  name: RoutesNames.createCountdown,
+  path: '${RoutesNames.root}${RoutesNames.createCountdown}',
+)
+class CreateCountdownRoute extends GoRouteData with _$CreateCountdownRoute {
+  CreateCountdownRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CreateCountdownCubit>(),
+      child: sl<CreateCountdownScreen>(),
     );
   }
 }
