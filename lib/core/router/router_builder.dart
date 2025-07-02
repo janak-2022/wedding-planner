@@ -67,7 +67,6 @@ class RoutesNames {
   // Countdown Routes
   static const String countdown = 'countdown';
   static const String createCountdown = 'create-countdown';
-  static const String eventDetails = 'event-events';
 }
 
 @TypedGoRoute<SplashRoute>(
