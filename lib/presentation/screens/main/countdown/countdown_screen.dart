@@ -1,6 +1,5 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -12,224 +11,258 @@ class CountdownScreen extends StatefulWidget {
 }
 
 class _CountdownScreenState extends State<CountdownScreen> {
-  // Mock data for demonstration
-  final String partner1Name = 'James';
-  final String partner2Name = 'Marie';
-  final DateTime weddingDate = DateTime(2024, 8, 12, 12, 0, 0);
-  late Timer _timer;
-  Duration _remaining = Duration();
+  late CreateCountdownCubit _cubit;
 
   @override
   void initState() {
     super.initState();
-    _updateCountdown();
-    _timer = Timer.periodic(
-      const Duration(seconds: 1),
-      (_) => _updateCountdown(),
-    );
-  }
-
-  void _updateCountdown() {
-    final now = DateTime.now();
-    setState(() {
-      _remaining = weddingDate.difference(now).isNegative
-          ? Duration.zero
-          : weddingDate.difference(now);
-    });
+    _cubit = CreateCountdownCubit();
+    _cubit.init();
   }
 
   @override
   void dispose() {
-    _timer.cancel();
+    _cubit.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final days = _remaining.inDays;
-    final hours = _remaining.inHours % 24;
-    final minutes = _remaining.inMinutes % 60;
-    final seconds = _remaining.inSeconds % 60;
-
-    return ScaffoldWidget(
-      appBar: AppBarWidget(
-        title: context.strings.countdown,
-      ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              const SizedBox(height: 16),
-              Stack(
-                children: [
-                  ContainerWidget(
-                    background: Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                    padding: EdgeInsets.zero,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(20),
-                      child: Stack(
-                        children: [
-                          // Wedding image (placeholder)
-                          SizedBox(
-                            width: double.infinity,
-                            height: 640,
-                            child: Image.asset(
-                              AppImages.imgIntro1,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          // Overlay for text and timer
-                          Positioned.fill(
-                            child: Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
-                                gradient: LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [
-                                    Colors.transparent,
-                                    Colors.black.withOpacity(0.5),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          // Edit icon
-                          Positioned(
-                            top: 6,
-                            right: 6,
-                            child: IconButton(
-                              icon: SvgPicture.asset(AppIcons.icEditCountdown),
-                              onPressed: () {},
-                              // padding: EdgeInsets.zero,
-                            ),
-                          ),
-                          // Names, date, and countdown
-                          Positioned.fill(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.end,
+    return BlocProvider.value(
+      value: _cubit,
+      child: BlocBuilder<CreateCountdownCubit, CreateCountdownState>(
+        builder: (context, state) {
+          return ScaffoldWidget(
+            appBar: AppBarWidget(
+              title: context.strings.countdown,
+            ),
+            body: Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 16,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 16),
+                    Stack(
+                      children: [
+                        ContainerWidget(
+                          background: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          padding: EdgeInsets.zero,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(20),
+                            child: Stack(
                               children: [
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16.0,
+                                // Wedding image (placeholder)
+                                SizedBox(
+                                  width: double.infinity,
+                                  height: 640,
+                                  child: Image.asset(
+                                    AppImages.imgIntro1,
+                                    fit: BoxFit.cover,
                                   ),
+                                ),
+                                // Overlay for text and timer
+                                Positioned.fill(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(20),
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: [
+                                          Colors.transparent,
+                                          Colors.black.withOpacity(0.5),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                // Edit icon
+                                Positioned(
+                                  top: 6,
+                                  right: 6,
+                                  child: IconButton(
+                                    icon: SvgPicture.asset(
+                                      AppIcons.icEditCountdown,
+                                    ),
+                                    onPressed: () => _cubit.onEditCountdown(),
+                                  ),
+                                ),
+                                // Names, date, and countdown
+                                Positioned.fill(
                                   child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.end,
                                     children: [
-                                      Text(
-                                        '$partner1Name & $partner2Name',
-                                        style: context.textStyles.textStyle22
-                                            .copyWith(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.bold,
-                                              shadows: [
-                                                Shadow(
-                                                  blurRadius: 8,
-                                                  color: Colors.black
-                                                      .withOpacity(0.5),
-                                                  offset: Offset(0, 2),
-                                                ),
-                                              ],
-                                            ),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        '${weddingDate.day}.${weddingDate.month}.${weddingDate.year}',
-                                        style: context.textStyles.textStyle14
-                                            .copyWith(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w400,
-                                              shadows: [
-                                                Shadow(
-                                                  blurRadius: 6,
-                                                  color: Colors.black
-                                                      .withOpacity(0.4),
-                                                  offset: Offset(0, 1),
-                                                ),
-                                              ],
-                                            ),
-                                        textAlign: TextAlign.center,
-                                      ),
-                                      const SizedBox(height: 18),
-                                      Container(
+                                      Padding(
                                         padding: const EdgeInsets.symmetric(
-                                          vertical: 12,
-                                          horizontal: 16,
+                                          horizontal: 16.0,
                                         ),
-                                        decoration: BoxDecoration(
-                                          color: Colors.white.withOpacity(0.18),
-                                          borderRadius: BorderRadius.circular(
-                                            14,
-                                          ),
-                                          border: Border.all(
-                                            color: Colors.white.withOpacity(
-                                              0.3,
-                                            ),
-                                          ),
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceEvenly,
+                                        child: Column(
                                           children: [
-                                            _CountdownItem(
-                                              value: days.toString().padLeft(
-                                                2,
-                                                '0',
-                                              ),
-                                              label: 'Days',
+                                            Text(
+                                              '${_cubit.partner1Name} & ${_cubit.partner2Name}',
+                                              style: context
+                                                  .textStyles
+                                                  .textStyle22
+                                                  .copyWith(
+                                                    color: Colors.white,
+                                                    fontWeight: FontWeight.bold,
+                                                    shadows: [
+                                                      Shadow(
+                                                        blurRadius: 8,
+                                                        color: Colors.black
+                                                            .withOpacity(0.5),
+                                                        offset: const Offset(
+                                                          0,
+                                                          2,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                              textAlign: TextAlign.center,
                                             ),
-                                            _CountdownDivider(),
-                                            _CountdownItem(
-                                              value: hours.toString().padLeft(
-                                                2,
-                                                '0',
-                                              ),
-                                              label: 'Hours',
+                                            const SizedBox(height: 4),
+                                            Text(
+                                              '${_cubit.weddingDate.day}.${_cubit.weddingDate.month}.${_cubit.weddingDate.year}',
+                                              style: context
+                                                  .textStyles
+                                                  .textStyle14
+                                                  .copyWith(
+                                                    color: Colors.white,
+                                                    fontWeight: FontWeight.w400,
+                                                    shadows: [
+                                                      Shadow(
+                                                        blurRadius: 6,
+                                                        color: Colors.black
+                                                            .withOpacity(0.4),
+                                                        offset: const Offset(
+                                                          0,
+                                                          1,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                              textAlign: TextAlign.center,
                                             ),
-                                            _CountdownDivider(),
-                                            _CountdownItem(
-                                              value: minutes.toString().padLeft(
-                                                2,
-                                                '0',
+                                            const SizedBox(height: 18),
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                    vertical: 12,
+                                                    horizontal: 16,
+                                                  ),
+                                              decoration: BoxDecoration(
+                                                color: Colors.white.withOpacity(
+                                                  0.18,
+                                                ),
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                      14,
+                                                    ),
+                                                border: Border.all(
+                                                  color: Colors.white
+                                                      .withOpacity(
+                                                        0.3,
+                                                      ),
+                                                ),
                                               ),
-                                              label: 'Minutes',
-                                            ),
-                                            _CountdownDivider(),
-                                            _CountdownItem(
-                                              value: seconds.toString().padLeft(
-                                                2,
-                                                '0',
+                                              child: ValueListenableBuilder<Duration>(
+                                                valueListenable:
+                                                    _cubit.remaining,
+                                                builder:
+                                                    (
+                                                      context,
+                                                      remaining,
+                                                      child,
+                                                    ) {
+                                                      final days =
+                                                          remaining.inDays;
+                                                      final hours =
+                                                          remaining.inHours %
+                                                          24;
+                                                      final minutes =
+                                                          remaining.inMinutes %
+                                                          60;
+                                                      final seconds =
+                                                          remaining.inSeconds %
+                                                          60;
+
+                                                      return Row(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceEvenly,
+                                                        children: [
+                                                          _CountdownItem(
+                                                            value: days
+                                                                .toString()
+                                                                .padLeft(
+                                                                  2,
+                                                                  '0',
+                                                                ),
+                                                            label: 'Days',
+                                                          ),
+                                                          _CountdownDivider(),
+                                                          _CountdownItem(
+                                                            value: hours
+                                                                .toString()
+                                                                .padLeft(
+                                                                  2,
+                                                                  '0',
+                                                                ),
+                                                            label: 'Hours',
+                                                          ),
+                                                          _CountdownDivider(),
+                                                          _CountdownItem(
+                                                            value: minutes
+                                                                .toString()
+                                                                .padLeft(
+                                                                  2,
+                                                                  '0',
+                                                                ),
+                                                            label: 'Minutes',
+                                                          ),
+                                                          _CountdownDivider(),
+                                                          _CountdownItem(
+                                                            value: seconds
+                                                                .toString()
+                                                                .padLeft(
+                                                                  2,
+                                                                  '0',
+                                                                ),
+                                                            label: 'Seconds',
+                                                          ),
+                                                        ],
+                                                      );
+                                                    },
                                               ),
-                                              label: 'Seconds',
                                             ),
+                                            const SizedBox(height: 24),
                                           ],
                                         ),
                                       ),
-                                      const SizedBox(height: 24),
                                     ],
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ],
-          ),
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          CreateCountdownRoute().push<void>(context);
+            ),
+            floatingActionButton: FloatingActionButton(
+              onPressed: () => _cubit.onCreateCountdown(context),
+              child: const Icon(Icons.add, size: 32),
+            ),
+          );
         },
-        child: const Icon(Icons.add, size: 32),
       ),
     );
   }
@@ -272,13 +305,14 @@ class _CountdownItem extends StatelessWidget {
 class _CountdownDivider extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6.0),
+    return const Padding(
+      padding: EdgeInsets.symmetric(horizontal: 6.0),
       child: Text(
         ':',
-        style: context.textStyles.textStyle20.copyWith(
+        style: TextStyle(
           color: Colors.white,
           fontWeight: FontWeight.bold,
+          fontSize: 20,
         ),
       ),
     );
