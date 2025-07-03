@@ -105,6 +105,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
                     title: snapshot
                         ? '${context.strings.selected} ($count)'
                         : context.strings.checklist,
+                    automaticallyDrawer: true,
                     onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
                     onClose: !snapshot
                         ? null

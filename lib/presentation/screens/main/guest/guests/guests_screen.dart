@@ -108,6 +108,7 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
                     title: snapshot
                         ? '${context.strings.selected} ($count)'
                         : context.strings.guestList,
+                    automaticallyDrawer: true,
                     onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
                     onClose: !snapshot
                         ? null

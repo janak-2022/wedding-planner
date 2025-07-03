@@ -23,7 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return ScaffoldWidget(
       key: _scaffoldKey,
-      appBar: AppBarWidget(),
+      appBar: AppBarWidget(automaticallyDrawer: true),
       drawer: DrawerMenuWidget(),
       body: ConstructionWidget(),
     );

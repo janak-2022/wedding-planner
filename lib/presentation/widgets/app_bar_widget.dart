@@ -9,6 +9,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     this.title,
     this.onBack,
     this.onClose,
+    this.automaticallyDrawer = false,
     this.automaticallyBackButton = true,
     this.onFilter,
   });
@@ -16,6 +17,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final String? title;
   final VoidCallback? onBack;
   final VoidCallback? onClose;
+  final bool automaticallyDrawer;
   final bool automaticallyBackButton;
   final void Function(MenuType type)? onFilter;
 
@@ -23,20 +25,30 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       surfaceTintColor: Colors.transparent,
-      leading: onClose != null
-          ? IconButton(
+      leading: Builder(
+        builder: (context) {
+          if (onClose != null) {
+            return IconButton(
               icon: Icon(Icons.close),
               style: IconButton.styleFrom(minimumSize: Size(40, 40)),
               onPressed: () => onClose?.call(),
-            )
-          : (context.canPop() && automaticallyBackButton).when(
-              () => IconButton(
-                icon: Icon(Icons.arrow_back_ios_new_rounded),
-                style: IconButton.styleFrom(minimumSize: Size(40, 40)),
-                onPressed: onBack ?? context.pop,
-              ),
-              () => null,
-            ),
+            );
+          } else if (automaticallyBackButton && context.canPop()) {
+            return IconButton(
+              icon: Icon(Icons.arrow_back_ios_new_rounded),
+              style: IconButton.styleFrom(minimumSize: Size(40, 40)),
+              onPressed: onBack ?? context.pop,
+            );
+          } else if (automaticallyDrawer && Scaffold.maybeOf(context)?.hasDrawer == true) {
+            return IconButton(
+              icon: SvgPicture.asset(AppIcons.icDrawerMenu),
+              style: IconButton.styleFrom(minimumSize: Size(40, 40)),
+              onPressed: () => Scaffold.of(context).openDrawer(),
+            );
+          }
+          return const SizedBox.shrink();
+        },
+      ),
       title: title != null ? Text(title ?? context.strings.appName) : null,
       actions: [
         if (onFilter != null)
