@@ -38,25 +38,27 @@ class _SupplierScreenState extends State<SupplierScreen> with SingleTickerProvid
         SupplierAnalyticsRoutes().push<void>(context);
         break;
       case MenuType.select:
-        cubit.selection.value = true;
-        MoveDeleteAlertManager.instance.showMoveDeleteDialog(
-          context,
-          onActionSelected: (action) {
-            if (action == context.strings.moveToButton) {
-              if (cubit.getSupplierIds().isNotEmpty) {
-                cubit.onMoveSuppliers(context);
-              } else {
-                context.strings.erMoveSupplierSelect.showToast();
+        if(cubit.tab.value != SupplierTabs.favorite){
+          cubit.selection.value = true;
+          MoveDeleteAlertManager.instance.showMoveDeleteDialog(
+            context,
+            onActionSelected: (action) {
+              if (action == context.strings.moveToButton) {
+                if (cubit.getSupplierIds().isNotEmpty) {
+                  cubit.onMoveSuppliers(context);
+                } else {
+                  context.strings.erMoveSupplierSelect.showToast();
+                }
+              } else if (action == context.strings.delete) {
+                if (cubit.getSupplierIds().isNotEmpty) {
+                  cubit.onDeleteSuppliers(context);
+                } else {
+                  context.strings.erDeleteSupplierSelect.showToast();
+                }
               }
-            } else if (action == context.strings.delete) {
-              if (cubit.getSupplierIds().isNotEmpty) {
-                cubit.onDeleteSuppliers(context);
-              } else {
-                context.strings.erDeleteSupplierSelect.showToast();
-              }
-            }
-          },
-        );
+            },
+          );
+        }
         break;
       case MenuType.search:
         SearchSupplierRoute().push<bool>(context);
