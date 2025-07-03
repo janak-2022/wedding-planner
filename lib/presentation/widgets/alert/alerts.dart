@@ -400,7 +400,7 @@ Future<String?> showMoveBudgetDialog(BuildContext context, BudgetTabs tab) async
 
 Future<String?> showMoveSupplierDialog(BuildContext context, SupplierTabs tab) async {
   if (tab == SupplierTabs.status) {
-    final result = await showFixedHeightBottomSheetDialog<BudgetStatus>(
+    final result = await showFixedHeightBottomSheetDialog<SupplierStatus>(
       context,
       child: SupplierStatusMoveWidget(),
       fixedHeight: 450,

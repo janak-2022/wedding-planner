@@ -32,7 +32,7 @@ abstract class SupplierService {
     @Body() PaginationParams params,
   );
 
-  @PATCH(epSupplierMove)
+  @POST(epSupplierMove)
   Future<HttpResponse<BaseResponse>> moveSuppliers(
     @Body() MoveDeleteParams params,
   );
