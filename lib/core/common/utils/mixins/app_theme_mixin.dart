@@ -128,6 +128,56 @@ mixin ThemeMixin {
     );
   }
 
+  TimePickerThemeData _timePickerThemeData(Color primaryColor) {
+    return TimePickerThemeData(
+      backgroundColor: Colors.white,
+      hourMinuteColor: primaryColor,
+      dialHandColor: primaryColor,
+      dialBackgroundColor: Colors.white,
+      dialTextColor: AppColors.cTextDark,
+      cancelButtonStyle: TextButton.styleFrom(
+        foregroundColor: primaryColor,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      ),
+      confirmButtonStyle: TextButton.styleFrom(
+        foregroundColor: primaryColor,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      ),
+      dayPeriodColor: Colors.white,
+      dayPeriodTextColor: Colors.white,
+      entryModeIconColor: Colors.white,
+      hourMinuteTextColor: Colors.white,
+      timeSelectorSeparatorColor: WidgetStateColor.resolveWith((states) {
+        logger.fine(states);
+        if (states.contains(WidgetState.selected)) {
+          return Colors.white;
+        } else if (states.contains(WidgetState.disabled)) {
+          return Colors.grey.shade400;
+        }
+        return Colors.black;
+      }),
+      timeSelectorSeparatorTextStyle: WidgetStateTextStyle.resolveWith((
+          states) {
+        logger.fine(states);
+        if (states.contains(WidgetState.selected)) {
+          return TextStyle(
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
+          );
+        } else if (states.contains(WidgetState.disabled)) {
+          return TextStyle(
+            fontWeight: FontWeight.w600,
+            color: Colors.grey.shade400,
+          );
+        }
+        return TextStyle(
+          fontWeight: FontWeight.w600,
+          color: Colors.grey.shade400,
+        );
+      }),
+    );
+  }
+
   ThemeData createTheme(
     BuildContext context, {
     required Color primaryColor,
@@ -175,6 +225,7 @@ mixin ThemeMixin {
         cursorColor: primaryColor,
       ),
       datePickerTheme: _datePickerThemeData(primaryColor),
+      timePickerTheme: _timePickerThemeData(primaryColor),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: primaryColor,
