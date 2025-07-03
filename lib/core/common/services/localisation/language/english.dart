@@ -1445,8 +1445,15 @@ class English implements Translation {
   String get removeFromFavourites => 'Remove from Favourites';
 
   @override
-  String get removeFromFavouritesMessage => 'Are you sure you want to remove from the favourites?';
+  String get removeFromFavouritesMessage =>
+      'Are you sure you want to remove from the favourites?';
 
   @override
   String get remainingBudget => '%s Remaining or go to budget';
+
+  @override
+  String get enableNotification => 'Enable Notification';
+
+  @override
+  String get showInWidget => 'Show in Widget';
 }

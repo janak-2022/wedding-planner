@@ -1478,8 +1478,15 @@ class German implements Translation {
   String get removeFromFavourites => 'Remove from Favourites';
 
   @override
-  String get removeFromFavouritesMessage => 'Are you sure you want to remove from the favourites?';
+  String get removeFromFavouritesMessage =>
+      'Are you sure you want to remove from the favourites?';
 
   @override
   String get remainingBudget => '%s Remaining or go to budget';
+
+  @override
+  String get enableNotification => 'Benachrichtigungen aktivieren';
+
+  @override
+  String get showInWidget => 'Im Widget anzeigen';
 }

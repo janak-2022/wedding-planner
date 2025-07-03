@@ -154,8 +154,7 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  'Show in Widget',
-                                  // TODO: Replace with localized string if available
+                                  context.strings.showInWidget,
                                   style: context.textStyles.textStyle16,
                                 ),
                               ),
@@ -188,8 +187,7 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  'Enable Notification',
-                                  // TODO: Replace with localized string if available
+                                  context.strings.enableNotification,
                                   style: context.textStyles.textStyle16,
                                 ),
                               ),

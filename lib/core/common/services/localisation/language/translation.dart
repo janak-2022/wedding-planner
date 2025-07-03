@@ -861,7 +861,7 @@ abstract interface class Translation {
 
   String get linkToBudget;
 
-  String  get linkToBudgetConfirmationMessage;
+  String get linkToBudgetConfirmationMessage;
 
   String get yesMergeWithExisting;
 
@@ -872,7 +872,7 @@ abstract interface class Translation {
   String get selectYourBudget;
 
   String get erSelectBudget;
-  
+
   String get enterLinkHere;
 
   String get totalSuppliers;
@@ -922,4 +922,8 @@ abstract interface class Translation {
   String get removeFromFavouritesMessage;
 
   String get remainingBudget;
+
+  String get enableNotification;
+
+  String get showInWidget;
 }
