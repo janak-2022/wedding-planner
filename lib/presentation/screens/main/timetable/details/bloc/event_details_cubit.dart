@@ -9,6 +9,8 @@ part 'event_details_state.dart';
 class EventDetailsCubit extends Cubit<EventDetailsState> {
   EventDetailsCubit() : super(const EventDetailsState.initial());
 
+  final image = ValueNotifier(null);
+
   final eventActivityList = [
     EventActivityData(
       id: '0',

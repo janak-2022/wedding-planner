@@ -328,12 +328,14 @@ void _diPresentations() {
   _registerSingleton(() => ProfileCubit(sl(), sl(), sl(), sl()));
 
   // Timetable Cubit
-  _registerSingleton(() => TimetablesCubit());
-  _registerSingleton(() => EventDetailsCubit());
+  _registerFactory(() => TimetablesCubit());
+  _registerFactory(() => CreateTimetableCubit());
+  _registerFactory(() => EventDetailsCubit());
 
   // Countdown Cubit
-  _registerSingleton(() => CountdownCubit());
-  _registerSingleton(() => CreateCountdownCubit());
+  _registerFactory(() => CountdownCubit());
+  _registerFactory(() => CreateCountdownCubit());
+
   // Screens
   _registerSingleton(SplashScreen.new);
   _registerSingleton(LoginScreen.new);
@@ -382,6 +384,7 @@ void _diPresentations() {
 
   // Timetable Screen
   _registerSingleton(TimetablesScreen.new);
+  _registerSingleton(CreateTimetableScreen.new);
   _registerSingleton(EventDetailsScreen.new);
 
   // Countdown Screen

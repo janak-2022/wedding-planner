@@ -23,7 +23,7 @@ class _TimetablesScreenState extends State<TimetablesScreen> {
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.add),
         heroTag: context.strings.timetable,
-        onPressed: () => cubit.onCreateEvent(context),
+        onPressed: ()=> cubit.onCreateTimetable(context),
       ),
       body: BlocBuilder<TimetablesCubit, TimetablesState>(
         builder: (context, state) {
@@ -41,7 +41,7 @@ class _TimetablesScreenState extends State<TimetablesScreen> {
                     children: [
                       TimetableGridWidget(
                         events: events,
-                        onEventTap: (event) => cubit.onEventTap(context, event),
+                        onEventTap: (event) => cubit.onEventDetails(context, id: event.id),
                       ),
                       _buildInfoSection(),
                     ],

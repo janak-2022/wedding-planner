@@ -14,29 +14,19 @@ class TimetablesCubit extends Cubit<TimetablesState> {
   void init() {
     emit(const TimetablesState.loading());
 
-    // Simulate loading with sample data based on the image
     Future.delayed(Duration(milliseconds: 500), () {
       events.value = _getSampleEvents();
       emit(const TimetablesState.success());
     });
   }
 
-  void onCreateEvent(BuildContext context) {
-    // TODO: Navigate to create event screen
-    // For now, just add a sample event
-    final newEvent = TimetableEventData(
-      id: DateTime.now().millisecondsSinceEpoch.toString(),
-      title: 'New Ceremony',
-      description: 'Open the Tradebase app to get started.',
-      imageUrl:
-          'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=400',
-    );
 
-    events.value = [...events.value, newEvent];
+  void onCreateTimetable(BuildContext context) {
+    CreateTimetableRoute().push<dynamic>(context);
   }
 
-  void onEventTap(BuildContext context, TimetableEventData event) {
-    EventDetailsRoute().push<void>(context);
+  void onEventDetails(BuildContext context, {String? id}) {
+    EventDetailsRoute(id: id).push<void>(context);
   }
 
   List<TimetableEventData> _getSampleEvents() {

@@ -62,6 +62,7 @@ class RoutesNames {
 
   // Timetable Routes
   static const String timetables = 'timetables';
+  static const String createTimetable = 'create-timetables';
   static const String timetableDetails = 'timetable-details';
 
   // Countdown Routes
@@ -201,8 +202,7 @@ class ResetPasswordRoute extends GoRouteData with _$ResetPasswordRoute {
   name: RoutesNames.onboardingQuestions,
   path: '${RoutesNames.root}${RoutesNames.onboardingQuestions}',
 )
-class OnboardingQuestionsRoute extends GoRouteData
-    with _$OnboardingQuestionsRoute {
+class OnboardingQuestionsRoute extends GoRouteData with _$OnboardingQuestionsRoute {
   const OnboardingQuestionsRoute();
 
   @override
@@ -272,38 +272,6 @@ class CreateCategoryRoute extends GoRouteData with _$CreateCategoryRoute {
     return BlocProvider(
       create: (context) => sl<CreateCategoryCubit>(),
       child: sl<CreateCategoryScreen>(),
-    );
-  }
-}
-
-@TypedGoRoute<TimetablesRoute>(
-  name: RoutesNames.timetables,
-  path: '${RoutesNames.root}${RoutesNames.timetables}',
-)
-class TimetablesRoute extends GoRouteData with _$TimetablesRoute {
-  const TimetablesRoute();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<TimetablesCubit>(),
-      child: sl<TimetablesScreen>(),
-    );
-  }
-}
-
-@TypedGoRoute<EventDetailsRoute>(
-  name: RoutesNames.timetableDetails,
-  path: '${RoutesNames.root}${RoutesNames.timetableDetails}',
-)
-class EventDetailsRoute extends GoRouteData with _$EventDetailsRoute {
-  const EventDetailsRoute();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<EventDetailsCubit>(),
-      child: sl<EventDetailsScreen>(),
     );
   }
 }
@@ -409,8 +377,7 @@ class CreateChecklistRoute extends GoRouteData with _$CreateChecklistRoute {
   name: RoutesNames.checklistAnalytics,
   path: '${RoutesNames.root}${RoutesNames.checklistAnalytics}',
 )
-class ChecklistAnalyticsRoutes extends GoRouteData
-    with _$ChecklistAnalyticsRoutes {
+class ChecklistAnalyticsRoutes extends GoRouteData with _$ChecklistAnalyticsRoutes {
   ChecklistAnalyticsRoutes();
 
   @override
@@ -603,8 +570,7 @@ class CreateSupplierRoute extends GoRouteData with _$CreateSupplierRoute {
   name: RoutesNames.supplierAnalytics,
   path: '${RoutesNames.root}${RoutesNames.supplierAnalytics}',
 )
-class SupplierAnalyticsRoutes extends GoRouteData
-    with _$SupplierAnalyticsRoutes {
+class SupplierAnalyticsRoutes extends GoRouteData with _$SupplierAnalyticsRoutes {
   SupplierAnalyticsRoutes();
 
   @override
@@ -632,6 +598,7 @@ class SearchSupplierRoute extends GoRouteData with _$SearchSupplierRoute {
   }
 }
 
+/* Countdown Routes */
 @TypedGoRoute<CountdownRoute>(
   name: RoutesNames.countdown,
   path: '${RoutesNames.root}${RoutesNames.countdown}',
@@ -660,6 +627,57 @@ class CreateCountdownRoute extends GoRouteData with _$CreateCountdownRoute {
     return BlocProvider(
       create: (context) => sl<CreateCountdownCubit>(),
       child: sl<CreateCountdownScreen>(),
+    );
+  }
+}
+
+/* Timetable Routes */
+@TypedGoRoute<TimetablesRoute>(
+  name: RoutesNames.timetables,
+  path: '${RoutesNames.root}${RoutesNames.timetables}',
+)
+class TimetablesRoute extends GoRouteData with _$TimetablesRoute {
+  const TimetablesRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<TimetablesCubit>(),
+      child: sl<TimetablesScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<CreateTimetableRoute>(
+  name: RoutesNames.createTimetable,
+  path: '${RoutesNames.root}${RoutesNames.createTimetable}',
+)
+class CreateTimetableRoute extends GoRouteData with _$CreateTimetableRoute {
+  const CreateTimetableRoute({this.id});
+  final String? id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CreateTimetableCubit>(),
+      child: sl<CreateTimetableScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<EventDetailsRoute>(
+  name: RoutesNames.timetableDetails,
+  path: '${RoutesNames.root}${RoutesNames.timetableDetails}',
+)
+class EventDetailsRoute extends GoRouteData with _$EventDetailsRoute {
+  const EventDetailsRoute({this.id});
+  final String? id;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<EventDetailsCubit>(),
+      child: sl<EventDetailsScreen>(),
     );
   }
 }
