@@ -190,20 +190,32 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   }
 
   Future<void> onLinkBudget(BuildContext context) async {
-    final result = await showBudgetLinkAlert(context);
-    if (result == true) {
-      final budget = await showSelectBudgetAlert(context, _getBudgetsUC);
-      if (budget != null) {
-        this.budget.value = budget;
-        this.payments.value = budget.paymentParams;
-      }
-    } else if (result == false) {
+    if(budget.value != null){
       context.read<ThemeCubit>().changeTheme(ThemeType.pink);
-      final budget = await CreateExpenseRoute().push<Budget>(context);
+      final id = this.budget.value?.id;
+      final title = this.budget.value?.title;
+      final budget = await CreateExpenseRoute(id: id, title: title).push<Budget>(context);
       context.read<ThemeCubit>().changeTheme(ThemeType.orange);
       if (budget != null) {
         this.budget.value = budget;
         this.payments.value = budget.paymentParams;
+      }
+    } else {
+      final result = await showBudgetLinkAlert(context);
+      if (result == true) {
+        final budget = await showSelectBudgetAlert(context, _getBudgetsUC);
+        if (budget != null) {
+          this.budget.value = budget;
+          this.payments.value = budget.paymentParams;
+        }
+      } else if (result == false) {
+        context.read<ThemeCubit>().changeTheme(ThemeType.pink);
+        final budget = await CreateExpenseRoute().push<Budget>(context);
+        context.read<ThemeCubit>().changeTheme(ThemeType.orange);
+        if (budget != null) {
+          this.budget.value = budget;
+          this.payments.value = budget.paymentParams;
+        }
       }
     }
   }
