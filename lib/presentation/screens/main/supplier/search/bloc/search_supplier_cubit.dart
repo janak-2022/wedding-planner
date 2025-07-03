@@ -15,7 +15,7 @@ class SearchSupplierCubit extends Cubit<SearchSupplierState> {
   final RecentSearchHelper _searchHelper;
 
   final controller = TextEditingController();
-  final params = ValueNotifier(PaginationParams());
+  final params = ValueNotifier(PaginationParams(pagination: true));
   final resentSearch = ValueNotifier<List<String>>([]);
 
   Future<void> initRecentSearch() async {
@@ -66,7 +66,7 @@ class SearchSupplierCubit extends Cubit<SearchSupplierState> {
 
   Future<void> onSupplierSelect(BuildContext context, Supplier item) async {
     _searchHelper.addSupplierRecentSearch(item.fullName);
-    //await CreateSupplierRoutes(id: item.getMainGuestId()).push<Guest>(context);
+    await CreateSupplierRoute(id: item.id).push<Supplier>(context);
   }
 
   @override

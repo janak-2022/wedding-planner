@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -129,8 +130,95 @@ class _SearchItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return ContainerWidget(
       child: Column(
-        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                item.fullName,
+                style: context.textStyles.textStyle14.copyWith(
+                  fontWeight: FontWeight.w500,
+                  height: 1,
+                ),
+              ),
+              Spacer(),
+              item.rating != Rating.none
+                  ? ContainerWidget(
+                      padding: EdgeInsets.fromLTRB(8, 2, 6, 2),
+                      background: Theme.of(context).primaryColor.withAlpha(60),
+                      child: Row(
+                        children: [
+                          Text(
+                            ratingToJson(item.rating).toString(),
+                            style: context.textStyles.textStyle12.copyWith(
+                              height: 1,
+                              letterSpacing: 1,
+                            ),
+                          ),
+                          SizedBox(width: 2),
+                          SvgPicture.asset(
+                            AppIcons.icStarFill,
+                            colorFilter: ColorFilter.mode(
+                              Theme.of(context).primaryColor,
+                              BlendMode.srcIn,
+                            ),
+                            width: 12,
+                            height: 12,
+                          ),
+                        ],
+                      ),
+                    )
+                  : SizedBox.shrink(),
+              SizedBox(width: 6),
+              item.status?.when(
+                    identified: () => ColoredLabelWidget(
+                      text: context.strings.identified,
+                      background: Theme.of(context).primaryColor.withAlpha(80),
+                      foreground: Theme.of(context).primaryColorDark,
+                    ),
+                    requested: () => ColoredLabelWidget(
+                      text: context.strings.requested,
+                      background: Theme.of(context).primaryColor.withAlpha(200),
+                      foreground: Theme.of(context).primaryColorDark,
+                    ),
+                    rejected: () => ColoredLabelWidget(
+                      text: context.strings.rejected,
+                      background: Theme.of(context).primaryColor.withAlpha(120),
+                      foreground: Theme.of(context).primaryColorDark,
+                    ),
+                    booked: () => ColoredLabelWidget(
+                      text: context.strings.booked,
+                      background: Theme.of(context).primaryColor,
+                      foreground: Colors.white,
+                    ),
+                  ) ??
+                  SizedBox.shrink(),
+            ],
+          ),
+          SizedBox(height: 8),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                item.category?.name ?? '',
+                style: context.textStyles.textStyle14.copyWith(
+                  color: AppColors.cTextLight,
+                  height: 1,
+                ),
+              ),
+              Spacer(),
+              Text(
+                item.amount.toString(),
+                style: context.textStyles.textStyle14.copyWith(
+                  color: AppColors.cTextLight,
+                  height: 1,
+                ),
+              ),
+              CurrencyIconWidget(size: 14, color: AppColors.cTextLight),
+            ],
+          ),
+        ],
       ),
     );
   }

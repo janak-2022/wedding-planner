@@ -17,7 +17,7 @@ class SearchGuestCubit extends Cubit<SearchGuestState> {
   final RecentSearchHelper _searchHelper;
 
   final controller = TextEditingController();
-  final params = ValueNotifier(PaginationParams());
+  final params = ValueNotifier(PaginationParams(pagination: true));
   final resentSearch = ValueNotifier<List<String>>([]);
 
   Future<void> initRecentSearch() async {

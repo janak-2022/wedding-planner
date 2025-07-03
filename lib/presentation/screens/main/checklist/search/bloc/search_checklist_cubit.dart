@@ -15,18 +15,17 @@ class SearchChecklistCubit extends Cubit<SearchChecklistState> {
   final RecentSearchHelper _searchHelper;
 
   final controller = TextEditingController();
-  final params = ValueNotifier(PaginationParams());
+  final params = ValueNotifier(PaginationParams(pagination: true));
   final resentSearch = ValueNotifier<List<String>>([]);
 
   Future<void> initRecentSearch() async {
     resentSearch.value = await _searchHelper.getChecklistRecentSearch();
   }
 
-  late PagingController<int, Checklist> pagination =
-      PagingController<int, Checklist>(
-        getNextPageKey: (state) => (state.keys?.last ?? 0) + 1,
-        fetchPage: _fetchPage,
-      );
+  late PagingController<int, Checklist> pagination = PagingController<int, Checklist>(
+    getNextPageKey: (state) => (state.keys?.last ?? 0) + 1,
+    fetchPage: _fetchPage,
+  );
 
   Future<List<Checklist>> _fetchPage(int pageKey) async {
     final searchText = params.value.search?.trim();
