@@ -37,9 +37,7 @@ class BottomNavigation extends StatelessWidget {
           child: BottomNavigationBar(
             currentIndex: navigationShell.currentIndex,
             type: BottomNavigationBarType.fixed,
-            selectedIconTheme: IconThemeData(
-              color: Theme.of(context).primaryColor,
-            ),
+            selectedIconTheme: IconThemeData(color: Theme.of(context).primaryColor),
             unselectedIconTheme: IconThemeData(color: AppColors.cTextLight),
             selectedItemColor: Theme.of(context).primaryColor,
             unselectedItemColor: AppColors.cTextLight,

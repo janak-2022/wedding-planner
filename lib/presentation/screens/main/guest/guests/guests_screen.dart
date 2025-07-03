@@ -103,7 +103,7 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
               valueListenable: cubit.count,
               builder: (context, count, child) {
                 return ScaffoldWidget(
-                  drawer: DrawerMenuWidget(),
+                  drawer: DrawerMenuWidget(context, theme: ThemeType.blue),
                   appBar: AppBarWidget(
                     title: snapshot
                         ? '${context.strings.selected} ($count)'

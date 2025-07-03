@@ -91,7 +91,7 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
               valueListenable: cubit.count,
               builder: (context, count, child) {
                 return ScaffoldWidget(
-                  drawer: DrawerMenuWidget(),
+                  drawer: DrawerMenuWidget(context, theme: ThemeType.pink),
                   appBar: AppBarWidget(
                     title: snapshot
                         ? '${context.strings.selected} ($count)'

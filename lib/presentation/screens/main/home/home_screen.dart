@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -24,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return ScaffoldWidget(
       key: _scaffoldKey,
       appBar: AppBarWidget(automaticallyDrawer: true),
-      drawer: DrawerMenuWidget(),
+      drawer: DrawerMenuWidget(context, theme: ThemeType.green),
       body: ConstructionWidget(),
     );
   }

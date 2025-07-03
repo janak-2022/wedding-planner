@@ -100,7 +100,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
               valueListenable: cubit.count,
               builder: (context, count, child) {
                 return ScaffoldWidget(
-                  drawer: DrawerMenuWidget(),
+                  drawer: DrawerMenuWidget(context, theme: ThemeType.green),
                   appBar: AppBarWidget(
                     title: snapshot
                         ? '${context.strings.selected} ($count)'

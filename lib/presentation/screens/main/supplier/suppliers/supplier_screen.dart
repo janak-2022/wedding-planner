@@ -94,7 +94,7 @@ class _SupplierScreenState extends State<SupplierScreen> with SingleTickerProvid
               valueListenable: cubit.count,
               builder: (context, count, child) {
                 return ScaffoldWidget(
-                  drawer: DrawerMenuWidget(),
+                  drawer: DrawerMenuWidget(context, theme: ThemeType.orange),
                   appBar: AppBarWidget(
                     title: snapshot
                         ? '${context.strings.selected} ($count)'

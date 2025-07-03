@@ -1,73 +1,122 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class DrawerMenuWidget extends StatelessWidget {
-  const DrawerMenuWidget({super.key});
+  const DrawerMenuWidget(this.context, {super.key, required this.theme});
+
+  final BuildContext context;
+  final ThemeType theme;
+
+  void _onThemeChanged(BuildContext context, {ThemeType theme = ThemeType.green}) {
+    context.read<ThemeCubit>().changeTheme(theme);
+    Scaffold.of(context).closeDrawer();
+  }
+
+  void _onLoadPreviousTheme() {
+    context.read<ThemeCubit>().changeTheme(theme);
+  }
 
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.zero,
-      ),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
       backgroundColor: AppColors.cDrawerBackground,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const SizedBox(height: 40),
+          const SizedBox(height: 56),
           _BuildProfileSection(),
-          const SizedBox(height: 16),
           Divider(),
-          const SizedBox(height: 16),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
               children: [
                 _BuildSection(
                   items: [
                     _BuildNavItem(
-                      icon: AppIcons.icHomeInactive,
                       label: context.strings.home,
+                      icon: AppIcons.icHomeInactive,
+                      activeIcon: AppIcons.icHomeActive,
+                      selected: context.routeName == RoutesNames.home,
+                      onMenuTap: () {
+                        _onThemeChanged(context);
+                        HomeRoute().go(context);
+                      },
                     ),
                     _BuildNavItem(
-                      icon: AppIcons.icChecklistInactive,
                       label: context.strings.checklist,
+                      icon: AppIcons.icChecklistInactive,
+                      activeIcon: AppIcons.icChecklistActive,
+                      selected: context.routeName == RoutesNames.checklist,
+                      onMenuTap: () {
+                        _onThemeChanged(context);
+                        ChecklistRoute().go(context);
+                      },
                     ),
                     _BuildNavItem(
-                      icon: AppIcons.icGuestsInactive,
                       label: context.strings.guestList,
+                      icon: AppIcons.icGuestsInactive,
+                      activeIcon: AppIcons.icGuestsActive,
+                      selected: context.routeName == RoutesNames.guests,
+                      onMenuTap: () {
+                        _onThemeChanged(context, theme: ThemeType.blue);
+                        GuestsRoute().go(context);
+                      },
                     ),
                     _BuildNavItem(
-                      icon: AppIcons.icBudgetInactive,
                       label: context.strings.budget,
+                      icon: AppIcons.icBudgetInactive,
+                      activeIcon: AppIcons.icBudgetActive,
+                      selected: context.routeName == RoutesNames.budget,
+                      onMenuTap: () {
+                        _onThemeChanged(context, theme: ThemeType.pink);
+                        BudgetRoute().go(context);
+                      },
                     ),
                     _BuildNavItem(
-                      icon: AppIcons.icSupplierInactive,
                       label: context.strings.supplier,
+                      icon: AppIcons.icSupplierInactive,
+                      activeIcon: AppIcons.icSupplierActive,
+                      selected: context.routeName == RoutesNames.supplier,
+                      onMenuTap: () {
+                        _onThemeChanged(context, theme: ThemeType.orange);
+                        SupplierRoute().go(context);
+                      },
                     ),
                     _BuildNavItem(
-                      icon: AppIcons.icCountdown,
                       label: context.strings.countdown,
-                      onTap: () {
-                        CountdownRoute().push<void>(context);
+                      icon: AppIcons.icCountdown,
+                      activeIcon: AppIcons.icCountdown,
+                      onMenuTap: () async {
+                        _onThemeChanged(context);
+                        await CountdownRoute().push<void>(context);
+                        _onLoadPreviousTheme();
                       },
                     ),
                     _BuildNavItem(
-                      icon: AppIcons.icTimetable,
                       label: context.strings.timetable,
-                      onTap: () {
-                        TimetableRoute().push<void>(context);
+                      icon: AppIcons.icTimetable,
+                      activeIcon: AppIcons.icTimetable,
+                      onMenuTap: () async {
+                        _onThemeChanged(context);
+                        await TimetableRoute().push<void>(context);
+                        _onLoadPreviousTheme();
                       },
                     ),
                     _BuildNavItem(
-                      icon: AppIcons.icNote,
                       label: context.strings.notes,
+                      icon: AppIcons.icNote,
+                      activeIcon: AppIcons.icNote,
+                      onMenuTap: () async {},
                     ),
                     _BuildNavItem(
-                      icon: AppIcons.icUsefulInformation,
                       label: context.strings.usefulInformation,
+                      icon: AppIcons.icUsefulInformation,
+                      activeIcon: AppIcons.icUsefulInformation,
+                      onMenuTap: () async {},
                     ),
                   ],
                 ),
@@ -75,16 +124,22 @@ class DrawerMenuWidget extends StatelessWidget {
                 _BuildSection(
                   items: [
                     _BuildNavItem(
-                      icon: AppIcons.icMyAccount,
                       label: context.strings.myAccount,
+                      icon: AppIcons.icMyAccount,
+                      activeIcon: AppIcons.icMyAccount,
+                      onMenuTap: () async {},
                     ),
                     _BuildNavItem(
-                      icon: AppIcons.icPlanTogether,
                       label: context.strings.planTogether,
+                      icon: AppIcons.icPlanTogether,
+                      activeIcon: AppIcons.icPlanTogether,
+                      onMenuTap: () async {},
                     ),
                     _BuildNavItem(
-                      icon: AppIcons.icSetting,
                       label: context.strings.settingManagement,
+                      icon: AppIcons.icSetting,
+                      activeIcon: AppIcons.icSetting,
+                      onMenuTap: () async {},
                     ),
                   ],
                 ),
@@ -109,14 +164,12 @@ class _BuildProfileSection extends StatelessWidget {
     return ProfileBuilderWidget(
       builder: (context, data) {
         return Padding(
-          padding: const EdgeInsets.only(top: 30, left: 16),
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
           child: Row(
             children: [
               CircleAvatar(
                 radius: 24,
-                backgroundColor: Theme.of(
-                  context,
-                ).primaryColor.withValues(alpha: 0.3),
+                backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
                 child: CachedNetworkImage(
                   imageUrl: data.avatar,
                   cacheManager: CachedNetworkImageProvider.defaultCacheManager,
@@ -126,32 +179,21 @@ class _BuildProfileSection extends StatelessWidget {
                   progressIndicatorBuilder: (context, url, downloadProgress) {
                     return Padding(
                       padding: const EdgeInsets.all(10),
-                      child: SvgPicture.asset(
-                        AppIcons.icUsers,
-                        width: 24,
-                        height: 24,
-                      ),
+                      child: SvgPicture.asset(AppIcons.icUsers, width: 24, height: 24),
                     );
                   },
                   errorWidget: (context, url, error) {
                     return Padding(
                       padding: const EdgeInsets.all(10),
-                      child: SvgPicture.asset(
-                        AppIcons.icUsers,
-                        width: 24,
-                        height: 24,
-                      ),
+                      child: SvgPicture.asset(AppIcons.icUsers, width: 24, height: 24),
                     );
                   },
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 16),
               Text(
                 data.name,
-                style: context.textStyles.textStyle20.copyWith(
-                  fontWeight: FontWeight.w600,
-                  height: 1,
-                ),
+                style: context.textStyles.textStyle20.copyWith(fontWeight: FontWeight.w600),
               ),
             ],
           ),
@@ -168,18 +210,11 @@ class _BuildSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.grey.withValues(alpha: 0.1),
-            blurRadius: 5,
-            offset: const Offset(0, 1),
-          ),
-        ],
+    return Material(
+      elevation: 4,
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(10)),
       ),
       child: Column(children: items),
     );
@@ -187,25 +222,38 @@ class _BuildSection extends StatelessWidget {
 }
 
 class _BuildNavItem extends StatelessWidget {
-  const _BuildNavItem({required this.icon, required this.label, this.onTap});
+  const _BuildNavItem({
+    required this.label,
+    required this.icon,
+    required this.activeIcon,
+    this.selected = false,
+    this.onMenuTap,
+  });
 
-  final String icon;
   final String label;
-  final VoidCallback? onTap;
+  final String icon;
+  final String activeIcon;
+  final bool selected;
+  final VoidCallback? onMenuTap;
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: SvgPicture.asset(icon),
+      leading: SvgPicture.asset(
+        selected ? activeIcon : icon,
+        colorFilter: selected
+            ? ColorFilter.mode(Theme.of(context).primaryColor, BlendMode.srcIn)
+            : null,
+      ),
       title: Text(
         label,
         style: context.textStyles.textStyle14.copyWith(
-          color: AppColors.cTextLight,
+          color: selected ? Theme.of(context).primaryColor : AppColors.cTextLight,
         ),
       ),
-      onTap: onTap,
+      style: ListTileStyle.drawer,
+      onTap: onMenuTap,
       dense: true,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 8),
     );
   }
 }
