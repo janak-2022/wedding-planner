@@ -290,7 +290,7 @@ class _TagCreateWidgetState extends State<_TagCreateWidget> {
                   ),
                 ),
                 Spacer(),
-                ButtonWidget(
+                ButtonWidget.elevated(
                   text: context.strings.save,
                   autoResize: false,
                   state: snapshot ? ButtonState.loading : ButtonState.enable,

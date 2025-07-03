@@ -12,7 +12,7 @@ class RegisterScreen extends StatelessWidget {
     return ScaffoldWidget(
       appBar: AppBarWidget(),
       bottomNavigationBar: BottomContainerWidget(
-        child: ButtonWidget(
+        child: ButtonWidget.elevated(
           text: context.strings.continueTxt,
           onPressed: () => cubit.onRegisterUser(context),
         ),

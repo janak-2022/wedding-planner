@@ -13,7 +13,7 @@ class CurrencyScreen extends StatelessWidget {
       appBar: AppBarWidget(),
       safeArea: true,
       bottomNavigationBar: BottomContainerWidget(
-        child: ButtonWidget(
+        child: ButtonWidget.elevated(
           text: context.strings.savePreferences,
           onPressed: () => cubit.onSavePreferences(context),
         ),

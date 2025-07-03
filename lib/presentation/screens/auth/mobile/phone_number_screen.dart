@@ -17,7 +17,7 @@ class _PhoneNumberScreenState extends State<PhoneNumberScreen> {
         return ScaffoldWidget(
           appBar: AppBarWidget(),
           bottomNavigationBar: BottomContainerWidget(
-            child: ButtonWidget(
+            child: ButtonWidget.elevated(
               text: context.strings.sendCode,
               state: state.maybeWhen(
                 loading: () => ButtonState.loading,

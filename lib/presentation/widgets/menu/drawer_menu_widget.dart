@@ -32,7 +32,7 @@ class DrawerMenuWidget extends StatelessWidget {
           Divider(),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+              padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
               children: [
                 _BuildSection(
                   items: [
@@ -211,7 +211,6 @@ class _BuildSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      elevation: 4,
       color: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -282,7 +281,7 @@ class _BuildPremiumBox extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          ButtonWidget(
+          ButtonWidget.elevated(
             text: context.strings.buy,
             onPressed: () {},
           ),

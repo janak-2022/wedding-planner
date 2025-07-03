@@ -66,7 +66,7 @@ class _EditEventWidgetState extends State<EditEventWidget> {
           SizedBox(height: 20),
           Padding(
             padding: const EdgeInsets.all(20),
-            child: ButtonWidget(
+            child: ButtonWidget.elevated(
               text: context.strings.save,
               autoResize: false,
               onPressed: () => {},

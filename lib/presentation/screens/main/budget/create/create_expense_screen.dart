@@ -340,7 +340,7 @@ class _BudgetBottomBarWidget extends StatelessWidget {
       builder: (context, state) {
         return Column(
           children: [
-            ButtonWidget(
+            ButtonWidget.elevated(
               text: context.strings.save,
               state: state.maybeWhen(
                 submit: () => ButtonState.loading,

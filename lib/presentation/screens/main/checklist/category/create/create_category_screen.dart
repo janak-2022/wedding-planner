@@ -154,7 +154,7 @@ class _BottomButtonWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          ButtonWidget(
+          ButtonWidget.elevated(
             text: context.strings.save,
             state: cubit.state.maybeWhen(
               loading: () => ButtonState.loading,

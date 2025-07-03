@@ -15,7 +15,7 @@ class ResetPasswordScreen extends StatelessWidget {
         return ScaffoldWidget(
           appBar: AppBarWidget(),
           bottomNavigationBar: BottomContainerWidget(
-            child: ButtonWidget(
+            child: ButtonWidget.elevated(
               text: context.strings.createNewPassword,
               state: state.maybeWhen(
                 loading: () => ButtonState.loading,

@@ -134,7 +134,7 @@ class _RelationshipCreateWidgetState extends State<_RelationshipCreateWidget> {
                   ),
                 ),
                 Spacer(),
-                ButtonWidget(
+                ButtonWidget.elevated(
                   text: context.strings.save,
                   autoResize: false,
                   state: snapshot ? ButtonState.loading : ButtonState.enable,

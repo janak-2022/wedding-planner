@@ -15,7 +15,7 @@ class PhoneVerifyScreen extends StatelessWidget {
         return ScaffoldWidget(
           appBar: AppBarWidget(),
           bottomNavigationBar: BottomContainerWidget(
-            child: ButtonWidget(
+            child: ButtonWidget.elevated(
               text: context.strings.done,
               state: state.maybeWhen(
                 loading: () => ButtonState.loading,

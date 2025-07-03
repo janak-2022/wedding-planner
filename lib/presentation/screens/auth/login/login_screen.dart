@@ -78,7 +78,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                     ],
                   ),
                   const SizedBox(height: 26),
-                  ButtonWidget(
+                  ButtonWidget.elevated(
                     text: context.strings.login,
                     autoResize: false,
                     state: cubit.isLoading(context) ? ButtonState.loading : ButtonState.enable,

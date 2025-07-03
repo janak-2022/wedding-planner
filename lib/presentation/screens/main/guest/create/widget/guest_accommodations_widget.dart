@@ -175,7 +175,7 @@ class _AccommodationCreateWidgetState extends State<_AccommodationCreateWidget> 
                   ),
                 ),
                 Spacer(),
-                ButtonWidget(
+                ButtonWidget.elevated(
                   text: context.strings.save,
                   autoResize: false,
                   state: snapshot ? ButtonState.loading : ButtonState.enable,

@@ -137,7 +137,7 @@ class _FieldCreateWidgetState extends State<_FieldCreateWidget> {
               ),
             ),
             Spacer(),
-            ButtonWidget(
+            ButtonWidget.elevated(
               text: context.strings.save,
               autoResize: false,
               onPressed: () {

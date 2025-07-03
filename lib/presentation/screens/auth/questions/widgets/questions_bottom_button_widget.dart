@@ -41,7 +41,7 @@ class _NextButtonWidget extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(height: 16),
-        ButtonWidget(
+        ButtonWidget.elevated(
           text: context.strings.next,
           onPressed: () {
             if (cubit.formKey.currentState?.validate() ?? false) {

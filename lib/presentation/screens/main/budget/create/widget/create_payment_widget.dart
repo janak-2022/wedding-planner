@@ -144,8 +144,8 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
                           child: ButtonWidget(
                             text: context.strings.paid,
                             onPressed: () {
-                              if(widget.status == BudgetStatus.planning){
-                                 context.strings.erPlanningPaymentStatus.showToast();
+                              if (widget.status == BudgetStatus.planning) {
+                                context.strings.erPlanningPaymentStatus.showToast();
                               } else {
                                 paymentType.value = PaymentStatus.paid;
                               }
@@ -184,7 +184,7 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
               ),
             ),
             Spacer(),
-            ButtonWidget(
+            ButtonWidget.elevated(
               text: context.strings.save,
               onPressed: () => _onSavePayment(context),
               autoResize: false,

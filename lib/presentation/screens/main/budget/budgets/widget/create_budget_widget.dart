@@ -56,7 +56,7 @@ class _CreateBudgetWidgetState extends State<CreateBudgetWidget> {
               ),
             ),
             Spacer(),
-            ButtonWidget(
+            ButtonWidget.elevated(
               text: context.strings.save,
               autoResize: false,
               onPressed: () {

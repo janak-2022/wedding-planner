@@ -164,7 +164,7 @@ class _CategoryButtonWidget extends StatelessWidget {
             ValueListenableBuilder(
               valueListenable: cubit.selected,
               builder: (context, snapshot, _) {
-                return ButtonWidget(
+                return ButtonWidget.elevated(
                   text: context.strings.save,
                   state: snapshot != null ? ButtonState.enable : ButtonState.disable,
                   onPressed: () {
