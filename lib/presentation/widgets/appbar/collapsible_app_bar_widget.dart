@@ -95,9 +95,26 @@ class _CollapsibleAppBarState extends State<CollapsibleAppBar> {
             collapseMode: CollapseMode.parallax,
             background: isCollapsed.value || widget.backgroundImage == null
                 ? null
-                : widget.backgroundImage.isLocalFile
-                ? _LocalImageWidget(filePath: widget.backgroundImage!)
-                : _RemoteImageWidget(imageUrl: widget.backgroundImage!),
+                : Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      widget.backgroundImage.isLocalFile
+                          ? _LocalImageWidget(filePath: widget.backgroundImage!)
+                          : _RemoteImageWidget(imageUrl: widget.backgroundImage!),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Colors.black.withValues(alpha: 0.5),
+                              Colors.transparent,
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
           );
         },
       ),

@@ -28,21 +28,6 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
               expandedHeight: 260,
               expandedForegroundColor: Colors.white,
               collapsedForegroundColor: AppColors.cTextDark,
-              actionsBuilder: (context, collapsed) {
-                return IconButton(
-                  onPressed: () async {},
-                  icon: SvgPicture.asset(
-                    AppIcons.icEditDropdown,
-                    width: 20,
-                    height: 20,
-                    colorFilter: ColorFilter.mode(
-                      collapsed ? AppColors.cTextDark : Colors.white,
-                      BlendMode.srcATop,
-                    ),
-                  ),
-                  style: IconButton.styleFrom(minimumSize: const Size(40, 40)),
-                );
-              },
             ),
           ];
         },
