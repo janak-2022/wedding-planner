@@ -920,4 +920,6 @@ abstract interface class Translation {
   String get removeFromFavourites;
 
   String get removeFromFavouritesMessage;
+
+  String get remainingBudget;
 }

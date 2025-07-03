@@ -100,44 +100,7 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
                     SizedBox(height: 12),
                     _OtherDetailsWidget(),
                     SizedBox(height: 20),
-                    SizedBox(
-                      width: double.infinity,
-                      child: TextButton.icon(
-                        style: TextButton.styleFrom(
-                          padding: const EdgeInsets.all(12),
-                          alignment: Alignment.centerLeft,
-                          backgroundColor: Theme.of(context).primaryColor.withAlpha(80),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        onPressed: () => cubit.onLinkBudget(context),
-                        icon: SvgPicture.asset(
-                          AppIcons.icBudgetActive,
-                          colorFilter: ColorFilter.mode(
-                            Theme.of(context).primaryColor,
-                            BlendMode.srcIn,
-                          ),
-                        ),
-                        label: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              context.strings.budgetAlreadyAdded,
-                              style: context.textStyles.textStyle12,
-                            ),
-                            SizedBox(width: 6),
-                            Text(
-                              context.strings.linkNow,
-                              style: context.textStyles.textStyle12.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.cBlueColor,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                    _BudgetLinkWidget(),
                     SizedBox(height: 32),
                     _ButtonContainerWidget(),
                   ],
@@ -450,6 +413,66 @@ class _SupplierRatingWidget extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _BudgetLinkWidget extends StatelessWidget {
+  const _BudgetLinkWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<CreateSupplierCubit>();
+    return ValueListenableBuilder(
+      valueListenable: cubit.budget,
+      builder: (context, snapshot, _) {
+        return SizedBox(
+          width: double.infinity,
+          child: TextButton.icon(
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.all(12),
+              alignment: Alignment.centerLeft,
+              backgroundColor: Theme.of(context).primaryColor.withAlpha(80),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            onPressed: () => cubit.onLinkBudget(context),
+            icon: SvgPicture.asset(
+              AppIcons.icBudgetActive,
+              colorFilter: ColorFilter.mode(
+                Theme.of(context).primaryColor,
+                BlendMode.srcIn,
+              ),
+            ),
+            label: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ProfileBuilderWidget(
+                  builder: (context, data) {
+                    final remaining = '${snapshot?.budgetRemaining}${data.getCurrency().symbol}';
+
+                    return Text(
+                      snapshot != null
+                          ? context.strings.remainingBudget.format([remaining])
+                          : context.strings.budgetAlreadyAdded,
+                      style: context.textStyles.textStyle12,
+                    );
+                  },
+                ),
+                SizedBox(width: 6),
+                Text(
+                  snapshot != null ? snapshot.title : context.strings.linkNow,
+                  style: context.textStyles.textStyle12.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.cBlueColor,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
