@@ -1456,4 +1456,19 @@ class English implements Translation {
 
   @override
   String get showInWidget => 'Show in Widget';
+
+  @override
+  String get eventTitle => 'Event Title';
+
+  @override
+  String get startTime => 'Start Time';
+
+  @override
+  String get endTime => 'End Time';
+
+  @override
+  String get addANotes => 'Add a Notes...';
+
+  @override
+  String get subActivity => 'Sub Activity';
 }

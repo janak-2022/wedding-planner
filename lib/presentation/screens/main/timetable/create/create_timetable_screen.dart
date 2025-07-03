@@ -12,11 +12,24 @@ class CreateTimetableScreen extends StatefulWidget {
 
 class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
   @override
+  void initState() {
+    super.initState();
+    context.read<CreateTimetableCubit>().init(context);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final cubit = context.read<CreateTimetableCubit>();
 
     return ScaffoldWidget(
       safeArea: false,
+      bottomNavigationBar: BottomContainerWidget(
+        child: ButtonWidget.elevated(
+          text: context.strings.save,
+          autoResize: false,
+          onPressed: () {},
+        ),
+      ),
       body: NestedScrollView(
         headerSliverBuilder: (context, _) {
           return [
@@ -49,12 +62,17 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
             ),
           ];
         },
-        body: Padding(
+        body: SingleChildScrollView(
           padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              InputTextWidget(controller: cubit.title, hintText: 'Event Title'),
+              InputTextWidget(
+                controller: cubit.title,
+                hintText: context.strings.eventTitle,
+                prefixIcon: SvgPicture.asset(AppIcons.icEvent),
+              ),
               SizedBox(height: 10),
               ValueListenableBuilder(
                 valueListenable: cubit.date,
@@ -77,7 +95,7 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                       valueListenable: cubit.startTime,
                       builder: (context, snapshot, _) {
                         return TimePickerWidget(
-                          hintText: 'Start Time',
+                          hintText: context.strings.startTime,
                           onTimeChange: (value) {
                             cubit.startTime.value = snapshot;
                           },
@@ -91,7 +109,7 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                       valueListenable: cubit.endTime,
                       builder: (context, snapshot, _) {
                         return TimePickerWidget(
-                          hintText: 'End Time',
+                          hintText: context.strings.endTime,
                           onTimeChange: (value) {
                             cubit.endTime.value = snapshot;
                           },
@@ -102,9 +120,123 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                 ],
               ),
               SizedBox(height: 10),
+              InputTextWidget(
+                controller: cubit.description,
+                hintText: context.strings.addANotes,
+                maxLines: 5,
+              ),
+              _TimetableActivitiesWidget(),
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _TimetableActivitiesWidget extends StatelessWidget {
+  const _TimetableActivitiesWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<CreateTimetableCubit>();
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ValueListenableBuilder(
+          valueListenable: cubit.activities,
+          builder: (context, snapshot, _) {
+            return snapshot.isNotEmpty
+                ? ListView.separated(
+                    itemCount: snapshot.length,
+                    shrinkWrap: true,
+                    padding: EdgeInsets.symmetric(vertical: 10),
+                    physics: NeverScrollableScrollPhysics(),
+                    separatorBuilder: (_, _) => SizedBox(height: 10),
+                    itemBuilder: (context, index) {
+                      return _ActivityWidget(item: snapshot[index]);
+                    },
+                  )
+                : SizedBox(height: 20);
+          },
+        ),
+        TextButton.icon(
+          label: Text(context.strings.addNewActivity),
+          icon: Icon(Icons.add_circle_outline),
+          style: TextButton.styleFrom(
+            foregroundColor: Theme.of(context).primaryColor,
+            textStyle: context.textStyles.textStyle16.copyWith(
+              fontWeight: FontWeight.w500,
+              height: 1.5,
+            ),
+            iconSize: 20,
+          ),
+          onPressed: () {},
+        ),
+      ],
+    );
+  }
+}
+
+class _ActivityWidget extends StatelessWidget {
+  const _ActivityWidget({required this.item});
+  final ActivityParams item;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      splashColor: Colors.transparent,
+      onTap: () {
+        'Activity'.showToast();
+      },
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          InputTextWidget(
+            controller: TextEditingController(text: item.name),
+            hintText: context.strings.subActivity,
+            prefixIcon: SvgPicture.asset(AppIcons.icEvent),
+            enabled: false,
+          ),
+          SizedBox(height: 10),
+          DatePickerWidget(
+            hintText: context.strings.date,
+            selected: item.date,
+            enabled: false,
+            onDateChange: (value) {},
+          ),
+          SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: TimePickerWidget(
+                  hintText: context.strings.startTime,
+                  enabled: false,
+                  onTimeChange: (value) {},
+                ),
+              ),
+              SizedBox(width: 10),
+              Expanded(
+                child: TimePickerWidget(
+                  hintText: context.strings.endTime,
+                  enabled: false,
+                  onTimeChange: (value) {},
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 10),
+          InputTextWidget(
+            controller: TextEditingController(text: item.note),
+            hintText: context.strings.addANotes,
+            maxLines: 5,
+            enabled: false,
+          ),
+        ],
       ),
     );
   }

@@ -926,4 +926,14 @@ abstract interface class Translation {
   String get enableNotification;
 
   String get showInWidget;
+
+  String get eventTitle;
+
+  String get startTime;
+
+  String get endTime;
+
+  String get addANotes;
+
+  String get subActivity;
 }

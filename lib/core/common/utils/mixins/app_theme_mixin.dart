@@ -13,8 +13,7 @@ mixin ThemeMixin {
     ),
   );
 
-  TextTheme get _textTheme =>
-      TextTheme(bodyMedium: TextStyle(color: AppColors.cTextDark));
+  TextTheme get _textTheme => TextTheme(bodyMedium: TextStyle(color: AppColors.cTextDark));
 
   InputDecorationTheme _inputDecorationTheme(
     BuildContext context, {
@@ -130,25 +129,28 @@ mixin ThemeMixin {
 
   TimePickerThemeData _timePickerThemeData(Color primaryColor) {
     return TimePickerThemeData(
+      padding: EdgeInsets.fromLTRB(20, 20, 20, 0),
       backgroundColor: Colors.white,
       hourMinuteColor: primaryColor,
       dialHandColor: primaryColor,
       dialBackgroundColor: Colors.white,
-      dialTextColor: AppColors.cTextDark,
-      cancelButtonStyle: TextButton.styleFrom(
-        foregroundColor: primaryColor,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-      ),
-      confirmButtonStyle: TextButton.styleFrom(
-        foregroundColor: primaryColor,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-      ),
-      dayPeriodColor: Colors.white,
-      dayPeriodTextColor: Colors.white,
-      entryModeIconColor: Colors.white,
+      dialTextColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return Colors.white; // color of selected time
+        }
+        return AppColors.cTextDark; // color of unselected time
+      }),
+      dayPeriodColor: primaryColor,
+      dayPeriodTextColor: WidgetStateColor.resolveWith((states) {
+        if (states.contains(WidgetState.selected)) {
+          return Colors.white; // color of selected time
+        }
+        return AppColors.cTextDark; // color of unselected time
+      }),
+      entryModeIconColor: primaryColor,
       hourMinuteTextColor: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       timeSelectorSeparatorColor: WidgetStateColor.resolveWith((states) {
-        logger.fine(states);
         if (states.contains(WidgetState.selected)) {
           return Colors.white;
         } else if (states.contains(WidgetState.disabled)) {
@@ -156,9 +158,7 @@ mixin ThemeMixin {
         }
         return Colors.black;
       }),
-      timeSelectorSeparatorTextStyle: WidgetStateTextStyle.resolveWith((
-          states) {
-        logger.fine(states);
+      timeSelectorSeparatorTextStyle: WidgetStateTextStyle.resolveWith((states) {
         if (states.contains(WidgetState.selected)) {
           return TextStyle(
             fontWeight: FontWeight.w600,
@@ -175,6 +175,14 @@ mixin ThemeMixin {
           color: Colors.grey.shade400,
         );
       }),
+      cancelButtonStyle: TextButton.styleFrom(
+        foregroundColor: primaryColor,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      ),
+      confirmButtonStyle: TextButton.styleFrom(
+        foregroundColor: primaryColor,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      ),
     );
   }
 

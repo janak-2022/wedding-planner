@@ -16,6 +16,11 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
   final startTime = ValueNotifier(DateTime.now());
   final endTime = ValueNotifier(DateTime.now());
   final description = TextEditingController();
+  final activities = ValueNotifier<List<ActivityParams>>([]);
+
+  void init(BuildContext context){
+    activities.value = [ActivityParams()];
+  }
 
   Future<void> onSelectImage(BuildContext context) async {
     final result = await showImagePick(context);
