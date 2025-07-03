@@ -12,6 +12,7 @@ abstract class UserProfile with _$UserProfile {
     @JsonKey(name: '_id') @Default('') String id,
     @Default('') String name,
     @Default('') String email,
+    @Default('') String avatar,
     @Default('') String phone,
     @Default('') String countryDialCode,
     @Default('') String currency,

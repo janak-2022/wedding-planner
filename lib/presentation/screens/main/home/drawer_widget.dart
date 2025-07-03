@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -105,25 +106,48 @@ class _BuildProfileSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 30, left: 16),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 24,
-            child: SvgPicture.asset(AppIcons.icUsers),
-          ),
-          const SizedBox(width: 12),
-          Text(
-            'Hello Rahul !',
-            style: context.textStyles.textStyle20.copyWith(
-              fontWeight: FontWeight.w600,
-              height: 1,
-            ),
-          ),
+    return ProfileBuilderWidget(
+      builder: (context, data) {
+        return Padding(
+          padding: const EdgeInsets.only(top: 30, left: 16),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 24,
+                backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
+                child: CachedNetworkImage(
+                  imageUrl: data.avatar,
+                  cacheManager: CachedNetworkImageProvider.defaultCacheManager,
+                  fit: BoxFit.contain,
+                  height: double.infinity,
+                  width: double.infinity,
+                  progressIndicatorBuilder: (context, url, downloadProgress) {
+                    return Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: SvgPicture.asset(AppIcons.icUsers, width: 24, height: 24),
+                    );
+                  },
+                  errorWidget: (context, url, error) {
+                    return Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: SvgPicture.asset(AppIcons.icUsers, width: 24, height: 24),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                data.name,
+                style: context.textStyles.textStyle20.copyWith(
+                  fontWeight: FontWeight.w600,
+                  height: 1,
+                ),
+              ),
 
-        ],
-      ),
+            ],
+          ),
+        );
+      }
     );
   }
 }
