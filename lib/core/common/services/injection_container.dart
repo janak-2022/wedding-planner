@@ -328,7 +328,7 @@ void _diPresentations() {
   _registerSingleton(() => ProfileCubit(sl(), sl(), sl(), sl()));
 
   // Timetable Cubit
-  _registerSingleton(() => TimetableCubit());
+  _registerSingleton(() => TimetablesCubit());
   _registerSingleton(() => EventDetailsCubit());
 
   // Countdown Cubit
@@ -381,7 +381,7 @@ void _diPresentations() {
   _registerSingleton(ImageViewScreen.new);
 
   // Timetable Screen
-  _registerSingleton(TimetableScreen.new);
+  _registerSingleton(TimetablesScreen.new);
   _registerSingleton(EventDetailsScreen.new);
 
   // Countdown Screen

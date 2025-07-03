@@ -3,22 +3,21 @@ import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-part 'timetable_cubit.freezed.dart';
-part 'timetable_state.dart';
+part 'timetables_cubit.freezed.dart';
+part 'timetables_state.dart';
 
-class TimetableCubit extends Cubit<TimetableState> {
-  TimetableCubit() : super(const TimetableState.initial());
+class TimetablesCubit extends Cubit<TimetablesState> {
+  TimetablesCubit() : super(const TimetablesState.initial());
 
-  // ValueNotifier to hold the list of events
-  final ValueNotifier<List<TimetableEventData>> events = ValueNotifier([]);
+  final events = ValueNotifier<List<TimetableEventData>>([]);
 
-  void loadEvents() {
-    emit(const TimetableState.loading());
+  void init() {
+    emit(const TimetablesState.loading());
 
     // Simulate loading with sample data based on the image
     Future.delayed(Duration(milliseconds: 500), () {
       events.value = _getSampleEvents();
-      emit(const TimetableState.success());
+      emit(const TimetablesState.success());
     });
   }
 

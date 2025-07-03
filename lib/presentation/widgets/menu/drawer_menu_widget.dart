@@ -103,7 +103,7 @@ class DrawerMenuWidget extends StatelessWidget {
                       activeIcon: AppIcons.icTimetable,
                       onMenuTap: () async {
                         _onThemeChanged(context);
-                        await TimetableRoute().push<void>(context);
+                        await TimetablesRoute().push<void>(context);
                         _onLoadPreviousTheme();
                       },
                     ),

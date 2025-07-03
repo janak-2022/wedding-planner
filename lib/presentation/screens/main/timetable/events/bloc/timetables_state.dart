@@ -1,19 +1,19 @@
-part of 'timetable_cubit.dart';
+part of 'timetables_cubit.dart';
 
 @freezed
-class TimetableState with _$TimetableState {
-  const factory TimetableState.initial() = _Initial;
+class TimetablesState with _$TimetablesState {
+  const factory TimetablesState.initial() = _Initial;
 
-  const factory TimetableState.refresh() = _Refreshing;
+  const factory TimetablesState.refresh() = _Refreshing;
 
-  const factory TimetableState.loading() = _Loading;
+  const factory TimetablesState.loading() = _Loading;
 
-  const factory TimetableState.success() = _Success;
+  const factory TimetablesState.success() = _Success;
 
-  const factory TimetableState.failed(String message) = _Failed;
+  const factory TimetablesState.failed(String message) = _Failed;
 }
 
-extension TimetableStateX on TimetableState {
+extension TimetablesStateX on TimetablesState {
   R when<R>({
     required R Function() initial,
     required R Function() refresh,
@@ -27,7 +27,7 @@ extension TimetableStateX on TimetableState {
       _Loading() => loading(),
       _Success() => success(),
       _Failed(:final message) => failed(message),
-      TimetableState() => initial(),
+      TimetablesState() => initial(),
     };
   }
 
@@ -45,7 +45,7 @@ extension TimetableStateX on TimetableState {
       _Loading() => loading?.call() ?? orElse(),
       _Success() => success?.call() ?? orElse(),
       _Failed(:final message) => failed?.call(message) ?? orElse(),
-      TimetableState() => initial?.call() ?? orElse(),
+      TimetablesState() => initial?.call() ?? orElse(),
     };
   }
 }

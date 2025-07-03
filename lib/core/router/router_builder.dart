@@ -61,8 +61,8 @@ class RoutesNames {
   static const String searchSupplier = 'search-supplier';
 
   // Timetable Routes
-  static const String timetable = 'timetable';
-  static const String eventDetails = 'event-details';
+  static const String timetables = 'timetables';
+  static const String timetableDetails = 'timetable-details';
 
   // Countdown Routes
   static const String countdown = 'countdown';
@@ -276,25 +276,25 @@ class CreateCategoryRoute extends GoRouteData with _$CreateCategoryRoute {
   }
 }
 
-@TypedGoRoute<TimetableRoute>(
-  name: RoutesNames.timetable,
-  path: '${RoutesNames.root}${RoutesNames.timetable}',
+@TypedGoRoute<TimetablesRoute>(
+  name: RoutesNames.timetables,
+  path: '${RoutesNames.root}${RoutesNames.timetables}',
 )
-class TimetableRoute extends GoRouteData with _$TimetableRoute {
-  const TimetableRoute();
+class TimetablesRoute extends GoRouteData with _$TimetablesRoute {
+  const TimetablesRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => sl<TimetableCubit>(),
-      child: sl<TimetableScreen>(),
+      create: (context) => sl<TimetablesCubit>(),
+      child: sl<TimetablesScreen>(),
     );
   }
 }
 
 @TypedGoRoute<EventDetailsRoute>(
-  name: RoutesNames.eventDetails,
-  path: '${RoutesNames.root}${RoutesNames.eventDetails}',
+  name: RoutesNames.timetableDetails,
+  path: '${RoutesNames.root}${RoutesNames.timetableDetails}',
 )
 class EventDetailsRoute extends GoRouteData with _$EventDetailsRoute {
   const EventDetailsRoute();

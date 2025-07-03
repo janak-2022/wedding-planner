@@ -2,23 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class TimetableScreen extends StatefulWidget {
+class TimetablesScreen extends StatefulWidget {
   @override
-  State<TimetableScreen> createState() => _TimetableScreenState();
+  State<TimetablesScreen> createState() => _TimetablesScreenState();
 }
 
-class _TimetableScreenState extends State<TimetableScreen> {
-  late TimetableCubit cubit;
-
+class _TimetablesScreenState extends State<TimetablesScreen> {
   @override
   void initState() {
     super.initState();
-    cubit = context.read<TimetableCubit>();
-    cubit.loadEvents();
+    context.read<TimetablesCubit>().init();
   }
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<TimetablesCubit>();
+
     return ScaffoldWidget(
       appBar: AppBarWidget(title: context.strings.timetable),
       floatingActionButton: FloatingActionButton(
@@ -26,11 +25,30 @@ class _TimetableScreenState extends State<TimetableScreen> {
         heroTag: context.strings.timetable,
         onPressed: () => cubit.onCreateEvent(context),
       ),
-      body: BlocBuilder<TimetableCubit, TimetableState>(
+      body: BlocBuilder<TimetablesCubit, TimetablesState>(
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => _buildLoadingWidget(),
-            success: () => _buildContent(),
+            success: () => ValueListenableBuilder<List<TimetableEventData>>(
+              valueListenable: cubit.events,
+              builder: (context, events, _) {
+                if (events.isEmpty) {
+                  return _buildEmptyState();
+                }
+
+                return SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      TimetableGridWidget(
+                        events: events,
+                        onEventTap: (event) => cubit.onEventTap(context, event),
+                      ),
+                      _buildInfoSection(),
+                    ],
+                  ),
+                );
+              },
+            ),
             failed: (message) => _buildErrorWidget(message),
             orElse: () => SizedBox.shrink(),
           );
@@ -65,29 +83,6 @@ class _TimetableScreenState extends State<TimetableScreen> {
           ),
         ],
       ),
-    );
-  }
-
-  Widget _buildContent() {
-    return ValueListenableBuilder<List<TimetableEventData>>(
-      valueListenable: cubit.events,
-      builder: (context, events, _) {
-        if (events.isEmpty) {
-          return _buildEmptyState();
-        }
-
-        return SingleChildScrollView(
-          child: Column(
-            children: [
-              TimetableGridWidget(
-                events: events,
-                onEventTap: (event) => cubit.onEventTap(context, event),
-              ),
-              _buildInfoSection(),
-            ],
-          ),
-        );
-      },
     );
   }
 
