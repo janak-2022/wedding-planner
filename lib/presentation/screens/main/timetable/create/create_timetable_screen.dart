@@ -96,8 +96,9 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                       builder: (context, snapshot, _) {
                         return TimePickerWidget(
                           hintText: context.strings.startTime,
+                          selected: snapshot,
                           onTimeChange: (value) {
-                            cubit.startTime.value = snapshot;
+                            cubit.startTime.value = value;
                           },
                         );
                       },
@@ -110,8 +111,9 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                       builder: (context, snapshot, _) {
                         return TimePickerWidget(
                           hintText: context.strings.endTime,
+                          selected: snapshot,
                           onTimeChange: (value) {
-                            cubit.endTime.value = snapshot;
+                            cubit.endTime.value = value;
                           },
                         );
                       },
@@ -173,7 +175,8 @@ class _TimetableActivitiesWidget extends StatelessWidget {
             ),
             iconSize: 20,
           ),
-          onPressed: () {},
+          onPressed: () => cubit.onActivitySelected(context),
+
         ),
       ],
     );
@@ -186,11 +189,10 @@ class _ActivityWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<CreateTimetableCubit>();
     return InkWell(
       splashColor: Colors.transparent,
-      onTap: () {
-        'Activity'.showToast();
-      },
+      onTap: () => cubit.onActivitySelected(context, item: item),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -216,6 +218,7 @@ class _ActivityWidget extends StatelessWidget {
                 child: TimePickerWidget(
                   hintText: context.strings.startTime,
                   enabled: false,
+                  selected: item.startTime,
                   onTimeChange: (value) {},
                 ),
               ),
@@ -224,6 +227,7 @@ class _ActivityWidget extends StatelessWidget {
                 child: TimePickerWidget(
                   hintText: context.strings.endTime,
                   enabled: false,
+                  selected: item.endTime,
                   onTimeChange: (value) {},
                 ),
               ),

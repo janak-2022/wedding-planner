@@ -1471,4 +1471,10 @@ class English implements Translation {
 
   @override
   String get subActivity => 'Sub Activity';
+
+  @override
+  String get editActivity => 'Edit Activity';
+
+  @override
+  String get deleteActivity => 'Delete Activity';
 }

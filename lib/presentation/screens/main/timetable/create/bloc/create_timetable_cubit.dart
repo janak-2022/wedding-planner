@@ -12,14 +12,14 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
 
   final image = ValueNotifier<String>('');
   final title = TextEditingController();
-  final date = ValueNotifier(DateTime.now());
-  final startTime = ValueNotifier(DateTime.now());
-  final endTime = ValueNotifier(DateTime.now());
+  final date = ValueNotifier<DateTime?>(null);
+  final startTime = ValueNotifier<TimeOfDay?>(null);
+  final endTime = ValueNotifier<TimeOfDay?>(null);
   final description = TextEditingController();
   final activities = ValueNotifier<List<ActivityParams>>([]);
 
-  void init(BuildContext context){
-    activities.value = [ActivityParams()];
+  void init(BuildContext context) {
+    //activities.value = [ActivityParams()];
   }
 
   Future<void> onSelectImage(BuildContext context) async {
@@ -32,6 +32,24 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
 
       if (file != null) {
         image.value = file.path;
+      }
+    }
+  }
+
+  Future<void> onActivitySelected(BuildContext context, {ActivityParams? item}) async {
+    final result = await showActivityDetailsAlert(context, item: item);
+    if (result != null) {
+      final index = activities.value.indexWhere((e) => e.id == result.id);
+
+      if(index != -1){
+        final items = [...activities.value];
+        if(result.deleted) {
+          activities.value = items..removeWhere((e) => e.id == result.id);
+        } else {
+          activities.value = items.updateAt(index, result);
+        }
+      } else {
+        activities.value = [...activities.value, result];
       }
     }
   }

@@ -936,4 +936,8 @@ abstract interface class Translation {
   String get addANotes;
 
   String get subActivity;
+
+  String get editActivity;
+
+  String get deleteActivity;
 }

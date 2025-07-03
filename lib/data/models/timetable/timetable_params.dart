@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:intl/intl.dart';
 
 part 'timetable_params.freezed.dart';
 part 'timetable_params.g.dart';
@@ -11,8 +13,8 @@ abstract class TimetableParams with _$TimetableParams {
     @JsonKey(includeFromJson: false, includeToJson: false) String? id,
     @Default('') String name,
     @JsonKey(toJson: _dateToString) DateTime? date,
-    @Default('') String startTime,
-    @Default('') String endTime,
+    @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? startTime,
+    @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? endTime,
     @Default('') String note,
     @Default(false) bool cover,
     @JsonKey(includeFromJson: false, includeToJson: false) String? image,
@@ -27,14 +29,27 @@ abstract class ActivityParams with _$ActivityParams {
   const ActivityParams._();
 
   const factory ActivityParams({
+    @JsonKey(includeIfNull: false) String? id,
     @Default('') String name,
     @JsonKey(toJson: _dateToString) DateTime? date,
-    @Default('') String startTime,
-    @Default('') String endTime,
+    @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? startTime,
+    @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? endTime,
     @Default('') String note,
+    @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool deleted,
   }) = _ActivityParams;
 
   factory ActivityParams.fromJson(Map<String, dynamic> json) => _$ActivityParamsFromJson(json);
 }
 
 String? _dateToString(DateTime? value) => value?.toIso8601String();
+
+String _timeToString(TimeOfDay? time) {
+  final now = DateTime.now();
+  final dt = DateTime(now.year, now.month, now.day, time?.hour ?? 0, time?.minute ?? 0);
+  return DateFormat.jm().format(dt);
+}
+
+TimeOfDay _stringToTime(String timeString) {
+  final dt = DateFormat.jm().parse(timeString);
+  return TimeOfDay(hour: dt.hour, minute: dt.minute);
+}
