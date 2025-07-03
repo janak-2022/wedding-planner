@@ -1477,4 +1477,16 @@ class English implements Translation {
 
   @override
   String get deleteActivity => 'Delete Activity';
+
+  @override
+  String get erActivityNameEmpty => 'Please enter activity name.';
+
+  @override
+  String get erActivityDateEmpty => 'Please select activity date.';
+
+  @override
+  String get erStartTimeEmpty => 'Please select start time';
+
+  @override
+  String get erEndTimeEmpty => 'Please select end time';
 }

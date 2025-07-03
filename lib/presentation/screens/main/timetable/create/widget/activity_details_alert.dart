@@ -87,7 +87,7 @@ class _ActivityDetailsWidgetState extends State<ActivityDetailsWidget> {
               hintText: context.strings.subActivity,
               prefixIcon: SvgPicture.asset(AppIcons.icEvent),
               validator: (value) =>
-                  context.validator.validateEmptyField(value, 'Activity name cannot be empty.'),
+                  context.validator.validateEmptyField(value, context.strings.erActivityNameEmpty),
             ),
             SizedBox(height: 10),
             ValueListenableBuilder(
@@ -97,8 +97,10 @@ class _ActivityDetailsWidgetState extends State<ActivityDetailsWidget> {
                   hintText: context.strings.date,
                   selected: snapshot,
                   onDateChange: (value) => date.value = value,
-                  validator: (value) =>
-                      context.validator.validateEmptyField(value, 'Please select activity date.'),
+                  validator: (value) => context.validator.validateEmptyField(
+                    value,
+                    context.strings.erActivityDateEmpty,
+                  ),
                 );
               },
             ),
@@ -114,8 +116,10 @@ class _ActivityDetailsWidgetState extends State<ActivityDetailsWidget> {
                         hintText: context.strings.startTime,
                         selected: snapshot,
                         onTimeChange: (value) => startTime.value = value,
-                        validator: (value) =>
-                            context.validator.validateEmptyField(value, 'Please enter start time.'),
+                        validator: (value) => context.validator.validateEmptyField(
+                          value,
+                          context.strings.erStartTimeEmpty,
+                        ),
                       );
                     },
                   ),
@@ -129,8 +133,10 @@ class _ActivityDetailsWidgetState extends State<ActivityDetailsWidget> {
                         hintText: context.strings.endTime,
                         selected: snapshot,
                         onTimeChange: (value) => endTime.value = value,
-                        validator: (value) =>
-                            context.validator.validateEmptyField(value, 'Please enter end time.'),
+                        validator: (value) => context.validator.validateEmptyField(
+                          value,
+                          context.strings.erEndTimeEmpty,
+                        ),
                       );
                     },
                   ),

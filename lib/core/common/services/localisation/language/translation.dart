@@ -940,4 +940,12 @@ abstract interface class Translation {
   String get editActivity;
 
   String get deleteActivity;
+
+  String get erActivityNameEmpty;
+
+  String get erActivityDateEmpty;
+
+  String get erStartTimeEmpty;
+
+  String get erEndTimeEmpty;
 }
