@@ -916,4 +916,8 @@ abstract interface class Translation {
   String get readMore;
 
   String get readLess;
+
+  String get removeFromFavourites;
+
+  String get removeFromFavouritesMessage;
 }

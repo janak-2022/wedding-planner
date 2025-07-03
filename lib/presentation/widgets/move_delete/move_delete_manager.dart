@@ -4,13 +4,13 @@ import 'package:perfect_wedding_planner/index.dart';
 class MoveDeleteAlertManager {
   MoveDeleteAlertManager._privateConstructor();
 
-  static final MoveDeleteAlertManager instance =
-      MoveDeleteAlertManager._privateConstructor();
+  static final MoveDeleteAlertManager instance = MoveDeleteAlertManager._privateConstructor();
 
   PersistentBottomSheetController? _controller;
 
   PersistentBottomSheetController? showMoveDeleteDialog(
     BuildContext context, {
+    String? moveButtonText,
     required void Function(String action) onActionSelected,
   }) {
     final scaffoldState = Routes().scaffoldKey.currentState;
@@ -25,6 +25,7 @@ class MoveDeleteAlertManager {
       sheetAnimationStyle: AnimationStyle.noAnimation,
       (context) {
         return MoveDeleteContainerWidget(
+          moveButtonText: moveButtonText,
           onActionSelected: (action) {
             onActionSelected(action);
           },

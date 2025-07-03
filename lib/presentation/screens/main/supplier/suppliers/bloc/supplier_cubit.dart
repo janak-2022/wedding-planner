@@ -33,7 +33,7 @@ class SupplierCubit extends Cubit<SupplierState> {
   final counts = ValueNotifier(CountsData());
   final status = ValueNotifier<List<SupplierGroup>>([]);
   final categories = ValueNotifier<List<SupplierGroup>>([]);
-  final favourites = ValueNotifier<List<SupplierGroup>>([]);
+  final favourites = ValueNotifier<List<Supplier>>([]);
 
   void onUpdateCounter() => count.value = getSupplierIds().length;
 
@@ -91,7 +91,7 @@ class SupplierCubit extends Cubit<SupplierState> {
         } else if (tab == SupplierTabs.category) {
           categories.value = response;
         } else if (tab == SupplierTabs.favorite) {
-          favourites.value = response;
+          favourites.value = response.expand((e) => e.suppliers).toList();
         }
 
         emit(SupplierState.success());
@@ -107,7 +107,7 @@ class SupplierCubit extends Cubit<SupplierState> {
 
       status.value = budgets.map((defaultItem) {
         final item = items.firstWhere(
-              (e) => e.groupName == defaultItem.groupName,
+          (e) => e.groupName == defaultItem.groupName,
           orElse: () => defaultItem,
         );
 
@@ -131,8 +131,8 @@ class SupplierCubit extends Cubit<SupplierState> {
       return e.toggleSelection(false);
     }).toList();
 
-    favourites.value = favourites.value.map((e) {
-      return e.toggleSelection(false);
+    favourites.value = favourites.value.map((budget) {
+      return budget.copyWith(selected: false);
     }).toList();
 
     onUpdateCounter();
@@ -152,11 +152,7 @@ class SupplierCubit extends Cubit<SupplierState> {
           .map((e) => e.id)
           .toList();
     } else if (tab.value == SupplierTabs.favorite) {
-      return favourites.value
-          .expand((e) => e.suppliers)
-          .where((e) => e.selected)
-          .map((e) => e.id)
-          .toList();
+      return favourites.value.where((e) => e.selected).map((e) => e.id).toList();
     }
     return [];
   }

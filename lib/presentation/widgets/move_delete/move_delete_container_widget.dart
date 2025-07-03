@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class MoveDeleteContainerWidget extends StatelessWidget {
-  final void Function(String action) onActionSelected;
+  const MoveDeleteContainerWidget({super.key, this.moveButtonText, required this.onActionSelected});
 
-  const MoveDeleteContainerWidget({super.key, required this.onActionSelected});
+  final String? moveButtonText;
+  final void Function(String action) onActionSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +26,7 @@ class MoveDeleteContainerWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           TextButton(
-            child: Text(context.strings.moveToButton),
+            child: Text(moveButtonText ?? context.strings.moveToButton),
             style: TextButton.styleFrom(
               textStyle: context.textStyles.textStyle16.copyWith(
                 fontWeight: FontWeight.w600,
@@ -33,7 +34,7 @@ class MoveDeleteContainerWidget extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
               tapTargetSize: MaterialTapTargetSize.padded,
             ),
-            onPressed: () => onActionSelected(context.strings.moveToButton),
+            onPressed: () => onActionSelected(moveButtonText ?? context.strings.moveToButton),
           ),
           TextButton(
             child: Text(context.strings.delete),

@@ -1440,4 +1440,10 @@ class English implements Translation {
 
   @override
   String get readLess => 'Read Less';
+
+  @override
+  String get removeFromFavourites => 'Remove from Favourites';
+
+  @override
+  String get removeFromFavouritesMessage => 'Are you sure you want to remove from the favourites?';
 }

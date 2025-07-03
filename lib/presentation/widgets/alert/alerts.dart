@@ -179,7 +179,6 @@ Future<bool?> showDeleteConfirmationDialog(BuildContext context, {required Strin
   );
 }
 
-
 Future<bool?> showLogoutDialog(BuildContext context) {
   return showCustomDialog(
     context,
@@ -208,7 +207,6 @@ Future<bool?> showLogoutDialog(BuildContext context) {
     ),
   );
 }
-
 
 Future<MenuType?> showMenuDialog(BuildContext context) async {
   return await showBottomSheetDialog<MenuType>(
@@ -241,7 +239,7 @@ Future<String?> showMoveGuestDialog(BuildContext context, GuestTabs tab, int cou
         validate: (value) {
           final available = value.capacity - value.allocated;
           if (available < count) {
-            if(available == 0){
+            if (available == 0) {
               final values = [value.name];
               final message = context.strings.erTableNoCapacityMessage.format(values);
               showInformationDialog(context, title: context.strings.information, message: message);
@@ -302,7 +300,7 @@ Future<String?> showMoveGuestDialog(BuildContext context, GuestTabs tab, int cou
         validate: (value) {
           final available = value.capacity - value.allocated;
           if (available < count) {
-            if(available == 0){
+            if (available == 0) {
               final values = [value.name];
               final message = context.strings.erAccommodationNoCapacityMessage.format(values);
               showInformationDialog(context, title: context.strings.information, message: message);
@@ -422,6 +420,16 @@ Future<String?> showMoveSupplierDialog(BuildContext context, SupplierTabs tab) a
     );
 
     return result?.id;
+  } else if (tab == SupplierTabs.favorite) {
+    final result = await showConfirmationAlert(
+      context,
+      title: context.strings.removeFromFavourites,
+      message: context.strings.removeFromFavouritesMessage,
+    );
+
+    if (result == true) {
+      return result.toString();
+    }
   }
   return null;
 }
@@ -444,11 +452,15 @@ Future<String?> showDownloadAlert(
   );
 }
 
-Future<bool?> showConfirmationAlert(BuildContext context, {required String message}) async {
+Future<bool?> showConfirmationAlert(
+  BuildContext context, {
+  String? title,
+  required String message,
+}) async {
   return showCustomDialog<bool>(
     context,
     icon: AppIcons.icConfirmation,
-    title: context.strings.confirmation,
+    title: title ?? context.strings.confirmation,
     message: message,
     actions: Row(
       children: [
@@ -456,7 +468,7 @@ Future<bool?> showConfirmationAlert(BuildContext context, {required String messa
           child: ButtonWidget.elevated(
             text: context.strings.yes,
             autoResize: false,
-            onPressed: () => context.pop(false),
+            onPressed: () => context.pop(true),
           ),
         ),
         SizedBox(width: 10),
@@ -464,7 +476,7 @@ Future<bool?> showConfirmationAlert(BuildContext context, {required String messa
           child: ButtonWidget.outline(
             text: context.strings.no,
             autoResize: false,
-            onPressed: () => context.pop(true),
+            onPressed: () => context.pop(false),
           ),
         ),
       ],
