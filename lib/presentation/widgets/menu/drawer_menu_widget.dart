@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class DrawerWidget extends StatelessWidget {
-  const DrawerWidget({super.key});
+class DrawerMenuWidget extends StatelessWidget {
+  const DrawerMenuWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -143,11 +143,10 @@ class _BuildProfileSection extends StatelessWidget {
                   height: 1,
                 ),
               ),
-
             ],
           ),
         );
-      }
+      },
     );
   }
 }
@@ -321,8 +320,7 @@ class _BuildFooter extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              const Text(
-                  ' • ', style: TextStyle(color: AppColors.greenPrimary)),
+              const Text(' • ', style: TextStyle(color: AppColors.greenPrimary)),
               const SizedBox(width: 8),
               TextButton(
                 onPressed: () {},
