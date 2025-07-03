@@ -336,7 +336,14 @@ class _OtherDetailsWidget extends StatelessWidget {
           SizedBox(height: 12),
           AttachmentWidget(
             attachments: cubit.attachments,
-            onDelete: (String value, int index) => cubit.onDeleteAttachment(context, value),
+            onDelete: (String value, int index) {
+              if (value.isLocalFile) {
+                final items = [...cubit.attachments.value];
+                cubit.attachments.value = items..removeAt(index);
+              } else {
+                cubit.onDeleteAttachment(context, value);
+              }
+            },
           ),
           SizedBox(height: 16),
           ValueListenableBuilder(

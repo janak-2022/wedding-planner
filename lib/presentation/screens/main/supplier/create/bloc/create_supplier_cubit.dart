@@ -128,7 +128,7 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
       if (supplier.value?.id.isNotEmpty ?? false) {
         emit(const CreateSupplierState.submit());
 
-        final params = _getCreateSupplierParams().copyWith(id: budget.value?.id);
+        final params = _getCreateSupplierParams().copyWith(id: supplier.value?.id);
 
         (await _updateSupplierUC(params)).fold(
           (error) {
