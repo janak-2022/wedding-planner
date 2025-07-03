@@ -114,7 +114,9 @@ class _BuildProfileSection extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 24,
-                backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
+                backgroundColor: Theme.of(
+                  context,
+                ).primaryColor.withValues(alpha: 0.3),
                 child: CachedNetworkImage(
                   imageUrl: data.avatar,
                   cacheManager: CachedNetworkImageProvider.defaultCacheManager,
@@ -124,13 +126,21 @@ class _BuildProfileSection extends StatelessWidget {
                   progressIndicatorBuilder: (context, url, downloadProgress) {
                     return Padding(
                       padding: const EdgeInsets.all(10),
-                      child: SvgPicture.asset(AppIcons.icUsers, width: 24, height: 24),
+                      child: SvgPicture.asset(
+                        AppIcons.icUsers,
+                        width: 24,
+                        height: 24,
+                      ),
                     );
                   },
                   errorWidget: (context, url, error) {
                     return Padding(
                       padding: const EdgeInsets.all(10),
-                      child: SvgPicture.asset(AppIcons.icUsers, width: 24, height: 24),
+                      child: SvgPicture.asset(
+                        AppIcons.icUsers,
+                        width: 24,
+                        height: 24,
+                      ),
                     );
                   },
                 ),
@@ -271,7 +281,7 @@ class _BuildFooter extends StatelessWidget {
                       ),
                       Icon(
                         Icons.favorite,
-                        color: AppColors.greenPrimary,
+                        color: Theme.of(context).primaryColor,
                         size: 12,
                       ),
                       Text(
@@ -314,20 +324,23 @@ class _BuildFooter extends StatelessWidget {
                 child: Text(
                   context.strings.giveFeedback,
                   style: context.textStyles.textStyle10.copyWith(
-                    color: AppColors.greenPrimary,
+                    color: Theme.of(context).primaryColor,
                     decoration: TextDecoration.underline,
                   ),
                 ),
               ),
               const SizedBox(width: 8),
-              const Text(' • ', style: TextStyle(color: AppColors.greenPrimary)),
+              Text(
+                ' • ',
+                style: TextStyle(color: Theme.of(context).primaryColor),
+              ),
               const SizedBox(width: 8),
               TextButton(
                 onPressed: () {},
                 child: Text(
                   context.strings.rateThisApp,
                   style: context.textStyles.textStyle10.copyWith(
-                    color: AppColors.greenPrimary,
+                    color: Theme.of(context).primaryColor,
                     decoration: TextDecoration.underline,
                   ),
                 ),
