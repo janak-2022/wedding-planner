@@ -950,4 +950,14 @@ abstract interface class Translation {
   String get erEndTimeEmpty;
 
   String get erEventDateEmpty;
+
+  String get retry;
+
+  String get erFirstPageError;
+
+  String get erNextPageError;
+
+  String get erTimetableEmptyTitle;
+
+  String get erTimetableEmptyMessage;
 }

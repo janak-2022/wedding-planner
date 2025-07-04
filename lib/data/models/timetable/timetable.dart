@@ -15,23 +15,14 @@ abstract class Timetable with _$Timetable {
     @JsonKey(name: '_id') @Default('') String id,
     @Default('') String name,
     @JsonKey(toJson: _dateToString) DateTime? date,
-    @JsonKey(toJson: _timeToString, fromJson: _stringToTime)
-    TimeOfDay? startTime,
+    @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? startTime,
     @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? endTime,
     @Default('') String note,
-    @JsonKey(fromJson: _stringToBool) @Default(false) bool? cover,
     @Default('') String image,
     @Default([]) List<Activity> activities,
-    //Wedding? wedding,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-    @JsonKey(includeFromJson: false, includeToJson: false)
-    @Default(false)
-    bool selected,
   }) = _Timetable;
 
-  factory Timetable.fromJson(Map<String, dynamic> json) =>
-      _$TimetableFromJson(json);
+  factory Timetable.fromJson(Map<String, dynamic> json) => _$TimetableFromJson(json);
 
   TimetableParams toParams() {
     return TimetableParams(
@@ -41,7 +32,6 @@ abstract class Timetable with _$Timetable {
       startTime: startTime,
       endTime: endTime,
       note: note,
-      cover: cover ?? false,
       image: image,
       activity: activities.map((e) => e.toParams()).toList(),
     );
@@ -56,16 +46,12 @@ abstract class Activity with _$Activity {
     @JsonKey(name: '_id') @Default('') String id,
     @Default('') String name,
     @JsonKey(toJson: _dateToString) DateTime? date,
-    @JsonKey(toJson: _timeToString, fromJson: _stringToTime)
-    TimeOfDay? startTime,
+    @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? startTime,
     @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? endTime,
     @Default('') String note,
-    DateTime? createdAt,
-    DateTime? updatedAt,
   }) = _Activity;
 
-  factory Activity.fromJson(Map<String, dynamic> json) =>
-      _$ActivityFromJson(json);
+  factory Activity.fromJson(Map<String, dynamic> json) => _$ActivityFromJson(json);
 
   ActivityParams toParams() {
     return ActivityParams(
@@ -103,16 +89,4 @@ TimeOfDay? _stringToTime(String? timeString) {
   } catch (e) {
     return null;
   }
-}
-
-bool? _stringToBool(dynamic value) {
-  if (value == null) return null;
-  if (value is bool) return value;
-  if (value is String) {
-    return value.toLowerCase() == 'true' || value == '1';
-  }
-  if (value is int) {
-    return value == 1;
-  }
-  return false;
 }

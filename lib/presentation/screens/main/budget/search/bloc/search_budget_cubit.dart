@@ -66,7 +66,7 @@ class SearchBudgetCubit extends Cubit<SearchBudgetState> {
 
   Future<void> onBudgetSelect(BuildContext context, Budget item) async {
     _searchHelper.addBudgetRecentSearch(item.title);
-    //await CreateBudgetRoute(id: item.id).push<Budget>(context);
+    await CreateExpenseRoute(id: item.id).push<Budget>(context);
   }
 
   @override

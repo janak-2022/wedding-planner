@@ -20,6 +20,7 @@ export 'menu/index.dart';
 export 'mobile/index.dart';
 export 'move_delete/index.dart';
 export 'no_data_found/index.dart';
+export 'pagination/index.dart';
 export 'pin_input_widget.dart';
 export 'scaffold_widget.dart';
 export 'search/index.dart';

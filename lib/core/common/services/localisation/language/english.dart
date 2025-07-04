@@ -1492,4 +1492,21 @@ class English implements Translation {
 
   @override
   String get erEventDateEmpty => 'Please select event date.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get erFirstPageError =>
+      'Oops! We couldn’t load the data. Please check your connection and try again.';
+
+  @override
+  String get erNextPageError => 'Something went wrong while loading more data.';
+
+  @override
+  String get erTimetableEmptyTitle => 'No Timetables Yet';
+
+  @override
+  String get erTimetableEmptyMessage =>
+      'Once you start adding timetables, they’ll appear here. Tap the + button below to begin.';
 }
