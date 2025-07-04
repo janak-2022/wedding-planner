@@ -51,13 +51,11 @@ class _TimetableListWidget extends StatelessWidget {
             childAspectRatio: 1,
           ),
           builderDelegate: PagedChildBuilderDelegate(
-            itemBuilder: (context, timetable, index) {
-              return InkWell(
-                splashColor: Colors.transparent,
-                onTap: () => cubit.onEventDetails(context, id: timetable.id),
-                child: _TimetableCardWidget(timetable: timetable),
-              );
-            },
+            itemBuilder: (context, timetable, index) => InkWell(
+              splashColor: Colors.transparent,
+              onTap: () => cubit.onEventDetails(context, id: timetable.id),
+              child: _TimetableCardWidget(timetable: timetable),
+            ),
             noItemsFoundIndicatorBuilder: (_) => EmptyPageErrorWidget(
               title: context.strings.erTimetableEmptyTitle,
               message: context.strings.erTimetableEmptyMessage,
@@ -69,14 +67,7 @@ class _TimetableListWidget extends StatelessWidget {
               onRetry: () => cubit.pagination.value.reset(),
             ),
             firstPageProgressIndicatorBuilder: (_) => Center(child: LoadingWidget()),
-            newPageProgressIndicatorBuilder: (_) {
-              return Padding(
-                padding: EdgeInsets.all(16),
-                child: Center(
-                  child: CircularProgressIndicator(),
-                ),
-              );
-            },
+            newPageProgressIndicatorBuilder: (_) => Center(child: CircularProgressIndicator()),
           ),
         );
       },

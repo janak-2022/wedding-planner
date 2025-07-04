@@ -20,7 +20,7 @@ class TimetablesCubit extends Cubit<TimetablesState> {
   );
 
   Future<List<Timetable>> _fetchPage(int pageKey) async {
-    return (await _getTimetablesUC(params.value.copyWith(page: 50))).fold(
+    return (await _getTimetablesUC(params.value.copyWith(page: pageKey))).fold(
       (error) {
         pagination.value = pagination.value.copyWith(error: error, isLoading: false);
         return <Timetable>[];
