@@ -11,6 +11,8 @@ class CreateTimetableScreen extends StatefulWidget {
 }
 
 class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
+  final formKey = GlobalKey<FormState>();
+
   @override
   void initState() {
     super.initState();
@@ -27,7 +29,9 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
         child: ButtonWidget.elevated(
           text: context.strings.save,
           autoResize: false,
-          onPressed: () {},
+          onPressed: () {
+            if (formKey.currentState?.validate() ?? false) {}
+          },
         ),
       ),
       body: NestedScrollView(
@@ -62,73 +66,84 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
             ),
           ];
         },
-        body: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              InputTextWidget(
-                controller: cubit.title,
-                hintText: context.strings.eventTitle,
-                prefixIcon: SvgPicture.asset(AppIcons.icEvent),
-              ),
-              SizedBox(height: 10),
-              ValueListenableBuilder(
-                valueListenable: cubit.date,
-                builder: (context, snapshot, _) {
-                  return DatePickerWidget(
-                    hintText: context.strings.date,
-                    selected: snapshot,
-                    onDateChange: (value) {
-                      cubit.date.value = value;
-                    },
-                  );
-                },
-              ),
-              SizedBox(height: 10),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: ValueListenableBuilder(
-                      valueListenable: cubit.startTime,
-                      builder: (context, snapshot, _) {
-                        return TimePickerWidget(
-                          hintText: context.strings.startTime,
-                          selected: snapshot,
-                          onTimeChange: (value) {
-                            cubit.startTime.value = value;
-                          },
-                        );
-                      },
+        body: Form(
+          key: formKey,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                InputTextWidget(
+                  controller: cubit.title,
+                  hintText: context.strings.eventTitle,
+                  prefixIcon: SvgPicture.asset(AppIcons.icEvent),
+                  validator: (value) =>
+                      context.validator.validateEmptyField(value, context.strings.erEventNameEmpty),
+                ),
+                SizedBox(height: 10),
+                ValueListenableBuilder(
+                  valueListenable: cubit.date,
+                  builder: (context, snapshot, _) {
+                    return DatePickerWidget(
+                      hintText: context.strings.date,
+                      selected: snapshot,
+                      onDateChange: (value) => cubit.date.value = value,
+                      validator: (value) => context.validator.validateEmptyField(
+                        value,
+                        context.strings.erEventDateEmpty,
+                      ),
+                    );
+                  },
+                ),
+                SizedBox(height: 10),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: ValueListenableBuilder(
+                        valueListenable: cubit.startTime,
+                        builder: (context, snapshot, _) {
+                          return TimePickerWidget(
+                            hintText: context.strings.startTime,
+                            selected: snapshot,
+                            onTimeChange: (value) => cubit.startTime.value = value,
+                            validator: (value) => context.validator.validateEmptyField(
+                              value,
+                              context.strings.erStartTimeEmpty,
+                            ),
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                  SizedBox(width: 10),
-                  Expanded(
-                    child: ValueListenableBuilder(
-                      valueListenable: cubit.endTime,
-                      builder: (context, snapshot, _) {
-                        return TimePickerWidget(
-                          hintText: context.strings.endTime,
-                          selected: snapshot,
-                          onTimeChange: (value) {
-                            cubit.endTime.value = value;
-                          },
-                        );
-                      },
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: ValueListenableBuilder(
+                        valueListenable: cubit.endTime,
+                        builder: (context, snapshot, _) {
+                          return TimePickerWidget(
+                            hintText: context.strings.endTime,
+                            selected: snapshot,
+                            onTimeChange: (value) => cubit.endTime.value = value,
+                            validator: (value) => context.validator.validateEmptyField(
+                              value,
+                              context.strings.erEndTimeEmpty,
+                            ),
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 10),
-              InputTextWidget(
-                controller: cubit.description,
-                hintText: context.strings.addANotes,
-                maxLines: 5,
-              ),
-              _TimetableActivitiesWidget(),
-            ],
+                  ],
+                ),
+                SizedBox(height: 10),
+                InputTextWidget(
+                  controller: cubit.description,
+                  hintText: context.strings.addANotes,
+                  maxLines: 5,
+                ),
+                _TimetableActivitiesWidget(),
+              ],
+            ),
           ),
         ),
       ),
@@ -176,7 +191,6 @@ class _TimetableActivitiesWidget extends StatelessWidget {
             iconSize: 20,
           ),
           onPressed: () => cubit.onActivitySelected(context),
-
         ),
       ],
     );

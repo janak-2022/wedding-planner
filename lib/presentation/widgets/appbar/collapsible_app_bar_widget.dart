@@ -93,7 +93,7 @@ class _CollapsibleAppBarState extends State<CollapsibleAppBar> {
           _updateCollapseState(context, constraints);
           return FlexibleSpaceBar(
             collapseMode: CollapseMode.parallax,
-            background: isCollapsed.value || widget.backgroundImage == null
+            background: isCollapsed.value
                 ? null
                 : Stack(
                     fit: StackFit.expand,
@@ -101,18 +101,7 @@ class _CollapsibleAppBarState extends State<CollapsibleAppBar> {
                       widget.backgroundImage.isLocalFile
                           ? _LocalImageWidget(filePath: widget.backgroundImage!)
                           : _RemoteImageWidget(imageUrl: widget.backgroundImage!),
-                      DecoratedBox(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [
-                              Colors.black.withValues(alpha: 0.5),
-                              Colors.transparent,
-                            ],
-                          ),
-                        ),
-                      ),
+                      /*,*/
                     ],
                   ),
           );
@@ -139,8 +128,19 @@ class _RemoteImageWidget extends StatelessWidget {
         return Center(child: LoadingWidget());
       },
       errorWidget: (context, url, error) {
-        return const Center(
-          child: Icon(Icons.error, size: 48, color: Colors.red),
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Colors.black26, Colors.black12],
+            ),
+          ),
+          child: Container(
+            width: double.infinity,
+            padding: EdgeInsets.only(top: 100),
+            child: Icon(Icons.image_outlined, size: 100, color: Colors.white),
+          ),
         );
       },
     );
@@ -160,8 +160,19 @@ class _LocalImageWidget extends StatelessWidget {
       height: double.infinity,
       width: double.infinity,
       errorBuilder: (context, error, stackTrace) {
-        return const Center(
-          child: Icon(Icons.error, size: 48, color: Colors.red),
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Colors.black26, Colors.black12],
+            ),
+          ),
+          child: Container(
+            width: double.infinity,
+            padding: EdgeInsets.only(top: 100),
+            child: Icon(Icons.image_outlined, size: 100, color: Colors.white),
+          ),
         );
       },
     );

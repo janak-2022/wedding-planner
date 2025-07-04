@@ -1523,4 +1523,7 @@ class German implements Translation {
 
   @override
   String get erEndTimeEmpty => 'Please select end time';
+
+  @override
+  String get erEventDateEmpty => 'Please select event date.';
 }

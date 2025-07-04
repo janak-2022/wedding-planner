@@ -948,4 +948,6 @@ abstract interface class Translation {
   String get erStartTimeEmpty;
 
   String get erEndTimeEmpty;
+
+  String get erEventDateEmpty;
 }
