@@ -25,6 +25,7 @@ const _prefixWeddingGuest = '$_prefixWedding/${pkWId}/guest';
 const _prefixWeddingChecklist = '$_prefixWedding/${pkWId}/checklist';
 const _prefixWeddingBudget = '$_prefixWedding/${pkWId}/budget';
 const _prefixWeddingSupplier = '$_prefixWedding/${pkWId}/supplier';
+const _prefixWeddingTimetable = '$_prefixWedding/${pkWId}/time-table';
 
 // Auth EndPoints
 const epLogin = '$_prefixAppAuth/login';
@@ -103,10 +104,10 @@ const epSupplierDelete = '$_prefixWeddingSupplier/delete';
 const epSupplierSearch = '$_prefixWeddingSupplier/search';
 
 // Timetable API
-const epTimetables = '$_prefixWedding/${pkWId}/time-table';
-const epCreateTimetable = '$_prefixWedding/${pkWId}/time-table/create';
-const epTimetableDetails = '$_prefixWedding/${pkWId}/time-table/{${pkId}}';
-const epTimetableDelete = '$_prefixWedding/${pkWId}/time-table/delete';
+const epTimetables = '$_prefixWeddingTimetable';
+const epCreateTimetable = '$_prefixWeddingTimetable/create';
+const epTimetableDetails = '$_prefixWeddingTimetable/{${pkId}}';
+const epTimetableDelete = '$_prefixWeddingTimetable/delete';
 
 // Category API
 const epCategories = '$_prefixWedding/${pkWId}/category';

@@ -11,80 +11,85 @@ class EventDetailsScreen extends StatefulWidget {
 
 class _EventDetailsScreenState extends State<EventDetailsScreen> {
   @override
+  void initState() {
+    super.initState();
+    context.read<EventDetailsCubit>().init(context);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final cubit = context.read<EventDetailsCubit>();
 
     return ScaffoldWidget(
       safeArea: false,
-      body: NestedScrollView(
-        headerSliverBuilder: (context, _) {
-          return [
-            CollapsibleAppBar(
-              title: context.strings.timetable,
-              backgroundImage:
-                  "https://images.pexels.com/photos/396547/pexels-photo-396547.jpeg?auto=compress&cs=tinysrgb&h=350",
-              expandedHeight: 260,
-              expandedForegroundColor: Colors.white,
-              collapsedForegroundColor: AppColors.cTextDark,
-            ),
-          ];
-        },
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-          child: Column(
-            children: [
-              const EventHeaderWidget(
-                title: 'Music Ceremony',
-                date: '18 Nov 2023, 5:00 AM-6:00 AM',
-                description:
-                    'Organizing a music ceremony can be a wonderful event, whether it\'s a small private gathering or a large public event. Here are some essential steps and considerations to help you plan a successful music ceremony',
-              ),
-              const SizedBox(height: 24),
-              ListView.builder(
-                itemCount: cubit.eventActivityList.length,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (_, index) {
-                  final activity = cubit.eventActivityList[index];
-                  return EventActivityCardWidget(
-                    title: activity.title,
-                    date: activity.date,
-                    description: activity.description,
-                    initiallyExpanded: true,
-                  );
+      body: BlocBuilder<EventDetailsCubit, EventDetailsState>(
+        builder: (context, state) {
+          return state.maybeWhen(
+            loading: () => Center(child: LoadingWidget()),
+            success: (data) {
+              return NestedScrollView(
+                headerSliverBuilder: (context, _) {
+                  return [
+                    CollapsibleAppBar(
+                      title: context.strings.timetable,
+                      backgroundImage: data.cover,
+                      expandedHeight: 260,
+                      expandedForegroundColor: Colors.white,
+                      collapsedForegroundColor: AppColors.cTextDark,
+                    ),
+                  ];
                 },
-              ),
-              const SizedBox(height: 24),
-              TextButton(
-                onPressed: () {},
-                child: Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Theme.of(context).primaryColor),
+                body: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      EventDetailsWidget(
+                        title: data.name,
+                        date: '18 Nov 2023, 5:00 AM-6:00 AM',
+                        description: data.note,
+                        onEditEvent: () => cubit.onEventDetails(context, data),
                       ),
-                      child: Icon(
-                        Icons.add,
-                        size: 16,
-                        color: Theme.of(context).primaryColor,
+                      const SizedBox(height: 20),
+                      ListView.builder(
+                        itemCount: data.activity.length,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        padding: EdgeInsets.zero,
+                        itemBuilder: (_, index) {
+                          final item = data.activity[index];
+
+                          return EventActivityDetailsWidget(
+                            title: item.name,
+                            date: item.date?.todMMMYyyy() ?? '',
+                            description: item.note,
+                            initiallyExpanded: true,
+                          );
+                        },
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    Text(
-                      context.strings.addNewActivity,
-                      style: context.textStyles.textStyle16.copyWith(
-                        color: Theme.of(context).primaryColor,
-                        fontWeight: FontWeight.w600,
+                      const SizedBox(height: 24),
+                      TextButton.icon(
+                        label: Text(context.strings.addNewActivity),
+                        icon: Icon(Icons.add_circle_outline),
+                        style: TextButton.styleFrom(
+                          foregroundColor: Theme.of(context).primaryColor,
+                          textStyle: context.textStyles.textStyle16.copyWith(
+                            fontWeight: FontWeight.w500,
+                            height: 1.5,
+                          ),
+                          iconSize: 20,
+                        ),
+                        onPressed: () {},
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ),
+              );
+            },
+            orElse: () => SizedBox.shrink(),
+          );
+        },
       ),
     );
   }

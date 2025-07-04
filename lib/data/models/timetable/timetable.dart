@@ -19,7 +19,7 @@ abstract class Timetable with _$Timetable {
     @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? endTime,
     @Default('') String note,
     @Default('') String cover,
-    @Default([]) List<Activity> activities,
+    @Default([]) List<Activity> activity,
     @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool deleted,
   }) = _Timetable;
 
@@ -34,7 +34,7 @@ abstract class Timetable with _$Timetable {
       endTime: endTime,
       note: note,
       image: cover,
-      activity: activities.map((e) => e.toParams()).toList(),
+      activity: activity.map((e) => e.toParams()).toList(),
     );
   }
 }

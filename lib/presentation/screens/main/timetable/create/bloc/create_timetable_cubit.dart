@@ -13,6 +13,8 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
 
   final CreateTimetableUC _createTimetableUC;
 
+  final data = ValueNotifier<Timetable?>(null);
+
   final image = ValueNotifier<String>('');
   final title = TextEditingController();
   final date = ValueNotifier<DateTime?>(null);
@@ -22,7 +24,17 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
   final activities = ValueNotifier<List<ActivityParams>>([]);
 
   void init(BuildContext context) {
-    //activities.value = [ActivityParams()];
+    data.value = context.getExtras<Timetable>();
+
+    if (data.value != null) {
+      image.value = data.value?.cover ?? '';
+      title.text = data.value?.name ?? '';
+      date.value = data.value?.date;
+      startTime.value = data.value?.startTime;
+      endTime.value = data.value?.endTime;
+      description.text = data.value?.note ?? '';
+      activities.value = data.value?.activity.map((e) => e.toParams()).toList() ?? [];
+    }
   }
 
   Future<void> onSelectImage(BuildContext context) async {
@@ -39,10 +51,7 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
     }
   }
 
-  Future<void> onActivitySelected(
-    BuildContext context, {
-    ActivityParams? item,
-  }) async {
+  Future<void> onActivitySelected(BuildContext context, {ActivityParams? item}) async {
     final result = await showActivityDetailsAlert(context, item: item);
     if (result != null) {
       final index = activities.value.indexWhere((e) => e.id == result.id);
@@ -64,6 +73,7 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
     emit(const CreateTimetableState.submit());
 
     final params = TimetableParams(
+      id: data.value?.id,
       name: title.text.trim(),
       date: date.value,
       startTime: startTime.value,
@@ -74,17 +84,19 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
       activity: activities.value,
     );
 
-    final result = await _createTimetableUC(params);
-
-    result.fold(
-      (error) {
-        error.message.showSnackBar();
-        emit(CreateTimetableState.failed(error.message));
-      },
-      (response) {
-        emit(const CreateTimetableState.success());
-        context.pop(response.data);
-      },
-    );
+    if (data.value != null) {
+      // Update code here.
+    } else {
+      (await _createTimetableUC(params)).fold(
+        (error) {
+          error.message.showSnackBar();
+          emit(CreateTimetableState.failed(error.message));
+        },
+        (response) {
+          emit(const CreateTimetableState.success());
+          context.pop(response.data);
+        },
+      );
+    }
   }
 }

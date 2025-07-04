@@ -653,8 +653,9 @@ class TimetablesRoute extends GoRouteData with _$TimetablesRoute {
   path: '${RoutesNames.root}${RoutesNames.createTimetable}',
 )
 class CreateTimetableRoute extends GoRouteData with _$CreateTimetableRoute {
-  const CreateTimetableRoute({this.id});
-  final String? id;
+  const CreateTimetableRoute({this.$extra});
+
+  final Timetable? $extra;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {

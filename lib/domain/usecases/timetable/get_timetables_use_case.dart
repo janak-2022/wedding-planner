@@ -7,6 +7,6 @@ class GetTimetablesUC extends UseCaseWithParams<PaginationData<Timetable>, Pagin
 
   @override
   ResultFuture<PaginationData<Timetable>> call(PaginationParams params) async {
-    return await _repository.getTimetablesPaginated(params);
+    return await _repository.getTimetables(params);
   }
 }

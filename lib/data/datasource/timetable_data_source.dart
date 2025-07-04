@@ -4,15 +4,11 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class TimetableDataSource {
   const TimetableDataSource();
 
-  Future<List<Timetable>> getTimetables(PaginationParams params);
-
-  Future<PaginationData<Timetable>> getTimetablesPaginated(
-    PaginationParams params,
-  );
+  Future<PaginationData<Timetable>> getTimetables(PaginationParams params);
 
   Future<GenericResponse<Timetable>> createTimetable(TimetableParams params);
 
-  Future<GenericResponse<Timetable>> getTimetableDetails(String params);
+  Future<GenericResponse<Timetable>> getTimetable(String params);
 }
 
 class TimetableDataSourceImpl implements TimetableDataSource {
@@ -23,28 +19,14 @@ class TimetableDataSourceImpl implements TimetableDataSource {
   final MasterService _service;
 
   @override
-  Future<List<Timetable>> getTimetables(PaginationParams params) async {
-    try {
-      final response = await request(_networkInfo, () {
-        return _apis.getTimetables(params.page, params.limit, params);
-      });
-
-      return response.data?.docs ?? [];
-    } on ApiException {
-      rethrow;
-    } on NetworkException {
-      rethrow;
-    }
-  }
-
-  @override
-  Future<PaginationData<Timetable>> getTimetablesPaginated(
+  Future<PaginationData<Timetable>> getTimetables(
     PaginationParams params,
   ) async {
     try {
-      final response = await request(_networkInfo, () {
-        return _apis.getTimetables(params.page, params.limit, params);
-      });
+      final response = await request(
+        _networkInfo,
+        () => _apis.getTimetables(params.page, params.limit, params),
+      );
 
       return response.data ?? PaginationData<Timetable>();
     } on ApiException {
@@ -59,9 +41,7 @@ class TimetableDataSourceImpl implements TimetableDataSource {
     TimetableParams params,
   ) async {
     try {
-      final response = await request(_networkInfo, () {
-        return _apis.createTimetable(params);
-      });
+      final response = await request(_networkInfo, () => _apis.createTimetable(params));
 
       final items = response.data?.details ?? [];
 
@@ -80,7 +60,7 @@ class TimetableDataSourceImpl implements TimetableDataSource {
         );
       }
 
-      final details = await getTimetableDetails(response.data?.id ?? '');
+      final details = await getTimetable(response.data?.id ?? '');
 
       return GenericResponse.success(
         message: response.message,
@@ -94,11 +74,9 @@ class TimetableDataSourceImpl implements TimetableDataSource {
   }
 
   @override
-  Future<GenericResponse<Timetable>> getTimetableDetails(String params) async {
+  Future<GenericResponse<Timetable>> getTimetable(String params) async {
     try {
-      final response = await request(_networkInfo, () {
-        return _apis.getTimetableDetails(params);
-      });
+      final response = await request(_networkInfo, () => _apis.getTimetable(params));
 
       return GenericResponse.success(
         message: response.message,

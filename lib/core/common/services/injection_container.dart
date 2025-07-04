@@ -277,6 +277,7 @@ void _diUseCases() {
   // Timetable Use Cases
   _registerSingleton(() => GetTimetablesUC(sl()));
   _registerSingleton(() => CreateTimetableUC(sl()));
+  _registerSingleton(() => GetTimetableUC(sl()));
 
   // Attachment Use Cases
   _registerSingleton(() => DeleteAttachmentUC(sl()));
@@ -328,9 +329,7 @@ void _diPresentations() {
 
   // Suppliers Cubit
   _registerFactory(() => SupplierCubit(sl(), sl(), sl(), sl(), sl()));
-  _registerFactory(
-    () => CreateSupplierCubit(sl(), sl(), sl(), sl(), sl(), sl(), sl(), sl()),
-  );
+  _registerFactory(() => CreateSupplierCubit(sl(), sl(), sl(), sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => SearchSupplierCubit(sl(), sl()));
 
   // Analytics Cubit
@@ -341,12 +340,8 @@ void _diPresentations() {
 
   // Timetable Cubit
   _registerFactory(() => TimetablesCubit(sl()));
-  _registerFactory(
-    () => CreateTimetableCubit(
-      sl(),
-    ),
-  );
-  _registerFactory(() => EventDetailsCubit());
+  _registerFactory(() => CreateTimetableCubit(sl()));
+  _registerFactory(() => EventDetailsCubit(sl()));
 
   // Countdown Cubit
   _registerFactory(() => CountdownCubit());

@@ -76,8 +76,6 @@ class _TimetableCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    logger.fine(item.cover);
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

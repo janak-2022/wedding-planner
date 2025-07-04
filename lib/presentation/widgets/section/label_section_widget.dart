@@ -41,7 +41,7 @@ class _LabelSectionWidgetState extends State<LabelSectionWidget> {
               style: TextButton.styleFrom(
                 foregroundColor: widget.foreground ?? Theme.of(context).primaryColorDark,
                 textStyle: context.textStyles.textStyle16.copyWith(
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                 ),
                 iconSize: 26,
                 padding: EdgeInsets.symmetric(vertical: 5),
