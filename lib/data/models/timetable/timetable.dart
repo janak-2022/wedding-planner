@@ -18,8 +18,9 @@ abstract class Timetable with _$Timetable {
     @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? startTime,
     @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? endTime,
     @Default('') String note,
-    @Default('') String image,
+    @Default('') String cover,
     @Default([]) List<Activity> activities,
+    @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool deleted,
   }) = _Timetable;
 
   factory Timetable.fromJson(Map<String, dynamic> json) => _$TimetableFromJson(json);
@@ -32,7 +33,7 @@ abstract class Timetable with _$Timetable {
       startTime: startTime,
       endTime: endTime,
       note: note,
-      image: image,
+      image: cover,
       activity: activities.map((e) => e.toParams()).toList(),
     );
   }

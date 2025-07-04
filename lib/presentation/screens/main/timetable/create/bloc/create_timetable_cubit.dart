@@ -9,8 +9,7 @@ part 'create_timetable_cubit.freezed.dart';
 part 'create_timetable_state.dart';
 
 class CreateTimetableCubit extends Cubit<CreateTimetableState> {
-  CreateTimetableCubit(this._createTimetableUC)
-    : super(const CreateTimetableState.initial());
+  CreateTimetableCubit(this._createTimetableUC) : super(const CreateTimetableState.initial());
 
   final CreateTimetableUC _createTimetableUC;
 
@@ -31,9 +30,7 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
 
     if ([ImageType.camera, ImageType.gallery].contains(result)) {
       final file = await ImagePicker().pickImage(
-        source: result == ImageType.gallery
-            ? ImageSource.gallery
-            : ImageSource.camera,
+        source: result == ImageType.gallery ? ImageSource.gallery : ImageSource.camera,
       );
 
       if (file != null) {
@@ -63,12 +60,8 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
     }
   }
 
-  Future<void> onSave(BuildContext context) async {
-    if (title.text.trim().isEmpty) {
-      return;
-    }
-
-    emit(const CreateTimetableState.loading());
+  Future<void> onSaveTimetable(BuildContext context) async {
+    emit(const CreateTimetableState.submit());
 
     final params = TimetableParams(
       name: title.text.trim(),
@@ -84,8 +77,9 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
     final result = await _createTimetableUC(params);
 
     result.fold(
-      (failure) {
-        emit(CreateTimetableState.failed(failure.message));
+      (error) {
+        error.message.showSnackBar();
+        emit(CreateTimetableState.failed(error.message));
       },
       (response) {
         emit(const CreateTimetableState.success());

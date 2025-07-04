@@ -198,6 +198,7 @@ class _NotesInputWidget extends StatelessWidget {
       hintText: "Add Notes",
       textInputAction: TextInputAction.done,
       maxLines: 4,
+      maxLength: 400,
     );
   }
 }

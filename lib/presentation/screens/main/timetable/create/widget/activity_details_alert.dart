@@ -148,6 +148,7 @@ class _ActivityDetailsWidgetState extends State<ActivityDetailsWidget> {
               controller: description,
               hintText: context.strings.addANotes,
               maxLines: 5,
+              maxLength: 400,
             ),
             Spacer(),
             ButtonWidget.elevated(

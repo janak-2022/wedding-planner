@@ -35,12 +35,26 @@ class TimetablesCubit extends Cubit<TimetablesState> {
     );
   }
 
-  void onCreateTimetable(BuildContext context) {
-    CreateTimetableRoute().push<dynamic>(context);
+  Future<void> onCreateTimetable(BuildContext context) async {
+    final result = await CreateTimetableRoute().push<Timetable>(context);
+    if (result != null) {
+      pagination.insertIfAbsent(result, (e) => e.id == result.id);
+    }
   }
 
-  void onEventDetails(BuildContext context, {String? id}) {
-    EventDetailsRoute(id: id).push<void>(context);
+  Future<void> onEventDetails(BuildContext context, {String? id}) async {
+    final result = await EventDetailsRoute(id: id).push<Timetable>(context);
+    if (result != null) {
+      if (pagination.items?.any((e) => e.id == result.id) ?? false) {
+        if (result.deleted) {
+          pagination.deleteIfPresent((e) => e.id == result.id);
+        } else {
+          pagination.mapItems((item) => item.id == result.id ? result : item);
+        }
+      } else {
+        pagination.insertIfAbsent(result, (e) => e.id == result.id);
+      }
+    }
   }
 
   @override
