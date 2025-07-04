@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -8,7 +9,10 @@ part 'create_timetable_cubit.freezed.dart';
 part 'create_timetable_state.dart';
 
 class CreateTimetableCubit extends Cubit<CreateTimetableState> {
-  CreateTimetableCubit() : super(const CreateTimetableState.initial());
+  CreateTimetableCubit(this._createTimetableUC)
+    : super(const CreateTimetableState.initial());
+
+  final CreateTimetableUC _createTimetableUC;
 
   final image = ValueNotifier<String>('');
   final title = TextEditingController();
@@ -27,7 +31,9 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
 
     if ([ImageType.camera, ImageType.gallery].contains(result)) {
       final file = await ImagePicker().pickImage(
-        source: result == ImageType.gallery ? ImageSource.gallery : ImageSource.camera,
+        source: result == ImageType.gallery
+            ? ImageSource.gallery
+            : ImageSource.camera,
       );
 
       if (file != null) {
@@ -36,14 +42,17 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
     }
   }
 
-  Future<void> onActivitySelected(BuildContext context, {ActivityParams? item}) async {
+  Future<void> onActivitySelected(
+    BuildContext context, {
+    ActivityParams? item,
+  }) async {
     final result = await showActivityDetailsAlert(context, item: item);
     if (result != null) {
       final index = activities.value.indexWhere((e) => e.id == result.id);
 
-      if(index != -1){
+      if (index != -1) {
         final items = [...activities.value];
-        if(result.deleted) {
+        if (result.deleted) {
           activities.value = items..removeWhere((e) => e.id == result.id);
         } else {
           activities.value = items.updateAt(index, result);
@@ -52,5 +61,36 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
         activities.value = [...activities.value, result];
       }
     }
+  }
+
+  Future<void> onSave(BuildContext context) async {
+    if (title.text.trim().isEmpty) {
+      return;
+    }
+
+    emit(const CreateTimetableState.loading());
+
+    final params = TimetableParams(
+      name: title.text.trim(),
+      date: date.value,
+      startTime: startTime.value,
+      endTime: endTime.value,
+      note: description.text.trim(),
+      image: image.value,
+      cover: image.value.isNotEmpty && image.value.isLocalFile,
+      activity: activities.value,
+    );
+
+    final result = await _createTimetableUC(params);
+
+    result.fold(
+      (failure) {
+        emit(CreateTimetableState.failed(failure.message));
+      },
+      (response) {
+        emit(const CreateTimetableState.success());
+        context.pop(response.data);
+      },
+    );
   }
 }

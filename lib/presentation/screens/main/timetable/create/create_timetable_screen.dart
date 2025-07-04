@@ -30,123 +30,156 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
           text: context.strings.save,
           autoResize: false,
           onPressed: () {
-            if (formKey.currentState?.validate() ?? false) {}
+            if (formKey.currentState?.validate() ?? false) {
+              cubit.onSave(context);
+            }
           },
         ),
       ),
-      body: NestedScrollView(
-        headerSliverBuilder: (context, _) {
-          return [
-            ValueListenableBuilder(
-              valueListenable: cubit.image,
-              builder: (context, snapshot, _) {
-                return CollapsibleAppBar(
-                  title: context.strings.timetable,
-                  backgroundImage: snapshot,
-                  expandedHeight: 260,
-                  expandedForegroundColor: Colors.white,
-                  collapsedForegroundColor: AppColors.cTextDark,
-                  actionsBuilder: (context, collapsed) {
-                    return IconButton(
-                      onPressed: () => cubit.onSelectImage(context),
-                      icon: SvgPicture.asset(
-                        AppIcons.icEditDropdown,
-                        width: 20,
-                        height: 20,
-                        colorFilter: ColorFilter.mode(
-                          collapsed ? AppColors.cTextDark : Colors.white,
-                          BlendMode.srcATop,
-                        ),
-                      ),
-                      style: IconButton.styleFrom(minimumSize: const Size(40, 40)),
-                    );
-                  },
-                );
-              },
-            ),
-          ];
+      body: BlocBuilder<CreateTimetableCubit, CreateTimetableState>(
+        builder: (context, state) {
+          return state.maybeWhen(
+            loading: () => _buildLoadingWidget(),
+            failed: (message) => _buildErrorWidget(message),
+            orElse: () => _buildForm(cubit),
+          );
         },
-        body: Form(
-          key: formKey,
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                InputTextWidget(
-                  controller: cubit.title,
-                  hintText: context.strings.eventTitle,
-                  prefixIcon: SvgPicture.asset(AppIcons.icEvent),
-                  validator: (value) =>
-                      context.validator.validateEmptyField(value, context.strings.erEventNameEmpty),
-                ),
-                SizedBox(height: 10),
-                ValueListenableBuilder(
-                  valueListenable: cubit.date,
-                  builder: (context, snapshot, _) {
-                    return DatePickerWidget(
-                      hintText: context.strings.date,
-                      selected: snapshot,
-                      onDateChange: (value) => cubit.date.value = value,
-                      validator: (value) => context.validator.validateEmptyField(
-                        value,
-                        context.strings.erEventDateEmpty,
-                      ),
-                    );
-                  },
-                ),
-                SizedBox(height: 10),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: ValueListenableBuilder(
-                        valueListenable: cubit.startTime,
-                        builder: (context, snapshot, _) {
-                          return TimePickerWidget(
-                            hintText: context.strings.startTime,
-                            selected: snapshot,
-                            onTimeChange: (value) => cubit.startTime.value = value,
-                            validator: (value) => context.validator.validateEmptyField(
-                              value,
-                              context.strings.erStartTimeEmpty,
-                            ),
-                          );
-                        },
+      ),
+    );
+  }
+
+  Widget _buildForm(CreateTimetableCubit cubit) {
+    return NestedScrollView(
+      headerSliverBuilder: (context, _) {
+        return [
+          ValueListenableBuilder(
+            valueListenable: cubit.image,
+            builder: (context, snapshot, _) {
+              return CollapsibleAppBar(
+                title: context.strings.timetable,
+                backgroundImage: snapshot,
+                expandedHeight: 260,
+                expandedForegroundColor: Colors.white,
+                collapsedForegroundColor: AppColors.cTextDark,
+                actionsBuilder: (context, collapsed) {
+                  return IconButton(
+                    onPressed: () => cubit.onSelectImage(context),
+                    icon: SvgPicture.asset(
+                      AppIcons.icEditDropdown,
+                      width: 20,
+                      height: 20,
+                      colorFilter: ColorFilter.mode(
+                        collapsed ? AppColors.cTextDark : Colors.white,
+                        BlendMode.srcATop,
                       ),
                     ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: ValueListenableBuilder(
-                        valueListenable: cubit.endTime,
-                        builder: (context, snapshot, _) {
-                          return TimePickerWidget(
-                            hintText: context.strings.endTime,
-                            selected: snapshot,
-                            onTimeChange: (value) => cubit.endTime.value = value,
-                            validator: (value) => context.validator.validateEmptyField(
-                              value,
-                              context.strings.erEndTimeEmpty,
-                            ),
-                          );
-                        },
-                      ),
+                    style: IconButton.styleFrom(
+                      minimumSize: const Size(40, 40),
                     ),
-                  ],
+                  );
+                },
+              );
+            },
+          ),
+        ];
+      },
+      body: Form(
+        key: formKey,
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              InputTextWidget(
+                controller: cubit.title,
+                hintText: context.strings.eventTitle,
+                prefixIcon: SvgPicture.asset(AppIcons.icEvent),
+                validator: (value) => context.validator.validateEmptyField(
+                  value,
+                  context.strings.erEventNameEmpty,
                 ),
-                SizedBox(height: 10),
-                InputTextWidget(
-                  controller: cubit.description,
-                  hintText: context.strings.addANotes,
-                  maxLines: 5,
-                ),
-                _TimetableActivitiesWidget(),
-              ],
-            ),
+              ),
+              SizedBox(height: 10),
+              ValueListenableBuilder(
+                valueListenable: cubit.date,
+                builder: (context, snapshot, _) {
+                  return DatePickerWidget(
+                    hintText: context.strings.date,
+                    selected: snapshot,
+                    onDateChange: (value) => cubit.date.value = value,
+                    validator: (value) => context.validator.validateEmptyField(
+                      value,
+                      context.strings.erEventDateEmpty,
+                    ),
+                  );
+                },
+              ),
+              SizedBox(height: 10),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: ValueListenableBuilder(
+                      valueListenable: cubit.startTime,
+                      builder: (context, snapshot, _) {
+                        return TimePickerWidget(
+                          hintText: context.strings.startTime,
+                          selected: snapshot,
+                          onTimeChange: (value) =>
+                              cubit.startTime.value = value,
+                          validator: (value) =>
+                              context.validator.validateEmptyField(
+                                value,
+                                context.strings.erStartTimeEmpty,
+                              ),
+                        );
+                      },
+                    ),
+                  ),
+                  SizedBox(width: 10),
+                  Expanded(
+                    child: ValueListenableBuilder(
+                      valueListenable: cubit.endTime,
+                      builder: (context, snapshot, _) {
+                        return TimePickerWidget(
+                          hintText: context.strings.endTime,
+                          selected: snapshot,
+                          onTimeChange: (value) => cubit.endTime.value = value,
+                          validator: (value) =>
+                              context.validator.validateEmptyField(
+                                value,
+                                context.strings.erEndTimeEmpty,
+                              ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 10),
+              InputTextWidget(
+                controller: cubit.description,
+                hintText: context.strings.addANotes,
+                maxLines: 5,
+              ),
+              _TimetableActivitiesWidget(),
+            ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildLoadingWidget() {
+    return Center(
+      child: LoadingWidget(),
+    );
+  }
+
+  Widget _buildErrorWidget(String message) {
+    return Center(
+      child: Text(message),
     );
   }
 }

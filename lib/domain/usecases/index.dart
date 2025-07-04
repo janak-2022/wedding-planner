@@ -10,4 +10,5 @@ export 'password/index.dart';
 export 'profile/index.dart';
 export 'setup/index.dart';
 export 'supplier/index.dart';
+export 'timetable/index.dart';
 export 'wedding/index.dart';

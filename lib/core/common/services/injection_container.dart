@@ -45,6 +45,7 @@ void _diCore() {
   _registerSingleton(() => ChecklistService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => GuestService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => SupplierService(sl(), baseUrl: baseUrl));
+  _registerSingleton(() => TimetableService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => MasterService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => WeddingService(sl(), baseUrl: baseUrl));
 }
@@ -101,6 +102,9 @@ void _diDataSources() {
   _registerSingleton<SupplierDataSource>(() {
     return SupplierDataSourceImpl(sl(), sl(), sl());
   });
+  _registerSingleton<TimetableDataSource>(() {
+    return TimetableDataSourceImpl(sl(), sl(), sl());
+  });
   _registerSingleton<AttachmentDataSource>(() {
     return AttachmentDataSourceImpl(sl(), sl());
   });
@@ -154,6 +158,9 @@ void _diRepositories() {
   });
   _registerSingleton<SupplierRepository>(() {
     return SupplierRepositoryImpl(sl());
+  });
+  _registerSingleton<TimetableRepository>(() {
+    return TimetableRepositoryImpl(sl());
   });
   _registerSingleton<AttachmentRepository>(() {
     return AttachmentRepositoryImpl(sl());
@@ -267,6 +274,10 @@ void _diUseCases() {
   _registerSingleton(() => GetSupplierAnalyticsUC(sl()));
   _registerSingleton(() => SearchSupplierUC(sl()));
 
+  // Timetable Use Cases
+  _registerSingleton(() => GetTimetablesUC(sl()));
+  _registerSingleton(() => CreateTimetableUC(sl()));
+
   // Attachment Use Cases
   _registerSingleton(() => DeleteAttachmentUC(sl()));
 
@@ -317,9 +328,10 @@ void _diPresentations() {
 
   // Suppliers Cubit
   _registerFactory(() => SupplierCubit(sl(), sl(), sl(), sl(), sl()));
-  _registerFactory(() => CreateSupplierCubit(sl(), sl(), sl(), sl(), sl(), sl(), sl(), sl()));
+  _registerFactory(
+    () => CreateSupplierCubit(sl(), sl(), sl(), sl(), sl(), sl(), sl(), sl()),
+  );
   _registerFactory(() => SearchSupplierCubit(sl(), sl()));
-
 
   // Analytics Cubit
   _registerFactory(() => AnalyticsCubit(sl(), sl(), sl(), sl()));
@@ -328,8 +340,12 @@ void _diPresentations() {
   _registerSingleton(() => ProfileCubit(sl(), sl(), sl(), sl()));
 
   // Timetable Cubit
-  _registerFactory(() => TimetablesCubit());
-  _registerFactory(() => CreateTimetableCubit());
+  _registerFactory(() => TimetablesCubit(sl()));
+  _registerFactory(
+    () => CreateTimetableCubit(
+      sl(),
+    ),
+  );
   _registerFactory(() => EventDetailsCubit());
 
   // Countdown Cubit

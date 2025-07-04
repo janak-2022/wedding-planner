@@ -102,6 +102,12 @@ const epSupplierMove = '$_prefixWeddingSupplier/move';
 const epSupplierDelete = '$_prefixWeddingSupplier/delete';
 const epSupplierSearch = '$_prefixWeddingSupplier/search';
 
+// Timetable API
+const epTimetables = '$_prefixWedding/${pkWId}/time-table';
+const epCreateTimetable = '$_prefixWedding/${pkWId}/time-table/create';
+const epTimetableDetails = '$_prefixWedding/${pkWId}/time-table/{${pkId}}';
+const epTimetableDelete = '$_prefixWedding/${pkWId}/time-table/delete';
+
 // Category API
 const epCategories = '$_prefixWedding/${pkWId}/category';
 const epCategoriesCreate = '$_prefixWedding/${pkWId}/category/create';

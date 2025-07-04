@@ -12,22 +12,20 @@ class CreateCountdownScreen extends StatefulWidget {
 
 class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
   final _formKey = GlobalKey<FormState>();
-  late CreateCountdownCubit _cubit;
 
   @override
   void initState() {
     super.initState();
-    _cubit = CreateCountdownCubit();
   }
 
   @override
   void dispose() {
-    _cubit.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final _cubit = context.read<CreateCountdownCubit>();
     return BlocProvider.value(
       value: _cubit,
       child: BlocBuilder<CreateCountdownCubit, CreateCountdownState>(
@@ -85,7 +83,6 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                             'Layout 1',
                             'Layout 2',
                           ],
-                          // TODO: Replace with real layouts
                           onChanged: (val) => _cubit.onLayoutChanged(val),
                           itemBuilder: (item, _) => Text(item),
                           hintIcon: SvgPicture.asset(AppIcons.icCategory),
@@ -169,7 +166,6 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                       },
                     ),
                     const SizedBox(height: 12),
-                    // Enable Notification
                     ValueListenableBuilder<bool>(
                       valueListenable: _cubit.enableNotification,
                       builder: (context, enableNotification, child) {

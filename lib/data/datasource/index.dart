@@ -16,4 +16,5 @@ export 'remote/index.dart';
 export 'supplier_data_source.dart';
 export 'table_data_source.dart';
 export 'tag_data_source.dart';
+export 'timetable_data_source.dart';
 export 'wedding_data_source.dart';

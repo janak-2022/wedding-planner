@@ -14,4 +14,5 @@ export 'relationship_repository.dart';
 export 'supplier_repository.dart';
 export 'table_repository.dart';
 export 'tag_repository.dart';
+export 'timetable_repository.dart';
 export 'wedding_repository.dart';
