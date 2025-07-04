@@ -21,24 +21,6 @@ class TimetablesCubit extends Cubit<TimetablesState> {
         fetchPage: _fetchPage,
       );
 
-  Future<void> init() async {
-    // emit(const TimetablesState.loading());
-    //
-    // final result = await _getTimetablesUC(params);
-    //
-    // result.fold(
-    //   (failure) {
-    //     emit(TimetablesState.failed(failure.message));
-    //   },
-    //   (timetables) {
-    //     events.value = timetables
-    //         .map((timetable) => _convertToEventData(timetable))
-    //         .toList();
-    //     emit(const TimetablesState.success());
-    //   },
-    // );
-  }
-
   Future<List<Timetable>> _fetchPage(int pageKey) async {
     final result = await _getTimetablesUC(params.value.copyWith(page: pageKey));
 
@@ -50,14 +32,12 @@ class TimetablesCubit extends Cubit<TimetablesState> {
         );
         return <Timetable>[];
       },
-      (response) {
-        events.value = [];
+      (paginationData) {
+        pagination.value = pagination.value.copyWith(
+          hasNextPage: !paginationData.isLastPage(),
+        );
 
-        // pagination.value = pagination.value.copyWith(
-        //   hasNextPage: !response.isLastPage(),
-        // );
-
-        return response.docs;
+        return paginationData.docs;
       },
     );
   }
@@ -86,6 +66,8 @@ class TimetablesCubit extends Cubit<TimetablesState> {
   @override
   Future<void> close() {
     events.dispose();
+    params.dispose();
+    pagination.dispose();
     return super.close();
   }
 }

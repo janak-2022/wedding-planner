@@ -3,7 +3,9 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class TimetableRepository {
   const TimetableRepository();
 
-  ResultFuture<PaginationData<Timetable>> getTimetables(
+  ResultFuture<List<Timetable>> getTimetables(PaginationParams params);
+
+  ResultFuture<PaginationData<Timetable>> getTimetablesPaginated(
     PaginationParams params,
   );
 

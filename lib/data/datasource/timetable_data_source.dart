@@ -1,11 +1,14 @@
 import 'package:collection/collection.dart';
 import 'package:perfect_wedding_planner/index.dart';
-import 'package:perfect_wedding_planner/data/datasource/remote/services/timetable_service.dart';
 
 abstract interface class TimetableDataSource {
   const TimetableDataSource();
 
-  Future<PaginationData<Timetable>> getTimetables(PaginationParams params);
+  Future<List<Timetable>> getTimetables(PaginationParams params);
+
+  Future<PaginationData<Timetable>> getTimetablesPaginated(
+    PaginationParams params,
+  );
 
   Future<GenericResponse<Timetable>> createTimetable(TimetableParams params);
 
@@ -20,20 +23,30 @@ class TimetableDataSourceImpl implements TimetableDataSource {
   final MasterService _service;
 
   @override
-  Future<PaginationData<Timetable>> getTimetables(
+  Future<List<Timetable>> getTimetables(PaginationParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _apis.getTimetables(params.page, params.limit, params);
+      });
+
+      return response.data?.docs ?? [];
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<PaginationData<Timetable>> getTimetablesPaginated(
     PaginationParams params,
   ) async {
     try {
       final response = await request(_networkInfo, () {
         return _apis.getTimetables(params.page, params.limit, params);
       });
-      if (response.data != null) {
-        return response.data!;
-      }
-      throw ApiException(
-        statusCode: response.status,
-        message: response.message,
-      );
+
+      return response.data ?? PaginationData<Timetable>();
     } on ApiException {
       rethrow;
     } on NetworkException {

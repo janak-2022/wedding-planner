@@ -8,6 +8,6 @@ class GetTimetablesUC
 
   @override
   ResultFuture<PaginationData<Timetable>> call(PaginationParams params) async {
-    return await _repository.getTimetables(params);
+    return await _repository.getTimetablesPaginated(params);
   }
 }

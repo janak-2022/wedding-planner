@@ -7,11 +7,23 @@ class TimetableRepositoryImpl implements TimetableRepository {
   final TimetableDataSource _dataSource;
 
   @override
-  ResultFuture<PaginationData<Timetable>> getTimetables(
+  ResultFuture<List<Timetable>> getTimetables(PaginationParams params) async {
+    try {
+      final result = await _dataSource.getTimetables(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<PaginationData<Timetable>> getTimetablesPaginated(
     PaginationParams params,
   ) async {
     try {
-      final result = await _dataSource.getTimetables(params);
+      final result = await _dataSource.getTimetablesPaginated(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));
