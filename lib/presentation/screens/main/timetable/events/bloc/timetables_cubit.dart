@@ -8,21 +8,26 @@ part 'timetables_cubit.freezed.dart';
 part 'timetables_state.dart';
 
 class TimetablesCubit extends Cubit<TimetablesState> {
-  TimetablesCubit(this._getTimetablesUC) : super(const TimetablesState.initial());
+  TimetablesCubit(this._getTimetablesUC)
+    : super(const TimetablesState.initial());
 
   final GetTimetablesUC _getTimetablesUC;
   final events = ValueNotifier<List<TimetableEventData>>([]);
   final params = ValueNotifier(PaginationParams(pagination: true));
 
-  late PagingController<int, Timetable> pagination = PagingController<int, Timetable>(
-    getNextPageKey: (state) => (state.keys?.last ?? 0) + 1,
-    fetchPage: _fetchPage,
-  );
+  late PagingController<int, Timetable> pagination =
+      PagingController<int, Timetable>(
+        getNextPageKey: (state) => (state.keys?.last ?? 0) + 1,
+        fetchPage: _fetchPage,
+      );
 
   Future<List<Timetable>> _fetchPage(int pageKey) async {
     return (await _getTimetablesUC(params.value.copyWith(page: pageKey))).fold(
       (error) {
-        pagination.value = pagination.value.copyWith(error: error, isLoading: false);
+        pagination.value = pagination.value.copyWith(
+          error: error,
+          isLoading: false,
+        );
         return <Timetable>[];
       },
       (paginationData) {
@@ -30,7 +35,6 @@ class TimetablesCubit extends Cubit<TimetablesState> {
           hasNextPage: !paginationData.isLastPage(),
         );
 
-        return <Timetable>[];
         return paginationData.docs;
       },
     );
