@@ -57,13 +57,13 @@ class _TimetableListWidget extends StatelessWidget {
                 ),
               ),
               firstPageErrorIndicatorBuilder: (_) => FirstPageErrorWidget(
-                onRetry: () => cubit.pagination.value.reset(),
+                onRetry: () => cubit.pagination.refresh(),
               ),
               newPageErrorIndicatorBuilder: (_) => NextPageErrorWidget(
-                onRetry: () => cubit.pagination.value.reset(),
+                onRetry: () => cubit.pagination.refresh(),
               ),
-              firstPageProgressIndicatorBuilder: (_) => Center(child: LoadingWidget()),
-              newPageProgressIndicatorBuilder: (_) => Center(child: CircularProgressIndicator()),
+              firstPageProgressIndicatorBuilder: (_) => LoadingWidget(),
+              newPageProgressIndicatorBuilder: (_) => LoadingWidget(),
             ),
           ),
         );
@@ -99,7 +99,11 @@ class _TimetableCardWidget extends StatelessWidget {
                 return Container(
                   width: double.infinity,
                   color: AppColors.cTextLight.withValues(alpha: 0.1),
-                  child: Icon(Icons.image_outlined, size: 80, color: AppColors.cInputIcon),
+                  child: Icon(
+                    Icons.image_outlined,
+                    size: 80,
+                    color: AppColors.cInputIcon,
+                  ),
                 );
               },
             ),
@@ -119,7 +123,9 @@ class _TimetableCardWidget extends StatelessWidget {
           height: 32,
           child: Text(
             item.note.isNotEmpty ? item.note : '-',
-            style: context.textStyles.textStyle12.copyWith(color: AppColors.cTextLight),
+            style: context.textStyles.textStyle12.copyWith(
+              color: AppColors.cTextLight,
+            ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),

@@ -39,7 +39,7 @@ class _TimetableDetailsScreenState extends State<TimetableDetailsScreen> {
                   return [
                     CollapsibleAppBar(
                       title: context.strings.timetable,
-                      backgroundImage: data.cover,
+                      cover: data.cover,
                       expandedHeight: 260,
                       expandedForegroundColor: Colors.white,
                       collapsedForegroundColor: AppColors.cTextDark,

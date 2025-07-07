@@ -9,7 +9,7 @@ class CollapsibleAppBar extends StatefulWidget {
   const CollapsibleAppBar({
     super.key,
     required this.title,
-    this.backgroundImage,
+    required this.cover,
     this.expandedHeight = 260,
     this.actions,
     this.onBack,
@@ -19,7 +19,7 @@ class CollapsibleAppBar extends StatefulWidget {
   });
 
   final String title;
-  final String? backgroundImage;
+  final String cover;
   final double expandedHeight;
   final Widget? actions;
   final VoidCallback? onBack;
@@ -42,7 +42,8 @@ class _CollapsibleAppBarState extends State<CollapsibleAppBar> {
 
   void _updateCollapseState(BuildContext context, BoxConstraints constraints) {
     final top = constraints.biggest.height;
-    final collapsed = top <= kToolbarHeight + MediaQuery.of(context).padding.top + 10;
+    final collapsed =
+        top <= kToolbarHeight + MediaQuery.of(context).padding.top + 10;
     if (isCollapsed.value != collapsed) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         isCollapsed.value = collapsed;
@@ -63,7 +64,9 @@ class _CollapsibleAppBarState extends State<CollapsibleAppBar> {
         builder: (_, collapsed, __) {
           return IconButton(
             icon: const Icon(Icons.arrow_back_ios_new_rounded),
-            color: collapsed ? widget.collapsedForegroundColor : widget.expandedForegroundColor,
+            color: collapsed
+                ? widget.collapsedForegroundColor
+                : widget.expandedForegroundColor,
             onPressed: widget.onBack ?? context.pop,
           );
         },
@@ -75,7 +78,9 @@ class _CollapsibleAppBarState extends State<CollapsibleAppBar> {
             widget.title,
             style: context.textStyles.textStyle24.copyWith(
               fontWeight: FontWeight.w600,
-              color: collapsed ? widget.collapsedForegroundColor : widget.expandedForegroundColor,
+              color: collapsed
+                  ? widget.collapsedForegroundColor
+                  : widget.expandedForegroundColor,
             ),
           );
         },
@@ -84,7 +89,8 @@ class _CollapsibleAppBarState extends State<CollapsibleAppBar> {
           ? [
               ValueListenableBuilder<bool>(
                 valueListenable: isCollapsed,
-                builder: (_, collapsed, __) => widget.actionsBuilder!(context, collapsed),
+                builder: (_, collapsed, __) =>
+                    widget.actionsBuilder!(context, collapsed),
               ),
             ]
           : null,
@@ -95,15 +101,7 @@ class _CollapsibleAppBarState extends State<CollapsibleAppBar> {
             collapseMode: CollapseMode.parallax,
             background: isCollapsed.value
                 ? null
-                : Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      widget.backgroundImage.isLocalFile
-                          ? _LocalImageWidget(filePath: widget.backgroundImage!)
-                          : _RemoteImageWidget(imageUrl: widget.backgroundImage!),
-                      /*,*/
-                    ],
-                  ),
+                : _CoverImageWidget(image: widget.cover),
           );
         },
       ),
@@ -111,70 +109,82 @@ class _CollapsibleAppBarState extends State<CollapsibleAppBar> {
   }
 }
 
-class _RemoteImageWidget extends StatelessWidget {
-  final String imageUrl;
+class _CoverImageWidget extends StatelessWidget {
+  const _CoverImageWidget({required this.image});
 
-  const _RemoteImageWidget({required this.imageUrl});
-
-  @override
-  Widget build(BuildContext context) {
-    return CachedNetworkImage(
-      imageUrl: imageUrl,
-      cacheManager: CachedNetworkImageProvider.defaultCacheManager,
-      fit: BoxFit.cover,
-      height: double.infinity,
-      width: double.infinity,
-      progressIndicatorBuilder: (context, url, downloadProgress) {
-        return Center(child: LoadingWidget());
-      },
-      errorWidget: (context, url, error) {
-        return DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Colors.black26, Colors.black12],
-            ),
-          ),
-          child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.only(top: 100),
-            child: Icon(Icons.image_outlined, size: 100, color: Colors.white),
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _LocalImageWidget extends StatelessWidget {
-  final String filePath;
-
-  const _LocalImageWidget({required this.filePath});
+  final String image;
 
   @override
   Widget build(BuildContext context) {
-    return Image.file(
-      File(filePath),
-      fit: BoxFit.cover,
-      height: double.infinity,
-      width: double.infinity,
-      errorBuilder: (context, error, stackTrace) {
-        return DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Colors.black26, Colors.black12],
+    logger.fine('*****************************');
+    logger.fine(image);
+    logger.fine('*****************************');
+    if (image.isEmpty) {
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.black26, Colors.black12],
+          ),
+        ),
+        child: Container(
+          width: double.infinity,
+          padding: EdgeInsets.only(top: 100),
+          child: Icon(Icons.image_outlined, size: 100, color: Colors.white),
+        ),
+      );
+    } else if (image.isLocalFile) {
+      return Image.file(
+        File(image),
+        fit: BoxFit.cover,
+        height: double.infinity,
+        width: double.infinity,
+        errorBuilder: (context, error, stackTrace) {
+          return DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Colors.black26, Colors.black12],
+              ),
             ),
-          ),
-          child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.only(top: 100),
-            child: Icon(Icons.image_outlined, size: 100, color: Colors.white),
-          ),
-        );
-      },
-    );
+            child: Container(
+              width: double.infinity,
+              padding: EdgeInsets.only(top: 100),
+              child: Icon(Icons.image_outlined, size: 100, color: Colors.white),
+            ),
+          );
+        },
+      );
+    } else {
+      return CachedNetworkImage(
+        imageUrl: image,
+        cacheManager: CachedNetworkImageProvider.defaultCacheManager,
+        fit: BoxFit.cover,
+        height: double.infinity,
+        width: double.infinity,
+        cacheKey: image,
+        progressIndicatorBuilder: (context, url, downloadProgress) {
+          return Center(child: LoadingWidget());
+        },
+        errorWidget: (context, url, error) {
+          return DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Colors.black26, Colors.black12],
+              ),
+            ),
+            child: Container(
+              width: double.infinity,
+              padding: EdgeInsets.only(top: 100),
+              child: Icon(Icons.image_outlined, size: 100, color: Colors.white),
+            ),
+          );
+        },
+      );
+    }
   }
 }

@@ -56,7 +56,7 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                   builder: (context, snapshot, _) {
                     return CollapsibleAppBar(
                       title: context.strings.timetable,
-                      backgroundImage: snapshot,
+                      cover: snapshot,
                       expandedHeight: 260,
                       expandedForegroundColor: Colors.white,
                       collapsedForegroundColor: AppColors.cTextDark,
