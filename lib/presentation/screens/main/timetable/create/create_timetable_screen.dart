@@ -63,17 +63,11 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                       actionsBuilder: (context, collapsed) {
                         return IconButton(
                           onPressed: () => cubit.onSelectImage(context),
-                          icon: SvgPicture.asset(
-                            AppIcons.icEditDropdown,
-                            width: 20,
-                            height: 20,
-                            colorFilter: ColorFilter.mode(
-                              collapsed ? AppColors.cTextDark : Colors.white,
-                              BlendMode.srcATop,
-                            ),
-                          ),
+                          icon: Icon(Icons.add_photo_alternate_outlined),
                           style: IconButton.styleFrom(
+                            foregroundColor: collapsed ? AppColors.cTextDark : Colors.white,
                             minimumSize: const Size(40, 40),
+                            padding: EdgeInsets.symmetric(horizontal: 20)
                           ),
                         );
                       },
