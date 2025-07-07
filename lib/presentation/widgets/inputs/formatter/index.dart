@@ -1,0 +1,1 @@
+export 'capitalize_word_formatter.dart';

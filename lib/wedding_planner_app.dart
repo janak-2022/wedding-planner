@@ -60,8 +60,15 @@ class _WeddingPlannerAppState extends State<WeddingPlannerApp> {
             theme: tCubit.state,
             locale: lCubit.state,
             localizationsDelegates: AppLocalization.delegates,
-            supportedLocales: AppLocalization.supportedLanguages.map((e) => e.locale),
+            supportedLocales: AppLocalization.supportedLanguages.map(
+              (e) => e.locale,
+            ),
             routerConfig: Routes().router,
+            builder: (context, child) => GestureDetector(
+              onTap: () => FocusScope.of(context).unfocus(),
+              behavior: HitTestBehavior.opaque,
+              child: child ?? const SizedBox.shrink(),
+            ),
           );
         },
       ),

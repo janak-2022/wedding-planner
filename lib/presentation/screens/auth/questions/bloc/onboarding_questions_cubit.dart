@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -52,14 +53,16 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
   final partnerType1 = ValueNotifier<RoleItem?>(null);
   final partnerType2 = ValueNotifier<RoleItem?>(null);
 
-  void onBackPressed(BuildContext context) {
+  final page = ValueNotifier(0);
+
+  Future<void> onBackPressed(BuildContext context) async {
+    page.value = page.value - 1;
+
     if ((controller.page?.round() ?? 0) > 0) {
-      controller.previousPage(
+      await controller.previousPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
-    } else {
-      /*context.read<ProfileCubit>().initProfile();*/
     }
   }
 
@@ -119,60 +122,61 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
     params.value = params.value.copyWith(budget: int.tryParse(value ?? ''));
   }
 
-  void onSkipPressed(BuildContext context) {
-    final page = controller.page?.round() ?? 0;
+  Future<void> onSkipPressed(BuildContext context) async {
+    page.value = controller.page?.round() ?? 0;
 
-    if (page == 0) {
+    if (page.value == 0) {
       _initDate();
       _initYear(context);
-    } else if (page == 1 && date.value == null) {
+    } else if (page.value == 1 && date.value == null) {
       _initYear(context);
       _initSeason();
-    } else if (page == 2 && date.value == null) {
+    } else if (page.value == 2 && date.value == null) {
       _initSeason();
       _initDay(context);
-    } else if ((page == 1 && date.value != null) || page == 4) {
+    } else if ((page.value == 1 && date.value != null) || page.value == 4) {
       _initPartner();
       _initBudget();
-    } else if ((page == 2 && date.value != null) || page == 5) {
+    } else if ((page.value == 2 && date.value != null) || page.value == 5) {
       _initBudget();
-    } else if (page == 3) {
+    } else if (page.value == 3) {
       _initDay(context);
       _initPartner();
     }
 
-    if (page < (date.value != null ? 2 : 5)) {
-      controller.nextPage(
+    if (page.value < (date.value != null ? 2 : 5)) {
+      await controller.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
+      page.value = controller.page?.round() ?? 0;
     } else {
       _onSubmitOnboardingQuestions(context);
     }
   }
 
-  void onNextPressed(BuildContext context) {
-    final page = controller.page?.round() ?? 0;
+  Future<void> onNextPressed(BuildContext context) async {
+    page.value = controller.page?.round() ?? 0;
 
-    if (page == 0) {
+    if (page.value == 0) {
       _initYear(context);
       _initPartner();
       _initDate(value: date.value);
-    } else if (page == 1 && date.value == null) {
+    } else if (page.value == 1 && date.value == null) {
       if (year.text.isEmpty) {
         context.strings.erMarriageYearEmpty.showSnackBar();
         return;
       }
       _initSeason();
       _initYear(context, value: year.text, otherYear: otherYear.text);
-    } else if (page == 2 && date.value == null) {
+    } else if (page.value == 2 && date.value == null) {
       if (season.text.isEmpty) {
         context.strings.erMarriageSeasonEmpty.showSnackBar();
         return;
       }
       _initDay(context);
       _initSeason(value: season.text);
-    } else if ((page == 1 && date.value != null) || page == 4) {
+    } else if ((page.value == 1 && date.value != null) || page.value == 4) {
       if (partnerType1.value == null || partnerType2.value == null) {
         context.strings.erPartnerTypeEmpty.showSnackBar();
         return;
@@ -184,13 +188,13 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
         name1: partnerName1.text,
         name2: partnerName2.text,
       );
-    } else if ((page == 2 && date.value != null) || page == 5) {
+    } else if ((page.value == 2 && date.value != null) || page.value == 5) {
       if (budget.text.isEmpty) {
         context.strings.erWeddingBudgetEmpty.showSnackBar();
         return;
       }
       _initBudget(value: budget.text);
-    } else if (page == 3) {
+    } else if (page.value == 3) {
       if (day.text.isEmpty) {
         context.strings.erMarriageDayEmpty.showSnackBar();
         return;
@@ -199,11 +203,12 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
       _initDay(context, value: day.text);
     }
 
-    if (page < (date.value != null ? 2 : 5)) {
-      controller.nextPage(
+    if (page.value < (date.value != null ? 2 : 5)) {
+      await controller.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,
       );
+      page.value = controller.page?.round() ?? 0;
     } else {
       _onSubmitOnboardingQuestions(context);
     }

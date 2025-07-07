@@ -31,7 +31,8 @@ class OnboardingQuestionPartnerWidget extends StatelessWidget {
                               flex: 3,
                               child: _PartnerTypeSelectionWidget(
                                 value: snapshot,
-                                onChanged: (value) => cubit.partnerType1.value = value,
+                                onChanged: (value) =>
+                                    cubit.partnerType1.value = value,
                               ),
                             ),
                             const SizedBox(width: 10),
@@ -39,15 +40,18 @@ class OnboardingQuestionPartnerWidget extends StatelessWidget {
                               flex: 4,
                               child: InputTextWidget(
                                 controller: cubit.partnerName1,
-                                hintText: snapshot?.label == context.strings.groom
+                                hintText:
+                                    snapshot?.label == context.strings.groom
                                     ? context.strings.enterGroomName
                                     : snapshot?.label == context.strings.bride
                                     ? context.strings.enterBrideName
                                     : context.strings.enterName,
-                                autoValidateMode: AutovalidateMode.onUserInteraction,
+                                autoValidateMode:
+                                    AutovalidateMode.onUserInteraction,
                                 keyboardType: TextInputType.name,
                                 textCapitalization: TextCapitalization.words,
                                 textInputAction: TextInputAction.next,
+                                inputFormatters: [CapitalizeWordsFormatter()],
                                 validator: (value) {
                                   return context.validator.validateEmptyField(
                                     value,
@@ -71,7 +75,8 @@ class OnboardingQuestionPartnerWidget extends StatelessWidget {
                               flex: 3,
                               child: _PartnerTypeSelectionWidget(
                                 value: snapshot,
-                                onChanged: (value) => cubit.partnerType2.value = value,
+                                onChanged: (value) =>
+                                    cubit.partnerType2.value = value,
                               ),
                             ),
                             const SizedBox(width: 10),
@@ -79,15 +84,18 @@ class OnboardingQuestionPartnerWidget extends StatelessWidget {
                               flex: 4,
                               child: InputTextWidget(
                                 controller: cubit.partnerName2,
-                                hintText: snapshot?.label == context.strings.groom
+                                hintText:
+                                    snapshot?.label == context.strings.groom
                                     ? context.strings.enterGroomName
                                     : snapshot?.label == context.strings.bride
                                     ? context.strings.enterBrideName
                                     : context.strings.enterName,
-                                autoValidateMode: AutovalidateMode.onUserInteraction,
+                                autoValidateMode:
+                                    AutovalidateMode.onUserInteraction,
                                 keyboardType: TextInputType.name,
                                 textCapitalization: TextCapitalization.words,
                                 textInputAction: TextInputAction.next,
+                                inputFormatters: [CapitalizeWordsFormatter()],
                                 validator: (value) {
                                   return context.validator.validateEmptyField(
                                     value,

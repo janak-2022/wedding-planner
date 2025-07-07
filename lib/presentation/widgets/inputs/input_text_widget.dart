@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/core/index.dart';
 
@@ -23,6 +24,7 @@ class InputTextWidget extends StatefulWidget {
     this.maxLength = 48,
     this.autoFocus = false,
     this.textAlign = TextAlign.start,
+    this.inputFormatters,
   });
 
   final TextEditingController controller;
@@ -43,6 +45,7 @@ class InputTextWidget extends StatefulWidget {
   final int maxLength;
   final TextAlign textAlign;
   final bool autoFocus;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   _InputTextWidgetState createState() => _InputTextWidgetState();
@@ -80,9 +83,8 @@ class _InputTextWidgetState extends State<InputTextWidget> {
       style: context.textStyles.textStyle16.copyWith(
         fontWeight: FontWeight.w500,
       ),
-      onTapOutside: (event) {
-        FocusManager.instance.primaryFocus?.unfocus();
-      },
+      onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
+      inputFormatters: widget.inputFormatters,
       decoration: InputDecoration(
         counterText: '',
         hintText: widget.hintText,
