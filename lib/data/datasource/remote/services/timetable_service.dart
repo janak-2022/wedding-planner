@@ -6,18 +6,28 @@ part 'timetable_service.g.dart';
 
 @RestApi()
 abstract class TimetableService {
-  factory TimetableService(Dio dio, {required String baseUrl}) = _TimetableService;
+  factory TimetableService(Dio dio, {required String baseUrl}) =
+      _TimetableService;
 
   @POST(epCreateTimetable)
   Future<HttpResponse<GenericResponse<FileUploadData>>> createTimetable(
     @Body() TimetableParams params,
   );
 
+  @PUT(epTimetableDetails)
+  Future<HttpResponse<GenericResponse<FileUploadData>>> updateTimetable(
+    @Body() TimetableParams params,
+    @Path(pkId) String id,
+  );
+
   @GET(epTimetableDetails)
-  Future<HttpResponse<GenericResponse<Timetable>>> getTimetable(@Path(pkId) String id);
+  Future<HttpResponse<GenericResponse<Timetable>>> getTimetable(
+    @Path(pkId) String id,
+  );
 
   @POST(epTimetables)
-  Future<HttpResponse<GenericResponse<PaginationData<Timetable>>>> getTimetables(
+  Future<HttpResponse<GenericResponse<PaginationData<Timetable>>>>
+  getTimetables(
     @Query(qkPage) int page,
     @Query(qkLimit) int limit,
     @Body() PaginationParams params,

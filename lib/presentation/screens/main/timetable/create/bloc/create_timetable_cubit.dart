@@ -9,9 +9,11 @@ part 'create_timetable_cubit.freezed.dart';
 part 'create_timetable_state.dart';
 
 class CreateTimetableCubit extends Cubit<CreateTimetableState> {
-  CreateTimetableCubit(this._createTimetableUC) : super(const CreateTimetableState.initial());
+  CreateTimetableCubit(this._createTimetableUC, this._updateTimetableUC)
+    : super(const CreateTimetableState.initial());
 
   final CreateTimetableUC _createTimetableUC;
+  final UpdateTimetableUC _updateTimetableUC;
 
   final data = ValueNotifier<Timetable?>(null);
 
@@ -33,7 +35,8 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
       startTime.value = data.value?.startTime;
       endTime.value = data.value?.endTime;
       description.text = data.value?.note ?? '';
-      activities.value = data.value?.activity.map((e) => e.toParams()).toList() ?? [];
+      activities.value =
+          data.value?.activity.map((e) => e.toParams()).toList() ?? [];
     }
   }
 
@@ -42,7 +45,9 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
 
     if ([ImageType.camera, ImageType.gallery].contains(result)) {
       final file = await ImagePicker().pickImage(
-        source: result == ImageType.gallery ? ImageSource.gallery : ImageSource.camera,
+        source: result == ImageType.gallery
+            ? ImageSource.gallery
+            : ImageSource.camera,
       );
 
       if (file != null) {
@@ -51,7 +56,10 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
     }
   }
 
-  Future<void> onActivitySelected(BuildContext context, {ActivityParams? item}) async {
+  Future<void> onActivitySelected(
+    BuildContext context, {
+    ActivityParams? item,
+  }) async {
     final result = await showActivityDetailsAlert(context, item: item);
     if (result != null) {
       final index = activities.value.indexWhere((e) => e.id == result.id);
@@ -85,7 +93,16 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
     );
 
     if (data.value != null) {
-      // Update code here.
+      (await _updateTimetableUC(params)).fold(
+        (error) {
+          error.message.showSnackBar();
+          emit(CreateTimetableState.failed(error.message));
+        },
+        (response) {
+          emit(const CreateTimetableState.success());
+          context.pop(response.data);
+        },
+      );
     } else {
       (await _createTimetableUC(params)).fold(
         (error) {

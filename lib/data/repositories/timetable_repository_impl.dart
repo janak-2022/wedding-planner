@@ -7,7 +7,9 @@ class TimetableRepositoryImpl implements TimetableRepository {
   final TimetableDataSource _dataSource;
 
   @override
-  ResultFuture<PaginationData<Timetable>> getTimetables(PaginationParams params) async {
+  ResultFuture<PaginationData<Timetable>> getTimetables(
+    PaginationParams params,
+  ) async {
     try {
       final result = await _dataSource.getTimetables(params);
       return Right(result);
@@ -19,7 +21,9 @@ class TimetableRepositoryImpl implements TimetableRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<Timetable>> createTimetable(TimetableParams params) async {
+  ResultFuture<GenericResponse<Timetable>> createTimetable(
+    TimetableParams params,
+  ) async {
     try {
       final result = await _dataSource.createTimetable(params);
       return Right(result);
@@ -31,9 +35,25 @@ class TimetableRepositoryImpl implements TimetableRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<Timetable>> getTimetableDetails(String params) async {
+  ResultFuture<GenericResponse<Timetable>> getTimetableDetails(
+    String params,
+  ) async {
     try {
       final result = await _dataSource.getTimetable(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<GenericResponse<Timetable>> updateTimetable(
+    TimetableParams params,
+  ) async {
+    try {
+      final result = await _dataSource.updateTimetable(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));

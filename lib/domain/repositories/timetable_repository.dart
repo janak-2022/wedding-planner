@@ -8,7 +8,10 @@ abstract interface class TimetableRepository {
   );
 
   ResultFuture<GenericResponse<Timetable>> createTimetable(
-    TimetableParams params,
+    TimetableParams params,);
+
+  ResultFuture<GenericResponse<Timetable>> updateTimetable(
+      TimetableParams params,
   );
 
   ResultFuture<GenericResponse<Timetable>> getTimetableDetails(String params);

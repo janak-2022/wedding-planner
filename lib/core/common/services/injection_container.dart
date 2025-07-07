@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:perfect_wedding_planner/index.dart';
-import 'package:perfect_wedding_planner/presentation/screens/main/countdown/create/bloc/create_countdown_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final sl = GetIt.instance;
@@ -278,6 +277,7 @@ void _diUseCases() {
   _registerSingleton(() => GetTimetablesUC(sl()));
   _registerSingleton(() => CreateTimetableUC(sl()));
   _registerSingleton(() => GetTimetableUC(sl()));
+  _registerSingleton(() => UpdateTimetableUC(sl()));
 
   // Attachment Use Cases
   _registerSingleton(() => DeleteAttachmentUC(sl()));
@@ -329,7 +329,9 @@ void _diPresentations() {
 
   // Suppliers Cubit
   _registerFactory(() => SupplierCubit(sl(), sl(), sl(), sl(), sl()));
-  _registerFactory(() => CreateSupplierCubit(sl(), sl(), sl(), sl(), sl(), sl(), sl(), sl()));
+  _registerFactory(
+    () => CreateSupplierCubit(sl(), sl(), sl(), sl(), sl(), sl(), sl(), sl()),
+  );
   _registerFactory(() => SearchSupplierCubit(sl(), sl()));
 
   // Analytics Cubit
@@ -340,7 +342,7 @@ void _diPresentations() {
 
   // Timetable Cubit
   _registerFactory(() => TimetablesCubit(sl()));
-  _registerFactory(() => CreateTimetableCubit(sl()));
+  _registerFactory(() => CreateTimetableCubit(sl(), sl()));
   _registerFactory(() => EventDetailsCubit(sl()));
 
   // Countdown Cubit

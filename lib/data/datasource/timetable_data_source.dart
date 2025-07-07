@@ -8,6 +8,8 @@ abstract interface class TimetableDataSource {
 
   Future<GenericResponse<Timetable>> createTimetable(TimetableParams params);
 
+  Future<GenericResponse<Timetable>> updateTimetable(TimetableParams params);
+
   Future<GenericResponse<Timetable>> getTimetable(String params);
 }
 
@@ -41,7 +43,50 @@ class TimetableDataSourceImpl implements TimetableDataSource {
     TimetableParams params,
   ) async {
     try {
-      final response = await request(_networkInfo, () => _apis.createTimetable(params));
+      final response = await request(
+        _networkInfo,
+        () => _apis.createTimetable(params),
+      );
+
+      final items = response.data?.details ?? [];
+
+      if (items.isNotEmpty) {
+        await Future.wait(
+          items.mapIndexed((index, item) {
+            return requestUpload(
+              _networkInfo,
+              _service,
+              endpoint: item.data.url,
+              filePath: params.image ?? '',
+              fields: item.data.fields,
+            );
+          }).toList(),
+          eagerError: true,
+        );
+      }
+
+      final details = await getTimetable(response.data?.id ?? '');
+
+      return GenericResponse.success(
+        message: response.message,
+        data: details.data,
+      );
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<Timetable>> updateTimetable(
+    TimetableParams params,
+  ) async {
+    try {
+      final response = await request(
+        _networkInfo,
+        () => _apis.updateTimetable(params, params.id ?? ''),
+      );
 
       final items = response.data?.details ?? [];
 
@@ -76,7 +121,10 @@ class TimetableDataSourceImpl implements TimetableDataSource {
   @override
   Future<GenericResponse<Timetable>> getTimetable(String params) async {
     try {
-      final response = await request(_networkInfo, () => _apis.getTimetable(params));
+      final response = await request(
+        _networkInfo,
+        () => _apis.getTimetable(params),
+      );
 
       return GenericResponse.success(
         message: response.message,
