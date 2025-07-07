@@ -27,6 +27,11 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
             success: (data) {
+              final timeSlot = data.date?.formatFullDateSlot(
+                startTime: data.startTime,
+                endTime: data.endTime,
+              );
+
               return NestedScrollView(
                 headerSliverBuilder: (context, _) {
                   return [
@@ -47,7 +52,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                     children: [
                       EventDetailsWidget(
                         title: data.name,
-                        date: '18 Nov 2023, 5:00 AM-6:00 AM',
+                        date: timeSlot ?? context.strings.notAssigned,
                         description: data.note,
                         onEditEvent: () => cubit.onEventDetails(context, data),
                       ),
@@ -60,27 +65,19 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                         itemBuilder: (_, index) {
                           final item = data.activity[index];
 
+                          final timeSlot = item.date?.formatSlot(
+                            startTime: item.startTime,
+                            endTime: item.endTime,
+                          );
+
                           return EventActivityDetailsWidget(
-                            title: item.name,
-                            date: item.date?.todMMMYyyy() ?? '',
-                            description: item.note,
-                            initiallyExpanded: true,
+                            index: index,
+                            length: data.activity.length,
+                            name: item.name,
+                            date: timeSlot ?? context.strings.notAssigned,
+                            note: item.note,
                           );
                         },
-                      ),
-                      const SizedBox(height: 24),
-                      TextButton.icon(
-                        label: Text(context.strings.addNewActivity),
-                        icon: Icon(Icons.add_circle_outline),
-                        style: TextButton.styleFrom(
-                          foregroundColor: Theme.of(context).primaryColor,
-                          textStyle: context.textStyles.textStyle16.copyWith(
-                            fontWeight: FontWeight.w500,
-                            height: 1.5,
-                          ),
-                          iconSize: 20,
-                        ),
-                        onPressed: () {},
                       ),
                     ],
                   ),

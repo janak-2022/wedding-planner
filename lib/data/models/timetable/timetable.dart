@@ -15,8 +15,12 @@ abstract class Timetable with _$Timetable {
     @JsonKey(name: '_id') @Default('') String id,
     @Default('') String name,
     @JsonKey(toJson: _dateToString) DateTime? date,
-    @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? startTime,
-    @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? endTime,
+    @JsonKey(toJson: _timeToString, fromJson: _stringToTime)
+    @Default(TimeOfDay(hour: 0, minute: 0))
+    TimeOfDay startTime,
+    @JsonKey(toJson: _timeToString, fromJson: _stringToTime)
+    @Default(TimeOfDay(hour: 0, minute: 0))
+    TimeOfDay endTime,
     @Default('') String note,
     @Default('') String cover,
     @Default([]) List<Activity> activity,
@@ -47,8 +51,12 @@ abstract class Activity with _$Activity {
     @JsonKey(name: '_id') @Default('') String id,
     @Default('') String name,
     @JsonKey(toJson: _dateToString) DateTime? date,
-    @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? startTime,
-    @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? endTime,
+    @JsonKey(toJson: _timeToString, fromJson: _stringToTime)
+    @Default(TimeOfDay(hour: 0, minute: 0))
+    TimeOfDay startTime,
+    @JsonKey(toJson: _timeToString, fromJson: _stringToTime)
+    @Default(TimeOfDay(hour: 0, minute: 0))
+    TimeOfDay endTime,
     @Default('') String note,
   }) = _Activity;
 
@@ -69,25 +77,20 @@ abstract class Activity with _$Activity {
 String? _dateToString(DateTime? value) => value?.toIso8601String();
 
 String _timeToString(TimeOfDay? time) {
-  final now = DateTime.now();
-  final dt = DateTime(
-    now.year,
-    now.month,
-    now.day,
-    time?.hour ?? 0,
-    time?.minute ?? 0,
-  );
-  return DateFormat.jm().format(dt);
+  if (time == null) {
+    return '00:00';
+  }
+  return '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
 }
 
-TimeOfDay? _stringToTime(String? timeString) {
+TimeOfDay _stringToTime(String? timeString) {
   if (timeString == null || timeString.isEmpty) {
-    return null;
+    return TimeOfDay(hour: 0, minute: 0);
   }
   try {
     final dt = DateFormat.jm().parse(timeString);
     return TimeOfDay(hour: dt.hour, minute: dt.minute);
   } catch (e) {
-    return null;
+    return TimeOfDay(hour: 0, minute: 0);
   }
 }

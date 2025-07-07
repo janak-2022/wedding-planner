@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -8,46 +6,91 @@ import 'package:perfect_wedding_planner/index.dart';
 class EventActivityDetailsWidget extends StatelessWidget {
   const EventActivityDetailsWidget({
     super.key,
-    required this.title,
+    required this.index,
+    required this.length,
+    required this.name,
     required this.date,
-    required this.description,
-    this.initiallyExpanded = false,
+    required this.note,
   });
 
-  final String title;
+  final int index;
+  final int length;
+  final String name;
   final String date;
-  final String description;
-  final bool initiallyExpanded;
+  final String note;
 
   @override
   Widget build(BuildContext context) {
-    return LabelSectionWidget(
-      title: (value) => title,
-      foreground: AppColors.cTextDark,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return IntrinsicHeight(
+      child: Row(
         children: [
-          ContainerWidget(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            borderRadius: BorderRadius.circular(20),
-            background: Theme.of(context).primaryColor.withValues(alpha: 0.2),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                SvgPicture.asset(AppIcons.icCalenderFilled),
-                const SizedBox(width: 6),
-                Text(
-                  date,
-                  style: context.textStyles.textStyle12.copyWith(color: AppColors.cTextLight),
+          Stack(
+            alignment: Alignment.topCenter,
+            children: [
+              Padding(
+                padding: EdgeInsets.only(
+                  top: index == 0 ? 10 : 0,
+                  right: 10,
+                  bottom: index == length - 1 ? 8 : 0,
                 ),
-              ],
-            ),
+                child: CustomPaint(
+                  size: const Size(2, double.infinity),
+                  painter: DashedLinePainter(color: AppColors.cOrangeColor),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(top: 8, right: 10),
+                child: ContainerWidget(
+                  padding: EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+                  background: AppColors.cOrangeColor,
+                  child: SvgPicture.asset(
+                    AppIcons.icTimerInput,
+                    width: 12,
+                    height: 12,
+                    colorFilter: ColorFilter.mode(
+                      Colors.white,
+                      BlendMode.srcATop,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 6),
-          ContainerWidget(
-            background: AppColors.cTabBackground,
-            padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-            child: ExpandableDescription(description: description),
+          Expanded(
+            child: LabelSectionWidget(
+              title: (value) => name,
+              foreground: AppColors.cTextDark,
+              expanded: true,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ContainerWidget(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    borderRadius: BorderRadius.circular(20),
+                    background: Theme.of(context).primaryColor.withValues(alpha: 0.2),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SvgPicture.asset(AppIcons.icCalenderFilled),
+                        const SizedBox(width: 6),
+                        Text(
+                          date,
+                          style: context.textStyles.textStyle12.copyWith(
+                            color: AppColors.cTextLight,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  ContainerWidget(
+                    background: AppColors.cTabBackground,
+                    padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                    child: ExpandableDescription(description: note),
+                  ),
+                ],
+              ),
+            ),
           ),
         ],
       ),
@@ -98,4 +141,38 @@ class ExpandableDescription extends StatelessWidget {
       },
     );
   }
+}
+
+class DashedLinePainter extends CustomPainter {
+  final Color color;
+  final double dashLength;
+  final double gapLength;
+
+  const DashedLinePainter({
+    required this.color,
+    this.dashLength = 3,
+    this.gapLength = 3,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = size.width
+      ..strokeCap = StrokeCap.butt;
+
+    double y = 0;
+    while (y < size.height) {
+      final nextY = (y + dashLength).clamp(0.0, size.height);
+      canvas.drawLine(
+        Offset(size.width / 2, y),
+        Offset(size.width / 2, nextY),
+        paint,
+      );
+      y = nextY + gapLength;
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

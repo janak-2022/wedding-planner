@@ -428,7 +428,7 @@ Future<String?> showMoveSupplierDialog(BuildContext context, SupplierTabs tab) a
     );
 
     if (result == true) {
-      return result.toString();
+      return (!(result ?? false)).toString();
     }
   }
   return null;

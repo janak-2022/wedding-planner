@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 extension DateTimeExt on DateTime {
@@ -84,6 +85,28 @@ extension DateTimeExt on DateTime {
 
   String toHmmssa() {
     return _formatDateTo('h:mm:ss a');
+  }
+
+  String formatSlot({required TimeOfDay startTime, required TimeOfDay endTime}) {
+    final dayStr = DateFormat('EEEE').format(this);
+    DateTime toDt(TimeOfDay t) => DateTime(year, month, day, t.hour, t.minute);
+
+    final start = toDt(startTime);
+    final end = toDt(endTime);
+    final tf = DateFormat('h:mm a');
+
+    return '$dayStr, ${tf.format(start)}–${tf.format(end)}';
+  }
+
+  String formatFullDateSlot({required TimeOfDay startTime, required TimeOfDay endTime}) {
+    final dateStr = DateFormat('dd MMM yyyy').format(this);
+    DateTime toDt(TimeOfDay t) => DateTime(year, month, day, t.hour, t.minute);
+
+    final start = toDt(startTime);
+    final end = toDt(endTime);
+    final tf = DateFormat('h:mm a');
+
+    return '$dateStr, ${tf.format(start)}–${tf.format(end)}';
   }
 }
 
