@@ -32,11 +32,10 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
       image.value = data.value?.cover ?? '';
       title.text = data.value?.name ?? '';
       date.value = data.value?.date;
-      startTime.value = data.value?.startTime;
-      endTime.value = data.value?.endTime;
+      startTime.value = data.value?.startTime ?? TimeOfDay(hour: 0, minute: 0);
+      endTime.value = data.value?.endTime ?? TimeOfDay(hour: 0, minute: 0);
       description.text = data.value?.note ?? '';
-      activities.value =
-          data.value?.activity.map((e) => e.toParams()).toList() ?? [];
+      activities.value = data.value?.activity.map((e) => e.toParams()).toList() ?? [];
     }
   }
 
@@ -45,9 +44,7 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
 
     if ([ImageType.camera, ImageType.gallery].contains(result)) {
       final file = await ImagePicker().pickImage(
-        source: result == ImageType.gallery
-            ? ImageSource.gallery
-            : ImageSource.camera,
+        source: result == ImageType.gallery ? ImageSource.gallery : ImageSource.camera,
       );
 
       if (file != null) {
@@ -56,10 +53,7 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
     }
   }
 
-  Future<void> onActivitySelected(
-    BuildContext context, {
-    ActivityParams? item,
-  }) async {
+  Future<void> onActivitySelected(BuildContext context, {ActivityParams? item}) async {
     final result = await showActivityDetailsAlert(context, item: item);
     if (result != null) {
       final index = activities.value.indexWhere((e) => e.id == result.id);

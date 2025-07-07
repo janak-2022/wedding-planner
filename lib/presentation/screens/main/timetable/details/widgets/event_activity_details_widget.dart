@@ -41,12 +41,12 @@ class EventActivityDetailsWidget extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 8, right: 10),
                 child: ContainerWidget(
-                  padding: EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+                  padding: EdgeInsets.symmetric(vertical: 3, horizontal: 3),
                   background: AppColors.cOrangeColor,
                   child: SvgPicture.asset(
                     AppIcons.icTimerInput,
-                    width: 12,
-                    height: 12,
+                    width: 14,
+                    height: 14,
                     colorFilter: ColorFilter.mode(
                       Colors.white,
                       BlendMode.srcATop,

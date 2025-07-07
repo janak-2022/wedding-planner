@@ -187,14 +187,47 @@ class _TimetableActivitiesWidget extends StatelessWidget {
           valueListenable: cubit.activities,
           builder: (context, snapshot, _) {
             return snapshot.isNotEmpty
-                ? ListView.separated(
+                ? ListView.builder(
                     itemCount: snapshot.length,
                     shrinkWrap: true,
-                    padding: EdgeInsets.symmetric(vertical: 10),
+                    padding: EdgeInsets.symmetric(vertical: 20),
                     physics: NeverScrollableScrollPhysics(),
-                    separatorBuilder: (_, _) => SizedBox(height: 10),
                     itemBuilder: (context, index) {
-                      return _ActivityWidget(item: snapshot[index]);
+                      final item = snapshot[index];
+
+                      final timeSlot = item.date?.formatSlot(
+                        startTime: item.startTime ?? TimeOfDay(hour: 0, minute: 0),
+                        endTime: item.endTime ?? TimeOfDay(hour: 23, minute: 59),
+                      );
+
+                      return Stack(
+                        children: [
+                          EventActivityDetailsWidget(
+                            index: index,
+                            length: snapshot.length,
+                            name: item.name,
+                            date: timeSlot ?? context.strings.notAssigned,
+                            note: item.note,
+                          ),
+                          Positioned(
+                            top: 0,
+                            right: 30,
+                            child: IconButton(
+                              onPressed: () => cubit.onActivitySelected(context, item: item),
+                              icon: SvgPicture.asset(
+                                AppIcons.icEditDropdown,
+                                width: 16,
+                                height: 16,
+                              ),
+                              style: IconButton.styleFrom(
+                                iconSize: 26,
+                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                              ),
+                            ),
+                          ),
+                        ],
+                      );
                     },
                   )
                 : SizedBox(height: 20);
@@ -214,70 +247,6 @@ class _TimetableActivitiesWidget extends StatelessWidget {
           onPressed: () => cubit.onActivitySelected(context),
         ),
       ],
-    );
-  }
-}
-
-class _ActivityWidget extends StatelessWidget {
-  const _ActivityWidget({required this.item});
-  final ActivityParams item;
-
-  @override
-  Widget build(BuildContext context) {
-    final cubit = context.read<CreateTimetableCubit>();
-    return InkWell(
-      splashColor: Colors.transparent,
-      onTap: () => cubit.onActivitySelected(context, item: item),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          InputTextWidget(
-            controller: TextEditingController(text: item.name),
-            hintText: context.strings.subActivity,
-            prefixIcon: SvgPicture.asset(AppIcons.icEvent),
-            enabled: false,
-          ),
-          SizedBox(height: 10),
-          DatePickerWidget(
-            hintText: context.strings.date,
-            selected: item.date,
-            enabled: false,
-            onDateChange: (value) {},
-          ),
-          SizedBox(height: 10),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: TimePickerWidget(
-                  hintText: context.strings.startTime,
-                  enabled: false,
-                  selected: item.startTime,
-                  onTimeChange: (value) {},
-                ),
-              ),
-              SizedBox(width: 10),
-              Expanded(
-                child: TimePickerWidget(
-                  hintText: context.strings.endTime,
-                  enabled: false,
-                  selected: item.endTime,
-                  onTimeChange: (value) {},
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 10),
-          InputTextWidget(
-            controller: TextEditingController(text: item.note),
-            hintText: context.strings.addANotes,
-            maxLines: 5,
-            maxLength: 400,
-            enabled: false,
-          ),
-        ],
-      ),
     );
   }
 }
