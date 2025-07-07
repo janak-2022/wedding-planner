@@ -11,21 +11,26 @@ class OnboardingQuestionBudgetWidget extends StatelessWidget {
 
     return Column(
       children: [
-        WeddingQuestionWidget(
-          image: AppIcons.icWeddingBudget,
-          title: context.strings.weddingBudgetTitle,
-          description: context.strings.weddingBudgetSubtitle,
-          child: InputTextWidget(
-            controller: cubit.budget,
-            hintText: context.strings.enterAmount,
-            keyboardType: TextInputType.number,
-            prefixIcon: CurrencyIconWidget(),
-            textInputAction: TextInputAction.done,
-            autoValidateMode: AutovalidateMode.onUserInteraction,
-            validator: (value) => context.validator.validateBudget(value),
+        Expanded(
+          child: ListView(
+            children: [
+              WeddingQuestionWidget(
+                image: AppIcons.icWeddingBudget,
+                title: context.strings.weddingBudgetTitle,
+                description: context.strings.weddingBudgetSubtitle,
+                child: InputTextWidget(
+                  controller: cubit.budget,
+                  hintText: context.strings.enterAmount,
+                  keyboardType: TextInputType.number,
+                  prefixIcon: CurrencyIconWidget(),
+                  textInputAction: TextInputAction.done,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) => context.validator.validateBudget(value),
+                ),
+              ),
+            ],
           ),
         ),
-        Spacer(),
         QuestionsBottomButtonWidget(),
       ],
     );
