@@ -1505,7 +1505,6 @@ class German implements Translation {
   @override
   String get subActivity => 'Sub Activity';
 
-
   @override
   String get editActivity => 'Edit Activity';
 
@@ -1531,7 +1530,8 @@ class German implements Translation {
   String get retry => 'Retry';
 
   @override
-  String get erFirstPageError => 'Oops! We couldn’t load the data. Please check your connection and try again.';
+  String get erFirstPageError =>
+      'Oops! We couldn’t load the data. Please check your connection and try again.';
 
   @override
   String get erNextPageError => 'Something went wrong while loading more data.';
@@ -1549,4 +1549,16 @@ class German implements Translation {
   @override
   String get deleteEventMessage =>
       'Are you sure you want to delete this Event? This action cannot be undone.';
+
+  @override
+  String get days => 'Days';
+
+  @override
+  String get hours => 'Hours';
+
+  @override
+  String get minutes => 'Minutes';
+
+  @override
+  String get seconds => 'Seconds';
 }

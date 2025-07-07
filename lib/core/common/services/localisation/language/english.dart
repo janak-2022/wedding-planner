@@ -1516,4 +1516,16 @@ class English implements Translation {
   @override
   String get deleteEventMessage =>
       'Are you sure you want to delete this Event? This action cannot be undone.';
+
+  @override
+  String get days => 'Days';
+
+  @override
+  String get hours => 'Hours';
+
+  @override
+  String get minutes => 'Minutes';
+
+  @override
+  String get seconds => 'Seconds';
 }

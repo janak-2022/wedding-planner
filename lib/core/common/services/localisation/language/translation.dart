@@ -964,4 +964,12 @@ abstract interface class Translation {
   String get deleteEvent;
 
   String get deleteEventMessage;
+
+  String get days;
+
+  String get hours;
+
+  String get minutes;
+
+  String get seconds;
 }
