@@ -92,6 +92,8 @@ class _TimetableCardWidget extends StatelessWidget {
               width: double.infinity,
               cacheKey: item.cover,
               cacheManager: CachedNetworkImageProvider.defaultCacheManager,
+              fadeInDuration: const Duration(milliseconds: 200),
+              fadeOutDuration: const Duration(milliseconds: 200),
               progressIndicatorBuilder: (context, url, downloadProgress) {
                 return Center(child: LoadingWidget());
               },

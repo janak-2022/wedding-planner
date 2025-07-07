@@ -24,6 +24,43 @@ class _TimetableDetailsScreenState extends State<TimetableDetailsScreen> {
 
     return ScaffoldWidget(
       safeArea: false,
+      bottomNavigationBar: BottomContainerWidget(
+        child: BlocBuilder<TimetableDetailsCubit, TimetableDetailsState>(
+          builder: (context, state) {
+            return state.maybeWhen(
+              success: (data) {
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    TextButton.icon(
+                      label: Text(context.strings.deleteEvent),
+                      icon: SvgPicture.asset(
+                        AppIcons.icDelete,
+                        width: 18,
+                        height: 18,
+                        colorFilter: ColorFilter.mode(
+                          AppColors.cRed,
+                          BlendMode.srcIn,
+                        ),
+                      ),
+                      style: TextButton.styleFrom(
+                        foregroundColor: AppColors.cRed,
+                        textStyle: context.textStyles.textStyle16.copyWith(
+                          fontWeight: FontWeight.w500,
+                          height: 1.5,
+                        ),
+                        iconColor: AppColors.cRed,
+                      ),
+                      onPressed: () => cubit.onDeleteEvent(context, data),
+                    ),
+                  ],
+                );
+              },
+              orElse: () => SizedBox.shrink(),
+            );
+          },
+        ),
+      ),
       body: BlocBuilder<TimetableDetailsCubit, TimetableDetailsState>(
         builder: (context, state) {
           return state.maybeWhen(
@@ -48,7 +85,10 @@ class _TimetableDetailsScreenState extends State<TimetableDetailsScreen> {
                   ];
                 },
                 body: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 20,
+                    horizontal: 20,
+                  ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -82,28 +122,6 @@ class _TimetableDetailsScreenState extends State<TimetableDetailsScreen> {
                           );
                         },
                       ),
-                      SizedBox(height: 16),
-                      TextButton.icon(
-                        label: Text(context.strings.deleteEvent),
-                        icon: SvgPicture.asset(
-                          AppIcons.icDelete,
-                          width: 18,
-                          height: 18,
-                          colorFilter: ColorFilter.mode(
-                            AppColors.cRed,
-                            BlendMode.srcIn,
-                          ),
-                        ),
-                        style: TextButton.styleFrom(
-                          foregroundColor: AppColors.cRed,
-                          textStyle: context.textStyles.textStyle16.copyWith(
-                            fontWeight: FontWeight.w500,
-                            height: 1.5,
-                          ),
-                          iconColor: AppColors.cRed,
-                        ),
-                        onPressed: ()=> cubit.onDeleteEvent(context, data),
-                      )
                     ],
                   ),
                 ),
