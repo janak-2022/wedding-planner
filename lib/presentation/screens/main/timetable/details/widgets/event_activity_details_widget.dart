@@ -31,7 +31,7 @@ class EventActivityDetailsWidget extends StatelessWidget {
                 padding: EdgeInsets.only(
                   top: index == 0 ? 10 : 0,
                   right: 10,
-                  bottom: index == length - 1 ? 8 : 0,
+                  bottom: index == length - 1 ? 16 : 0,
                 ),
                 child: CustomPaint(
                   size: const Size(2, double.infinity),
@@ -57,38 +57,41 @@ class EventActivityDetailsWidget extends StatelessWidget {
             ],
           ),
           Expanded(
-            child: LabelSectionWidget(
-              title: (value) => name,
-              foreground: AppColors.cTextDark,
-              expanded: true,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ContainerWidget(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                    borderRadius: BorderRadius.circular(20),
-                    background: Theme.of(context).primaryColor.withValues(alpha: 0.2),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SvgPicture.asset(AppIcons.icCalenderFilled),
-                        const SizedBox(width: 6),
-                        Text(
-                          date,
-                          style: context.textStyles.textStyle12.copyWith(
-                            color: AppColors.cTextLight,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: LabelSectionWidget(
+                title: (value) => name,
+                foreground: AppColors.cTextDark,
+                expanded: true,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ContainerWidget(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                      borderRadius: BorderRadius.circular(20),
+                      background: Theme.of(context).primaryColor.withValues(alpha: 0.2),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SvgPicture.asset(AppIcons.icCalenderFilled),
+                          const SizedBox(width: 6),
+                          Text(
+                            date,
+                            style: context.textStyles.textStyle12.copyWith(
+                              color: AppColors.cTextLight,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  ContainerWidget(
-                    background: AppColors.cTabBackground,
-                    padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-                    child: ExpandableDescription(description: note),
-                  ),
-                ],
+                    const SizedBox(height: 6),
+                    ContainerWidget(
+                      background: AppColors.cTabBackground,
+                      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+                      child: ExpandableDescription(description: note),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
