@@ -666,19 +666,19 @@ class CreateTimetableRoute extends GoRouteData with _$CreateTimetableRoute {
   }
 }
 
-@TypedGoRoute<EventDetailsRoute>(
+@TypedGoRoute<TimetableDetailsRoute>(
   name: RoutesNames.timetableDetails,
   path: '${RoutesNames.root}${RoutesNames.timetableDetails}',
 )
-class EventDetailsRoute extends GoRouteData with _$EventDetailsRoute {
-  const EventDetailsRoute({this.id});
+class TimetableDetailsRoute extends GoRouteData with _$TimetableDetailsRoute {
+  const TimetableDetailsRoute({this.id});
   final String? id;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => sl<EventDetailsCubit>(),
-      child: sl<EventDetailsScreen>(),
+      create: (context) => sl<TimetableDetailsCubit>(),
+      child: sl<TimetableDetailsScreen>(),
     );
   }
 }

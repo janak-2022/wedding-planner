@@ -276,8 +276,9 @@ void _diUseCases() {
   // Timetable Use Cases
   _registerSingleton(() => GetTimetablesUC(sl()));
   _registerSingleton(() => CreateTimetableUC(sl()));
-  _registerSingleton(() => GetTimetableUC(sl()));
   _registerSingleton(() => UpdateTimetableUC(sl()));
+  _registerSingleton(() => DeleteTimelineUC(sl()));
+  _registerSingleton(() => GetTimetableUC(sl()));
 
   // Attachment Use Cases
   _registerSingleton(() => DeleteAttachmentUC(sl()));
@@ -343,7 +344,7 @@ void _diPresentations() {
   // Timetable Cubit
   _registerFactory(() => TimetablesCubit(sl()));
   _registerFactory(() => CreateTimetableCubit(sl(), sl()));
-  _registerFactory(() => EventDetailsCubit(sl()));
+  _registerFactory(() => TimetableDetailsCubit(sl(), sl()));
 
   // Countdown Cubit
   _registerFactory(() => CountdownCubit());
@@ -398,7 +399,7 @@ void _diPresentations() {
   // Timetable Screen
   _registerSingleton(TimetablesScreen.new);
   _registerSingleton(CreateTimetableScreen.new);
-  _registerSingleton(EventDetailsScreen.new);
+  _registerSingleton(TimetableDetailsScreen.new);
 
   // Countdown Screen
   _registerSingleton(CountdownScreen.new);

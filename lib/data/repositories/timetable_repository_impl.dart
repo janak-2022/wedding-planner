@@ -35,11 +35,11 @@ class TimetableRepositoryImpl implements TimetableRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<Timetable>> getTimetableDetails(
-    String params,
+  ResultFuture<GenericResponse<Timetable>> updateTimetable(
+    TimetableParams params,
   ) async {
     try {
-      final result = await _dataSource.getTimetable(params);
+      final result = await _dataSource.updateTimetable(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));
@@ -49,11 +49,23 @@ class TimetableRepositoryImpl implements TimetableRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<Timetable>> updateTimetable(
-    TimetableParams params,
+  ResultFuture<BaseResponse> deleteEvent(String params) async {
+    try {
+      final result = await _dataSource.deleteEvent(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<GenericResponse<Timetable>> getTimetableDetails(
+    String params,
   ) async {
     try {
-      final result = await _dataSource.updateTimetable(params);
+      final result = await _dataSource.getTimetable(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));

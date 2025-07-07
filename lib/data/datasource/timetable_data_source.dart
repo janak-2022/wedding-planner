@@ -10,6 +10,8 @@ abstract interface class TimetableDataSource {
 
   Future<GenericResponse<Timetable>> updateTimetable(TimetableParams params);
 
+  Future<BaseResponse> deleteEvent(String params);
+
   Future<GenericResponse<Timetable>> getTimetable(String params);
 }
 
@@ -83,10 +85,9 @@ class TimetableDataSourceImpl implements TimetableDataSource {
     TimetableParams params,
   ) async {
     try {
-      final response = await request(
-        _networkInfo,
-        () => _apis.updateTimetable(params, params.id ?? ''),
-      );
+      final response = await request(_networkInfo, () {
+        return _apis.updateTimetable(params, params.id ?? '');
+      });
 
       final items = response.data?.details ?? [];
 
@@ -111,6 +112,21 @@ class TimetableDataSourceImpl implements TimetableDataSource {
         message: response.message,
         data: details.data,
       );
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaseResponse> deleteEvent(String params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _apis.deleteEvent(params);
+      });
+
+      return response;
     } on ApiException {
       rethrow;
     } on NetworkException {

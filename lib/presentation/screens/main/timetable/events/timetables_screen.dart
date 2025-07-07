@@ -49,9 +49,12 @@ class _TimetableListWidget extends StatelessWidget {
                 onTap: () => cubit.onEventDetails(context, id: timetable.id),
                 child: _TimetableCardWidget(item: timetable),
               ),
-              noItemsFoundIndicatorBuilder: (_) => EmptyPageErrorWidget(
-                title: context.strings.erTimetableEmptyTitle,
-                message: context.strings.erTimetableEmptyMessage,
+              noItemsFoundIndicatorBuilder: (_) => Center(
+                child: NoDataFoundWidget(
+                  image: AppImages.imgNoTimetableData,
+                  title: context.strings.noTimetableTitle,
+                  description: context.strings.noTimetableDescription,
+                ),
               ),
               firstPageErrorIndicatorBuilder: (_) => FirstPageErrorWidget(
                 onRetry: () => cubit.pagination.value.reset(),
@@ -87,7 +90,7 @@ class _TimetableCardWidget extends StatelessWidget {
               fit: BoxFit.cover,
               height: double.infinity,
               width: double.infinity,
-              cacheKey: item.id,
+              cacheKey: item.cover,
               cacheManager: CachedNetworkImageProvider.defaultCacheManager,
               progressIndicatorBuilder: (context, url, downloadProgress) {
                 return Center(child: LoadingWidget());

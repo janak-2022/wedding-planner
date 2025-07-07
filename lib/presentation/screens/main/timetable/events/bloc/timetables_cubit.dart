@@ -30,6 +30,7 @@ class TimetablesCubit extends Cubit<TimetablesState> {
           hasNextPage: !paginationData.isLastPage(),
         );
 
+        return <Timetable>[];
         return paginationData.docs;
       },
     );
@@ -43,7 +44,7 @@ class TimetablesCubit extends Cubit<TimetablesState> {
   }
 
   Future<void> onEventDetails(BuildContext context, {String? id}) async {
-    final result = await EventDetailsRoute(id: id).push<Timetable>(context);
+    final result = await TimetableDetailsRoute(id: id).push<Timetable>(context);
     if (result != null) {
       if (pagination.items?.any((e) => e.id == result.id) ?? false) {
         if (result.deleted) {

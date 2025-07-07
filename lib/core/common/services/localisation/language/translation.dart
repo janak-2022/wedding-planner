@@ -957,7 +957,11 @@ abstract interface class Translation {
 
   String get erNextPageError;
 
-  String get erTimetableEmptyTitle;
+  String get noTimetableTitle;
 
-  String get erTimetableEmptyMessage;
+  String get noTimetableDescription;
+
+  String get deleteEvent;
+
+  String get deleteEventMessage;
 }

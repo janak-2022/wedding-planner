@@ -20,6 +20,9 @@ abstract class TimetableService {
     @Path(pkId) String id,
   );
 
+  @DELETE(epTimetableDetails)
+  Future<HttpResponse<BaseResponse>> deleteEvent(@Path(pkId) String id);
+
   @GET(epTimetableDetails)
   Future<HttpResponse<GenericResponse<Timetable>>> getTimetable(
     @Path(pkId) String id,

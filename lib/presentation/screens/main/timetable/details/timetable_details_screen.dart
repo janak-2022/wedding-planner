@@ -1,28 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class EventDetailsScreen extends StatefulWidget {
-  const EventDetailsScreen({super.key});
+class TimetableDetailsScreen extends StatefulWidget {
+  const TimetableDetailsScreen({super.key});
 
   @override
-  State<EventDetailsScreen> createState() => _EventDetailsScreenState();
+  State<TimetableDetailsScreen> createState() => _TimetableDetailsScreenState();
 }
 
-class _EventDetailsScreenState extends State<EventDetailsScreen> {
+class _TimetableDetailsScreenState extends State<TimetableDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<EventDetailsCubit>().init(context);
+    context.read<TimetableDetailsCubit>().init(context);
   }
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<EventDetailsCubit>();
+    final cubit = context.read<TimetableDetailsCubit>();
 
     return ScaffoldWidget(
       safeArea: false,
-      body: BlocBuilder<EventDetailsCubit, EventDetailsState>(
+      body: BlocBuilder<TimetableDetailsCubit, TimetableDetailsState>(
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
@@ -41,6 +43,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                       expandedHeight: 260,
                       expandedForegroundColor: Colors.white,
                       collapsedForegroundColor: AppColors.cTextDark,
+                      onBack: () => context.pop(data),
                     ),
                   ];
                 },
@@ -48,7 +51,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                   padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       EventDetailsWidget(
                         title: data.name,
@@ -79,6 +82,28 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                           );
                         },
                       ),
+                      SizedBox(height: 16),
+                      TextButton.icon(
+                        label: Text(context.strings.deleteEvent),
+                        icon: SvgPicture.asset(
+                          AppIcons.icDelete,
+                          width: 18,
+                          height: 18,
+                          colorFilter: ColorFilter.mode(
+                            AppColors.cRed,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                        style: TextButton.styleFrom(
+                          foregroundColor: AppColors.cRed,
+                          textStyle: context.textStyles.textStyle16.copyWith(
+                            fontWeight: FontWeight.w500,
+                            height: 1.5,
+                          ),
+                          iconColor: AppColors.cRed,
+                        ),
+                        onPressed: ()=> cubit.onDeleteEvent(context, data),
+                      )
                     ],
                   ),
                 ),

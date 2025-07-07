@@ -1,17 +1,17 @@
-part of 'event_details_cubit.dart';
+part of 'timetable_details_cubit.dart';
 
 @freezed
-class EventDetailsState with _$EventDetailsState {
-  const factory EventDetailsState.initial() = _Initial;
+class TimetableDetailsState with _$TimetableDetailsState {
+  const factory TimetableDetailsState.initial() = _Initial;
 
-  const factory EventDetailsState.loading() = _Loading;
+  const factory TimetableDetailsState.loading() = _Loading;
 
-  const factory EventDetailsState.success(Timetable data) = _Success;
+  const factory TimetableDetailsState.success(Timetable data) = _Success;
 
-  const factory EventDetailsState.failed(String message) = _Failed;
+  const factory TimetableDetailsState.failed(String message) = _Failed;
 }
 
-extension EventDetailsStateX on EventDetailsState {
+extension TimetableDetailsStateX on TimetableDetailsState {
   R when<R>({
     required R Function() initial,
     required R Function() loading,
@@ -23,7 +23,7 @@ extension EventDetailsStateX on EventDetailsState {
       _Loading() => loading(),
       _Success(:final data) => success(data),
       _Failed(:final message) => failed(message),
-      EventDetailsState() => initial(),
+      TimetableDetailsState() => initial(),
     };
   }
 
@@ -39,7 +39,7 @@ extension EventDetailsStateX on EventDetailsState {
       _Loading() => loading?.call() ?? orElse(),
       _Success(:final data) => success?.call(data) ?? orElse(),
       _Failed(:final message) => failed?.call(message) ?? orElse(),
-      EventDetailsState() => initial?.call() ?? orElse(),
+      TimetableDetailsState() => initial?.call() ?? orElse(),
     };
   }
 }

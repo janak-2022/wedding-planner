@@ -1504,9 +1504,16 @@ class English implements Translation {
   String get erNextPageError => 'Something went wrong while loading more data.';
 
   @override
-  String get erTimetableEmptyTitle => 'No Timetables Yet';
+  String get noTimetableTitle => 'There are no Timetables';
 
   @override
-  String get erTimetableEmptyMessage =>
-      'Once you start adding timetables, they’ll appear here. Tap the + button below to begin.';
+  String get noTimetableDescription =>
+      'Once you start adding timetables, they’ll appear here.\nTap the + button below to begin.';
+
+  @override
+  String get deleteEvent => 'Delete Event';
+
+  @override
+  String get deleteEventMessage =>
+      'Are you sure you want to delete this Event? This action cannot be undone.';
 }

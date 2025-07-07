@@ -1,1 +1,1 @@
-export 'event_details_cubit.dart';
+export 'timetable_details_cubit.dart';
