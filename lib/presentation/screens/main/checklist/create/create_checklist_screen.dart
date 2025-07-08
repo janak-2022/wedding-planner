@@ -177,8 +177,6 @@ class _CheckListDueDateWidget extends StatelessWidget {
           hintText: context.strings.dueDate,
           selected: snapshot,
           enablePastDates: true,
-          validator: (value) =>
-              context.validator.validateEmptyField(value, context.strings.erTaskDueDateEmpty),
           onDateChange: (value) => cubit.dueDate.value = value,
         );
       },

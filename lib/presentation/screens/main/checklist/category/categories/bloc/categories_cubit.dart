@@ -40,11 +40,16 @@ class CategoriesCubit extends Cubit<CategoriesState> {
 
       if (index != -1) {
         if (result.isDeleted) {
+          if(selected.value?.id == result.id){
+            selected.value = null;
+          }
           items.value = [...items.value]..removeAt(index);
         } else {
+          selected.value = result;
           items.value = [...items.value]..[index] = result;
         }
       } else {
+        selected.value = result;
         items.value = [...items.value, result];
       }
 
