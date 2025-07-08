@@ -17,6 +17,13 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
   final title = TextEditingController();
   final data = ValueNotifier(Countdown());
 
+  Future<void> onSelectTemplate(BuildContext context, {TemplateType? template}) async {
+    final result = await CountdownTemplateRoute($extra: template).push<TemplateType>(context);
+    if (result != null) {
+      data.value = data.value.copyWith(layout: result.name);
+    }
+  }
+
   Future<void> onSelectImage(BuildContext context) async {
     final result = await showImagePick(context);
 
@@ -32,9 +39,7 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
   }
 
   Future<void> onSaveCountdown(BuildContext context) async {
-    if (formKey.currentState?.validate() ?? false) {
-
-    }
+    if (formKey.currentState?.validate() ?? false) {}
   }
 
   Future<void> onDeleteCountdown(BuildContext context) async {
@@ -42,8 +47,6 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
       context,
       message: context.strings.deleteCountdownMessage,
     );
-    if (result == true) {
-
-    }
+    if (result == true) {}
   }
 }

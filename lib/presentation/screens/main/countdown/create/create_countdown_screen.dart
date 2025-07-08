@@ -70,7 +70,10 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                           snapshot.layout,
                           context.strings.erLayoutTemplateEmpty,
                         ),
-                        onTap: () {},
+                        onTap: () {
+                         final template = TemplateType.fromName(snapshot.layout);
+                          return cubit.onSelectTemplate(context, template: template);
+                        },
                       ),
                       const SizedBox(height: 10),
                       InputTextWidget(
@@ -140,7 +143,7 @@ class _ButtonContainerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.watch<CreateCountdownCubit>();
+    final cubit = context.read<CreateCountdownCubit>();
 
     return ValueListenableBuilder(
       valueListenable: cubit.data,

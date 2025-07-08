@@ -1537,4 +1537,7 @@ class English implements Translation {
   @override
   String get deleteCountdownMessage =>
       'Are you sure you want to delete this Countdown? This action cannot be undone.';
+
+  @override
+  String get selectTemplate => 'Select Template';
 }

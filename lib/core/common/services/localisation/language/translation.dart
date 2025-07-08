@@ -988,4 +988,6 @@ abstract interface class Translation {
   String get erLayoutCoverEmpty;
 
   String get deleteCountdownMessage;
+
+  String get selectTemplate;
 }

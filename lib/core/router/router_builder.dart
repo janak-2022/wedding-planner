@@ -68,6 +68,7 @@ class RoutesNames {
   // Countdown Routes
   static const String countdown = 'countdown';
   static const String createCountdown = 'create-countdown';
+  static const String countdownTemplate = 'countdown-template';
 }
 
 @TypedGoRoute<SplashRoute>(
@@ -611,6 +612,24 @@ class CountdownRoute extends GoRouteData with _$CountdownRoute {
     return BlocProvider(
       create: (context) => sl<CountdownCubit>(),
       child: sl<CountdownScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<CountdownTemplateRoute>(
+  name: RoutesNames.countdownTemplate,
+  path: '${RoutesNames.root}${RoutesNames.countdownTemplate}',
+)
+class CountdownTemplateRoute extends GoRouteData with _$CountdownTemplateRoute {
+  const CountdownTemplateRoute({this.$extra});
+
+  final TemplateType? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<CountdownTemplateCubit>(),
+      child: sl<CountdownTemplateScreen>(),
     );
   }
 }

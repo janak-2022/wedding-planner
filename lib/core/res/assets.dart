@@ -120,6 +120,12 @@ class AppImages {
   static const imgNoSupplierData = 'assets/images/img_no_supplier_found.svg';
   static const imgNoGuestResultData = 'assets/images/img_no_guest_result_found.svg';
   static const imgNoTimetableData = 'assets/images/img_no_timetable.svg';
+
+  static const impTemplate1 = 'assets/images/img_template_1.png';
+  static const impTemplate2 = 'assets/images/img_template_2.png';
+  static const impTemplate3 = 'assets/images/img_template_3.png';
+  static const impTemplate4 = 'assets/images/img_template_4.png';
+  static const impTemplate5 = 'assets/images/img_template_5.jpg';
 }
 
 class AppVideos {}
