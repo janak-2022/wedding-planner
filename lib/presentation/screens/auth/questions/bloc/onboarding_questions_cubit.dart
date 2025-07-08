@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'onboarding_questions_cubit.freezed.dart';
-
 part 'onboarding_questions_state.dart';
 
 class RoleItem {

@@ -171,8 +171,8 @@ class _AnalyticsStatusWidget extends StatelessWidget {
     final items = tasks.map((e) {
       final status = e.status?.when(
         paid: () => context.strings.paid,
-        booked: () => context.strings.planning,
-        planning: () => context.strings.booked,
+        booked: () => context.strings.booked,
+        planning: () => context.strings.planning,
       );
 
       return ChartData(value: e.count, label: status ?? context.strings.notSelected);

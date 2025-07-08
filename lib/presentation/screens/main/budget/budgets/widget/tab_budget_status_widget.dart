@@ -11,7 +11,8 @@ class TabBudgetStatusWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.statusRefreshKey,
-      onRefresh: () async => await cubit.getBudgets(tab: BudgetTabs.status, refresh: true),
+      onRefresh: () async =>
+          await cubit.getBudgets(tab: BudgetTabs.status, refresh: true),
       child: BlocBuilder<BudgetCubit, BudgetState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.status.value.isEmpty,
@@ -94,15 +95,24 @@ class _CountsHeaderWidget extends StatelessWidget {
           builder: (context, snapshot, _) {
             final counts = snapshot.getBudgetStatus(context);
 
-            final budget = data.wedding?.budget ?? 0;
+            final total = data.wedding?.budget ?? 0;
+            final utilized = counts.fold(0, (sum, e) => sum + e.count);
+            final percentage = calculatePercentage(utilized, total);
 
             return CountHeaderWidget(
               suffix: data.getCurrency().symbol,
-              title: budget > 0 ? context.strings.totalBudget : context.strings.addBudget,
-              total: budget,
-              onEditTap: () => cubit.onUpdateBudget(context, data.wedding?.budget),
+              title: total > 0
+                  ? context.strings.totalBudget
+                  : context.strings.addBudget,
+              total:
+                  '${utilized.formatAmount()}/${total.formatAmount()} ($percentage)',
+              onEditTap: () =>
+                  cubit.onUpdateBudget(context, data.wedding?.budget),
               items: List.generate(counts.length, (index) {
-                return CountData(count: counts[index].count, name: counts[index].groupName);
+                return CountData(
+                  count: counts[index].count,
+                  name: counts[index].groupName,
+                );
               }),
             );
           },
@@ -113,7 +123,11 @@ class _CountsHeaderWidget extends StatelessWidget {
 }
 
 class _BudgetContentWidget extends StatelessWidget {
-  const _BudgetContentWidget({required this.items, required this.onTap, required this.onSelect});
+  const _BudgetContentWidget({
+    required this.items,
+    required this.onTap,
+    required this.onSelect,
+  });
 
   final List<BudgetGroup> items;
   final void Function(Budget item) onTap;
@@ -198,7 +212,10 @@ class _BudgetWidget extends StatelessWidget {
               onTap.call(item, index);
             }
           },
-          child: _CheckInfoWidget(item: item, onSelect: (item) => onTap.call(item, index)),
+          child: _CheckInfoWidget(
+            item: item,
+            onSelect: (item) => onTap.call(item, index),
+          ),
         );
       },
     );
@@ -256,7 +273,9 @@ class _CheckInfoWidget extends StatelessWidget {
                     Spacer(),
                     Text(
                       '${item.totalPaid} / ${item.budgetAllocated}',
-                      style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w500),
+                      style: context.textStyles.textStyle12.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                     CurrencyIconWidget(size: 12, color: AppColors.cTextDark),
                   ],

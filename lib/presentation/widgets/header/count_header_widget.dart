@@ -21,7 +21,7 @@ class CountHeaderWidget extends StatelessWidget {
   });
 
   final String title;
-  final int? total;
+  final String? total;
   final String suffix;
   final List<CountData> items;
   final VoidCallback? onEditTap;
@@ -46,7 +46,7 @@ class CountHeaderWidget extends StatelessWidget {
           child: Column(
             children: [
               Text(
-                '${title}: ${this.total ?? total}$suffix',
+                '${title}: ${this.total ?? '$total$suffix'}',
                 style: context.textStyles.textStyle16.copyWith(
                   fontWeight: FontWeight.w600,
                 ),

@@ -77,7 +77,7 @@ class _CountsHeaderWidget extends StatelessWidget {
 
         return CountHeaderWidget(
           title: context.strings.totalSuppliers,
-          total: snapshot.total,
+          total: snapshot.total.toString(),
           items: List.generate(counts.length, (index) {
             return CountData(count: counts[index].count, name: counts[index].groupName);
           }),

@@ -160,7 +160,7 @@ class _BudgetPaymentTabsWidget extends StatelessWidget {
       valueListenable: cubit.status,
       builder: (context, snapshot, _) {
         return SegmentButtonsWidget(
-          selected: snapshot?.when(
+          selected: snapshot.when(
             planning: () => segments[0],
             booked: () => segments[1],
             paid: () => segments[2],

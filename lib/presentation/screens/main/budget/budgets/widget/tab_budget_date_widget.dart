@@ -13,7 +13,8 @@ class TabBudgetDateWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.dateRefreshKey,
-      onRefresh: () async => await cubit.getBudgets(tab: BudgetTabs.date, refresh: true),
+      onRefresh: () async =>
+          await cubit.getBudgets(tab: BudgetTabs.date, refresh: true),
       child: BlocBuilder<BudgetCubit, BudgetState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.dates.value.isEmpty,
@@ -81,13 +82,24 @@ class _CountsHeaderWidget extends StatelessWidget {
           builder: (context, snapshot, _) {
             final counts = snapshot.getBudgetStatus(context);
 
+            final total = data.wedding?.budget ?? 0;
+            final utilized = counts.fold(0, (sum, e) => sum + e.count);
+            final percentage = calculatePercentage(utilized, total);
+
             return CountHeaderWidget(
               suffix: data.getCurrency().symbol,
-              title: context.strings.totalBudget,
-              total: data.wedding?.budget ?? 0,
-              onEditTap: () => cubit.onUpdateBudget(context, data.wedding?.budget),
+              title: total > 0
+                  ? context.strings.totalBudget
+                  : context.strings.addBudget,
+              total:
+                  '${utilized.formatAmount()}/${total.formatAmount()} ($percentage)',
+              onEditTap: () =>
+                  cubit.onUpdateBudget(context, data.wedding?.budget),
               items: List.generate(counts.length, (index) {
-                return CountData(count: counts[index].count, name: counts[index].groupName);
+                return CountData(
+                  count: counts[index].count,
+                  name: counts[index].groupName,
+                );
               }),
             );
           },
@@ -98,7 +110,11 @@ class _CountsHeaderWidget extends StatelessWidget {
 }
 
 class _BudgetContentWidget extends StatelessWidget {
-  const _BudgetContentWidget({required this.items, required this.onTap, required this.onSelect});
+  const _BudgetContentWidget({
+    required this.items,
+    required this.onTap,
+    required this.onSelect,
+  });
 
   final List<BudgetGroup> items;
   final void Function(Budget item) onTap;
@@ -167,7 +183,8 @@ class _CollapsibleSectionWidget extends StatefulWidget {
   final Widget selectionWidget;
 
   @override
-  State<_CollapsibleSectionWidget> createState() => _CollapsibleSectionWidgetState();
+  State<_CollapsibleSectionWidget> createState() =>
+      _CollapsibleSectionWidgetState();
 }
 
 class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
@@ -252,7 +269,11 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
 }
 
 class _BudgetDateWidget extends StatelessWidget {
-  const _BudgetDateWidget({required this.item, required this.onTap, required this.onSelect});
+  const _BudgetDateWidget({
+    required this.item,
+    required this.onTap,
+    required this.onSelect,
+  });
 
   final Budget item;
   final void Function(Budget item) onTap;
@@ -317,7 +338,9 @@ class _BudgetDateWidget extends StatelessWidget {
                           padding: const EdgeInsets.only(left: 8),
                           child: ColoredLabelWidget(
                             text: context.strings.pending,
-                            background: Theme.of(context).primaryColor.withAlpha(100),
+                            background: Theme.of(
+                              context,
+                            ).primaryColor.withAlpha(100),
                             foreground: Theme.of(context).primaryColorDark,
                           ),
                         ),
@@ -328,7 +351,9 @@ class _BudgetDateWidget extends StatelessWidget {
                   Row(
                     children: [
                       Text(
-                        (item.payment?.paidDate ?? item.payment?.dueDate)?.todMMMYy() ?? '',
+                        (item.payment?.paidDate ?? item.payment?.dueDate)
+                                ?.todMMMYy() ??
+                            '',
                         style: context.textStyles.textStyle14.copyWith(
                           color: AppColors.cTextLight,
                           height: 1,
@@ -338,7 +363,9 @@ class _BudgetDateWidget extends StatelessWidget {
                       Spacer(),
                       Text(
                         '${item.payment?.amount} / ${item.totalUtilized}',
-                        style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w500),
+                        style: context.textStyles.textStyle12.copyWith(
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                       CurrencyIconWidget(size: 12, color: AppColors.cTextDark),
                     ],

@@ -13,6 +13,7 @@ abstract class BudgetGroup with _$BudgetGroup {
     @Default(0) int paidCount,
     @Default(0) int totalAllocated,
     @Default(0) int totalUtilized,
+    @Default(0) int totalPaid,
     @Default('') String groupName,
     @Default('') String groupIcon,
     @Default([]) List<Budget> budgets,

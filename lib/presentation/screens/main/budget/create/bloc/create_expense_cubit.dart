@@ -32,7 +32,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   final amount = TextEditingController();
   final category = ValueNotifier<Category?>(null);
   final notes = TextEditingController();
-  final status = ValueNotifier<BudgetStatus?>(null);
+  final status = ValueNotifier<BudgetStatus>(BudgetStatus.planning);
   final attachments = ValueNotifier<List<String>>([]);
   final payments = ValueNotifier<List<PaymentParam>>([]);
 
@@ -66,7 +66,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
         amount.text = response.data?.budgetAllocated.toString() ?? '';
         category.value = response.data?.category;
         notes.text = response.data?.notes ?? '';
-        status.value = response.data?.status ?? BudgetStatus.paid;
+        status.value = response.data?.status ?? BudgetStatus.planning;
         attachments.value = response.data?.attachments ?? [];
 
         final payments = response.data?.payments.map((e) {
@@ -127,7 +127,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
       budgetAllocated: int.parse(amount.text.trim()),
       category: category.value?.id ?? '',
       notes: notes.text.trim(),
-      status: status.value?.name ?? '',
+      status: status.value.name,
       attachments: attachments.isNotEmpty ? attachments : null,
       payments: payments.isNotEmpty ? payments : null,
     );

@@ -15,7 +15,8 @@ class TabBudgetCategoryWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.categoryRefreshKey,
-      onRefresh: () async => await cubit.getBudgets(tab: BudgetTabs.category, refresh: true),
+      onRefresh: () async =>
+          await cubit.getBudgets(tab: BudgetTabs.category, refresh: true),
       child: BlocBuilder<BudgetCubit, BudgetState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.categories.value.isEmpty,
@@ -79,13 +80,24 @@ class _CountsHeaderWidget extends StatelessWidget {
           builder: (context, snapshot, _) {
             final counts = snapshot.getBudgetStatus(context);
 
+            final total = data.wedding?.budget ?? 0;
+            final utilized = counts.fold(0, (sum, e) => sum + e.count);
+            final percentage = calculatePercentage(utilized, total);
+
             return CountHeaderWidget(
               suffix: data.getCurrency().symbol,
-              title: context.strings.totalBudget,
-              total: data.wedding?.budget ?? 0,
-              onEditTap: () => cubit.onUpdateBudget(context, data.wedding?.budget),
+              title: total > 0
+                  ? context.strings.totalBudget
+                  : context.strings.addBudget,
+              total:
+                  '${utilized.formatAmount()}/${total.formatAmount()} ($percentage)',
+              onEditTap: () =>
+                  cubit.onUpdateBudget(context, data.wedding?.budget),
               items: List.generate(counts.length, (index) {
-                return CountData(count: counts[index].count, name: counts[index].groupName);
+                return CountData(
+                  count: counts[index].count,
+                  name: counts[index].groupName,
+                );
               }),
             );
           },
@@ -96,7 +108,11 @@ class _CountsHeaderWidget extends StatelessWidget {
 }
 
 class _BudgetContentWidget extends StatelessWidget {
-  const _BudgetContentWidget({required this.items, required this.onTap, required this.onSelect});
+  const _BudgetContentWidget({
+    required this.items,
+    required this.onTap,
+    required this.onSelect,
+  });
 
   final List<BudgetGroup> items;
   final void Function(Budget item) onTap;
@@ -140,7 +156,11 @@ class _BudgetContentWidget extends StatelessWidget {
               return _BudgetCategoryWidget(
                 item: item,
                 onTap: (value) {
-                  cubit.onCreateBudget(context, id: value.id, title: item.title);
+                  cubit.onCreateBudget(
+                    context,
+                    id: value.id,
+                    title: item.title,
+                  );
                 },
                 onSelect: (value) {
                   final items = [...group.budgets]..[i] = value;
@@ -167,7 +187,8 @@ class _CollapsibleSectionWidget extends StatefulWidget {
   final Widget selectionWidget;
 
   @override
-  State<_CollapsibleSectionWidget> createState() => _CollapsibleSectionWidgetState();
+  State<_CollapsibleSectionWidget> createState() =>
+      _CollapsibleSectionWidgetState();
 }
 
 class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
@@ -186,7 +207,14 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
     return ValueListenableBuilder(
       valueListenable: _isExpanded,
       builder: (context, snapshot, _) {
-        final amount = widget.item.totalAllocated - widget.item.totalUtilized;
+        final remaining =
+            widget.item.totalAllocated - widget.item.totalUtilized;
+
+        final color = Theme.of(context).primaryColor;
+
+        final total = widget.item.totalUtilized > widget.item.totalAllocated
+            ? widget.item.totalUtilized
+            : widget.item.totalAllocated;
 
         return Column(
           children: [
@@ -219,10 +247,10 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                                 ),
                               ),
                               Spacer(),
-                              amount > 0
+                              remaining > 0
                                   ? ColoredLabelWidget(
-                                      text: "+${amount}",
-                                      background: Theme.of(context).primaryColor,
+                                      text: "+${remaining}",
+                                      background: color,
                                       foreground: Colors.white,
                                     )
                                   : SizedBox.shrink(),
@@ -240,7 +268,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                           const SizedBox(height: 8),
                           PrimerProgressBar(
                             showLegend: false,
-                            maxTotalValue: widget.item.totalAllocated,
+                            maxTotalValue: total,
                             barStyle: SegmentedBarStyle(
                               gap: 0.1,
                               size: 8,
@@ -248,12 +276,18 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                             ),
                             segments: [
                               Segment(
-                                value: widget.item.totalUtilized,
-                                color: Theme.of(context).primaryColor,
+                                value: widget.item.totalPaid,
+                                color: color.getColorShade(1, totalShades: 3),
                               ),
                               Segment(
-                                value: widget.item.totalAllocated - widget.item.totalUtilized,
-                                color: Theme.of(context).primaryColor.getColorShade(10),
+                                value:
+                                    widget.item.totalUtilized -
+                                    widget.item.totalPaid,
+                                color: color.getColorShade(2, totalShades: 3),
+                              ),
+                              Segment(
+                                value: total - widget.item.totalUtilized,
+                                color: color.getColorShade(3, totalShades: 3),
                               ),
                             ],
                           ),
@@ -261,7 +295,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                           ProfileBuilderWidget(
                             builder: (context, data) {
                               final paid =
-                                  '${widget.item.totalUtilized}${data.getCurrency().symbol} ${context.strings.paid}';
+                                  '${widget.item.totalPaid}${data.getCurrency().symbol} ${context.strings.paid}';
                               final planned =
                                   '${widget.item.totalAllocated}${data.getCurrency().symbol} ${context.strings.planning}';
 
@@ -295,7 +329,11 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
 }
 
 class _BudgetCategoryWidget extends StatelessWidget {
-  const _BudgetCategoryWidget({required this.item, required this.onTap, required this.onSelect});
+  const _BudgetCategoryWidget({
+    required this.item,
+    required this.onTap,
+    required this.onSelect,
+  });
 
   final Budget item;
   final void Function(Budget item) onTap;
@@ -351,12 +389,16 @@ class _BudgetCategoryWidget extends StatelessWidget {
                             ),
                             booked: () => ColoredLabelWidget(
                               text: context.strings.pending,
-                              background: Theme.of(context).primaryColor.withAlpha(100),
+                              background: Theme.of(
+                                context,
+                              ).primaryColor.withAlpha(100),
                               foreground: Theme.of(context).primaryColorDark,
                             ),
                             planning: () => ColoredLabelWidget(
                               text: context.strings.pending,
-                              background: Theme.of(context).primaryColor.withAlpha(100),
+                              background: Theme.of(
+                                context,
+                              ).primaryColor.withAlpha(100),
                               foreground: Theme.of(context).primaryColorDark,
                             ),
                           ) ??
@@ -377,7 +419,9 @@ class _BudgetCategoryWidget extends StatelessWidget {
                       Spacer(),
                       Text(
                         '${item.totalPaid} / ${item.totalUtilized}',
-                        style: context.textStyles.textStyle12.copyWith(fontWeight: FontWeight.w500),
+                        style: context.textStyles.textStyle12.copyWith(
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                       CurrencyIconWidget(size: 12, color: AppColors.cTextDark),
                     ],
