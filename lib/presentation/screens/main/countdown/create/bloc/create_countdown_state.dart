@@ -6,42 +6,29 @@ class CreateCountdownState with _$CreateCountdownState {
 
   const factory CreateCountdownState.loading() = _Loading;
 
+  const factory CreateCountdownState.submit() = _Submit;
+
   const factory CreateCountdownState.success() = _Success;
 
-  const factory CreateCountdownState.failed(String message) = _Failed;
+  const factory CreateCountdownState.failed() = _Failed;
 }
 
 extension CreateCountdownStateX on CreateCountdownState {
-  R when<R>({
-    required R Function() initial,
-    required R Function() loading,
-    required R Function() success,
-    required R Function(String message) failed,
-  }) {
-    return switch (this) {
-      _Initial() => initial(),
-      _Loading() => loading(),
-      _Success() => success(),
-      _Failed(:final message) => failed(message),
-      CreateCountdownState() => initial(),
-    };
-  }
-
   R maybeWhen<R>({
     R Function()? initial,
     R Function()? loading,
+    R Function()? submit,
     R Function()? success,
-    R Function(String message)? failed,
+    R Function()? failed,
     required R Function() orElse,
   }) {
     return switch (this) {
       _Initial() => initial?.call() ?? orElse(),
       _Loading() => loading?.call() ?? orElse(),
+      _Submit() => submit?.call() ?? orElse(),
       _Success() => success?.call() ?? orElse(),
-      _Failed(:final message) => failed?.call(message) ?? orElse(),
+      _Failed() => failed?.call() ?? orElse(),
       CreateCountdownState() => initial?.call() ?? orElse(),
     };
   }
-
-  bool get isLoading => this is _Loading;
 }

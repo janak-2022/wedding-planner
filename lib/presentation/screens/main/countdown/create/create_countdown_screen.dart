@@ -11,220 +11,180 @@ class CreateCountdownScreen extends StatefulWidget {
 }
 
 class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
-  final _formKey = GlobalKey<FormState>();
-
   @override
-  void initState() {
-    super.initState();
-  }
+  Widget build(BuildContext context) {
+    final cubit = context.read<CreateCountdownCubit>();
 
-  @override
-  void dispose() {
-    super.dispose();
+    return BlocBuilder<CreateCountdownCubit, CreateCountdownState>(
+      builder: (context, state) {
+        return ScaffoldWidget(
+          appBar: AppBarWidget(title: context.strings.createCountdown),
+          bottomNavigationBar: _ButtonContainerWidget(),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            child: Form(
+              key: cubit.formKey,
+              child: ValueListenableBuilder(
+                valueListenable: cubit.data,
+                child: InputTextWidget(
+                  controller: cubit.title,
+                  hintText: context.strings.title,
+                  textInputAction: TextInputAction.done,
+                  autoValidateMode: AutovalidateMode.onUserInteraction,
+                  prefixIcon: SvgPicture.asset(AppIcons.icEvent),
+                  validator: (value) => context.validator.validateEmptyField(
+                    value,
+                    context.strings.erTitleEmpty,
+                  ),
+                ),
+                builder: (_, snapshot, child) {
+                  return Column(
+                    children: [
+                      child ?? SizedBox.shrink(),
+                      const SizedBox(height: 10),
+                      DatePickerWidget(
+                        selected: snapshot.date,
+                        hintText: context.strings.dateAndTime,
+                        onDateChange: (date) {
+                          cubit.data.value = snapshot.copyWith(date: date);
+                        },
+                        validator: (value) => context.validator.validateEmptyField(
+                          value,
+                          context.strings.erDateTimeEmpty,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      InputTextWidget(
+                        key: snapshot.layout.isNotEmpty ? ValueKey(snapshot.layout) : null,
+                        controller: TextEditingController(),
+                        hintText: context.strings.chooseLayout,
+                        prefixIcon: SvgPicture.asset(AppIcons.icLayout),
+                        suffixIcon: snapshot.layout.isNotEmpty
+                            ? Padding(
+                                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                                child: ThemeIconWidget(icon: AppIcons.icCheckboxSelected),
+                              )
+                            : SizedBox.shrink(),
+                        autoValidateMode: AutovalidateMode.onUserInteraction,
+                        validator: (_) => context.validator.validateEmptyField(
+                          snapshot.layout,
+                          context.strings.erLayoutTemplateEmpty,
+                        ),
+                        onTap: () {},
+                      ),
+                      const SizedBox(height: 10),
+                      InputTextWidget(
+                        key: snapshot.cover.isNotEmpty ? ValueKey(snapshot.cover) : null,
+                        controller: TextEditingController(),
+                        hintText: context.strings.selectImage,
+                        prefixIcon: SvgPicture.asset(AppIcons.icImagePlaceholder),
+                        suffixIcon: snapshot.cover.isNotEmpty
+                            ? Padding(
+                                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                                child: ThemeIconWidget(icon: AppIcons.icCheckboxSelected),
+                              )
+                            : SizedBox.shrink(),
+                        autoValidateMode: AutovalidateMode.onUserInteraction,
+                        validator: (_) => context.validator.validateEmptyField(
+                          snapshot.cover,
+                          context.strings.erLayoutCoverEmpty,
+                        ),
+                        onTap: () => cubit.onSelectImage(context),
+                      ),
+                      const SizedBox(height: 10),
+                      InputTextWidget(
+                        controller: TextEditingController(text: context.strings.showInWidget),
+                        hintText: context.strings.selectImage,
+                        suffixIcon: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: SwitchWidget(
+                            value: snapshot.showInWidget,
+                            onChanged: (value) {
+                              cubit.data.value = snapshot.copyWith(showInWidget: value);
+                            },
+                          ),
+                        ),
+                        onTap: () {},
+                      ),
+                      const SizedBox(height: 10),
+                      InputTextWidget(
+                        controller: TextEditingController(
+                          text: context.strings.enableNotification,
+                        ),
+                        hintText: context.strings.enableNotification,
+                        suffixIcon: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: SwitchWidget(
+                            value: snapshot.enableNotification,
+                            onChanged: (value) {
+                              cubit.data.value = snapshot.copyWith(enableNotification: value);
+                            },
+                          ),
+                        ),
+                        onTap: () {},
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
+}
+
+class _ButtonContainerWidget extends StatelessWidget {
+  const _ButtonContainerWidget();
 
   @override
   Widget build(BuildContext context) {
-    final _cubit = context.read<CreateCountdownCubit>();
-    return BlocProvider.value(
-      value: _cubit,
-      child: BlocBuilder<CreateCountdownCubit, CreateCountdownState>(
-        builder: (context, state) {
-          return ScaffoldWidget(
-            appBar: AppBarWidget(
-              title: context.strings.edit + ' ' + context.strings.countdown,
-            ),
-            body: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // Title
-                    ValueListenableBuilder<TextEditingController>(
-                      valueListenable: _cubit.titleController,
-                      builder: (context, controller, child) {
-                        return InputTextWidget(
-                          controller: controller,
-                          hintText: context.strings.title,
-                          textInputAction: TextInputAction.next,
-                          autoValidateMode: AutovalidateMode.onUserInteraction,
-                          validator: (value) =>
-                              context.validator.validateEmptyField(
-                                value,
-                                context.strings.erTitleEmpty,
-                              ),
-                          prefixIcon: SvgPicture.asset(AppIcons.icEvent),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 14),
-                    // Date & Time
-                    ValueListenableBuilder<DateTime?>(
-                      valueListenable: _cubit.selectedDate,
-                      builder: (context, selectedDate, child) {
-                        return DatePickerWidget(
-                          selected: selectedDate,
-                          hintText: context.strings.date,
-                          onDateChange: (date) => _cubit.onDateChanged(date),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 14),
-                    // Choose Layout
-                    ValueListenableBuilder<String?>(
-                      valueListenable: _cubit.selectedLayout,
-                      builder: (context, selectedLayout, child) {
-                        return CustomFormDropdownButton2<String>(
-                          hint: context.strings.select + ' Layout',
-                          value: selectedLayout,
-                          dropdownItems: [
-                            'Layout 1',
-                            'Layout 2',
-                          ],
-                          onChanged: (val) => _cubit.onLayoutChanged(val),
-                          itemBuilder: (item, _) => Text(item),
-                          hintIcon: SvgPicture.asset(AppIcons.icCategory),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 14),
-                    // Select Image
-                    ValueListenableBuilder<String?>(
-                      valueListenable: _cubit.selectedImage,
-                      builder: (context, selectedImage, child) {
-                        return GestureDetector(
-                          onTap: () => _cubit.onSelectImage(context),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 16,
-                              horizontal: 12,
-                            ),
-                            decoration: BoxDecoration(
-                              border: Border.all(color: AppColors.cDivider),
-                              borderRadius: BorderRadius.circular(10),
-                              color: Colors.white,
-                            ),
-                            child: Row(
-                              children: [
-                                SvgPicture.asset(
-                                  AppIcons.icEditCountdown,
-                                  width: 22,
-                                ),
-                                const SizedBox(width: 10),
-                                Text(
-                                  context.strings.selectImage,
-                                  style: context.textStyles.textStyle16
-                                      .copyWith(
-                                        color: AppColors.cTextLight,
-                                      ),
-                                ),
-                                const Spacer(),
-                                if (selectedImage != null)
-                                  Icon(
-                                    Icons.check_circle,
-                                    color: Theme.of(context).primaryColor,
-                                  ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 18),
-                    // Show in Widget
-                    ValueListenableBuilder<bool>(
-                      valueListenable: _cubit.showInWidget,
-                      builder: (context, showInWidget, child) {
-                        return Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 8,
-                          ),
-                          decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.cDivider),
-                            borderRadius: BorderRadius.circular(10),
-                            color: Colors.white,
-                          ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  context.strings.showInWidget,
-                                  style: context.textStyles.textStyle16,
-                                ),
-                              ),
-                              Switch(
-                                value: showInWidget,
-                                onChanged: (val) =>
-                                    _cubit.onShowInWidgetChanged(val),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 12),
-                    ValueListenableBuilder<bool>(
-                      valueListenable: _cubit.enableNotification,
-                      builder: (context, enableNotification, child) {
-                        return Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 8,
-                          ),
-                          decoration: BoxDecoration(
-                            border: Border.all(color: AppColors.cDivider),
-                            borderRadius: BorderRadius.circular(10),
-                            color: Colors.white,
-                          ),
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  context.strings.enableNotification,
-                                  style: context.textStyles.textStyle16,
-                                ),
-                              ),
-                              Switch(
-                                value: enableNotification,
-                                onChanged: (val) =>
-                                    _cubit.onEnableNotificationChanged(val),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 32),
-                    ButtonWidget.elevated(
-                      text: context.strings.save,
-                      onPressed: () => _cubit.onSave(context, _formKey),
-                      autoResize: false,
-                    ),
-                    const SizedBox(height: 16),
-                    Center(
-                      child: TextButton.icon(
-                        onPressed: () => _cubit.onDelete(context),
-                        icon: Icon(Icons.delete, color: AppColors.cRed),
-                        label: Text(
-                          context.strings.delete +
-                              ' ' +
-                              context.strings.countdown,
-                          style: context.textStyles.textStyle16.copyWith(
-                            color: AppColors.cRed,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+    final cubit = context.watch<CreateCountdownCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.data,
+      builder: (context, snapshot, _) {
+        return BottomContainerWidget(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ButtonWidget.elevated(
+                text: context.strings.save,
+                autoResize: false,
+                state: cubit.state.maybeWhen(
+                  submit: () => ButtonState.loading,
+                  orElse: () => ButtonState.enable,
                 ),
+                onPressed: () => cubit.onSaveCountdown(context),
               ),
-            ),
-          );
-        },
-      ),
+              ...snapshot.id.isNotEmpty
+                  ? [
+                      const SizedBox(height: 16),
+                      TextButton.icon(
+                        label: Text(context.strings.deleteCountdown),
+                        icon: SvgPicture.asset(
+                          AppIcons.icDelete,
+                          width: 18,
+                          height: 18,
+                          colorFilter: ColorFilter.mode(AppColors.cRed, BlendMode.srcIn),
+                        ),
+                        style: TextButton.styleFrom(
+                          foregroundColor: AppColors.cRed,
+                          textStyle: context.textStyles.textStyle16.copyWith(
+                            fontWeight: FontWeight.w500,
+                            height: 1.5,
+                          ),
+                          iconColor: AppColors.cRed,
+                        ),
+                        onPressed: () => cubit.onDeleteCountdown(context),
+                      ),
+                    ]
+                  : [],
+            ],
+          ),
+        );
+      },
     );
   }
 }

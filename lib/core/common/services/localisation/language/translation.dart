@@ -972,4 +972,20 @@ abstract interface class Translation {
   String get minutes;
 
   String get seconds;
+
+  String get createCountdown;
+
+  String get dateAndTime;
+
+  String get chooseLayout;
+
+  String get deleteCountdown;
+
+  String get erDateTimeEmpty;
+
+  String get erLayoutTemplateEmpty;
+
+  String get erLayoutCoverEmpty;
+
+  String get deleteCountdownMessage;
 }

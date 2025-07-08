@@ -85,6 +85,7 @@ class _InputTextWidgetState extends State<InputTextWidget> {
       ),
       onTapOutside: (event) => FocusManager.instance.primaryFocus?.unfocus(),
       inputFormatters: widget.inputFormatters,
+      enableInteractiveSelection: widget.onTap == null,
       decoration: InputDecoration(
         counterText: '',
         hintText: widget.hintText,
@@ -97,9 +98,7 @@ class _InputTextWidgetState extends State<InputTextWidget> {
         suffixIcon: widget.isPassword
             ? IconButton(
                 icon: SvgPicture.asset(
-                  _obscureText
-                      ? AppIcons.icPassword
-                      : AppIcons.icPasswordVisible,
+                  _obscureText ? AppIcons.icPassword : AppIcons.icPasswordVisible,
                 ),
                 onPressed: () {
                   setState(() {

@@ -101,6 +101,10 @@ class AppIcons {
   static const icCalenderFilled = 'assets/icons/ic_calendar_filled.svg';
   static const icEditCountdown = 'assets/icons/ic_edit_countdown.svg';
   static const icTimerInput = 'assets/icons/ic_timer_input.svg';
+  static const icLayout = 'assets/icons/ic_layout.svg';
+  static const icImagePlaceholder = 'assets/icons/ic_image_placeholder.svg';
+  static const icSwitchOff = 'assets/icons/ic_switch_off.svg';
+  static const icSwitchOn = 'assets/icons/ic_switch_on.svg';
 }
 
 class AppImages {

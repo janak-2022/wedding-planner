@@ -32,3 +32,4 @@ export 'tab/index.dart';
 export 'tag/index.dart';
 export 'timer/index.dart';
 export 'tutorial/index.dart';
+export 'switch/index.dart';

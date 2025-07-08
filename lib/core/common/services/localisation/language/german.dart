@@ -1561,4 +1561,29 @@ class German implements Translation {
 
   @override
   String get seconds => 'Seconds';
+
+  @override
+  String get createCountdown => 'Create Countdown';
+
+  @override
+  String get dateAndTime => 'Date & Time';
+
+  @override
+  String get chooseLayout => 'Choose Layout';
+
+  @override
+  String get deleteCountdown => 'Delete Countdown';
+
+  @override
+  String get erDateTimeEmpty => 'Please select date and time.';
+
+  @override
+  String get erLayoutTemplateEmpty => 'Please select layout template.';
+
+  @override
+  String get erLayoutCoverEmpty => 'Please select cover image.';
+
+  @override
+  String get deleteCountdownMessage =>
+      'Are you sure you want to delete this Countdown? This action cannot be undone.';
 }
