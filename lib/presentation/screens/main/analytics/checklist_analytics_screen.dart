@@ -352,11 +352,14 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
     final items = data.map((e) {
       return MultiChartData(
         label: e.name,
-          values: [
-            ChartData(value: e.todoCount, label: context.strings.todo),
-            ChartData(value: e.inProgressCount, label: context.strings.inProgress),
-            ChartData(value: e.doneCount, label: context.strings.done),
-          ]
+        values: [
+          ChartData(value: e.todoCount, label: context.strings.todo),
+          ChartData(
+            value: e.inProgressCount,
+            label: context.strings.inProgress,
+          ),
+          ChartData(value: e.doneCount, label: context.strings.done),
+        ],
       );
     }).toList();
 
@@ -549,6 +552,10 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
           itemBuilder: (context, index) {
             final item = data[index];
 
+            final name = item.name.isNotEmpty
+                ? item.name
+                : context.strings.others;
+
             return ContainerWidget(
               background: Colors.white,
               child: Row(
@@ -563,7 +570,7 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                     child: Text(
-                      item.name.getShortName(),
+                      name.getShortName(),
                       style: context.textStyles.textStyle14.copyWith(
                         color: AppColors.cTextLight,
                         fontWeight: FontWeight.w500,
@@ -581,7 +588,7 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              item.name,
+                              name,
                               style: context.textStyles.textStyle14.copyWith(
                                 height: 1,
                               ),

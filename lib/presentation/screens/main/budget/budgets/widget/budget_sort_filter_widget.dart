@@ -276,7 +276,7 @@ class _DueDateFilterWidget extends StatelessWidget {
         splashColor: Colors.transparent,
         onTap: () => onSelect.call(status),
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
           decoration: BoxDecoration(
             color: selected ? Theme.of(context).primaryColor : AppColors.cTabBackground,
             borderRadius: BorderRadius.circular(10),
@@ -289,8 +289,8 @@ class _DueDateFilterWidget extends StatelessWidget {
                   overDue: () => AppIcons.icFilterOverdue,
                   dueThisMonth: () => AppIcons.icFilterDueMonth,
                 ),
-                width: 20,
-                height: 20,
+                width: 24,
+                height: 24,
                 colorFilter: ColorFilter.mode(
                   selected ? Colors.white : AppColors.cTextLight,
                   BlendMode.srcIn,
@@ -302,7 +302,7 @@ class _DueDateFilterWidget extends StatelessWidget {
                   overDue: () => context.strings.overdue,
                   dueThisMonth: () => context.strings.dueThisMonth,
                 ),
-                style: context.textStyles.textStyle14.copyWith(
+                style: context.textStyles.textStyle16.copyWith(
                   fontWeight: FontWeight.w600,
                   color: selected ? Colors.white : AppColors.cTextLight,
                 ),
