@@ -851,6 +851,9 @@ class German implements Translation {
   String get editCategory => 'Edit Category';
 
   @override
+  String get erCategoryNameEmpty => 'Category name cannot be empty.';
+
+  @override
   String get erCategoryIconEmpty => 'Please select category icon.';
 
   @override
@@ -1093,7 +1096,7 @@ class German implements Translation {
   String get addBudget => 'Add Budget';
 
   @override
-  String get amount => "amount";
+  String get amount => "Amount";
 
   @override
   String get editTotalBudget => 'Edit Total Budget';

@@ -62,6 +62,12 @@ class _CategoryNameWidget extends StatelessWidget {
       hintText: context.strings.categoryName,
       prefixIcon: SvgPicture.asset(AppIcons.icCategoryName),
       textInputAction: TextInputAction.next,
+      textCapitalization: TextCapitalization.words,
+      inputFormatters: [CapitalizeWordsFormatter()],
+      validator: (value) => context.validator.validateEmptyField(
+        value,
+        context.strings.erCategoryNameEmpty,
+      ),
     );
   }
 }
@@ -93,7 +99,9 @@ class _CategoryItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CreateCategoryCubit>();
 
-    final icons = CategoryIcon.values.where((icon) => icon.category == item).toList();
+    final icons = CategoryIcon.values
+        .where((icon) => icon.category == item)
+        .toList();
 
     if (icons.isEmpty) return const SizedBox();
 

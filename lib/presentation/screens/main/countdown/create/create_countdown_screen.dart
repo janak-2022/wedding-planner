@@ -31,6 +31,8 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                   hintText: context.strings.title,
                   textInputAction: TextInputAction.done,
                   autoValidateMode: AutovalidateMode.onUserInteraction,
+                  textCapitalization: TextCapitalization.words,
+                  inputFormatters: [CapitalizeWordsFormatter()],
                   prefixIcon: SvgPicture.asset(AppIcons.icEvent),
                   validator: (value) => context.validator.validateEmptyField(
                     value,

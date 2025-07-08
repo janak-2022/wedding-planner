@@ -57,8 +57,8 @@ class _OnboardingQuestionPartnerWidgetState extends State<OnboardingQuestionPart
                                     : context.strings.enterName,
                                 autoValidateMode: AutovalidateMode.onUserInteraction,
                                 keyboardType: TextInputType.name,
-                                textCapitalization: TextCapitalization.words,
                                 textInputAction: TextInputAction.next,
+                                textCapitalization: TextCapitalization.words,
                                 inputFormatters: [CapitalizeWordsFormatter()],
                                 validator: (value) {
                                   return context.validator.validateEmptyField(
@@ -98,8 +98,8 @@ class _OnboardingQuestionPartnerWidgetState extends State<OnboardingQuestionPart
                                     : context.strings.enterName,
                                 autoValidateMode: AutovalidateMode.onUserInteraction,
                                 keyboardType: TextInputType.name,
-                                textCapitalization: TextCapitalization.words,
                                 textInputAction: TextInputAction.next,
+                                textCapitalization: TextCapitalization.words,
                                 inputFormatters: [CapitalizeWordsFormatter()],
                                 validator: (value) {
                                   return context.validator.validateEmptyField(

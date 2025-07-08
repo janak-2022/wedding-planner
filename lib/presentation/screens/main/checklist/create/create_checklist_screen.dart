@@ -99,6 +99,8 @@ class _CheckListTaskTitleWidget extends StatelessWidget {
       hintText: context.strings.taskTitle,
       prefixIcon: SvgPicture.asset(AppIcons.icTaskTitle),
       textInputAction: TextInputAction.next,
+      textCapitalization: TextCapitalization.words,
+      inputFormatters: [CapitalizeWordsFormatter()],
       validator: (value) {
         return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
       },

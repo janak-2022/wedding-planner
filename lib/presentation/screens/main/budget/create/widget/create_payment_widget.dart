@@ -88,6 +88,8 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
               prefixIcon: SvgPicture.asset(AppIcons.icTaskTitle),
               textInputAction: TextInputAction.next,
               keyboardType: TextInputType.text,
+              textCapitalization: TextCapitalization.words,
+              inputFormatters: [CapitalizeWordsFormatter()],
               validator: (value) {
                 return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
               },

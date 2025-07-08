@@ -70,6 +70,8 @@ class _GuestNameWidget extends StatelessWidget {
             hintText: context.strings.firstName,
             textInputAction: TextInputAction.next,
             autoValidateMode: AutovalidateMode.onUserInteraction,
+            textCapitalization: TextCapitalization.words,
+            inputFormatters: [CapitalizeWordsFormatter()],
             validator: (value) => context.validator.validateEmptyField(
               value,
               context.strings.erFirsNameEmpty,
@@ -83,6 +85,8 @@ class _GuestNameWidget extends StatelessWidget {
             hintText: context.strings.lastName,
             textInputAction: TextInputAction.next,
             autoValidateMode: AutovalidateMode.onUserInteraction,
+            textCapitalization: TextCapitalization.words,
+            inputFormatters: [CapitalizeWordsFormatter()],
             validator: (value) => context.validator.validateEmptyField(
               value,
               context.strings.erLastNameEmpty,

@@ -78,16 +78,24 @@ class _ActivityDetailsWidgetState extends State<ActivityDetailsWidget> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              widget.item != null ? context.strings.editActivity : context.strings.addNewActivity,
-              style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+              widget.item != null
+                  ? context.strings.editActivity
+                  : context.strings.addNewActivity,
+              style: context.textStyles.textStyle22.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
             SizedBox(height: 16),
             InputTextWidget(
               controller: title,
               hintText: context.strings.subActivity,
               prefixIcon: SvgPicture.asset(AppIcons.icEvent),
-              validator: (value) =>
-                  context.validator.validateEmptyField(value, context.strings.erActivityNameEmpty),
+              textCapitalization: TextCapitalization.words,
+              inputFormatters: [CapitalizeWordsFormatter()],
+              validator: (value) => context.validator.validateEmptyField(
+                value,
+                context.strings.erActivityNameEmpty,
+              ),
             ),
             SizedBox(height: 10),
             ValueListenableBuilder(
@@ -116,10 +124,11 @@ class _ActivityDetailsWidgetState extends State<ActivityDetailsWidget> {
                         hintText: context.strings.startTime,
                         selected: snapshot,
                         onTimeChange: (value) => startTime.value = value,
-                        validator: (value) => context.validator.validateEmptyField(
-                          value,
-                          context.strings.erStartTimeEmpty,
-                        ),
+                        validator: (value) =>
+                            context.validator.validateEmptyField(
+                              value,
+                              context.strings.erStartTimeEmpty,
+                            ),
                       );
                     },
                   ),
@@ -133,10 +142,11 @@ class _ActivityDetailsWidgetState extends State<ActivityDetailsWidget> {
                         hintText: context.strings.endTime,
                         selected: snapshot,
                         onTimeChange: (value) => endTime.value = value,
-                        validator: (value) => context.validator.validateEmptyField(
-                          value,
-                          context.strings.erEndTimeEmpty,
-                        ),
+                        validator: (value) =>
+                            context.validator.validateEmptyField(
+                              value,
+                              context.strings.erEndTimeEmpty,
+                            ),
                       );
                     },
                   ),
@@ -178,7 +188,8 @@ class _ActivityDetailsWidgetState extends State<ActivityDetailsWidget> {
                         ),
                         iconColor: AppColors.cRed,
                       ),
-                      onPressed: () => context.pop(widget.item?.copyWith(deleted: true)),
+                      onPressed: () =>
+                          context.pop(widget.item?.copyWith(deleted: true)),
                     ),
                   ]
                 : [],

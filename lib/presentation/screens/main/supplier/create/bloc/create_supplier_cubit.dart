@@ -36,6 +36,7 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   final name = TextEditingController();
   final category = ValueNotifier<Category?>(null);
   final notes = TextEditingController();
+  final amount = TextEditingController();
   final mobile = MobileController();
   final email = TextEditingController();
   final address = TextEditingController();
@@ -72,6 +73,7 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
         name.text = response.data?.fullName ?? '';
         category.value = response.data?.category;
         notes.text = response.data?.notes ?? '';
+        amount.text = response.data?.amount.toString() ?? '';
 
         if(response.data?.countryDialCode.isNotEmpty ?? false){
           mobile.dialCode = response.data?.countryDialCode ?? '';
@@ -109,6 +111,7 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
       name: name.text.trim(),
       category: category.value?.id ?? '',
       notes: notes.text.trim(),
+      amount: int.parse(amount.text.trim()),
       countryDialCode: mobile.plusDialCode,
       phone: mobile.mobileNumber,
       email: email.text.trim(),

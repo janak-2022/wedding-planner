@@ -87,6 +87,8 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                         controller: cubit.title,
                         hintText: context.strings.eventTitle,
                         prefixIcon: SvgPicture.asset(AppIcons.icEvent),
+                        textCapitalization: TextCapitalization.words,
+                        inputFormatters: [CapitalizeWordsFormatter()],
                         validator: (value) => context.validator.validateEmptyField(
                           value,
                           context.strings.erEventNameEmpty,

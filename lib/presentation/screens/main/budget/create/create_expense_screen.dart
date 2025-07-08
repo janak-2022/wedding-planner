@@ -90,6 +90,8 @@ class _BudgetExpanseTitleWidget extends StatelessWidget {
       prefixIcon: SvgPicture.asset(AppIcons.icTaskTitle),
       textInputAction: TextInputAction.next,
       autoValidateMode: AutovalidateMode.onUserInteraction,
+      textCapitalization: TextCapitalization.words,
+      inputFormatters: [CapitalizeWordsFormatter()],
       validator: (value) {
         return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
       },

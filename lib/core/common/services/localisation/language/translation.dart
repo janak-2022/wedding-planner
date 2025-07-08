@@ -547,6 +547,8 @@ abstract interface class Translation {
 
   String get editCategory;
 
+  String get erCategoryNameEmpty;
+
   String get erCategoryIconEmpty;
 
   String get sortOldestFirst;

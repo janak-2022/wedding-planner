@@ -19,6 +19,7 @@ abstract class SupplierParams with _$SupplierParams {
     @Default('') String name,
     @JsonKey(toJson: _emptyToNull) String? category,
     @JsonKey(toJson: _emptyToNull) String? notes,
+    @Default(0) int amount,
     @JsonKey(toJson: _emptyToNull) String? countryDialCode,
     @JsonKey(toJson: _emptyToNull) String? phone,
     @JsonKey(toJson: _emptyToNull) String? email,
