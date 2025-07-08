@@ -17,9 +17,7 @@ class RoleItem {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is RoleItem &&
-          runtimeType == other.runtimeType &&
-          label == other.label;
+      other is RoleItem && runtimeType == other.runtimeType && label == other.label;
 
   @override
   int get hashCode => label.hashCode;
@@ -31,8 +29,7 @@ class RoleItem {
 }
 
 class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
-  OnboardingQuestionsCubit(this._createWeddingUC)
-    : super(OnboardingQuestionsState.initial());
+  OnboardingQuestionsCubit(this._createWeddingUC) : super(OnboardingQuestionsState.initial());
 
   final CreateWeddingUC _createWeddingUC;
 
@@ -54,6 +51,19 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
   final partnerType2 = ValueNotifier<RoleItem?>(null);
 
   final page = ValueNotifier(0);
+
+  void init(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final data = context.read<ProfileCubit>().state.maybeWhen(
+        success: (data) => data,
+        orElse: () => null,
+      );
+
+      if (partnerName1.text.isEmpty) {
+        partnerName1.text = data?.name ?? '';
+      }
+    });
+  }
 
   Future<void> onBackPressed(BuildContext context) async {
     page.value = page.value - 1;

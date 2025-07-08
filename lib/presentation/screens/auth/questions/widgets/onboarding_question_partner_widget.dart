@@ -3,8 +3,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class OnboardingQuestionPartnerWidget extends StatelessWidget {
+class OnboardingQuestionPartnerWidget extends StatefulWidget {
   const OnboardingQuestionPartnerWidget({super.key});
+
+  @override
+  State<OnboardingQuestionPartnerWidget> createState() => _OnboardingQuestionPartnerWidgetState();
+}
+
+class _OnboardingQuestionPartnerWidgetState extends State<OnboardingQuestionPartnerWidget> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<OnboardingQuestionsCubit>().init(context);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,8 +42,7 @@ class OnboardingQuestionPartnerWidget extends StatelessWidget {
                               flex: 3,
                               child: _PartnerTypeSelectionWidget(
                                 value: snapshot,
-                                onChanged: (value) =>
-                                    cubit.partnerType1.value = value,
+                                onChanged: (value) => cubit.partnerType1.value = value,
                               ),
                             ),
                             const SizedBox(width: 10),
@@ -40,14 +50,12 @@ class OnboardingQuestionPartnerWidget extends StatelessWidget {
                               flex: 4,
                               child: InputTextWidget(
                                 controller: cubit.partnerName1,
-                                hintText:
-                                    snapshot?.label == context.strings.groom
+                                hintText: snapshot?.label == context.strings.groom
                                     ? context.strings.enterGroomName
                                     : snapshot?.label == context.strings.bride
                                     ? context.strings.enterBrideName
                                     : context.strings.enterName,
-                                autoValidateMode:
-                                    AutovalidateMode.onUserInteraction,
+                                autoValidateMode: AutovalidateMode.onUserInteraction,
                                 keyboardType: TextInputType.name,
                                 textCapitalization: TextCapitalization.words,
                                 textInputAction: TextInputAction.next,
@@ -75,8 +83,7 @@ class OnboardingQuestionPartnerWidget extends StatelessWidget {
                               flex: 3,
                               child: _PartnerTypeSelectionWidget(
                                 value: snapshot,
-                                onChanged: (value) =>
-                                    cubit.partnerType2.value = value,
+                                onChanged: (value) => cubit.partnerType2.value = value,
                               ),
                             ),
                             const SizedBox(width: 10),
@@ -84,14 +91,12 @@ class OnboardingQuestionPartnerWidget extends StatelessWidget {
                               flex: 4,
                               child: InputTextWidget(
                                 controller: cubit.partnerName2,
-                                hintText:
-                                    snapshot?.label == context.strings.groom
+                                hintText: snapshot?.label == context.strings.groom
                                     ? context.strings.enterGroomName
                                     : snapshot?.label == context.strings.bride
                                     ? context.strings.enterBrideName
                                     : context.strings.enterName,
-                                autoValidateMode:
-                                    AutovalidateMode.onUserInteraction,
+                                autoValidateMode: AutovalidateMode.onUserInteraction,
                                 keyboardType: TextInputType.name,
                                 textCapitalization: TextCapitalization.words,
                                 textInputAction: TextInputAction.next,
