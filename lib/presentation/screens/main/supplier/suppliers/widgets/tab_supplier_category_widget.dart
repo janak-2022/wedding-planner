@@ -269,7 +269,7 @@ class _SupplierInfoWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
-                      item.amount.toString(),
+                      '${item.amount ?? '0'}',
                       style: context.textStyles.textStyle14.copyWith(
                         color: AppColors.cTextLight,
                         height: 1,

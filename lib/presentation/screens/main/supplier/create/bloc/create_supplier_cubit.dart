@@ -73,7 +73,7 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
         name.text = response.data?.fullName ?? '';
         category.value = response.data?.category;
         notes.text = response.data?.notes ?? '';
-        amount.text = response.data?.amount.toString() ?? '';
+        amount.text = '${response.data?.amount ?? ''}';
 
         if(response.data?.countryDialCode.isNotEmpty ?? false){
           mobile.dialCode = response.data?.countryDialCode ?? '';
@@ -111,7 +111,7 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
       name: name.text.trim(),
       category: category.value?.id ?? '',
       notes: notes.text.trim(),
-      amount: int.parse(amount.text.trim()),
+      amount: int.tryParse(amount.text.trim()),
       countryDialCode: mobile.plusDialCode,
       phone: mobile.mobileNumber,
       email: email.text.trim(),
