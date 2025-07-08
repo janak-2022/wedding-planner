@@ -159,6 +159,7 @@ class _GuestDetailsWidget extends StatelessWidget {
     return expandable
         ? LabelSectionWidget(
             title: (snapshot) => snapshot ? context.strings.less : context.strings.more,
+            autoWidth: true,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

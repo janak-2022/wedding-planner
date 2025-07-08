@@ -122,7 +122,8 @@ class _MoreDetailsWidget extends StatelessWidget {
     final cubit = context.read<CreateSupplierCubit>();
 
     return LabelSectionWidget(
-      title: (snapshot) => snapshot ? context.strings.more : context.strings.less,
+      title: (snapshot) => snapshot ? context.strings.less : context.strings.more,
+      autoWidth: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

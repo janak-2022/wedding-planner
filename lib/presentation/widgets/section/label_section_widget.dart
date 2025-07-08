@@ -8,12 +8,14 @@ class LabelSectionWidget extends StatefulWidget {
     required this.child,
     this.foreground,
     this.expanded = false,
+    this.autoWidth = false,
   });
 
   final String Function(bool value) title;
   final Widget child;
   final Color? foreground;
   final bool expanded;
+  final bool autoWidth;
 
   @override
   State<LabelSectionWidget> createState() => _LabelSectionWidgetState();
@@ -47,10 +49,9 @@ class _LabelSectionWidgetState extends State<LabelSectionWidget> {
                 padding: EdgeInsets.symmetric(vertical: 5),
               ),
               child: Row(
-                mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(widget.title.call(snapshot)),
-                  Spacer(),
+                  widget.autoWidth ? SizedBox.shrink() :Spacer(),
                   Icon(
                     snapshot ? Icons.expand_less_rounded : Icons.expand_more_rounded,
                     size: 26,
