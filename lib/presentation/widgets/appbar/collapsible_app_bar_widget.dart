@@ -101,7 +101,23 @@ class _CollapsibleAppBarState extends State<CollapsibleAppBar> {
             collapseMode: CollapseMode.parallax,
             background: isCollapsed.value
                 ? null
-                : _CoverImageWidget(image: widget.cover),
+                : Stack(
+                    children: [
+                      Positioned.fill(
+                        child: _CoverImageWidget(image: widget.cover),
+                      ),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Colors.black26, Colors.black12],
+                          ),
+                        ),
+                        child: Container(width: double.infinity),
+                      ),
+                    ],
+                  ),
           );
         },
       ),
@@ -116,23 +132,11 @@ class _CoverImageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    logger.fine('*****************************');
-    logger.fine(image);
-    logger.fine('*****************************');
     if (image.isEmpty) {
-      return DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Colors.black26, Colors.black12],
-          ),
-        ),
-        child: Container(
-          width: double.infinity,
-          padding: EdgeInsets.only(top: 100),
-          child: Icon(Icons.image_outlined, size: 100, color: Colors.white),
-        ),
+      return Container(
+        width: double.infinity,
+        padding: EdgeInsets.only(top: 100),
+        child: Icon(Icons.image_outlined, size: 100, color: Colors.white),
       );
     } else if (image.isLocalFile) {
       return Image.file(
@@ -141,19 +145,10 @@ class _CoverImageWidget extends StatelessWidget {
         height: double.infinity,
         width: double.infinity,
         errorBuilder: (context, error, stackTrace) {
-          return DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Colors.black26, Colors.black12],
-              ),
-            ),
-            child: Container(
-              width: double.infinity,
-              padding: EdgeInsets.only(top: 100),
-              child: Icon(Icons.image_outlined, size: 100, color: Colors.white),
-            ),
+          return Container(
+            width: double.infinity,
+            padding: EdgeInsets.only(top: 100),
+            child: Icon(Icons.image_outlined, size: 100, color: Colors.white),
           );
         },
       );
@@ -169,19 +164,10 @@ class _CoverImageWidget extends StatelessWidget {
           return Center(child: LoadingWidget());
         },
         errorWidget: (context, url, error) {
-          return DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Colors.black26, Colors.black12],
-              ),
-            ),
-            child: Container(
-              width: double.infinity,
-              padding: EdgeInsets.only(top: 100),
-              child: Icon(Icons.image_outlined, size: 100, color: Colors.white),
-            ),
+          return Container(
+            width: double.infinity,
+            padding: EdgeInsets.only(top: 100),
+            child: Icon(Icons.image_outlined, size: 100, color: Colors.white),
           );
         },
       );
