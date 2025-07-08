@@ -205,6 +205,7 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
         label: e.name,
         values: [
           ChartData(value: e.totalPaid, label: context.strings.paid),
+          ChartData(value: e.totalAllocated, label: context.strings.booked),
           ChartData(value: e.totalPending, label: context.strings.pending),
         ],
       );
