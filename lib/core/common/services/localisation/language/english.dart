@@ -677,16 +677,16 @@ class English implements Translation {
   String get erRelationshipNameEmpty => 'Relationship cannot be empty.';
 
   @override
-  String get enterRoomName => 'Enter Room Name';
+  String get enterHotelName => 'Enter Hotel Name';
 
   @override
-  String get enterRoomCapacity => 'Enter Room Capacity';
+  String get enterHotelCapacity => 'Enter Hotel Capacity';
 
   @override
-  String get erRoomNameEmpty => 'Room name cannot be empty.';
+  String get erHotelNameEmpty => 'Hotel name cannot be empty.';
 
   @override
-  String get erRoomCapacityEmpty => 'Room capacity cannot be empty.';
+  String get erHotelCapacityEmpty => 'Hotel capacity cannot be empty.';
 
   @override
   String get bookedVehicle => 'Booked Vehicle';

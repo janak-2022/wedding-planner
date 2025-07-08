@@ -439,13 +439,13 @@ abstract interface class Translation {
 
   String get totalTasks;
 
-  String get enterRoomName;
+  String get enterHotelName;
 
-  String get enterRoomCapacity;
+  String get enterHotelCapacity;
 
-  String get erRoomNameEmpty;
+  String get erHotelNameEmpty;
 
-  String get erRoomCapacityEmpty;
+  String get erHotelCapacityEmpty;
 
   String get bookedVehicle;
 

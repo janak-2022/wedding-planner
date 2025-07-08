@@ -8,7 +8,7 @@ class GuestGiftWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<CreateGuestCubit>();
-    
+
     return LabelSectionWidget(
       title: (_) => context.strings.gifts,
       child: Column(
