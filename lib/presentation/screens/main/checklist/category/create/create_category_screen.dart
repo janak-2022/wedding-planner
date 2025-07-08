@@ -78,25 +78,22 @@ class _CategoryListWidget extends StatelessWidget {
       },
       itemBuilder: (context, index) {
         final item = IconsCategory.values[index];
-        return _CategoryItemWidget(title: item.displayName, category: item);
+        return _CategoryItemWidget(item: item);
       },
     );
   }
 }
 
 class _CategoryItemWidget extends StatelessWidget {
-  const _CategoryItemWidget({required this.title, required this.category});
+  const _CategoryItemWidget({required this.item});
 
-  final String title;
-  final IconsCategory category;
+  final IconsCategory item;
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<CreateCategoryCubit>();
 
-    final icons = CategoryIcon.values
-        .where((icon) => icon.category == category)
-        .toList();
+    final icons = CategoryIcon.values.where((icon) => icon.category == item).toList();
 
     if (icons.isEmpty) return const SizedBox();
 
@@ -104,7 +101,7 @@ class _CategoryItemWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          title,
+          item.displayName,
           style: context.textStyles.textStyle16.copyWith(
             fontWeight: FontWeight.w600,
           ),
@@ -120,7 +117,10 @@ class _CategoryItemWidget extends StatelessWidget {
                 builder: (context, snapshot, child) {
                   return InkWell(
                     splashColor: Colors.transparent,
-                    onTap: () => cubit.icon.value = icons[index],
+                    onTap: () {
+                      cubit.icon.value = icons[index];
+                      cubit.name.text = item.displayName;
+                    },
                     child: ContainerWidget(
                       borderRadius: BorderRadius.circular(26),
                       padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
