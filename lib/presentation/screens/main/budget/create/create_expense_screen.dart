@@ -34,7 +34,7 @@ class _CreateExpenseScreenState extends State<CreateExpenseScreen> {
               final result = await showSaveConfirmationAlert(context);
               if (result == true) {
                 cubit.onCreateBudget(context);
-              } else {
+              } else if (result == false) {
                 context.pop(snapshot);
               }
             },

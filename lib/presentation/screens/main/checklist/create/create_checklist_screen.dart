@@ -35,7 +35,7 @@ class _CreateChecklistScreenState extends State<CreateChecklistScreen> {
               final result = await showSaveConfirmationAlert(context);
               if (result == true) {
                 cubit.onCreateChecklist(context);
-              } else {
+              } else if (result == false) {
                 context.pop(snapshot);
               }
             },

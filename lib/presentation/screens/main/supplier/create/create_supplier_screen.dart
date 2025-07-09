@@ -45,7 +45,7 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
               final result = await showSaveConfirmationAlert(context);
               if (result == true) {
                 cubit.onCreateSupplier(context);
-              } else {
+              } else if (result == false) {
                 context.pop(snapshot);
               }
             },

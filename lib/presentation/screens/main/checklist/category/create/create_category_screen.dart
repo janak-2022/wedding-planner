@@ -34,7 +34,7 @@ class _CreateCategoryScreenState extends State<CreateCategoryScreen> {
               final result = await showSaveConfirmationAlert(context);
               if (result == true) {
                 cubit.onSaveCategory(context);
-              } else {
+              } else if (result == false) {
                 context.pop(snapshot);
               }
             },
@@ -71,6 +71,7 @@ class _CategoryNameWidget extends StatelessWidget {
       hintText: context.strings.categoryName,
       prefixIcon: SvgPicture.asset(AppIcons.icCategoryName),
       textInputAction: TextInputAction.next,
+      autoValidateMode: AutovalidateMode.onUserInteraction,
       textCapitalization: TextCapitalization.words,
       inputFormatters: [CapitalizeWordsFormatter()],
       validator: (value) => context.validator.validateEmptyField(
