@@ -75,7 +75,7 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
         notes.text = response.data?.notes ?? '';
         amount.text = '${response.data?.amount ?? ''}';
 
-        if(response.data?.countryDialCode.isNotEmpty ?? false){
+        if (response.data?.countryDialCode.isNotEmpty ?? false) {
           mobile.dialCode = response.data?.countryDialCode ?? '';
         } else {
           mobile.updateCountry(country: CountryItem.defaultCountry());
@@ -84,11 +84,13 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
         mobile.text = response.data?.phone ?? '';
         email.text = response.data?.email ?? '';
         address.text = response.data?.address ?? '';
-        socialMediaType.value = response.data?.socialMedia.first.name;
-        socialMediaLink.text = response.data?.socialMedia.first.link ?? '';
+        socialMediaType.value = response.data?.socialMedia.firstOrNull?.name;
+        socialMediaLink.text = response.data?.socialMedia.firstOrNull?.link ?? '';
         website.text = response.data?.website ?? '';
         favourite.value = response.data?.isFavorite ?? false;
-        rating.value = ratingToJson(response.data?.rating ?? Rating.none).toDouble();
+        rating.value = ratingToJson(
+          response.data?.rating ?? Rating.none,
+        ).toDouble();
         status.value = response.data?.status;
         budget.value = response.data?.budget;
         attachments.value = response.data?.attachments ?? [];
@@ -99,12 +101,26 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
     );
   }
 
-  SupplierParams _getCreateSupplierParams() {
-    final attachments = this.attachments.value.where((e) => e.isLocalFile).map((e) => e).toList();
+  SocialMedia? getValidSocialMedia(String? type, String linkText) {
+    final trimmedType = type?.trim();
+    final trimmedLink = linkText.trim();
 
-    final socialMedia = SocialMedia(
-      name: socialMediaType.value ?? '',
-      link: socialMediaLink.text.trim(),
+    if ((trimmedType?.isNotEmpty ?? false) && trimmedLink.isNotEmpty) {
+      return SocialMedia(name: trimmedType!, link: trimmedLink);
+    }
+
+    return null;
+  }
+
+  SupplierParams _getCreateSupplierParams() {
+    final attachments = this.attachments.value
+        .where((e) => e.isLocalFile)
+        .map((e) => e)
+        .toList();
+
+    final socialMedia = getValidSocialMedia(
+      socialMediaType.value,
+      socialMediaLink.text.trim(),
     );
 
     return SupplierParams(
@@ -116,7 +132,7 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
       phone: mobile.mobileNumber,
       email: email.text.trim(),
       address: address.text.trim(),
-      socialMedia: [socialMedia],
+      socialMedia: socialMedia != null ? [socialMedia] : null,
       website: website.text.trim(),
       isFavorite: favourite.value,
       status: status.value?.name ?? '',
@@ -131,7 +147,9 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
       if (supplier.value?.id.isNotEmpty ?? false) {
         emit(const CreateSupplierState.submit());
 
-        final params = _getCreateSupplierParams().copyWith(id: supplier.value?.id);
+        final params = _getCreateSupplierParams().copyWith(
+          id: supplier.value?.id,
+        );
 
         (await _updateSupplierUC(params)).fold(
           (error) {
@@ -193,11 +211,14 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   }
 
   Future<void> onLinkBudget(BuildContext context) async {
-    if(budget.value != null){
+    if (budget.value != null) {
       context.read<ThemeCubit>().changeTheme(ThemeType.pink);
       final id = this.budget.value?.id;
       final title = this.budget.value?.title;
-      final budget = await CreateExpenseRoute(id: id, title: title).push<Budget>(context);
+      final budget = await CreateExpenseRoute(
+        id: id,
+        title: title,
+      ).push<Budget>(context);
       context.read<ThemeCubit>().changeTheme(ThemeType.orange);
       if (budget != null) {
         this.budget.value = budget;
@@ -223,7 +244,10 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
     }
   }
 
-  Future<void> showCreatePaymentAlert(BuildContext context, {PaymentParam? item}) async {
+  Future<void> showCreatePaymentAlert(
+    BuildContext context, {
+    PaymentParam? item,
+  }) async {
     final result = await showFixedHeightBottomSheetDialog<PaymentParam>(
       context,
       fixedHeight: 550,
@@ -231,7 +255,8 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
     );
 
     if (result != null) {
-      if (result.deleted && (budget.value?.payments.any((e) => e.id == result.id) ?? false)) {
+      if (result.deleted &&
+          (budget.value?.payments.any((e) => e.id == result.id) ?? false)) {
         LoadingDialog(context).show();
         (await _deleteBudgetUC(result.id ?? '')).fold(
           (error) => LoadingDialog(context).hide(),

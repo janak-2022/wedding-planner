@@ -26,7 +26,10 @@ Future<bool?> showBudgetLinkAlert(BuildContext context) async {
   );
 }
 
-Future<Budget?> showSelectBudgetAlert(BuildContext context, GetBudgetsUC getBudgetsUC) async {
+Future<Budget?> showSelectBudgetAlert(
+  BuildContext context,
+  GetBudgetsUC getBudgetsUC,
+) async {
   return await showCustomDialog<Budget>(
     context,
     icon: AppIcons.icMoney,
@@ -42,7 +45,8 @@ class _SelectBudgetAlertWidget extends StatefulWidget {
   final GetBudgetsUC getBudgetsUC;
 
   @override
-  State<_SelectBudgetAlertWidget> createState() => _SelectBudgetAlertWidgetState();
+  State<_SelectBudgetAlertWidget> createState() =>
+      _SelectBudgetAlertWidgetState();
 }
 
 class _SelectBudgetAlertWidgetState extends State<_SelectBudgetAlertWidget> {
@@ -60,9 +64,7 @@ class _SelectBudgetAlertWidgetState extends State<_SelectBudgetAlertWidget> {
   Future<void> _getBudgets() async {
     loading.value = true;
     (await widget.getBudgetsUC(PaginationParams())).fold(
-      (error) {
-        loading.value = false;
-      },
+      (error) => loading.value = false,
       (response) {
         budgets.value = response;
         loading.value = false;
@@ -76,7 +78,10 @@ class _SelectBudgetAlertWidgetState extends State<_SelectBudgetAlertWidget> {
       valueListenable: loading,
       builder: (context, isLoading, _) {
         if (isLoading) {
-          return const SizedBox(height: 100, child: Center(child: LoadingWidget()));
+          return const SizedBox(
+            height: 100,
+            child: Center(child: LoadingWidget()),
+          );
         }
 
         return Column(
@@ -95,44 +100,57 @@ class _SelectBudgetAlertWidgetState extends State<_SelectBudgetAlertWidget> {
                         dropdownItems: budgetList,
                         onChanged: (item) => selected.value = item,
                         itemHeight: 50,
-                        validator: (item) => item == null ? context.strings.erSelectBudget : null,
+                        validator: (item) => item == null
+                            ? context.strings.erSelectBudget
+                            : null,
                         itemBuilder: (item, index) {
                           final isSelected = value?.id == item.id;
 
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Row(
                                 children: [
                                   Text(
                                     item.title,
-                                    style: context.textStyles.textStyle16.copyWith(
-                                      fontWeight: FontWeight.w600,
-                                      color: isSelected ? AppColors.cTextDark : AppColors.cTextLight,
-                                      height: 1,
-                                    ),
+                                    style: context.textStyles.textStyle16
+                                        .copyWith(
+                                          fontWeight: FontWeight.w600,
+                                          color: isSelected
+                                              ? AppColors.cTextDark
+                                              : AppColors.cTextLight,
+                                          height: 1,
+                                        ),
                                   ),
                                   Spacer(),
                                   CurrencyIconWidget(
                                     size: 12,
-                                    color: isSelected ? AppColors.cTextDark : AppColors.cTextLight,
+                                    color: isSelected
+                                        ? AppColors.cTextDark
+                                        : AppColors.cTextLight,
                                   ),
                                   Text(
                                     item.budgetAllocated.toString(),
-                                    style: context.textStyles.textStyle12.copyWith(
-                                      fontWeight: FontWeight.w500,
-                                      color: isSelected ? AppColors.cTextDark : AppColors.cTextLight,
-                                      height: 0.5,
-                                    ),
+                                    style: context.textStyles.textStyle12
+                                        .copyWith(
+                                          fontWeight: FontWeight.w500,
+                                          color: isSelected
+                                              ? AppColors.cTextDark
+                                              : AppColors.cTextLight,
+                                          height: 0.5,
+                                        ),
                                   ),
                                 ],
                               ),
                               SizedBox(height: 6),
                               Text(
-                                item.category?.name ?? '',
+                                item.category?.name ?? '-',
                                 style: context.textStyles.textStyle12.copyWith(
                                   fontWeight: FontWeight.w500,
-                                  color: isSelected ? AppColors.cTextDark : AppColors.cTextLight,
+                                  color: isSelected
+                                      ? AppColors.cTextDark
+                                      : AppColors.cTextLight,
                                   height: 1,
                                 ),
                               ),
@@ -142,7 +160,10 @@ class _SelectBudgetAlertWidgetState extends State<_SelectBudgetAlertWidget> {
                         selectedItemBuilder: (item, index) {
                           return Row(
                             children: [
-                              Text(item.title, style: context.textStyles.textStyle16),
+                              Text(
+                                item.title,
+                                style: context.textStyles.textStyle16,
+                              ),
                             ],
                           );
                         },
@@ -157,7 +178,7 @@ class _SelectBudgetAlertWidgetState extends State<_SelectBudgetAlertWidget> {
               text: context.strings.save,
               autoResize: false,
               onPressed: () {
-                if(formKey.currentState?.validate() ?? false) {
+                if (formKey.currentState?.validate() ?? false) {
                   context.pop(selected.value);
                 }
               },

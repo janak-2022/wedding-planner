@@ -38,14 +38,17 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
       builder: (context, snapshot, child) {
         return ScaffoldWidget(
           appBar: AppBarWidget(
-            title: snapshot != null ? context.strings.editSupplier : context.strings.addSupplier,
+            title: snapshot != null
+                ? context.strings.editSupplier
+                : context.strings.addSupplier,
             onBack: () => context.pop(snapshot),
           ),
           body: child ?? SizedBox.shrink(),
         );
       },
       child: BlocBuilder<CreateSupplierCubit, CreateSupplierState>(
-        buildWhen: (_, state) => state.maybeWhen(submit: () => false, orElse: () => true),
+        buildWhen: (_, state) =>
+            state.maybeWhen(submit: () => false, orElse: () => true),
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
@@ -65,16 +68,21 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
                       textCapitalization: TextCapitalization.words,
                       inputFormatters: [CapitalizeWordsFormatter()],
                       prefixIcon: SvgPicture.asset(AppIcons.icPersonMale),
-                      validator: (value) => context.validator.validateName(value),
+                      validator: (value) =>
+                          context.validator.validateName(value),
                     ),
                     SizedBox(height: 12),
                     ValueListenableBuilder(
                       valueListenable: cubit.category,
                       builder: (context, snapshot, _) {
-                        final icon = CategoryIcon.fromName(snapshot?.icon ?? '');
+                        final icon = CategoryIcon.fromName(
+                          snapshot?.icon ?? '',
+                        );
 
                         return InputTextWidget(
-                          controller: TextEditingController(text: snapshot?.name ?? ''),
+                          controller: TextEditingController(
+                            text: snapshot?.name ?? '',
+                          ),
                           hintText: context.strings.category,
                           prefixIcon: icon != null
                               ? CategoryIconWidget(icon: icon, size: 24)
@@ -83,10 +91,11 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
                           textInputAction: TextInputAction.next,
                           autoValidateMode: AutovalidateMode.onUserInteraction,
                           onTap: () => _onSelectCategory(context, snapshot),
-                          validator: (value) => context.validator.validateEmptyField(
-                            value,
-                            context.strings.erSelectCategoryInvalid,
-                          ),
+                          validator: (value) =>
+                              context.validator.validateEmptyField(
+                                value,
+                                context.strings.erSelectCategoryInvalid,
+                              ),
                         );
                       },
                     ),
@@ -132,7 +141,8 @@ class _MoreDetailsWidget extends StatelessWidget {
     final cubit = context.read<CreateSupplierCubit>();
 
     return LabelSectionWidget(
-      title: (snapshot) => snapshot ? context.strings.less : context.strings.more,
+      title: (snapshot) =>
+          snapshot ? context.strings.less : context.strings.more,
       autoWidth: true,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -241,7 +251,9 @@ class _SocialMediaWidget extends StatelessWidget {
                       value,
                       style: context.textStyles.textStyle16.copyWith(
                         fontWeight: FontWeight.w500,
-                        color: snapshot == value ? AppColors.cTextDark : AppColors.cTextLight,
+                        color: snapshot == value
+                            ? AppColors.cTextDark
+                            : AppColors.cTextLight,
                       ),
                     ),
                   ],
@@ -256,7 +268,9 @@ class _SocialMediaWidget extends StatelessWidget {
                       value,
                       style: context.textStyles.textStyle16.copyWith(
                         fontWeight: FontWeight.w500,
-                        color: snapshot == value ? AppColors.cTextDark : AppColors.cTextLight,
+                        color: snapshot == value
+                            ? AppColors.cTextDark
+                            : AppColors.cTextLight,
                       ),
                     ),
                   ],
@@ -323,14 +337,17 @@ class _OtherDetailsWidget extends StatelessWidget {
           ValueListenableBuilder(
             valueListenable: cubit.budget,
             builder: (context, snapshot, child) {
-              return snapshot != null && child != null ? child : SizedBox.shrink();
+              return snapshot != null && child != null
+                  ? child
+                  : SizedBox.shrink();
             },
             child: ValueListenableBuilder(
               valueListenable: cubit.payments,
               builder: (context, snapshot, _) {
                 return PaymentsWidget(
                   items: snapshot,
-                  onTap: (item) => cubit.showCreatePaymentAlert(context, item: item),
+                  onTap: (item) =>
+                      cubit.showCreatePaymentAlert(context, item: item),
                 );
               },
             ),
@@ -369,8 +386,10 @@ class _SupplierStatusWidget extends StatelessWidget {
           onTabSelected: (value, index) {
             cubit.status.value = SupplierStatus.values[index];
           },
-          validator: (value) =>
-              context.validator.validateEmptyField(value, context.strings.erSupplierStatus),
+          validator: (value) => context.validator.validateEmptyField(
+            value,
+            context.strings.erSupplierStatus,
+          ),
         );
       },
     );
@@ -416,7 +435,10 @@ class _SupplierRatingWidget extends StatelessWidget {
                 itemPadding: EdgeInsets.symmetric(horizontal: 4),
                 itemBuilder: (context, _) => SvgPicture.asset(
                   AppIcons.icStarFill,
-                  colorFilter: ColorFilter.mode(Theme.of(context).primaryColor, BlendMode.srcATop),
+                  colorFilter: ColorFilter.mode(
+                    Theme.of(context).primaryColor,
+                    BlendMode.srcATop,
+                  ),
                 ),
                 onRatingUpdate: (rating) => cubit.rating.value = rating,
               );
@@ -441,7 +463,12 @@ class _BudgetLinkWidget extends StatelessWidget {
           width: double.infinity,
           child: TextButton.icon(
             style: TextButton.styleFrom(
-              padding: const EdgeInsets.all(12),
+              padding: EdgeInsets.only(
+                left: 12,
+                top: snapshot != null ? 2 : 12,
+                right: 2,
+                bottom: snapshot != null ? 2 : 12,
+              ),
               alignment: Alignment.centerLeft,
               backgroundColor: Theme.of(context).primaryColor.withAlpha(80),
               shape: RoundedRectangleBorder(
@@ -461,7 +488,8 @@ class _BudgetLinkWidget extends StatelessWidget {
               children: [
                 ProfileBuilderWidget(
                   builder: (context, data) {
-                    final remaining = '${snapshot?.budgetRemaining}${data.getCurrency().symbol}';
+                    final remaining =
+                        '${snapshot?.budgetRemaining}${data.getCurrency().symbol}';
 
                     return Text(
                       snapshot != null
@@ -479,6 +507,26 @@ class _BudgetLinkWidget extends StatelessWidget {
                     color: AppColors.cBlueColor,
                   ),
                 ),
+                Spacer(),
+                snapshot != null
+                    ? IconButton(
+                        icon: Icon(
+                          Icons.close_rounded,
+                          color: AppColors.cTextLight,
+                        ),
+                        style: IconButton.styleFrom(
+                          iconSize: 24,
+                          padding: EdgeInsets.symmetric(
+                            vertical: 6,
+                            horizontal: 6,
+                          ),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        ),
+                        padding: EdgeInsets.zero,
+                        onPressed: () {},
+                      )
+                    : SizedBox.shrink(),
               ],
             ),
           ),
@@ -517,7 +565,10 @@ class _ButtonContainerWidget extends StatelessWidget {
                         AppIcons.icDelete,
                         width: 18,
                         height: 18,
-                        colorFilter: ColorFilter.mode(AppColors.cRed, BlendMode.srcIn),
+                        colorFilter: ColorFilter.mode(
+                          AppColors.cRed,
+                          BlendMode.srcIn,
+                        ),
                       ),
                       style: TextButton.styleFrom(
                         foregroundColor: AppColors.cRed,
