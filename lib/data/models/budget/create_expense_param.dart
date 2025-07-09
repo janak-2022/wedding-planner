@@ -23,6 +23,7 @@ abstract class CreateExpenseParam with _$CreateExpenseParam {
     @JsonKey(toJson: _emptyToNull) String? notes,
     @JsonKey(toJson: _toLength) List<String>? attachments,
     @Default([]) List<PaymentParam>? payments,
+    @JsonKey(toJson: _emptyToNull) String? supplier,
   }) = _CreateExpenseParam;
 
   factory CreateExpenseParam.fromJson(Map<String, dynamic> json) =>

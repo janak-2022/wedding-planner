@@ -79,6 +79,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
         }).toList();
 
         this.payments.value = payments ?? [];
+        this.supplier.value = response.data?.supplier;
 
         emit(const CreateExpenseState.success());
       },
@@ -138,6 +139,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
       status: status.value.name,
       attachments: attachments.isNotEmpty ? attachments : null,
       payments: payments.isNotEmpty ? payments : null,
+      supplier: supplier.value?.id,
     );
   }
 

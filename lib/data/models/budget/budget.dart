@@ -23,6 +23,7 @@ abstract class Budget with _$Budget {
     Payment? payment,
     DateTime? date,
     Wedding? wedding,
+    Supplier? supplier,
     @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool selected,
   }) = _Budget;
 
