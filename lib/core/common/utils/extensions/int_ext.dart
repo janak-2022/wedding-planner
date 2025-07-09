@@ -1,9 +1,9 @@
 extension IntExt on num {
-  String formatAmount() {
+  String formatAmount({bool allowDecimal = true}) {
     String format(num n, String suffix) {
-      final formatted = (n % 1 == 0)
-          ? n.toStringAsFixed(0)
-          : n.toStringAsFixed(1);
+      final formatted = allowDecimal
+          ? (n % 1 == 0 ? n.toStringAsFixed(0) : n.toStringAsFixed(1))
+          : n.toStringAsFixed(0);
       return '$formatted$suffix';
     }
 
@@ -14,7 +14,9 @@ extension IntExt on num {
     } else if (this >= 1e3) {
       return format(this / 1e3, 'K');
     } else {
-      return this.toString();
+      return allowDecimal
+          ? (this % 1 == 0 ? toStringAsFixed(0) : toStringAsFixed(1))
+          : toStringAsFixed(0);
     }
   }
 }

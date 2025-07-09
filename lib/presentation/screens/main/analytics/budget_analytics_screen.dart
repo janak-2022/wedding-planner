@@ -175,7 +175,7 @@ class _AnalyticsStatusWidget extends StatelessWidget {
         planning: () => context.strings.planning,
       );
 
-      return ChartData(value: e.count, label: status ?? context.strings.notSelected);
+      return ChartData(value: e.totalAllocated, label: status ?? context.strings.notSelected);
     }).toList();
 
     items.sort((a, b) {

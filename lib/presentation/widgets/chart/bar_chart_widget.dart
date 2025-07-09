@@ -52,10 +52,10 @@ class BarChartWidget extends StatelessWidget {
               sideTitles: SideTitles(
                 showTitles: true,
                 interval: getInterval(data),
-                reservedSize: 20,
+                reservedSize: 26,
                 getTitlesWidget: (value, meta) {
                   return Text(
-                    value.toInt().toString(),
+                    value.formatAmount(allowDecimal: false).toString(),
                     style: context.textStyles.textStyle10.copyWith(
                       fontWeight: FontWeight.w700,
                       color: AppColors.cTextLight,
