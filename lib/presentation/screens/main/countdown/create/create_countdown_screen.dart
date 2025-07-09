@@ -44,11 +44,14 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                     children: [
                       child ?? SizedBox.shrink(),
                       const SizedBox(height: 10),
-                      DatePickerWidget(
+                      DateTimePickerWidget(
+                        key: snapshot.date != null
+                            ? ValueKey(snapshot.date)
+                            : null,
                         selected: snapshot.date,
                         hintText: context.strings.dateAndTime,
-                        onDateChange: (date) {
-                          cubit.data.value = snapshot.copyWith(date: date);
+                        onDateTimeChanged: (dateTime) {
+                          cubit.data.value = snapshot.copyWith(date: dateTime);
                         },
                         validator: (value) =>
                             context.validator.validateEmptyField(
