@@ -865,11 +865,19 @@ abstract interface class Translation {
 
   String get linkToBudgetConfirmationMessage;
 
+  String get linkToSupplier;
+
+  String get linkToSupplierConfirmationMessage;
+
   String get yesMergeWithExisting;
 
   String get noCreateNewBudget;
 
+  String get noCreateNewSupplier;
+
   String get linkToBudgetMessage;
+
+  String get linkToSupplierMessage;
 
   String get selectYourBudget;
 
@@ -992,4 +1000,6 @@ abstract interface class Translation {
   String get deleteCountdownMessage;
 
   String get selectTemplate;
+
+  String get supplierAlreadyAdded;
 }

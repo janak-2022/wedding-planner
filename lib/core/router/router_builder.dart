@@ -553,10 +553,9 @@ class SupplierRoute extends GoRouteData with _$SupplierRoute {
   path: '${RoutesNames.root}${RoutesNames.createSupplier}',
 )
 class CreateSupplierRoute extends GoRouteData with _$CreateSupplierRoute {
-  const CreateSupplierRoute({this.id, this.title});
+  const CreateSupplierRoute({this.id});
 
   final String? id;
-  final String? title;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {

@@ -1,11 +1,12 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class GetSuppliersUC extends UseCaseWithParams<List<SupplierGroup>, PaginationParams> {
+class GetSuppliersUC
+    extends UseCaseWithParams<List<Supplier>, PaginationParams> {
   const GetSuppliersUC(this._repository);
 
   final SupplierRepository _repository;
 
   @override
-  ResultFuture<List<SupplierGroup>> call(PaginationParams params) =>
-      _repository.getSuppliers(params);
+  ResultFuture<List<Supplier>> call(PaginationParams param) =>
+      _repository.getSuppliers(param);
 }

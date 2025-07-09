@@ -104,57 +104,9 @@ class _SelectBudgetAlertWidgetState extends State<_SelectBudgetAlertWidget> {
                             ? context.strings.erSelectBudget
                             : null,
                         itemBuilder: (item, index) {
-                          final isSelected = value?.id == item.id;
-
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Row(
-                                children: [
-                                  Text(
-                                    item.title,
-                                    style: context.textStyles.textStyle16
-                                        .copyWith(
-                                          fontWeight: FontWeight.w600,
-                                          color: isSelected
-                                              ? AppColors.cTextDark
-                                              : AppColors.cTextLight,
-                                          height: 1,
-                                        ),
-                                  ),
-                                  Spacer(),
-                                  CurrencyIconWidget(
-                                    size: 12,
-                                    color: isSelected
-                                        ? AppColors.cTextDark
-                                        : AppColors.cTextLight,
-                                  ),
-                                  Text(
-                                    item.budgetAllocated.toString(),
-                                    style: context.textStyles.textStyle12
-                                        .copyWith(
-                                          fontWeight: FontWeight.w500,
-                                          color: isSelected
-                                              ? AppColors.cTextDark
-                                              : AppColors.cTextLight,
-                                          height: 0.5,
-                                        ),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(height: 6),
-                              Text(
-                                item.category?.name ?? '-',
-                                style: context.textStyles.textStyle12.copyWith(
-                                  fontWeight: FontWeight.w500,
-                                  color: isSelected
-                                      ? AppColors.cTextDark
-                                      : AppColors.cTextLight,
-                                  height: 1,
-                                ),
-                              ),
-                            ],
+                          return _BudgetItemWidget(
+                            item: item,
+                            selected: value?.id == item.id,
                           );
                         },
                         selectedItemBuilder: (item, index) {
@@ -186,6 +138,57 @@ class _SelectBudgetAlertWidgetState extends State<_SelectBudgetAlertWidget> {
           ],
         );
       },
+    );
+  }
+}
+
+class _BudgetItemWidget extends StatelessWidget {
+  const _BudgetItemWidget({required this.item, required this.selected});
+
+  final Budget item;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Row(
+          children: [
+            Text(
+              item.title,
+              style: context.textStyles.textStyle16.copyWith(
+                fontWeight: FontWeight.w600,
+                color: selected ? AppColors.cTextDark : AppColors.cTextLight,
+                height: 1,
+              ),
+            ),
+            Spacer(),
+            CurrencyIconWidget(
+              size: 12,
+              color: selected ? AppColors.cTextDark : AppColors.cTextLight,
+            ),
+            Text(
+              item.budgetAllocated.toString(),
+              style: context.textStyles.textStyle12.copyWith(
+                fontWeight: FontWeight.w500,
+                color: selected ? AppColors.cTextDark : AppColors.cTextLight,
+                height: 0.5,
+              ),
+            ),
+          ],
+        ),
+        SizedBox(height: 6),
+        Text(
+          item.category?.name ?? '-',
+          style: context.textStyles.textStyle12.copyWith(
+            fontWeight: FontWeight.w500,
+            color: selected ? AppColors.cTextDark : AppColors.cTextLight,
+            height: 1,
+          ),
+        ),
+      ],
     );
   }
 }

@@ -15,7 +15,7 @@ class SupplierCubit extends Cubit<SupplierState> {
     this._exportUC,
   ) : super(const SupplierState.initial());
 
-  final GetSuppliersUC _getSuppliersUC;
+  final GetSupplierGroupsUC _getSuppliersUC;
   final MoveSuppliersUC _moveSuppliersUC;
   final DeleteSuppliersUC _deleteSuppliersUC;
   final GetCountsUC _getCountsUC;

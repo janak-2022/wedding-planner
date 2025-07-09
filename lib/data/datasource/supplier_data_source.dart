@@ -4,7 +4,9 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class SupplierDataSource {
   const SupplierDataSource();
 
-  Future<List<SupplierGroup>> getSuppliers(PaginationParams params);
+  Future<List<Supplier>> getSuppliers(PaginationParams params);
+
+  Future<List<SupplierGroup>> getSupplierGroups(PaginationParams params);
 
   Future<GenericResponse<Supplier>> createSupplier(SupplierParams params);
 
@@ -31,7 +33,7 @@ class SupplierDataSourceImpl implements SupplierDataSource {
   final MasterService _service;
 
   @override
-  Future<List<SupplierGroup>> getSuppliers(PaginationParams params) async {
+  Future<List<Supplier>> getSuppliers(PaginationParams params) async {
     try {
       final response = await request(_networkInfo, () {
         return _apis.getSuppliers(params);
@@ -46,7 +48,24 @@ class SupplierDataSourceImpl implements SupplierDataSource {
   }
 
   @override
-  Future<GenericResponse<Supplier>> createSupplier(SupplierParams params) async {
+  Future<List<SupplierGroup>> getSupplierGroups(PaginationParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _apis.getSupplierGroups(params);
+      });
+
+      return response.data?.docs ?? [];
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<GenericResponse<Supplier>> createSupplier(
+    SupplierParams params,
+  ) async {
     try {
       final response = await request(_networkInfo, () {
         return _apis.createSupplier(params);
@@ -83,7 +102,9 @@ class SupplierDataSourceImpl implements SupplierDataSource {
   }
 
   @override
-  Future<GenericResponse<Supplier>> updateSupplier(SupplierParams params) async {
+  Future<GenericResponse<Supplier>> updateSupplier(
+    SupplierParams params,
+  ) async {
     try {
       final response = await request(_networkInfo, () {
         return _apis.updateSupplier(params.id ?? '', params);
@@ -202,7 +223,9 @@ class SupplierDataSourceImpl implements SupplierDataSource {
   }
 
   @override
-  Future<PaginationData<Supplier>> searchSupplier(PaginationParams params) async {
+  Future<PaginationData<Supplier>> searchSupplier(
+    PaginationParams params,
+  ) async {
     try {
       final response = await request(_networkInfo, () {
         return _apis.searchSupplier(params.page, params.limit, params);

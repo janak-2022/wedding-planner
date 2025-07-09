@@ -313,43 +313,79 @@ class _BudgetPendingPaymentWidget extends StatelessWidget {
 class _BudgetSupplierWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: TextButton.icon(
-        style: TextButton.styleFrom(
-          padding: const EdgeInsets.all(12),
-          alignment: Alignment.centerLeft,
-          backgroundColor: Theme.of(context).primaryColor.withAlpha(80),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
-        ),
-        onPressed: () {},
-        icon: SvgPicture.asset(
-          AppIcons.icSupplierActive,
-          colorFilter: ColorFilter.mode(
-            Theme.of(context).primaryColor,
-            BlendMode.srcIn,
-          ),
-        ),
-        label: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              context.strings.gotoSupplier,
-              style: context.textStyles.textStyle12,
-            ),
-            SizedBox(width: 6),
-            Text(
-              'Cinderella Dresses',
-              style: context.textStyles.textStyle12.copyWith(
-                fontWeight: FontWeight.w600,
-                color: AppColors.cBlueColor,
+    final cubit = context.read<CreateExpenseCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.supplier,
+      builder: (context, snapshot, _) {
+        return SizedBox(
+          width: double.infinity,
+          child: TextButton.icon(
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.only(
+                left: 12,
+                top: snapshot != null ? 2 : 12,
+                right: 2,
+                bottom: snapshot != null ? 2 : 12,
+              ),
+              alignment: Alignment.centerLeft,
+              backgroundColor: Theme.of(context).primaryColor.withAlpha(80),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
               ),
             ),
-          ],
-        ),
-      ),
+            onPressed: () => cubit.onLinkSupplier(context),
+            icon: SvgPicture.asset(
+              AppIcons.icSupplierActive,
+              colorFilter: ColorFilter.mode(
+                Theme.of(context).primaryColor,
+                BlendMode.srcIn,
+              ),
+            ),
+            label: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  snapshot != null
+                      ? context.strings.gotoSupplier
+                      : context.strings.supplierAlreadyAdded,
+                  style: context.textStyles.textStyle12,
+                ),
+                SizedBox(width: 6),
+                Text(
+                  snapshot != null
+                      ? snapshot.fullName
+                      : context.strings.linkNow,
+                  style: context.textStyles.textStyle12.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.cBlueColor,
+                  ),
+                ),
+                Spacer(),
+                snapshot != null
+                    ? IconButton(
+                        icon: Icon(
+                          Icons.close_rounded,
+                          color: AppColors.cTextLight,
+                        ),
+                        style: IconButton.styleFrom(
+                          iconSize: 24,
+                          padding: EdgeInsets.symmetric(
+                            vertical: 6,
+                            horizontal: 6,
+                          ),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        ),
+                        padding: EdgeInsets.zero,
+                        onPressed: () => cubit.supplier.value = null,
+                      )
+                    : SizedBox.shrink(),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

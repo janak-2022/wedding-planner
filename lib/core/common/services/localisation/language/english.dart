@@ -1361,14 +1361,28 @@ class English implements Translation {
       'Do you want to merge the item with the existing budget?';
 
   @override
+  String get linkToSupplier => 'Link to Supplier';
+
+  @override
+  String get linkToSupplierConfirmationMessage =>
+      'Do you want to merge the item with the existing supplier?';
+
+  @override
   String get yesMergeWithExisting => 'Yes, Merge with Existing Item';
 
   @override
   String get noCreateNewBudget => 'No. Create a New Budget';
 
   @override
+  String get noCreateNewSupplier => 'No. Create a New Supplier';
+
+  @override
   String get linkToBudgetMessage =>
       'Link this supplier with the existing budget, Please search for budget title';
+
+  @override
+  String get linkToSupplierMessage =>
+      'Link this budget with the existing supplier, Please search for supplier name';
 
   @override
   String get selectYourBudget => 'Select your budget';
@@ -1559,4 +1573,7 @@ class English implements Translation {
 
   @override
   String get selectTemplate => 'Select Template';
+
+  @override
+  String get supplierAlreadyAdded => 'Supplier already added?';
 }

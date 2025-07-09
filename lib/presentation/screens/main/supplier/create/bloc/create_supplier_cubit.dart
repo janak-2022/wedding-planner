@@ -85,7 +85,8 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
         email.text = response.data?.email ?? '';
         address.text = response.data?.address ?? '';
         socialMediaType.value = response.data?.socialMedia.firstOrNull?.name;
-        socialMediaLink.text = response.data?.socialMedia.firstOrNull?.link ?? '';
+        socialMediaLink.text =
+            response.data?.socialMedia.firstOrNull?.link ?? '';
         website.text = response.data?.website ?? '';
         favourite.value = response.data?.isFavorite ?? false;
         rating.value = ratingToJson(
@@ -213,16 +214,14 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   Future<void> onLinkBudget(BuildContext context) async {
     if (budget.value != null) {
       context.read<ThemeCubit>().changeTheme(ThemeType.pink);
-      final id = this.budget.value?.id;
-      final title = this.budget.value?.title;
-      final budget = await CreateExpenseRoute(
-        id: id,
-        title: title,
+      final result = await CreateExpenseRoute(
+        id: budget.value?.id,
+        title: budget.value?.title,
       ).push<Budget>(context);
       context.read<ThemeCubit>().changeTheme(ThemeType.orange);
-      if (budget != null) {
-        this.budget.value = budget;
-        this.payments.value = budget.paymentParams;
+      if (result != null) {
+        budget.value = result;
+        payments.value = result.paymentParams;
       }
     } else {
       final result = await showBudgetLinkAlert(context);

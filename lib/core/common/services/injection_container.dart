@@ -264,6 +264,7 @@ void _diUseCases() {
 
   // Supplier Use Cases
   _registerSingleton(() => GetSuppliersUC(sl()));
+  _registerSingleton(() => GetSupplierGroupsUC(sl()));
   _registerSingleton(() => CreateSupplierUC(sl()));
   _registerSingleton(() => UpdateSupplierUC(sl()));
   _registerSingleton(() => DeleteSupplierUC(sl()));
@@ -325,7 +326,9 @@ void _diPresentations() {
 
   // Budgets Cubit
   _registerFactory(() => BudgetCubit(sl(), sl(), sl(), sl(), sl(), sl()));
-  _registerFactory(() => CreateExpenseCubit(sl(), sl(), sl(), sl(), sl()));
+  _registerFactory(
+    () => CreateExpenseCubit(sl(), sl(), sl(), sl(), sl(), sl()),
+  );
   _registerFactory(() => SearchBudgetCubit(sl(), sl()));
 
   // Suppliers Cubit

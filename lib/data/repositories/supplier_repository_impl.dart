@@ -7,7 +7,7 @@ class SupplierRepositoryImpl implements SupplierRepository {
   final SupplierDataSource _dataSource;
 
   @override
-  ResultFuture<List<SupplierGroup>> getSuppliers(PaginationParams params) async {
+  ResultFuture<List<Supplier>> getSuppliers(PaginationParams params) async {
     try {
       final result = await _dataSource.getSuppliers(params);
       return Right(result);
@@ -19,7 +19,23 @@ class SupplierRepositoryImpl implements SupplierRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<Supplier>> createSupplier(SupplierParams params) async {
+  ResultFuture<List<SupplierGroup>> getSupplierGroups(
+    PaginationParams params,
+  ) async {
+    try {
+      final result = await _dataSource.getSupplierGroups(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<GenericResponse<Supplier>> createSupplier(
+    SupplierParams params,
+  ) async {
     try {
       final result = await _dataSource.createSupplier(params);
       return Right(result);
@@ -31,7 +47,9 @@ class SupplierRepositoryImpl implements SupplierRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<Supplier>> updateSupplier(SupplierParams params) async {
+  ResultFuture<GenericResponse<Supplier>> updateSupplier(
+    SupplierParams params,
+  ) async {
     try {
       final result = await _dataSource.updateSupplier(params);
       return Right(result);
@@ -55,7 +73,9 @@ class SupplierRepositoryImpl implements SupplierRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<Supplier>> getSupplierDetails(String params) async {
+  ResultFuture<GenericResponse<Supplier>> getSupplierDetails(
+    String params,
+  ) async {
     try {
       final result = await _dataSource.getSupplierDetails(params);
       return Right(result);

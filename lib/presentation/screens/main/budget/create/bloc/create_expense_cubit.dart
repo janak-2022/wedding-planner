@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -10,14 +11,15 @@ part 'create_expense_state.dart';
 
 class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   CreateExpenseCubit(
+    this._getSuppliersUC,
     this._createBudgetUC,
     this._updateBudgetUC,
     this._deleteBudgetUC,
     this._budgetDetailsUC,
-
     this._deleteAttachmentUC,
   ) : super(const CreateExpenseState.initial());
 
+  final GetSuppliersUC _getSuppliersUC;
   final CreateBudgetUC _createBudgetUC;
   final UpdateBudgetUC _updateBudgetUC;
   final DeleteBudgetUC _deleteBudgetUC;
@@ -27,6 +29,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   final formKey = GlobalKey<FormState>();
 
   final budget = ValueNotifier<Budget?>(null);
+  final supplier = ValueNotifier<Supplier?>(null);
 
   final title = TextEditingController();
   final amount = TextEditingController();
@@ -46,7 +49,9 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   }
 
   Future<void> onSelectCategory(BuildContext context) async {
-    final result = await CategoriesRoute($extra: category.value).push<Category?>(context);
+    final result = await CategoriesRoute(
+      $extra: category.value,
+    ).push<Category?>(context);
     if (result != null) {
       category.value = result;
     }
@@ -115,7 +120,10 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   }
 
   CreateExpenseParam _getCreateExpenseParams() {
-    final attachments = this.attachments.value.where((e) => e.isLocalFile).map((e) => e).toList();
+    final attachments = this.attachments.value
+        .where((e) => e.isLocalFile)
+        .map((e) => e)
+        .toList();
 
     final payments = this.payments.value.map((element) {
       final exist = budget.value?.payments.any((e) => e.id == element.id);
@@ -185,12 +193,42 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   Future<void> onDeleteAttachment(BuildContext context, String value) async {
     LoadingDialog(context).show();
 
-    (await _deleteAttachmentUC(value)).fold((error) => LoadingDialog(context).hide(), (response) {
-      LoadingDialog(context).hide();
-      final item = attachments.value.firstWhereOrNull((e) => e == value);
-      if (item != null && item == value) {
-        attachments.value = [...attachments.value]..remove(item);
+    (await _deleteAttachmentUC(value)).fold(
+      (error) => LoadingDialog(context).hide(),
+      (response) {
+        LoadingDialog(context).hide();
+        final item = attachments.value.firstWhereOrNull((e) => e == value);
+        if (item != null && item == value) {
+          attachments.value = [...attachments.value]..remove(item);
+        }
+      },
+    );
+  }
+
+  Future<void> onLinkSupplier(BuildContext context) async {
+    if (supplier.value != null) {
+      context.read<ThemeCubit>().changeTheme(ThemeType.orange);
+      final id = this.supplier.value?.id;
+      final result = await CreateSupplierRoute(id: id).push<Supplier>(context);
+      context.read<ThemeCubit>().changeTheme(ThemeType.pink);
+      if (result != null) {
+        this.supplier.value = result;
       }
-    });
+    } else {
+      final result = await showSupplierLinkAlert(context);
+      if (result == true) {
+        final supplier = await showSelectSupplierAlert(context, _getSuppliersUC);
+        if (supplier != null) {
+          this.supplier.value = supplier;
+        }
+      } else if (result == false) {
+        context.read<ThemeCubit>().changeTheme(ThemeType.orange);
+        final supplier = await CreateSupplierRoute().push<Supplier>(context);
+        context.read<ThemeCubit>().changeTheme(ThemeType.pink);
+        if (supplier != null) {
+          this.supplier.value = supplier;
+        }
+      }
+    }
   }
 }

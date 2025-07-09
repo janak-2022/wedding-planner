@@ -3,7 +3,9 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class SupplierRepository {
   const SupplierRepository();
 
-  ResultFuture<List<SupplierGroup>> getSuppliers(PaginationParams params);
+  ResultFuture<List<Supplier>> getSuppliers(PaginationParams params);
+
+  ResultFuture<List<SupplierGroup>> getSupplierGroups(PaginationParams params);
 
   ResultFuture<GenericResponse<Supplier>> createSupplier(SupplierParams params);
 
