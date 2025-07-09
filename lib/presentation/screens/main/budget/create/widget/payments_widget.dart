@@ -16,7 +16,9 @@ class PaymentsWidget extends StatelessWidget {
           children: [
             Text(
               context.strings.payment,
-              style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+              style: context.textStyles.textStyle16.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
             SizedBox(width: 4),
             InfoIconWidget(size: 16, onTap: () {}),
@@ -33,7 +35,8 @@ class PaymentsWidget extends StatelessWidget {
                         shrinkWrap: true,
                         physics: NeverScrollableScrollPhysics(),
                         itemCount: items.length,
-                        separatorBuilder: (_, _) => Divider(height: 20, thickness: 1),
+                        separatorBuilder: (_, _) =>
+                            Divider(height: 20, thickness: 1),
                         itemBuilder: (context, index) {
                           return InkWell(
                             splashColor: Colors.transparent,
@@ -84,11 +87,15 @@ class PaymentItemWidget extends StatelessWidget {
           children: [
             Text(
               item.title,
-              style: context.textStyles.textStyle14.copyWith(fontWeight: FontWeight.w600),
+              style: context.textStyles.textStyle14.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
             ),
             Text(
               item.dueDate?.todMMMYy() ?? '',
-              style: context.textStyles.textStyle14.copyWith(color: AppColors.cTextLight),
+              style: context.textStyles.textStyle14.copyWith(
+                color: AppColors.cTextLight,
+              ),
             ),
           ],
         ),

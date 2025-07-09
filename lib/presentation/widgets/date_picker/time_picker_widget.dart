@@ -23,6 +23,7 @@ class TimePickerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InputTextWidget(
+      key: selected != null ? ValueKey(selected) : null,
       controller: TextEditingController(text: _formatTime(selected)),
       hintText: hintText,
       keyboardType: TextInputType.text,

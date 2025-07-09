@@ -1,4 +1,3 @@
-import 'package:bloc/bloc.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -150,7 +149,7 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   }) async {
     final result = await showFixedHeightBottomSheetDialog<PaymentParam>(
       context,
-      fixedHeight: 550,
+      fixedHeight: 500,
       child: CreatePaymentWidget(payment: item, status: status),
     );
 
@@ -219,7 +218,10 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
     } else {
       final result = await showSupplierLinkAlert(context);
       if (result == true) {
-        final supplier = await showSelectSupplierAlert(context, _getSuppliersUC);
+        final supplier = await showSelectSupplierAlert(
+          context,
+          _getSuppliersUC,
+        );
         if (supplier != null) {
           this.supplier.value = supplier;
         }

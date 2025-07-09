@@ -109,7 +109,6 @@ class _DateTimeWidget extends StatelessWidget {
     final cubit = context.read<CreateCountdownCubit>();
 
     return DateTimePickerWidget(
-      key: date != null ? ValueKey(date) : null,
       selected: date,
       hintText: context.strings.dateAndTime,
       onDateTimeChanged: (dateTime) {

@@ -143,7 +143,7 @@ class _SearchItemWidget extends StatelessWidget {
                 ),
               ),
               Spacer(),
-              ?item.status?.when(
+              item.status.when(
                 paid: () => ColoredLabelWidget(
                   text: context.strings.paid,
                   background: Theme.of(context).primaryColor,

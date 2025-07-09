@@ -1579,4 +1579,8 @@ class English implements Translation {
 
   @override
   String get saveConfirmationMessage => 'Do you want to save your changes before leaving this screen?';
+
+  @override
+  String get erPaymentTypeInvalid =>
+      'Please select payment status Pending or Paid to proceed.';
 }

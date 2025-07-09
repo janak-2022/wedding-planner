@@ -268,7 +268,7 @@ class _CustomDropdownButton2State<T> extends State<CustomDropdownButton2<T>> {
           ),
         ),
         buttonStyleData: ButtonStyleData(
-          overlayColor: MaterialStateProperty.all(Colors.transparent),
+          overlayColor: WidgetStateProperty.all(Colors.transparent),
         ),
         menuItemStyleData: MenuItemStyleData(
           height: widget.itemHeight ?? kMinInteractiveDimension,

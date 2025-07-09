@@ -381,28 +381,27 @@ class _BudgetCategoryWidget extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      item.status?.when(
-                            paid: () => ColoredLabelWidget(
-                              text: context.strings.paid,
-                              background: Theme.of(context).primaryColor,
-                              foreground: Colors.white,
-                            ),
-                            booked: () => ColoredLabelWidget(
-                              text: context.strings.pending,
-                              background: Theme.of(
-                                context,
-                              ).primaryColor.withAlpha(100),
-                              foreground: Theme.of(context).primaryColorDark,
-                            ),
-                            planning: () => ColoredLabelWidget(
-                              text: context.strings.pending,
-                              background: Theme.of(
-                                context,
-                              ).primaryColor.withAlpha(100),
-                              foreground: Theme.of(context).primaryColorDark,
-                            ),
-                          ) ??
-                          SizedBox.shrink(),
+                      item.status.when(
+                        paid: () => ColoredLabelWidget(
+                          text: context.strings.paid,
+                          background: Theme.of(context).primaryColor,
+                          foreground: Colors.white,
+                        ),
+                        booked: () => ColoredLabelWidget(
+                          text: context.strings.pending,
+                          background: Theme.of(
+                            context,
+                          ).primaryColor.withAlpha(100),
+                          foreground: Theme.of(context).primaryColorDark,
+                        ),
+                        planning: () => ColoredLabelWidget(
+                          text: context.strings.pending,
+                          background: Theme.of(
+                            context,
+                          ).primaryColor.withAlpha(100),
+                          foreground: Theme.of(context).primaryColorDark,
+                        ),
+                      ),
                     ],
                   ),
                   SizedBox(height: 8),

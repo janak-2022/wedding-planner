@@ -249,7 +249,7 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   }) async {
     final result = await showFixedHeightBottomSheetDialog<PaymentParam>(
       context,
-      fixedHeight: 550,
+      fixedHeight: 500,
       child: CreatePaymentWidget(payment: item, status: budget.value?.status),
     );
 

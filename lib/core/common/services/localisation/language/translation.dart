@@ -1004,4 +1004,6 @@ abstract interface class Translation {
   String get supplierAlreadyAdded;
 
   String get saveConfirmationMessage;
+
+  String get erPaymentTypeInvalid;
 }

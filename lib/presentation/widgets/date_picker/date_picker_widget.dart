@@ -23,6 +23,7 @@ class DatePickerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InputTextWidget(
+      key: selected != null ? ValueKey(selected) : null,
       controller: TextEditingController(text: selected?.todMMMYyyy() ?? ''),
       hintText: hintText,
       keyboardType: TextInputType.text,

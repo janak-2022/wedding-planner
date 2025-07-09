@@ -44,19 +44,23 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
 
   Future<void> _onSavePayment(BuildContext context) async {
     if (formKey.currentState?.validate() ?? false) {
-      final id = DateTime.now().millisecondsSinceEpoch.toString();
+      if (paymentType.value != null) {
+        final id = DateTime.now().millisecondsSinceEpoch.toString();
 
-      final data = (widget.payment ?? PaymentParam(id: id)).copyWith(
-        title: title.text.trim(),
-        amount: int.tryParse(amount.text.trim()) ?? 0,
-        dueDate: dueDate.value,
-        status: paymentType.value,
-        paidDate: paymentType.value == PaymentStatus.paid
-            ? paymentDate.value
-            : null,
-      );
+        final data = (widget.payment ?? PaymentParam(id: id)).copyWith(
+          title: title.text.trim(),
+          amount: int.tryParse(amount.text.trim()) ?? 0,
+          dueDate: dueDate.value,
+          status: paymentType.value,
+          paidDate: paymentType.value == PaymentStatus.paid
+              ? paymentDate.value
+              : null,
+        );
 
-      context.pop(data);
+        context.pop(data);
+      } else {
+        context.strings.erPaymentTypeInvalid.showToast();
+      }
     }
   }
 
@@ -94,6 +98,7 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
               prefixIcon: SvgPicture.asset(AppIcons.icTaskTitle),
               textInputAction: TextInputAction.next,
               keyboardType: TextInputType.text,
+              autoValidateMode: AutovalidateMode.onUserInteraction,
               textCapitalization: TextCapitalization.words,
               inputFormatters: [CapitalizeWordsFormatter()],
               validator: (value) {
@@ -108,6 +113,7 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
               controller: amount,
               hintText: context.strings.paymentAmount,
               prefixIcon: CurrencyIconWidget(),
+              autoValidateMode: AutovalidateMode.onUserInteraction,
               textInputAction: TextInputAction.next,
               keyboardType: TextInputType.number,
               validator: (value) {
@@ -119,84 +125,23 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
             ),
             SizedBox(height: 10),
             ValueListenableBuilder(
-              valueListenable: dueDate,
-              builder: (context, snapshot, _) {
-                return DatePickerWidget(
-                  hintText: context.strings.dueDate,
-                  selected: snapshot,
-                  enablePastDates: true,
-                  validator: (value) => context.validator.validateEmptyField(
-                    value,
-                    context.strings.erDueDateEmpty,
-                  ),
-                  onDateChange: (value) => dueDate.value = value,
-                );
-              },
-            ),
-            SizedBox(height: 10),
-            ValueListenableBuilder(
               valueListenable: paymentType,
-              builder: (context, snapshot, child) {
+              builder: (context, snapshot, _) {
                 return Column(
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Expanded(
-                          child: ButtonWidget(
-                            text: context.strings.pending,
-                            onPressed: () =>
-                                paymentType.value = PaymentStatus.pending,
-                            autoResize: false,
-                            type: snapshot == PaymentStatus.pending
-                                ? ButtonType.elevated
-                                : ButtonType.outline,
-                          ),
-                        ),
-                        SizedBox(width: 10),
-                        Expanded(
-                          child: ButtonWidget(
-                            text: context.strings.paid,
-                            onPressed: () {
-                              if (widget.status == BudgetStatus.planning) {
-                                context.strings.erPlanningPaymentStatus
-                                    .showToast();
-                              } else {
-                                paymentType.value = PaymentStatus.paid;
-                              }
-                            },
-                            autoResize: false,
-                            type: snapshot == PaymentStatus.paid
-                                ? ButtonType.elevated
-                                : ButtonType.outline,
-                          ),
-                        ),
-                      ],
+                    _PaymentButtonsWidget(
+                      status: widget.status,
+                      paymentType: snapshot,
+                      onSelect: (value) => paymentType.value = value,
                     ),
-                    snapshot == PaymentStatus.paid
-                        ? Padding(
-                            padding: const EdgeInsets.only(top: 10),
-                            child: child ?? SizedBox.shrink(),
-                          )
-                        : SizedBox.shrink(),
+                    _DateWidget(
+                      status: snapshot,
+                      dueDate: dueDate,
+                      paymentDate: paymentDate,
+                    ),
                   ],
                 );
               },
-              child: ValueListenableBuilder(
-                valueListenable: paymentDate,
-                builder: (context, snapshot, _) {
-                  return DatePickerWidget(
-                    hintText: context.strings.paymentDate,
-                    selected: snapshot,
-                    enablePastDates: true,
-                    validator: (value) => context.validator.validateEmptyField(
-                      value,
-                      context.strings.erPaymentDateEmpty,
-                    ),
-                    onDateChange: (value) => paymentDate.value = value,
-                  );
-                },
-              ),
             ),
             Spacer(),
             ButtonWidget.elevated(
@@ -218,5 +163,109 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
         ),
       ),
     );
+  }
+}
+
+class _PaymentButtonsWidget extends StatelessWidget {
+  const _PaymentButtonsWidget({
+    this.status,
+    this.paymentType,
+    required this.onSelect,
+  });
+
+  final BudgetStatus? status;
+  final PaymentStatus? paymentType;
+  final void Function(PaymentStatus status) onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          child: ButtonWidget(
+            text: context.strings.pending,
+            onPressed: () => onSelect.call(PaymentStatus.pending),
+            autoResize: false,
+            type: paymentType == PaymentStatus.pending
+                ? ButtonType.elevated
+                : ButtonType.outline,
+          ),
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          child: ButtonWidget(
+            text: context.strings.paid,
+            onPressed: () {
+              if (status == BudgetStatus.planning) {
+                context.strings.erPlanningPaymentStatus.showToast();
+              } else {
+                onSelect.call(PaymentStatus.paid);
+              }
+            },
+            autoResize: false,
+            type: paymentType == PaymentStatus.paid
+                ? ButtonType.elevated
+                : ButtonType.outline,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _DateWidget extends StatelessWidget {
+  const _DateWidget({
+    this.status,
+    required this.dueDate,
+    required this.paymentDate,
+  });
+
+  final PaymentStatus? status;
+  final ValueNotifier<DateTime?> dueDate;
+  final ValueNotifier<DateTime?> paymentDate;
+
+  @override
+  Widget build(BuildContext context) {
+    if (status == PaymentStatus.pending) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 10),
+        child: ValueListenableBuilder(
+          valueListenable: dueDate,
+          builder: (context, snapshot, _) {
+            return DatePickerWidget(
+              hintText: context.strings.dueDate,
+              selected: snapshot,
+              enablePastDates: true,
+              validator: (value) => context.validator.validateEmptyField(
+                value,
+                context.strings.erDueDateEmpty,
+              ),
+              onDateChange: (value) => dueDate.value = value,
+            );
+          },
+        ),
+      );
+    } else if (status == PaymentStatus.paid) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 10),
+        child: ValueListenableBuilder(
+          valueListenable: paymentDate,
+          builder: (context, snapshot, _) {
+            return DatePickerWidget(
+              hintText: context.strings.paymentDate,
+              selected: snapshot,
+              enablePastDates: true,
+              validator: (value) => context.validator.validateEmptyField(
+                value,
+                context.strings.erPaymentDateEmpty,
+              ),
+              onDateChange: (value) => paymentDate.value = value,
+            );
+          },
+        ),
+      );
+    }
+    return SizedBox.shrink();
   }
 }

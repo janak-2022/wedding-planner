@@ -15,7 +15,9 @@ abstract class Budget with _$Budget {
     @Default(0) int totalPaid,
     @Default(0) int totalPending,
     @Default(0) int totalUtilized,
-    BudgetStatus? status,
+    @JsonKey(unknownEnumValue: BudgetStatus.planning)
+    @Default(BudgetStatus.planning)
+    BudgetStatus status,
     Category? category,
     @Default([]) List<String> attachments,
     @Default('') String notes,
@@ -24,7 +26,9 @@ abstract class Budget with _$Budget {
     DateTime? date,
     Wedding? wedding,
     Supplier? supplier,
-    @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool selected,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool selected,
   }) = _Budget;
 
   factory Budget.fromJson(Map<String, dynamic> json) => _$BudgetFromJson(json);
@@ -34,8 +38,11 @@ abstract class Budget with _$Budget {
     return budgetAllocated - utilized;
   }
 
-  CreateExpenseParam toParams(){
-    final attachments = this.attachments.where((e) => e.isLocalFile).map((e) => e).toList();
+  CreateExpenseParam toParams() {
+    final attachments = this.attachments
+        .where((e) => e.isLocalFile)
+        .map((e) => e)
+        .toList();
 
     final payments = this.payments.map((e) => e.toPaymentParams()).toList();
 
@@ -45,13 +52,14 @@ abstract class Budget with _$Budget {
       budgetAllocated: budgetAllocated,
       category: category?.id,
       notes: notes,
-      status: status?.name ?? '',
+      status: status.name,
       attachments: attachments.isNotEmpty ? attachments : null,
       payments: payments.isNotEmpty ? payments : null,
     );
   }
 
-  List<PaymentParam> get paymentParams => payments.map((e) => e.toPaymentParams()).toList();
+  List<PaymentParam> get paymentParams =>
+      payments.map((e) => e.toPaymentParams()).toList();
 }
 
 @freezed
@@ -67,7 +75,8 @@ abstract class Payment with _$Payment {
     PaymentStatus? status,
   }) = _Payment;
 
-  factory Payment.fromJson(Map<String, dynamic> json) => _$PaymentFromJson(json);
+  factory Payment.fromJson(Map<String, dynamic> json) =>
+      _$PaymentFromJson(json);
 
   PaymentParam toPaymentParams() => PaymentParam(
     id: id,
