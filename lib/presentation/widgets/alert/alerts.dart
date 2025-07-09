@@ -3,8 +3,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-Future<T?> _showAlert<T>({required BuildContext context, required Widget child}) {
-  return showDialog<T>(context: context, barrierDismissible: false, builder: (context) => child);
+Future<T?> _showAlert<T>({
+  required BuildContext context,
+  required Widget child,
+}) {
+  return showDialog<T>(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) => child,
+  );
 }
 
 Future<bool?> showConfirmationDialog(
@@ -19,8 +26,12 @@ Future<bool?> showConfirmationDialog(
     child: AlertDialog(
       title: Text(title ?? context.strings.appName),
       content: Text(message),
-      titleTextStyle: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
-      contentTextStyle: context.textStyles.textStyle14.copyWith(color: AppColors.cTextLight),
+      titleTextStyle: context.textStyles.textStyle22.copyWith(
+        fontWeight: FontWeight.w700,
+      ),
+      contentTextStyle: context.textStyles.textStyle14.copyWith(
+        color: AppColors.cTextLight,
+      ),
       backgroundColor: Colors.white,
       titlePadding: EdgeInsets.symmetric(vertical: 16, horizontal: 22),
       contentPadding: EdgeInsets.only(left: 22, right: 22, bottom: 20),
@@ -70,8 +81,12 @@ Future<bool?> showInformationDialog(
       contentPadding: EdgeInsets.only(left: 16, top: 5, right: 16, bottom: 20),
       actionsPadding: EdgeInsets.symmetric(vertical: 14, horizontal: 16),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      titleTextStyle: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
-      contentTextStyle: context.textStyles.textStyle14.copyWith(color: AppColors.cTextLight),
+      titleTextStyle: context.textStyles.textStyle22.copyWith(
+        fontWeight: FontWeight.w700,
+      ),
+      contentTextStyle: context.textStyles.textStyle14.copyWith(
+        color: AppColors.cTextLight,
+      ),
       actions: <Widget>[
         ButtonWidget.elevated(
           text: positiveLabel ?? context.strings.okay,
@@ -125,12 +140,16 @@ Future<T?> showCustomDialog<T>(
             SizedBox(height: 10),
             Text(
               title,
-              style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+              style: context.textStyles.textStyle22.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
             SizedBox(height: 6),
             Text(
               message,
-              style: context.textStyles.textStyle14.copyWith(color: AppColors.cTextLight),
+              style: context.textStyles.textStyle14.copyWith(
+                color: AppColors.cTextLight,
+              ),
             ),
             SizedBox(height: 20),
             actions,
@@ -141,7 +160,10 @@ Future<T?> showCustomDialog<T>(
   );
 }
 
-Future<bool?> showInvitationInformationDialog(BuildContext context, {required String message}) {
+Future<bool?> showInvitationInformationDialog(
+  BuildContext context, {
+  required String message,
+}) {
   return showInformationDialog(
     context,
     title: context.strings.information,
@@ -150,7 +172,10 @@ Future<bool?> showInvitationInformationDialog(BuildContext context, {required St
   );
 }
 
-Future<bool?> showDeleteConfirmationDialog(BuildContext context, {required String message}) {
+Future<bool?> showDeleteConfirmationDialog(
+  BuildContext context, {
+  required String message,
+}) {
   return showCustomDialog(
     context,
     icon: AppIcons.icDelete,
@@ -217,7 +242,11 @@ Future<MenuType?> showMenuDialog(BuildContext context) async {
   );
 }
 
-Future<String?> showMoveGuestDialog(BuildContext context, GuestTabs tab, int count) async {
+Future<String?> showMoveGuestDialog(
+  BuildContext context,
+  GuestTabs tab,
+  int count,
+) async {
   if (tab == GuestTabs.status) {
     final result = await showFixedHeightBottomSheetDialog<Status>(
       context,
@@ -241,12 +270,24 @@ Future<String?> showMoveGuestDialog(BuildContext context, GuestTabs tab, int cou
           if (available < count) {
             if (available == 0) {
               final values = [value.name];
-              final message = context.strings.erTableNoCapacityMessage.format(values);
-              showInformationDialog(context, title: context.strings.information, message: message);
+              final message = context.strings.erTableNoCapacityMessage.format(
+                values,
+              );
+              showInformationDialog(
+                context,
+                title: context.strings.information,
+                message: message,
+              );
             } else {
               final values = [value.name, available, count];
-              final message = context.strings.erTableCapacityMessage.format(values);
-              showInformationDialog(context, title: context.strings.information, message: message);
+              final message = context.strings.erTableCapacityMessage.format(
+                values,
+              );
+              showInformationDialog(
+                context,
+                title: context.strings.information,
+                message: message,
+              );
             }
             return false;
           }
@@ -302,12 +343,22 @@ Future<String?> showMoveGuestDialog(BuildContext context, GuestTabs tab, int cou
           if (available < count) {
             if (available == 0) {
               final values = [value.name];
-              final message = context.strings.erAccommodationNoCapacityMessage.format(values);
-              showInformationDialog(context, title: context.strings.information, message: message);
+              final message = context.strings.erAccommodationNoCapacityMessage
+                  .format(values);
+              showInformationDialog(
+                context,
+                title: context.strings.information,
+                message: message,
+              );
             } else {
               final values = [value.name, available, count];
-              final message = context.strings.erAccommodationCapacityMessage.format(values);
-              showInformationDialog(context, title: context.strings.information, message: message);
+              final message = context.strings.erAccommodationCapacityMessage
+                  .format(values);
+              showInformationDialog(
+                context,
+                title: context.strings.information,
+                message: message,
+              );
             }
             return false;
           }
@@ -322,7 +373,10 @@ Future<String?> showMoveGuestDialog(BuildContext context, GuestTabs tab, int cou
   return null;
 }
 
-Future<String?> showMoveTaskDialog(BuildContext context, CheckListTabs tab) async {
+Future<String?> showMoveTaskDialog(
+  BuildContext context,
+  CheckListTabs tab,
+) async {
   if (tab == CheckListTabs.status) {
     final result = await showFixedHeightBottomSheetDialog<TaskStatus>(
       context,
@@ -364,7 +418,10 @@ Future<String?> showMoveTaskDialog(BuildContext context, CheckListTabs tab) asyn
   return null;
 }
 
-Future<String?> showMoveBudgetDialog(BuildContext context, BudgetTabs tab) async {
+Future<String?> showMoveBudgetDialog(
+  BuildContext context,
+  BudgetTabs tab,
+) async {
   if (tab == BudgetTabs.status) {
     final result = await showFixedHeightBottomSheetDialog<BudgetStatus>(
       context,
@@ -398,7 +455,10 @@ Future<String?> showMoveBudgetDialog(BuildContext context, BudgetTabs tab) async
   return null;
 }
 
-Future<String?> showMoveSupplierDialog(BuildContext context, SupplierTabs tab) async {
+Future<String?> showMoveSupplierDialog(
+  BuildContext context,
+  SupplierTabs tab,
+) async {
   if (tab == SupplierTabs.status) {
     final result = await showFixedHeightBottomSheetDialog<SupplierStatus>(
       context,
@@ -443,7 +503,9 @@ Future<String?> showDownloadAlert(
     context: context,
     child: AlertDialog(
       title: Text(context.strings.downloading),
-      titleTextStyle: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+      titleTextStyle: context.textStyles.textStyle22.copyWith(
+        fontWeight: FontWeight.w700,
+      ),
       backgroundColor: Colors.white,
       titlePadding: EdgeInsets.symmetric(vertical: 16, horizontal: 20),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -484,10 +546,20 @@ Future<bool?> showConfirmationAlert(
   );
 }
 
-Future<int?> showCreateBudgetAlert(BuildContext context, {String? budget}) async {
+Future<int?> showCreateBudgetAlert(
+  BuildContext context, {
+  String? budget,
+}) async {
   return await showFixedHeightBottomSheetDialog<int>(
     context,
     fixedHeight: 250,
     child: CreateBudgetWidget(budget: budget),
+  );
+}
+
+Future<bool?> showSaveConfirmationAlert(BuildContext context) async {
+  return await showConfirmationAlert(
+    context,
+    message: context.strings.saveConfirmationMessage,
   );
 }

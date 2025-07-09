@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CreateTimetableScreen extends StatefulWidget {
@@ -11,8 +12,6 @@ class CreateTimetableScreen extends StatefulWidget {
 }
 
 class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
-  final formKey = GlobalKey<FormState>();
-
   @override
   void initState() {
     super.initState();
@@ -25,27 +24,25 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
 
     return ScaffoldWidget(
       safeArea: false,
-      bottomNavigationBar: BlocBuilder<CreateTimetableCubit, CreateTimetableState>(
-        builder: (context, state) {
-          return BottomContainerWidget(
-            child: ButtonWidget.elevated(
-              text: context.strings.save,
-              autoResize: false,
-              state: state.maybeWhen(
-                submit: () => ButtonState.loading,
-                orElse: () => ButtonState.enable,
-              ),
-              onPressed: () {
-                if (formKey.currentState?.validate() ?? false) {
-                  cubit.onSaveTimetable(context);
-                }
-              },
-            ),
-          );
-        },
-      ),
+      bottomNavigationBar:
+          BlocBuilder<CreateTimetableCubit, CreateTimetableState>(
+            builder: (context, state) {
+              return BottomContainerWidget(
+                child: ButtonWidget.elevated(
+                  text: context.strings.save,
+                  autoResize: false,
+                  state: state.maybeWhen(
+                    submit: () => ButtonState.loading,
+                    orElse: () => ButtonState.enable,
+                  ),
+                  onPressed: () => cubit.onSaveTimetable(context),
+                ),
+              );
+            },
+          ),
       body: BlocBuilder<CreateTimetableCubit, CreateTimetableState>(
-        buildWhen: (_, state) => state.maybeWhen(submit: () => false, orElse: () => true),
+        buildWhen: (_, state) =>
+            state.maybeWhen(submit: () => false, orElse: () => true),
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
@@ -60,14 +57,24 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                       expandedHeight: 260,
                       expandedForegroundColor: Colors.white,
                       collapsedForegroundColor: AppColors.cTextDark,
+                      onBack: () async {
+                        final result = await showSaveConfirmationAlert(context);
+                        if (result == true) {
+                          cubit.onSaveTimetable(context);
+                        } else {
+                          context.pop(snapshot);
+                        }
+                      },
                       actionsBuilder: (context, collapsed) {
                         return IconButton(
                           onPressed: () => cubit.onSelectImage(context),
                           icon: Icon(Icons.add_photo_alternate_outlined),
                           style: IconButton.styleFrom(
-                            foregroundColor: collapsed ? AppColors.cTextDark : Colors.white,
+                            foregroundColor: collapsed
+                                ? AppColors.cTextDark
+                                : Colors.white,
                             minimumSize: const Size(40, 40),
-                            padding: EdgeInsets.symmetric(horizontal: 20)
+                            padding: EdgeInsets.symmetric(horizontal: 20),
                           ),
                         );
                       },
@@ -76,7 +83,7 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                 ),
               ],
               body: Form(
-                key: formKey,
+                key: cubit.formKey,
                 child: SingleChildScrollView(
                   padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                   child: Column(
@@ -89,10 +96,11 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                         prefixIcon: SvgPicture.asset(AppIcons.icEvent),
                         textCapitalization: TextCapitalization.words,
                         inputFormatters: [CapitalizeWordsFormatter()],
-                        validator: (value) => context.validator.validateEmptyField(
-                          value,
-                          context.strings.erEventNameEmpty,
-                        ),
+                        validator: (value) =>
+                            context.validator.validateEmptyField(
+                              value,
+                              context.strings.erEventNameEmpty,
+                            ),
                       ),
                       SizedBox(height: 10),
                       ValueListenableBuilder(
@@ -102,10 +110,11 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                             hintText: context.strings.date,
                             selected: snapshot,
                             onDateChange: (value) => cubit.date.value = value,
-                            validator: (value) => context.validator.validateEmptyField(
-                              value,
-                              context.strings.erEventDateEmpty,
-                            ),
+                            validator: (value) =>
+                                context.validator.validateEmptyField(
+                                  value,
+                                  context.strings.erEventDateEmpty,
+                                ),
                           );
                         },
                       ),
@@ -120,11 +129,13 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                                 return TimePickerWidget(
                                   hintText: context.strings.startTime,
                                   selected: snapshot,
-                                  onTimeChange: (value) => cubit.startTime.value = value,
-                                  validator: (value) => context.validator.validateEmptyField(
-                                    value,
-                                    context.strings.erStartTimeEmpty,
-                                  ),
+                                  onTimeChange: (value) =>
+                                      cubit.startTime.value = value,
+                                  validator: (value) =>
+                                      context.validator.validateEmptyField(
+                                        value,
+                                        context.strings.erStartTimeEmpty,
+                                      ),
                                 );
                               },
                             ),
@@ -137,11 +148,13 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                                 return TimePickerWidget(
                                   hintText: context.strings.endTime,
                                   selected: snapshot,
-                                  onTimeChange: (value) => cubit.endTime.value = value,
-                                  validator: (value) => context.validator.validateEmptyField(
-                                    value,
-                                    context.strings.erEndTimeEmpty,
-                                  ),
+                                  onTimeChange: (value) =>
+                                      cubit.endTime.value = value,
+                                  validator: (value) =>
+                                      context.validator.validateEmptyField(
+                                        value,
+                                        context.strings.erEndTimeEmpty,
+                                      ),
                                 );
                               },
                             ),
@@ -192,8 +205,10 @@ class _TimetableActivitiesWidget extends StatelessWidget {
                       final item = snapshot[index];
 
                       final timeSlot = item.date?.formatSlot(
-                        startTime: item.startTime ?? TimeOfDay(hour: 0, minute: 0),
-                        endTime: item.endTime ?? TimeOfDay(hour: 23, minute: 59),
+                        startTime:
+                            item.startTime ?? TimeOfDay(hour: 0, minute: 0),
+                        endTime:
+                            item.endTime ?? TimeOfDay(hour: 23, minute: 59),
                       );
 
                       return Stack(
@@ -209,7 +224,8 @@ class _TimetableActivitiesWidget extends StatelessWidget {
                             top: 0,
                             right: 30,
                             child: IconButton(
-                              onPressed: () => cubit.onActivitySelected(context, item: item),
+                              onPressed: () =>
+                                  cubit.onActivitySelected(context, item: item),
                               icon: SvgPicture.asset(
                                 AppIcons.icEditDropdown,
                                 width: 16,
@@ -218,7 +234,10 @@ class _TimetableActivitiesWidget extends StatelessWidget {
                               style: IconButton.styleFrom(
                                 iconSize: 26,
                                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+                                padding: EdgeInsets.symmetric(
+                                  vertical: 12,
+                                  horizontal: 12,
+                                ),
                               ),
                             ),
                           ),

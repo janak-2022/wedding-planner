@@ -31,7 +31,14 @@ class _CreateChecklistScreenState extends State<CreateChecklistScreen> {
             title: snapshot != null
                 ? context.strings.editTask
                 : context.strings.addTask,
-            onBack: () => context.pop(snapshot),
+            onBack: () async {
+              final result = await showSaveConfirmationAlert(context);
+              if (result == true) {
+                cubit.onCreateChecklist(context);
+              } else {
+                context.pop(snapshot);
+              }
+            },
           ),
           body: child ?? SizedBox.shrink(),
         );

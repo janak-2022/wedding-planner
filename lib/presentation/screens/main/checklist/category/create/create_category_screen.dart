@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CreateCategoryScreen extends StatefulWidget {
@@ -29,6 +30,14 @@ class _CreateCategoryScreenState extends State<CreateCategoryScreen> {
             title: snapshot?.id?.isNotEmpty ?? false
                 ? context.strings.editCategory
                 : context.strings.addNewCategory,
+            onBack: () async {
+              final result = await showSaveConfirmationAlert(context);
+              if (result == true) {
+                cubit.onSaveCategory(context);
+              } else {
+                context.pop(snapshot);
+              }
+            },
           ),
           bottomNavigationBar: _BottomButtonWidget(item: snapshot),
           body: Padding(
@@ -168,13 +177,7 @@ class _BottomButtonWidget extends StatelessWidget {
               loading: () => ButtonState.loading,
               orElse: () => ButtonState.enable,
             ),
-            onPressed: () {
-              if (item?.id?.isNotEmpty ?? false) {
-                cubit.onUpdateCategory(context);
-              } else {
-                cubit.onCreateCategory(context);
-              }
-            },
+            onPressed: () => cubit.onSaveCategory(context),
             autoResize: false,
           ),
           ...item?.id?.isNotEmpty ?? false

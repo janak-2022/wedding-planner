@@ -41,7 +41,14 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
             title: snapshot != null
                 ? context.strings.editSupplier
                 : context.strings.addSupplier,
-            onBack: () => context.pop(snapshot),
+            onBack: () async {
+              final result = await showSaveConfirmationAlert(context);
+              if (result == true) {
+                cubit.onCreateSupplier(context);
+              } else {
+                context.pop(snapshot);
+              }
+            },
           ),
           body: child ?? SizedBox.shrink(),
         );

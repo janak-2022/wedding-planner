@@ -15,6 +15,7 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
   final CreateTimetableUC _createTimetableUC;
   final UpdateTimetableUC _updateTimetableUC;
 
+  final formKey = GlobalKey<FormState>();
   final data = ValueNotifier<Timetable?>(null);
 
   final image = ValueNotifier<String>('');
@@ -35,7 +36,8 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
       startTime.value = data.value?.startTime ?? TimeOfDay(hour: 0, minute: 0);
       endTime.value = data.value?.endTime ?? TimeOfDay(hour: 0, minute: 0);
       description.text = data.value?.note ?? '';
-      activities.value = data.value?.activity.map((e) => e.toParams()).toList() ?? [];
+      activities.value =
+          data.value?.activity.map((e) => e.toParams()).toList() ?? [];
     }
   }
 
@@ -44,7 +46,9 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
 
     if ([ImageType.camera, ImageType.gallery].contains(result)) {
       final file = await ImagePicker().pickImage(
-        source: result == ImageType.gallery ? ImageSource.gallery : ImageSource.camera,
+        source: result == ImageType.gallery
+            ? ImageSource.gallery
+            : ImageSource.camera,
       );
 
       if (file != null) {
@@ -53,7 +57,10 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
     }
   }
 
-  Future<void> onActivitySelected(BuildContext context, {ActivityParams? item}) async {
+  Future<void> onActivitySelected(
+    BuildContext context, {
+    ActivityParams? item,
+  }) async {
     final result = await showActivityDetailsAlert(context, item: item);
     if (result != null) {
       final index = activities.value.indexWhere((e) => e.id == result.id);
@@ -72,42 +79,44 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
   }
 
   Future<void> onSaveTimetable(BuildContext context) async {
-    emit(const CreateTimetableState.submit());
+    if (formKey.currentState?.validate() ?? false) {
+      emit(const CreateTimetableState.submit());
 
-    final params = TimetableParams(
-      id: data.value?.id,
-      name: title.text.trim(),
-      date: date.value,
-      startTime: startTime.value,
-      endTime: endTime.value,
-      note: description.text.trim(),
-      image: image.value,
-      cover: image.value.isNotEmpty && image.value.isLocalFile,
-      activity: activities.value,
-    );
+      final params = TimetableParams(
+        id: data.value?.id,
+        name: title.text.trim(),
+        date: date.value,
+        startTime: startTime.value,
+        endTime: endTime.value,
+        note: description.text.trim(),
+        image: image.value,
+        cover: image.value.isNotEmpty && image.value.isLocalFile,
+        activity: activities.value,
+      );
 
-    if (data.value != null) {
-      (await _updateTimetableUC(params)).fold(
-        (error) {
-          error.message.showSnackBar();
-          emit(CreateTimetableState.failed(error.message));
-        },
-        (response) {
-          emit(const CreateTimetableState.success());
-          context.pop(response.data);
-        },
-      );
-    } else {
-      (await _createTimetableUC(params)).fold(
-        (error) {
-          error.message.showSnackBar();
-          emit(CreateTimetableState.failed(error.message));
-        },
-        (response) {
-          emit(const CreateTimetableState.success());
-          context.pop(response.data);
-        },
-      );
+      if (data.value != null) {
+        (await _updateTimetableUC(params)).fold(
+          (error) {
+            error.message.showSnackBar();
+            emit(CreateTimetableState.failed(error.message));
+          },
+          (response) {
+            emit(const CreateTimetableState.success());
+            context.pop(response.data);
+          },
+        );
+      } else {
+        (await _createTimetableUC(params)).fold(
+          (error) {
+            error.message.showSnackBar();
+            emit(CreateTimetableState.failed(error.message));
+          },
+          (response) {
+            emit(const CreateTimetableState.success());
+            context.pop(response.data);
+          },
+        );
+      }
     }
   }
 }

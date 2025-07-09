@@ -30,7 +30,14 @@ class _CreateExpenseScreenState extends State<CreateExpenseScreen> {
             title: snapshot != null
                 ? snapshot.title
                 : context.strings.addExpense,
-            onBack: () => context.pop(snapshot),
+            onBack: () async {
+              final result = await showSaveConfirmationAlert(context);
+              if (result == true) {
+                cubit.onCreateBudget(context);
+              } else {
+                context.pop(snapshot);
+              }
+            },
           ),
           body: BlocBuilder<CreateExpenseCubit, CreateExpenseState>(
             buildWhen: (_, state) {

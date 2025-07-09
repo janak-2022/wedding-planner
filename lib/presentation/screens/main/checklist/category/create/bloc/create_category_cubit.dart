@@ -34,7 +34,7 @@ class CreateCategoryCubit extends Cubit<CreateCategoryState> {
     }
   }
 
-  Future<void> onCreateCategory(BuildContext context) async {
+  Future<void> onSaveCategory(BuildContext context) async {
     if (formKey.currentState?.validate() ?? false) {
       if (icon.value == null) {
         context.strings.erCategoryIconEmpty.showSnackBar();
@@ -48,38 +48,23 @@ class CreateCategoryCubit extends Cubit<CreateCategoryState> {
         icon: icon.value?.name ?? '',
       );
 
-      (await _createCategoryUC(param)).fold(
-        (error) => emit(CreateCategoryState.failed()),
-        (response) {
-          emit(CreateCategoryState.success());
-          context.pop(response.data);
-        },
-      );
-    }
-  }
-
-  Future<void> onUpdateCategory(BuildContext context) async {
-    if (formKey.currentState?.validate() ?? false) {
-      if (icon.value == null) {
-        context.strings.erCategoryIconEmpty.showSnackBar();
-        return;
+      if (item.value?.id?.isNotEmpty ?? false) {
+        (await _updateCategoryUC(param.copyWith(id: item.value?.id))).fold(
+          (error) => emit(CreateCategoryState.failed()),
+          (response) {
+            emit(CreateCategoryState.success());
+            context.pop(response.data);
+          },
+        );
+      } else {
+        (await _createCategoryUC(param)).fold(
+          (error) => emit(CreateCategoryState.failed()),
+          (response) {
+            emit(CreateCategoryState.success());
+            context.pop(response.data);
+          },
+        );
       }
-
-      emit(const CreateCategoryState.loading());
-
-      final param = Category(
-        id: item.value?.id,
-        name: name.text.trim(),
-        icon: icon.value?.name ?? '',
-      );
-
-      (await _updateCategoryUC(param)).fold(
-        (error) => emit(CreateCategoryState.failed()),
-        (response) {
-          emit(CreateCategoryState.success());
-          context.pop(response.data);
-        },
-      );
     }
   }
 

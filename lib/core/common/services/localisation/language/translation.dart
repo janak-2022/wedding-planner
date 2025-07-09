@@ -1002,4 +1002,6 @@ abstract interface class Translation {
   String get selectTemplate;
 
   String get supplierAlreadyAdded;
+
+  String get saveConfirmationMessage;
 }

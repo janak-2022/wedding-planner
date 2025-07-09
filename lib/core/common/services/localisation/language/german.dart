@@ -1576,4 +1576,8 @@ class German implements Translation {
 
   @override
   String get supplierAlreadyAdded => 'Supplier already added?';
+
+  @override
+  String get saveConfirmationMessage =>
+      'Do you want to save your changes before leaving this screen?';
 }

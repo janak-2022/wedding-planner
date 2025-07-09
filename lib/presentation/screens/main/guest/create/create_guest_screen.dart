@@ -30,7 +30,14 @@ class _CreateGuestScreenState extends State<CreateGuestScreen> {
             title: snapshot != null
                 ? context.strings.guestSummary
                 : context.strings.addGuest,
-            onBack: () => context.pop(snapshot),
+            onBack: () async {
+              final result = await showSaveConfirmationAlert(context);
+              if (result == true) {
+                cubit.onCreateGuest(context);
+              } else {
+                context.pop(snapshot);
+              }
+            },
           ),
           body: child ?? SizedBox.shrink(),
         );
