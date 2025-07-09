@@ -1,7 +1,7 @@
 {
   "env": "prod",
   "base_url": "https://wedding-planner-backend.apps.openxcell.dev/",
-  "app_link": "https://perfectweddingplanner.de/",
+  "app_link": "https://perfectweddingplanner.de",
   "ios_client_id": "978934128534-2cvph7vut34ml91rdq944choqb1qegcr.apps.googleusercontent.com",
   "android_client_id": "978934128534-s5fbftf9tcith77v7a7pah7vdjjfus44.apps.googleusercontent.com"
 }
