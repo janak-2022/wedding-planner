@@ -44,83 +44,11 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                     children: [
                       child ?? SizedBox.shrink(),
                       const SizedBox(height: 10),
-                      DateTimePickerWidget(
-                        key: snapshot.date != null
-                            ? ValueKey(snapshot.date)
-                            : null,
-                        selected: snapshot.date,
-                        hintText: context.strings.dateAndTime,
-                        onDateTimeChanged: (dateTime) {
-                          cubit.data.value = snapshot.copyWith(date: dateTime);
-                        },
-                        validator: (value) =>
-                            context.validator.validateEmptyField(
-                              value,
-                              context.strings.erDateTimeEmpty,
-                            ),
-                      ),
+                      _DateTimeWidget(date: snapshot.date),
                       const SizedBox(height: 10),
-                      InputTextWidget(
-                        key: snapshot.layout.isNotEmpty
-                            ? ValueKey(snapshot.layout)
-                            : null,
-                        controller: TextEditingController(),
-                        hintText: context.strings.chooseLayout,
-                        prefixIcon: SvgPicture.asset(AppIcons.icLayout),
-                        suffixIcon: snapshot.layout.isNotEmpty
-                            ? Padding(
-                                padding: EdgeInsets.symmetric(
-                                  vertical: 12,
-                                  horizontal: 12,
-                                ),
-                                child: ThemeIconWidget(
-                                  icon: AppIcons.icCheckboxSelected,
-                                ),
-                              )
-                            : SizedBox.shrink(),
-                        autoValidateMode: AutovalidateMode.onUserInteraction,
-                        validator: (_) => context.validator.validateEmptyField(
-                          snapshot.layout,
-                          context.strings.erLayoutTemplateEmpty,
-                        ),
-                        onTap: () {
-                          final template = TemplateType.fromName(
-                            snapshot.layout,
-                          );
-                          return cubit.onSelectTemplate(
-                            context,
-                            template: template,
-                          );
-                        },
-                      ),
+                      _LayoutWidget(layout: snapshot.layout),
                       const SizedBox(height: 10),
-                      InputTextWidget(
-                        key: snapshot.cover.isNotEmpty
-                            ? ValueKey(snapshot.cover)
-                            : null,
-                        controller: TextEditingController(),
-                        hintText: context.strings.selectImage,
-                        prefixIcon: SvgPicture.asset(
-                          AppIcons.icImagePlaceholder,
-                        ),
-                        suffixIcon: snapshot.cover.isNotEmpty
-                            ? Padding(
-                                padding: EdgeInsets.symmetric(
-                                  vertical: 12,
-                                  horizontal: 12,
-                                ),
-                                child: ThemeIconWidget(
-                                  icon: AppIcons.icCheckboxSelected,
-                                ),
-                              )
-                            : SizedBox.shrink(),
-                        autoValidateMode: AutovalidateMode.onUserInteraction,
-                        validator: (_) => context.validator.validateEmptyField(
-                          snapshot.cover,
-                          context.strings.erLayoutCoverEmpty,
-                        ),
-                        onTap: () => cubit.onSelectImage(context),
-                      ),
+                      _AttachmentWidget(cover: snapshot.cover),
                       const SizedBox(height: 10),
                       InputTextWidget(
                         controller: TextEditingController(
@@ -167,6 +95,93 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
           ),
         );
       },
+    );
+  }
+}
+
+class _DateTimeWidget extends StatelessWidget {
+  const _DateTimeWidget({this.date});
+
+  final DateTime? date;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<CreateCountdownCubit>();
+
+    return DateTimePickerWidget(
+      key: date != null ? ValueKey(date) : null,
+      selected: date,
+      hintText: context.strings.dateAndTime,
+      onDateTimeChanged: (dateTime) {
+        cubit.data.value = cubit.data.value.copyWith(date: dateTime);
+      },
+      validator: (value) => context.validator.validateEmptyField(
+        value,
+        context.strings.erDateTimeEmpty,
+      ),
+    );
+  }
+}
+
+class _LayoutWidget extends StatelessWidget {
+  const _LayoutWidget({required this.layout});
+
+  final String layout;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<CreateCountdownCubit>();
+
+    return InputTextWidget(
+      key: layout.isNotEmpty ? ValueKey(layout) : null,
+      controller: TextEditingController(),
+      hintText: context.strings.chooseLayout,
+      prefixIcon: SvgPicture.asset(AppIcons.icLayout),
+      suffixIcon: layout.isNotEmpty
+          ? Padding(
+              padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+              child: ThemeIconWidget(icon: AppIcons.icCheckboxSelected),
+            )
+          : SizedBox.shrink(),
+      autoValidateMode: AutovalidateMode.onUserInteraction,
+      validator: (_) => context.validator.validateEmptyField(
+        layout,
+        context.strings.erLayoutTemplateEmpty,
+      ),
+      onTap: () => cubit.onSelectTemplate(
+        context,
+        template: TemplateType.fromName(layout),
+      ),
+    );
+  }
+}
+
+class _AttachmentWidget extends StatelessWidget {
+  const _AttachmentWidget({required this.cover});
+
+  final String cover;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<CreateCountdownCubit>();
+
+    return InputTextWidget(
+      key: cover.isNotEmpty ? ValueKey(cover) : null,
+      controller: TextEditingController(),
+      hintText: context.strings.selectImage,
+      prefixIcon: SvgPicture.asset(AppIcons.icImagePlaceholder),
+      suffixIcon: cover.isNotEmpty
+          ? Padding(
+              padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+              child: ThemeIconWidget(icon: AppIcons.icCheckboxSelected),
+            )
+          : SizedBox.shrink(),
+      autoValidateMode: AutovalidateMode.onUserInteraction,
+      validator: (_) => context.validator.validateEmptyField(
+        cover,
+        context.strings.erLayoutCoverEmpty,
+      ),
+      onTap: () => cubit.onSelectImage(context),
     );
   }
 }
