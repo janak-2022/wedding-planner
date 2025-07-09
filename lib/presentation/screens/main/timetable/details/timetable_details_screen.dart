@@ -32,26 +32,9 @@ class _TimetableDetailsScreenState extends State<TimetableDetailsScreen> {
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    TextButton.icon(
-                      label: Text(context.strings.deleteEvent),
-                      icon: SvgPicture.asset(
-                        AppIcons.icDelete,
-                        width: 18,
-                        height: 18,
-                        colorFilter: ColorFilter.mode(
-                          AppColors.cRed,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                      style: TextButton.styleFrom(
-                        foregroundColor: AppColors.cRed,
-                        textStyle: context.textStyles.textStyle16.copyWith(
-                          fontWeight: FontWeight.w500,
-                          height: 1.5,
-                        ),
-                        iconColor: AppColors.cRed,
-                      ),
-                      onPressed: () => cubit.onDeleteEvent(context, data),
+                    DeleteButtonWidget(
+                      name: context.strings.deleteEvent,
+                      onTap: () => cubit.onDeleteEvent(context, data),
                     ),
                   ],
                 );

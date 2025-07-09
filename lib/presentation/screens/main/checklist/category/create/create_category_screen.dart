@@ -180,28 +180,10 @@ class _BottomButtonWidget extends StatelessWidget {
           ...item?.id?.isNotEmpty ?? false
               ? [
                   SizedBox(height: 20),
-                  TextButton.icon(
-                    label: Text(context.strings.deleteCategory),
-                    icon: SvgPicture.asset(
-                      AppIcons.icDelete,
-                      width: 18,
-                      height: 18,
-                      colorFilter: ColorFilter.mode(
-                        AppColors.cRed,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                    style: TextButton.styleFrom(
-                      foregroundColor: AppColors.cRed,
-                      textStyle: context.textStyles.textStyle16.copyWith(
-                        fontWeight: FontWeight.w500,
-                        height: 1.5,
-                      ),
-                      iconColor: AppColors.cRed,
-                    ),
-                    onPressed: () {
-                      cubit.onDeleteCategory(context, item?.id ?? '');
-                    },
+                  DeleteButtonWidget(
+                    name: context.strings.deleteCategory,
+                    onTap: () =>
+                        cubit.onDeleteCategory(context, item?.id ?? ''),
                   ),
                 ]
               : [],

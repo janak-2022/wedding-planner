@@ -27,7 +27,9 @@ class _CreateExpenseScreenState extends State<CreateExpenseScreen> {
       builder: (context, snapshot, _) {
         return ScaffoldWidget(
           appBar: AppBarWidget(
-            title: snapshot != null ? snapshot.title : context.strings.addExpense,
+            title: snapshot != null
+                ? snapshot.title
+                : context.strings.addExpense,
             onBack: () => context.pop(snapshot),
           ),
           body: BlocBuilder<CreateExpenseCubit, CreateExpenseState>(
@@ -93,7 +95,10 @@ class _BudgetExpanseTitleWidget extends StatelessWidget {
       textCapitalization: TextCapitalization.words,
       inputFormatters: [CapitalizeWordsFormatter()],
       validator: (value) {
-        return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
+        return context.validator.validateEmptyField(
+          value,
+          context.strings.erTitleEmpty,
+        );
       },
     );
   }
@@ -137,7 +142,10 @@ class _BudgetAmountWidget extends StatelessWidget {
       textInputAction: TextInputAction.next,
       autoValidateMode: AutovalidateMode.onUserInteraction,
       validator: (value) {
-        return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
+        return context.validator.validateEmptyField(
+          value,
+          context.strings.erTitleEmpty,
+        );
       },
     );
   }
@@ -167,7 +175,10 @@ class _BudgetPaymentTabsWidget extends StatelessWidget {
           ),
           segments: segments,
           validator: (value) {
-            return context.validator.validateEmptyField(value, context.strings.erPaymentTypeEmpty);
+            return context.validator.validateEmptyField(
+              value,
+              context.strings.erPaymentTypeEmpty,
+            );
           },
           onTabSelected: (value, index) {
             cubit.status.value = BudgetStatus.values[index];
@@ -230,7 +241,11 @@ class _BudgetPaymentWidget extends StatelessWidget {
         return PaymentsWidget(
           items: snapshot,
           onTap: (item) {
-            cubit.showCreatePaymentAlert(context, status: cubit.status.value, item: item);
+            cubit.showCreatePaymentAlert(
+              context,
+              status: cubit.status.value,
+              item: item,
+            );
           },
         );
       },
@@ -271,7 +286,10 @@ class _BudgetPendingPaymentWidget extends StatelessWidget {
                 label: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(context.strings.pendingPayment, style: context.textStyles.textStyle12),
+                    Text(
+                      context.strings.pendingPayment,
+                      style: context.textStyles.textStyle12,
+                    ),
                     SizedBox(width: 6),
                     ProfileBuilderWidget(
                       builder: (context, data) {
@@ -317,7 +335,10 @@ class _BudgetSupplierWidget extends StatelessWidget {
         label: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(context.strings.gotoSupplier, style: context.textStyles.textStyle12),
+            Text(
+              context.strings.gotoSupplier,
+              style: context.textStyles.textStyle12,
+            ),
             SizedBox(width: 6),
             Text(
               'Cinderella Dresses',
@@ -354,23 +375,9 @@ class _BudgetBottomBarWidget extends StatelessWidget {
             ...cubit.budget.value != null
                 ? [
                     SizedBox(height: 16),
-                    TextButton.icon(
-                      label: Text(context.strings.deleteExpense),
-                      icon: SvgPicture.asset(
-                        AppIcons.icDelete,
-                        width: 18,
-                        height: 18,
-                        colorFilter: ColorFilter.mode(AppColors.cRed, BlendMode.srcIn),
-                      ),
-                      style: TextButton.styleFrom(
-                        foregroundColor: AppColors.cRed,
-                        textStyle: context.textStyles.textStyle16.copyWith(
-                          fontWeight: FontWeight.w500,
-                          height: 1.5,
-                        ),
-                        iconColor: AppColors.cRed,
-                      ),
-                      onPressed: () async {
+                    DeleteButtonWidget(
+                      name: context.strings.deleteExpense,
+                      onTap: () async {
                         final result = await showDeleteConfirmationDialog(
                           context,
                           message: context.strings.deleteBudgetMessage,

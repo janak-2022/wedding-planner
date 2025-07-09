@@ -51,7 +51,9 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
         amount: int.tryParse(amount.text.trim()) ?? 0,
         dueDate: dueDate.value,
         status: paymentType.value,
-        paidDate: paymentType.value == PaymentStatus.paid ? paymentDate.value : null,
+        paidDate: paymentType.value == PaymentStatus.paid
+            ? paymentDate.value
+            : null,
       );
 
       context.pop(data);
@@ -78,8 +80,12 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              widget.payment != null ? context.strings.editPayment : context.strings.addPayment,
-              style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+              widget.payment != null
+                  ? context.strings.editPayment
+                  : context.strings.addPayment,
+              style: context.textStyles.textStyle22.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
             SizedBox(height: 16),
             InputTextWidget(
@@ -91,7 +97,10 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
               textCapitalization: TextCapitalization.words,
               inputFormatters: [CapitalizeWordsFormatter()],
               validator: (value) {
-                return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
+                return context.validator.validateEmptyField(
+                  value,
+                  context.strings.erTitleEmpty,
+                );
               },
             ),
             SizedBox(height: 10),
@@ -116,8 +125,10 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
                   hintText: context.strings.dueDate,
                   selected: snapshot,
                   enablePastDates: true,
-                  validator: (value) =>
-                      context.validator.validateEmptyField(value, context.strings.erDueDateEmpty),
+                  validator: (value) => context.validator.validateEmptyField(
+                    value,
+                    context.strings.erDueDateEmpty,
+                  ),
                   onDateChange: (value) => dueDate.value = value,
                 );
               },
@@ -134,7 +145,8 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
                         Expanded(
                           child: ButtonWidget(
                             text: context.strings.pending,
-                            onPressed: () => paymentType.value = PaymentStatus.pending,
+                            onPressed: () =>
+                                paymentType.value = PaymentStatus.pending,
                             autoResize: false,
                             type: snapshot == PaymentStatus.pending
                                 ? ButtonType.elevated
@@ -147,7 +159,8 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
                             text: context.strings.paid,
                             onPressed: () {
                               if (widget.status == BudgetStatus.planning) {
-                                context.strings.erPlanningPaymentStatus.showToast();
+                                context.strings.erPlanningPaymentStatus
+                                    .showToast();
                               } else {
                                 paymentType.value = PaymentStatus.paid;
                               }
@@ -194,23 +207,9 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
             ...widget.payment != null
                 ? [
                     SizedBox(height: 20),
-                    TextButton.icon(
-                      label: Text(context.strings.deleteInstalment),
-                      icon: SvgPicture.asset(
-                        AppIcons.icDelete,
-                        width: 18,
-                        height: 18,
-                        colorFilter: ColorFilter.mode(AppColors.cRed, BlendMode.srcIn),
-                      ),
-                      style: TextButton.styleFrom(
-                        foregroundColor: AppColors.cRed,
-                        textStyle: context.textStyles.textStyle16.copyWith(
-                          fontWeight: FontWeight.w500,
-                          height: 1.5,
-                        ),
-                        iconColor: AppColors.cRed,
-                      ),
-                      onPressed: () => _onDeletePayment(context),
+                    DeleteButtonWidget(
+                      name: context.strings.deleteInstalment,
+                      onTap: () => _onDeletePayment(context),
                     ),
                   ]
                 : [],

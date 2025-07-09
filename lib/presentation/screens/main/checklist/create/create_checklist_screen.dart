@@ -28,14 +28,17 @@ class _CreateChecklistScreenState extends State<CreateChecklistScreen> {
       builder: (context, snapshot, child) {
         return ScaffoldWidget(
           appBar: AppBarWidget(
-            title: snapshot != null ? context.strings.editTask : context.strings.addTask,
+            title: snapshot != null
+                ? context.strings.editTask
+                : context.strings.addTask,
             onBack: () => context.pop(snapshot),
           ),
           body: child ?? SizedBox.shrink(),
         );
       },
       child: BlocBuilder<CreateChecklistCubit, CreateChecklistState>(
-        buildWhen: (_, state) => state.maybeWhen(submit: () => false, orElse: () => true),
+        buildWhen: (_, state) =>
+            state.maybeWhen(submit: () => false, orElse: () => true),
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
@@ -102,7 +105,10 @@ class _CheckListTaskTitleWidget extends StatelessWidget {
       textCapitalization: TextCapitalization.words,
       inputFormatters: [CapitalizeWordsFormatter()],
       validator: (value) {
-        return context.validator.validateEmptyField(value, context.strings.erTitleEmpty);
+        return context.validator.validateEmptyField(
+          value,
+          context.strings.erTitleEmpty,
+        );
       },
     );
   }
@@ -154,8 +160,10 @@ class _GuestTaskTabsWidget extends StatelessWidget {
             done: () => segments[2],
           ),
           segments: segments,
-          validator: (value) =>
-              context.validator.validateEmptyField(value, context.strings.erTaskStatusEmpty),
+          validator: (value) => context.validator.validateEmptyField(
+            value,
+            context.strings.erTaskStatusEmpty,
+          ),
           onTabSelected: (value, index) {
             task.value = TaskStatus.values[index];
           },
@@ -223,9 +231,17 @@ class _ChecklistAssignTaskWidget extends StatelessWidget {
 
   final ValueNotifier<DropDown?> assignTask;
 
-  Future<void> _onSendInvitation(BuildContext context, String name, String inviteCode) async {
+  Future<void> _onSendInvitation(
+    BuildContext context,
+    String name,
+    String inviteCode,
+  ) async {
     if (inviteCode.isNotEmpty) {
-      final result = await ShareHelper().shareInvitation(context, name, inviteCode);
+      final result = await ShareHelper().shareInvitation(
+        context,
+        name,
+        inviteCode,
+      );
       if (result.status == ShareResultStatus.success) {
         context.strings.inviteSent.showToast();
       }
@@ -238,7 +254,11 @@ class _ChecklistAssignTaskWidget extends StatelessWidget {
       builder: (context, data) {
         return AssignTaskWidget(
           task: assignTask,
-          onInvite: () => _onSendInvitation(context, data.name, data.wedding?.inviteCode ?? ''),
+          onInvite: () => _onSendInvitation(
+            context,
+            data.name,
+            data.wedding?.inviteCode ?? '',
+          ),
         );
       },
     );
@@ -284,23 +304,9 @@ class _ButtonContainerWidget extends StatelessWidget {
             ...cubit.checklist.value != null
                 ? [
                     SizedBox(height: 16),
-                    TextButton.icon(
-                      label: Text(context.strings.deleteCheckList),
-                      icon: SvgPicture.asset(
-                        AppIcons.icDelete,
-                        width: 18,
-                        height: 18,
-                        colorFilter: ColorFilter.mode(AppColors.cRed, BlendMode.srcIn),
-                      ),
-                      style: TextButton.styleFrom(
-                        foregroundColor: AppColors.cRed,
-                        textStyle: context.textStyles.textStyle16.copyWith(
-                          fontWeight: FontWeight.w500,
-                          height: 1.5,
-                        ),
-                        iconColor: AppColors.cRed,
-                      ),
-                      onPressed: () => cubit.onDeleteChecklist(context),
+                    DeleteButtonWidget(
+                      name: context.strings.deleteCheckList,
+                      onTap: () => cubit.onDeleteChecklist(context),
                     ),
                   ]
                 : [],

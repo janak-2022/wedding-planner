@@ -562,26 +562,9 @@ class _ButtonContainerWidget extends StatelessWidget {
             ...cubit.supplier.value != null
                 ? [
                     SizedBox(height: 12),
-                    TextButton.icon(
-                      label: Text(context.strings.deleteSupplier),
-                      icon: SvgPicture.asset(
-                        AppIcons.icDelete,
-                        width: 18,
-                        height: 18,
-                        colorFilter: ColorFilter.mode(
-                          AppColors.cRed,
-                          BlendMode.srcIn,
-                        ),
-                      ),
-                      style: TextButton.styleFrom(
-                        foregroundColor: AppColors.cRed,
-                        textStyle: context.textStyles.textStyle16.copyWith(
-                          fontWeight: FontWeight.w500,
-                          height: 1.5,
-                        ),
-                        iconColor: AppColors.cRed,
-                      ),
-                      onPressed: () => cubit.onDeleteSupplier(context),
+                    DeleteButtonWidget(
+                      name: context.strings.deleteSupplier,
+                      onTap: () => cubit.onDeleteSupplier(context),
                     ),
                   ]
                 : [],

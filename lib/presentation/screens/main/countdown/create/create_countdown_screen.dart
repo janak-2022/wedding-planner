@@ -50,21 +50,29 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                         onDateChange: (date) {
                           cubit.data.value = snapshot.copyWith(date: date);
                         },
-                        validator: (value) => context.validator.validateEmptyField(
-                          value,
-                          context.strings.erDateTimeEmpty,
-                        ),
+                        validator: (value) =>
+                            context.validator.validateEmptyField(
+                              value,
+                              context.strings.erDateTimeEmpty,
+                            ),
                       ),
                       const SizedBox(height: 10),
                       InputTextWidget(
-                        key: snapshot.layout.isNotEmpty ? ValueKey(snapshot.layout) : null,
+                        key: snapshot.layout.isNotEmpty
+                            ? ValueKey(snapshot.layout)
+                            : null,
                         controller: TextEditingController(),
                         hintText: context.strings.chooseLayout,
                         prefixIcon: SvgPicture.asset(AppIcons.icLayout),
                         suffixIcon: snapshot.layout.isNotEmpty
                             ? Padding(
-                                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-                                child: ThemeIconWidget(icon: AppIcons.icCheckboxSelected),
+                                padding: EdgeInsets.symmetric(
+                                  vertical: 12,
+                                  horizontal: 12,
+                                ),
+                                child: ThemeIconWidget(
+                                  icon: AppIcons.icCheckboxSelected,
+                                ),
                               )
                             : SizedBox.shrink(),
                         autoValidateMode: AutovalidateMode.onUserInteraction,
@@ -73,20 +81,34 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                           context.strings.erLayoutTemplateEmpty,
                         ),
                         onTap: () {
-                         final template = TemplateType.fromName(snapshot.layout);
-                          return cubit.onSelectTemplate(context, template: template);
+                          final template = TemplateType.fromName(
+                            snapshot.layout,
+                          );
+                          return cubit.onSelectTemplate(
+                            context,
+                            template: template,
+                          );
                         },
                       ),
                       const SizedBox(height: 10),
                       InputTextWidget(
-                        key: snapshot.cover.isNotEmpty ? ValueKey(snapshot.cover) : null,
+                        key: snapshot.cover.isNotEmpty
+                            ? ValueKey(snapshot.cover)
+                            : null,
                         controller: TextEditingController(),
                         hintText: context.strings.selectImage,
-                        prefixIcon: SvgPicture.asset(AppIcons.icImagePlaceholder),
+                        prefixIcon: SvgPicture.asset(
+                          AppIcons.icImagePlaceholder,
+                        ),
                         suffixIcon: snapshot.cover.isNotEmpty
                             ? Padding(
-                                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
-                                child: ThemeIconWidget(icon: AppIcons.icCheckboxSelected),
+                                padding: EdgeInsets.symmetric(
+                                  vertical: 12,
+                                  horizontal: 12,
+                                ),
+                                child: ThemeIconWidget(
+                                  icon: AppIcons.icCheckboxSelected,
+                                ),
                               )
                             : SizedBox.shrink(),
                         autoValidateMode: AutovalidateMode.onUserInteraction,
@@ -98,14 +120,18 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                       ),
                       const SizedBox(height: 10),
                       InputTextWidget(
-                        controller: TextEditingController(text: context.strings.showInWidget),
+                        controller: TextEditingController(
+                          text: context.strings.showInWidget,
+                        ),
                         hintText: context.strings.selectImage,
                         suffixIcon: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: SwitchWidget(
                             value: snapshot.showInWidget,
                             onChanged: (value) {
-                              cubit.data.value = snapshot.copyWith(showInWidget: value);
+                              cubit.data.value = snapshot.copyWith(
+                                showInWidget: value,
+                              );
                             },
                           ),
                         ),
@@ -122,7 +148,9 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                           child: SwitchWidget(
                             value: snapshot.enableNotification,
                             onChanged: (value) {
-                              cubit.data.value = snapshot.copyWith(enableNotification: value);
+                              cubit.data.value = snapshot.copyWith(
+                                enableNotification: value,
+                              );
                             },
                           ),
                         ),
@@ -166,23 +194,9 @@ class _ButtonContainerWidget extends StatelessWidget {
               ...snapshot.id.isNotEmpty
                   ? [
                       const SizedBox(height: 16),
-                      TextButton.icon(
-                        label: Text(context.strings.deleteCountdown),
-                        icon: SvgPicture.asset(
-                          AppIcons.icDelete,
-                          width: 18,
-                          height: 18,
-                          colorFilter: ColorFilter.mode(AppColors.cRed, BlendMode.srcIn),
-                        ),
-                        style: TextButton.styleFrom(
-                          foregroundColor: AppColors.cRed,
-                          textStyle: context.textStyles.textStyle16.copyWith(
-                            fontWeight: FontWeight.w500,
-                            height: 1.5,
-                          ),
-                          iconColor: AppColors.cRed,
-                        ),
-                        onPressed: () => cubit.onDeleteCountdown(context),
+                      DeleteButtonWidget(
+                        name: context.strings.deleteCountdown,
+                        onTap: () => cubit.onDeleteCountdown(context),
                       ),
                     ]
                   : [],
