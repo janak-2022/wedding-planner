@@ -524,7 +524,7 @@ class _BudgetLinkWidget extends StatelessWidget {
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
                         padding: EdgeInsets.zero,
-                        onPressed: () {},
+                        onPressed: () => cubit.onUnlinkBudget(context),
                       )
                     : SizedBox.shrink(),
               ],

@@ -244,6 +244,12 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
     }
   }
 
+  Future<void> onUnlinkBudget(BuildContext context) async {
+    budget.value = null;
+    this.payments.value = [];
+    onCreateSupplier(context);
+  }
+
   Future<void> showCreatePaymentAlert(
     BuildContext context, {
     PaymentParam? item,
