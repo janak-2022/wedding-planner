@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class DateTimePickerWidget extends StatelessWidget {
@@ -40,21 +41,10 @@ class DateTimePickerWidget extends StatelessWidget {
   }
 
   String _formatDateTime(DateTime dateTime) {
-    final dateStr = dateTime.todMMMYyyy();
-    final timeOfDay = TimeOfDay.fromDateTime(dateTime);
-
-    final hour = use24HourFormat
-        ? timeOfDay.hour.toString().padLeft(2, '0')
-        : (timeOfDay.hourOfPeriod == 0 ? 12 : timeOfDay.hourOfPeriod)
-              .toString();
-    final minute = timeOfDay.minute.toString().padLeft(2, '0');
-    final suffix = use24HourFormat
-        ? ''
-        : timeOfDay.period == DayPeriod.am
-        ? ' AM'
-        : ' PM';
-
-    return '$dateStr $hour:$minute$suffix';
+    final format = use24HourFormat
+        ? DateFormat('d MMM y HH:mm')
+        : DateFormat('d MMM y h:mm a');
+    return format.format(dateTime);
   }
 
   Future<void> _showDateTimePickerDialog(BuildContext context) async {
