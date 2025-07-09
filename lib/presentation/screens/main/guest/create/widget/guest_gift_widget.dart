@@ -9,35 +9,39 @@ class GuestGiftWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CreateGuestCubit>();
 
-    return LabelSectionWidget(
-      title: (_) => context.strings.gifts,
-      child: Column(
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: InputTextWidget(
-                  controller: cubit.giftDescription,
-                  hintText: context.strings.description,
-                  prefixIcon: Icon(Icons.card_giftcard_outlined),
-                  textInputAction: TextInputAction.next,
-                ),
-              ),
-              SizedBox(width: 10),
-              Expanded(
-                child: InputTextWidget(
-                  controller: cubit.giftValue,
-                  hintText: context.strings.value,
-                  prefixIcon: CurrencyIconWidget(),
-                  textInputAction: TextInputAction.done,
-                ),
-              ),
-            ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          context.strings.gifts,
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
           ),
-          SizedBox(height: 10),
-        ],
-      ),
+        ),
+        SizedBox(height: 8),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: InputTextWidget(
+                controller: cubit.giftDescription,
+                hintText: context.strings.description,
+                prefixIcon: Icon(Icons.card_giftcard_outlined),
+                textInputAction: TextInputAction.next,
+              ),
+            ),
+            SizedBox(width: 10),
+            Expanded(
+              child: InputTextWidget(
+                controller: cubit.giftValue,
+                hintText: context.strings.value,
+                prefixIcon: CurrencyIconWidget(),
+                textInputAction: TextInputAction.done,
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }

@@ -79,7 +79,7 @@ class _CreateGuestScreenState extends State<CreateGuestScreen> {
                     GuestAccommodationsWidget(notifier: cubit.accommodation),
                     SizedBox(height: 10),
                     GuestExtraFieldsWidget(),
-                    SizedBox(height: 10),
+                    SizedBox(height: 16),
                     GuestGiftWidget(),
                     SizedBox(height: 10),
                     AttachmentWidget(
