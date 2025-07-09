@@ -527,7 +527,6 @@ class _BudgetLinkWidget extends StatelessWidget {
                         onPressed: () {
                           cubit.budget.value = null;
                           cubit.payments.value = [];
-                          cubit.onCreateSupplier(context);
                         },
                       )
                     : SizedBox.shrink(),
