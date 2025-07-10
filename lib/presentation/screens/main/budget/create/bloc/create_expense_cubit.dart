@@ -155,10 +155,14 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
     BudgetStatus? status,
     PaymentParam? item,
   }) async {
+    final title = item != null
+        ? item.title
+        : '${context.strings.payment} ${this.payments.value.length + 1}';
+
     final result = await showFixedHeightBottomSheetDialog<PaymentParam>(
       context,
       fixedHeight: 500,
-      child: CreatePaymentWidget(payment: item, status: status),
+      child: CreatePaymentWidget(title: title, payment: item, status: status),
     );
 
     if (result != null) {

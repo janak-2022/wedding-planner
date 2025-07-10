@@ -255,15 +255,23 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
     BuildContext context, {
     PaymentParam? item,
   }) async {
+    final title = item != null
+        ? item.title
+        : '${context.strings.payment} ${this.payments.value.length + 1}';
+
     final result = await showFixedHeightBottomSheetDialog<PaymentParam>(
       context,
       fixedHeight: 500,
-      child: CreatePaymentWidget(payment: item, status: budget.value?.status),
+      child: CreatePaymentWidget(
+        title: title,
+        payment: item,
+        status: budget.value?.status,
+      ),
     );
 
     if (result != null) {
-      if (result.deleted &&
-          (budget.value?.payments.any((e) => e.id == result.id) ?? false)) {
+      final exist = budget.value?.payments.any((e) => e.id == result.id);
+      if (result.deleted && (exist ?? false)) {
         LoadingDialog(context).show();
         (await _deleteBudgetUC(result.id ?? '')).fold(
           (error) => LoadingDialog(context).hide(),
