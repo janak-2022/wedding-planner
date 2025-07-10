@@ -4,8 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CreatePaymentWidget extends StatefulWidget {
-  const CreatePaymentWidget({super.key, this.payment, this.status});
+  const CreatePaymentWidget({super.key, this.title, this.payment, this.status});
 
+  final String? title;
   final PaymentParam? payment;
   final BudgetStatus? status;
 
@@ -25,7 +26,7 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
   @override
   void initState() {
     super.initState();
-    title.text = widget.payment?.title ?? '';
+    title.text = widget.payment?.title ?? widget.title ?? '';
     amount.text = widget.payment?.amount.toString() ?? '';
     dueDate.value = widget.payment?.dueDate;
     paymentType.value = widget.payment?.status;
@@ -47,10 +48,14 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
       if (paymentType.value != null) {
         final id = DateTime.now().millisecondsSinceEpoch.toString();
 
+        final title = this.title.text.trim().isNotEmpty
+            ? this.title.text.trim()
+            : widget.title ?? '';
+
         final data = (widget.payment ?? PaymentParam(id: id)).copyWith(
-          title: title.text.trim(),
+          title: title,
           amount: int.tryParse(amount.text.trim()) ?? 0,
-          dueDate: dueDate.value,
+          dueDate: dueDate.value ?? paymentDate.value,
           status: paymentType.value,
           paidDate: paymentType.value == PaymentStatus.paid
               ? paymentDate.value
@@ -101,12 +106,6 @@ class _CreatePaymentWidgetState extends State<CreatePaymentWidget> {
               autoValidateMode: AutovalidateMode.onUserInteraction,
               textCapitalization: TextCapitalization.words,
               inputFormatters: [CapitalizeWordsFormatter()],
-              validator: (value) {
-                return context.validator.validateEmptyField(
-                  value,
-                  context.strings.erTitleEmpty,
-                );
-              },
             ),
             SizedBox(height: 10),
             InputTextWidget(

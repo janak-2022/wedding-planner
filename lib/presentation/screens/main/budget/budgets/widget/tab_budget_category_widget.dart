@@ -381,6 +381,10 @@ class _BudgetCategoryWidget extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
+                      item.isOverdue
+                          ? ColoredLabelWidget(text: context.strings.overdue)
+                          : SizedBox.shrink(),
+                      SizedBox(width: 8),
                       item.status.when(
                         paid: () => ColoredLabelWidget(
                           text: context.strings.paid,

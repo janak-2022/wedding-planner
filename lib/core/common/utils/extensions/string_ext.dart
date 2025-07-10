@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:mime/mime.dart';
 
 extension StringExt on String? {
   void showToast({Toast? toastLength}) {
@@ -90,5 +91,21 @@ extension StringExt on String? {
     return this != null &&
         !this!.startsWith('http://') &&
         !this!.startsWith('https://');
+  }
+
+
+  bool isImageFile() {
+    final mimeType = lookupMimeType(this ?? '');
+    return mimeType != null && mimeType.startsWith('image/');
+  }
+
+  bool isPdfFile() {
+    final mimeType = lookupMimeType(this ?? '');
+    return mimeType == 'application/pdf';
+  }
+
+
+  Uri toGoogleDocUri() {
+    return Uri.parse('https://docs.google.com/gview?embedded=true&url=$this');
   }
 }

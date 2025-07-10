@@ -252,12 +252,20 @@ class _CheckInfoWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  item.title,
-                  style: context.textStyles.textStyle14.copyWith(
-                    fontWeight: FontWeight.w500,
-                    height: 1,
-                  ),
+                Row(
+                  children: [
+                    Text(
+                      item.title,
+                      style: context.textStyles.textStyle14.copyWith(
+                        fontWeight: FontWeight.w500,
+                        height: 1,
+                      ),
+                    ),
+                    Spacer(),
+                    item.isOverdue
+                        ? ColoredLabelWidget(text: context.strings.overdue)
+                        : SizedBox.shrink(),
+                  ],
                 ),
                 SizedBox(height: 8),
                 Row(

@@ -5,7 +5,7 @@ import 'package:perfect_wedding_planner/index.dart';
 Future<bool?> showSupplierLinkAlert(BuildContext context) async {
   return await showCustomDialog<bool>(
     context,
-    icon: AppIcons.icBudgetOutline,
+    icon: AppIcons.icSupplierInactive,
     title: context.strings.linkToSupplier,
     message: context.strings.linkToSupplierConfirmationMessage,
     actions: Column(
@@ -32,7 +32,7 @@ Future<Supplier?> showSelectSupplierAlert(
 ) async {
   return await showCustomDialog<Supplier>(
     context,
-    icon: AppIcons.icMoney,
+    icon: AppIcons.icSupplierInactive,
     title: context.strings.supplier,
     message: context.strings.linkToSupplierMessage,
     actions: _SelectSupplierAlertWidget(getSuppliersUC: getSuppliersUC),

@@ -755,6 +755,9 @@ class English implements Translation {
   String get photoLibrary => 'Photo Library';
 
   @override
+  String get selectDocument => 'Select Document';
+
+  @override
   String get attachment => 'Attachment';
 
   @override

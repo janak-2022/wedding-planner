@@ -30,6 +30,7 @@ abstract class SupplierParams with _$SupplierParams {
     @Default('') String status,
     @Default(0) int rating,
     @JsonKey(toJson: _toLength) List<String>? attachments,
+    @JsonKey(toJson: _toLength) List<String>? documents,
     @JsonKey(toJson: _emptyToNull) String? budget,
   }) = _SupplierParams;
 

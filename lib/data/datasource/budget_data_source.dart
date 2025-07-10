@@ -63,32 +63,34 @@ class BudgetDataSourceImpl implements BudgetDataSource {
   }
 
   @override
-  Future<GenericResponse<Budget>> createExpense(CreateExpenseParam params) async {
+  Future<GenericResponse<Budget>> createExpense(
+    CreateExpenseParam params,
+  ) async {
     try {
       final response = await request(_networkInfo, () {
         return _apis.createExpanse(params);
       });
 
-      final items = response.data?.details ?? [];
+      await requestUploadMultiples(
+        _networkInfo,
+        _service,
+        files: response.data?.images ?? [],
+        attachments: params.attachments ?? [],
+      );
 
-      if (items.isNotEmpty) {
-        await Future.wait(
-          items.mapIndexed((index, item) {
-            return requestUpload(
-              _networkInfo,
-              _service,
-              endpoint: item.data.url,
-              filePath: params.attachments?[index] ?? '',
-              fields: item.data.fields,
-            );
-          }).toList(),
-          eagerError: true,
-        );
-      }
+      await requestUploadMultiples(
+        _networkInfo,
+        _service,
+        files: response.data?.documents ?? [],
+        attachments: params.documents ?? [],
+      );
 
       final details = await getBudgetDetails(response.data?.id ?? '');
 
-      return GenericResponse.success(message: response.message, data: details.data);
+      return GenericResponse.success(
+        message: response.message,
+        data: details.data,
+      );
     } on ApiException {
       rethrow;
     } on NetworkException {
@@ -97,32 +99,34 @@ class BudgetDataSourceImpl implements BudgetDataSource {
   }
 
   @override
-  Future<GenericResponse<Budget>> updateBudget(CreateExpenseParam params) async {
+  Future<GenericResponse<Budget>> updateBudget(
+    CreateExpenseParam params,
+  ) async {
     try {
       final response = await request(_networkInfo, () {
         return _apis.updateBudget(params.id ?? '', params);
       });
 
-      final items = response.data?.details ?? [];
+      await requestUploadMultiples(
+        _networkInfo,
+        _service,
+        files: response.data?.images ?? [],
+        attachments: params.attachments ?? [],
+      );
 
-      if (items.isNotEmpty) {
-        await Future.wait(
-          items.mapIndexed((index, item) {
-            return requestUpload(
-              _networkInfo,
-              _service,
-              endpoint: item.data.url,
-              filePath: params.attachments?[index] ?? '',
-              fields: item.data.fields,
-            );
-          }).toList(),
-          eagerError: true,
-        );
-      }
+      await requestUploadMultiples(
+        _networkInfo,
+        _service,
+        files: response.data?.documents ?? [],
+        attachments: params.documents ?? [],
+      );
 
       final details = await getBudgetDetails(params.id ?? '');
 
-      return GenericResponse.success(message: response.message, data: details.data);
+      return GenericResponse.success(
+        message: response.message,
+        data: details.data,
+      );
     } on ApiException {
       rethrow;
     } on NetworkException {
@@ -171,7 +175,10 @@ class BudgetDataSourceImpl implements BudgetDataSource {
         return response.data!;
       }
 
-      throw ApiException(statusCode: response.status, message: response.message);
+      throw ApiException(
+        statusCode: response.status,
+        message: response.message,
+      );
     } on ApiException {
       rethrow;
     } on NetworkException {
@@ -220,7 +227,10 @@ class BudgetDataSourceImpl implements BudgetDataSource {
         return response.data!;
       }
 
-      throw ApiException(statusCode: response.status, message: response.message);
+      throw ApiException(
+        statusCode: response.status,
+        message: response.message,
+      );
     } on ApiException {
       rethrow;
     } on NetworkException {

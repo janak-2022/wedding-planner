@@ -62,7 +62,7 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                         if (result == true) {
                           cubit.onSaveTimetable(context);
                         } else {
-                          context.pop(snapshot);
+                          context.pop();
                         }
                       },
                       actionsBuilder: (context, collapsed) {

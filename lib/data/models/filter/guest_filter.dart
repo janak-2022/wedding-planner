@@ -42,7 +42,7 @@ abstract class GuestFilterData with _$GuestFilterData {
 
   String getSortBy() {
     if (sortBy?.id == '3' || sortBy?.id == '4') {
-      return 'name';
+      return 'fullName';
     }
     if (sortBy?.id == '1' || sortBy?.id == '2') {
       return 'createdAt';

@@ -7,10 +7,7 @@ class AuthInterceptor extends Interceptor {
   final PreferenceManager _preference;
 
   @override
-  void onRequest(
-    RequestOptions options,
-    RequestInterceptorHandler handler,
-  ) async {
+  void onRequest(options, handler) async {
     if (options.uri.toString().contains(options.baseUrl)) {
       final token = await _preference.getToken();
       final id = await (await _preference.getWedding())?.id ?? '';
@@ -30,12 +27,12 @@ class AuthInterceptor extends Interceptor {
   }
 
   @override
-  void onError(DioException err, ErrorInterceptorHandler handler) {
+  void onError(error, handler) {
     // Handle 401 errors (unauthorized)
-    if (err.response?.statusCode == 401) {
+    if (error.response?.statusCode == 401) {
       // TODO: Implement token refresh or logout logic
     }
 
-    handler.next(err);
+    handler.next(error);
   }
 }

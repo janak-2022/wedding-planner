@@ -121,13 +121,16 @@ class _BudgetCategoryWidget extends StatelessWidget {
     return ValueListenableBuilder(
       valueListenable: cubit.category,
       builder: (context, snapshot, _) {
+        final icon = CategoryIcon.fromName(snapshot?.icon ?? '');
+
         return InputTextWidget(
           controller: TextEditingController(text: snapshot?.name ?? ''),
           hintText: context.strings.category,
-          prefixIcon: SvgPicture.asset(AppIcons.icCategory),
+          prefixIcon: icon != null
+              ? CategoryIconWidget(icon: icon, size: 24)
+              : SvgPicture.asset(AppIcons.icCategory),
           suffixIcon: Icon(Icons.chevron_right_rounded),
           textInputAction: TextInputAction.next,
-          autoValidateMode: AutovalidateMode.onUserInteraction,
           onTap: () => cubit.onSelectCategory(context),
         );
       },
@@ -222,7 +225,7 @@ class _BudgetAddAttachmentWidget extends StatelessWidget {
 
     return AttachmentWidget(
       attachments: cubit.attachments,
-      foregroundColor: Theme.of(context).primaryColorDark,
+      allowedPDF: true,
       onDelete: (String value, int index) {
         if (value.isLocalFile) {
           final items = [...cubit.attachments.value];

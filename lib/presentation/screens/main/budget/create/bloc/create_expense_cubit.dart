@@ -120,8 +120,15 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
   }
 
   CreateExpenseParam _getCreateExpenseParams() {
-    final attachments = this.attachments.value
+    final images = this.attachments.value
         .where((e) => e.isLocalFile)
+        .where((e) => e.isImageFile())
+        .map((e) => e)
+        .toList();
+
+    final documents = this.attachments.value
+        .where((e) => e.isLocalFile)
+        .where((e) => e.isPdfFile())
         .map((e) => e)
         .toList();
 
@@ -136,7 +143,8 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
       category: category.value?.id ?? '',
       notes: notes.text.trim(),
       status: status.value.name,
-      attachments: attachments.isNotEmpty ? attachments : null,
+      attachments: images.isNotEmpty ? images : null,
+      documents: documents.isNotEmpty ? documents : null,
       payments: payments.isNotEmpty ? payments : null,
       supplier: supplier.value?.id,
     );
@@ -147,10 +155,14 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
     BudgetStatus? status,
     PaymentParam? item,
   }) async {
+    final title = item != null
+        ? item.title
+        : '${context.strings.payment} ${this.payments.value.length + 1}';
+
     final result = await showFixedHeightBottomSheetDialog<PaymentParam>(
       context,
       fixedHeight: 500,
-      child: CreatePaymentWidget(payment: item, status: status),
+      child: CreatePaymentWidget(title: title, payment: item, status: status),
     );
 
     if (result != null) {

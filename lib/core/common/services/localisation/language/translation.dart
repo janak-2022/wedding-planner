@@ -483,6 +483,8 @@ abstract interface class Translation {
 
   String get photoLibrary;
 
+  String get selectDocument;
+
   String get attachment;
 
   String get erInvitationStatusEmpty;
