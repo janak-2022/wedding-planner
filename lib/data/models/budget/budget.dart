@@ -26,6 +26,7 @@ abstract class Budget with _$Budget {
     DateTime? date,
     Wedding? wedding,
     Supplier? supplier,
+    @Default(false) bool isOverdue,
     @JsonKey(includeFromJson: false, includeToJson: false)
     @Default(false)
     bool selected,

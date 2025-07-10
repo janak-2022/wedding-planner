@@ -321,30 +321,30 @@ class _BudgetDateWidget extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      (item.payment?.dueDate?.isBeforeToday ?? false) &&
-                              item.payment?.status != PaymentStatus.paid
+                      item.isOverdue
                           ? ColoredLabelWidget(text: context.strings.overdue)
                           : SizedBox.shrink(),
-                      ?item.payment?.status?.when(
-                        paid: () => Padding(
-                          padding: const EdgeInsets.only(left: 8),
-                          child: ColoredLabelWidget(
-                            text: context.strings.paid,
-                            background: Theme.of(context).primaryColor,
-                            foreground: Colors.white,
-                          ),
-                        ),
-                        pending: () => Padding(
-                          padding: const EdgeInsets.only(left: 8),
-                          child: ColoredLabelWidget(
-                            text: context.strings.pending,
-                            background: Theme.of(
-                              context,
-                            ).primaryColor.withAlpha(100),
-                            foreground: Theme.of(context).primaryColorDark,
-                          ),
-                        ),
-                      ),
+                      item.payment?.status?.when(
+                            paid: () => Padding(
+                              padding: const EdgeInsets.only(left: 8),
+                              child: ColoredLabelWidget(
+                                text: context.strings.paid,
+                                background: Theme.of(context).primaryColor,
+                                foreground: Colors.white,
+                              ),
+                            ),
+                            pending: () => Padding(
+                              padding: const EdgeInsets.only(left: 8),
+                              child: ColoredLabelWidget(
+                                text: context.strings.pending,
+                                background: Theme.of(
+                                  context,
+                                ).primaryColor.withAlpha(100),
+                                foreground: Theme.of(context).primaryColorDark,
+                              ),
+                            ),
+                          ) ??
+                          SizedBox.shrink(),
                     ],
                   ),
                   SizedBox(height: 8),
