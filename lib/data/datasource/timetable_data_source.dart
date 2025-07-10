@@ -50,22 +50,12 @@ class TimetableDataSourceImpl implements TimetableDataSource {
         () => _apis.createTimetable(params),
       );
 
-      final items = response.data?.details ?? [];
-
-      if (items.isNotEmpty) {
-        await Future.wait(
-          items.mapIndexed((index, item) {
-            return requestUpload(
-              _networkInfo,
-              _service,
-              endpoint: item.data.url,
-              filePath: params.image ?? '',
-              fields: item.data.fields,
-            );
-          }).toList(),
-          eagerError: true,
-        );
-      }
+      await requestUploadMultiples(
+        _networkInfo,
+        _service,
+        files: response.data?.images ?? [],
+        attachments: [params.image ?? ''],
+      );
 
       final details = await getTimetable(response.data?.id ?? '');
 
@@ -89,22 +79,13 @@ class TimetableDataSourceImpl implements TimetableDataSource {
         return _apis.updateTimetable(params, params.id ?? '');
       });
 
-      final items = response.data?.details ?? [];
 
-      if (items.isNotEmpty) {
-        await Future.wait(
-          items.mapIndexed((index, item) {
-            return requestUpload(
-              _networkInfo,
-              _service,
-              endpoint: item.data.url,
-              filePath: params.image ?? '',
-              fields: item.data.fields,
-            );
-          }).toList(),
-          eagerError: true,
-        );
-      }
+      await requestUploadMultiples(
+        _networkInfo,
+        _service,
+        files: response.data?.images ?? [],
+        attachments: [params.image ?? ''],
+      );
 
       final details = await getTimetable(response.data?.id ?? '');
 

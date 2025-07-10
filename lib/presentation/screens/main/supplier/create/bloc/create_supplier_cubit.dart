@@ -114,8 +114,15 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   }
 
   SupplierParams _getCreateSupplierParams() {
-    final attachments = this.attachments.value
+    final images = this.attachments.value
         .where((e) => e.isLocalFile)
+        .where((e) => e.isImageFile())
+        .map((e) => e)
+        .toList();
+
+    final documents = this.attachments.value
+        .where((e) => e.isLocalFile)
+        .where((e) => e.isPdfFile())
         .map((e) => e)
         .toList();
 
@@ -138,7 +145,8 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
       isFavorite: favourite.value,
       status: status.value?.name ?? '',
       rating: rating.value.toInt(),
-      attachments: attachments.isNotEmpty ? attachments : null,
+      attachments: images.isNotEmpty ? images : null,
+      documents: documents.isNotEmpty ? documents : null,
       budget: budget.value?.id,
     );
   }

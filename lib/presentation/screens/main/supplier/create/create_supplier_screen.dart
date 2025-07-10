@@ -331,6 +331,7 @@ class _OtherDetailsWidget extends StatelessWidget {
           SizedBox(height: 12),
           AttachmentWidget(
             attachments: cubit.attachments,
+            allowedPDF: true,
             onDelete: (String value, int index) {
               if (value.isLocalFile) {
                 final items = [...cubit.attachments.value];

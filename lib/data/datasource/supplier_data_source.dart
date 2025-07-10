@@ -71,22 +71,19 @@ class SupplierDataSourceImpl implements SupplierDataSource {
         return _apis.createSupplier(params);
       });
 
-      final items = response.data?.details ?? [];
+      await requestUploadMultiples(
+        _networkInfo,
+        _service,
+        files: response.data?.images ?? [],
+        attachments: params.attachments ?? [],
+      );
 
-      if (items.isNotEmpty) {
-        await Future.wait(
-          items.mapIndexed((index, item) {
-            return requestUpload(
-              _networkInfo,
-              _service,
-              endpoint: item.data.url,
-              filePath: params.attachments?[index] ?? '',
-              fields: item.data.fields,
-            );
-          }).toList(),
-          eagerError: true,
-        );
-      }
+      await requestUploadMultiples(
+        _networkInfo,
+        _service,
+        files: response.data?.documents ?? [],
+        attachments: params.documents ?? [],
+      );
 
       final details = await getSupplierDetails(response.data?.id ?? '');
 
@@ -110,22 +107,19 @@ class SupplierDataSourceImpl implements SupplierDataSource {
         return _apis.updateSupplier(params.id ?? '', params);
       });
 
-      final items = response.data?.details ?? [];
+      await requestUploadMultiples(
+        _networkInfo,
+        _service,
+        files: response.data?.images ?? [],
+        attachments: params.attachments ?? [],
+      );
 
-      if (items.isNotEmpty) {
-        await Future.wait(
-          items.mapIndexed((index, item) {
-            return requestUpload(
-              _networkInfo,
-              _service,
-              endpoint: item.data.url,
-              filePath: params.attachments?[index] ?? '',
-              fields: item.data.fields,
-            );
-          }).toList(),
-          eagerError: true,
-        );
-      }
+      await requestUploadMultiples(
+        _networkInfo,
+        _service,
+        files: response.data?.documents ?? [],
+        attachments: params.documents ?? [],
+      );
 
       final details = await getSupplierDetails(params.id ?? '');
 

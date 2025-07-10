@@ -1,10 +1,12 @@
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:perfect_wedding_planner/index.dart';
+import 'package:perfect_wedding_planner/core/common/utils/utils.dart';
+import 'package:perfect_wedding_planner/index.dart' hide FileType;
 
 class AttachmentWidget extends StatelessWidget {
   const AttachmentWidget({
@@ -13,13 +15,28 @@ class AttachmentWidget extends StatelessWidget {
     this.onCreate,
     this.borderColor,
     this.foregroundColor,
+    this.allowedPDF = false,
   });
 
   final Color? borderColor;
   final Color? foregroundColor;
+  final bool allowedPDF;
   final ValueNotifier<List<String>> attachments;
   final void Function(String value, int index) onDelete;
   final void Function(String value, int index)? onCreate;
+
+  void onViewFile(
+    BuildContext context, {
+    required String path,
+    required int index,
+  }) {
+    final title = '${context.strings.attachment} ${index + 1}';
+    if (path.contains('pdf')) {
+      Utils().onOpenDocument(path);
+    } else {
+      ImageViewRoutes(path, title).push<void>(context);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,15 +55,12 @@ class AttachmentWidget extends StatelessWidget {
                     padding: EdgeInsets.only(bottom: 16),
                     itemBuilder: (context, index) {
                       final item = snapshot[index];
-
                       return _AttachmentItemWidget(
                         key: ValueKey(item),
                         index: index,
                         filePath: item,
-                        onView: () => ImageViewRoutes(
-                          item,
-                          '${context.strings.attachment} ${index + 1}',
-                        ).push<void>(context),
+                        onView: () =>
+                            onViewFile(context, path: item, index: index),
                         onDelete: () => onDelete.call(item, index),
                       );
                     },
@@ -67,16 +81,30 @@ class AttachmentWidget extends StatelessWidget {
   }
 
   Future<void> onSelectImage(BuildContext context) async {
-    final result = await showImagePick(context);
+    final result = await showMediaPick(context, pickFile: allowedPDF);
 
-    if ([ImageType.camera, ImageType.gallery].contains(result)) {
+    if ([MediaType.camera, MediaType.gallery].contains(result)) {
       final file = await ImagePicker().pickImage(
-        source: result == ImageType.gallery ? ImageSource.gallery : ImageSource.camera,
+        source: result == MediaType.gallery
+            ? ImageSource.gallery
+            : ImageSource.camera,
       );
 
       if (file != null) {
         attachments.value = [...attachments.value, file.path];
         onCreate?.call(file.path, attachments.value.length);
+      }
+    } else if (result == MediaType.files && allowedPDF) {
+      final result = await FilePicker.platform.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['pdf'],
+      );
+
+      if (result != null && result.files.isNotEmpty) {
+        final filePath = result.files.first.path ?? '';
+
+        attachments.value = [...attachments.value, filePath];
+        onCreate?.call(filePath, attachments.value.length);
       }
     }
   }
@@ -152,7 +180,35 @@ class _AttachmentImageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!filePath.isLocalFile) {
+    if (filePath.contains('pdf')) {
+      return SizedBox(
+        width: 40,
+        height: 40,
+        child: Center(
+          child: Icon(
+            Icons.picture_as_pdf_outlined,
+            size: 26,
+            color: AppColors.cInputIcon,
+          ),
+        ),
+      );
+    } else if (filePath.isLocalFile) {
+      return Image.file(
+        File(filePath),
+        width: 40,
+        height: 40,
+        fit: BoxFit.cover,
+        errorBuilder: (context, url, error) {
+          return SizedBox(
+            width: 40,
+            height: 40,
+            child: const Center(
+              child: Icon(Icons.error, size: 26, color: Colors.red),
+            ),
+          );
+        },
+      );
+    } else {
       return CachedNetworkImage(
         imageUrl: filePath,
         fit: BoxFit.cover,
@@ -169,21 +225,5 @@ class _AttachmentImageWidget extends StatelessWidget {
         },
       );
     }
-
-    return Image.file(
-      File(filePath),
-      width: 40,
-      height: 40,
-      fit: BoxFit.cover,
-      errorBuilder: (context, url, error) {
-        return SizedBox(
-          width: 40,
-          height: 40,
-          child: const Center(
-            child: Icon(Icons.error, size: 26, color: Colors.red),
-          ),
-        );
-      },
-    );
   }
 }

@@ -222,7 +222,7 @@ class _BudgetAddAttachmentWidget extends StatelessWidget {
 
     return AttachmentWidget(
       attachments: cubit.attachments,
-      foregroundColor: Theme.of(context).primaryColorDark,
+      allowedPDF: true,
       onDelete: (String value, int index) {
         if (value.isLocalFile) {
           final items = [...cubit.attachments.value];

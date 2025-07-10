@@ -10,7 +10,8 @@ abstract class FileUploadData with _$FileUploadData {
 
   const factory FileUploadData({
     @JsonKey(name: '_id') @Default('') String id,
-    @JsonKey(name: 'uploadDetails') @Default([]) List<FileDetails> details,
+    @JsonKey(name: 'uploadDetails') @Default([]) List<FileDetails> images,
+    @JsonKey(name: 'documentDetails') @Default([]) List<FileDetails> documents,
   }) = _FileUploadData;
 
   factory FileUploadData.fromJson(Map<String, dynamic> json) =>

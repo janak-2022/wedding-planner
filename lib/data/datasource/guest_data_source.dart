@@ -39,22 +39,12 @@ class GuestDataSourceImpl implements GuestDataSource {
         return _apis.createGuest(params);
       });
 
-      final items = response.data?.details ?? [];
-
-      if (items.isNotEmpty) {
-        await Future.wait(
-          items.mapIndexed((index, item) {
-            return requestUpload(
-              _networkInfo,
-              _service,
-              endpoint: item.data.url,
-              filePath: params.attachments?[index] ?? '',
-              fields: item.data.fields,
-            );
-          }).toList(),
-          eagerError: true,
-        );
-      }
+      await requestUploadMultiples(
+        _networkInfo,
+        _service,
+        files: response.data?.images ?? [],
+        attachments: params.attachments ?? [],
+      );
 
       final details = await getGuestDetails(response.data?.id ?? '');
 
@@ -96,22 +86,12 @@ class GuestDataSourceImpl implements GuestDataSource {
         return _apis.updateGuest(params.id ?? '', params);
       });
 
-      final items = response.data?.details ?? [];
-
-      if (items.isNotEmpty) {
-        await Future.wait(
-          items.mapIndexed((index, item) {
-            return requestUpload(
-              _networkInfo,
-              _service,
-              endpoint: item.data.url,
-              filePath: params.attachments?[index] ?? '',
-              fields: item.data.fields,
-            );
-          }).toList(),
-          eagerError: true,
-        );
-      }
+      await requestUploadMultiples(
+        _networkInfo,
+        _service,
+        files: response.data?.images ?? [],
+        attachments: params.attachments ?? [],
+      );
 
       final details = await getGuestDetails(params.id ?? '');
 

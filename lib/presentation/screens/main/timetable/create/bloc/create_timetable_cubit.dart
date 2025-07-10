@@ -42,11 +42,11 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
   }
 
   Future<void> onSelectImage(BuildContext context) async {
-    final result = await showImagePick(context);
+    final result = await showMediaPick(context);
 
-    if ([ImageType.camera, ImageType.gallery].contains(result)) {
+    if ([MediaType.camera, MediaType.gallery].contains(result)) {
       final file = await ImagePicker().pickImage(
-        source: result == ImageType.gallery
+        source: result == MediaType.gallery
             ? ImageSource.gallery
             : ImageSource.camera,
       );

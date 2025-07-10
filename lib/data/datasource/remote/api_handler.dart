@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:mime/mime.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:retrofit/dio.dart';
+import 'package:collection/collection.dart';
 
 Future<T> request<T>(
   NetworkInfo networkInfo,
@@ -83,4 +84,27 @@ Future<void> requestUpload(
       message: 'An unexpected error occurred: ${e.toString()}',
     );
   }
+}
+
+Future<void> requestUploadMultiples(
+  NetworkInfo networkInfo,
+  MasterService retrofit, {
+  required List<FileDetails> files,
+  required List<String> attachments,
+}) async {
+  if (files.isNotEmpty) {
+    await Future.wait(
+      files.mapIndexed((index, item) {
+        return requestUpload(
+          networkInfo,
+          retrofit,
+          endpoint: item.data.url,
+          filePath: attachments[index] ?? '',
+          fields: item.data.fields,
+        );
+      }).toList(),
+      eagerError: true,
+    );
+  }
+  return;
 }

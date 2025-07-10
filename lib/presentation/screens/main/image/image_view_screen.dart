@@ -7,24 +7,55 @@ import 'package:perfect_wedding_planner/index.dart';
 class ImageViewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final imagePath = context.getPathParam(pImage);
+    final filePath = context.getPathParam(pImage);
     final title = context.getPathParam(pTitle);
+
+    logger.fine(filePath);
 
     return ScaffoldWidget(
       appBar: AppBarWidget(title: title, automaticallyBackButton: true),
-      body: InteractiveViewer(
-        child: Center(
-            child: _ImageSelectorWidget(imagePath: imagePath, title: title)),
-      ),
+      body: InteractiveViewer(child: _ImageSelectorWidget(imagePath: filePath)),
     );
   }
 }
 
+/*
+class _PDFFileWidget extends StatelessWidget {
+  const _PDFFileWidget({required this.filePath});
+
+  final String filePath;
+
+  Future<File> copyFileToCache(String filePath) async {
+    final cacheDir = await getTemporaryDirectory();
+    final fileName = path.basename(filePath);
+    final newFilePath = path.join(cacheDir.path, fileName);
+    return await File(filePath).copy(newFilePath);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder(
+      future: copyFileToCache(filePath),
+      builder: (context, snapshot) {
+        logger.fine(snapshot.data);
+
+        return snapshot.hasData
+            ? PdfView(
+                controller: PdfController(
+                  document: PdfDocument.openFile(snapshot.data?.path ?? ''),
+                ),
+              )
+            : Center(child: LoadingWidget());
+      },
+    );
+  }
+}
+*/
+
 class _ImageSelectorWidget extends StatelessWidget {
   final String? imagePath;
-  final String? title;
 
-  const _ImageSelectorWidget({required this.imagePath, required this.title});
+  const _ImageSelectorWidget({required this.imagePath});
 
   @override
   Widget build(BuildContext context) {
@@ -33,14 +64,14 @@ class _ImageSelectorWidget extends StatelessWidget {
     }
 
     if (!imagePath.isLocalFile) {
-      return _RemoteImageWidget(imageUrl: imagePath!);
+      return Center(child: _RemoteImageWidget(imageUrl: imagePath!));
     }
 
     final filePath = imagePath!.startsWith('file://')
         ? imagePath!.replaceFirst('file://', '')
         : imagePath!;
     if (File(filePath).existsSync()) {
-      return _LocalImageWidget(filePath: filePath);
+      return Center(child: _LocalImageWidget(filePath: filePath));
     }
 
     return const Center(child: Text('Invalid image path'));

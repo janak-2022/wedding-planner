@@ -22,6 +22,7 @@ abstract class CreateExpenseParam with _$CreateExpenseParam {
     @Default(0) int budgetAllocated,
     @JsonKey(toJson: _emptyToNull) String? notes,
     @JsonKey(toJson: _toLength) List<String>? attachments,
+    @JsonKey(toJson: _toLength) List<String>? documents,
     @Default([]) List<PaymentParam>? payments,
     @JsonKey(toJson: _emptyToNull) String? supplier,
   }) = _CreateExpenseParam;
