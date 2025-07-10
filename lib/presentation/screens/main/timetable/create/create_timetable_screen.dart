@@ -52,7 +52,7 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                   valueListenable: cubit.image,
                   builder: (context, snapshot, _) {
                     return CollapsibleAppBar(
-                      title: context.strings.timetable,
+                      titleBuilder: (_) => context.strings.timetable,
                       cover: snapshot,
                       expandedHeight: 260,
                       expandedForegroundColor: Colors.white,

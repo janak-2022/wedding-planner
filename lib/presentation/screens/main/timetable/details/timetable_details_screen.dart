@@ -57,7 +57,7 @@ class _TimetableDetailsScreenState extends State<TimetableDetailsScreen> {
                 headerSliverBuilder: (context, _) {
                   return [
                     CollapsibleAppBar(
-                      title: context.strings.timetable,
+                      titleBuilder: (_) => context.strings.timetable,
                       cover: data.cover,
                       expandedHeight: 260,
                       expandedForegroundColor: Colors.white,

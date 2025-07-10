@@ -2,14 +2,16 @@ import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CollapsibleAppBar extends StatefulWidget {
   const CollapsibleAppBar({
     super.key,
-    required this.title,
+    required this.titleBuilder,
     required this.cover,
+    this.coverContent,
     this.expandedHeight = 260,
     this.actions,
     this.onBack,
@@ -18,8 +20,9 @@ class CollapsibleAppBar extends StatefulWidget {
     this.actionsBuilder,
   });
 
-  final String title;
+  final String? Function(bool collapsed) titleBuilder;
   final String cover;
+  final Widget? coverContent;
   final double expandedHeight;
   final Widget? actions;
   final VoidCallback? onBack;
@@ -62,29 +65,47 @@ class _CollapsibleAppBarState extends State<CollapsibleAppBar> {
       leading: ValueListenableBuilder<bool>(
         valueListenable: isCollapsed,
         builder: (_, collapsed, __) {
-          return IconButton(
-            icon: const Icon(Icons.arrow_back_ios_new_rounded),
-            color: collapsed
-                ? widget.collapsedForegroundColor
-                : widget.expandedForegroundColor,
-            onPressed: widget.onBack ?? context.pop,
-          );
-        },
-      ),
-      title: ValueListenableBuilder<bool>(
-        valueListenable: isCollapsed,
-        builder: (_, collapsed, __) {
-          return Text(
-            widget.title,
-            style: context.textStyles.textStyle24.copyWith(
-              fontWeight: FontWeight.w600,
+          if (widget.onBack != null) {
+            return IconButton(
+              icon: const Icon(Icons.arrow_back_ios_new_rounded),
               color: collapsed
                   ? widget.collapsedForegroundColor
                   : widget.expandedForegroundColor,
-            ),
-          );
+              onPressed: widget.onBack ?? context.pop,
+            );
+          } else {
+            return IconButton(
+              icon: SvgPicture.asset(
+                AppIcons.icDrawerMenu,
+                colorFilter: ColorFilter.mode(
+                  collapsed
+                      ? widget.collapsedForegroundColor
+                      : widget.expandedForegroundColor,
+                  BlendMode.srcATop,
+                ),
+              ),
+              style: IconButton.styleFrom(minimumSize: Size(40, 40)),
+              onPressed: () => Scaffold.of(context).openDrawer(),
+            );
+          }
         },
       ),
+      title: widget.titleBuilder.call(isCollapsed.value) != null
+          ? ValueListenableBuilder<bool>(
+              valueListenable: isCollapsed,
+              builder: (_, collapsed, __) {
+                return Text(
+                  widget.titleBuilder.call(collapsed) ?? '',
+                  style: context.textStyles.textStyle24.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: collapsed
+                        ? widget.collapsedForegroundColor
+                        : widget.expandedForegroundColor,
+                  ),
+                );
+              },
+            )
+          : null,
       actions: widget.actionsBuilder != null
           ? [
               ValueListenableBuilder<bool>(
@@ -111,11 +132,12 @@ class _CollapsibleAppBarState extends State<CollapsibleAppBar> {
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
-                            colors: [Colors.black26, Colors.black12],
+                            colors: [Colors.black26, Colors.black26],
                           ),
                         ),
                         child: Container(width: double.infinity),
                       ),
+                      widget.coverContent ?? SizedBox.shrink(),
                     ],
                   ),
           );
@@ -145,10 +167,22 @@ class _CoverImageWidget extends StatelessWidget {
         height: double.infinity,
         width: double.infinity,
         errorBuilder: (context, error, stackTrace) {
-          return Container(
+          return Image.asset(
+            image,
+            fit: BoxFit.cover,
+            height: double.infinity,
             width: double.infinity,
-            padding: EdgeInsets.only(top: 100),
-            child: Icon(Icons.image_outlined, size: 100, color: Colors.white),
+            errorBuilder: (context, error, stackTrace) {
+              return Container(
+                width: double.infinity,
+                padding: EdgeInsets.only(top: 100),
+                child: Icon(
+                  Icons.image_outlined,
+                  size: 100,
+                  color: Colors.white,
+                ),
+              );
+            },
           );
         },
       );

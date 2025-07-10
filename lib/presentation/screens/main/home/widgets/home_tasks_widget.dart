@@ -31,6 +31,7 @@ class HomeTasksWidget extends StatelessWidget {
             ListView.separated(
               itemCount: items.length,
               shrinkWrap: true,
+              padding: EdgeInsets.zero,
               physics: const NeverScrollableScrollPhysics(),
               separatorBuilder: (_, __) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
