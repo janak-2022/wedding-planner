@@ -30,7 +30,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   bool isLoading(BuildContext context) {
     return state.maybeWhen(
-      authenticating: () => true,
+      loading: () => true,
       orElse: () {
         final cubit = context.read<ProfileCubit>();
         return cubit.state.maybeWhen(loading: () => true, orElse: () => false);

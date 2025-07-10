@@ -40,6 +40,7 @@ void _diCore() {
   _registerSingleton(() => SocialAuthManager());
   //Services
   _registerSingleton(() => AuthService(sl(), baseUrl: baseUrl));
+  _registerSingleton(() => HomeService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => BudgetService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => ChecklistService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => GuestService(sl(), baseUrl: baseUrl));
@@ -85,6 +86,9 @@ void _diDataSources() {
   });
   _registerSingleton<TagDataSource>(() {
     return TagDataSourceImpl(sl(), sl());
+  });
+  _registerSingleton<HomeDataSource>(() {
+    return HomeDataSourceImpl(sl(), sl());
   });
   _registerSingleton<GuestDataSource>(() {
     return GuestDataSourceImpl(sl(), sl(), sl());
@@ -142,6 +146,9 @@ void _diRepositories() {
   });
   _registerSingleton<TagRepository>(() {
     return TagRepositoryImpl(sl());
+  });
+  _registerSingleton<HomeRepository>(() {
+    return HomeRepositoryImpl(sl());
   });
   _registerSingleton<GuestRepository>(() {
     return GuestRepositoryImpl(sl());
@@ -228,6 +235,9 @@ void _diUseCases() {
   _registerSingleton(() => UpdateCategoryUC(sl()));
   _registerSingleton(() => DeleteCategoryUC(sl()));
 
+  // Home Use Case
+  _registerSingleton(() => GetHomeUC(sl()));
+
   // Guest Use Cases
   _registerSingleton(() => GetGuestsUC(sl()));
   _registerSingleton(() => CreateGuestUC(sl()));
@@ -312,7 +322,7 @@ void _diPresentations() {
   _registerSingleton(() => CategoriesCubit(sl()));
 
   // Home Cubit
-  _registerFactory(() => HomeCubit());
+  _registerFactory(() => HomeCubit(sl()));
 
   // CheckList Cubit
   _registerFactory(() => ChecklistCubit(sl(), sl(), sl(), sl(), sl()));

@@ -21,11 +21,13 @@ const _prefixUser = '$_prefixApiApp/user';
 const _prefixWedding = '$_prefixApiApp/wedding';
 
 const _prefixUserProfile = '$_prefixUser/profile';
+const _prefixWeddingHome = '$_prefixWedding/${pkWId}/homepage';
 const _prefixWeddingGuest = '$_prefixWedding/${pkWId}/guest';
 const _prefixWeddingChecklist = '$_prefixWedding/${pkWId}/checklist';
 const _prefixWeddingBudget = '$_prefixWedding/${pkWId}/budget';
 const _prefixWeddingSupplier = '$_prefixWedding/${pkWId}/supplier';
 const _prefixWeddingTimetable = '$_prefixWedding/${pkWId}/time-table';
+
 
 // Auth EndPoints
 const epLogin = '$_prefixAppAuth/login';
@@ -124,3 +126,6 @@ const epWeddingUsers = '$_prefixWedding/${pkWId}/users';
 const epGuestAttachment = '$_prefixWedding/${pkWId}/attachment';
 const epExport = '$_prefixWedding/${pkWId}/{${pkSegment}}/export';
 const epCounts = '$_prefixWedding/${pkWId}/{${pkSegment}}/count';
+
+// Home API
+const epHomes = '$_prefixWeddingHome';

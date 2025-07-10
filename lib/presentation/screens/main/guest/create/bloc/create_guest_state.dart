@@ -12,23 +12,3 @@ class CreateGuestState with _$CreateGuestState {
 
   const factory CreateGuestState.failed() = _Failed;
 }
-
-extension CreateGuestStateX on CreateGuestState {
-  R maybeWhen<R>({
-    R Function()? initial,
-    R Function()? loading,
-    R Function()? submit,
-    R Function()? success,
-    R Function()? failed,
-    required R Function() orElse,
-  }) {
-    return switch (this) {
-      _Initial() => initial?.call() ?? orElse(),
-      _Loading() => loading?.call() ?? orElse(),
-      _Submit() => submit?.call() ?? orElse(),
-      _Success() => success?.call() ?? orElse(),
-      _Failed() => failed?.call() ?? orElse(),
-      CreateGuestState() => initial?.call() ?? orElse(),
-    };
-  }
-}

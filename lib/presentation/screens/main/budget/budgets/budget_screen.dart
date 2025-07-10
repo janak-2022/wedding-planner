@@ -9,7 +9,8 @@ class BudgetScreen extends StatefulWidget {
   State<BudgetScreen> createState() => _BudgetScreenState();
 }
 
-class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderStateMixin {
+class _BudgetScreenState extends State<BudgetScreen>
+    with SingleTickerProviderStateMixin {
   TabController? _tabController;
 
   final _tabKeys = List.generate(2, (_) => GlobalKey());
@@ -24,7 +25,8 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (cubit.status.value.isEmpty) cubit.getBudgets(tab: BudgetTabs.status);
       if (cubit.dates.value.isEmpty) cubit.getBudgets(tab: BudgetTabs.date);
-      if (cubit.categories.value.isEmpty) cubit.getBudgets(tab: BudgetTabs.category);
+      if (cubit.categories.value.isEmpty)
+        cubit.getBudgets(tab: BudgetTabs.category);
     });
   }
 
@@ -78,7 +80,10 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
 
     final tabs = BudgetTabs.values;
 
-    final descriptions = [context.strings.tutorialBudgetStatus, context.strings.tutorialBudgetDate];
+    final descriptions = [
+      context.strings.tutorialBudgetStatus,
+      context.strings.tutorialBudgetDate,
+    ];
 
     return ShowCaseWrapper(
       tag: ScreenTag.budget,
@@ -97,7 +102,9 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
                         ? '${context.strings.selected} ($count)'
                         : context.strings.budget,
                     automaticallyDrawer: true,
-                    onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
+                    onFilter: snapshot
+                        ? null
+                        : (type) => _onMenuChanged(context, type),
                     onClose: !snapshot
                         ? null
                         : () {
@@ -124,26 +131,41 @@ class _BudgetScreenState extends State<BudgetScreen> with SingleTickerProviderSt
                         builder: (context, state) {
                           return Container(
                             height: kToolbarHeight - 15,
-                            decoration: BoxDecoration(color: AppColors.cTabBackground),
+                            decoration: BoxDecoration(
+                              color: AppColors.cTabBackground,
+                            ),
                             child: TabBar(
                               controller: _tabController,
                               tabAlignment: TabAlignment.fill,
                               tabs: List.generate(tabs.length, (index) {
                                 return index == 0 || index == 1
                                     ? RectShowcaseWidget(
-                                        showcaseKey: index == 0 ? _tabKeys.first : _tabKeys.last,
-                                        title: tabs[index].localizedValue(context),
+                                        showcaseKey: index == 0
+                                            ? _tabKeys.first
+                                            : _tabKeys.last,
+                                        title: tabs[index].localizedValue(
+                                          context,
+                                        ),
                                         description: index == 0
                                             ? descriptions.first
                                             : descriptions.last,
                                         controller: controller,
-                                        child: Tab(text: tabs[index].localizedValue(context)),
+                                        child: Tab(
+                                          text: tabs[index].localizedValue(
+                                            context,
+                                          ),
+                                        ),
                                       )
-                                    : Tab(text: tabs[index].localizedValue(context));
+                                    : Tab(
+                                        text: tabs[index].localizedValue(
+                                          context,
+                                        ),
+                                      );
                               }),
                               onTap: (index) {
                                 if (state.isLoading) {
-                                  _tabController?.index = _tabController?.previousIndex ?? 0;
+                                  _tabController?.index =
+                                      _tabController?.previousIndex ?? 0;
                                 } else {
                                   if (cubit.tab.value != tabs[index]) {
                                     cubit.tab.value = tabs[index];
@@ -297,7 +319,8 @@ class _BudgetFiltersWidget extends StatelessWidget {
     if (data.price != Constants.budget) {
       filters.add(
         FilterItemWidget(
-          text: '${context.strings.budget}: ${data.price.min} - ${data.price.max}',
+          text:
+              '${context.strings.budget}: ${data.price.min} - ${data.price.max}',
           onRemove: () {
             _onFilterUpdated(
               context,

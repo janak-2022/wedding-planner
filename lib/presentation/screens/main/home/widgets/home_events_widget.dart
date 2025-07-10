@@ -1,0 +1,48 @@
+import 'package:flutter/material.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+class HomeEventsWidget extends StatelessWidget {
+  const HomeEventsWidget({super.key, required this.items});
+
+  final List<Timetable> items;
+
+  @override
+  Widget build(BuildContext context) {
+    return HomeSectionWidget(
+      icon: AppIcons.icUpcomingEvent,
+      title: context.strings.upcomingTasks,
+      child: ListView.separated(
+        itemCount: items.length,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        padding: EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+        separatorBuilder: (_, __) => const SizedBox(height: 12),
+        itemBuilder: (context, index) {
+          final item = items[index];
+
+          return Row(
+            children: [
+              BorderedContainerWidget(
+                borderRadius: BorderRadius.circular(4),
+                child: Container(),
+              ),
+              SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  item.name,
+                  style: context.textStyles.textStyle12,
+                ),
+              ),
+              Text(
+                item.date?.toddMMyy('.') ?? '',
+                style: context.textStyles.textStyle10.copyWith(
+                  color: AppColors.cTextLight,
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

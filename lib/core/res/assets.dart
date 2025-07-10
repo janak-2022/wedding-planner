@@ -86,7 +86,8 @@ class AppIcons {
   static const icStarOutline = 'assets/icons/ic_star_outline.svg';
   static const icBudgetOutline = 'assets/icons/ic_budget_outline.svg';
   static const icTotalSupplier = 'assets/icons/ic_total_supplier.svg';
-  static const icTotalSupplierActive = 'assets/icons/ic_total_suppliers_active.svg';
+  static const icTotalSupplierActive =
+      'assets/icons/ic_total_suppliers_active.svg';
   static const icCountdown = 'assets/icons/ic_countdown.svg';
   static const icTimetable = 'assets/icons/ic_timetable.svg';
   static const icUsefulInformation = 'assets/icons/ic_useful_information.svg';
@@ -105,13 +106,7 @@ class AppIcons {
   static const icImagePlaceholder = 'assets/icons/ic_image_placeholder.svg';
   static const icSwitchOff = 'assets/icons/ic_switch_off.svg';
   static const icSwitchOn = 'assets/icons/ic_switch_on.svg';
-  static const icHomeGuest = 'assets/icons/ic_home_guest.svg';
-  static const icHomeBudget = 'assets/icons/ic_home_budget.svg';
-  static const icHomeChecklist = 'assets/icons/ic_home_checklist.svg';
-  static const icHomeSupplier = 'assets/icons/ic_home_supplier.svg';
   static const icUpcomingEvent = 'assets/icons/ic_upcoming_event.svg';
-  static const icUpcomingEventHeader =
-      'assets/icons/ic_upcoming_event_header.svg';
 }
 
 class AppImages {
@@ -125,7 +120,8 @@ class AppImages {
   static const imgNoEventData = 'assets/images/img_no_event_found.svg';
   static const imgNoBudgetData = 'assets/images/img_no_budget_found.svg';
   static const imgNoSupplierData = 'assets/images/img_no_supplier_found.svg';
-  static const imgNoGuestResultData = 'assets/images/img_no_guest_result_found.svg';
+  static const imgNoGuestResultData =
+      'assets/images/img_no_guest_result_found.svg';
   static const imgNoTimetableData = 'assets/images/img_no_timetable.svg';
 
   static const impTemplate1 = 'assets/images/img_template_1.png';

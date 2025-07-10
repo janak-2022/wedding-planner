@@ -6,6 +6,7 @@ export 'category_repository.dart';
 export 'checklist_repository.dart';
 export 'event_repository.dart';
 export 'guest_repository.dart';
+export 'home_repository.dart';
 export 'master_repository.dart';
 export 'menu_repository.dart';
 export 'password_repository.dart';

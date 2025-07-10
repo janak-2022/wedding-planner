@@ -803,6 +803,8 @@ abstract interface class Translation {
 
   String get outOf;
 
+  String get outOfDone;
+
   String get favourite;
 
   String get identified;
@@ -1010,4 +1012,6 @@ abstract interface class Translation {
   String get saveConfirmationMessage;
 
   String get erPaymentTypeInvalid;
+
+  String get upcomingTasks;
 }

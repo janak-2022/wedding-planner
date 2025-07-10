@@ -1265,6 +1265,9 @@ class English implements Translation {
   String get outOf => '%s out of %s';
 
   @override
+  String get outOfDone => '%s out of %s Done';
+
+  @override
   String get favourite => 'Favourite';
 
   @override
@@ -1590,4 +1593,7 @@ class English implements Translation {
   @override
   String get invitePremiumDescription =>
       'Planning your wedding is more fun with your friends';
+
+  @override
+  String get upcomingTasks => 'Upcoming Tasks';
 }

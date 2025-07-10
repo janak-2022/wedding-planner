@@ -60,7 +60,7 @@ class Routes {
       ];
 
       return aCubit.state.maybeWhen(
-        unauthenticated: (initial) {
+        failed: (initial) {
           if (initial != null) {
             if (!initial.isIntroCompleted) {
               return const LandingRoute().location;
@@ -79,7 +79,7 @@ class Routes {
 
           return null;
         },
-        authenticated: () => pCubit.state.maybeWhen(
+        success: () => pCubit.state.maybeWhen(
           initial: () {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               pCubit.getProfile();
