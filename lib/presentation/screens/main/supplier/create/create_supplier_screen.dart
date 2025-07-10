@@ -21,14 +21,6 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
     context.read<CreateSupplierCubit>().init(context);
   }
 
-  Future<void> _onSelectCategory(BuildContext context, Category? item) async {
-    final cubit = context.read<CreateSupplierCubit>();
-    final result = await CategoriesRoute($extra: item).push<Category?>(context);
-    if (result != null) {
-      cubit.category.value = result;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<CreateSupplierCubit>();
@@ -79,33 +71,7 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
                           context.validator.validateName(value),
                     ),
                     SizedBox(height: 12),
-                    ValueListenableBuilder(
-                      valueListenable: cubit.category,
-                      builder: (context, snapshot, _) {
-                        final icon = CategoryIcon.fromName(
-                          snapshot?.icon ?? '',
-                        );
-
-                        return InputTextWidget(
-                          controller: TextEditingController(
-                            text: snapshot?.name ?? '',
-                          ),
-                          hintText: context.strings.category,
-                          prefixIcon: icon != null
-                              ? CategoryIconWidget(icon: icon, size: 24)
-                              : SvgPicture.asset(AppIcons.icCategory),
-                          suffixIcon: Icon(Icons.chevron_right_rounded),
-                          textInputAction: TextInputAction.next,
-                          autoValidateMode: AutovalidateMode.onUserInteraction,
-                          onTap: () => _onSelectCategory(context, snapshot),
-                          validator: (value) =>
-                              context.validator.validateEmptyField(
-                                value,
-                                context.strings.erSelectCategoryInvalid,
-                              ),
-                        );
-                      },
-                    ),
+                    _SupplierCategoryWidget(),
                     SizedBox(height: 12),
                     InputTextWidget(
                       controller: cubit.notes,
@@ -136,6 +102,47 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
           );
         },
       ),
+    );
+  }
+}
+
+class _SupplierCategoryWidget extends StatelessWidget {
+  const _SupplierCategoryWidget();
+
+  Future<void> _onSelectCategory(BuildContext context, Category? item) async {
+    final cubit = context.read<CreateSupplierCubit>();
+    final result = await CategoriesRoute($extra: item).push<Category?>(context);
+    if (result != null) {
+      cubit.category.value = result;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<CreateSupplierCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.category,
+      builder: (context, snapshot, _) {
+        final icon = CategoryIcon.fromName(snapshot?.icon ?? '');
+
+        return InputTextWidget(
+          key: snapshot != null ? ValueKey(snapshot.id) : null,
+          controller: TextEditingController(text: snapshot?.name ?? ''),
+          hintText: context.strings.category,
+          prefixIcon: icon != null
+              ? CategoryIconWidget(icon: icon, size: 24)
+              : SvgPicture.asset(AppIcons.icCategory),
+          suffixIcon: Icon(Icons.chevron_right_rounded),
+          textInputAction: TextInputAction.next,
+          autoValidateMode: AutovalidateMode.onUserInteraction,
+          onTap: () => _onSelectCategory(context, snapshot),
+          validator: (value) => context.validator.validateEmptyField(
+            value,
+            context.strings.erSelectCategoryInvalid,
+          ),
+        );
+      },
     );
   }
 }
