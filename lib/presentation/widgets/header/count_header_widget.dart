@@ -30,7 +30,7 @@ class CountHeaderWidget extends StatelessWidget {
     return List.generate(items.length, (index) {
       final color = Theme.of(context).primaryColor;
       return Segment(
-        value: items[index].count,
+        value: 1,
         color: color.getColorShade(index + 1, totalShades: items.length),
       );
     });
@@ -39,6 +39,8 @@ class CountHeaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final total = items.fold(0, (total, e) => total + e.count);
+
+    final color = Theme.of(context).primaryColor;
 
     return Stack(
       children: [
@@ -55,13 +57,11 @@ class CountHeaderWidget extends StatelessWidget {
               const SizedBox(height: 10),
               PrimerProgressBar(
                 showLegend: false,
-                maxTotalValue: total > 0 ? total : 1,
+                maxTotalValue: items.length > 0 ? items.length : 1,
                 barStyle: SegmentedBarStyle(
                   gap: 0.1,
                   padding: EdgeInsets.zero,
-                  backgroundColor: Theme.of(
-                    context,
-                  ).primaryColor.getColorShade(10),
+                  backgroundColor: color.getColorShade(10),
                 ),
                 segments: _getSegments(context),
               ),
