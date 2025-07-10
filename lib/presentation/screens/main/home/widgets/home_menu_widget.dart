@@ -7,9 +7,9 @@ class HomeMenuWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      elevation: 4,
+    return ContainerWidget(
+      background: Colors.white,
+      padding: EdgeInsets.zero,
       borderRadius: BorderRadius.circular(10),
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),

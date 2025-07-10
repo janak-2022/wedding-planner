@@ -95,6 +95,7 @@ class AppIcons {
   static const icPlanTogether = 'assets/icons/ic_plan_together.svg';
   static const icSetting = 'assets/icons/ic_setting.svg';
   static const icBuyPremium = 'assets/icons/ic_buy_premium.svg';
+  static const icInvitePremium = 'assets/icons/ic_invite_premium.svg';
   static const icDrawerAppLogo = 'assets/icons/ic_drawer_app_logo.svg';
   static const icInstagram = 'assets/icons/ic_instagram.svg';
   static const icTiktok = 'assets/icons/ic_tiktok.svg';

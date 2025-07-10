@@ -10,7 +10,10 @@ class DrawerMenuWidget extends StatelessWidget {
   final BuildContext context;
   final ThemeType theme;
 
-  void _onThemeChanged(BuildContext context, {ThemeType theme = ThemeType.green}) {
+  void _onThemeChanged(
+    BuildContext context, {
+    ThemeType theme = ThemeType.green,
+  }) {
     context.read<ThemeCubit>().changeTheme(theme);
     Scaffold.of(context).closeDrawer();
   }
@@ -145,7 +148,26 @@ class DrawerMenuWidget extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 24),
-                _BuildPremiumBox(),
+                PremiumContentWidget(
+                  icon: AppIcons.icBuyPremium,
+                  message: context.strings.buyPremiumDescription,
+                  button: ElevatedButton(
+                    onPressed: () {},
+                    child: Text(context.strings.buy),
+                    style: ElevatedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      backgroundColor: AppColors.greenPrimary,
+                      minimumSize: const Size(0, 0),
+                      padding: EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      textStyle: context.textStyles.textStyle14.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
                 const SizedBox(height: 16),
                 _BuildFooter(),
               ],
@@ -170,7 +192,9 @@ class _BuildProfileSection extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 24,
-                backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
+                backgroundColor: Theme.of(
+                  context,
+                ).primaryColor.withValues(alpha: 0.3),
                 child: CachedNetworkImage(
                   imageUrl: data.avatar,
                   cacheManager: CachedNetworkImageProvider.defaultCacheManager,
@@ -180,13 +204,21 @@ class _BuildProfileSection extends StatelessWidget {
                   progressIndicatorBuilder: (context, url, downloadProgress) {
                     return Padding(
                       padding: const EdgeInsets.all(10),
-                      child: SvgPicture.asset(AppIcons.icUsers, width: 24, height: 24),
+                      child: SvgPicture.asset(
+                        AppIcons.icUsers,
+                        width: 24,
+                        height: 24,
+                      ),
                     );
                   },
                   errorWidget: (context, url, error) {
                     return Padding(
                       padding: const EdgeInsets.all(10),
-                      child: SvgPicture.asset(AppIcons.icUsers, width: 24, height: 24),
+                      child: SvgPicture.asset(
+                        AppIcons.icUsers,
+                        width: 24,
+                        height: 24,
+                      ),
                     );
                   },
                 ),
@@ -194,7 +226,9 @@ class _BuildProfileSection extends StatelessWidget {
               const SizedBox(width: 16),
               Text(
                 data.name,
-                style: context.textStyles.textStyle20.copyWith(fontWeight: FontWeight.w600),
+                style: context.textStyles.textStyle20.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ],
           ),
@@ -248,54 +282,14 @@ class _BuildNavItem extends StatelessWidget {
       title: Text(
         label,
         style: context.textStyles.textStyle16.copyWith(
-          color: selected ? Theme.of(context).primaryColor : AppColors.cTextLight,
+          color: selected
+              ? Theme.of(context).primaryColor
+              : AppColors.cTextLight,
         ),
       ),
       style: ListTileStyle.drawer,
       onTap: onMenuTap,
       dense: true,
-    );
-  }
-}
-
-class _BuildPremiumBox extends StatelessWidget {
-  const _BuildPremiumBox();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        children: [
-          SvgPicture.asset(AppIcons.icBuyPremium),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              context.strings.buyPremiumDescription,
-              style: context.textStyles.textStyle12.copyWith(
-                color: AppColors.cTextLight,
-              ),
-            ),
-          ),
-          const SizedBox(width: 10),
-          ElevatedButton(
-            onPressed: () {},
-            child: Text(context.strings.buy),
-            style: ElevatedButton.styleFrom(
-              foregroundColor: Colors.white,
-              backgroundColor: AppColors.greenPrimary,
-              minimumSize: const Size(0, 0),
-              padding: EdgeInsets.symmetric(vertical: 4, horizontal: 16),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-              textStyle: context.textStyles.textStyle14.copyWith(fontWeight: FontWeight.w700),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
@@ -307,7 +301,10 @@ class _BuildFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+      ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
@@ -323,15 +320,27 @@ class _BuildFooter extends StatelessWidget {
                   Text(
                     context.strings.appName,
                     textAlign: TextAlign.center,
-                    style: context.textStyles.textStyle14.copyWith(fontWeight: FontWeight.w700),
+                    style: context.textStyles.textStyle14.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   Row(
                     children: [
-                      Text(context.strings.madeWith, style: context.textStyles.textStyle12),
+                      Text(
+                        context.strings.madeWith,
+                        style: context.textStyles.textStyle12,
+                      ),
                       SizedBox(width: 3),
-                      Icon(Icons.favorite, color: AppColors.greenPrimary, size: 14),
+                      Icon(
+                        Icons.favorite,
+                        color: AppColors.greenPrimary,
+                        size: 14,
+                      ),
                       SizedBox(width: 3),
-                      Text(context.strings.inMunich, style: context.textStyles.textStyle12),
+                      Text(
+                        context.strings.inMunich,
+                        style: context.textStyles.textStyle12,
+                      ),
                     ],
                   ),
                 ],
