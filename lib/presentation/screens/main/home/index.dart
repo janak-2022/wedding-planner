@@ -1,2 +1,1 @@
-export 'bloc/index.dart';
-export 'home_screen.dart';
+export 'home/index.dart';

@@ -909,6 +909,8 @@ abstract interface class Translation {
 
   String get buyPremiumDescription;
 
+  String get invitePremiumDescription;
+
   String get buy;
 
   String get madeWith;

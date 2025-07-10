@@ -105,6 +105,13 @@ class AppIcons {
   static const icImagePlaceholder = 'assets/icons/ic_image_placeholder.svg';
   static const icSwitchOff = 'assets/icons/ic_switch_off.svg';
   static const icSwitchOn = 'assets/icons/ic_switch_on.svg';
+  static const icHomeGuest = 'assets/icons/ic_home_guest.svg';
+  static const icHomeBudget = 'assets/icons/ic_home_budget.svg';
+  static const icHomeChecklist = 'assets/icons/ic_home_checklist.svg';
+  static const icHomeSupplier = 'assets/icons/ic_home_supplier.svg';
+  static const icUpcomingEvent = 'assets/icons/ic_upcoming_event.svg';
+  static const icUpcomingEventHeader =
+      'assets/icons/ic_upcoming_event_header.svg';
 }
 
 class AppImages {

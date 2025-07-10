@@ -1584,4 +1584,8 @@ class German implements Translation {
   @override
   String get erPaymentTypeInvalid =>
       'Please select payment status Pending or Paid to proceed.';
+
+  @override
+  String get invitePremiumDescription =>
+      'Planning your wedding is more fun with your friends';
 }
