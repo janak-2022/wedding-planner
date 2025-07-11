@@ -41,6 +41,18 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  ResultFuture<BaseResponse> socialLogin(SocialParams params) async {
+    try {
+      final result = await _dataSource.socialLogin(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
   ResultFuture<BaseResponse> login(LoginParams params) async {
     try {
       final result = await _dataSource.login(params);

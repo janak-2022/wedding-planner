@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class AuthInterceptor extends Interceptor {
@@ -27,12 +28,14 @@ class AuthInterceptor extends Interceptor {
   }
 
   @override
-  void onError(error, handler) {
-    // Handle 401 errors (unauthorized)
+  Future<void> onError(error, handler) async {
     if (error.response?.statusCode == 401) {
-      // TODO: Implement token refresh or logout logic
+      final context = SnackBarHelper.instance.key.currentContext;
+      if (context != null) {
+        await _preference.logout();
+        await context.read<ProfileCubit>().onPerformLogout(context);
+      }
     }
-
     handler.next(error);
   }
 }

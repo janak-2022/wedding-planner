@@ -180,6 +180,7 @@ void _diUseCases() {
   // Authentication Use Cases
   _registerSingleton(() => AuthUC(sl()));
   _registerSingleton(() => LoginUC(sl()));
+  _registerSingleton(() => SocialLoginUC(sl()));
   _registerSingleton(() => SignupUC(sl()));
   _registerSingleton(() => GetProfileUC(sl()));
   _registerSingleton(() => GetLocalProfileUC(sl()));
@@ -301,7 +302,7 @@ void _diUseCases() {
 
 void _diPresentations() {
   // Cubits
-  _registerSingleton(() => AuthCubit(sl(), sl(), sl()));
+  _registerSingleton(() => AuthCubit(sl(), sl(), sl(), sl()));
   _registerFactory(() => LandingCubit(sl()));
   _registerFactory(() => CurrencyCubit(sl()));
   _registerFactory(() => RegisterCubit());

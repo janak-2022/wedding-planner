@@ -7,8 +7,12 @@ part 'profile_cubit.freezed.dart';
 part 'profile_state.dart';
 
 class ProfileCubit extends Cubit<ProfileState> {
-  ProfileCubit(this._logoutUc, this._getProfileUC, this._getLocalProfileUC, this._authManager)
-    : super(const ProfileState.initial());
+  ProfileCubit(
+    this._logoutUc,
+    this._getProfileUC,
+    this._getLocalProfileUC,
+    this._authManager,
+  ) : super(const ProfileState.initial());
 
   final LogoutUC _logoutUc;
   final GetProfileUC _getProfileUC;
@@ -51,26 +55,27 @@ class ProfileCubit extends Cubit<ProfileState> {
     if (result ?? false) {
       LoadingDialog(context).show(cancelable: false);
 
-      //await _authManager.signOut();
-
       (await _logoutUc()).fold(
         (error) {
           LoadingDialog(context).hide();
-          emit(ProfileState.initial());
-          context.read<ThemeCubit>().changeTheme(ThemeType.green);
-          context.read<AuthCubit>().logout();
+          onPerformLogout(context);
         },
         (response) {
           LoadingDialog(context).hide();
-          emit(ProfileState.initial());
-          context.read<ThemeCubit>().changeTheme(ThemeType.green);
-          context.read<AuthCubit>().logout();
+          onPerformLogout(context);
         },
       );
     }
   }
 
-  void emitInitial() {
+  Future<void> onPerformLogout(BuildContext context) async {
+    await _authManager.signOut();
+    emit(ProfileState.initial());
+    context.read<ThemeCubit>().changeTheme(ThemeType.green);
+    context.read<AuthCubit>().logout();
+  }
+
+  Future<void> emitInitial() async {
     if (!(state is _Initial)) {
       emit(const ProfileState.initial());
     }

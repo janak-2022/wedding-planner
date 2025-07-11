@@ -11,6 +11,8 @@ abstract interface class AuthRepository {
 
   Future<LoginParams> getLoginParams();
 
+  ResultFuture<BaseResponse> socialLogin(SocialParams params);
+
   ResultFuture<BaseResponse> login(LoginParams params);
 
   ResultFuture<BaseResponse> signup(RegisterParams params);

@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -7,11 +8,12 @@ part 'auth_cubit.freezed.dart';
 part 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit(this._authUc, this._loginUc, this._authManager)
+  AuthCubit(this._authUc, this._loginUc, this._socialLoginUC, this._authManager)
     : super(const AuthState.initial());
 
   final AuthUC _authUc;
   final LoginUC _loginUc;
+  final SocialLoginUC _socialLoginUC;
   final SocialAuthManager _authManager;
 
   final formKey = GlobalKey<FormState>();
@@ -119,26 +121,50 @@ class AuthCubit extends Cubit<AuthState> {
     BuildContext context, {
     required AuthType type,
   }) async {
-    // try {
-    //   if (type == AuthType.facebook) {
-    //     final data = await _authManager.signInWithFacebook();
-    //     socialLogin(context, type: type, data: data);
-    //   } else if (type == AuthType.google) {
-    //     final data = await _authManager.signInWithGoogle();
-    //     socialLogin(context, type: type, data: data);
-    //   } else if (type == AuthType.apple) {
-    //     final data = await _authManager.signInWithApple();
-    //     socialLogin(context, type: type, data: data);
-    //   }
-    // } catch (e, st) {
-    //   logger.severe(e, st);
-    // }
+    try {
+      if (type == AuthType.facebook) {
+        final data = await _authManager.signInWithFacebook();
+        logger.fine(data);
+        socialLogin(context, type: type, data: data);
+      } else if (type == AuthType.google) {
+        final data = await _authManager.signInWithGoogle();
+        logger.fine(data);
+        socialLogin(context, type: type, data: data);
+      } else if (type == AuthType.apple) {
+        final data = await _authManager.signInWithApple();
+        logger.fine(data);
+        socialLogin(context, type: type, data: data);
+      }
+    } catch (e, st) {
+      logger.severe(e, st);
+    }
   }
 
   Future<void> socialLogin(
     BuildContext context, {
+    required UserCredential data,
     required AuthType type,
-  }) async {}
+  }) async {
+    emit(AuthState.loading());
+
+    final params = SocialParams(
+      name: data.user?.displayName ?? '',
+      email: data.user?.email ?? '',
+      token: data.credential?.accessToken ?? '',
+      type: type,
+    );
+
+    (await _socialLoginUC(params)).fold(
+      (error) {
+        emit(AuthState.failed());
+        error.message.showSnackBar();
+      },
+      (response) async {
+        response.message.showToast();
+        emit(AuthState.success());
+      },
+    );
+  }
 
   Future<void> logout() async {
     emit(const AuthState.failed());

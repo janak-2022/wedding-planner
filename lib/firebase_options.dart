@@ -67,5 +67,4 @@ class DefaultFirebaseOptions {
     iosClientId: '978934128534-2cvph7vut34ml91rdq944choqb1qegcr.apps.googleusercontent.com',
     iosBundleId: 'de.perfect.weddingplanner',
   );
-
 }

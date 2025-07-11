@@ -30,6 +30,7 @@ const _prefixWeddingTimetable = '$_prefixWedding/${pkWId}/time-table';
 
 
 // Auth EndPoints
+const epSocialLogin = '$_prefixAppAuth/social-login';
 const epLogin = '$_prefixAppAuth/login';
 const epSignUp = '$_prefixAppAuth/signup';
 const epProfile = '$_prefixUserProfile/me';

@@ -11,6 +11,8 @@ abstract interface class AuthDataSource {
 
   Future<LoginParams> getLoginParams();
 
+  Future<BaseResponse> socialLogin(SocialParams params);
+
   Future<BaseResponse> login(LoginParams params);
 
   Future<BaseResponse> signup(RegisterParams params);
@@ -69,6 +71,29 @@ class AuthDataSourceImpl implements AuthDataSource {
   @override
   Future<LoginParams> getLoginParams() async {
     return await _preference.getLoginParams();
+  }
+
+  @override
+  Future<BaseResponse> socialLogin(SocialParams params) async {
+    try {
+      final language = await _preference.getLanguage();
+      final currency = await _preference.getCurrency();
+
+      final body = params.copyWith(language: language, currency: currency);
+
+      final response = await request<BaseResponse>(
+        _networkInfo,
+        () => _apis.socialLogin(body),
+      );
+
+      await _preference.setToken(response.token);
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
   }
 
   @override

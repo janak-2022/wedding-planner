@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:perfect_wedding_planner/index.dart';
 
 part 'login.freezed.dart';
 part 'login.g.dart';
@@ -37,4 +38,21 @@ abstract class InitialData with _$InitialData {
 
   factory InitialData.fromJson(Map<String, Object?> json) =>
       _$InitialDataFromJson(json);
+}
+
+@freezed
+abstract class SocialParams with _$SocialParams {
+  SocialParams._();
+
+  factory SocialParams({
+    @Default('') String name,
+    @Default('') String email,
+    @Default('') String token,
+    @Default('') String currency,
+    @Default('') String language,
+    required AuthType type,
+  }) = _SocialParams;
+
+  factory SocialParams.fromJson(Map<String, Object?> json) =>
+      _$SocialParamsFromJson(json);
 }

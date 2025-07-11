@@ -40,6 +40,8 @@ class ProfileRepositoryImpl implements ProfileRepository {
       return Left(Failure.fromApiException(e));
     } on NetworkException catch (e) {
       return Left(Failure.fromNetworkException(e));
+    } on CacheException catch (e) {
+      return Left(Failure.fromCacheException(e));
     }
   }
 }

@@ -16,16 +16,15 @@ enum Flavour {
 const ekEnv = 'env';
 const ekBaseUrl = 'base_url';
 const ekAppLink = 'app_link';
-const ekIOSClientId = 'ios_client_id';
-const ekAndroidClientId = 'android_client_id';
+const ekGoogleServerKey = 'google_server_key';
+/*const ekIOSClientId = 'ios_client_id';
+const ekAndroidClientId = 'android_client_id';*/
 
 // env variables
 const String env = String.fromEnvironment(ekEnv);
 const String appLink = String.fromEnvironment(ekAppLink);
 
-String get clientId => Platform.isAndroid
-    ? const String.fromEnvironment(ekAndroidClientId)
-    : const String.fromEnvironment(ekIOSClientId);
+String get clientId => const String.fromEnvironment(ekGoogleServerKey);
 
 bool get dev => env == Flavour.dev.value;
 

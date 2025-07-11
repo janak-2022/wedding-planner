@@ -55,5 +55,17 @@
     <string>We need calendar access to add events to your device calendar.</string>
     <key>NSContactsUsageDescription</key>
     <string>We need access to your contacts to enhance calendar event invitations and interactions.</string>
+    <key>CFBundleURLTypes</key>
+    <array>
+    	<dict>
+    		<key>CFBundleTypeRole</key>
+    		<string>Editor</string>
+    		<key>CFBundleURLSchemes</key>
+    		<array>
+    			<string>com.googleusercontent.apps.978934128534-2cvph7vut34ml91rdq944choqb1qegcr</string>
+    			<string>de.perfect.weddingplanner</string>
+    		</array>
+    	</dict>
+    </array>
 </dict>
 </plist>

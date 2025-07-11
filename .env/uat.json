@@ -2,6 +2,5 @@
   "env": "uat",
   "base_url": "https://x4hv6ptl-8000.inc1.devtunnels.ms/",
   "app_link": "https://perfectweddingplanner.de",
-  "ios_client_id": "978934128534-2cvph7vut34ml91rdq944choqb1qegcr.apps.googleusercontent.com",
-  "android_client_id": "978934128534-s5fbftf9tcith77v7a7pah7vdjjfus44.apps.googleusercontent.com"
+  "google_server_key": "978934128534-rr4bktudqg85umns8kgpuhodli0649u7.apps.googleusercontent.com"
 }
