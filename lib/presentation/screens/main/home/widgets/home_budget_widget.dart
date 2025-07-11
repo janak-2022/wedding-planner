@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:primer_progress_bar/primer_progress_bar.dart';
 
@@ -49,6 +50,10 @@ class HomeBudgetWidget extends StatelessWidget {
         return HomeSectionWidget(
           icon: AppIcons.icBudgetInactive,
           title: '${context.strings.totalBudget}: $totalAmount',
+          onHeaderTap: () {
+            context.read<ThemeCubit>().changeTheme(ThemeType.pink);
+            BudgetRoute().go(context);
+          },
           child: Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 10),
             child: Column(

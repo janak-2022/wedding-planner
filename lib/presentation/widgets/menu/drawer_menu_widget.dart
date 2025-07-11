@@ -151,22 +151,7 @@ class DrawerMenuWidget extends StatelessWidget {
                 PremiumContentWidget(
                   icon: AppIcons.icBuyPremium,
                   message: context.strings.buyPremiumDescription,
-                  button: ElevatedButton(
-                    onPressed: () {},
-                    child: Text(context.strings.buy),
-                    style: ElevatedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      backgroundColor: AppColors.greenPrimary,
-                      minimumSize: const Size(0, 0),
-                      padding: EdgeInsets.symmetric(vertical: 4, horizontal: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      textStyle: context.textStyles.textStyle14.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
+                  button: context.strings.buy,
                 ),
                 const SizedBox(height: 16),
                 _BuildFooter(),
@@ -192,9 +177,7 @@ class _BuildProfileSection extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 24,
-                backgroundColor: Theme.of(
-                  context,
-                ).primaryColor.withValues(alpha: 0.3),
+                backgroundColor: AppColors.greenPrimary.withValues(alpha: 0.3),
                 child: CachedNetworkImage(
                   imageUrl: data.avatar,
                   cacheManager: CachedNetworkImageProvider.defaultCacheManager,

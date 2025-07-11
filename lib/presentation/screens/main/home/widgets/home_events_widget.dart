@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class HomeEventsWidget extends StatelessWidget {
@@ -11,6 +12,10 @@ class HomeEventsWidget extends StatelessWidget {
     return HomeSectionWidget(
       icon: AppIcons.icUpcomingEvent,
       title: context.strings.upcomingTasks,
+      onHeaderTap: () {
+        context.read<ThemeCubit>().changeTheme(ThemeType.green);
+        ChecklistRoute().go(context);
+      },
       child: ListView.separated(
         itemCount: items.length,
         shrinkWrap: true,
@@ -34,7 +39,7 @@ class HomeEventsWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                item.dueDate?.toddMMyy('.') ?? '',
+                item.dueDate?.toddMMyyyy('.') ?? '',
                 style: context.textStyles.textStyle10.copyWith(
                   color: AppColors.cTextLight,
                 ),

@@ -9,11 +9,13 @@ class PremiumContentWidget extends StatelessWidget {
     required this.icon,
     required this.message,
     required this.button,
+    this.buttonPadding,
   });
 
   final String icon;
   final String message;
-  final Widget button;
+  final String button;
+  final EdgeInsets? buttonPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,24 @@ class PremiumContentWidget extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 20),
-          button,
+          ElevatedButton(
+            onPressed: () {},
+            child: Text(button),
+            style: ElevatedButton.styleFrom(
+              foregroundColor: Colors.white,
+              backgroundColor: AppColors.greenPrimary,
+              minimumSize: const Size(0, 0),
+              padding:
+                  buttonPadding ??
+                  EdgeInsets.symmetric(vertical: 4, horizontal: 16),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              textStyle: context.textStyles.textStyle14.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
         ],
       ),
     );

@@ -1,5 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:primer_progress_bar/primer_progress_bar.dart';
 
@@ -34,6 +35,10 @@ class HomeTasksWidget extends StatelessWidget {
     return HomeSectionWidget(
       icon: AppIcons.icChecklistInactive,
       title: '${context.strings.totalTasks}: ${data.total}',
+      onHeaderTap: () {
+        context.read<ThemeCubit>().changeTheme(ThemeType.green);
+        ChecklistRoute().go(context);
+      },
       child: Padding(
         padding: EdgeInsets.fromLTRB(16, 16, 16, 10),
         child: Column(

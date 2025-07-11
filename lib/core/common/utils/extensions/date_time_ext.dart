@@ -26,6 +26,10 @@ extension DateTimeExt on DateTime {
     return _formatDateTo('dd${separator}MM${separator}yy');
   }
 
+  String toddMMyyyy(String separator) {
+    return _formatDateTo('dd${separator}MM${separator}yyyy');
+  }
+
   String toYyyyMMdd(String separator) {
     return _formatDateTo('yyyy${separator}MM${separator}dd');
   }

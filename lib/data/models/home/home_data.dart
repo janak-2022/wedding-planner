@@ -14,8 +14,9 @@ abstract class HomeData with _$HomeData {
     @Default(ChecklistCount()) ChecklistCount checklistCount,
     @Default(GuestCount()) GuestCount guestCount,
     @Default(SupplierCount()) SupplierCount supplierCount,
-    @Default(Wedding()) Wedding wedding,
+    @Default(Countdown()) Countdown countdown,
     @Default([]) List<Checklist> checklists,
+    @Default([]) List<Timetable> timeTable,
   }) = _HomeData;
 
   factory HomeData.fromJson(Map<String, dynamic> json) =>
@@ -73,3 +74,4 @@ abstract class SupplierCount with _$SupplierCount {
   factory SupplierCount.fromJson(Map<String, dynamic> json) =>
       _$SupplierCountFromJson(json);
 }
+
