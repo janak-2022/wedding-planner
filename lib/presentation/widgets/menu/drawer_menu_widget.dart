@@ -271,6 +271,9 @@ class _BuildNavItem extends StatelessWidget {
         ),
       ),
       style: ListTileStyle.drawer,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.all(Radius.circular(10)),
+      ),
       onTap: onMenuTap,
       dense: true,
     );
