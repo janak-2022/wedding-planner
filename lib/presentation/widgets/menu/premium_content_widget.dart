@@ -10,12 +10,14 @@ class PremiumContentWidget extends StatelessWidget {
     required this.message,
     required this.button,
     this.buttonPadding,
+    required this.onTap,
   });
 
   final String icon;
   final String message;
   final String button;
   final EdgeInsets? buttonPadding;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +38,7 @@ class PremiumContentWidget extends StatelessWidget {
           ),
           const SizedBox(width: 20),
           ElevatedButton(
-            onPressed: () {},
+            onPressed: onTap,
             child: Text(button),
             style: ElevatedButton.styleFrom(
               foregroundColor: Colors.white,

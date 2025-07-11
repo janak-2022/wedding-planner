@@ -2,6 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:share_plus/share_plus.dart';
 
 part 'home_cubit.freezed.dart';
 part 'home_state.dart';
@@ -26,5 +27,22 @@ class HomeCubit extends Cubit<HomeState> {
         emit(HomeState.success(response.data ?? HomeData()));
       },
     );
+  }
+
+  Future<void> onSendInvitation(
+    BuildContext context,
+    String name,
+    String inviteCode,
+  ) async {
+    if (inviteCode.isNotEmpty) {
+      final result = await ShareHelper().shareInvitation(
+        context,
+        name,
+        inviteCode,
+      );
+      if (result.status == ShareResultStatus.success) {
+        context.strings.inviteSent.showToast();
+      }
+    }
   }
 }

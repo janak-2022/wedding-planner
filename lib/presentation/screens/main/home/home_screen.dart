@@ -84,6 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             vertical: 4,
                             horizontal: 30,
                           ),
+                          onTap: () {},
                         ),
                         SizedBox(height: 16),
                         HomeTasksWidget(data: data.checklistCount),
@@ -108,14 +109,23 @@ class _HomeScreenState extends State<HomeScreen> {
                           ],
                         ),
                         SizedBox(height: 16),
-                        PremiumContentWidget(
-                          icon: AppIcons.icInvitePremium,
-                          message: context.strings.invitePremiumDescription,
-                          button: context.strings.invite,
-                          buttonPadding: EdgeInsets.symmetric(
-                            vertical: 4,
-                            horizontal: 30,
-                          ),
+                        ProfileBuilderWidget(
+                          builder: (context, data) {
+                            return PremiumContentWidget(
+                              icon: AppIcons.icInvitePremium,
+                              message: context.strings.invitePremiumDescription,
+                              button: context.strings.invite,
+                              buttonPadding: EdgeInsets.symmetric(
+                                vertical: 4,
+                                horizontal: 30,
+                              ),
+                              onTap: () => cubit.onSendInvitation(
+                                context,
+                                data.name,
+                                data.wedding?.inviteCode ?? '',
+                              ),
+                            );
+                          },
                         ),
                         SizedBox(height: 16),
                         HomeArticlesWidget(items: data.timeTable),

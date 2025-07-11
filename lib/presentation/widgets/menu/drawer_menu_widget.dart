@@ -152,6 +152,7 @@ class DrawerMenuWidget extends StatelessWidget {
                   icon: AppIcons.icBuyPremium,
                   message: context.strings.buyPremiumDescription,
                   button: context.strings.buy,
+                  onTap: () {},
                 ),
                 const SizedBox(height: 16),
                 _BuildFooter(),
