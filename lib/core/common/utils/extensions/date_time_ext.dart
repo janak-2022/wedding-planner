@@ -91,7 +91,10 @@ extension DateTimeExt on DateTime {
     return _formatDateTo('h:mm:ss a');
   }
 
-  String formatSlot({required TimeOfDay startTime, required TimeOfDay endTime}) {
+  String formatSlot({
+    required TimeOfDay startTime,
+    required TimeOfDay endTime,
+  }) {
     final dayStr = DateFormat('EEEE').format(this);
     DateTime toDt(TimeOfDay t) => DateTime(year, month, day, t.hour, t.minute);
 
@@ -102,7 +105,10 @@ extension DateTimeExt on DateTime {
     return '$dayStr, ${tf.format(start)}–${tf.format(end)}';
   }
 
-  String formatFullDateSlot({required TimeOfDay startTime, required TimeOfDay endTime}) {
+  String formatFullDateSlot({
+    required TimeOfDay startTime,
+    required TimeOfDay endTime,
+  }) {
     final dateStr = DateFormat('dd MMM yyyy').format(this);
     DateTime toDt(TimeOfDay t) => DateTime(year, month, day, t.hour, t.minute);
 
@@ -111,6 +117,11 @@ extension DateTimeExt on DateTime {
     final tf = DateFormat('h:mm a');
 
     return '$dateStr, ${tf.format(start)}–${tf.format(end)}';
+  }
+
+  DateTime at(TimeOfDay? time) {
+    if (time == null) return this;
+    return DateTime(year, month, day, time.hour, time.minute);
   }
 }
 

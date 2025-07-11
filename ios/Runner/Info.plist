@@ -51,5 +51,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSCalendarsUsageDescription</key>
+    <string>We need calendar access to add events to your device calendar.</string>
+    <key>NSContactsUsageDescription</key>
+    <string>We need access to your contacts to enhance calendar event invitations and interactions.</string>
 </dict>
 </plist>

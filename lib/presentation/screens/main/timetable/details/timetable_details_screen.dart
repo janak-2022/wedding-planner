@@ -63,6 +63,22 @@ class _TimetableDetailsScreenState extends State<TimetableDetailsScreen> {
                       expandedForegroundColor: Colors.white,
                       collapsedForegroundColor: AppColors.cTextDark,
                       onBack: () => context.pop(data),
+                      actionsBuilder: (context, collapsed) {
+                        return IconButton(
+                          onPressed: () => cubit.onExportEventToCalendar(
+                            context,
+                            data: data,
+                          ),
+                          icon: Icon(Icons.import_export_rounded),
+                          style: IconButton.styleFrom(
+                            foregroundColor: collapsed
+                                ? AppColors.cTextDark
+                                : Colors.white,
+                            minimumSize: const Size(40, 40),
+                            padding: EdgeInsets.symmetric(horizontal: 20),
+                          ),
+                        );
+                      },
                     ),
                   ];
                 },

@@ -1,3 +1,4 @@
+import 'package:add_2_calendar/add_2_calendar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -58,5 +59,19 @@ class TimetableDetailsCubit extends Cubit<TimetableDetailsState> {
         },
       );
     }
+  }
+
+  Future<void> onExportEventToCalendar(
+    BuildContext context, {
+    required Timetable data,
+  }) async {
+    final event = Event(
+      title: data.name,
+      description: '${data.note}\n\nCover image: ${data.cover}',
+      startDate: data.date?.at(data.startTime) ?? DateTime.now(),
+      endDate: data.date?.at(data.endTime) ?? DateTime.now(),
+    );
+
+    await Add2Calendar.addEvent2Cal(event);
   }
 }
