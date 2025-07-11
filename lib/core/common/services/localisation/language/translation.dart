@@ -577,6 +577,8 @@ abstract interface class Translation {
 
   String get paid;
 
+  String get remaining;
+
   String get erSelectStatusInvalid;
 
   String get erSelectPriorityInvalid;
@@ -1014,4 +1016,6 @@ abstract interface class Translation {
   String get erPaymentTypeInvalid;
 
   String get upcomingTasks;
+
+  String get spent;
 }

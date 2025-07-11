@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 extension BuildContextExt on BuildContext {
@@ -32,5 +33,37 @@ extension BuildContextExt on BuildContext {
   String getQueryParam(String key) {
     final params = getQueryParams();
     return params.containsKey(key) ? params[key] ?? '' : '';
+  }
+
+  String formatAmountByLocale(num amount) {
+    final locale = this.read<LocaleCubit>().state.countryCode;
+    final formatter = NumberFormat.decimalPattern(locale);
+    return formatter.format(amount);
+  }
+
+  String formatAmountWithSymbolAtEnd(num amount, {String? symbol}) {
+    final locale = this.read<LocaleCubit>().state.countryCode;
+
+    final formatter = NumberFormat.currency(
+      locale: locale,
+      symbol: symbol ?? '',
+      decimalDigits: 0,
+      customPattern: '#,##0.00¤',
+    );
+
+    return formatter.format(amount);
+  }
+
+  String formatAmountWithSymbolAtStart(num amount, {String? symbol}) {
+    final locale = this.read<LocaleCubit>().state.countryCode;
+
+    final formatter = NumberFormat.currency(
+      locale: locale,
+      symbol: symbol ?? '',
+      decimalDigits: 0,
+      customPattern: '¤#,##0.00',
+    );
+
+    return formatter.format(amount);
   }
 }

@@ -13,15 +13,17 @@ class HomeCubit extends Cubit<HomeState> {
 
   void init(BuildContext context) => _getHomePage();
 
-  Future<void> _getHomePage() async {
-    emit(HomeState.loading());
+  Future<void> refresh() async => _getHomePage(refresh: true);
+
+  Future<void> _getHomePage({bool refresh = false}) async {
+    emit(refresh ? HomeState.refresh() : HomeState.loading());
 
     (await _getHomeUC()).fold(
       (error) {
         emit(HomeState.failed());
       },
       (response) {
-        emit(HomeState.success());
+        emit(HomeState.success(response.data ?? HomeData()));
       },
     );
   }

@@ -4,7 +4,7 @@ import 'package:perfect_wedding_planner/index.dart';
 class HomeEventsWidget extends StatelessWidget {
   const HomeEventsWidget({super.key, required this.items});
 
-  final List<Timetable> items;
+  final List<Checklist> items;
 
   @override
   Widget build(BuildContext context) {
@@ -29,12 +29,12 @@ class HomeEventsWidget extends StatelessWidget {
               SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  item.name,
+                  item.title,
                   style: context.textStyles.textStyle12,
                 ),
               ),
               Text(
-                item.date?.toddMMyy('.') ?? '',
+                item.dueDate?.toddMMyy('.') ?? '',
                 style: context.textStyles.textStyle10.copyWith(
                   color: AppColors.cTextLight,
                 ),

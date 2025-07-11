@@ -897,6 +897,9 @@ class English implements Translation {
   String get booked => 'Booked';
 
   @override
+  String get remaining => 'Remaining';
+
+  @override
   String get erSelectStatusInvalid => 'Please select status to move.';
 
   @override
@@ -1597,4 +1600,7 @@ class English implements Translation {
 
   @override
   String get upcomingTasks => 'Upcoming Tasks';
+
+  @override
+  String get spent => '%s spent';
 }

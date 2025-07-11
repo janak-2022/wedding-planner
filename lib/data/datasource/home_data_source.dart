@@ -5,7 +5,7 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class HomeDataSource {
   const HomeDataSource();
 
-  Future<GenericResponse<dynamic>> getHome();
+  Future<GenericResponse<HomeData>> getHome();
 }
 
 class HomeDataSourceImpl implements HomeDataSource {
@@ -15,7 +15,7 @@ class HomeDataSourceImpl implements HomeDataSource {
   final HomeService _apis;
 
   @override
-  Future<GenericResponse<dynamic>> getHome() async {
+  Future<GenericResponse<HomeData>> getHome() async {
     try {
       final response = await request(_networkInfo, () {
         return _apis.getHome();

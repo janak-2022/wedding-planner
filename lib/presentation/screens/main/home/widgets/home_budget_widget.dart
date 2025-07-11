@@ -3,31 +3,52 @@ import 'package:perfect_wedding_planner/index.dart';
 import 'package:primer_progress_bar/primer_progress_bar.dart';
 
 class HomeBudgetWidget extends StatelessWidget {
-  const HomeBudgetWidget({super.key, required this.items});
+  const HomeBudgetWidget({super.key, required this.data});
 
-  final List<BudgetGroup> items;
+  final BudgetCount data;
 
   Color getColorShade(int index) {
-    return AppColors.pinkPrimary.getColorShade(
-      index,
-      totalShades: items.length,
-    );
+    return AppColors.pinkPrimary.getColorShade(index, totalShades: 3);
+  }
+
+  List<BudgetGroup> _getBudgetItemCounts(BuildContext context) {
+    final paid = data.status.firstWhere((e) {
+      return e.groupName == BudgetStatus.paid.toJson();
+    });
+
+    final planning = data.status.firstWhere((e) {
+      return e.groupName == BudgetStatus.planning.toJson();
+    });
+
+    final remaining = data.total - (paid.count + planning.count);
+
+    return [
+      paid.copyWith(groupName: context.strings.paid),
+      planning.copyWith(groupName: context.strings.planning),
+      BudgetGroup(groupName: context.strings.remaining, count: remaining),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
-    final total = items.fold(0, (sum, e) => sum + e.count);
+    final items = _getBudgetItemCounts(context);
 
-    final done = items.firstWhere((e) => e.groupName == context.strings.paid);
+    final paid = data.status.firstWhere(
+      (e) => BudgetStatus.fromString(e.groupName) == BudgetStatus.paid,
+    );
 
-    final percentage = calculatePercentage(done.count, total);
+    final percentage = calculatePercentage(paid.count, data.total);
 
     return ProfileBuilderWidget(
       builder: (context, data) {
+        final totalAmount = context.formatAmountWithSymbolAtEnd(
+          this.data.total,
+          symbol: data.getCurrency().symbol,
+        );
+
         return HomeSectionWidget(
           icon: AppIcons.icBudgetInactive,
-          title:
-              '${context.strings.totalBudget}: $total${data.getCurrency().symbol}',
+          title: '${context.strings.totalBudget}: $totalAmount',
           child: Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 10),
             child: Column(
@@ -41,6 +62,11 @@ class HomeBudgetWidget extends StatelessWidget {
                   separatorBuilder: (_, __) => const SizedBox(height: 12),
                   itemBuilder: (context, index) {
                     final item = items[index];
+
+                    final amount = context.formatAmountWithSymbolAtEnd(
+                      item.count,
+                      symbol: data.getCurrency().symbol,
+                    );
 
                     return Row(
                       children: [
@@ -58,7 +84,7 @@ class HomeBudgetWidget extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '${item.count}${data.getCurrency().symbol}',
+                          amount,
                           style: context.textStyles.textStyle12,
                         ),
                       ],
@@ -82,7 +108,7 @@ class HomeBudgetWidget extends StatelessWidget {
                 ),
                 SizedBox(height: 8),
                 Text(
-                  '${percentage} spent',
+                  context.strings.spent.format([percentage]),
                   style: context.textStyles.textStyle10.copyWith(
                     color: AppColors.cTextLight,
                     fontWeight: FontWeight.w500,

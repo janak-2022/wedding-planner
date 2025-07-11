@@ -18,167 +18,156 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return ScaffoldWidget(
-      safeArea: false,
-      drawer: DrawerMenuWidget(context, theme: ThemeType.green),
-      backgroundColor: AppColors.cTabBackground,
-      body: NestedScrollView(
-        headerSliverBuilder: (context, _) {
-          return [
-            CollapsibleAppBar(
-              titleBuilder: (collapsed) => collapsed ? context.strings.home : null,
-              cover: AppImages.imgIntro1,
-              coverContent: Positioned(
-                left: 20,
-                right: 20,
-                bottom: 60,
-                child: CountdownTimerWidget(
-                  date: DateTime(2025, 07, 30, 12, 30, 00),
-                ),
-              ),
-              expandedHeight: 260,
-              expandedForegroundColor: Colors.white,
-              collapsedForegroundColor: AppColors.cTextDark,
-            ),
-          ];
-        },
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            children: [
-              SizedBox(height: 16),
-              HomeMenuWidget(),
-              SizedBox(height: 16),
-              HomeEventsWidget(
-                items: [
-                  Timetable(
-                    name: 'Book Wedding Dress',
-                    date: DateTime.now(),
-                  ),
-                  Timetable(
-                    name: 'Book Wedding Dress',
-                    date: DateTime.now(),
-                  ),
-                  Timetable(
-                    name: 'Book Wedding Dress',
-                    date: DateTime.now(),
-                  ),
-                ],
-              ),
-              SizedBox(height: 16),
-              PremiumContentWidget(
-                icon: AppIcons.icBuyPremium,
-                message: context.strings.buyPremiumDescription,
-                button: ElevatedButton(
-                  onPressed: () {},
-                  child: Text(context.strings.buy),
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: AppColors.greenPrimary,
-                    minimumSize: const Size(0, 0),
-                    padding: EdgeInsets.symmetric(
-                      vertical: 4,
-                      horizontal: 30,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    textStyle: context.textStyles.textStyle14.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(height: 16),
-              HomeTasksWidget(
-                items: [
-                  ChecklistGroup(groupName: context.strings.done, count: 3),
-                  ChecklistGroup(
-                    groupName: context.strings.inProgress,
-                    count: 4,
-                  ),
-                  ChecklistGroup(groupName: context.strings.todo, count: 6),
-                ],
-              ),
-              SizedBox(height: 16),
-              HomeBudgetWidget(
-                items: [
-                  BudgetGroup(groupName: context.strings.paid, count: 3),
-                  BudgetGroup(groupName: 'Planned', count: 4),
-                  BudgetGroup(groupName: 'Remaining', count: 6),
-                ],
-              ),
-              SizedBox(height: 16),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: HomeGuestsWidget(
-                      items: [
-                        GuestGroup(groupName: 'invited', count: 100),
-                        GuestGroup(groupName: 'to invite', count: 100),
-                        GuestGroup(groupName: 'declined', count: 100),
-                        GuestGroup(groupName: 'attending', count: 100),
-                      ],
-                    ),
-                  ),
-                  SizedBox(width: 16),
-                  Expanded(
-                    child: HomeSuppliersWidget(
-                      items: [
-                        SupplierGroup(groupName: 'identified', count: 100),
-                        SupplierGroup(groupName: 'requested', count: 100),
-                        SupplierGroup(groupName: 'rejected', count: 100),
-                        SupplierGroup(groupName: 'booked', count: 100),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 16),
-              PremiumContentWidget(
-                icon: AppIcons.icInvitePremium,
-                message: context.strings.invitePremiumDescription,
-                button: ElevatedButton(
-                  onPressed: () {},
-                  child: Text(context.strings.invite),
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    backgroundColor: AppColors.greenPrimary,
-                    minimumSize: const Size(0, 0),
-                    padding: EdgeInsets.symmetric(
-                      vertical: 4,
-                      horizontal: 30,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    textStyle: context.textStyles.textStyle14.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(height: 16),
-              SizedBox(
-                height: 94,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: 5,
-                  itemBuilder: (context, index) {
-                    return const Padding(
-                      padding: EdgeInsets.only(right: 12),
-                      child: _ArticleCardWidget(),
-                    );
-                  },
-                ),
-              ),
-              SizedBox(height: 16),
-            ],
-          ),
-        ),
+    final cubit = context.read<HomeCubit>();
+
+    return BlocBuilder<HomeCubit, HomeState>(
+      buildWhen: (_, state) => state.maybeWhen(
+        refresh: () => false,
+        orElse: () => true,
       ),
+      builder: (context, state) {
+        return ScaffoldWidget(
+          safeArea: false,
+          backgroundColor: AppColors.cTabBackground,
+          drawer: DrawerMenuWidget(context, theme: ThemeType.green),
+          appBar: state.maybeWhen(
+            loading: () {
+              return AppBarWidget(
+                automaticallyDrawer: true,
+                title: context.strings.home,
+              );
+            },
+            orElse: () => null,
+          ),
+          body: state.maybeWhen(
+            loading: () => Center(child: LoadingWidget()),
+            success: (data) {
+              return NestedScrollView(
+                headerSliverBuilder: (_, _) {
+                  return [
+                    CollapsibleAppBar(
+                      titleBuilder: (collapsed) =>
+                          collapsed ? context.strings.home : null,
+                      cover: AppImages.imgIntro1,
+                      coverContent: Positioned(
+                        left: 20,
+                        right: 20,
+                        bottom: 60,
+                        child: CountdownTimerWidget(
+                          date: DateTime(2025, 07, 30, 12, 30, 00),
+                        ),
+                      ),
+                      expandedHeight: 260,
+                      expandedForegroundColor: Colors.white,
+                      collapsedForegroundColor: AppColors.cTextDark,
+                    ),
+                  ];
+                },
+                body: RefreshIndicator(
+                  onRefresh: () => cubit.refresh(),
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      children: [
+                        SizedBox(height: 16),
+                        HomeMenuWidget(),
+                        SizedBox(height: 16),
+                        HomeEventsWidget(items: data.checklists),
+                        SizedBox(height: 16),
+                        PremiumContentWidget(
+                          icon: AppIcons.icBuyPremium,
+                          message: context.strings.buyPremiumDescription,
+                          button: ElevatedButton(
+                            onPressed: () {},
+                            child: Text(context.strings.buy),
+                            style: ElevatedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              backgroundColor: AppColors.greenPrimary,
+                              minimumSize: const Size(0, 0),
+                              padding: EdgeInsets.symmetric(
+                                vertical: 4,
+                                horizontal: 30,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              textStyle: context.textStyles.textStyle14
+                                  .copyWith(fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 16),
+                        HomeTasksWidget(data: data.checklistCount),
+                        SizedBox(height: 16),
+                        HomeBudgetWidget(data: data.budgetCount),
+                        SizedBox(height: 16),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: HomeGuestsWidget(
+                                data: data.guestCount,
+                              ),
+                            ),
+                            SizedBox(width: 16),
+                            Expanded(
+                              child: HomeSuppliersWidget(
+                                data: data.supplierCount,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 16),
+                        PremiumContentWidget(
+                          icon: AppIcons.icInvitePremium,
+                          message: context.strings.invitePremiumDescription,
+                          button: ElevatedButton(
+                            onPressed: () {},
+                            child: Text(context.strings.invite),
+                            style: ElevatedButton.styleFrom(
+                              foregroundColor: Colors.white,
+                              backgroundColor: AppColors.greenPrimary,
+                              minimumSize: const Size(0, 0),
+                              padding: EdgeInsets.symmetric(
+                                vertical: 4,
+                                horizontal: 30,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              textStyle: context.textStyles.textStyle14
+                                  .copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 16),
+                        SizedBox(
+                          height: 94,
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: 5,
+                            itemBuilder: (context, index) {
+                              return const Padding(
+                                padding: EdgeInsets.only(right: 12),
+                                child: _ArticleCardWidget(),
+                              );
+                            },
+                          ),
+                        ),
+                        SizedBox(height: 16),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+            orElse: () => SizedBox.shrink(),
+          ),
+        );
+      },
     );
   }
 }

@@ -105,7 +105,7 @@ class _CountsHeaderWidget extends StatelessWidget {
                   ? context.strings.totalBudget
                   : context.strings.addBudget,
               total:
-                  '${utilized.formatAmount()}/${total.formatAmount()} ($percentage)',
+                  '${utilized.toShortAmount()}/${total.toShortAmount()} ($percentage)',
               onEditTap: () =>
                   cubit.onUpdateBudget(context, data.wedding?.budget),
               items: List.generate(counts.length, (index) {

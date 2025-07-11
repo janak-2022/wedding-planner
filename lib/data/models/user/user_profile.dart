@@ -36,6 +36,8 @@ abstract class Wedding with _$Wedding {
     @JsonKey(name: '_id') @Default('') String id,
     @Default(0) int budget,
     @Default('') String inviteCode,
+    DateTime? date,
+    @Default('') String cover,
   }) = _Wedding;
 
   factory Wedding.fromJson(Map<String, dynamic> json) =>

@@ -8,7 +8,7 @@ class HomeRepositoryImpl implements HomeRepository {
   HomeRepositoryImpl(this._dataSource);
 
   @override
-  ResultFuture<GenericResponse<dynamic>> getHome() async {
+  ResultFuture<GenericResponse<HomeData>> getHome() async {
     try {
       final result = await _dataSource.getHome();
       return Right(result);

@@ -8,7 +8,7 @@ class HomeState with _$HomeState {
 
   const factory HomeState.refresh() = _Refresh;
 
-  const factory HomeState.success() = _Success;
+  const factory HomeState.success(HomeData data) = _Success;
 
   const factory HomeState.failed() = _Failed;
 }

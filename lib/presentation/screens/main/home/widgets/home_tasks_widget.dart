@@ -1,28 +1,39 @@
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:primer_progress_bar/primer_progress_bar.dart';
 
 class HomeTasksWidget extends StatelessWidget {
-  const HomeTasksWidget({super.key, required this.items});
+  const HomeTasksWidget({super.key, required this.data});
 
-  final List<ChecklistGroup> items;
+  final ChecklistCount data;
 
   Color getColorShade(int index) {
-    return AppColors.greenPrimary.getColorShade(
-      index,
-      totalShades: items.length,
-    );
+    return AppColors.greenPrimary.getColorShade(index, totalShades: 3);
+  }
+
+  List<ChecklistGroup> _getChecklistItemCounts() {
+    final items = TaskStatus.values.reversed.map((s) {
+      final item = data.status.firstWhereOrNull(
+        (e) => e.groupName == s.toJson(),
+      );
+      return item ?? ChecklistGroup(groupName: s.name, count: 0);
+    }).toList();
+
+    return items;
   }
 
   @override
   Widget build(BuildContext context) {
-    final total = items.fold(0, (sum, e) => sum + e.count);
+    final items = _getChecklistItemCounts();
 
-    final done = items.firstWhere((e) => e.groupName == context.strings.done);
+    final done = items.firstWhere(
+      (e) => TaskStatus.fromString(e.groupName) == TaskStatus.done,
+    );
 
     return HomeSectionWidget(
       icon: AppIcons.icChecklistInactive,
-      title: '${context.strings.totalTasks}: $total',
+      title: '${context.strings.totalTasks}: ${data.total}',
       child: Padding(
         padding: EdgeInsets.fromLTRB(16, 16, 16, 10),
         child: Column(
@@ -37,6 +48,8 @@ class HomeTasksWidget extends StatelessWidget {
               itemBuilder: (context, index) {
                 final item = items[index];
 
+                final status = TaskStatus.fromString(item.groupName);
+
                 return Row(
                   children: [
                     ContainerWidget(
@@ -48,7 +61,7 @@ class HomeTasksWidget extends StatelessWidget {
                     SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        item.groupName,
+                        status?.localizedValue(context) ?? '',
                         style: context.textStyles.textStyle12,
                       ),
                     ),
@@ -77,7 +90,7 @@ class HomeTasksWidget extends StatelessWidget {
             ),
             SizedBox(height: 8),
             Text(
-              context.strings.outOfDone.format([done.count, total]),
+              context.strings.outOfDone.format([done.count, data.total]),
               style: context.textStyles.textStyle10.copyWith(
                 color: AppColors.cTextLight,
                 fontWeight: FontWeight.w500,

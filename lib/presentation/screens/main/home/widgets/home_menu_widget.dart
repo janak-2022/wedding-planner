@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -23,30 +24,50 @@ class HomeMenuWidget extends StatelessWidget {
               ),
             ),
             SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                _MenuItem(
-                  icon: AppIcons.icChecklistInactive,
-                  label: context.strings.checklist,
-                  background: AppColors.greenPrimary,
-                ),
-                _MenuItem(
-                  icon: AppIcons.icGuestsInactive,
-                  label: context.strings.guest,
-                  background: AppColors.bluePrimary,
-                ),
-                _MenuItem(
-                  icon: AppIcons.icBudgetInactive,
-                  label: context.strings.budget,
-                  background: AppColors.pinkPrimary,
-                ),
-                _MenuItem(
-                  icon: AppIcons.icSupplierInactive,
-                  label: context.strings.supplier,
-                  background: AppColors.orangePrimary,
-                ),
-              ],
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _MenuItem(
+                    icon: AppIcons.icChecklistInactive,
+                    label: context.strings.checklist,
+                    background: AppColors.greenPrimary,
+                    onTap: () {
+                      context.read<ThemeCubit>().changeTheme(ThemeType.green);
+                      ChecklistRoute().go(context);
+                    },
+                  ),
+                  _MenuItem(
+                    icon: AppIcons.icGuestsInactive,
+                    label: context.strings.guest,
+                    background: AppColors.bluePrimary,
+                    onTap: () {
+                      context.read<ThemeCubit>().changeTheme(ThemeType.blue);
+                      GuestsRoute().go(context);
+                    },
+                  ),
+                  _MenuItem(
+                    icon: AppIcons.icBudgetInactive,
+                    label: context.strings.budget,
+                    background: AppColors.pinkPrimary,
+                    onTap: () {
+                      context.read<ThemeCubit>().changeTheme(ThemeType.pink);
+                      BudgetRoute().go(context);
+                    },
+                  ),
+                  _MenuItem(
+                    icon: AppIcons.icSupplierInactive,
+                    label: context.strings.supplier,
+                    background: AppColors.orangePrimary,
+                    iconPadding: EdgeInsets.all(10),
+                    onTap: () {
+                      context.read<ThemeCubit>().changeTheme(ThemeType.orange);
+                      SupplierRoute().go(context);
+                    },
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -56,43 +77,51 @@ class HomeMenuWidget extends StatelessWidget {
 }
 
 class _MenuItem extends StatelessWidget {
-  final String icon;
-  final String label;
-  final Color background;
-
   const _MenuItem({
     Key? key,
     required this.icon,
     required this.label,
     required this.background,
+    this.iconPadding = const EdgeInsets.all(12),
+    required this.onTap,
   }) : super(key: key);
+
+  final String icon;
+  final String label;
+  final Color background;
+  final EdgeInsets iconPadding;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        ContainerWidget(
-          background: background,
-          padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-          borderRadius: BorderRadius.circular(60),
-          child: SizedBox(
-            width: 30,
-            height: 30,
-            child: SvgPicture.asset(
-              icon,
-              colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcATop),
+    return InkWell(
+      splashColor: Colors.transparent,
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: 50,
+            height: 50,
+            child: ContainerWidget(
+              background: background,
+              padding: iconPadding,
+              borderRadius: BorderRadius.circular(60),
+              child: SvgPicture.asset(
+                icon,
+                colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcATop),
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          label,
-          style: context.textStyles.textStyle12.copyWith(
-            color: AppColors.cTextDark,
+          const SizedBox(height: 8),
+          Text(
+            label,
+            style: context.textStyles.textStyle12.copyWith(
+              color: AppColors.cTextDark,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

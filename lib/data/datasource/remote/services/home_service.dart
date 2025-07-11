@@ -8,6 +8,6 @@ part 'home_service.g.dart';
 abstract class HomeService {
   factory HomeService(Dio dio, {required String baseUrl}) = _HomeService;
 
-  @GET(epGuests)
-  Future<HttpResponse<GenericResponse<dynamic>>> getHome();
+  @GET(epHomes)
+  Future<HttpResponse<GenericResponse<HomeData>>> getHome();
 }

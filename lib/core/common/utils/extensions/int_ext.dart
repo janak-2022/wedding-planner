@@ -1,5 +1,5 @@
 extension IntExt on num {
-  String formatAmount({bool allowDecimal = true}) {
+  String toShortAmount({bool allowDecimal = true}) {
     String format(num n, String suffix) {
       final formatted = allowDecimal
           ? (n % 1 == 0 ? n.toStringAsFixed(0) : n.toStringAsFixed(1))

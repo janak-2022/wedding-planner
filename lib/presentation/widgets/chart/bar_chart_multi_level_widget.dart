@@ -67,7 +67,7 @@ class BarChartMultiLevelWidget extends StatelessWidget {
                     reservedSize: 26,
                     getTitlesWidget: (value, _) {
                       return Text(
-                        value.formatAmount(allowDecimal: false).toString(),
+                        value.toShortAmount(allowDecimal: false).toString(),
                         style: context.textStyles.textStyle10.copyWith(
                           fontWeight: FontWeight.w700,
                           color: AppColors.cTextLight,
