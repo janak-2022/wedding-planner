@@ -70,14 +70,10 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   Future<void> onPerformLogout(BuildContext context) async {
     await _authManager.signOut();
-    emit(ProfileState.initial());
+    if (!(state is _Initial)) {
+      emit(ProfileState.initial());
+    }
     context.read<ThemeCubit>().changeTheme(ThemeType.green);
     context.read<AuthCubit>().logout();
-  }
-
-  Future<void> emitInitial() async {
-    if (!(state is _Initial)) {
-      emit(const ProfileState.initial());
-    }
   }
 }

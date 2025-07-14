@@ -192,22 +192,21 @@ class PhoneCubit extends Cubit<PhoneState> {
 
   Future<void> _verifyUser(
     BuildContext context,
-    VerificationParams bodyParams,
+    VerificationParams params,
   ) async {
     emit(const PhoneState.loading());
 
-    (await _verifyCodeUC(bodyParams)).fold(
+    (await _verifyCodeUC(params)).fold(
       (error) {
         error.message.showSnackBar();
         emit(PhoneState.failed());
       },
-      (response) {
+      (response) async {
         response.message.showToast();
         emit(PhoneState.success());
 
         if (response.token.isNotEmpty) {
-          context.read<ProfileCubit>().emitInitial();
-          context.read<AuthCubit>().init();
+          await context.read<AuthCubit>().init();
         } else {
           LoginRoute().go(context);
         }

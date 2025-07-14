@@ -60,6 +60,12 @@ class Routes {
       ];
 
       return aCubit.state.maybeWhen(
+        initial: () {
+          WidgetsBinding.instance.addPostFrameCallback((_) async {
+            await aCubit.init();
+          });
+          return null;
+        },
         failed: (initial) {
           if (initial != null) {
             if (!initial.isIntroCompleted) {
@@ -81,8 +87,8 @@ class Routes {
         },
         success: () => pCubit.state.maybeWhen(
           initial: () {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              pCubit.getProfile();
+            WidgetsBinding.instance.addPostFrameCallback((_) async {
+              await pCubit.getProfile();
             });
             return null;
           },
@@ -109,7 +115,6 @@ class Routes {
           },
           failed: (message) {
             if (state.matchedLocation == const SplashRoute().location) {
-              pCubit.emitInitial();
               pCubit.onPerformLogout(context);
               return const LoginRoute().location;
             }
