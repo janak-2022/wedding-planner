@@ -206,6 +206,7 @@ class PhoneCubit extends Cubit<PhoneState> {
         emit(PhoneState.success());
 
         if (response.token.isNotEmpty) {
+          context.read<ProfileCubit>().emitInitial();
           context.read<AuthCubit>().init();
         } else {
           LoginRoute().go(context);

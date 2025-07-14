@@ -110,6 +110,7 @@ class Routes {
           failed: (message) {
             if (state.matchedLocation == const SplashRoute().location) {
               pCubit.emitInitial();
+              pCubit.onPerformLogout(context);
               return const LoginRoute().location;
             }
             return null;
@@ -123,10 +124,10 @@ class Routes {
 
   bool _isInitialRoute(String location) {
     return {
-      const LoginRoute().location,
-      const SplashRoute().location,
-      const PhoneVerifyRoute().location,
-      const OnboardingQuestionsRoute().location,
+      '${RoutesNames.root}${RoutesNames.splash}',
+      '${RoutesNames.root}${RoutesNames.login}',
+      '${RoutesNames.root}${RoutesNames.phoneVerify}',
+      '${RoutesNames.root}${RoutesNames.onboardingQuestions}',
     }.contains(location);
   }
 }

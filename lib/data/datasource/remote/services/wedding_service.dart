@@ -9,10 +9,14 @@ abstract class WeddingService {
   factory WeddingService(Dio dio, {required String baseUrl}) = _WeddingService;
 
   @POST(epWeddingCreate)
-  Future<HttpResponse<BaseResponse>> createWedding(@Body() WeddingParams params);
+  Future<HttpResponse<GenericResponse<Wedding>>> createWedding(
+    @Body() WeddingParams params,
+  );
 
   @PUT(epWeddingDetails)
-  Future<HttpResponse<BaseResponse>> updateWedding(@Body() WeddingParams params);
+  Future<HttpResponse<BaseResponse>> updateWedding(
+    @Body() WeddingParams params,
+  );
 
   @GET(epWeddingDetails)
   Future<HttpResponse<GenericResponse<Wedding>>> getWeddingDetails();

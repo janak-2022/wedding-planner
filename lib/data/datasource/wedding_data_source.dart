@@ -45,16 +45,24 @@ class WeddingDataSourceImpl implements WeddingDataSource {
   @override
   Future<BaseResponse> createWedding(WeddingParams params) async {
     try {
-      final response = await request<BaseResponse>(_networkInfo, () {
+      final response = await request(_networkInfo, () {
         return _apis.createWedding(params);
       });
 
       final data = await _preference.getUserProfile();
+
       if (data != null) {
-        await _preference.setUserProfile(data.copyWith(weddingCreated: true));
+        await _preference.setUserProfile(
+          data.copyWith(
+            weddingCreated: true,
+            wedding: Wedding(id: response.data?.id ?? ''),
+          ),
+        );
+
+        await getWeddingDetails();
       }
 
-      return response;
+      return BaseResponse(status: response.status, message: response.message);
     } on ApiException {
       rethrow;
     } on NetworkException {
@@ -65,7 +73,7 @@ class WeddingDataSourceImpl implements WeddingDataSource {
   @override
   Future<BaseResponse> updateWedding(WeddingParams params) async {
     try {
-      final response = await request<BaseResponse>(_networkInfo, () {
+      final response = await request(_networkInfo, () {
         return _apis.updateWedding(params);
       });
 
