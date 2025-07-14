@@ -157,11 +157,22 @@ class AuthCubit extends Cubit<AuthState> {
     (await _socialLoginUC(params)).fold(
       (error) {
         emit(AuthState.failed());
-        error.message.showSnackBar();
+        if (error is ApiFailure && !(error.body?.isVerified ?? true)) {
+          final body = RegisterParams(socialAuth: true, email: params.email);
+          PhoneNumberRoute($extra: body).push<dynamic>(context);
+        } else {
+          error.message.showSnackBar();
+        }
       },
       (response) async {
-        response.message.showToast();
-        emit(AuthState.success());
+        if (response.status == 201) {
+          emit(AuthState.failed());
+          final body = RegisterParams(socialAuth: true, email: params.email);
+          PhoneNumberRoute($extra: body).push<dynamic>(context);
+        } else {
+          response.message.showToast();
+          emit(AuthState.success());
+        }
       },
     );
   }

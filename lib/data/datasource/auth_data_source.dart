@@ -11,11 +11,13 @@ abstract interface class AuthDataSource {
 
   Future<LoginParams> getLoginParams();
 
-  Future<BaseResponse> socialLogin(SocialParams params);
-
   Future<BaseResponse> login(LoginParams params);
 
   Future<BaseResponse> signup(RegisterParams params);
+
+  Future<BaseResponse> socialLogin(SocialParams params);
+
+  Future<BaseResponse> socialSignup(VerificationParams params);
 
   Future<BaseResponse> resendCode(VerificationParams params);
 
@@ -74,29 +76,6 @@ class AuthDataSourceImpl implements AuthDataSource {
   }
 
   @override
-  Future<BaseResponse> socialLogin(SocialParams params) async {
-    try {
-      final language = await _preference.getLanguage();
-      final currency = await _preference.getCurrency();
-
-      final body = params.copyWith(language: language, currency: currency);
-
-      final response = await request<BaseResponse>(
-        _networkInfo,
-        () => _apis.socialLogin(body),
-      );
-
-      await _preference.setToken(response.token);
-
-      return response;
-    } on ApiException {
-      rethrow;
-    } on NetworkException {
-      rethrow;
-    }
-  }
-
-  @override
   Future<BaseResponse> login(LoginParams params) async {
     try {
       final response = await request<BaseResponse>(
@@ -131,6 +110,45 @@ class AuthDataSourceImpl implements AuthDataSource {
       );
 
       await _preference.setToken(response.token);
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaseResponse> socialLogin(SocialParams params) async {
+    try {
+      final language = await _preference.getLanguage();
+      final currency = await _preference.getCurrency();
+
+      final body = params.copyWith(language: language, currency: currency);
+
+      final response = await request<BaseResponse>(
+        _networkInfo,
+        () => _apis.socialLogin(body),
+      );
+
+      await _preference.setToken(response.token);
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaseResponse> socialSignup(VerificationParams params) async {
+    try {
+      final response = await request<BaseResponse>(
+        _networkInfo,
+        () => _apis.socialSignup(params),
+      );
 
       return response;
     } on ApiException {
