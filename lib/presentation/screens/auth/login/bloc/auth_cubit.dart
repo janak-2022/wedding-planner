@@ -40,8 +40,18 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
-  void init() {
-    _onCheckAuthentication();
+  Future<void> init() async {
+    emit(const AuthState.loading());
+    (await _authUc()).fold(
+      (error) => emit(AuthState.failed()),
+      (response) {
+        if (response.isAuthenticated) {
+          emit(AuthState.success());
+        } else {
+          emit(AuthState.failed(initial: response));
+        }
+      },
+    );
   }
 
   Future<void> initParams() async {
@@ -58,16 +68,6 @@ class AuthCubit extends Cubit<AuthState> {
     phone.mobileNumber = params.mobile ?? '';
 
     rememberMe.value = params.rememberMe;
-  }
-
-  Future<void> _onCheckAuthentication() async {
-    (await _authUc()).fold((error) => emit(AuthState.failed()), (response) {
-      if (response.isAuthenticated) {
-        emit(AuthState.success());
-      } else {
-        emit(AuthState.failed(initial: response));
-      }
-    });
   }
 
   Future<void> onAuthInitialUpdated(InitialData data) async {
@@ -159,7 +159,7 @@ class AuthCubit extends Cubit<AuthState> {
         emit(AuthState.failed());
         if (error is ApiFailure && !(error.body?.isVerified ?? true)) {
           final body = RegisterParams(socialAuth: true, email: params.email);
-          PhoneNumberRoute($extra: body).push<dynamic>(context);
+          PhoneNumberRoute($extra: body).push<void>(context);
         } else {
           error.message.showSnackBar();
         }
@@ -168,7 +168,7 @@ class AuthCubit extends Cubit<AuthState> {
         if (response.status == 201) {
           emit(AuthState.failed());
           final body = RegisterParams(socialAuth: true, email: params.email);
-          PhoneNumberRoute($extra: body).push<dynamic>(context);
+          PhoneNumberRoute($extra: body).push<void>(context);
         } else {
           response.message.showToast();
           emit(AuthState.success());

@@ -25,10 +25,13 @@ class Routes {
       sl<RouterStateNotifier>().stream,
     ]),
     redirect: (context, state) {
-      state.logger.fine('ROUTE: ${state.matchedLocation}');
+      logger.fine('ROUTE: ${state.matchedLocation}');
 
       final aCubit = sl<AuthCubit>();
       final pCubit = sl<ProfileCubit>();
+
+      logger.fine('AUTH: ${aCubit.state}');
+      logger.fine('PROFILE: ${pCubit.state}');
 
       final protectedRoutes = [
         '${RoutesNames.root}${RoutesNames.home}',
@@ -60,35 +63,27 @@ class Routes {
       ];
 
       return aCubit.state.maybeWhen(
-        initial: () {
-          WidgetsBinding.instance.addPostFrameCallback((_) async {
-            await aCubit.init();
-          });
-          return null;
-        },
+        initial: () => const SplashRoute().location,
         failed: (initial) {
           if (initial != null) {
             if (!initial.isIntroCompleted) {
               return const LandingRoute().location;
             }
-
             if (!initial.isCurrencyUpdated) {
               return const CurrencyRoute().location;
             }
           }
-
           if (state.matchedLocation == const SplashRoute().location ||
               state.matchedLocation == const CurrencyRoute().location ||
               protectedRoutes.contains(state.matchedLocation)) {
             return const LoginRoute().location;
           }
-
           return null;
         },
         success: () => pCubit.state.maybeWhen(
           initial: () {
-            WidgetsBinding.instance.addPostFrameCallback((_) async {
-              await pCubit.getProfile();
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              pCubit.getProfile();
             });
             return null;
           },
@@ -96,21 +91,11 @@ class Routes {
           success: (data) {
             if (_isInitialRoute(state.matchedLocation)) {
               if (!data.weddingCreated && data.weddings.isEmpty) {
-                return OnboardingQuestionsRoute().location;
+                return const OnboardingQuestionsRoute().location;
               }
-
-              unawaited(context.read<TableCubit>().init());
-              unawaited(context.read<MenuCubit>().init());
-              unawaited(context.read<EventCubit>().init());
-              unawaited(context.read<RelationshipCubit>().init());
-              unawaited(context.read<AccommodationCubit>().init());
-              unawaited(context.read<TagCubit>().init());
-              unawaited(context.read<UsersCubit>().init());
-              unawaited(context.read<CategoriesCubit>().init());
-
+              _initializeCubits(context);
               return const HomeRoute().location;
             }
-
             return null;
           },
           failed: (message) {
@@ -129,10 +114,22 @@ class Routes {
 
   bool _isInitialRoute(String location) {
     return {
-      '${RoutesNames.root}${RoutesNames.splash}',
-      '${RoutesNames.root}${RoutesNames.login}',
-      '${RoutesNames.root}${RoutesNames.phoneVerify}',
-      '${RoutesNames.root}${RoutesNames.onboardingQuestions}',
-    }.contains(location);
+      RoutesNames.splash,
+      RoutesNames.login,
+      RoutesNames.phoneVerify,
+    }.map((path) => '${RoutesNames.root}$path').contains(location);
+  }
+
+  Future<void> _initializeCubits(BuildContext context) async {
+    await Future.wait([
+      context.read<TableCubit>().init(),
+      context.read<MenuCubit>().init(),
+      context.read<EventCubit>().init(),
+      context.read<RelationshipCubit>().init(),
+      context.read<AccommodationCubit>().init(),
+      context.read<TagCubit>().init(),
+      context.read<UsersCubit>().init(),
+      context.read<CategoriesCubit>().init(),
+    ]);
   }
 }

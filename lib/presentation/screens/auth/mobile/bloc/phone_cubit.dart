@@ -89,7 +89,7 @@ class PhoneCubit extends Cubit<PhoneState> {
       (response) {
         response.message.showToast();
         emit(PhoneState.success());
-        PhoneVerifyRoute($extra: params).pushReplacement(context);
+        PhoneVerifyRoute($extra: params).push<void>(context);
       },
     );
   }
@@ -204,9 +204,8 @@ class PhoneCubit extends Cubit<PhoneState> {
       (response) async {
         response.message.showToast();
         emit(PhoneState.success());
-
         if (response.token.isNotEmpty) {
-          await context.read<AuthCubit>().init();
+          context.read<AuthCubit>().init();
         } else {
           LoginRoute().go(context);
         }
