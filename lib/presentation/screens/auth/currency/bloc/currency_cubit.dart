@@ -7,15 +7,30 @@ part 'currency_cubit.freezed.dart';
 part 'currency_state.dart';
 
 class CurrencyCubit extends Cubit<CurrencyState> {
-  CurrencyCubit(this._setLanguageCurrencyUC)
+  CurrencyCubit(this._getLanguageCurrencyUC, this._setLanguageCurrencyUC)
     : super(const CurrencyState.initial());
 
+  final GetLanguageCurrencyUC _getLanguageCurrencyUC;
   final SetLanguageCurrencyUC _setLanguageCurrencyUC;
 
   final formKey = GlobalKey<FormState>();
 
   final language = ValueNotifier<Language>(Language.german);
   final currency = ValueNotifier<Currency>(Currency.eur);
+
+  Future<void> init(BuildContext context) async {
+    emit(const CurrencyState.loading());
+
+    (await _getLanguageCurrencyUC()).fold(
+      (error) => emit(const CurrencyState.failed()),
+      (data) {
+        language.value = data.language;
+        currency.value = data.currency;
+
+        emit(CurrencyState.success());
+      },
+    );
+  }
 
   Future<void> onSavePreferences(BuildContext context) async {
     final cubit = context.read<LocaleCubit>();
@@ -38,5 +53,15 @@ class CurrencyCubit extends Cubit<CurrencyState> {
         },
       );
     }
+  }
+
+  void onLanguageChanged(BuildContext context, Language? value) {
+    language.value = value ?? Language.german;
+    onSavePreferences(context);
+  }
+
+  void onCurrencyChanged(BuildContext context, Currency? value) {
+    currency.value = value ?? Currency.eur;
+    onSavePreferences(context);
   }
 }

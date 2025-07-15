@@ -96,6 +96,14 @@ class Routes {
               _initializeCubits(context);
               return const HomeRoute().location;
             }
+
+            unawaited(
+              context.read<LocaleCubit>().changeLocale(
+                  context,
+                  data.getLanguage()
+              ),
+            );
+
             return null;
           },
           failed: (message) {

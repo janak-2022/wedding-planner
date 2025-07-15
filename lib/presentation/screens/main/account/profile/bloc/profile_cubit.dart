@@ -109,4 +109,9 @@ class ProfileCubit extends Cubit<ProfileState> {
     context.read<ThemeCubit>().changeTheme(ThemeType.green);
     context.read<AuthCubit>().logout();
   }
+
+  Future<void> onUpdateSettings(
+    BuildContext context, {
+    required UserProfile params,
+  }) async {}
 }

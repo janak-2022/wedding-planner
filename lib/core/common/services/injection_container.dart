@@ -194,6 +194,7 @@ void _diUseCases() {
 
   // Settings Use Cases
   _registerSingleton(() => SetLanguageCurrencyUC(sl()));
+  _registerSingleton(() => GetLanguageCurrencyUC(sl()));
   _registerSingleton(() => SetIntroductionUC(sl()));
 
   // Wedding Use Cases
@@ -305,7 +306,7 @@ void _diPresentations() {
   // Cubits
   _registerSingleton(() => AuthCubit(sl(), sl(), sl(), sl()));
   _registerFactory(() => LandingCubit(sl()));
-  _registerFactory(() => CurrencyCubit(sl()));
+  _registerFactory(() => CurrencyCubit(sl(), sl()));
   _registerFactory(() => RegisterCubit());
   _registerFactory(() => PhoneCubit(sl(), sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => PasswordCubit(sl()));
@@ -422,4 +423,6 @@ void _diPresentations() {
   _registerSingleton(CountdownScreen.new);
   _registerSingleton(CreateCountdownScreen.new);
   _registerSingleton(CountdownTemplateScreen.new);
+
+  _registerSingleton(SettingsScreen.new);
 }

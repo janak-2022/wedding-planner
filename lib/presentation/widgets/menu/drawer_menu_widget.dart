@@ -147,7 +147,11 @@ class DrawerMenuWidget extends StatelessWidget {
                       label: context.strings.settingManagement,
                       icon: AppIcons.icSetting,
                       activeIcon: AppIcons.icSetting,
-                      onMenuTap: () async {},
+                      onMenuTap: () async {
+                        _onThemeChanged(context);
+                        await SettingsRoute().push<void>(context);
+                        _onLoadPreviousTheme();
+                      },
                     ),
                   ],
                 ),

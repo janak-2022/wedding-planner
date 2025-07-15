@@ -28,6 +28,7 @@ class RoutesNames {
   static const String imageView = 'image-view';
   static const String account = 'account';
   static const String profile = 'profile';
+  static const String settings = 'settings';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -255,6 +256,19 @@ class ProfileRoute extends GoRouteData with _$ProfileRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return sl<ProfileScreen>();
+  }
+}
+
+@TypedGoRoute<SettingsRoute>(
+  name: RoutesNames.settings,
+  path: '${RoutesNames.root}${RoutesNames.settings}',
+)
+class SettingsRoute extends GoRouteData with _$SettingsRoute {
+  const SettingsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return sl<SettingsScreen>();
   }
 }
 

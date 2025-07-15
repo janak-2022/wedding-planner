@@ -9,6 +9,8 @@ abstract interface class AuthDataSource {
 
   Future<InitialData> setLanguageAndCurrency(LanguageAndCurrency params);
 
+  Future<LanguageAndCurrency> getLanguageAndCurrency();
+
   Future<LoginParams> getLoginParams();
 
   Future<BaseResponse> login(LoginParams params);
@@ -56,6 +58,21 @@ class AuthDataSourceImpl implements AuthDataSource {
       await _preference.setLanguage(params.language.languageCode);
 
       return _preference.isAuthenticated();
+    } on CacheException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<LanguageAndCurrency> getLanguageAndCurrency() async {
+    try {
+      final language = await _preference.getLanguage();
+      final currency = await _preference.getCurrency();
+
+      return LanguageAndCurrency(
+        language: Language.fromKey(language),
+        currency: Currency.fromKey(currency),
+      );
     } on CacheException {
       rethrow;
     }

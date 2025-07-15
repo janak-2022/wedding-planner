@@ -36,6 +36,15 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  ResultFuture<LanguageAndCurrency> getLanguageAndCurrency() async {
+    try {
+      return Right(await _dataSource.getLanguageAndCurrency());
+    } on CacheException catch (e) {
+      return Left(Failure.fromCacheException(e));
+    }
+  }
+
+  @override
   Future<LoginParams> getLoginParams() async {
     return await _dataSource.getLoginParams();
   }
