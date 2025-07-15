@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -101,6 +102,7 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
             emit(CreateTimetableState.failed(error.message));
           },
           (response) {
+            context.read<EventCubit>().refresh();
             emit(const CreateTimetableState.success());
             context.pop(response.data);
           },
@@ -112,6 +114,7 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
             emit(CreateTimetableState.failed(error.message));
           },
           (response) {
+            context.read<EventCubit>().refresh();
             emit(const CreateTimetableState.success());
             context.pop(response.data);
           },

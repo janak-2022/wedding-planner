@@ -64,7 +64,7 @@ class _CreateGuestScreenState extends State<CreateGuestScreen> {
                       ageGroup: cubit.ageGroup,
                       table: cubit.table,
                       menu: cubit.menu,
-                      event: cubit.event,
+                      events: cubit.events,
                       tags: cubit.tags,
                     ),
                     SizedBox(height: 10),

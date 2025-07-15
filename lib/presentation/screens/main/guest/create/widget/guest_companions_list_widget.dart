@@ -97,7 +97,7 @@ class _CompanionDetailsWidgetState extends State<_CompanionDetailsWidget> {
   final ageGroup = ValueNotifier<AgeGroup?>(null);
   final table = ValueNotifier<DropDown?>(null);
   final menu = ValueNotifier<DropDown?>(null);
-  final event = ValueNotifier<DropDown?>(null);
+  final events = ValueNotifier<List<Timetable>>([]);
   final tags = ValueNotifier<List<DropDown>>([]);
 
   final expanded = ValueNotifier(false);
@@ -114,7 +114,7 @@ class _CompanionDetailsWidgetState extends State<_CompanionDetailsWidget> {
     ageGroup.value = widget.item.ageGroup;
     table.value = widget.item.table;
     menu.value = widget.item.menu;
-    event.value = widget.item.event;
+    events.value = widget.item.event ?? [];
     tags.value = widget.item.tag ?? [];
 
     _initDataChanged(context);
@@ -180,8 +180,8 @@ class _CompanionDetailsWidgetState extends State<_CompanionDetailsWidget> {
       _onUpdateItem(context, item);
     });
 
-    event.addListener(() {
-      final item = widget.item.copyWith(event: event.value);
+    events.addListener(() {
+      final item = widget.item.copyWith(event: events.value);
       _onUpdateItem(context, item);
     });
 
@@ -244,7 +244,7 @@ class _CompanionDetailsWidgetState extends State<_CompanionDetailsWidget> {
                         ageGroup: ageGroup,
                         table: table,
                         menu: menu,
-                        event: event,
+                        events: events,
                         tags: tags,
                         expandable: false,
                       ),

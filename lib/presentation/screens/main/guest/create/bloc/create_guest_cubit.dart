@@ -35,7 +35,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   final ageGroup = ValueNotifier<AgeGroup?>(null);
   final table = ValueNotifier<DropDown?>(null);
   final menu = ValueNotifier<DropDown?>(null);
-  final event = ValueNotifier<DropDown?>(null);
+  final events = ValueNotifier<List<Timetable>>([]);
   final relation = ValueNotifier<DropDown?>(null);
   final tags = ValueNotifier<List<DropDown>>([]);
   final companions = ValueNotifier<List<CompanionParams>>([]);
@@ -91,7 +91,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         ageGroup.value = response.data?.ageGroup;
         table.value = response.data?.table;
         menu.value = response.data?.menu;
-        event.value = response.data?.event;
+        events.value = response.data?.event ?? [];
         tags.value = response.data?.tag ?? [];
 
         final companions = response.data?.companions.map((e) {
@@ -129,7 +129,8 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
   List<CompanionParams> _getGuestCompanions() {
     return this.companions.value.map((e) {
       final tags = (e.tag?.isNotEmpty ?? false) ? e.tag : null;
-      return e.copyWith(tag: tags);
+      final events = (e.event?.isNotEmpty ?? false) ? e.event : null;
+      return e.copyWith(tag: tags, event: events);
     }).toList();
   }
 
@@ -168,7 +169,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
         ageGroup: ageGroup.value,
         table: table.value,
         menu: menu.value,
-        event: event.value,
+        event: events.value.isNotEmpty ? events.value : null,
         tag: tags.value.isNotEmpty ? tags.value : null,
       ),
       companions: _getGuestCompanions(),
