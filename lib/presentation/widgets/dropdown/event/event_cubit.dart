@@ -9,16 +9,13 @@ part 'event_cubit.freezed.dart';
 part 'event_state.dart';
 
 class EventCubit extends Cubit<EventState> {
-  EventCubit(this._getEventsUC, this._createEventUC, this._updateEventUC)
-    : super(const EventState.initial());
+  EventCubit(this._getEventsUC) : super(const EventState.initial());
 
-  final GetEventsUC _getEventsUC;
-  final CreateEventUC _createEventUC;
-  final UpdateEventUC _updateEventUC;
+  final GetTimetablesUC _getEventsUC;
 
   final isLoading = ValueNotifier(false);
 
-  final items = ValueNotifier<List<DropDown>>([]);
+  final items = ValueNotifier<List<Timetable>>([]);
 
   Future<void> init() async {
     _getEvents();
@@ -26,56 +23,16 @@ class EventCubit extends Cubit<EventState> {
 
   Future<void> _getEvents() async {
     emit(EventState.loading());
-    (await _getEventsUC()).fold(
+    (await _getEventsUC(PaginationParams(pagination: false, page: 1))).fold(
       (error) {
         emit(EventState.failed());
       },
       (response) {
-        items.value = response;
+        items.value = response.docs;
         emit(EventState.success());
       },
     );
   }
 
-  Future<void> onCreateEvent(
-    BuildContext context, {
-    required String name,
-  }) async {
-    isLoading.value = true;
-
-    final params = DropDownParams(name: name);
-
-    (await _createEventUC(params)).fold(
-      (error) {
-        return isLoading.value = false;
-      },
-      (response) {
-        items.value = [response.data!, ...items.value];
-        isLoading.value = false;
-        context.pop(response.data);
-      },
-    );
-  }
-
-  Future<void> onUpdateEvent(
-    BuildContext context, {
-    required String id,
-    required String name,
-  }) async {
-    isLoading.value = true;
-
-    final params = DropDownParams(id: id, name: name);
-
-    (await _updateEventUC(params)).fold(
-      (error) {
-        return isLoading.value = false;
-      },
-      (response) {
-        List<DropDown> items = List<DropDown>.from(this.items.value);
-        this.items.value = items.updateWhere((e) => e.id == id, response.data!);
-        isLoading.value = false;
-        context.pop(response.data);
-      },
-    );
-  }
+  Future<void> refresh() async => await _getEvents();
 }

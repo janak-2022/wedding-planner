@@ -313,7 +313,7 @@ void _diPresentations() {
 
   _registerSingleton(() => TableCubit(sl(), sl(), sl()));
   _registerSingleton(() => MenuCubit(sl(), sl(), sl()));
-  _registerSingleton(() => EventCubit(sl(), sl(), sl()));
+  _registerSingleton(() => EventCubit(sl()));
   _registerSingleton(() => RelationshipCubit(sl(), sl(), sl()));
   _registerSingleton(() => AccommodationCubit(sl(), sl(), sl()));
   _registerSingleton(() => TagCubit(sl(), sl(), sl()));

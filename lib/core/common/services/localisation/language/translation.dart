@@ -353,6 +353,8 @@ abstract interface class Translation {
 
   String get addNewEvent;
 
+  String get addEvent;
+
   String get editEvent;
 
   String get sortAndFilter;
@@ -1040,4 +1042,6 @@ abstract interface class Translation {
   String get season;
 
   String get day;
+
+  String get events;
 }

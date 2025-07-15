@@ -12,7 +12,7 @@ class GuestCompanionWidget extends StatelessWidget {
     required this.ageGroup,
     required this.table,
     required this.menu,
-    required this.event,
+    required this.events,
     required this.tags,
     this.expandable = true,
   });
@@ -25,7 +25,7 @@ class GuestCompanionWidget extends StatelessWidget {
   final ValueNotifier<AgeGroup?> ageGroup;
   final ValueNotifier<DropDown?> table;
   final ValueNotifier<DropDown?> menu;
-  final ValueNotifier<DropDown?> event;
+  final ValueNotifier<List<Timetable>> events;
   final ValueNotifier<List<DropDown>> tags;
   final bool expandable;
 
@@ -44,7 +44,7 @@ class GuestCompanionWidget extends StatelessWidget {
           ageGroup: ageGroup,
           table: table,
           menu: menu,
-          event: event,
+          events: events,
           tags: tags,
           expandable: expandable,
         ),
@@ -144,7 +144,7 @@ class _GuestDetailsWidget extends StatelessWidget {
     required this.ageGroup,
     required this.table,
     required this.menu,
-    required this.event,
+    required this.events,
     required this.tags,
     this.expandable = true,
   });
@@ -155,7 +155,7 @@ class _GuestDetailsWidget extends StatelessWidget {
   final ValueNotifier<AgeGroup?> ageGroup;
   final ValueNotifier<DropDown?> table;
   final ValueNotifier<DropDown?> menu;
-  final ValueNotifier<DropDown?> event;
+  final ValueNotifier<List<Timetable>> events;
   final ValueNotifier<List<DropDown>> tags;
 
   @override
@@ -175,8 +175,8 @@ class _GuestDetailsWidget extends StatelessWidget {
                 SizedBox(height: 10),
                 GuestMenusWidget(menu: menu),
                 SizedBox(height: 10),
-                GuestEventWidget(event: event),
-                SizedBox(height: 10),
+                GuestEventsWidget(events: events),
+                SizedBox(height: 16),
                 TagsWidget(tags: tags),
                 SizedBox(height: 10),
               ],
@@ -193,8 +193,8 @@ class _GuestDetailsWidget extends StatelessWidget {
               SizedBox(height: 10),
               GuestMenusWidget(menu: menu),
               SizedBox(height: 10),
-              GuestEventWidget(event: event),
-              SizedBox(height: 10),
+              GuestEventsWidget(events: events),
+              SizedBox(height: 16),
               TagsWidget(tags: tags),
               SizedBox(height: 10),
             ],

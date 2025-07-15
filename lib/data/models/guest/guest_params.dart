@@ -14,8 +14,10 @@ int? _zeroToNull(int? value) {
 
 String? _toString(DropDown? value) => value?.id;
 
-List<String>? _toStringList(List<DropDown>? values) {
-  if (values != null && values.isNotEmpty) {
+List<String>? _toStringList(List<dynamic>? values) {
+  if (values != null && values is List<DropDown> && values.isNotEmpty) {
+    return values.map((e) => e.id).toList();
+  } else if (values != null && values is List<Timetable> && values.isNotEmpty) {
     return values.map((e) => e.id).toList();
   }
   return null;
@@ -58,7 +60,7 @@ abstract class CompanionParams with _$CompanionParams {
     @JsonKey(toJson: _zeroToNull) int? age,
     @JsonKey(toJson: _toString) DropDown? table,
     @JsonKey(toJson: _toString) DropDown? menu,
-    @JsonKey(toJson: _toString) DropDown? event,
+    @JsonKey(toJson: _toStringList) List<Timetable>? event,
     @JsonKey(toJson: _toStringList) List<DropDown>? tag,
   }) = _CompanionParams;
 

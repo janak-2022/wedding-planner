@@ -556,6 +556,9 @@ class English implements Translation {
   String get addNewEvent => 'Add New Event';
 
   @override
+  String get addEvent => 'Add Event';
+
+  @override
   String get editEvent => 'Edit Event';
 
   @override
@@ -1636,4 +1639,7 @@ class English implements Translation {
 
   @override
   String get day => 'Day';
+
+  @override
+  String get events => 'Events';
 }
