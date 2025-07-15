@@ -148,7 +148,7 @@ class _CategoryButtonWidget extends StatelessWidget {
     return ValueListenableBuilder(
       valueListenable: cubit.items,
       builder: (context, snapshot, child) {
-        return snapshot.isNotEmpty && child != null ? child : SizedBox.shrink();
+        return child != null ? child : SizedBox.shrink();
       },
       child: BottomContainerWidget(
         child: Column(

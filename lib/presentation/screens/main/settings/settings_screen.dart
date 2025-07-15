@@ -27,13 +27,9 @@ class SettingsScreen extends StatelessWidget {
             SizedBox(height: 16),
             Row(
               children: [
-                Expanded(
-                  child: _LanguageDropDownWidget(),
-                ),
+                Expanded(child: _LanguageDropDownWidget()),
                 SizedBox(width: 16),
-                Expanded(
-                  child: _CurrencyDropDownWidget(),
-                ),
+                Expanded(child: _CurrencyDropDownWidget()),
               ],
             ),
             SizedBox(height: 16),
@@ -49,9 +45,7 @@ class SettingsScreen extends StatelessWidget {
                 _BuildMenuItem(
                   label: context.strings.notification,
                   icon: AppIcons.icNotification,
-                  onMenuTap: () {
-                    ProfileRoute().push<void>(context);
-                  },
+                  onMenuTap: () {},
                 ),
                 _BuildMenuItem(
                   label: context.strings.changePassword,
@@ -61,7 +55,7 @@ class SettingsScreen extends StatelessWidget {
                 _BuildMenuItem(
                   label: context.strings.customizeCategories,
                   icon: AppIcons.icCategory,
-                  onMenuTap: () {},
+                  onMenuTap: () => CategoriesRoute().push<void>(context),
                 ),
               ],
             ),
@@ -78,9 +72,7 @@ class SettingsScreen extends StatelessWidget {
                 _BuildMenuItem(
                   label: context.strings.faqs,
                   icon: AppIcons.icFaq,
-                  onMenuTap: () {
-                    ProfileRoute().push<void>(context);
-                  },
+                  onMenuTap: () {},
                 ),
                 _BuildMenuItem(
                   label: context.strings.contactUs,
@@ -117,9 +109,7 @@ class SettingsScreen extends StatelessWidget {
                 _BuildMenuItem(
                   label: context.strings.privacyPolicy,
                   icon: AppIcons.icPrivacyPolicy,
-                  onMenuTap: () {
-                    ProfileRoute().push<void>(context);
-                  },
+                  onMenuTap: () {},
                 ),
                 _BuildMenuItem(
                   label: context.strings.termsConditions,
@@ -147,9 +137,7 @@ class SettingsScreen extends StatelessWidget {
                 _BuildMenuItem(
                   label: context.strings.logout,
                   icon: AppIcons.icLogout,
-                  onMenuTap: () {
-                    ProfileRoute().push<void>(context);
-                  },
+                  onMenuTap: () {},
                 ),
                 _BuildMenuItem(
                   label: context.strings.deleteAccount,
@@ -311,7 +299,7 @@ class _LanguageDropDownWidget extends StatelessWidget {
           },
           onChanged: (item) => cubit.onUpdateSettings(
             context,
-            params: data.copyWith(currency: item?.languageCode ?? ''),
+            data: data.copyWith(language: item?.languageCode ?? ''),
           ),
         );
       },
@@ -328,6 +316,10 @@ class _CurrencyDropDownWidget extends StatelessWidget {
 
     return ProfileBuilderWidget(
       builder: (context, data) {
+
+        logger.fine(data.currency);
+        logger.fine(data.getCurrency().name);
+
         return CustomFormDropdownButton2<Currency>(
           key: ValueKey(data.getCurrency()),
           value: data.getCurrency(),
@@ -348,7 +340,7 @@ class _CurrencyDropDownWidget extends StatelessWidget {
           },
           onChanged: (item) => cubit.onUpdateSettings(
             context,
-            params: data.copyWith(currency: item?.currencyCode ?? ''),
+            data: data.copyWith(currency: item?.currencyCode ?? ''),
           ),
         );
       },

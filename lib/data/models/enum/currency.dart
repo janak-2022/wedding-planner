@@ -1,5 +1,5 @@
 enum Currency {
-  eur(symbol: '€', currencyCode: 'EUR'),
+  eur(symbol: '€', currencyCode: 'EURO'),
   gbp(symbol: '£', currencyCode: 'GBP'),
   usd(symbol: '\$', currencyCode: 'USD'),
   cad(symbol: '\$', currencyCode: 'CAD'),
@@ -16,7 +16,7 @@ enum Currency {
 
   static Currency fromKey(String key) {
     try {
-      return Currency.values.firstWhere((e) => e.name == key);
+      return Currency.values.firstWhere((e) => e.currencyCode == key);
     } catch (_) {
       return Currency.usd;
     }

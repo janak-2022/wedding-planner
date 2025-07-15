@@ -54,7 +54,7 @@ enum Language {
 
   static Language fromKey(String key) {
     try {
-      return Language.values.firstWhere((e) => e.name == key);
+      return Language.values.firstWhere((e) => e.languageCode == key);
     } catch (_) {
       return Language.english;
     }

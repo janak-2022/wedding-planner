@@ -93,15 +93,14 @@ class Routes {
               if (!data.weddingCreated && data.weddings.isEmpty) {
                 return const OnboardingQuestionsRoute().location;
               }
+
               _initializeCubits(context);
               return const HomeRoute().location;
             }
 
-            unawaited(
-              context.read<LocaleCubit>().changeLocale(
-                  context,
-                  data.getLanguage()
-              ),
+            context.read<LocaleCubit>().changeLocale(
+              context,
+              data.getLanguage(),
             );
 
             return null;

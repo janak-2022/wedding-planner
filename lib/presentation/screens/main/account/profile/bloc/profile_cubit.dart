@@ -110,8 +110,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     context.read<AuthCubit>().logout();
   }
 
-  Future<void> onUpdateSettings(
-    BuildContext context, {
-    required UserProfile params,
-  }) async {}
+  void onUpdateSettings(BuildContext context, {required UserProfile data}) {
+    emit(ProfileState.success(data));
+  }
 }
