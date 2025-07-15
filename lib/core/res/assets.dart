@@ -113,6 +113,15 @@ class AppIcons {
   static const icYear = 'assets/icons/ic_year.svg';
   static const icSeason = 'assets/icons/ic_season.svg';
   static const icDay = 'assets/icons/ic_day.svg';
+  static const icNotification = 'assets/icons/ic_notification.svg';
+  static const icFaq = 'assets/icons/ic_faq.svg';
+  static const icContactUs = 'assets/icons/ic_contact_us.svg';
+  static const icRequestAFeature = 'assets/icons/ic_request_a_feature.svg';
+  static const icSubmitFeedback = 'assets/icons/ic_submit_feedback.svg';
+  static const icPrivacyPolicy = 'assets/icons/ic_privacy_policy.svg';
+  static const icTermsCondition = 'assets/icons/ic_terms_condition.svg';
+  static const icAboutUs = 'assets/icons/ic_about_us.svg';
+  static const icDeleteAccount = 'assets/icons/ic_delete_account.svg';
 }
 
 class AppImages {

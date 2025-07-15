@@ -1040,4 +1040,34 @@ abstract interface class Translation {
   String get season;
 
   String get day;
+
+  String get notification;
+
+  String get changePassword;
+
+  String get customizeCategories;
+
+  String get faqs;
+
+  String get contactUs;
+
+  String get rateUs;
+
+  String get requestAFeature;
+
+  String get submitFeedback;
+
+  String get cmsSection;
+
+  String get privacyPolicy;
+
+  String get termsConditions;
+
+  String get aboutUs;
+
+  String get dangerZone;
+
+  String get deleteAccount;
+
+  String get languageCurrency;
 }

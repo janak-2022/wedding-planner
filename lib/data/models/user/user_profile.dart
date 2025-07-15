@@ -26,6 +26,8 @@ abstract class UserProfile with _$UserProfile {
       _$UserProfileFromJson(json);
 
   Currency getCurrency() => Currency.fromKey(currency);
+
+  Language getLanguage() => Language.fromKey(language);
 }
 
 @freezed

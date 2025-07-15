@@ -59,7 +59,9 @@ class AccountScreen extends StatelessWidget {
                 _BuildMenuItem(
                   label: context.strings.settingManagement,
                   icon: AppIcons.icSetting,
-                  onMenuTap: () {},
+                  onMenuTap: () {
+                    SettingsRoute().push<void>(context);
+                  },
                 ),
               ],
             ),

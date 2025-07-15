@@ -49,6 +49,9 @@ class ProfileDataSourceImpl implements ProfileDataSource {
       );
 
       if (response.data != null) {
+        await _preference.setCurrency(response.data?.currency ?? '');
+        await _preference.setLanguage(response.data?.language ?? '');
+
         unawaited(_preference.setUserProfile(response.data!));
         unawaited(_preference.setFCMToken(token.copyWith(synced: true)));
 

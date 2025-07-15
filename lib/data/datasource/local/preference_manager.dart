@@ -95,7 +95,11 @@ class PreferenceManager {
 
   /// Returns current language of the app
   Future<String> getLanguage() async {
-    return _getStringPref(_prefLanguage);
+    try {
+      return _getStringPref(_prefLanguage);
+    } catch (error) {
+      throw CacheException(message: error.toString());
+    }
   }
 
   /// Sets the currency for the App
@@ -104,12 +108,20 @@ class PreferenceManager {
   }
 
   Future<String> getCurrency() async {
-    return _getStringPref(_prefCurrency);
+    try {
+      return _getStringPref(_prefCurrency);
+    } catch (error) {
+      throw CacheException(message: error.toString());
+    }
   }
 
   Future<void> setLoginParams(LoginParams data) async {
     if (data.rememberMe) {
-      return await _setPref(_prefLoginParams, jsonEncode(data.toJson()), _prefTypeString);
+      return await _setPref(
+        _prefLoginParams,
+        jsonEncode(data.toJson()),
+        _prefTypeString,
+      );
     }
     return await _removePreference(_prefLoginParams);
   }

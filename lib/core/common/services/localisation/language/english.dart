@@ -1636,4 +1636,49 @@ class English implements Translation {
 
   @override
   String get day => 'Day';
+
+  @override
+  String get faqs => 'FAQs';
+
+  @override
+  String get aboutUs => 'About Us';
+
+  @override
+  String get changePassword => 'Change Password';
+
+  @override
+  String get cmsSection => 'CMS Section';
+
+  @override
+  String get contactUs => 'Contact Us';
+
+  @override
+  String get customizeCategories => 'Customize Categories';
+
+  @override
+  String get dangerZone => 'Danger Zone';
+
+  @override
+  String get deleteAccount => 'Delete Account';
+
+  @override
+  String get notification => 'Notification';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get rateUs => 'Rate Us';
+
+  @override
+  String get requestAFeature => 'Request A Feature';
+
+  @override
+  String get submitFeedback => 'Submit Feedback';
+
+  @override
+  String get termsConditions => 'Terms & Conditions';
+
+  @override
+  String get languageCurrency => 'Language & Currency';
 }
