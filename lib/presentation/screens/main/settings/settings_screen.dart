@@ -109,18 +109,27 @@ class SettingsScreen extends StatelessWidget {
                 _BuildMenuItem(
                   label: context.strings.privacyPolicy,
                   icon: AppIcons.icPrivacyPolicy,
-                  onMenuTap: () {},
+                  onMenuTap: () {
+                    final type = StaticPageType.privacyPolicy;
+                    StaticPageRoute($extra: type).push<void>(context);
+                  },
                 ),
                 _BuildMenuItem(
                   label: context.strings.termsConditions,
                   icon: AppIcons.icTermsCondition,
-                  onMenuTap: () {},
+                  onMenuTap: () {
+                    final type = StaticPageType.termsAndCondition;
+                    StaticPageRoute($extra: type).push<void>(context);
+                  },
                 ),
 
                 _BuildMenuItem(
                   label: context.strings.aboutUs,
                   icon: AppIcons.icAboutUs,
-                  onMenuTap: () {},
+                  onMenuTap: () {
+                    final type = StaticPageType.aboutUs;
+                    StaticPageRoute($extra: type).push<void>(context);
+                  },
                 ),
               ],
             ),
@@ -318,7 +327,6 @@ class _CurrencyDropDownWidget extends StatelessWidget {
 
     return ProfileBuilderWidget(
       builder: (context, data) {
-
         logger.fine(data.currency);
         logger.fine(data.getCurrency().name);
 

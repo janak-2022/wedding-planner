@@ -29,6 +29,7 @@ class RoutesNames {
   static const String account = 'account';
   static const String profile = 'profile';
   static const String settings = 'settings';
+  static const String staticPage = 'static-page';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -233,45 +234,6 @@ class ImageViewRoutes extends GoRouteData with _$ImageViewRoutes {
   }
 }
 
-@TypedGoRoute<AccountRoute>(
-  name: RoutesNames.account,
-  path: '${RoutesNames.root}${RoutesNames.account}',
-)
-class AccountRoute extends GoRouteData with _$AccountRoute {
-  const AccountRoute();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return sl<AccountScreen>();
-  }
-}
-
-@TypedGoRoute<ProfileRoute>(
-  name: RoutesNames.profile,
-  path: '${RoutesNames.root}${RoutesNames.profile}',
-)
-class ProfileRoute extends GoRouteData with _$ProfileRoute {
-  const ProfileRoute();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return sl<ProfileScreen>();
-  }
-}
-
-@TypedGoRoute<SettingsRoute>(
-  name: RoutesNames.settings,
-  path: '${RoutesNames.root}${RoutesNames.settings}',
-)
-class SettingsRoute extends GoRouteData with _$SettingsRoute {
-  const SettingsRoute();
-
-  @override
-  Widget build(BuildContext context, GoRouterState state) {
-    return sl<SettingsScreen>();
-  }
-}
-
 @TypedGoRoute<CategoriesRoute>(
   name: RoutesNames.categories,
   path: '${RoutesNames.root}${RoutesNames.categories}',
@@ -301,6 +263,64 @@ class CreateCategoryRoute extends GoRouteData with _$CreateCategoryRoute {
     return BlocProvider(
       create: (context) => sl<CreateCategoryCubit>(),
       child: sl<CreateCategoryScreen>(),
+    );
+  }
+}
+
+/*Accounts Screen*/
+@TypedGoRoute<ProfileRoute>(
+  name: RoutesNames.profile,
+  path: '${RoutesNames.root}${RoutesNames.profile}',
+)
+class ProfileRoute extends GoRouteData with _$ProfileRoute {
+  const ProfileRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return sl<ProfileScreen>();
+  }
+}
+
+@TypedGoRoute<AccountRoute>(
+  name: RoutesNames.account,
+  path: '${RoutesNames.root}${RoutesNames.account}',
+)
+class AccountRoute extends GoRouteData with _$AccountRoute {
+  const AccountRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return sl<AccountScreen>();
+  }
+}
+
+@TypedGoRoute<SettingsRoute>(
+  name: RoutesNames.settings,
+  path: '${RoutesNames.root}${RoutesNames.settings}',
+)
+class SettingsRoute extends GoRouteData with _$SettingsRoute {
+  const SettingsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return sl<SettingsScreen>();
+  }
+}
+
+@TypedGoRoute<StaticPageRoute>(
+  name: RoutesNames.staticPage,
+  path: '${RoutesNames.root}${RoutesNames.staticPage}',
+)
+class StaticPageRoute extends GoRouteData with _$StaticPageRoute {
+  const StaticPageRoute({this.$extra});
+
+  final StaticPageType? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<StaticPageCubit>(),
+      child: sl<StaticPageScreen>(),
     );
   }
 }

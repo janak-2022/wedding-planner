@@ -367,6 +367,9 @@ void _diPresentations() {
   _registerFactory(() => CreateCountdownCubit());
   _registerFactory(() => CountdownTemplateCubit());
 
+  // Settings Cubit
+  _registerFactory(() => StaticPageCubit());
+
   // Screens
   _registerSingleton(SplashScreen.new);
   _registerSingleton(LoginScreen.new);
@@ -425,4 +428,5 @@ void _diPresentations() {
   _registerSingleton(CountdownTemplateScreen.new);
 
   _registerSingleton(SettingsScreen.new);
+  _registerSingleton(StaticPageScreen.new);
 }
