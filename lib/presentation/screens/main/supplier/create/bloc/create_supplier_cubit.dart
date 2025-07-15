@@ -74,14 +74,8 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
         category.value = response.data?.category;
         notes.text = response.data?.notes ?? '';
         amount.text = '${response.data?.amount ?? ''}';
-
-        if (response.data?.countryDialCode.isNotEmpty ?? false) {
-          mobile.dialCode = response.data?.countryDialCode ?? '';
-        } else {
-          mobile.updateCountry(country: CountryItem.defaultCountry());
-        }
-
-        mobile.text = response.data?.phone ?? '';
+        mobile.mobileNumber = response.data?.phone ?? '';
+        mobile.updateByDialCode(response.data?.countryDialCode);
         email.text = response.data?.email ?? '';
         address.text = response.data?.address ?? '';
         socialMediaType.value = response.data?.socialMedia.firstOrNull?.name;

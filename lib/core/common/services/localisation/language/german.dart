@@ -1618,4 +1618,19 @@ class German implements Translation {
 
   @override
   String get referralProgram => 'Referral Program';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get myWeddingDetails => 'My Wedding Details';
+
+  @override
+  String get year => 'Year';
+
+  @override
+  String get season => 'Season';
+
+  @override
+  String get day => 'Day';
 }

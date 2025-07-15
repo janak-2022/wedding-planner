@@ -1028,4 +1028,14 @@ abstract interface class Translation {
   String get mySubscriptionPlan;
 
   String get referralProgram;
+
+  String get profile;
+
+  String get myWeddingDetails;
+
+  String get year;
+
+  String get season;
+
+  String get day;
 }

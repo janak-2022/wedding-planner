@@ -37,7 +37,7 @@ class PhoneCubit extends Cubit<PhoneState> {
 
       if (extras != null && extras.mobile.isNotEmpty) {
         phone.mobileNumber = extras.mobile;
-        phone.dialCode = extras.dialCode;
+        phone.updateByDialCode(extras.dialCode);
 
         resendTimer.start();
       }

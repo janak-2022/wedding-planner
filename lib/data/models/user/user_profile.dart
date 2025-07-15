@@ -13,7 +13,7 @@ abstract class UserProfile with _$UserProfile {
     @Default('') String name,
     @Default('') String email,
     @Default('') String avatar,
-    @Default('') String phone,
+    @Default('') String mobile,
     @Default('') String countryDialCode,
     @Default('') String currency,
     @Default('') String language,

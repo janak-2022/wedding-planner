@@ -1,3 +1,4 @@
+import 'package:canopas_country_picker/canopas_country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -15,6 +16,22 @@ class MobileController extends TextEditingController {
     notifyListeners();
   }
 
+  void updateByDialCode(String? dialCode) {
+    if (dialCode?.isNotEmpty ?? false) {
+      final dial = dialCode?.replaceAll('+', '');
+      final code = CountryCode.getCountryCodeByDialCode(dialCode: '+$dial');
+      _country = _country.copyWith(
+        code: code.code,
+        dialCode: code.dialCode.replaceAll('+', ''),
+        name: code.name,
+      );
+    } else {
+      _country = CountryItem.defaultCountry();
+    }
+
+    notifyListeners();
+  }
+
   // Retrieves the current country code
   String get countryCode => _country.code;
 
@@ -24,16 +41,16 @@ class MobileController extends TextEditingController {
     notifyListeners(); // Notify listeners of the change
   }
 
-  String get plusDialCode => '+$dialCode';
-
   // Retrieves the current phone code
   String get dialCode => _country.dialCode;
 
   // Sets the phone code and triggers a listener update
-  set dialCode(String dialCode) {
-    _country = _country.copyWith(dialCode: dialCode.replaceAll('+', ''));
-    notifyListeners(); // Notify listeners of the change
+  set dialCode(String dc) {
+    _country = _country.copyWith(dialCode: dc.replaceAll('+', ''));
+    notifyListeners();
   }
+
+  String get plusDialCode => '+$dialCode';
 
   // Retrieves the current country name
   String get countryName => _country.name;

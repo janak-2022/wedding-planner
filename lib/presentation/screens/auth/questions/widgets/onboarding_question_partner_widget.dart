@@ -40,7 +40,7 @@ class _OnboardingQuestionPartnerWidgetState extends State<OnboardingQuestionPart
                           children: [
                             Expanded(
                               flex: 3,
-                              child: _PartnerTypeSelectionWidget(
+                              child: PartnerTypeSelectionWidget(
                                 value: snapshot,
                                 onChanged: (value) => cubit.partnerType1.value = value,
                               ),
@@ -81,7 +81,7 @@ class _OnboardingQuestionPartnerWidgetState extends State<OnboardingQuestionPart
                           children: [
                             Expanded(
                               flex: 3,
-                              child: _PartnerTypeSelectionWidget(
+                              child: PartnerTypeSelectionWidget(
                                 value: snapshot,
                                 onChanged: (value) => cubit.partnerType2.value = value,
                               ),
@@ -125,8 +125,8 @@ class _OnboardingQuestionPartnerWidgetState extends State<OnboardingQuestionPart
   }
 }
 
-class _PartnerTypeSelectionWidget extends StatelessWidget {
-  const _PartnerTypeSelectionWidget({this.value, this.onChanged});
+class PartnerTypeSelectionWidget extends StatelessWidget {
+  const PartnerTypeSelectionWidget({this.value, this.onChanged});
 
   final RoleItem? value;
   final void Function(RoleItem? value)? onChanged;

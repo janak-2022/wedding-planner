@@ -16,19 +16,21 @@ class AccountScreen extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: Column(
           children: [
-            _BuildSection(
+            _BuildMenuSection(
               items: [
-                _BuildNavItem(
+                _BuildMenuItem(
                   label: context.strings.myProfile,
                   icon: AppIcons.icPersonMale,
-                  onMenuTap: () {},
+                  onMenuTap: () {
+                    ProfileRoute().push<void>(context);
+                  },
                 ),
-                _BuildNavItem(
+                _BuildMenuItem(
                   label: context.strings.mySubscriptionPlan,
                   icon: AppIcons.icSubscriptionPlan,
                   onMenuTap: () {},
                 ),
-                _BuildNavItem(
+                _BuildMenuItem(
                   label: context.strings.referralProgram,
                   icon: AppIcons.icReferralProgram,
                   onMenuTap: () {},
@@ -47,14 +49,14 @@ class AccountScreen extends StatelessWidget {
               onTap: () {},
             ),
             SizedBox(height: 16),
-            _BuildSection(
+            _BuildMenuSection(
               items: [
-                _BuildNavItem(
+                _BuildMenuItem(
                   label: context.strings.planTogether,
                   icon: AppIcons.icPlanTogether,
                   onMenuTap: () {},
                 ),
-                _BuildNavItem(
+                _BuildMenuItem(
                   label: context.strings.settingManagement,
                   icon: AppIcons.icSetting,
                   onMenuTap: () {},
@@ -68,8 +70,8 @@ class AccountScreen extends StatelessWidget {
   }
 }
 
-class _BuildSection extends StatelessWidget {
-  const _BuildSection({required this.items});
+class _BuildMenuSection extends StatelessWidget {
+  const _BuildMenuSection({required this.items});
 
   final List<Widget> items;
 
@@ -85,8 +87,8 @@ class _BuildSection extends StatelessWidget {
   }
 }
 
-class _BuildNavItem extends StatelessWidget {
-  const _BuildNavItem({
+class _BuildMenuItem extends StatelessWidget {
+  const _BuildMenuItem({
     required this.label,
     required this.icon,
     this.onMenuTap,

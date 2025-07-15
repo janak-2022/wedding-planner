@@ -19,11 +19,26 @@ class ProfileCubit extends Cubit<ProfileState> {
   final GetLocalProfileUC _getLocalProfileUC;
   final SocialAuthManager _authManager;
 
+  final name = TextEditingController();
+  final phone = MobileController();
+  final email = TextEditingController();
+  final partnerName1 = TextEditingController();
+  final partnerName2 = TextEditingController();
+  final partnerType1 = ValueNotifier<RoleItem?>(null);
+  final partnerType2 = ValueNotifier<RoleItem?>(null);
+  final date = ValueNotifier<DateTime?>(null);
+  final year = ValueNotifier<String?>(null);
+  final season = ValueNotifier<String?>(null);
+  final day = ValueNotifier<String?>(null);
+
   Future<void> initProfile() async {
     emit(ProfileState.loading());
     (await _getLocalProfileUC()).fold(
       (error) => emit(ProfileState.failed(error.message)),
-      (response) => emit(ProfileState.success(response)),
+      (response) {
+        _onLoadProfileData(response);
+        emit(ProfileState.success(response));
+      },
     );
   }
 
@@ -31,7 +46,10 @@ class ProfileCubit extends Cubit<ProfileState> {
     emit(ProfileState.loading());
     (await _getProfileUC()).fold(
       (error) => initProfile(),
-      (response) => emit(ProfileState.success(response)),
+      (response) {
+        _onLoadProfileData(response);
+        emit(ProfileState.success(response));
+      },
     );
   }
 
@@ -39,14 +57,29 @@ class ProfileCubit extends Cubit<ProfileState> {
     emit(ProfileState.refresh());
 
     (await _getProfileUC()).fold(
-      (error) {
-        error.message.showSnackBar();
-        emit(ProfileState.failed(error.message));
-      },
+      (error) => initProfile(),
       (response) {
+        _onLoadProfileData(response);
         emit(ProfileState.success(response));
       },
     );
+  }
+
+  void _onLoadProfileData(UserProfile data) {
+    name.text = data.name;
+
+    phone.mobileNumber = data.mobile;
+    phone.updateByDialCode(data.countryDialCode);
+
+    email.text = data.email;
+    /*partnerName1.text = data.partnerName1;
+    partnerName2.text = data.partnerName2;
+    partnerType1.value = data.partnerType1;
+    partnerType2.value = data.partnerType2;
+    date.value = data.weddingDate;
+    year.value = data.weddingYear;
+    season.value = data.weddingSeason;
+    day.value = data.weddingDay;*/
   }
 
   Future<void> onLogout(BuildContext context) async {

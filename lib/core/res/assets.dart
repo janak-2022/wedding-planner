@@ -110,6 +110,9 @@ class AppIcons {
   static const icUpcomingEvent = 'assets/icons/ic_upcoming_event.svg';
   static const icSubscriptionPlan = 'assets/icons/ic_subscription_plan.svg';
   static const icReferralProgram = 'assets/icons/ic_referral_program.svg';
+  static const icYear = 'assets/icons/ic_year.svg';
+  static const icSeason = 'assets/icons/ic_season.svg';
+  static const icDay = 'assets/icons/ic_day.svg';
 }
 
 class AppImages {

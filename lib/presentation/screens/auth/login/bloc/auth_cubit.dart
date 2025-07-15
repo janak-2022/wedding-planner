@@ -57,14 +57,9 @@ class AuthCubit extends Cubit<AuthState> {
   Future<void> initParams() async {
     final params = await _loginUc.getLoginParams();
 
-    if (params.countryDialCode?.isNotEmpty ?? false) {
-      phone.dialCode = params.countryDialCode ?? '';
-    } else {
-      phone.updateCountry(country: CountryItem.defaultCountry());
-    }
-
     email.text = params.email ?? '';
     password.text = params.password;
+    phone.updateByDialCode(params.countryDialCode);
     phone.mobileNumber = params.mobile ?? '';
 
     isPhoneSelected.value = email.text.isEmpty;
