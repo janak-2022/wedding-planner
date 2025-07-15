@@ -235,41 +235,9 @@ class _WeddingYearWidget extends StatelessWidget {
     return ValueListenableBuilder(
       valueListenable: cubit.year,
       builder: (context, snapshot, _) {
-        return CustomFormDropdownButton2<String>(
-          value: snapshot,
-          hint: context.strings.year,
-          hintIcon: SvgPicture.asset(AppIcons.icYear),
-          dropdownItems: years,
-          itemBuilder: (item, index) {
-            return SizedBox(
-              width: double.infinity,
-              child: Text(
-                item,
-                style: context.textStyles.textStyle16.copyWith(
-                  fontWeight: FontWeight.w500,
-                  color: snapshot == item
-                      ? AppColors.cTextDark
-                      : AppColors.cTextLight,
-                ),
-              ),
-            );
-          },
-          selectedItemBuilder: (value, index) {
-            return Row(
-              children: [
-                SvgPicture.asset(AppIcons.icYear),
-                SizedBox(width: 10),
-                Text(
-                  value,
-                  style: context.textStyles.textStyle16.copyWith(
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.cTextDark,
-                  ),
-                ),
-              ],
-            );
-          },
-          onChanged: (value) => cubit.year.value = value,
+        return YearPickerWidget(
+          selected: int.tryParse(snapshot ?? ''),
+          onYearChange: (value) => cubit.year.value = value.toString(),
         );
       },
     );
