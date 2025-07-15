@@ -72,6 +72,7 @@ class ProfileDataSourceImpl implements ProfileDataSource {
   @override
   Future<bool> logout() async {
     try {
+      await request(_networkInfo, () => _apis.logout());
       await _preference.logout();
       return true;
     } on CacheException {

@@ -137,7 +137,9 @@ class SettingsScreen extends StatelessWidget {
                 _BuildMenuItem(
                   label: context.strings.logout,
                   icon: AppIcons.icLogout,
-                  onMenuTap: () {},
+                  onMenuTap: () {
+                    context.read<ProfileCubit>().onLogout(context);
+                  },
                 ),
                 _BuildMenuItem(
                   label: context.strings.deleteAccount,

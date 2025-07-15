@@ -28,7 +28,6 @@ const _prefixWeddingBudget = '$_prefixWedding/${pkWId}/budget';
 const _prefixWeddingSupplier = '$_prefixWedding/${pkWId}/supplier';
 const _prefixWeddingTimetable = '$_prefixWedding/${pkWId}/time-table';
 
-
 // Auth EndPoints
 const epLogin = '$_prefixAppAuth/login';
 const epSignUp = '$_prefixAppAuth/signup';
@@ -40,6 +39,7 @@ const epResendCode = '$_prefixAppAuth/verify-user/resend';
 const epValidateCode = '$_prefixAppAuth/validate-otp';
 const epForgotPassword = '$_prefixAppAuth/forgot-password';
 const epResetPassword = '$_prefixAppAuth/reset-password';
+const epLogout = '$_prefixUserProfile/logout';
 
 // Table API
 const epTables = '$_prefixWeddingGuest/table';

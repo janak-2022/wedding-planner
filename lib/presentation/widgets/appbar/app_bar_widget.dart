@@ -39,7 +39,8 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
               style: IconButton.styleFrom(minimumSize: Size(40, 40)),
               onPressed: onBack ?? context.pop,
             );
-          } else if (automaticallyDrawer && Scaffold.maybeOf(context)?.hasDrawer == true) {
+          } else if (automaticallyDrawer &&
+              Scaffold.maybeOf(context)?.hasDrawer == true) {
             return IconButton(
               icon: SvgPicture.asset(AppIcons.icDrawerMenu),
               style: IconButton.styleFrom(minimumSize: Size(40, 40)),
@@ -55,11 +56,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
           IconButton(
             onPressed: () async {
               final result = await showMenuDialog(context);
-              if (result != MenuType.logout) {
-                onFilter?.call(result ?? MenuType.none);
-              } else {
-                context.read<ProfileCubit>().onLogout(context);
-              }
+              onFilter?.call(result ?? MenuType.none);
             },
             icon: SvgPicture.asset(AppIcons.icBottomMenu),
             style: IconButton.styleFrom(minimumSize: Size(40, 40)),

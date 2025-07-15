@@ -49,4 +49,7 @@ abstract class AuthService {
   Future<HttpResponse<BaseResponse>> resetPassword(
     @Body() VerificationParams params,
   );
+
+  @POST(epLogout)
+  Future<HttpResponse<BaseResponse>> logout();
 }

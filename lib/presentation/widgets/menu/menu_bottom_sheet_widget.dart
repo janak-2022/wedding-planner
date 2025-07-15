@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-enum MenuType { sortFilter, analytics, select, search, export, logout, none }
+enum MenuType { sortFilter, analytics, select, search, export, none }
 
 class MenuBottomSheetWidget extends StatelessWidget {
   @override
@@ -65,11 +65,6 @@ class MenuBottomSheetWidget extends StatelessWidget {
             menuTitle: context.strings.export,
             menuIcon: AppIcons.icExportMenu,
             onTap: () => context.pop(MenuType.export),
-          ),Divider(thickness: 1, indent: 80),
-          _MenuItemWidget(
-            menuTitle: context.strings.logout,
-            menuIcon: AppIcons.icLogoutMenu,
-            onTap: () => context.pop(MenuType.logout),
           ),
           SizedBox(height: 20),
         ],
