@@ -63,22 +63,6 @@ class _TimetableDetailsScreenState extends State<TimetableDetailsScreen> {
                       expandedForegroundColor: Colors.white,
                       collapsedForegroundColor: AppColors.cTextDark,
                       onBack: () => context.pop(data),
-                      actionsBuilder: (context, collapsed) {
-                        return IconButton(
-                          onPressed: () => cubit.onExportEventToCalendar(
-                            context,
-                            data: data,
-                          ),
-                          icon: Icon(Icons.import_export_rounded),
-                          style: IconButton.styleFrom(
-                            foregroundColor: collapsed
-                                ? AppColors.cTextDark
-                                : Colors.white,
-                            minimumSize: const Size(40, 40),
-                            padding: EdgeInsets.symmetric(horizontal: 20),
-                          ),
-                        );
-                      },
                     ),
                   ];
                 },
@@ -111,12 +95,39 @@ class _TimetableDetailsScreenState extends State<TimetableDetailsScreen> {
                             endTime: item.endTime,
                           );
 
-                          return EventActivityDetailsWidget(
-                            index: index,
-                            length: data.activity.length,
-                            name: item.name,
-                            date: timeSlot ?? context.strings.notAssigned,
-                            note: item.note,
+                          return Stack(
+                            children: [
+                              EventActivityDetailsWidget(
+                                index: index,
+                                length: data.activity.length,
+                                name: item.name,
+                                date: timeSlot ?? context.strings.notAssigned,
+                                note: item.note,
+                              ),
+                              Positioned(
+                                top: 0,
+                                right: 36,
+                                child: IconButton(
+                                  onPressed: () {
+                                    cubit.onExportEventToCalendar(
+                                      context,
+                                      data: item,
+                                    );
+                                  },
+                                  icon: Icon(Icons.import_export_rounded),
+                                  style: IconButton.styleFrom(
+                                    iconSize: 24,
+                                    foregroundColor: AppColors.cInputIcon,
+                                    tapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                    padding: EdgeInsets.symmetric(
+                                      vertical: 6,
+                                      horizontal: 6,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           );
                         },
                       ),

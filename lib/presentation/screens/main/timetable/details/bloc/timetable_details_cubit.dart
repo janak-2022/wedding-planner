@@ -63,11 +63,11 @@ class TimetableDetailsCubit extends Cubit<TimetableDetailsState> {
 
   Future<void> onExportEventToCalendar(
     BuildContext context, {
-    required Timetable data,
+    required Activity data,
   }) async {
     final event = Event(
       title: data.name,
-      description: '${data.note}\n\nCover image: ${data.cover}',
+      description: data.note,
       startDate: data.date?.at(data.startTime) ?? DateTime.now(),
       endDate: data.date?.at(data.endTime) ?? DateTime.now(),
     );

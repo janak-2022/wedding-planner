@@ -1520,6 +1520,9 @@ class English implements Translation {
   String get erEventDateEmpty => 'Please select event date.';
 
   @override
+  String get erEventNoteEmpty => 'Event or Activity notes cannot be empty.';
+
+  @override
   String get retry => 'Retry';
 
   @override

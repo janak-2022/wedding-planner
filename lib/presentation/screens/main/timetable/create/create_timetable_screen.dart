@@ -167,6 +167,12 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                         hintText: context.strings.addANotes,
                         maxLines: 5,
                         maxLength: 400,
+                        autoValidateMode: AutovalidateMode.onUserInteraction,
+                        validator: (value) =>
+                            context.validator.validateEmptyField(
+                              value,
+                              context.strings.erEventNoteEmpty,
+                            ),
                       ),
                       _TimetableActivitiesWidget(),
                     ],

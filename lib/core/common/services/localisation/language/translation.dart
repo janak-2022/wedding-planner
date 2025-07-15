@@ -969,6 +969,8 @@ abstract interface class Translation {
 
   String get erEventDateEmpty;
 
+  String get erEventNoteEmpty;
+
   String get retry;
 
   String get erFirstPageError;
