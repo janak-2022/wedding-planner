@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -99,12 +100,17 @@ class _TimetableCardWidget extends StatelessWidget {
               },
               errorWidget: (context, url, error) {
                 return Container(
-                  width: double.infinity,
                   color: AppColors.cTextLight.withValues(alpha: 0.1),
-                  child: Icon(
-                    Icons.image_outlined,
-                    size: 80,
-                    color: AppColors.cInputIcon,
+                  child: Center(
+                    child: SvgPicture.asset(
+                      AppIcons.icImagePlaceholder,
+                      width: 100,
+                      fit: BoxFit.fitWidth,
+                      colorFilter: ColorFilter.mode(
+                        AppColors.cTextLight.withValues(alpha: 0.5),
+                        BlendMode.srcIn,
+                      ),
+                    ),
                   ),
                 );
               },
