@@ -177,6 +177,7 @@ class PreferenceManager {
   Future<InitialData> isAuthenticated() async {
     try {
       final token = await getToken();
+
       if (token.isNotEmpty) return InitialData.authenticated();
 
       return InitialData(

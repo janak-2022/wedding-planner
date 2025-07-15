@@ -8,17 +8,22 @@ part 'auth_service.g.dart';
 abstract class AuthService {
   factory AuthService(Dio dio, {required String baseUrl}) = _AuthService;
 
-  @POST(epSocialLogin)
-  Future<HttpResponse<BaseResponse>> socialLogin(@Body() SocialParams params);
-
   @POST(epLogin)
   Future<HttpResponse<BaseResponse>> login(@Body() LoginParams params);
 
-  @POST(epProfile)
-  Future<HttpResponse<GenericResponse<UserProfile>>> getProfile();
-
   @POST(epSignUp)
   Future<HttpResponse<BaseResponse>> signup(@Body() RegisterParams params);
+
+  @POST(epSocialLogin)
+  Future<HttpResponse<BaseResponse>> socialLogin(@Body() SocialParams params);
+
+  @POST(epSocialSignUp)
+  Future<HttpResponse<BaseResponse>> socialSignup(
+    @Body() VerificationParams params,
+  );
+
+  @POST(epProfile)
+  Future<HttpResponse<GenericResponse<UserProfile>>> getProfile();
 
   @POST(epResendCode)
   Future<HttpResponse<BaseResponse>> resendCode(

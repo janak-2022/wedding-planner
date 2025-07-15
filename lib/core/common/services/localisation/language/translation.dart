@@ -1018,4 +1018,6 @@ abstract interface class Translation {
   String get upcomingTasks;
 
   String get spent;
+
+  String get noUpcomingTasks;
 }

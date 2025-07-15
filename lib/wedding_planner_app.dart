@@ -34,7 +34,7 @@ class _WeddingPlannerAppState extends State<WeddingPlannerApp> {
       providers: [
         _createBloc(() => sl<LocaleCubit>()..init()),
         _createBloc(() => registerThemeCubit(context)),
-        _createBloc(() => sl<AuthCubit>()..init()),
+        _createBloc(() => sl<AuthCubit>()),
         _createBloc(() => sl<ProfileCubit>()),
         _createBloc(() => sl<TagCubit>()),
         _createBloc(() => sl<TableCubit>()),

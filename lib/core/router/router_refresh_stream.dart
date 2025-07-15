@@ -26,26 +26,46 @@ class RouterRefreshStream<T> extends ChangeNotifier {
 class GoRouterRefreshStream extends ChangeNotifier {
   GoRouterRefreshStream(List<Stream<dynamic>> streams) {
     subscriptions = [];
-    for (final e in streams) {
-      final s = e.asBroadcastStream().listen(_tt);
-      subscriptions.add(s);
+    for (final stream in streams) {
+      final subscription = stream.asBroadcastStream().listen(
+        _onEvent,
+        onError: _onError,
+        onDone: _onDone,
+      );
+      subscriptions.add(subscription);
     }
-    notifyListeners();
   }
 
   late final List<StreamSubscription<dynamic>> subscriptions;
 
+  void _onEvent(dynamic event) {
+    logger.info('GoRouterRefreshStream: Stream event received');
+    notifyListeners();
+  }
+
+  void _onError(Object error, StackTrace stackTrace) {
+    logger.severe(
+      'GoRouterRefreshStream: Stream error: $error',
+      error,
+      stackTrace,
+    );
+    notifyListeners(); // Notify on error to trigger redirect
+  }
+
+  void _onDone() {
+    logger.info('GoRouterRefreshStream: Stream done');
+    notifyListeners(); // Notify when stream is done
+  }
+
   @override
   void dispose() {
     try {
-      for (final e in subscriptions) {
-        e.cancel();
+      for (final subscription in subscriptions) {
+        subscription.cancel();
       }
-    } catch (e) {
-      logger.severe('Error disposing RouterRefreshStream: $e');
+    } catch (e, stackTrace) {
+      logger.severe('Error disposing GoRouterRefreshStream: $e', e, stackTrace);
     }
     super.dispose();
   }
-
-  void _tt(event) => notifyListeners();
 }

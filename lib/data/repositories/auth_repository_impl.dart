@@ -41,18 +41,6 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  ResultFuture<BaseResponse> socialLogin(SocialParams params) async {
-    try {
-      final result = await _dataSource.socialLogin(params);
-      return Right(result);
-    } on ApiException catch (e) {
-      return Left(Failure.fromApiException(e));
-    } on NetworkException catch (e) {
-      return Left(Failure.fromNetworkException(e));
-    }
-  }
-
-  @override
   ResultFuture<BaseResponse> login(LoginParams params) async {
     try {
       final result = await _dataSource.login(params);
@@ -68,6 +56,30 @@ class AuthRepositoryImpl implements AuthRepository {
   ResultFuture<BaseResponse> signup(RegisterParams params) async {
     try {
       final result = await _dataSource.signup(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<BaseResponse> socialLogin(SocialParams params) async {
+    try {
+      final result = await _dataSource.socialLogin(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<BaseResponse> socialSignup(VerificationParams params) async {
+    try {
+      final result = await _dataSource.socialSignup(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));

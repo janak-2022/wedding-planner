@@ -10,6 +10,7 @@ part 'phone_state.dart';
 class PhoneCubit extends Cubit<PhoneState> {
   PhoneCubit(
     this._signupUC,
+    this._socialSignupUC,
     this._resendCodeUC,
     this._verifyCodeUC,
     this._validateCodeUC,
@@ -19,6 +20,7 @@ class PhoneCubit extends Cubit<PhoneState> {
   final formKey = GlobalKey<FormState>();
 
   final SignupUC _signupUC;
+  final SocialSignupUC _socialSignupUC;
   final ResendCodeUC _resendCodeUC;
   final VerifyCodeUC _verifyCodeUC;
   final ValidateCodeUC _validateCodeUC;
@@ -46,12 +48,22 @@ class PhoneCubit extends Cubit<PhoneState> {
     if ((formKey.currentState?.validate() ?? false)) {
       final extras = context.getExtras<RegisterParams>();
       if (extras != null) {
-        final params = extras.copyWith(
-          mobile: phone.mobileNumber,
-          countryDialCode: phone.plusDialCode,
-        );
+        if (extras.socialAuth) {
+          final params = VerificationParams(
+            mobile: phone.mobileNumber,
+            dialCode: phone.plusDialCode,
+            email: extras.email,
+          );
 
-        _registerUser(context, params);
+          _registerSocialUser(context, params);
+        } else {
+          final params = extras.copyWith(
+            mobile: phone.mobileNumber,
+            countryDialCode: phone.plusDialCode,
+          );
+
+          _registerUser(context, params);
+        }
       } else {
         final params = VerificationParams(
           mobile: phone.mobileNumber,
@@ -61,6 +73,25 @@ class PhoneCubit extends Cubit<PhoneState> {
         _forgotPassword(context, params);
       }
     }
+  }
+
+  Future<void> _registerSocialUser(
+    BuildContext context,
+    VerificationParams params,
+  ) async {
+    emit(const PhoneState.loading());
+
+    (await _socialSignupUC(params)).fold(
+      (error) {
+        error.message.showSnackBar();
+        emit(PhoneState.failed());
+      },
+      (response) {
+        response.message.showToast();
+        emit(PhoneState.success());
+        PhoneVerifyRoute($extra: params).push<void>(context);
+      },
+    );
   }
 
   Future<void> _registerUser(
@@ -161,21 +192,21 @@ class PhoneCubit extends Cubit<PhoneState> {
 
   Future<void> _verifyUser(
     BuildContext context,
-    VerificationParams bodyParams,
+    VerificationParams params,
   ) async {
     emit(const PhoneState.loading());
 
-    (await _verifyCodeUC(bodyParams)).fold(
+    (await _verifyCodeUC(params)).fold(
       (error) {
         error.message.showSnackBar();
         emit(PhoneState.failed());
       },
-      (response) {
+      (response) async {
         response.message.showToast();
         emit(PhoneState.success());
-
         if (response.token.isNotEmpty) {
-          context.read<AuthCubit>().init();
+          context.read<ProfileCubit>().getProfile();
+          await context.read<AuthCubit>().init();
         } else {
           LoginRoute().go(context);
         }

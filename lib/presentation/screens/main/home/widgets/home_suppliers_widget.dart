@@ -41,19 +41,7 @@ class HomeSuppliersWidget extends StatelessWidget {
               aspectRatio: 2.3,
               child: PieChart(
                 PieChartData(
-                  sections: List.generate(items.length, (index) {
-                    final color = AppColors.orangePrimary.getColorShade(4);
-
-                    return PieChartSectionData(
-                      value: items[index].value.toDouble(),
-                      color: color.getColorShade(
-                        index,
-                        totalShades: items.length,
-                      ),
-                      radius: 16,
-                      title: '',
-                    );
-                  }),
+                  sections: _buildChartSections(items),
                   centerSpaceRadius: 22,
                   sectionsSpace: 1,
                 ),
@@ -90,6 +78,32 @@ class HomeSuppliersWidget extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  List<PieChartSectionData> _buildChartSections(List<ChartData> items) {
+    final total = items.fold<int>(0, (sum, item) => sum + item.value);
+
+    final color = AppColors.orangePrimary.getColorShade(4);
+
+    if (total == 0) {
+      return [
+        PieChartSectionData(
+          value: 1,
+          color: AppColors.cDivider,
+          title: '',
+          radius: 16,
+        ),
+      ];
+    }
+
+    return List.generate(items.length, (index) {
+      return PieChartSectionData(
+        value: items[index].value.toDouble(),
+        color: color.getColorShade(index, totalShades: 4),
+        radius: 16,
+        title: '',
+      );
+    });
   }
 }
 

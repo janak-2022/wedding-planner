@@ -16,6 +16,7 @@ abstract class RegisterParams with _$RegisterParams {
     @Default('') String password,
     @Default('') String currency,
     @Default('') String language,
+    @Default(false) bool socialAuth,
   }) = _RegisterParams;
 
   factory RegisterParams.fromJson(Map<String, Object?> json) =>
