@@ -20,11 +20,11 @@ class AuthCubit extends Cubit<AuthState> {
 
   final email = TextEditingController();
 
-  final phone = MobileController();
-  final password = TextEditingController();
+  // final phone = MobileController();
+  // final password = TextEditingController();
 
-  /*final phone = MobileController(initialNumber: '7656789068');
-  final password = TextEditingController(text: 'Admin@1234');*/
+  final phone = MobileController(initialNumber: '7656789068');
+  final password = TextEditingController(text: 'Admin@1234');
 
   final rememberMe = ValueNotifier(false);
 

@@ -131,7 +131,9 @@ class DrawerMenuWidget extends StatelessWidget {
                       label: context.strings.myAccount,
                       icon: AppIcons.icMyAccount,
                       activeIcon: AppIcons.icMyAccount,
-                      onMenuTap: () async {},
+                      onMenuTap: () async {
+                        await ProfileRoute().push<void>(context);
+                      },
                     ),
                     _BuildNavItem(
                       label: context.strings.planTogether,

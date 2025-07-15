@@ -7,7 +7,9 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScaffoldWidget(
-      body: Container(child: Center(child: Text('Profile'))),
+      body: SingleChildScrollView(
+        child: Container(),
+      ),
     );
   }
 }

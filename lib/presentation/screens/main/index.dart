@@ -1,3 +1,4 @@
+export 'account/index.dart';
 export 'analytics/index.dart';
 export 'bottom_navigation.dart';
 export 'budget/index.dart';
@@ -6,6 +7,5 @@ export 'countdown/index.dart';
 export 'guest/index.dart';
 export 'home/index.dart';
 export 'image/index.dart';
-export 'profile/index.dart';
 export 'supplier/index.dart';
 export 'timetable/index.dart';
