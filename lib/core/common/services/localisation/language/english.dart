@@ -1603,4 +1603,7 @@ class English implements Translation {
 
   @override
   String get spent => '%s spent';
+
+  @override
+  String get noUpcomingTasks => "You have no tasks scheduled.";
 }

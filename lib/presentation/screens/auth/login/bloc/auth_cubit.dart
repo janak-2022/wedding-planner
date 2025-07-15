@@ -67,6 +67,8 @@ class AuthCubit extends Cubit<AuthState> {
     password.text = params.password;
     phone.mobileNumber = params.mobile ?? '';
 
+    isPhoneSelected.value = email.text.isEmpty;
+
     rememberMe.value = params.rememberMe;
   }
 
