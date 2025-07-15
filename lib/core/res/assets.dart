@@ -108,6 +108,8 @@ class AppIcons {
   static const icSwitchOff = 'assets/icons/ic_switch_off.svg';
   static const icSwitchOn = 'assets/icons/ic_switch_on.svg';
   static const icUpcomingEvent = 'assets/icons/ic_upcoming_event.svg';
+  static const icSubscriptionPlan = 'assets/icons/ic_subscription_plan.svg';
+  static const icReferralProgram = 'assets/icons/ic_referral_program.svg';
 }
 
 class AppImages {

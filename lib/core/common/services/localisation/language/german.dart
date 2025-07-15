@@ -1606,4 +1606,16 @@ class German implements Translation {
 
   @override
   String get noUpcomingTasks => "You have no tasks scheduled.";
+
+  @override
+  String get pro => 'Pro';
+
+  @override
+  String get myProfile => 'My Profile';
+
+  @override
+  String get mySubscriptionPlan => 'My Subscription Plan';
+
+  @override
+  String get referralProgram => 'Referral Program';
 }

@@ -1020,4 +1020,12 @@ abstract interface class Translation {
   String get spent;
 
   String get noUpcomingTasks;
+
+  String get pro;
+
+  String get myProfile;
+
+  String get mySubscriptionPlan;
+
+  String get referralProgram;
 }

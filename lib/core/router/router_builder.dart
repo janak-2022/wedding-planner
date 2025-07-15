@@ -25,8 +25,9 @@ class RoutesNames {
   static const String phoneVerify = "phone-verify";
   static const String resetPassword = "reset-password";
   static const String onboardingQuestions = "onboarding-questions";
-  static const String profile = 'profile';
   static const String imageView = 'image-view';
+  static const String account = 'account';
+  static const String profile = 'profile';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -202,7 +203,8 @@ class ResetPasswordRoute extends GoRouteData with _$ResetPasswordRoute {
   name: RoutesNames.onboardingQuestions,
   path: '${RoutesNames.root}${RoutesNames.onboardingQuestions}',
 )
-class OnboardingQuestionsRoute extends GoRouteData with _$OnboardingQuestionsRoute {
+class OnboardingQuestionsRoute extends GoRouteData
+    with _$OnboardingQuestionsRoute {
   const OnboardingQuestionsRoute();
 
   @override
@@ -227,6 +229,19 @@ class ImageViewRoutes extends GoRouteData with _$ImageViewRoutes {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return sl<ImageViewScreen>();
+  }
+}
+
+@TypedGoRoute<AccountRoute>(
+  name: RoutesNames.account,
+  path: '${RoutesNames.root}${RoutesNames.account}',
+)
+class AccountRoute extends GoRouteData with _$AccountRoute {
+  const AccountRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return sl<AccountScreen>();
   }
 }
 
@@ -377,7 +392,8 @@ class CreateChecklistRoute extends GoRouteData with _$CreateChecklistRoute {
   name: RoutesNames.checklistAnalytics,
   path: '${RoutesNames.root}${RoutesNames.checklistAnalytics}',
 )
-class ChecklistAnalyticsRoutes extends GoRouteData with _$ChecklistAnalyticsRoutes {
+class ChecklistAnalyticsRoutes extends GoRouteData
+    with _$ChecklistAnalyticsRoutes {
   ChecklistAnalyticsRoutes();
 
   @override
@@ -569,7 +585,8 @@ class CreateSupplierRoute extends GoRouteData with _$CreateSupplierRoute {
   name: RoutesNames.supplierAnalytics,
   path: '${RoutesNames.root}${RoutesNames.supplierAnalytics}',
 )
-class SupplierAnalyticsRoutes extends GoRouteData with _$SupplierAnalyticsRoutes {
+class SupplierAnalyticsRoutes extends GoRouteData
+    with _$SupplierAnalyticsRoutes {
   SupplierAnalyticsRoutes();
 
   @override

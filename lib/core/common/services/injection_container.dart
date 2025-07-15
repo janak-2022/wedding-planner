@@ -409,6 +409,7 @@ void _diPresentations() {
   _registerSingleton(SearchSupplierScreen.new);
 
   // Profile Screen
+  _registerSingleton(AccountScreen.new);
   _registerSingleton(ProfileScreen.new);
   _registerSingleton(ImageViewScreen.new);
 
