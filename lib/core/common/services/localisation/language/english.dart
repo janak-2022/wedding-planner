@@ -1708,4 +1708,23 @@ class English implements Translation {
 
   @override
   String get writeYourMessage => 'Write your message...';
+
+  @override
+  String get featureRequest => 'Feature Request';
+
+  @override
+  String get featureRequestDesc =>
+      'We love to get feature requests for the perfect wedding planner! Here you can submit a new feature request anonymously.';
+
+  @override
+  String get featureRequestQue1 => 'Which feature do you wish?';
+
+  @override
+  String get featureRequestQue2 => 'Why is this feature valuable to you?';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get clear => 'Clear';
 }

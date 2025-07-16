@@ -30,6 +30,9 @@ class RoutesNames {
   static const String profile = 'profile';
   static const String settings = 'settings';
   static const String staticPage = 'static-page';
+  static const String contactUs = 'contact-us';
+  static const String submitFeedback = 'submitFeedback';
+  static const String featureRequest = 'featureRequest';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -321,6 +324,54 @@ class StaticPageRoute extends GoRouteData with _$StaticPageRoute {
     return BlocProvider(
       create: (context) => sl<StaticPageCubit>(),
       child: sl<StaticPageScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<ContactUsRoute>(
+  name: RoutesNames.contactUs,
+  path: '${RoutesNames.root}${RoutesNames.contactUs}',
+)
+class ContactUsRoute extends GoRouteData with _$ContactUsRoute {
+  const ContactUsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<ContactUsCubit>(),
+      child: sl<ContactUsScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<SubmitFeedbackRoute>(
+  name: RoutesNames.submitFeedback,
+  path: '${RoutesNames.root}${RoutesNames.submitFeedback}',
+)
+class SubmitFeedbackRoute extends GoRouteData with _$SubmitFeedbackRoute {
+  const SubmitFeedbackRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<SubmitFeedbackCubit>(),
+      child: sl<SubmitFeedbackScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<FeatureRequestRoute>(
+  name: RoutesNames.featureRequest,
+  path: '${RoutesNames.root}${RoutesNames.featureRequest}',
+)
+class FeatureRequestRoute extends GoRouteData with _$FeatureRequestRoute {
+  const FeatureRequestRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<FeatureRequestCubit>(),
+      child: sl<FeatureRequestScreen>(),
     );
   }
 }

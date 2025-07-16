@@ -144,6 +144,8 @@ class AppImages {
   static const impTemplate3 = 'assets/images/img_template_3.png';
   static const impTemplate4 = 'assets/images/img_template_4.png';
   static const impTemplate5 = 'assets/images/img_template_5.jpg';
+
+  static const imgFeatureRequest = 'assets/images/img_feature_request.png';
 }
 
 class AppVideos {}

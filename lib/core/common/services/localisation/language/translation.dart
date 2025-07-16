@@ -1088,4 +1088,16 @@ abstract interface class Translation {
   String get writeYourMessage;
 
   String get sendMessage;
+
+  String get featureRequestDesc;
+
+  String get featureRequest;
+
+  String get featureRequestQue1;
+
+  String get featureRequestQue2;
+
+  String get submit;
+
+  String get clear;
 }
