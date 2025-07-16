@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -10,8 +11,8 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStateMixin {
-
+class _LoginScreenState extends State<LoginScreen>
+    with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
@@ -63,7 +64,10 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                               foregroundColor: AppColors.cTextDark,
                             ),
                             icon: IgnorePointer(
-                              child: CheckboxWidget(value: snapshot, onChanged: (value) {}),
+                              child: CheckboxWidget(
+                                value: snapshot,
+                                onChanged: (value) {},
+                              ),
                             ),
                           );
                         },
@@ -77,11 +81,15 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                       ),
                     ],
                   ),
+                  const SizedBox(height: 10),
+                  _GDPRContentWidget(),
                   const SizedBox(height: 26),
                   ButtonWidget.elevated(
                     text: context.strings.login,
                     autoResize: false,
-                    state: cubit.isLoading(context) ? ButtonState.loading : ButtonState.enable,
+                    state: cubit.isLoading(context)
+                        ? ButtonState.loading
+                        : ButtonState.enable,
                     onPressed: () => cubit.login(context),
                   ),
                   const SizedBox(height: 30),
@@ -107,17 +115,22 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                     children: [
                       _SocialIcon(
                         icon: AppIcons.icFacebook,
-                        onTap: () => cubit.onSocialAuth(context, type: AuthType.facebook),
+                        onTap: () => cubit.onSocialAuth(
+                          context,
+                          type: AuthType.facebook,
+                        ),
                       ),
                       SizedBox(width: 20),
                       _SocialIcon(
                         icon: AppIcons.icApple,
-                        onTap: () => cubit.onSocialAuth(context, type: AuthType.apple),
+                        onTap: () =>
+                            cubit.onSocialAuth(context, type: AuthType.apple),
                       ),
                       SizedBox(width: 20),
                       _SocialIcon(
                         icon: AppIcons.icGoogle,
-                        onTap: () => cubit.onSocialAuth(context, type: AuthType.google),
+                        onTap: () =>
+                            cubit.onSocialAuth(context, type: AuthType.google),
                       ),
                     ],
                   ),
@@ -204,7 +217,9 @@ class _ToggleButtonWidget extends StatelessWidget {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10),
-            color: snapshot ? AppColors.greenPrimarySwatch.shade50 : Colors.transparent,
+            color: snapshot
+                ? AppColors.greenPrimarySwatch.shade50
+                : Colors.transparent,
           ),
           alignment: Alignment.center,
           child: Text(
@@ -234,20 +249,22 @@ class _UserDetailsWidget extends StatelessWidget {
           children: [
             snapshot
                 ? MobileNumberInputWidget(
-              controller: cubit.phone,
-              enabled: cubit.isLoading(context) ? false : true,
-              validator: (value) => context.validator.validatePhoneNumber(value),
-            )
+                    controller: cubit.phone,
+                    enabled: cubit.isLoading(context) ? false : true,
+                    validator: (value) =>
+                        context.validator.validatePhoneNumber(value),
+                  )
                 : InputTextWidget(
-              controller: cubit.email,
-              hintText: context.strings.email,
-              keyboardType: TextInputType.emailAddress,
-              textInputAction: TextInputAction.next,
-              autoValidateMode: AutovalidateMode.onUserInteraction,
-              prefixIcon: SvgPicture.asset(AppIcons.icMail),
-              enabled: cubit.isLoading(context) ? false : true,
-              validator: (value) => context.validator.validateEmail(value),
-            ),
+                    controller: cubit.email,
+                    hintText: context.strings.email,
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                    autoValidateMode: AutovalidateMode.onUserInteraction,
+                    prefixIcon: SvgPicture.asset(AppIcons.icMail),
+                    enabled: cubit.isLoading(context) ? false : true,
+                    validator: (value) =>
+                        context.validator.validateEmail(value),
+                  ),
             SizedBox(height: 16),
             child ?? SizedBox.shrink(),
           ],
@@ -279,6 +296,64 @@ class _SocialIcon extends StatelessWidget {
     return IconButton(
       icon: SvgPicture.asset(icon),
       onPressed: () => onTap.call(),
+    );
+  }
+}
+
+class _GDPRContentWidget extends StatelessWidget {
+  const _GDPRContentWidget();
+
+  void _onGotoTermsAndCondition(BuildContext context) {
+    StaticPageRoute($extra: StaticPage.termsAndConditions).push<void>(context);
+    context.read<AuthCubit>().isAgreeToGDPR.value = true;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<AuthCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.isAgreeToGDPR,
+      builder: (context, snapshot, _) {
+        return TextButton(
+          onPressed: () => cubit.isAgreeToGDPR.value = !snapshot,
+          style: TextButton.styleFrom(
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            padding: EdgeInsets.fromLTRB(0, 6, 50, 6),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CheckboxWidget(
+                value: snapshot,
+                onChanged: (value) => cubit.isAgreeToGDPR.value = !snapshot,
+              ),
+              SizedBox(width: 10),
+              RichText(
+                text: TextSpan(
+                  style: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.cTextDark,
+                  ),
+                  children: [
+                    TextSpan(text: '${context.strings.agreeTo} '),
+                    TextSpan(
+                      text:
+                          '${context.strings.gdpr} ${context.strings.termsConditions}',
+                      style: TextStyle(
+                        decoration: TextDecoration.underline,
+                        color: AppColors.greenPrimary,
+                      ),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () => _onGotoTermsAndCondition(context),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

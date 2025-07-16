@@ -30,6 +30,8 @@ class AuthCubit extends Cubit<AuthState> {
 
   final isPhoneSelected = ValueNotifier<bool>(true);
 
+  final isAgreeToGDPR = ValueNotifier(false);
+
   bool isLoading(BuildContext context) {
     return state.maybeWhen(
       loading: () => true,
@@ -76,6 +78,11 @@ class AuthCubit extends Cubit<AuthState> {
     AuthType type = AuthType.normal,
   }) async {
     if (formKey.currentState?.validate() ?? false) {
+      if (!isAgreeToGDPR.value) {
+        context.strings.erGDPRSelect.showSnackBar();
+        return;
+      }
+
       emit(AuthState.loading());
 
       final params = LoginParams(

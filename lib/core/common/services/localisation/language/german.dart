@@ -1737,4 +1737,13 @@ class German implements Translation {
 
   @override
   String get clear => 'Clear';
+
+  @override
+  String get agreeTo => 'I agree to the';
+
+  @override
+  String get gdpr => 'GDPR';
+
+  @override
+  String get erGDPRSelect => 'You must agree to the GDPR Terms & Conditions';
 }

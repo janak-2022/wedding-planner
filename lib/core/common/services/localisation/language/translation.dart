@@ -1106,4 +1106,10 @@ abstract interface class Translation {
   String get submit;
 
   String get clear;
+
+  String get agreeTo;
+
+  String get gdpr;
+
+  String get erGDPRSelect;
 }

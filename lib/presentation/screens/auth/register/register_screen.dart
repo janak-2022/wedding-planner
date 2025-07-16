@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -39,6 +40,8 @@ class RegisterScreen extends StatelessWidget {
               _UserDetailsWidget(),
               SizedBox(height: 16),
               _InvitationCodeWidget(),
+              const SizedBox(height: 10),
+              _GDPRContentWidget(),
               SizedBox(height: 30),
               Text(
                 context.strings.alreadyHaveAnAccount,
@@ -151,6 +154,64 @@ class _InvitationCodeWidget extends StatelessWidget {
           onSubmitted: (_) => cubit.onRegisterUser(context),
         ),
       ],
+    );
+  }
+}
+
+class _GDPRContentWidget extends StatelessWidget {
+  const _GDPRContentWidget();
+
+  void _onGotoTermsAndCondition(BuildContext context) {
+    StaticPageRoute($extra: StaticPage.termsAndConditions).push<void>(context);
+    context.read<AuthCubit>().isAgreeToGDPR.value = true;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<RegisterCubit>();
+
+    return ValueListenableBuilder(
+      valueListenable: cubit.isAgreeToGDPR,
+      builder: (context, snapshot, _) {
+        return TextButton(
+          onPressed: () => cubit.isAgreeToGDPR.value = !snapshot,
+          style: TextButton.styleFrom(
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            padding: EdgeInsets.fromLTRB(0, 6, 50, 6),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CheckboxWidget(
+                value: snapshot,
+                onChanged: (value) => cubit.isAgreeToGDPR.value = !snapshot,
+              ),
+              SizedBox(width: 10),
+              RichText(
+                text: TextSpan(
+                  style: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.cTextDark,
+                  ),
+                  children: [
+                    TextSpan(text: '${context.strings.agreeTo} '),
+                    TextSpan(
+                      text:
+                          '${context.strings.gdpr} ${context.strings.termsConditions}',
+                      style: TextStyle(
+                        decoration: TextDecoration.underline,
+                        color: AppColors.greenPrimary,
+                      ),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () => _onGotoTermsAndCondition(context),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

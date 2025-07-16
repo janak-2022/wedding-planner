@@ -18,8 +18,15 @@ class RegisterCubit extends Cubit<RegisterState> {
   final conPassword = TextEditingController();
   final invitationCode = TextEditingController();
 
+  final isAgreeToGDPR = ValueNotifier(false);
+
   void onRegisterUser(BuildContext context) {
     if (formKey.currentState?.validate() ?? false) {
+      if (!isAgreeToGDPR.value) {
+        context.strings.erGDPRSelect.showSnackBar();
+        return;
+      }
+
       final params = RegisterParams(
         name: name.text.trim(),
         email: email.text.trim(),
