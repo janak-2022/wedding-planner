@@ -68,12 +68,14 @@ class TimetableDataSourceImpl implements TimetableDataSource {
         () => _apis.createTimetable(params),
       );
 
-      await requestUploadMultiples(
-        _networkInfo,
-        _service,
-        files: response.data?.images ?? [],
-        attachments: [params.image ?? ''],
-      );
+      if (params.cover) {
+        await requestUploadMultiples(
+          _networkInfo,
+          _service,
+          files: response.data?.images ?? [],
+          attachments: [params.coverUrl ?? ''],
+        );
+      }
 
       final details = await getTimetable(response.data?.id ?? '');
 
@@ -97,12 +99,14 @@ class TimetableDataSourceImpl implements TimetableDataSource {
         return _apis.updateTimetable(params, params.id ?? '');
       });
 
-      await requestUploadMultiples(
-        _networkInfo,
-        _service,
-        files: response.data?.images ?? [],
-        attachments: [params.image ?? ''],
-      );
+      if (params.cover) {
+        await requestUploadMultiples(
+          _networkInfo,
+          _service,
+          files: response.data?.images ?? [],
+          attachments: [params.coverUrl ?? ''],
+        );
+      }
 
       final details = await getTimetable(response.data?.id ?? '');
 

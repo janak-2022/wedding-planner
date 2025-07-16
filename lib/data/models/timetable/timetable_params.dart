@@ -17,7 +17,7 @@ abstract class TimetableParams with _$TimetableParams {
     @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? endTime,
     @Default('') String note,
     @Default(false) bool cover,
-    @JsonKey(includeFromJson: false, includeToJson: false) String? image,
+    @Default('') String coverUrl,
     @Default([]) List<ActivityParams> activity,
   }) = _TimetableParams;
 

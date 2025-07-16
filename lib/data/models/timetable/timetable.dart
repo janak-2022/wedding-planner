@@ -40,7 +40,7 @@ abstract class Timetable with _$Timetable {
       startTime: startTime,
       endTime: endTime,
       note: note,
-      image: cover,
+      coverUrl: cover,
       activity: activity.map((e) => e.toParams()).toList(),
     );
   }

@@ -89,8 +89,8 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
         startTime: startTime.value,
         endTime: endTime.value,
         note: description.text.trim(),
-        image: image.value,
         cover: image.value.isNotEmpty && image.value.isLocalFile,
+        coverUrl: image.value,
         activity: activities.value,
       );
 
