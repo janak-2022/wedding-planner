@@ -303,6 +303,11 @@ class _SocialIcon extends StatelessWidget {
 class _GDPRContentWidget extends StatelessWidget {
   const _GDPRContentWidget();
 
+  void _onGotoPrivacyPolicy(BuildContext context) {
+    StaticPageRoute($extra: StaticPage.privacyPolicy).push<void>(context);
+    context.read<AuthCubit>().isAgreeToGDPR.value = true;
+  }
+
   void _onGotoTermsAndCondition(BuildContext context) {
     StaticPageRoute($extra: StaticPage.termsAndConditions).push<void>(context);
     context.read<AuthCubit>().isAgreeToGDPR.value = true;
@@ -336,10 +341,20 @@ class _GDPRContentWidget extends StatelessWidget {
                     color: AppColors.cTextDark,
                   ),
                   children: [
-                    TextSpan(text: '${context.strings.agreeTo} '),
+                    TextSpan(text: context.strings.agreeTo),
+                    TextSpan(text: ' '),
                     TextSpan(
-                      text:
-                          '${context.strings.gdpr} ${context.strings.termsConditions}',
+                      text: context.strings.gdpr,
+                      style: TextStyle(
+                        decoration: TextDecoration.underline,
+                        color: AppColors.greenPrimary,
+                      ),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () => _onGotoPrivacyPolicy(context),
+                    ),
+                    TextSpan(text: ' '),
+                    TextSpan(
+                      text: context.strings.termsConditions,
                       style: TextStyle(
                         decoration: TextDecoration.underline,
                         color: AppColors.greenPrimary,
