@@ -1690,4 +1690,22 @@ class English implements Translation {
 
   @override
   String get chooseTemplate => 'Choose Template';
+
+  @override
+  String get anyQuestionOrRemarks => 'Any question or remarks?';
+
+  @override
+  String get contactInformation => 'Contact Information';
+
+  @override
+  String get saySomethingToUs => 'Say something to us';
+
+  @override
+  String get sendMessage => 'Send Message';
+
+  @override
+  String get weddingEmail => 'perfectwedding@gmail.com';
+
+  @override
+  String get writeYourMessage => 'Write your message...';
 }

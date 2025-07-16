@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:perfect_wedding_planner/index.dart';
 import 'package:flutter_html/flutter_html.dart' show Html;
+import 'package:perfect_wedding_planner/index.dart';
 
 class StaticPageScreen extends StatefulWidget {
   const StaticPageScreen({super.key});

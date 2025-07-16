@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:perfect_wedding_planner/presentation/widgets/footer/footer_logo_content.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -159,7 +160,7 @@ class SettingsScreen extends StatelessWidget {
             ),
 
             SizedBox(height: 42),
-            _BuildFooter(),
+            FooterLogoContent(),
           ],
         ),
       ),
@@ -219,57 +220,6 @@ class _BuildMenuItem extends StatelessWidget {
           size: 18,
           color: AppColors.cTextLight,
         ),
-      ),
-    );
-  }
-}
-
-class _BuildFooter extends StatelessWidget {
-  const _BuildFooter();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          SvgPicture.asset(AppIcons.icDrawerAppLogo),
-          const SizedBox(width: 10),
-          Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.strings.appName,
-                textAlign: TextAlign.center,
-                style: context.textStyles.textStyle14.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              Row(
-                children: [
-                  Text(
-                    context.strings.madeWith,
-                    style: context.textStyles.textStyle12,
-                  ),
-                  SizedBox(width: 3),
-                  Icon(
-                    Icons.favorite,
-                    color: AppColors.greenPrimary,
-                    size: 14,
-                  ),
-                  SizedBox(width: 3),
-                  Text(
-                    context.strings.inMunich,
-                    style: context.textStyles.textStyle12,
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ],
       ),
     );
   }
