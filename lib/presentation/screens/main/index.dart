@@ -8,6 +8,5 @@ export 'guest/index.dart';
 export 'home/index.dart';
 export 'image/index.dart';
 export 'settings/index.dart';
-export 'static/index.dart';
 export 'supplier/index.dart';
 export 'timetable/index.dart';

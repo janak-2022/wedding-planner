@@ -1076,4 +1076,16 @@ abstract interface class Translation {
   String get languageCurrency;
 
   String get chooseTemplate;
+
+  String get anyQuestionOrRemarks;
+
+  String get contactInformation;
+
+  String get saySomethingToUs;
+
+  String get weddingEmail;
+
+  String get writeYourMessage;
+
+  String get sendMessage;
 }
