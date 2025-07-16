@@ -755,6 +755,9 @@ class German implements Translation {
   String get takePhoto => 'Take Photo';
 
   @override
+  String get upload => 'Upload';
+
+  @override
   String get photoLibrary => 'Photo Library';
 
   @override

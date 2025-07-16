@@ -67,7 +67,8 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                       },
                       actionsBuilder: (context, collapsed) {
                         return IconButton(
-                          onPressed: () => cubit.onSelectImage(context),
+                          onPressed: () =>
+                              cubit.onSelectImage(context, snapshot),
                           icon: Icon(Icons.add_photo_alternate_outlined),
                           style: IconButton.styleFrom(
                             foregroundColor: collapsed

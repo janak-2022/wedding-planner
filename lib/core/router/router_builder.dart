@@ -30,6 +30,7 @@ class RoutesNames {
   static const String profile = 'profile';
   static const String settings = 'settings';
   static const String staticPage = 'static-page';
+  static const String gallery = 'gallery';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -321,6 +322,24 @@ class StaticPageRoute extends GoRouteData with _$StaticPageRoute {
     return BlocProvider(
       create: (context) => sl<StaticPageCubit>(),
       child: sl<StaticPageScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<GalleryRoute>(
+  name: RoutesNames.gallery,
+  path: '${RoutesNames.root}${RoutesNames.gallery}',
+)
+class GalleryRoute extends GoRouteData with _$GalleryRoute {
+  const GalleryRoute({this.$extra});
+
+  final String? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<GalleryCubit>(),
+      child: sl<GalleryScreen>(),
     );
   }
 }

@@ -373,6 +373,7 @@ void _diPresentations() {
 
   // Settings Cubit
   _registerFactory(() => StaticPageCubit(sl()));
+  _registerFactory(() => GalleryCubit());
 
   // Screens
   _registerSingleton(SplashScreen.new);
@@ -433,4 +434,5 @@ void _diPresentations() {
 
   _registerSingleton(SettingsScreen.new);
   _registerSingleton(StaticPageScreen.new);
+  _registerSingleton(GalleryScreen.new);
 }
