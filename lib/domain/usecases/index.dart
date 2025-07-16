@@ -13,3 +13,4 @@ export 'setup/index.dart';
 export 'supplier/index.dart';
 export 'timetable/index.dart';
 export 'wedding/index.dart';
+export 'static_page/index.dart';

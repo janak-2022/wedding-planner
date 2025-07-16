@@ -6,12 +6,15 @@ abstract interface class MasterDataSource {
   Future<CountsData> getCounts(SegmentType params);
 
   Future<Export> export(ExportParams params);
+
+  Future<StaticPageData> getStaticPage(StaticPage params);
 }
 
 class MasterDataSourceImpl implements MasterDataSource {
-  MasterDataSourceImpl(this._networkInfo, this._apis);
+  MasterDataSourceImpl(this._networkInfo, this._preference, this._apis);
 
   final NetworkInfo _networkInfo;
+  final PreferenceManager _preference;
   final MasterService _apis;
 
   @override
@@ -40,7 +43,27 @@ class MasterDataSourceImpl implements MasterDataSource {
         return response.data!;
       }
 
-      throw ApiException(statusCode: response.status, message: response.message);
+      throw ApiException(
+        statusCode: response.status,
+        message: response.message,
+      );
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<StaticPageData> getStaticPage(StaticPage params) async {
+    try {
+      final language = await _preference.getLanguage();
+
+      final response = await request(_networkInfo, () {
+        return _apis.getStaticPage(params.toJson(), language);
+      });
+
+      return response.data ?? StaticPageData();
     } on ApiException {
       rethrow;
     } on NetworkException {

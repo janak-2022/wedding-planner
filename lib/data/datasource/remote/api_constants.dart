@@ -6,6 +6,7 @@ const pkAttachment = 'attachment';
 const pkSegment = 'segment';
 const qkPage = "page";
 const qkLimit = "limit";
+const qkLanguage = "language";
 
 const pkFCMToken = 'fcm-token';
 
@@ -34,6 +35,7 @@ const epSignUp = '$_prefixAppAuth/signup';
 const epSocialLogin = '$_prefixAppAuth/social-login';
 const epSocialSignUp = '$_prefixAppAuth/social-signup';
 const epProfile = '$_prefixUserProfile/me';
+const epProfileUpdate = '$_prefixUserProfile';
 const epVerifyCode = '$_prefixAppAuth/verify-user';
 const epResendCode = '$_prefixAppAuth/verify-user/resend';
 const epValidateCode = '$_prefixAppAuth/validate-otp';
@@ -128,6 +130,9 @@ const epWeddingUsers = '$_prefixWedding/${pkWId}/users';
 const epGuestAttachment = '$_prefixWedding/${pkWId}/attachment';
 const epExport = '$_prefixWedding/${pkWId}/{${pkSegment}}/export';
 const epCounts = '$_prefixWedding/${pkWId}/{${pkSegment}}/count';
+
+// Static Page API
+const epStaticPage = '$_prefixApiApp/static-pages/{${pkSegment}}/';
 
 // Home API
 const epHomes = '$_prefixWeddingHome';

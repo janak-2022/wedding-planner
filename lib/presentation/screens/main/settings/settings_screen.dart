@@ -110,7 +110,7 @@ class SettingsScreen extends StatelessWidget {
                   label: context.strings.privacyPolicy,
                   icon: AppIcons.icPrivacyPolicy,
                   onMenuTap: () {
-                    final type = StaticPageType.privacyPolicy;
+                    final type = StaticPage.privacyPolicy;
                     StaticPageRoute($extra: type).push<void>(context);
                   },
                 ),
@@ -118,7 +118,7 @@ class SettingsScreen extends StatelessWidget {
                   label: context.strings.termsConditions,
                   icon: AppIcons.icTermsCondition,
                   onMenuTap: () {
-                    final type = StaticPageType.termsAndCondition;
+                    final type = StaticPage.termsAndConditions;
                     StaticPageRoute($extra: type).push<void>(context);
                   },
                 ),
@@ -127,7 +127,7 @@ class SettingsScreen extends StatelessWidget {
                   label: context.strings.aboutUs,
                   icon: AppIcons.icAboutUs,
                   onMenuTap: () {
-                    final type = StaticPageType.aboutUs;
+                    final type = StaticPage.aboutUs;
                     StaticPageRoute($extra: type).push<void>(context);
                   },
                 ),

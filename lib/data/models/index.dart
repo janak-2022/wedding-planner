@@ -21,3 +21,4 @@ export 'timetable/index.dart';
 export 'upload/index.dart';
 export 'user/index.dart';
 export 'wedding/index.dart';
+export 'static_page/index.dart';

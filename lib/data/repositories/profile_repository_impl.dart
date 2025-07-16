@@ -44,4 +44,18 @@ class ProfileRepositoryImpl implements ProfileRepository {
       return Left(Failure.fromCacheException(e));
     }
   }
+
+  @override
+  ResultFuture<BaseResponse> updateProfile(UserProfile profile) async {
+    try {
+      final result = await _dataSource.updateProfile(profile);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    } on CacheException catch (e) {
+      return Left(Failure.fromCacheException(e));
+    }
+  }
 }
