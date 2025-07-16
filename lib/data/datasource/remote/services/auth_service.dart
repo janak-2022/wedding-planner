@@ -57,4 +57,7 @@ abstract class AuthService {
 
   @POST(epLogout)
   Future<HttpResponse<BaseResponse>> logout();
+
+  @DELETE(epProfileUpdate)
+  Future<HttpResponse<BaseResponse>> deleteAccount();
 }

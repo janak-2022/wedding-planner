@@ -7,6 +7,8 @@ abstract interface class Translation {
 
   String get no;
 
+  String get yesDelete;
+
   String get cancel;
 
   String get logout;
@@ -1074,6 +1076,8 @@ abstract interface class Translation {
   String get dangerZone;
 
   String get deleteAccount;
+
+  String get deleteAccountMessage;
 
   String get languageCurrency;
 

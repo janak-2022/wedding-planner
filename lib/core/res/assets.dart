@@ -14,12 +14,10 @@ class AppIcons {
   static const icInformation = 'assets/icons/ic_information.svg';
   static const icPassword = 'assets/icons/ic_password.svg';
   static const icPasswordVisible = 'assets/icons/ic_password_visible.svg';
-  static const String icWeddingDate = 'assets/icons/ic_wedding_date.svg';
-  static const String icBrideGroom = 'assets/icons/ic_bride_groom.svg';
-  static const String icWeddingBudget = 'assets/icons/ic_wedding_budget.svg';
+  static const icWeddingDate = 'assets/icons/ic_wedding_date.svg';
+  static const icBrideGroom = 'assets/icons/ic_bride_groom.svg';
+  static const icWeddingBudget = 'assets/icons/ic_wedding_budget.svg';
   static const icTimer = 'assets/icons/ic_timer.svg';
-
-  //static const icCurrencyEuro = 'assets/icons/ic_currency_euro.svg';
   static const icCalendar = 'assets/icons/ic_calendar.svg';
   static const icHomeActive = 'assets/icons/ic_home_active.svg';
   static const icHomeInactive = 'assets/icons/ic_home_inactive.svg';
@@ -121,6 +119,7 @@ class AppIcons {
   static const icPrivacyPolicy = 'assets/icons/ic_privacy_policy.svg';
   static const icTermsCondition = 'assets/icons/ic_terms_condition.svg';
   static const icAboutUs = 'assets/icons/ic_about_us.svg';
+  static const icDeleteOutline = 'assets/icons/ic_delete_outline.svg';
   static const icDeleteAccount = 'assets/icons/ic_delete_account.svg';
 }
 

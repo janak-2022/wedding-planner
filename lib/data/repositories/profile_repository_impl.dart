@@ -58,4 +58,17 @@ class ProfileRepositoryImpl implements ProfileRepository {
       return Left(Failure.fromCacheException(e));
     }
   }
+
+  @override
+  ResultFuture<bool> deleteAccount() async {
+    try {
+      return Right(await _dataSource.deleteAccount());
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    } on CacheException catch (e) {
+      return Left(Failure.fromCacheException(e));
+    }
+  }
 }

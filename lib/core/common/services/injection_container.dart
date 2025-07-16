@@ -187,6 +187,7 @@ void _diUseCases() {
   _registerSingleton(() => GetLocalProfileUC(sl()));
   _registerSingleton(() => UpdateProfileUC(sl()));
   _registerSingleton(() => LogoutUC(sl()));
+  _registerSingleton(() => DeleteAccountUC(sl()));
   _registerSingleton(() => ResendCodeUC(sl()));
   _registerSingleton(() => VerifyCodeUC(sl()));
   _registerSingleton(() => ValidateCodeUC(sl()));
@@ -360,7 +361,7 @@ void _diPresentations() {
   _registerFactory(() => AnalyticsCubit(sl(), sl(), sl(), sl()));
 
   // Profile Cubit
-  _registerSingleton(() => ProfileCubit(sl(), sl(), sl(), sl()));
+  _registerSingleton(() => ProfileCubit(sl(), sl(), sl(), sl(), sl()));
 
   // Timetable Cubit
   _registerFactory(() => TimetablesCubit(sl(), sl()));

@@ -233,6 +233,35 @@ Future<bool?> showLogoutDialog(BuildContext context) {
   );
 }
 
+Future<bool?> showDeleteAccountDialog(BuildContext context) {
+  return showCustomDialog(
+    context,
+    icon: AppIcons.icDeleteAccount,
+    iconColor: AppColors.cRed,
+    title: context.strings.deleteAccount,
+    message: context.strings.deleteAccountMessage,
+    actions: Row(
+      children: [
+        Expanded(
+          child: ButtonWidget.outline(
+            text: context.strings.cancel,
+            autoResize: false,
+            onPressed: () => context.pop(false),
+          ),
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          child: ButtonWidget.elevated(
+            text: context.strings.yesDelete,
+            autoResize: false,
+            onPressed: () => context.pop(true),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 Future<MenuType?> showMenuDialog(BuildContext context) async {
   return await showBottomSheetDialog<MenuType>(
     context,

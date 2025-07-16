@@ -10,4 +10,6 @@ abstract interface class ProfileRepository {
   ResultFuture<UserProfile> getLocalProfile();
 
   ResultFuture<BaseResponse> updateProfile(UserProfile profile);
+
+  ResultFuture<bool> deleteAccount();
 }
