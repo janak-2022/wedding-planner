@@ -1074,4 +1074,6 @@ abstract interface class Translation {
   String get deleteAccount;
 
   String get languageCurrency;
+
+  String get chooseTemplate;
 }

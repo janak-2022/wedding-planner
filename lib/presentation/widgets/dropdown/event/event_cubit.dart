@@ -28,7 +28,7 @@ class EventCubit extends Cubit<EventState> {
         emit(EventState.failed());
       },
       (response) {
-        items.value = response.docs;
+        items.value = response;
         emit(EventState.success());
       },
     );

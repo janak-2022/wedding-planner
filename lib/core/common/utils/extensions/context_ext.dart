@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -65,5 +67,10 @@ extension BuildContextExt on BuildContext {
     );
 
     return formatter.format(amount);
+  }
+
+  bool get isTablet {
+    final shortestSide = MediaQuery.of(this).size.shortestSide;
+    return shortestSide >= 600;
   }
 }

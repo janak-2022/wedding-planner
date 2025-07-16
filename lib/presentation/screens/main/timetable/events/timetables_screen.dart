@@ -1,11 +1,22 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flexible_grid_view_plus/flexible_grid_view_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class TimetablesScreen extends StatelessWidget {
+class TimetablesScreen extends StatefulWidget {
+  @override
+  State<TimetablesScreen> createState() => _TimetablesScreenState();
+}
+
+class _TimetablesScreenState extends State<TimetablesScreen> {
+  @override
+  void initState() {
+    super.initState();
+    context.read<TimetablesCubit>().init(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<TimetablesCubit>();
@@ -15,81 +26,166 @@ class TimetablesScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.add),
         heroTag: context.strings.timetable,
-        onPressed: () => cubit.onCreateTimetable(context),
+        onPressed: () => cubit.onCreateTimetable(context, null),
       ),
-      body: _TimetableListWidget(),
+      body: BlocBuilder<TimetablesCubit, TimetablesState>(
+        buildWhen: (_, state) => state.maybeWhen(
+          refresh: () => false,
+          orElse: () => true,
+        ),
+        builder: (context, state) {
+          return state.maybeWhen(
+            loading: () => Center(child: LoadingWidget()),
+            failed: (message) => Center(
+              child: FirstPageErrorWidget(
+                onRetry: () => cubit.refresh(),
+              ),
+            ),
+            success: (items, templates) {
+              if (items.isNotEmpty || templates.isNotEmpty) {
+                return _TimetableContextWidget(
+                  items: items,
+                  templates: templates,
+                );
+              } else {
+                return Center(
+                  child: NoDataFoundWidget(
+                    image: AppImages.imgNoTimetableData,
+                    title: context.strings.noTimetableTitle,
+                    description: context.strings.noTimetableDescription,
+                  ),
+                );
+              }
+            },
+            orElse: () => SizedBox.shrink(),
+          );
+        },
+      ),
     );
   }
 }
 
-class _TimetableListWidget extends StatelessWidget {
-  const _TimetableListWidget();
+class _TimetableContextWidget extends StatelessWidget {
+  const _TimetableContextWidget({required this.items, required this.templates});
+
+  final List<Timetable> items;
+  final List<Timetable> templates;
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<TimetablesCubit>();
 
-    return PagingListener(
-      controller: cubit.pagination,
-      builder: (context, state, fetchNextPage) {
-        return RefreshIndicator(
-          onRefresh: () async => cubit.pagination.refresh(),
-          child: PagedGridView<int, Timetable>(
-            state: state,
-            fetchNextPage: fetchNextPage,
-            padding: EdgeInsets.all(20),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 20,
-              mainAxisSpacing: 20,
-              childAspectRatio: 1,
-            ),
-            builderDelegate: PagedChildBuilderDelegate(
-              itemBuilder: (context, timetable, index) => InkWell(
-                splashColor: Colors.transparent,
-                onTap: () => cubit.onEventDetails(context, id: timetable.id),
-                child: _TimetableCardWidget(item: timetable),
-              ),
-              noItemsFoundIndicatorBuilder: (_) => Center(
-                child: NoDataFoundWidget(
-                  image: AppImages.imgNoTimetableData,
-                  title: context.strings.noTimetableTitle,
-                  description: context.strings.noTimetableDescription,
-                ),
-              ),
-              firstPageErrorIndicatorBuilder: (_) => FirstPageErrorWidget(
-                onRetry: () => cubit.pagination.refresh(),
-              ),
-              newPageErrorIndicatorBuilder: (_) => NextPageErrorWidget(
-                onRetry: () => cubit.pagination.refresh(),
-              ),
-              firstPageProgressIndicatorBuilder: (_) => LoadingWidget(),
-              newPageProgressIndicatorBuilder: (_) => LoadingWidget(),
-            ),
-          ),
+    return RefreshIndicator(
+      onRefresh: () async => cubit.refresh(),
+      child: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+        physics: AlwaysScrollableScrollPhysics(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _TimetablesWidget(items: items),
+            _TemplatesWidget(items: templates),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TimetablesWidget extends StatelessWidget {
+  const _TimetablesWidget({required this.items});
+
+  final List<Timetable> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<TimetablesCubit>();
+
+    return FlexibleGridViewPlus<Timetable>.builder(
+      axisCount: context.isTablet
+          ? GridLayoutEnum.threeElementsInRow
+          : GridLayoutEnum.twoElementsInRow,
+      crossAxisSpacing: 16,
+      mainAxisSpacing: 16,
+      items: items,
+      shrinkWrap: true,
+      physics: NeverScrollableScrollPhysics(),
+      itemBuilder: (context, index, item) {
+        return _TimetableCardWidget(
+          item: item,
+          onTap: () => cubit.onEventDetails(context, id: item.id),
         );
       },
     );
   }
 }
 
-class _TimetableCardWidget extends StatelessWidget {
-  const _TimetableCardWidget({required this.item});
+class _TemplatesWidget extends StatelessWidget {
+  const _TemplatesWidget({required this.items});
 
-  final Timetable item;
+  final List<Timetable> items;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Expanded(
-          child: ClipRRect(
+    final cubit = context.read<TimetablesCubit>();
+
+    return items.isNotEmpty
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: 20),
+              Text(
+                context.strings.chooseTemplate,
+                style: context.textStyles.textStyle16.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              SizedBox(height: 10),
+              FlexibleGridViewPlus<Timetable>.builder(
+                axisCount: context.isTablet
+                    ? GridLayoutEnum.threeElementsInRow
+                    : GridLayoutEnum.twoElementsInRow,
+                crossAxisSpacing: 16,
+                mainAxisSpacing: 16,
+                items: items,
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index, item) {
+                  return _TimetableCardWidget(
+                    item: item,
+                    onTap: () =>
+                        cubit.onCreateTimetable(context, item.copyWith(id: '')),
+                  );
+                },
+              ),
+            ],
+          )
+        : SizedBox.shrink();
+  }
+}
+
+class _TimetableCardWidget extends StatelessWidget {
+  const _TimetableCardWidget({required this.item, required this.onTap});
+
+  final Timetable item;
+  final void Function() onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      splashColor: Colors.transparent,
+      onTap: () => onTap.call(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
             borderRadius: BorderRadius.circular(10),
             child: CachedNetworkImage(
               imageUrl: item.cover,
               fit: BoxFit.cover,
-              height: double.infinity,
+              height: 150,
               width: double.infinity,
               cacheKey: item.cover,
               cacheManager: CachedNetworkImageProvider.defaultCacheManager,
@@ -116,29 +212,29 @@ class _TimetableCardWidget extends StatelessWidget {
               },
             ),
           ),
-        ),
-        SizedBox(height: 8),
-        Text(
-          item.name,
-          style: context.textStyles.textStyle14.copyWith(
-            fontWeight: FontWeight.w600,
-            color: AppColors.cTextDark,
-          ),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        SizedBox(
-          height: 32,
-          child: Text(
-            item.note.isNotEmpty ? item.note : '-',
-            style: context.textStyles.textStyle12.copyWith(
-              color: AppColors.cTextLight,
+          SizedBox(height: 8),
+          Text(
+            item.name,
+            style: context.textStyles.textStyle14.copyWith(
+              fontWeight: FontWeight.w600,
+              color: AppColors.cTextDark,
             ),
-            maxLines: 2,
+            maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
-        ),
-      ],
+          SizedBox(
+            height: 32,
+            child: Text(
+              item.note.isNotEmpty ? item.note : '-',
+              style: context.textStyles.textStyle12.copyWith(
+                color: AppColors.cTextLight,
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

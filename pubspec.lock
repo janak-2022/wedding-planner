@@ -545,6 +545,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.0.0"
+  flexible_grid_view_plus:
+    dependency: "direct main"
+    description:
+      name: flexible_grid_view_plus
+      sha256: "8e7ed5f6ebe1f1cfbd090f4bb744377f86cd6fbaac47798f1d587478acf0faed"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.0"
   flutter:
     dependency: "direct main"
     description: flutter

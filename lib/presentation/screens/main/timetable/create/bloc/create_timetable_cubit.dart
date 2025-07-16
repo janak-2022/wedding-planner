@@ -37,8 +37,7 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
       startTime.value = data.value?.startTime ?? TimeOfDay(hour: 0, minute: 0);
       endTime.value = data.value?.endTime ?? TimeOfDay(hour: 0, minute: 0);
       description.text = data.value?.note ?? '';
-      activities.value =
-          data.value?.activity.map((e) => e.toParams()).toList() ?? [];
+      activities.value = data.value?.activities ?? [];
     }
   }
 
@@ -95,7 +94,7 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
         activity: activities.value,
       );
 
-      if (data.value != null) {
+      if (data.value?.id.isNotEmpty ?? false) {
         (await _updateTimetableUC(params)).fold(
           (error) {
             error.message.showSnackBar();

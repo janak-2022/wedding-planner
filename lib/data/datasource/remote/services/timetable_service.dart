@@ -9,6 +9,21 @@ abstract class TimetableService {
   factory TimetableService(Dio dio, {required String baseUrl}) =
       _TimetableService;
 
+  @POST(epTimetableTemplates)
+  Future<HttpResponse<GenericResponse<PaginationData<Timetable>>>> getTemplates(
+    @Query(qkPage) int page,
+    @Query(qkLimit) int limit,
+    @Body() PaginationParams params,
+  );
+
+  @POST(epTimetables)
+  Future<HttpResponse<GenericResponse<PaginationData<Timetable>>>>
+  getTimetables(
+    @Query(qkPage) int page,
+    @Query(qkLimit) int limit,
+    @Body() PaginationParams params,
+  );
+
   @POST(epCreateTimetable)
   Future<HttpResponse<GenericResponse<FileUploadData>>> createTimetable(
     @Body() TimetableParams params,
@@ -26,13 +41,5 @@ abstract class TimetableService {
   @GET(epTimetableDetails)
   Future<HttpResponse<GenericResponse<Timetable>>> getTimetable(
     @Path(pkId) String id,
-  );
-
-  @POST(epTimetables)
-  Future<HttpResponse<GenericResponse<PaginationData<Timetable>>>>
-  getTimetables(
-    @Query(qkPage) int page,
-    @Query(qkLimit) int limit,
-    @Body() PaginationParams params,
   );
 }

@@ -1687,4 +1687,7 @@ class English implements Translation {
 
   @override
   String get languageCurrency => 'Language & Currency';
+
+  @override
+  String get chooseTemplate => 'Choose Template';
 }

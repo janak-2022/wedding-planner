@@ -4,7 +4,6 @@ import 'package:intl/intl.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'timetable.freezed.dart';
-
 part 'timetable.g.dart';
 
 @freezed
@@ -28,6 +27,10 @@ abstract class Timetable with _$Timetable {
   }) = _Timetable;
 
   factory Timetable.fromJson(Map<String, dynamic> json) => _$TimetableFromJson(json);
+
+  List<ActivityParams>? get activities {
+    return activity.map((e) => e.toParams()).toList();
+  }
 
   TimetableParams toParams() {
     return TimetableParams(

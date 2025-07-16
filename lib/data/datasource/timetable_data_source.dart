@@ -4,7 +4,9 @@ import 'package:perfect_wedding_planner/index.dart';
 abstract interface class TimetableDataSource {
   const TimetableDataSource();
 
-  Future<PaginationData<Timetable>> getTimetables(PaginationParams params);
+  Future<List<Timetable>> getTemplates(PaginationParams params);
+
+  Future<List<Timetable>> getTimetables(PaginationParams params);
 
   Future<GenericResponse<Timetable>> createTimetable(TimetableParams params);
 
@@ -23,7 +25,23 @@ class TimetableDataSourceImpl implements TimetableDataSource {
   final MasterService _service;
 
   @override
-  Future<PaginationData<Timetable>> getTimetables(
+  Future<List<Timetable>> getTemplates(PaginationParams params) async {
+    try {
+      final response = await request(
+        _networkInfo,
+        () => _apis.getTemplates(params.page, params.limit, params),
+      );
+
+      return response.data?.docs ?? [];
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<Timetable>> getTimetables(
     PaginationParams params,
   ) async {
     try {
@@ -32,7 +50,7 @@ class TimetableDataSourceImpl implements TimetableDataSource {
         () => _apis.getTimetables(params.page, params.limit, params),
       );
 
-      return response.data ?? PaginationData<Timetable>();
+      return response.data?.docs ?? [];
     } on ApiException {
       rethrow;
     } on NetworkException {
@@ -78,7 +96,6 @@ class TimetableDataSourceImpl implements TimetableDataSource {
       final response = await request(_networkInfo, () {
         return _apis.updateTimetable(params, params.id ?? '');
       });
-
 
       await requestUploadMultiples(
         _networkInfo,

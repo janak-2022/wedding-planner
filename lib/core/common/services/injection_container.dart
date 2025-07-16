@@ -288,6 +288,7 @@ void _diUseCases() {
   _registerSingleton(() => SearchSupplierUC(sl()));
 
   // Timetable Use Cases
+  _registerSingleton(() => GetTimetableTemplatesUC(sl()));
   _registerSingleton(() => GetTimetablesUC(sl()));
   _registerSingleton(() => CreateTimetableUC(sl()));
   _registerSingleton(() => UpdateTimetableUC(sl()));
@@ -358,7 +359,7 @@ void _diPresentations() {
   _registerSingleton(() => ProfileCubit(sl(), sl(), sl(), sl()));
 
   // Timetable Cubit
-  _registerFactory(() => TimetablesCubit(sl()));
+  _registerFactory(() => TimetablesCubit(sl(), sl()));
   _registerFactory(() => CreateTimetableCubit(sl(), sl()));
   _registerFactory(() => TimetableDetailsCubit(sl(), sl()));
 

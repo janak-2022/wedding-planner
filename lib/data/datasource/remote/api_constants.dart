@@ -108,6 +108,7 @@ const epSupplierDelete = '$_prefixWeddingSupplier/delete';
 const epSupplierSearch = '$_prefixWeddingSupplier/search';
 
 // Timetable API
+const epTimetableTemplates = '$_prefixWeddingTimetable/template';
 const epTimetables = '$_prefixWeddingTimetable';
 const epCreateTimetable = '$_prefixWeddingTimetable/create';
 const epTimetableDetails = '$_prefixWeddingTimetable/{${pkId}}';
