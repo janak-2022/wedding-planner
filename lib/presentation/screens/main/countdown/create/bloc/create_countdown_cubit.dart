@@ -24,17 +24,10 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
     }
   }
 
-  Future<void> onSelectImage(BuildContext context) async {
-    final result = await showMediaPick(context);
-
-    if ([MediaType.camera, MediaType.gallery].contains(result)) {
-      final file = await ImagePicker().pickImage(
-        source: result == MediaType.gallery ? ImageSource.gallery : ImageSource.camera,
-      );
-
-      if (file != null) {
-        data.value = data.value.copyWith(cover: file.path);
-      }
+  Future<void> onSelectImage(BuildContext context, String? image) async {
+    final result = await GalleryRoute($extra: image).push<String>(context);
+    if (result != null) {
+      data.value = data.value.copyWith(cover: result);
     }
   }
 
