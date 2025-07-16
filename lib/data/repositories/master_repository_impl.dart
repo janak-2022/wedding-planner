@@ -29,4 +29,16 @@ class MasterRepositoryImpl implements MasterRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<StaticPageData> getStaticPage(StaticPage params) async {
+    try {
+      final result = await _dataSource.getStaticPage(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }

@@ -149,4 +149,10 @@ abstract class MasterService {
   Future<HttpResponse<BaseResponse>> deleteAttachment(
     @Field(pkAttachment) String param,
   );
+
+  @GET(epStaticPage)
+  Future<HttpResponse<GenericResponse<StaticPageData>>> getStaticPage(
+    @Path(pkSegment) String segment,
+    @Query(qkLanguage) String language,
+  );
 }

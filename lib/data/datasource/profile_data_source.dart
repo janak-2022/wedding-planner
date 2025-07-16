@@ -10,6 +10,8 @@ abstract interface class ProfileDataSource {
   Future<UserProfile> getProfile();
 
   Future<UserProfile> getLocalProfile();
+
+  Future<BaseResponse> updateProfile(UserProfile profile);
 }
 
 class ProfileDataSourceImpl implements ProfileDataSource {
@@ -77,6 +79,22 @@ class ProfileDataSourceImpl implements ProfileDataSource {
       return true;
     } on CacheException {
       rethrow;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaseResponse> updateProfile(UserProfile profile) async {
+    try {
+      final response = await request<BaseResponse>(
+        _networkInfo,
+        () => _apis.updateProfile(profile),
+      );
+
+      return response;
     } on ApiException {
       rethrow;
     } on NetworkException {

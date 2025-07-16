@@ -67,6 +67,7 @@ dependencies:
   url_launcher: ^6.3.2
   canopas_country_picker: ^0.0.10
   flexible_grid_view_plus: ^1.1.0
+  flutter_html: ^3.0.0
 
 dev_dependencies:
   flutter_test:

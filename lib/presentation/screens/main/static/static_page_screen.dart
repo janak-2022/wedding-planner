@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:flutter_html/flutter_html.dart' show Html;
 
 class StaticPageScreen extends StatefulWidget {
   const StaticPageScreen({super.key});
@@ -16,12 +17,12 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
     context.read<StaticPageCubit>().init(context);
   }
 
-  String _getTitle(BuildContext context, StaticPageType type) {
-    if (type == StaticPageType.aboutUs) {
+  String _getTitle(BuildContext context, StaticPage type) {
+    if (type == StaticPage.aboutUs) {
       return context.strings.aboutUs;
-    } else if (type == StaticPageType.privacyPolicy) {
+    } else if (type == StaticPage.privacyPolicy) {
       return context.strings.privacyPolicy;
-    } else if (type == StaticPageType.termsAndCondition) {
+    } else if (type == StaticPage.termsAndConditions) {
       return context.strings.termsConditions;
     } else {
       return context.strings.appName;
@@ -44,7 +45,7 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
-            success: () => _StaticPageContentWidget(),
+            success: (data) => _StaticPageContentWidget(data: data),
             orElse: () => SizedBox.shrink(),
           );
         },
@@ -54,10 +55,20 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
 }
 
 class _StaticPageContentWidget extends StatelessWidget {
-  const _StaticPageContentWidget();
+  const _StaticPageContentWidget({required this.data});
+
+  final StaticPageData data;
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    logger.fine(data.toJson());
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(20),
+      child: Html(
+        data: data.description,
+        onLinkTap: onLinkTap,
+      ),
+    );
   }
 }

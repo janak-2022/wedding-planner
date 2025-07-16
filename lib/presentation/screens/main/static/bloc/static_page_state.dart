@@ -6,7 +6,7 @@ class StaticPageState with _$StaticPageState {
 
   const factory StaticPageState.loading() = _Loading;
 
-  const factory StaticPageState.success() = _Success;
+  const factory StaticPageState.success(StaticPageData data) = _Success;
 
   const factory StaticPageState.failed() = _Failed;
 }

@@ -6,4 +6,6 @@ abstract interface class MasterRepository {
   ResultFuture<CountsData> getCounts(SegmentType params);
 
   ResultFuture<Export> export(ExportParams params);
+
+  ResultFuture<StaticPageData> getStaticPage(StaticPage params);
 }

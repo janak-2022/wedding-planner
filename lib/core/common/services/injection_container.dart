@@ -112,7 +112,7 @@ void _diDataSources() {
     return AttachmentDataSourceImpl(sl(), sl());
   });
   _registerSingleton<MasterDataSource>(() {
-    return MasterDataSourceImpl(sl(), sl());
+    return MasterDataSourceImpl(sl(), sl(), sl());
   });
 }
 
@@ -185,6 +185,7 @@ void _diUseCases() {
   _registerSingleton(() => SocialSignupUC(sl()));
   _registerSingleton(() => GetProfileUC(sl()));
   _registerSingleton(() => GetLocalProfileUC(sl()));
+  _registerSingleton(() => UpdateProfileUC(sl()));
   _registerSingleton(() => LogoutUC(sl()));
   _registerSingleton(() => ResendCodeUC(sl()));
   _registerSingleton(() => VerifyCodeUC(sl()));
@@ -295,6 +296,8 @@ void _diUseCases() {
   _registerSingleton(() => DeleteTimelineUC(sl()));
   _registerSingleton(() => GetTimetableUC(sl()));
 
+  _registerSingleton(() => GetStaticPageUseCase(sl()));
+
   // Attachment Use Cases
   _registerSingleton(() => DeleteAttachmentUC(sl()));
 
@@ -369,7 +372,7 @@ void _diPresentations() {
   _registerFactory(() => CountdownTemplateCubit());
 
   // Settings Cubit
-  _registerFactory(() => StaticPageCubit());
+  _registerFactory(() => StaticPageCubit(sl()));
 
   // Screens
   _registerSingleton(SplashScreen.new);

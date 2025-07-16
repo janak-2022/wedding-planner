@@ -8,4 +8,6 @@ abstract interface class ProfileRepository {
   ResultFuture<UserProfile> getProfile();
 
   ResultFuture<UserProfile> getLocalProfile();
+
+  ResultFuture<BaseResponse> updateProfile(UserProfile profile);
 }

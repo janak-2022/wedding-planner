@@ -314,7 +314,7 @@ class SettingsRoute extends GoRouteData with _$SettingsRoute {
 class StaticPageRoute extends GoRouteData with _$StaticPageRoute {
   const StaticPageRoute({this.$extra});
 
-  final StaticPageType? $extra;
+  final StaticPage? $extra;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
