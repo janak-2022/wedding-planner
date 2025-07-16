@@ -217,11 +217,12 @@ class _ImagePickerTypeWidget extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 10),
         Text(
           title,
           style: context.textStyles.textStyle14.copyWith(
             color: AppColors.cTextDark,
+            height: 1,
           ),
         ),
       ],
