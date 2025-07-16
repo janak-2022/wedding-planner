@@ -304,6 +304,7 @@ void _diUseCases() {
   // Import/Export Use Cases
   _registerSingleton(() => ExportUC(sl()));
   _registerSingleton(() => GetCountsUC(sl()));
+  _registerSingleton(() => GetStaticGalleryUC(sl()));
 }
 
 void _diPresentations() {
@@ -373,7 +374,7 @@ void _diPresentations() {
 
   // Settings Cubit
   _registerFactory(() => StaticPageCubit(sl()));
-  _registerFactory(() => GalleryCubit());
+  _registerFactory(() => GalleryCubit(sl()));
 
   // Screens
   _registerSingleton(SplashScreen.new);

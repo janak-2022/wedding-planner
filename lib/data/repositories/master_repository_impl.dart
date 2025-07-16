@@ -41,4 +41,16 @@ class MasterRepositoryImpl implements MasterRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<List<String>> getStaticGallery() async {
+    try {
+      final result = await _dataSource.getStaticGallery();
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }
