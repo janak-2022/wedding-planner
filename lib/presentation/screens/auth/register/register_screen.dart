@@ -41,7 +41,7 @@ class RegisterScreen extends StatelessWidget {
               SizedBox(height: 16),
               _InvitationCodeWidget(),
               const SizedBox(height: 10),
-              _GDPRContentWidget(),
+              GDPRContentWidget(isAgreeToGDPR: cubit.isAgreeToGDPR),
               SizedBox(height: 30),
               Text(
                 context.strings.alreadyHaveAnAccount,
@@ -154,79 +154,6 @@ class _InvitationCodeWidget extends StatelessWidget {
           onSubmitted: (_) => cubit.onRegisterUser(context),
         ),
       ],
-    );
-  }
-}
-
-class _GDPRContentWidget extends StatelessWidget {
-  const _GDPRContentWidget();
-
-  void _onGotoPrivacyPolicy(BuildContext context) {
-    StaticPageRoute($extra: StaticPage.privacyPolicy).push<void>(context);
-    context.read<RegisterCubit>().isAgreeToGDPR.value = true;
-  }
-
-  void _onGotoTermsAndCondition(BuildContext context) {
-    StaticPageRoute($extra: StaticPage.termsAndConditions).push<void>(context);
-    context.read<RegisterCubit>().isAgreeToGDPR.value = true;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final cubit = context.read<RegisterCubit>();
-
-    return ValueListenableBuilder(
-      valueListenable: cubit.isAgreeToGDPR,
-      builder: (context, snapshot, _) {
-        return TextButton(
-          onPressed: () => cubit.isAgreeToGDPR.value = !snapshot,
-          style: TextButton.styleFrom(
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            padding: EdgeInsets.fromLTRB(0, 6, 50, 6),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CheckboxWidget(
-                value: snapshot,
-                onChanged: (value) => cubit.isAgreeToGDPR.value = !snapshot,
-              ),
-              SizedBox(width: 10),
-              RichText(
-                text: TextSpan(
-                  style: context.textStyles.textStyle16.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.cTextDark,
-                  ),
-                  children: [
-                    TextSpan(text: context.strings.agreeTo),
-                    TextSpan(text: ' '),
-                    TextSpan(
-                      text: context.strings.gdpr,
-                      style: TextStyle(
-                        decoration: TextDecoration.underline,
-                        color: AppColors.greenPrimary,
-                      ),
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () => _onGotoPrivacyPolicy(context),
-                    ),
-                    TextSpan(text: ' '),
-                    TextSpan(
-                      text: context.strings.termsConditions,
-                      style: TextStyle(
-                        decoration: TextDecoration.underline,
-                        color: AppColors.greenPrimary,
-                      ),
-                      recognizer: TapGestureRecognizer()
-                        ..onTap = () => _onGotoTermsAndCondition(context),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        );
-      },
     );
   }
 }
