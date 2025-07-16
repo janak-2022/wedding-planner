@@ -4,6 +4,7 @@ export 'bottom_navigation.dart';
 export 'budget/index.dart';
 export 'checklist/index.dart';
 export 'countdown/index.dart';
+export 'gallery/index.dart';
 export 'guest/index.dart';
 export 'home/index.dart';
 export 'image/index.dart';

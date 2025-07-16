@@ -15,6 +15,9 @@ class English implements Translation {
   String get no => 'No';
 
   @override
+  String get yesDelete => 'Yes, Delete';
+
+  @override
   String get cancel => 'Cancel';
 
   @override
@@ -753,6 +756,9 @@ class English implements Translation {
 
   @override
   String get takePhoto => 'Take Photo';
+
+  @override
+  String get upload => 'Upload';
 
   @override
   String get photoLibrary => 'Photo Library';
@@ -1666,6 +1672,10 @@ class English implements Translation {
 
   @override
   String get deleteAccount => 'Delete Account';
+
+  @override
+  String get deleteAccountMessage =>
+      'Are you sure you want to delete your account? Your account will be deleted in 48 hours.';
 
   @override
   String get notification => 'Notification';

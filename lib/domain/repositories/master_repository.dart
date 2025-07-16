@@ -8,4 +8,6 @@ abstract interface class MasterRepository {
   ResultFuture<Export> export(ExportParams params);
 
   ResultFuture<StaticPageData> getStaticPage(StaticPage params);
+
+  ResultFuture<List<String>> getStaticGallery();
 }

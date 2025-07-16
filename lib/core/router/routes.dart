@@ -124,6 +124,7 @@ class Routes {
       RoutesNames.splash,
       RoutesNames.login,
       RoutesNames.phoneVerify,
+      RoutesNames.onboardingQuestions,
     }.map((path) => '${RoutesNames.root}$path').contains(location);
   }
 

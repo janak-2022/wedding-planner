@@ -42,18 +42,10 @@ class LoadingDialog extends Dialog {
         child: SizedBox(
           width: 70,
           height: 70,
-          child: Container(
-            decoration: ShapeDecoration(
-              color: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(10)),
-              ),
-            ),
-            child: const Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: <Widget>[LoadingWidget(size: ProgressSize.medium)],
-            ),
+          child: const Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: <Widget>[LoadingWidget(size: ProgressSize.large)],
           ),
         ),
       ),

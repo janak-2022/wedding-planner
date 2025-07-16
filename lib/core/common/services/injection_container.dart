@@ -187,6 +187,7 @@ void _diUseCases() {
   _registerSingleton(() => GetLocalProfileUC(sl()));
   _registerSingleton(() => UpdateProfileUC(sl()));
   _registerSingleton(() => LogoutUC(sl()));
+  _registerSingleton(() => DeleteAccountUC(sl()));
   _registerSingleton(() => ResendCodeUC(sl()));
   _registerSingleton(() => VerifyCodeUC(sl()));
   _registerSingleton(() => ValidateCodeUC(sl()));
@@ -304,6 +305,7 @@ void _diUseCases() {
   // Import/Export Use Cases
   _registerSingleton(() => ExportUC(sl()));
   _registerSingleton(() => GetCountsUC(sl()));
+  _registerSingleton(() => GetStaticGalleryUC(sl()));
 }
 
 void _diPresentations() {
@@ -359,7 +361,7 @@ void _diPresentations() {
   _registerFactory(() => AnalyticsCubit(sl(), sl(), sl(), sl()));
 
   // Profile Cubit
-  _registerSingleton(() => ProfileCubit(sl(), sl(), sl(), sl()));
+  _registerSingleton(() => ProfileCubit(sl(), sl(), sl(), sl(), sl()));
 
   // Timetable Cubit
   _registerFactory(() => TimetablesCubit(sl(), sl()));
@@ -373,6 +375,7 @@ void _diPresentations() {
 
   // Settings Cubit
   _registerFactory(() => StaticPageCubit(sl()));
+  _registerFactory(() => GalleryCubit(sl()));
   _registerFactory(() => ContactUsCubit());
   _registerFactory(() => FeatureRequestCubit());
 
@@ -435,6 +438,7 @@ void _diPresentations() {
 
   _registerSingleton(SettingsScreen.new);
   _registerSingleton(StaticPageScreen.new);
+  _registerSingleton(GalleryScreen.new);
   _registerSingleton(ContactUsScreen.new);
   _registerSingleton(SubmitFeedbackScreen.new);
   _registerSingleton(FeatureRequestScreen.new);

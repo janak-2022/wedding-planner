@@ -1,9 +1,7 @@
-import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_timetable_cubit.freezed.dart';
@@ -18,7 +16,6 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
 
   final formKey = GlobalKey<FormState>();
   final data = ValueNotifier<Timetable?>(null);
-
   final image = ValueNotifier<String>('');
   final title = TextEditingController();
   final date = ValueNotifier<DateTime?>(null);
@@ -41,19 +38,10 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
     }
   }
 
-  Future<void> onSelectImage(BuildContext context) async {
-    final result = await showMediaPick(context);
-
-    if ([MediaType.camera, MediaType.gallery].contains(result)) {
-      final file = await ImagePicker().pickImage(
-        source: result == MediaType.gallery
-            ? ImageSource.gallery
-            : ImageSource.camera,
-      );
-
-      if (file != null) {
-        image.value = file.path;
-      }
+  Future<void> onSelectImage(BuildContext context, String? image) async {
+    final result = await GalleryRoute($extra: image).push<String>(context);
+    if (result != null) {
+      this.image.value = result;
     }
   }
 
@@ -89,8 +77,8 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
         startTime: startTime.value,
         endTime: endTime.value,
         note: description.text.trim(),
-        image: image.value,
         cover: image.value.isNotEmpty && image.value.isLocalFile,
+        coverUrl: image.value.isNotEmpty ? image.value : null,
         activity: activities.value,
       );
 

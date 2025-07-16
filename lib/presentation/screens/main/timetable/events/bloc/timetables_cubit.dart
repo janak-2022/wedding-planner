@@ -40,7 +40,7 @@ class TimetablesCubit extends Cubit<TimetablesState> {
   Future<void> onCreateTimetable(BuildContext context, Timetable? item) async {
     CreateTimetableRoute($extra: item).push<Timetable>(context).then((result) {
       if (result != null) {
-        final items = [...state.items, result];
+        final items = [result, ...state.items];
         emit(TimetablesState.success(items, state.templates));
       }
     });
@@ -51,14 +51,14 @@ class TimetablesCubit extends Cubit<TimetablesState> {
     if (result != null) {
       if (state.items.any((e) => e.id == result.id)) {
         if (result.deleted) {
-          state.items.removeWhere((e) => e.id == result.id);
-          emit(TimetablesState.success(state.items, state.templates));
+          final items = [...state.items]..removeWhere((e) => e.id == result.id);
+          emit(TimetablesState.success(items, state.templates));
         } else {
           state.items.updateWhere((e) => e.id == result.id, result);
           emit(TimetablesState.success(state.items, state.templates));
         }
       } else {
-        final items = [...state.items, result];
+        final items = [result, ...state.items];
         emit(TimetablesState.success(items, state.templates));
       }
     }

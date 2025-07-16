@@ -54,7 +54,7 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                         controller: TextEditingController(
                           text: context.strings.showInWidget,
                         ),
-                        hintText: context.strings.selectImage,
+                        hintText: context.strings.showInWidget,
                         suffixIcon: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: SwitchWidget(
@@ -180,7 +180,7 @@ class _AttachmentWidget extends StatelessWidget {
         cover,
         context.strings.erLayoutCoverEmpty,
       ),
-      onTap: () => cubit.onSelectImage(context),
+      onTap: () => cubit.onSelectImage(context, cover),
     );
   }
 }

@@ -10,12 +10,14 @@ class ProfileCubit extends Cubit<ProfileState> {
   ProfileCubit(
     this._logoutUc,
     this._getProfileUC,
+    this._deleteAccountUC,
     this._getLocalProfileUC,
     this._authManager,
   ) : super(const ProfileState.initial());
 
   final LogoutUC _logoutUc;
   final GetProfileUC _getProfileUC;
+  final DeleteAccountUC _deleteAccountUC;
   final GetLocalProfileUC _getLocalProfileUC;
   final SocialAuthManager _authManager;
 
@@ -82,6 +84,10 @@ class ProfileCubit extends Cubit<ProfileState> {
     day.value = data.weddingDay;*/
   }
 
+  void onUpdateSettings(BuildContext context, {required UserProfile data}) {
+    emit(ProfileState.success(data));
+  }
+
   Future<void> onLogout(BuildContext context) async {
     final result = await showLogoutDialog(context);
 
@@ -107,10 +113,25 @@ class ProfileCubit extends Cubit<ProfileState> {
       emit(ProfileState.initial());
     }
     context.read<ThemeCubit>().changeTheme(ThemeType.green);
-    context.read<AuthCubit>().logout();
+    context.read<AuthCubit>().init();
   }
 
-  void onUpdateSettings(BuildContext context, {required UserProfile data}) {
-    emit(ProfileState.success(data));
+  Future<void> onDeleteAccount(BuildContext context) async {
+    final result = await showDeleteAccountDialog(context);
+
+    if (result ?? false) {
+      LoadingDialog(context).show(cancelable: false);
+
+      (await _deleteAccountUC()).fold(
+        (error) {
+          LoadingDialog(context).hide();
+          onPerformLogout(context);
+        },
+        (response) {
+          LoadingDialog(context).hide();
+          onPerformLogout(context);
+        },
+      );
+    }
   }
 }

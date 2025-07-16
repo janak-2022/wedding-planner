@@ -159,8 +159,10 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 _BuildMenuItem(
                   label: context.strings.deleteAccount,
-                  icon: AppIcons.icDeleteAccount,
-                  onMenuTap: () {},
+                  icon: AppIcons.icDeleteOutline,
+                  onMenuTap: () {
+                    context.read<ProfileCubit>().onDeleteAccount(context);
+                  },
                 ),
               ],
             ),
