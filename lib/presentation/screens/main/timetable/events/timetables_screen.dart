@@ -112,6 +112,7 @@ class _TimetablesWidget extends StatelessWidget {
       physics: NeverScrollableScrollPhysics(),
       itemBuilder: (context, index, item) {
         return _TimetableCardWidget(
+          key: ValueKey(item),
           item: item,
           onTap: () => cubit.onEventDetails(context, id: item.id),
         );
@@ -154,6 +155,7 @@ class _TemplatesWidget extends StatelessWidget {
                 physics: NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index, item) {
                   return _TimetableCardWidget(
+                    key: ValueKey(item),
                     item: item,
                     onTap: () =>
                         cubit.onCreateTimetable(context, item.copyWith(id: '')),
@@ -167,7 +169,11 @@ class _TemplatesWidget extends StatelessWidget {
 }
 
 class _TimetableCardWidget extends StatelessWidget {
-  const _TimetableCardWidget({required this.item, required this.onTap});
+  const _TimetableCardWidget({
+    super.key,
+    required this.item,
+    required this.onTap,
+  });
 
   final Timetable item;
   final void Function() onTap;
@@ -182,35 +188,7 @@ class _TimetableCardWidget extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
-            child: CachedNetworkImage(
-              imageUrl: item.cover,
-              fit: BoxFit.cover,
-              height: 150,
-              width: double.infinity,
-              cacheKey: item.cover,
-              cacheManager: CachedNetworkImageProvider.defaultCacheManager,
-              fadeInDuration: const Duration(milliseconds: 200),
-              fadeOutDuration: const Duration(milliseconds: 200),
-              progressIndicatorBuilder: (context, url, downloadProgress) {
-                return Center(child: LoadingWidget());
-              },
-              errorWidget: (context, url, error) {
-                return Container(
-                  color: AppColors.cTextLight.withValues(alpha: 0.1),
-                  child: Center(
-                    child: SvgPicture.asset(
-                      AppIcons.icImagePlaceholder,
-                      width: 100,
-                      fit: BoxFit.fitWidth,
-                      colorFilter: ColorFilter.mode(
-                        AppColors.cTextLight.withValues(alpha: 0.5),
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
+            child: _CoverImageWidget(image: item.cover),
           ),
           SizedBox(height: 8),
           Text(
@@ -236,5 +214,62 @@ class _TimetableCardWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+class _CoverImageWidget extends StatelessWidget {
+  const _CoverImageWidget({required this.image});
+
+  final String image;
+
+  @override
+  Widget build(BuildContext context) {
+    if (image.isNotEmpty) {
+      return CachedNetworkImage(
+        imageUrl: image,
+        fit: BoxFit.cover,
+        height: 150,
+        width: double.infinity,
+        cacheKey: image,
+        cacheManager: CachedNetworkImageProvider.defaultCacheManager,
+        fadeInDuration: const Duration(milliseconds: 200),
+        fadeOutDuration: const Duration(milliseconds: 200),
+        progressIndicatorBuilder: (context, url, downloadProgress) {
+          return Center(child: LoadingWidget());
+        },
+        errorWidget: (context, url, error) {
+          return Container(
+            color: AppColors.cTextLight.withValues(alpha: 0.1),
+            child: Center(
+              child: SvgPicture.asset(
+                AppIcons.icImagePlaceholder,
+                width: 100,
+                fit: BoxFit.fitWidth,
+                colorFilter: ColorFilter.mode(
+                  AppColors.cTextLight.withValues(alpha: 0.5),
+                  BlendMode.srcIn,
+                ),
+              ),
+            ),
+          );
+        },
+      );
+    } else {
+      return Container(
+        height: 150,
+        color: AppColors.cTextLight.withValues(alpha: 0.1),
+        child: Center(
+          child: SvgPicture.asset(
+            AppIcons.icImagePlaceholder,
+            width: 100,
+            fit: BoxFit.fitWidth,
+            colorFilter: ColorFilter.mode(
+              AppColors.cTextLight.withValues(alpha: 0.5),
+              BlendMode.srcIn,
+            ),
+          ),
+        ),
+      );
+    }
   }
 }
