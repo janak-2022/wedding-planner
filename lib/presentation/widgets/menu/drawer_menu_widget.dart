@@ -142,7 +142,11 @@ class DrawerMenuWidget extends StatelessWidget {
                       label: context.strings.planTogether,
                       icon: AppIcons.icPlanTogether,
                       activeIcon: AppIcons.icPlanTogether,
-                      onMenuTap: () async {},
+                      onMenuTap: () async {
+                        _onThemeChanged(context);
+                        await PlanTogetherRoute().push<void>(context);
+                        _onLoadPreviousTheme();
+                      },
                     ),
                     _DrawerMenuItemWidget(
                       label: context.strings.settingManagement,
