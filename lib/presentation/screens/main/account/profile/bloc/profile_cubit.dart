@@ -76,7 +76,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     email.text = data.email;
 
     partnerType1.value = data.wedding?.partner1;
-    partnerType1.value = data.wedding?.partner2;
+    partnerType2.value = data.wedding?.partner2;
     partnerName1.text = data.wedding?.partner1Name ?? '';
     partnerName2.text = data.wedding?.partner2Name ?? '';
 
