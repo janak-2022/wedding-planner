@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_html/flutter_html.dart' show Html;
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class StaticPageScreen extends StatefulWidget {
@@ -36,10 +37,29 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
     return ValueListenableBuilder(
       valueListenable: cubit.type,
       builder: (context, snapshot, child) {
-        return ScaffoldWidget(
-          appBar: AppBarWidget(title: _getTitle(context, snapshot)),
-          body: child ?? SizedBox.shrink(),
-        );
+        if (snapshot != StaticPage.aboutUs) {
+          return ScaffoldWidget(
+            appBar: AppBarWidget(title: _getTitle(context, snapshot)),
+            body: child ?? SizedBox.shrink(),
+          );
+        } else {
+          return ScaffoldWidget(
+            safeArea: false,
+            body: NestedScrollView(
+              headerSliverBuilder: (context, _) => [
+                CollapsibleAppBar(
+                  titleBuilder: (_) => '',
+                  cover: AppImages.imgAboutUsCover,
+                  expandedHeight: 260,
+                  expandedForegroundColor: Colors.white,
+                  collapsedForegroundColor: AppColors.cTextDark,
+                  onBack: () => context.pop(),
+                ),
+              ],
+              body: child ?? SizedBox.shrink(),
+            ),
+          );
+        }
       },
       child: BlocBuilder<StaticPageCubit, StaticPageState>(
         builder: (context, state) {
@@ -61,13 +81,33 @@ class _StaticPageContentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    logger.fine(data.toJson());
+    final cubit = context.read<StaticPageCubit>();
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
-      child: Html(
-        data: data.description,
-        onLinkTap: onLinkTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ValueListenableBuilder(
+            valueListenable: cubit.type,
+            builder: (context, snapshot, child) {
+              if (snapshot == StaticPage.aboutUs) {
+                return Text(
+                  context.strings.aboutUs,
+                  style: context.textStyles.textStyle28.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                );
+              } else {
+                return SizedBox.shrink();
+              }
+            },
+          ),
+          Html(
+            data: data.description,
+            onLinkTap: onLinkTap,
+          ),
+        ],
       ),
     );
   }

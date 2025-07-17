@@ -18,7 +18,7 @@ class MobileNumberInputWidget extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CountryPickerWidget(controller: controller),
+        CountryPickerWidget(controller: controller, enabled: enabled),
         const SizedBox(width: 10),
         Expanded(
           child: InputTextWidget(

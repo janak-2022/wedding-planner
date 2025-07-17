@@ -28,6 +28,7 @@ const _prefixWeddingChecklist = '$_prefixWedding/${pkWId}/checklist';
 const _prefixWeddingBudget = '$_prefixWedding/${pkWId}/budget';
 const _prefixWeddingSupplier = '$_prefixWedding/${pkWId}/supplier';
 const _prefixWeddingTimetable = '$_prefixWedding/${pkWId}/time-table';
+const _prefixWeddingCategory = '$_prefixWedding/${pkWId}/category';
 
 // Auth API
 const epLogin = '$_prefixAppAuth/login';
@@ -121,9 +122,9 @@ const epTimetableDetails = '$_prefixWeddingTimetable/{${pkId}}';
 const epTimetableDelete = '$_prefixWeddingTimetable/delete';
 
 // Category API
-const epCategories = '$_prefixWedding/${pkWId}/category';
-const epCategoriesCreate = '$_prefixWedding/${pkWId}/category/create';
-const epCategoriesUpdate = '$_prefixWedding/${pkWId}/category/{${pkId}}';
+const epCategories = '$_prefixWeddingCategory';
+const epCategoriesCreate = '$_prefixWeddingCategory/create';
+const epCategoriesUpdate = '$_prefixWeddingCategory/{${pkId}}';
 
 // Wedding API
 const epWeddings = '$_prefixWedding';
@@ -135,9 +136,8 @@ const epWeddingUsers = '$_prefixWedding/${pkWId}/users';
 const epGuestAttachment = '$_prefixWedding/${pkWId}/attachment';
 const epExport = '$_prefixWedding/${pkWId}/{${pkSegment}}/export';
 const epCounts = '$_prefixWedding/${pkWId}/{${pkSegment}}/count';
-
-// Static Page API
 const epStaticPage = '$_prefixApiApp/static-pages/{${pkSegment}}/';
+const epGallery = '$_prefixWedding/${pkWId}/gallery';
 
 // Home API
 const epHomes = '$_prefixWeddingHome';

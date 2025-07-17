@@ -9,5 +9,5 @@ abstract interface class MasterRepository {
 
   ResultFuture<StaticPageData> getStaticPage(StaticPage params);
 
-  ResultFuture<List<String>> getStaticGallery();
+  ResultFuture<List<GalleryImage>> getStaticGallery();
 }

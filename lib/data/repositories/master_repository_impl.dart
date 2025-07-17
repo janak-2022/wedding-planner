@@ -43,7 +43,7 @@ class MasterRepositoryImpl implements MasterRepository {
   }
 
   @override
-  ResultFuture<List<String>> getStaticGallery() async {
+  ResultFuture<List<GalleryImage>> getStaticGallery() async {
     try {
       final result = await _dataSource.getStaticGallery();
       return Right(result);

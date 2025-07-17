@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -62,6 +63,22 @@ class _HomeScreenState extends State<HomeScreen> {
                       expandedHeight: 260,
                       expandedForegroundColor: Colors.white,
                       collapsedForegroundColor: AppColors.cTextDark,
+                      actionsBuilder: (context, collapsed) {
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 10),
+                          child: IconButton(
+                            onPressed: () {},
+                            icon: SvgPicture.asset(
+                              collapsed
+                                  ? AppIcons.icNotificationBlack
+                                  : AppIcons.icNotificationWhite,
+                            ),
+                            style: IconButton.styleFrom(
+                              minimumSize: const Size(40, 40),
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ];
                 },

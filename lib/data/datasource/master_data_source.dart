@@ -9,7 +9,7 @@ abstract interface class MasterDataSource {
 
   Future<StaticPageData> getStaticPage(StaticPage params);
 
-  Future<List<String>> getStaticGallery();
+  Future<List<GalleryImage>> getStaticGallery();
 }
 
 class MasterDataSourceImpl implements MasterDataSource {
@@ -74,8 +74,20 @@ class MasterDataSourceImpl implements MasterDataSource {
   }
 
   @override
-  Future<List<String>> getStaticGallery() async {
-    return [
+  Future<List<GalleryImage>> getStaticGallery() async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _apis.getGallery(1, 20, PaginationParams());
+      });
+
+      return response.data?.docs ?? [];
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+
+    /*  return [
       'https://images.unsplash.com/photo-1710609942195-b9dab8f48fc6?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
       'https://images.unsplash.com/photo-1710609942195-b9dab8f48fc6?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
       'https://images.unsplash.com/photo-1710609942195-b9dab8f48fc6?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
@@ -84,6 +96,6 @@ class MasterDataSourceImpl implements MasterDataSource {
       'https://images.unsplash.com/photo-1710609942195-b9dab8f48fc6?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
       'https://images.unsplash.com/photo-1710609942195-b9dab8f48fc6?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
       'https://images.unsplash.com/photo-1710609942195-b9dab8f48fc6?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    ];
+    ];*/
   }
 }

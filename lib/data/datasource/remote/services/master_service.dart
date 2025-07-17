@@ -155,4 +155,12 @@ abstract class MasterService {
     @Path(pkSegment) String segment,
     @Query(qkLanguage) String language,
   );
+
+  @POST(epGallery)
+  Future<HttpResponse<GenericResponse<PaginationData<GalleryImage>>>>
+  getGallery(
+    @Query(qkPage) int page,
+    @Query(qkLimit) int limit,
+    @Body() PaginationParams params,
+  );
 }

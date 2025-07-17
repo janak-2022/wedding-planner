@@ -268,10 +268,10 @@ class _LanguageDropDownWidget extends StatelessWidget {
               ],
             );
           },
-          onChanged: (item) => cubit.onUpdateSettings(
-            context,
-            data: data.copyWith(language: item?.languageCode ?? ''),
-          ),
+          onChanged: (item) {
+            final params = data.copyWith(language: item?.languageCode ?? '');
+            cubit.onUpdateSettings(context, params);
+          },
         );
       },
     );
@@ -308,10 +308,10 @@ class _CurrencyDropDownWidget extends StatelessWidget {
               ),
             );
           },
-          onChanged: (item) => cubit.onUpdateSettings(
-            context,
-            data: data.copyWith(currency: item?.currencyCode ?? ''),
-          ),
+          onChanged: (item) {
+            final params = data.copyWith(currency: item?.currencyCode ?? '');
+            cubit.onUpdateSettings(context, params);
+          },
         );
       },
     );

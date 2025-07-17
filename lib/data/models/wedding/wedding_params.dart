@@ -9,6 +9,7 @@ abstract class WeddingParams with _$WeddingParams {
   const WeddingParams._();
 
   const factory WeddingParams({
+    @JsonKey(includeIfNull: false) String? weddingId,
     @JsonKey(includeIfNull: false) DateTime? weddingDate,
     @JsonKey(includeIfNull: false) int? marriageYear,
     @JsonKey(includeIfNull: false) String? partner1,

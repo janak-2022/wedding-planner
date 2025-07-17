@@ -10,6 +10,7 @@ export 'enum/index.dart';
 export 'export/index.dart';
 export 'filter/index.dart';
 export 'firebase/index.dart';
+export 'gallery/index.dart';
 export 'generic/index.dart';
 export 'guest/index.dart';
 export 'home/index.dart';

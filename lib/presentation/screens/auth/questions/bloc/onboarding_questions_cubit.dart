@@ -45,8 +45,8 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
   final budget = TextEditingController();
   final partnerName1 = TextEditingController();
   final partnerName2 = TextEditingController();
-  final partnerType1 = ValueNotifier<RoleItem?>(null);
-  final partnerType2 = ValueNotifier<RoleItem?>(null);
+  final partnerType1 = ValueNotifier<PartnerType?>(null);
+  final partnerType2 = ValueNotifier<PartnerType?>(null);
 
   final page = ValueNotifier(0);
 
@@ -107,8 +107,8 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
   }
 
   void _initPartner({
-    RoleItem? type1,
-    RoleItem? type2,
+    PartnerType? type1,
+    PartnerType? type2,
     String? name1,
     String? name2,
   }) {
@@ -118,8 +118,8 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
     partnerName2.text = name2 ?? '';
 
     params.value = params.value.copyWith(
-      partner1: type1?.label.toLowerCase(),
-      partner2: type2?.label.toLowerCase(),
+      partner1: type1?.toJson(),
+      partner2: type2?.toJson(),
       partner1Name: name1,
       partner2Name: name2,
     );
