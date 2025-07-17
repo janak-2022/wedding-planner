@@ -1693,6 +1693,9 @@ class English implements Translation {
   String get notification => 'Notification';
 
   @override
+  String get notificationSettings => 'Notification Settings';
+
+  @override
   String get privacyPolicy => 'Privacy Policy';
 
   @override
@@ -1758,4 +1761,35 @@ class English implements Translation {
 
   @override
   String get erGDPRSelect => 'You must agree to the GDPR Terms & Conditions';
+
+  @override
+  String get turnAllNotificationsTitle => 'Turn All Notifications';
+
+  @override
+  String get turnAllNotificationsSubtitle => 'For daily update you will get it';
+
+  @override
+  String get emailNotificationsTitle => 'Email Notifications';
+
+  @override
+  String get emailNotificationsSubtitle => 'For Due date';
+
+  @override
+  String get emailNewsletterNotificationsTitle => 'Email-Newsletter Option';
+
+  @override
+  String get emailNewsletterNotificationsSubtitle => 'Hints and tips';
+
+  @override
+  String get upcomingEventNotificationsTitle => 'Upcoming Event Reminder';
+
+  @override
+  String get upcomingEventNotificationsSubtitle =>
+      'For daily update you will get it';
+
+  @override
+  String get dueDateNotificationsTitle => 'Due Date Reminder';
+
+  @override
+  String get dueDateNotificationsSubtitle => 'For daily update you will get it';
 }

@@ -31,11 +31,12 @@ class RoutesNames {
   static const String profile = 'profile';
   static const String settings = 'settings';
   static const String staticPage = 'static-page';
+  static const String gallery = 'gallery';
   static const String contactUs = 'contact-us';
   static const String submitFeedback = 'submitFeedback';
   static const String featureRequest = 'featureRequest';
-  static const String gallery = 'gallery';
-  static const String notification = 'notification';
+  static const String notifications = 'notifications';
+  static const String notificationSettings = 'notification-settings';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -413,18 +414,35 @@ class FeatureRequestRoute extends GoRouteData with _$FeatureRequestRoute {
   }
 }
 
-@TypedGoRoute<NotificationRoute>(
-  name: RoutesNames.notification,
-  path: '${RoutesNames.root}${RoutesNames.notification}',
+@TypedGoRoute<NotificationsRoute>(
+  name: RoutesNames.notifications,
+  path: '${RoutesNames.root}${RoutesNames.notifications}',
 )
-class NotificationRoute extends GoRouteData with _$NotificationRoute {
-  const NotificationRoute();
+class NotificationsRoute extends GoRouteData with _$NotificationsRoute {
+  const NotificationsRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
       create: (context) => sl<NotificationCubit>(),
-      child: sl<NotificationScreen>(),
+      child: sl<NotificationsScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<NotificationSettingsRoute>(
+  name: RoutesNames.notificationSettings,
+  path: '${RoutesNames.root}${RoutesNames.notificationSettings}',
+)
+class NotificationSettingsRoute extends GoRouteData
+    with _$NotificationSettingsRoute {
+  const NotificationSettingsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<NotificationCubit>(),
+      child: sl<NotificationSettingsScreen>(),
     );
   }
 }

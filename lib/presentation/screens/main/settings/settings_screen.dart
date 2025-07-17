@@ -47,7 +47,7 @@ class SettingsScreen extends StatelessWidget {
                   label: context.strings.notification,
                   icon: AppIcons.icNotification,
                   onMenuTap: () {
-                    NotificationRoute().push<void>(context);
+                    NotificationsRoute().push<void>(context);
                   },
                 ),
                 _BuildMenuItem(

@@ -1059,6 +1059,8 @@ abstract interface class Translation {
 
   String get notification;
 
+  String get notificationSettings;
+
   String get changePassword;
 
   String get customizeCategories;
@@ -1120,4 +1122,24 @@ abstract interface class Translation {
   String get gdpr;
 
   String get erGDPRSelect;
+
+  String get turnAllNotificationsTitle;
+
+  String get turnAllNotificationsSubtitle;
+
+  String get emailNotificationsTitle;
+
+  String get emailNotificationsSubtitle;
+
+  String get emailNewsletterNotificationsTitle;
+
+  String get emailNewsletterNotificationsSubtitle;
+
+  String get upcomingEventNotificationsTitle;
+
+  String get upcomingEventNotificationsSubtitle;
+
+  String get dueDateNotificationsTitle;
+
+  String get dueDateNotificationsSubtitle;
 }

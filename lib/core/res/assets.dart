@@ -114,6 +114,8 @@ class AppIcons {
   static const icNotification = 'assets/icons/ic_notification.svg';
   static const icNotificationBlack = 'assets/icons/ic_notification_black.svg';
   static const icNotificationWhite = 'assets/icons/ic_notification_white.svg';
+  static const icNotificationSetting =
+      'assets/icons/ic_notification_setting.svg';
   static const icFaq = 'assets/icons/ic_faq.svg';
   static const icContactUs = 'assets/icons/ic_contact_us.svg';
   static const icRequestAFeature = 'assets/icons/ic_request_a_feature.svg';

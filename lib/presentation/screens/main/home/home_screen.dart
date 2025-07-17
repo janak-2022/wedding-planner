@@ -67,7 +67,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         return Padding(
                           padding: const EdgeInsets.only(right: 10),
                           child: IconButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              NotificationsRoute().push<void>(context);
+                            },
                             icon: SvgPicture.asset(
                               collapsed
                                   ? AppIcons.icNotificationBlack

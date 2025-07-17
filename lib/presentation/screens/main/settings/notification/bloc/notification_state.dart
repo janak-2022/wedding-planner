@@ -6,7 +6,10 @@ class NotificationState with _$NotificationState {
 
   const factory NotificationState.loading() = _Loading;
 
-  const factory NotificationState.success(NotificationData data) = _Success;
+  const factory NotificationState.refresh() = _Refresh;
+
+  const factory NotificationState.success(List<NotificationData> items) =
+      _Success;
 
   const factory NotificationState.failed() = _Failed;
 }

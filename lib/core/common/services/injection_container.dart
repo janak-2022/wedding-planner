@@ -379,6 +379,7 @@ void _diPresentations() {
   _registerFactory(() => GalleryCubit(sl()));
   _registerFactory(() => ContactUsCubit());
   _registerFactory(() => FeatureRequestCubit());
+  _registerFactory(() => NotificationCubit());
 
   // Screens
   _registerSingleton(SplashScreen.new);
@@ -444,5 +445,6 @@ void _diPresentations() {
   _registerSingleton(ContactUsScreen.new);
   _registerSingleton(SubmitFeedbackScreen.new);
   _registerSingleton(FeatureRequestScreen.new);
-  _registerSingleton(NotificationScreen.new);
+  _registerSingleton(NotificationsScreen.new);
+  _registerSingleton(NotificationSettingsScreen.new);
 }

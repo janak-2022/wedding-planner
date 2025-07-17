@@ -11,8 +11,8 @@ abstract class NotificationData with _$NotificationData {
     @JsonKey(name: '_id') @Default('') String id,
     @Default('') String title,
     @Default('') String subtitle,
-    @Default('') String duration,
     @Default(false) bool isRead,
+    DateTime? date,
   }) = _NotificationData;
 
   factory NotificationData.fromJson(Map<String, dynamic> json) =>
