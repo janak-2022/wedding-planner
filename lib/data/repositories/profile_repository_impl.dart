@@ -46,7 +46,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
   }
 
   @override
-  ResultFuture<BaseResponse> updateProfile(UserProfile params) async {
+  ResultFuture<UserProfile> updateProfile(ProfileParams params) async {
     try {
       final result = await _dataSource.updateProfile(params);
       return Right(result);

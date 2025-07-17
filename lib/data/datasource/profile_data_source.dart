@@ -11,7 +11,7 @@ abstract interface class ProfileDataSource {
 
   Future<UserProfile> getLocalProfile();
 
-  Future<BaseResponse> updateProfile(UserProfile params);
+  Future<UserProfile> updateProfile(ProfileParams params);
 
   Future<bool> deleteAccount();
 }
@@ -89,12 +89,12 @@ class ProfileDataSourceImpl implements ProfileDataSource {
   }
 
   @override
-  Future<BaseResponse> updateProfile(UserProfile params) async {
+  Future<UserProfile> updateProfile(ProfileParams params) async {
     try {
       final response = await request<BaseResponse>(
         _networkInfo,
         () => _apis.updateProfile(params),
-      );
+      ).then((_) async => await getProfile());
 
       return response;
     } on ApiException {

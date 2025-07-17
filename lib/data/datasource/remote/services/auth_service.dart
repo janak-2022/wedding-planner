@@ -57,7 +57,7 @@ abstract class AuthService {
 
   @PUT(epProfileUpdate)
   Future<HttpResponse<BaseResponse>> updateProfile(
-    @Body() UserProfile params,
+    @Body() ProfileParams params,
   );
 
   @POST(epLogout)

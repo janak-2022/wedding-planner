@@ -20,7 +20,8 @@ class CountryPickerWidget extends StatelessWidget {
       valueListenable: controller,
       builder: (context, snapshot, widget) {
         return InkWell(
-          onTap: () => _showCountryPickerDialog(context),
+          splashColor: Colors.transparent,
+          onTap: () => enabled ? _showCountryPickerDialog(context) : null,
           child: Container(
             padding: EdgeInsets.symmetric(vertical: 13.5, horizontal: 14),
             decoration: BoxDecoration(

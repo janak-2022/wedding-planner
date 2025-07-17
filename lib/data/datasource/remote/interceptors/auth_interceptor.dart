@@ -11,9 +11,11 @@ class AuthInterceptor extends Interceptor {
   void onRequest(options, handler) async {
     if (options.uri.toString().contains(options.baseUrl)) {
       final token = await _preference.getToken();
+      final language = await _preference.getLanguage();
       final id = await (await _preference.getWedding())?.id ?? '';
 
       if (token.isNotEmpty) {
+        options.headers['Accept-Language'] = language;
         options.headers['Authorization'] = 'Bearer $token';
       }
 

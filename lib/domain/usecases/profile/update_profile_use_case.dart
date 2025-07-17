@@ -1,11 +1,11 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class UpdateProfileUC extends UseCaseWithParams<BaseResponse, UserProfile> {
+class UpdateProfileUC extends UseCaseWithParams<UserProfile, ProfileParams> {
   const UpdateProfileUC(this._repository);
 
   final ProfileRepository _repository;
 
   @override
-  ResultFuture<BaseResponse> call(UserProfile profile) =>
+  ResultFuture<UserProfile> call(ProfileParams profile) =>
       _repository.updateProfile(profile);
 }

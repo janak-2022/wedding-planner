@@ -28,6 +28,8 @@ abstract class UserProfile with _$UserProfile {
   Currency getCurrency() => Currency.fromKey(currency);
 
   Language getLanguage() => Language.fromKey(language);
+
+  bool get isCollaborator => id != wedding?.user;
 }
 
 @freezed
@@ -40,6 +42,7 @@ abstract class Wedding with _$Wedding {
     @Default('') String inviteCode,
     DateTime? date,
     @Default('') String cover,
+    @Default('') String user,
   }) = _Wedding;
 
   factory Wedding.fromJson(Map<String, dynamic> json) =>

@@ -69,19 +69,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   SizedBox(height: 16),
                   MobileNumberInputWidget(
                     controller: cubit.phone,
-                    validator: (value) =>
-                        context.validator.validatePhoneNumber(value),
+                    enabled: false,
                   ),
                   SizedBox(height: 16),
                   InputTextWidget(
                     controller: cubit.email,
                     hintText: context.strings.email,
                     keyboardType: TextInputType.emailAddress,
-                    textInputAction: TextInputAction.next,
-                    autoValidateMode: AutovalidateMode.onUserInteraction,
+                    enabled: false,
                     prefixIcon: SvgPicture.asset(AppIcons.icMail),
-                    validator: (value) =>
-                        context.validator.validateEmail(value),
                   ),
                   SizedBox(height: 16),
                   Text(
