@@ -69,7 +69,7 @@ class _GalleryContentWidget extends StatelessWidget {
           splashColor: Colors.transparent,
           onTap: () {
             cubit.selected.value = item.path;
-            context.pop(item);
+            context.pop(item.path);
           },
           child: _CoverImageWidget(key: ValueKey(item), item: item),
         );
