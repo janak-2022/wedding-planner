@@ -26,20 +26,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
       backgroundColor: Colors.white,
       bottomNavigationBar: BlocBuilder<ProfileCubit, ProfileState>(
         builder: (context, state) {
-          return state.maybeWhen(
-            success: (_) => BottomContainerWidget(
-              child: ButtonWidget.elevated(
+          return BottomContainerWidget(
+            child: state.maybeWhen(
+              success: (data) => ButtonWidget.elevated(
                 text: context.strings.save,
+                onPressed: () => cubit.onUpdateProfile(context, data),
+              ),
+              orElse: () => ButtonWidget.elevated(
+                text: context.strings.save,
+                state: state.maybeWhen(
+                  submit: () => ButtonState.loading,
+                  loading: () => ButtonState.disable,
+                  orElse: () => ButtonState.enable,
+                ),
                 onPressed: () {},
               ),
             ),
-            orElse: () => SizedBox.shrink(),
           );
         },
       ),
       body: BlocBuilder<ProfileCubit, ProfileState>(
         buildWhen: (_, state) => state.maybeWhen(
           refresh: () => false,
+          submit: () => false,
           orElse: () => true,
         ),
         builder: (context, state) {
@@ -149,9 +158,9 @@ class _PartnerDetailsWidget extends StatelessWidget {
                   flex: 4,
                   child: InputTextWidget(
                     controller: cubit.partnerName1,
-                    hintText: snapshot?.label == context.strings.groom
+                    hintText: snapshot == PartnerType.groom
                         ? context.strings.enterGroomName
-                        : snapshot?.label == context.strings.bride
+                        : snapshot == PartnerType.bride
                         ? context.strings.enterBrideName
                         : context.strings.enterName,
                     autoValidateMode: AutovalidateMode.onUserInteraction,
@@ -190,9 +199,9 @@ class _PartnerDetailsWidget extends StatelessWidget {
                   flex: 4,
                   child: InputTextWidget(
                     controller: cubit.partnerName2,
-                    hintText: snapshot?.label == context.strings.groom
+                    hintText: snapshot == PartnerType.groom
                         ? context.strings.enterGroomName
-                        : snapshot?.label == context.strings.bride
+                        : snapshot == PartnerType.bride
                         ? context.strings.enterBrideName
                         : context.strings.enterName,
                     autoValidateMode: AutovalidateMode.onUserInteraction,
@@ -224,16 +233,12 @@ class _WeddingYearWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<ProfileCubit>();
 
-    final years = List.generate(5, (index) {
-      return (DateTime.now().year + index).toString();
-    });
-
     return ValueListenableBuilder(
       valueListenable: cubit.year,
       builder: (context, snapshot, _) {
         return YearPickerWidget(
-          selected: int.tryParse(snapshot ?? ''),
-          onYearChange: (value) => cubit.year.value = value.toString(),
+          selected: snapshot,
+          onYearChange: (value) => cubit.year.value = value,
         );
       },
     );
@@ -247,26 +252,19 @@ class _WeddingSeasonWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<ProfileCubit>();
 
-    final seasons = [
-      context.strings.summer,
-      context.strings.winter,
-      context.strings.autumn,
-      context.strings.spring,
-    ];
-
     return ValueListenableBuilder(
       valueListenable: cubit.season,
       builder: (context, snapshot, _) {
-        return CustomFormDropdownButton2<String>(
+        return CustomFormDropdownButton2<WeddingSeason>(
           value: snapshot,
           hint: context.strings.season,
           hintIcon: SvgPicture.asset(AppIcons.icSeason),
-          dropdownItems: seasons,
+          dropdownItems: WeddingSeason.values,
           itemBuilder: (item, index) {
             return SizedBox(
               width: double.infinity,
               child: Text(
-                item,
+                item.localizedValue(context),
                 style: context.textStyles.textStyle16.copyWith(
                   fontWeight: FontWeight.w500,
                   color: snapshot == item
@@ -282,7 +280,7 @@ class _WeddingSeasonWidget extends StatelessWidget {
                 SvgPicture.asset(AppIcons.icSeason),
                 SizedBox(width: 10),
                 Text(
-                  value,
+                  value.localizedValue(context),
                   style: context.textStyles.textStyle16.copyWith(
                     fontWeight: FontWeight.w500,
                     color: AppColors.cTextDark,
@@ -305,21 +303,19 @@ class _WeddingDayWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<ProfileCubit>();
 
-    final days = [context.strings.monToThurs, context.strings.friToSun];
-
     return ValueListenableBuilder(
       valueListenable: cubit.day,
       builder: (context, snapshot, _) {
-        return CustomFormDropdownButton2<String>(
+        return CustomFormDropdownButton2<WeddingDay>(
           value: snapshot,
           hint: context.strings.day,
           hintIcon: SvgPicture.asset(AppIcons.icDay),
-          dropdownItems: days,
+          dropdownItems: WeddingDay.values,
           itemBuilder: (item, index) {
             return SizedBox(
               width: double.infinity,
               child: Text(
-                item,
+                item.localizedValue(context),
                 style: context.textStyles.textStyle16.copyWith(
                   fontWeight: FontWeight.w500,
                   color: snapshot == item
@@ -335,7 +331,7 @@ class _WeddingDayWidget extends StatelessWidget {
                 SvgPicture.asset(AppIcons.icDay),
                 SizedBox(width: 10),
                 Text(
-                  value,
+                  value.localizedValue(context),
                   style: context.textStyles.textStyle16.copyWith(
                     fontWeight: FontWeight.w500,
                     color: AppColors.cTextDark,

@@ -10,6 +10,7 @@ class ProfileCubit extends Cubit<ProfileState> {
   ProfileCubit(
     this._logoutUc,
     this._getProfileUC,
+    this._updateProfileUC,
     this._deleteAccountUC,
     this._getLocalProfileUC,
     this._authManager,
@@ -17,6 +18,7 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   final LogoutUC _logoutUc;
   final GetProfileUC _getProfileUC;
+  final UpdateProfileUC _updateProfileUC;
   final DeleteAccountUC _deleteAccountUC;
   final GetLocalProfileUC _getLocalProfileUC;
   final SocialAuthManager _authManager;
@@ -26,12 +28,12 @@ class ProfileCubit extends Cubit<ProfileState> {
   final email = TextEditingController();
   final partnerName1 = TextEditingController();
   final partnerName2 = TextEditingController();
-  final partnerType1 = ValueNotifier<RoleItem?>(null);
-  final partnerType2 = ValueNotifier<RoleItem?>(null);
+  final partnerType1 = ValueNotifier<PartnerType?>(null);
+  final partnerType2 = ValueNotifier<PartnerType?>(null);
   final date = ValueNotifier<DateTime?>(null);
-  final year = ValueNotifier<String?>(null);
-  final season = ValueNotifier<String?>(null);
-  final day = ValueNotifier<String?>(null);
+  final year = ValueNotifier<int?>(null);
+  final season = ValueNotifier<WeddingSeason?>(null);
+  final day = ValueNotifier<WeddingDay?>(null);
 
   Future<void> initProfile() async {
     emit(ProfileState.loading());
@@ -69,23 +71,66 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   void _onLoadProfileData(UserProfile data) {
     name.text = data.name;
-
     phone.mobileNumber = data.mobile;
     phone.updateByDialCode(data.countryDialCode);
-
     email.text = data.email;
-    /*partnerName1.text = data.partnerName1;
-    partnerName2.text = data.partnerName2;
-    partnerType1.value = data.partnerType1;
-    partnerType2.value = data.partnerType2;
-    date.value = data.weddingDate;
-    year.value = data.weddingYear;
-    season.value = data.weddingSeason;
-    day.value = data.weddingDay;*/
+
+    partnerType1.value = data.wedding?.partner1;
+    partnerType1.value = data.wedding?.partner2;
+    partnerName1.text = data.wedding?.partner1Name ?? '';
+    partnerName2.text = data.wedding?.partner2Name ?? '';
+
+    date.value = data.wedding?.weddingDate;
+    year.value = data.wedding?.marriageYear;
+    season.value = data.wedding?.season;
+
+    day.value = data.wedding?.days;
   }
 
-  void onUpdateSettings(BuildContext context, {required UserProfile data}) {
-    emit(ProfileState.success(data));
+  Future<void> onUpdateProfile(BuildContext context, UserProfile data) async {
+    emit(ProfileState.submit());
+
+    final partner1Name = partnerName1.text.trim();
+    final partner2Name = partnerName2.text.trim();
+
+    final params = data.copyWith(
+      name: name.text,
+      wedding: data.wedding?.copyWith(
+        partner1: partnerType1.value,
+        partner2: partnerType2.value,
+        partner1Name: partner1Name.isNotEmpty ? partner1Name : null,
+        partner2Name: partner2Name.isNotEmpty ? partner2Name : null,
+        weddingDate: date.value,
+        marriageYear: year.value,
+        season: season.value,
+        days: day.value,
+      ),
+    );
+
+    (await _updateProfileUC(params.params)).fold(
+      (error) {
+        error.message.showToast();
+        emit(ProfileState.success(data));
+      },
+      (response) {
+        emit(ProfileState.success(response));
+      },
+    );
+  }
+
+  Future<void> onUpdateSettings(BuildContext context, UserProfile data) async {
+    LoadingDialog(context).show(cancelable: false);
+
+    (await _updateProfileUC(data.params)).fold(
+      (error) {
+        LoadingDialog(context).hide();
+        emit(ProfileState.failed(error.message));
+      },
+      (response) {
+        LoadingDialog(context).hide();
+        emit(ProfileState.success(response));
+      },
+    );
   }
 
   Future<void> onLogout(BuildContext context) async {

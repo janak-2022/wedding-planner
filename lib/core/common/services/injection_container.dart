@@ -362,7 +362,7 @@ void _diPresentations() {
   _registerFactory(() => AnalyticsCubit(sl(), sl(), sl(), sl()));
 
   // Profile Cubit
-  _registerSingleton(() => ProfileCubit(sl(), sl(), sl(), sl(), sl()));
+  _registerSingleton(() => ProfileCubit(sl(), sl(), sl(), sl(), sl(), sl()));
 
   // Timetable Cubit
   _registerFactory(() => TimetablesCubit(sl(), sl()));
