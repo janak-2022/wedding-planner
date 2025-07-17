@@ -35,6 +35,7 @@ class RoutesNames {
   static const String submitFeedback = 'submitFeedback';
   static const String featureRequest = 'featureRequest';
   static const String gallery = 'gallery';
+  static const String notification = 'notification';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -408,6 +409,22 @@ class FeatureRequestRoute extends GoRouteData with _$FeatureRequestRoute {
     return BlocProvider(
       create: (context) => sl<FeatureRequestCubit>(),
       child: sl<FeatureRequestScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<NotificationRoute>(
+  name: RoutesNames.notification,
+  path: '${RoutesNames.root}${RoutesNames.notification}',
+)
+class NotificationRoute extends GoRouteData with _$NotificationRoute {
+  const NotificationRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<NotificationCubit>(),
+      child: sl<NotificationScreen>(),
     );
   }
 }

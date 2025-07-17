@@ -444,4 +444,5 @@ void _diPresentations() {
   _registerSingleton(ContactUsScreen.new);
   _registerSingleton(SubmitFeedbackScreen.new);
   _registerSingleton(FeatureRequestScreen.new);
+  _registerSingleton(NotificationScreen.new);
 }
