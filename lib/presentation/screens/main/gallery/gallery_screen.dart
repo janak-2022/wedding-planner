@@ -50,13 +50,13 @@ class _GalleryScreenState extends State<GalleryScreen> {
 class _GalleryContentWidget extends StatelessWidget {
   const _GalleryContentWidget({required this.items});
 
-  final List<String> items;
+  final List<GalleryImage> items;
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<GalleryCubit>();
 
-    return FlexibleGridViewPlus<String>.builder(
+    return FlexibleGridViewPlus<GalleryImage>.builder(
       axisCount: context.isTablet
           ? GridLayoutEnum.threeElementsInRow
           : GridLayoutEnum.twoElementsInRow,
@@ -68,10 +68,10 @@ class _GalleryContentWidget extends StatelessWidget {
         return InkWell(
           splashColor: Colors.transparent,
           onTap: () {
-            cubit.selected.value = item;
+            cubit.selected.value = item.path;
             context.pop(item);
           },
-          child: _CoverImageWidget(key: ValueKey(item), image: item),
+          child: _CoverImageWidget(key: ValueKey(item), item: item),
         );
       },
     );
@@ -79,9 +79,9 @@ class _GalleryContentWidget extends StatelessWidget {
 }
 
 class _CoverImageWidget extends StatelessWidget {
-  const _CoverImageWidget({super.key, required this.image});
+  const _CoverImageWidget({super.key, required this.item});
 
-  final String image;
+  final GalleryImage item;
 
   @override
   Widget build(BuildContext context) {
@@ -94,9 +94,9 @@ class _CoverImageWidget extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(10),
           child: CachedNetworkImage(
-            imageUrl: image,
+            imageUrl: item.path,
             fit: BoxFit.cover,
-            cacheKey: image,
+            cacheKey: item.id,
             cacheManager: CachedNetworkImageProvider.defaultCacheManager,
             fadeInDuration: const Duration(milliseconds: 200),
             fadeOutDuration: const Duration(milliseconds: 200),
@@ -126,7 +126,7 @@ class _CoverImageWidget extends StatelessWidget {
         return Stack(
           children: [
             child ?? SizedBox.shrink(),
-            snapshot == image
+            snapshot == item.path
                 ? Padding(
                     padding: const EdgeInsets.all(6),
                     child: SvgPicture.asset(
