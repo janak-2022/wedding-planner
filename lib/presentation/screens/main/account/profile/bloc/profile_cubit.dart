@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'profile_cubit.freezed.dart';
@@ -114,6 +115,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       },
       (response) {
         emit(ProfileState.success(response));
+        context.pop();
       },
     );
   }

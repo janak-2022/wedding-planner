@@ -22,7 +22,7 @@ class SettingsScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            SizedBox(height: 16),
+            SizedBox(height: 10),
             Row(
               children: [
                 Expanded(child: _LanguageDropDownWidget()),
@@ -37,7 +37,7 @@ class SettingsScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            SizedBox(height: 16),
+            SizedBox(height: 10),
             BuildMenuSection(
               items: [
                 BuildMenuItem(
@@ -66,7 +66,7 @@ class SettingsScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            SizedBox(height: 16),
+            SizedBox(height: 10),
             BuildMenuSection(
               items: [
                 BuildMenuItem(
@@ -109,7 +109,7 @@ class SettingsScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            SizedBox(height: 16),
+            SizedBox(height: 10),
             BuildMenuSection(
               items: [
                 BuildMenuItem(
@@ -146,7 +146,7 @@ class SettingsScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
             ),
-            SizedBox(height: 16),
+            SizedBox(height: 10),
             BuildMenuSection(
               items: [
                 BuildMenuItem(
