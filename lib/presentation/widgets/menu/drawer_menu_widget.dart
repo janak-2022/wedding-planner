@@ -33,7 +33,11 @@ class DrawerMenuWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 56),
-          _BuildProfileSection(),
+          InkWell(
+            splashColor: Colors.transparent,
+            onTap: () => ProfileRoute().push<void>(context),
+            child: _BuildProfileSection(),
+          ),
           Divider(),
           Expanded(
             child: ListView(
