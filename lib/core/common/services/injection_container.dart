@@ -193,6 +193,7 @@ void _diUseCases() {
   _registerSingleton(() => ValidateCodeUC(sl()));
   _registerSingleton(() => ForgotPasswordUC(sl()));
   _registerSingleton(() => ResetPasswordUC(sl()));
+  _registerSingleton(() => ChangePasswordUC(sl()));
 
   // Settings Use Cases
   _registerSingleton(() => SetLanguageCurrencyUC(sl()));
@@ -315,7 +316,7 @@ void _diPresentations() {
   _registerFactory(() => CurrencyCubit(sl(), sl()));
   _registerFactory(() => RegisterCubit());
   _registerFactory(() => PhoneCubit(sl(), sl(), sl(), sl(), sl(), sl()));
-  _registerFactory(() => PasswordCubit(sl()));
+  _registerFactory(() => PasswordCubit(sl(), sl()));
   _registerFactory(() => OnboardingQuestionsCubit(sl()));
 
   _registerSingleton(() => TableCubit(sl(), sl(), sl()));
@@ -388,6 +389,7 @@ void _diPresentations() {
   _registerSingleton(PhoneNumberScreen.new);
   _registerSingleton(PhoneVerifyScreen.new);
   _registerSingleton(ResetPasswordScreen.new);
+  _registerSingleton(ChangePasswordScreen.new);
   _registerSingleton(OnboardingQuestionsScreen.new);
 
   // Categories Screen

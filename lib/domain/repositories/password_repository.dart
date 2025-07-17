@@ -6,4 +6,6 @@ abstract interface class PasswordRepository {
   ResultFuture<BaseResponse> forgotPassword(VerificationParams params);
 
   ResultFuture<BaseResponse> resetPassword(VerificationParams params);
+
+  ResultFuture<BaseResponse> changePassword(PasswordParams params);
 }

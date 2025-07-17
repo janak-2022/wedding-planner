@@ -24,6 +24,7 @@ class RoutesNames {
   static const String phoneNumber = "phone-number";
   static const String phoneVerify = "phone-verify";
   static const String resetPassword = "reset-password";
+  static const String changePassword = "change-password";
   static const String onboardingQuestions = "onboarding-questions";
   static const String imageView = 'image-view';
   static const String account = 'account';
@@ -201,6 +202,22 @@ class ResetPasswordRoute extends GoRouteData with _$ResetPasswordRoute {
     return BlocProvider(
       create: (context) => sl<PasswordCubit>(),
       child: sl<ResetPasswordScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<ChangePasswordRoute>(
+  name: RoutesNames.changePassword,
+  path: '${RoutesNames.root}${RoutesNames.changePassword}',
+)
+class ChangePasswordRoute extends GoRouteData with _$ChangePasswordRoute {
+  const ChangePasswordRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<PasswordCubit>(),
+      child: sl<ChangePasswordScreen>(),
     );
   }
 }

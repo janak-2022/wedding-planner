@@ -29,19 +29,23 @@ const _prefixWeddingBudget = '$_prefixWedding/${pkWId}/budget';
 const _prefixWeddingSupplier = '$_prefixWedding/${pkWId}/supplier';
 const _prefixWeddingTimetable = '$_prefixWedding/${pkWId}/time-table';
 
-// Auth EndPoints
+// Auth API
 const epLogin = '$_prefixAppAuth/login';
 const epSignUp = '$_prefixAppAuth/signup';
 const epSocialLogin = '$_prefixAppAuth/social-login';
 const epSocialSignUp = '$_prefixAppAuth/social-signup';
-const epProfile = '$_prefixUserProfile/me';
-const epProfileUpdate = '$_prefixUserProfile';
 const epVerifyCode = '$_prefixAppAuth/verify-user';
 const epResendCode = '$_prefixAppAuth/verify-user/resend';
 const epValidateCode = '$_prefixAppAuth/validate-otp';
 const epForgotPassword = '$_prefixAppAuth/forgot-password';
 const epResetPassword = '$_prefixAppAuth/reset-password';
+
+// Profile API
+const epProfile = '$_prefixUserProfile/me';
+const epProfileUpdate = '$_prefixUserProfile';
 const epLogout = '$_prefixUserProfile/logout';
+const epChangePassword = '$_prefixUserProfile/change-password';
+
 
 // Table API
 const epTables = '$_prefixWeddingGuest/table';

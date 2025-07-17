@@ -23,6 +23,10 @@ abstract interface class Translation {
 
   String get erPasswordInvalid;
 
+  String get erNewPasswordEmpty;
+
+  String get erNewPasswordSameAsOld;
+
   String get erNameEmpty;
 
   String get erPhoneNumberEmpty;
@@ -40,6 +44,10 @@ abstract interface class Translation {
   String get password;
 
   String get confirmPassword;
+
+  String get newPassword;
+
+  String get oldPassword;
 
   String get doYouHaveAnyInvitationCode;
 

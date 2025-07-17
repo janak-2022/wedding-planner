@@ -46,9 +46,9 @@ class ProfileRepositoryImpl implements ProfileRepository {
   }
 
   @override
-  ResultFuture<BaseResponse> updateProfile(UserProfile profile) async {
+  ResultFuture<BaseResponse> updateProfile(UserProfile params) async {
     try {
-      final result = await _dataSource.updateProfile(profile);
+      final result = await _dataSource.updateProfile(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));

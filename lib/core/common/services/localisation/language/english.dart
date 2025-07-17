@@ -50,6 +50,12 @@ class English implements Translation {
       'Password must be at least 8 characters long, with at least one uppercase letter, one lowercase letter, one number, and one special character.';
 
   @override
+  String get erNewPasswordEmpty => 'New password cannot be empty';
+
+  @override
+  String get erNewPasswordSameAsOld => 'New password cannot be same as old password';
+
+  @override
   String get signupTitle => 'Create your account';
 
   @override
@@ -67,6 +73,12 @@ class English implements Translation {
 
   @override
   String get confirmPassword => 'Confirm Password';
+
+  @override
+  String get newPassword => 'New Password';
+
+  @override
+  String get oldPassword => 'Old Password';
 
   @override
   String get doYouHaveAnyInvitationCode => 'Do you have any invitation code?';

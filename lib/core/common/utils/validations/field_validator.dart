@@ -46,6 +46,26 @@ class Validator {
     return null;
   }
 
+  String? validateNewPassword(String? password, String? newPassword) {
+    if (newPassword == null || newPassword.isEmpty) {
+      return _context.strings.erNewPasswordEmpty;
+    }
+
+    final regex = RegExp(
+      r'^(?=.*?[A-Z])(?=(.*[a-z])+)(?=(.*\d)+)(?=(.*\W)+)(?!.*\s).{8,}$',
+    );
+
+    if (!regex.hasMatch(newPassword)) {
+      return _context.strings.erPasswordInvalid;
+    }
+
+    if (password != null && password == newPassword) {
+      return _context.strings.erNewPasswordSameAsOld;
+    }
+
+    return null;
+  }
+
   String? validateConfirmPassword(String? password, String? confirmPassword) {
     if (confirmPassword == null || confirmPassword.isEmpty) {
       return _context.strings.erConfirmPasswordEmpty;

@@ -6,6 +6,8 @@ abstract interface class PasswordDataSource {
   Future<BaseResponse> forgotPassword(VerificationParams params);
 
   Future<BaseResponse> resetPassword(VerificationParams params);
+
+  Future<BaseResponse> changePassword(PasswordParams params);
 }
 
 class PasswordDataSourceImpl implements PasswordDataSource {
@@ -35,6 +37,22 @@ class PasswordDataSourceImpl implements PasswordDataSource {
       final response = await request<BaseResponse>(_networkInfo, () {
         return _apis.resetPassword(params);
       });
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaseResponse> changePassword(PasswordParams params) async {
+    try {
+      final response = await request<BaseResponse>(
+        _networkInfo,
+        () => _apis.changePassword(params),
+      );
 
       return response;
     } on ApiException {

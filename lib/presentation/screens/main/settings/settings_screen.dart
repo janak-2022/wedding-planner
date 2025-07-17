@@ -51,7 +51,7 @@ class SettingsScreen extends StatelessWidget {
                 _BuildMenuItem(
                   label: context.strings.changePassword,
                   icon: AppIcons.icLock,
-                  onMenuTap: () {},
+                  onMenuTap: () => ChangePasswordRoute().push<void>(context),
                 ),
                 _BuildMenuItem(
                   label: context.strings.customizeCategories,

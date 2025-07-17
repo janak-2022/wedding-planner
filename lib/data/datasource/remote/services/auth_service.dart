@@ -50,6 +50,11 @@ abstract class AuthService {
     @Body() VerificationParams params,
   );
 
+  @PATCH(epChangePassword)
+  Future<HttpResponse<BaseResponse>> changePassword(
+    @Body() PasswordParams params,
+  );
+
   @PUT(epProfileUpdate)
   Future<HttpResponse<BaseResponse>> updateProfile(
     @Body() UserProfile params,

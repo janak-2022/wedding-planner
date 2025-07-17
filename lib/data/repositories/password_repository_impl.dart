@@ -29,4 +29,18 @@ class PasswordRepositoryImpl implements PasswordRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<BaseResponse> changePassword(PasswordParams params) async {
+    try {
+      final result = await _dataSource.changePassword(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    } on CacheException catch (e) {
+      return Left(Failure.fromCacheException(e));
+    }
+  }
 }

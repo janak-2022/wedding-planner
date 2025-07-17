@@ -9,7 +9,7 @@ abstract interface class ProfileRepository {
 
   ResultFuture<UserProfile> getLocalProfile();
 
-  ResultFuture<BaseResponse> updateProfile(UserProfile profile);
+  ResultFuture<BaseResponse> updateProfile(UserProfile params);
 
   ResultFuture<bool> deleteAccount();
 }
