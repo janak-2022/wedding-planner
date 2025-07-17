@@ -19,8 +19,11 @@ class ChangePasswordScreen extends StatelessWidget {
             child: Form(
               key: cubit.formKey,
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
+                  const SizedBox(height: 30),
+                  SvgPicture.asset(AppImages.imgChangePassword, width: 192, height: 192),
+                  const SizedBox(height: 40),
                   InputTextWidget(
                     controller: cubit.password,
                     hintText: context.strings.oldPassword,
