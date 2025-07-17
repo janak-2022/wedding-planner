@@ -448,4 +448,5 @@ void _diPresentations() {
   _registerSingleton(NotificationsScreen.new);
   _registerSingleton(NotificationSettingsScreen.new);
   _registerSingleton(PlanTogetherScreen.new);
+  _registerSingleton(InviteCollaboratorScreen.new);
 }

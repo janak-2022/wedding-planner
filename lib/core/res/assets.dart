@@ -147,6 +147,7 @@ class AppImages {
       'assets/images/img_no_guest_result_found.svg';
   static const imgNoTimetableData = 'assets/images/img_no_timetable.svg';
   static const imgChangePassword = 'assets/images/img_change_password.svg';
+  static const imgInviteCollaborator = 'assets/images/img_invite_collaborator.svg';
 
   static const impTemplate1 = 'assets/images/img_template_1.png';
   static const impTemplate2 = 'assets/images/img_template_2.png';

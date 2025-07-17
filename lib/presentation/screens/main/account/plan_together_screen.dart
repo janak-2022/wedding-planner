@@ -18,7 +18,8 @@ class PlanTogetherScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.inviteCollaborators,
                   icon: AppIcons.icInviteCollaborator,
-                  onMenuTap: () {},
+                  onMenuTap: () =>
+                      InviteCollaboratorRoute().push<void>(context),
                 ),
                 BuildMenuItem(
                   label: context.strings.redeemInvitations,

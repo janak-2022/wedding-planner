@@ -38,6 +38,7 @@ class RoutesNames {
   static const String notifications = 'notifications';
   static const String notificationSettings = 'notification-settings';
   static const String planTogether = 'plan-together';
+  static const String inviteCollaborator = 'invite-collaborator';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -458,6 +459,20 @@ class PlanTogetherRoute extends GoRouteData with _$PlanTogetherRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return sl<PlanTogetherScreen>();
+  }
+}
+
+@TypedGoRoute<InviteCollaboratorRoute>(
+  name: RoutesNames.inviteCollaborator,
+  path: '${RoutesNames.root}${RoutesNames.inviteCollaborator}',
+)
+class InviteCollaboratorRoute extends GoRouteData
+    with _$InviteCollaboratorRoute {
+  const InviteCollaboratorRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return sl<InviteCollaboratorScreen>();
   }
 }
 

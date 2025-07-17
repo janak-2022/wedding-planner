@@ -1801,4 +1801,11 @@ class English implements Translation {
 
   @override
   String get myEarnings => 'My Earnings';
+
+  @override
+  String get addCollaborator => 'Add Collaborator';
+
+  @override
+  String get addCollaboratorMessage =>
+      'Add your partner or Guests to start collaborators with them';
 }
