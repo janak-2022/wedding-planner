@@ -447,4 +447,5 @@ void _diPresentations() {
   _registerSingleton(FeatureRequestScreen.new);
   _registerSingleton(NotificationsScreen.new);
   _registerSingleton(NotificationSettingsScreen.new);
+  _registerSingleton(PlanTogetherScreen.new);
 }

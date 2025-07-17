@@ -39,9 +39,9 @@ class DrawerMenuWidget extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
               children: [
-                _BuildSection(
+                BuildMenuSection(
                   items: [
-                    _BuildNavItem(
+                    _DrawerMenuItemWidget(
                       label: context.strings.home,
                       icon: AppIcons.icHomeInactive,
                       activeIcon: AppIcons.icHomeActive,
@@ -51,7 +51,7 @@ class DrawerMenuWidget extends StatelessWidget {
                         HomeRoute().go(context);
                       },
                     ),
-                    _BuildNavItem(
+                    _DrawerMenuItemWidget(
                       label: context.strings.checklist,
                       icon: AppIcons.icChecklistInactive,
                       activeIcon: AppIcons.icChecklistActive,
@@ -61,7 +61,7 @@ class DrawerMenuWidget extends StatelessWidget {
                         ChecklistRoute().go(context);
                       },
                     ),
-                    _BuildNavItem(
+                    _DrawerMenuItemWidget(
                       label: context.strings.guestList,
                       icon: AppIcons.icGuestsInactive,
                       activeIcon: AppIcons.icGuestsActive,
@@ -71,7 +71,7 @@ class DrawerMenuWidget extends StatelessWidget {
                         GuestsRoute().go(context);
                       },
                     ),
-                    _BuildNavItem(
+                    _DrawerMenuItemWidget(
                       label: context.strings.budget,
                       icon: AppIcons.icBudgetInactive,
                       activeIcon: AppIcons.icBudgetActive,
@@ -81,7 +81,7 @@ class DrawerMenuWidget extends StatelessWidget {
                         BudgetRoute().go(context);
                       },
                     ),
-                    _BuildNavItem(
+                    _DrawerMenuItemWidget(
                       label: context.strings.supplier,
                       icon: AppIcons.icSupplierInactive,
                       activeIcon: AppIcons.icSupplierActive,
@@ -91,7 +91,7 @@ class DrawerMenuWidget extends StatelessWidget {
                         SupplierRoute().go(context);
                       },
                     ),
-                    _BuildNavItem(
+                    _DrawerMenuItemWidget(
                       label: context.strings.countdown,
                       icon: AppIcons.icCountdown,
                       activeIcon: AppIcons.icCountdown,
@@ -101,7 +101,7 @@ class DrawerMenuWidget extends StatelessWidget {
                         _onLoadPreviousTheme();
                       },
                     ),
-                    _BuildNavItem(
+                    _DrawerMenuItemWidget(
                       label: context.strings.timetable,
                       icon: AppIcons.icTimetable,
                       activeIcon: AppIcons.icTimetable,
@@ -111,13 +111,13 @@ class DrawerMenuWidget extends StatelessWidget {
                         _onLoadPreviousTheme();
                       },
                     ),
-                    _BuildNavItem(
+                    _DrawerMenuItemWidget(
                       label: context.strings.notes,
                       icon: AppIcons.icNote,
                       activeIcon: AppIcons.icNote,
                       onMenuTap: () async {},
                     ),
-                    _BuildNavItem(
+                    _DrawerMenuItemWidget(
                       label: context.strings.usefulInformation,
                       icon: AppIcons.icUsefulInformation,
                       activeIcon: AppIcons.icUsefulInformation,
@@ -126,9 +126,9 @@ class DrawerMenuWidget extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 16),
-                _BuildSection(
+                BuildMenuSection(
                   items: [
-                    _BuildNavItem(
+                    _DrawerMenuItemWidget(
                       label: context.strings.myAccount,
                       icon: AppIcons.icMyAccount,
                       activeIcon: AppIcons.icMyAccount,
@@ -138,13 +138,13 @@ class DrawerMenuWidget extends StatelessWidget {
                         _onLoadPreviousTheme();
                       },
                     ),
-                    _BuildNavItem(
+                    _DrawerMenuItemWidget(
                       label: context.strings.planTogether,
                       icon: AppIcons.icPlanTogether,
                       activeIcon: AppIcons.icPlanTogether,
                       onMenuTap: () async {},
                     ),
-                    _BuildNavItem(
+                    _DrawerMenuItemWidget(
                       label: context.strings.settingManagement,
                       icon: AppIcons.icSetting,
                       activeIcon: AppIcons.icSetting,
@@ -164,7 +164,7 @@ class DrawerMenuWidget extends StatelessWidget {
                   onTap: () {},
                 ),
                 const SizedBox(height: 16),
-                _BuildFooter(),
+                DrawerFooterWidget(),
               ],
             ),
           ),
@@ -231,25 +231,8 @@ class _BuildProfileSection extends StatelessWidget {
   }
 }
 
-class _BuildSection extends StatelessWidget {
-  const _BuildSection({required this.items});
-
-  final List<Widget> items;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.all(Radius.circular(10)),
-      ),
-      child: Column(children: items),
-    );
-  }
-}
-
-class _BuildNavItem extends StatelessWidget {
-  const _BuildNavItem({
+class _DrawerMenuItemWidget extends StatelessWidget {
+  const _DrawerMenuItemWidget({
     required this.label,
     required this.icon,
     required this.activeIcon,
@@ -290,8 +273,8 @@ class _BuildNavItem extends StatelessWidget {
   }
 }
 
-class _BuildFooter extends StatelessWidget {
-  const _BuildFooter();
+class DrawerFooterWidget extends StatelessWidget {
+  const DrawerFooterWidget();
 
   @override
   Widget build(BuildContext context) {

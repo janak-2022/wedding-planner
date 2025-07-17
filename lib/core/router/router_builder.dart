@@ -37,6 +37,7 @@ class RoutesNames {
   static const String featureRequest = 'featureRequest';
   static const String notifications = 'notifications';
   static const String notificationSettings = 'notification-settings';
+  static const String planTogether = 'plan-together';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -444,6 +445,19 @@ class NotificationSettingsRoute extends GoRouteData
       create: (context) => sl<NotificationCubit>(),
       child: sl<NotificationSettingsScreen>(),
     );
+  }
+}
+
+@TypedGoRoute<PlanTogetherRoute>(
+  name: RoutesNames.planTogether,
+  path: '${RoutesNames.root}${RoutesNames.planTogether}',
+)
+class PlanTogetherRoute extends GoRouteData with _$PlanTogetherRoute {
+  const PlanTogetherRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return sl<PlanTogetherScreen>();
   }
 }
 

@@ -1142,4 +1142,10 @@ abstract interface class Translation {
   String get dueDateNotificationsTitle;
 
   String get dueDateNotificationsSubtitle;
+
+  String get inviteCollaborators;
+
+  String get redeemInvitations;
+
+  String get myEarnings;
 }

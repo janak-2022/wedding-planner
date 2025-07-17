@@ -1792,4 +1792,13 @@ class English implements Translation {
 
   @override
   String get dueDateNotificationsSubtitle => 'For daily update you will get it';
+
+  @override
+  String get inviteCollaborators => 'Invite Collaborators';
+
+  @override
+  String get redeemInvitations => 'Redeem Invitations';
+
+  @override
+  String get myEarnings => 'My Earnings';
 }

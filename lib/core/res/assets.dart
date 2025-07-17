@@ -93,6 +93,7 @@ class AppIcons {
   static const icPlanTogether = 'assets/icons/ic_plan_together.svg';
   static const icSetting = 'assets/icons/ic_setting.svg';
   static const icBuyPremium = 'assets/icons/ic_buy_premium.svg';
+  static const icBuyPremiumStar = 'assets/icons/ic_buy_premium_star.svg';
   static const icInvitePremium = 'assets/icons/ic_invite_premium.svg';
   static const icDrawerAppLogo = 'assets/icons/ic_drawer_app_logo.svg';
   static const icInstagram = 'assets/icons/ic_instagram.svg';
@@ -125,6 +126,10 @@ class AppIcons {
   static const icAboutUs = 'assets/icons/ic_about_us.svg';
   static const icDeleteOutline = 'assets/icons/ic_delete_outline.svg';
   static const icDeleteAccount = 'assets/icons/ic_delete_account.svg';
+
+  static const icInviteCollaborator = 'assets/icons/ic_invite_collaborator.svg';
+  static const icRedeemInvitation = 'assets/icons/ic_redeem_invitation.svg';
+  static const icMyEarnings = 'assets/icons/ic_my_earnings.svg';
 }
 
 class AppImages {
