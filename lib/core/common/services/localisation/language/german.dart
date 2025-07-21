@@ -1875,4 +1875,7 @@ class German implements Translation {
 
   @override
   String get orScanQrCode => 'OR SCAN QR CODE';
+
+  @override
+  String get invitationCodeCopied => 'Invitation Code Copied';
 }

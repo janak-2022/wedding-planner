@@ -1192,4 +1192,6 @@ abstract interface class Translation {
   String get sendInvite;
 
   String get orScanQrCode;
+
+  String get invitationCodeCopied;
 }
