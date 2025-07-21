@@ -13,9 +13,11 @@ class EarningsYearTabWidget extends StatelessWidget {
       valueListenable: cubit.earningsData,
       builder: (context, snapshot, _) {
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             EarningsGraphWidget(
               labels: List.generate(12, (i) => i.toMonthName()),
+              totalAmount: '20000',
               data: snapshot,
             ),
           ],

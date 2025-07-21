@@ -15,34 +15,11 @@ class EarningsMonthTabWidget extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Container(
-              color: Theme.of(context).primaryColor,
-              child: Column(
-                children: [
-                  SizedBox(height: 30),
-                  CurrencyBuilderWidget(
-                    builder: (context, data) => Text(
-                      '${data.symbol}20,000',
-                      style: context.textStyles.textStyle30.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    context.strings.totalEarning,
-                    style: context.textStyles.textStyle12.copyWith(
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
-            ),
             EarningsGraphWidget(
               labels: List.generate(12, (i) => i.toMonthName()),
+              totalAmount: '20000',
               data: snapshot,
             ),
-            Container(color: Theme.of(context).primaryColor, height: 10),
           ],
         );
       },

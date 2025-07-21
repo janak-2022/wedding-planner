@@ -7,96 +7,120 @@ class EarningsGraphWidget extends StatelessWidget {
     super.key,
     required this.labels,
     required this.data,
+    required this.totalAmount,
   });
 
   final List<String> labels;
   final List<FlSpot> data;
+  final String totalAmount;
 
   @override
   Widget build(BuildContext context) {
-    // 1. Calculate max and min from data
-    final double maxY =
-        (data.map((e) => e.y).reduce((a, b) => a > b ? a : b) * 1.2)
-            .ceilToDouble();
-    final double minY =
-        (data.map((e) => e.y).reduce((a, b) => a < b ? a : b) * 0.8)
-            .floorToDouble();
+    final fullData = List.generate(12, (index) {
+      final existing = data.firstWhere(
+        (e) => e.x.toInt() == index,
+        orElse: () => FlSpot(index.toDouble(), 0),
+      );
+      return FlSpot(index.toDouble(), existing.y);
+    });
 
-    return AspectRatio(
-      aspectRatio: 2,
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        physics: const ClampingScrollPhysics(),
-        child: Container(
-          width: labels.length * 40,
-          color: Theme.of(context).primaryColor,
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: LineChart(
-            LineChartData(
-              minY: minY,
-              maxY: maxY,
-              gridData: FlGridData(show: false),
-              titlesData: FlTitlesData(
-                leftTitles: AxisTitles(
-                  sideTitles: SideTitles(showTitles: false),
+    final maxY = (data.map((e) => e.y).fold(0.0, (a, b) => a > b ? a : b) * 1.2)
+        .ceilToDouble();
+
+    return Container(
+      color: Theme.of(context).primaryColor,
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        children: [
+          CurrencyBuilderWidget(
+            builder: (context, data) {
+              return Text(
+                '${data.symbol}$totalAmount',
+                style: context.textStyles.textStyle30.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
                 ),
-                rightTitles: AxisTitles(
-                  sideTitles: SideTitles(showTitles: false),
-                ),
-                topTitles: AxisTitles(
-                  sideTitles: SideTitles(showTitles: false),
-                ),
-                bottomTitles: AxisTitles(
-                  sideTitles: SideTitles(
-                    showTitles: true,
-                    getTitlesWidget: (value, meta) {
-                      final index = value.toInt();
-                      if ((value - index).abs() < 0.01 &&
-                          index >= 0 &&
-                          index < labels.length) {
+              );
+            },
+          ),
+          const SizedBox(height: 4),
+          Text(
+            context.strings.totalEarning,
+            style: context.textStyles.textStyle12.copyWith(
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(height: 24),
+          AspectRatio(
+            aspectRatio: 1.7,
+            child: LineChart(
+              LineChartData(
+                minX: 0,
+                maxX: 11,
+                minY: 0,
+                maxY: maxY > 0 ? maxY : 100,
+                backgroundColor: Colors.transparent,
+                gridData: FlGridData(show: false),
+                borderData: FlBorderData(show: false),
+                titlesData: FlTitlesData(
+                  leftTitles: AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  topTitles: AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  rightTitles: AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  bottomTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      reservedSize: 30,
+                      interval: 1,
+                      getTitlesWidget: (value, meta) {
+                        final index = value.toInt();
+
                         return Padding(
-                          padding: const EdgeInsets.only(top: 10),
+                          padding: const EdgeInsets.only(top: 16),
                           child: Text(
                             labels[index],
                             style: context.textStyles.textStyle12.copyWith(
+                              fontWeight: FontWeight.w500,
                               color: Colors.white,
                             ),
                           ),
                         );
-                      }
-                      return const SizedBox.shrink();
-                    },
-                    reservedSize: 30,
+                      },
+                    ),
                   ),
                 ),
+                lineBarsData: [
+                  LineChartBarData(
+                    spots: fullData,
+                    isCurved: true,
+                    color: Colors.white,
+                    barWidth: 2,
+                    isStrokeCapRound: true,
+                    belowBarData: BarAreaData(show: false),
+                    dotData: FlDotData(
+                      show: true,
+                      getDotPainter: (spot, percent, barData, index) {
+                        final isReal = data.any((e) => e.x == spot.x && e.y == spot.y && e.y != 0);
+                        if (!isReal) return FlDotCirclePainter(radius: 0);
+                        return FlDotCirclePainter(
+                          radius: 4,
+                          color: Colors.white,
+                          strokeWidth: 2,
+                          strokeColor: Colors.white,
+                        );
+                      },
+                    ),
+                  ),
+                ],
               ),
-              borderData: FlBorderData(show: false),
-              lineBarsData: [
-                LineChartBarData(
-                  spots: data,
-                  isCurved: true,
-                  color: Colors.white,
-                  barWidth: 1,
-                  dotData: FlDotData(
-                    show: true,
-                    getDotPainter: (spot, percent, barData, index) {
-                      return FlDotCirclePainter(
-                        radius: 4,
-                        color: Colors.white,
-                        strokeWidth: 2,
-                        strokeColor: Colors.white,
-                      );
-                    },
-                  ),
-                  belowBarData: BarAreaData(
-                    show: true,
-                    color: AppColors.greenPrimary.withValues(alpha: 0.2),
-                  ),
-                ),
-              ],
             ),
           ),
-        ),
+        ],
       ),
     );
   }

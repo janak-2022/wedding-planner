@@ -15,18 +15,9 @@ class EarningsCubit extends Cubit<EarningsState> {
   final totalEarnings = ValueNotifier('€150.00');
 
   final earningsData = ValueNotifier<List<FlSpot>>([
-    const FlSpot(0, 30),
     const FlSpot(1, 45),
     const FlSpot(2, 35),
-    const FlSpot(3, 50),
-    const FlSpot(4, 40),
-    const FlSpot(5, 60),
-    const FlSpot(6, 55),
-    const FlSpot(7, 70),
-    const FlSpot(8, 70),
-    const FlSpot(9, 70),
-    const FlSpot(10, 70),
-    const FlSpot(11, 70),
+    const FlSpot(3, 150),
   ]);
 
   final transactions = ValueNotifier<List<TransactionData>>([
