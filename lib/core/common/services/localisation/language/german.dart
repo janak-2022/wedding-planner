@@ -1853,4 +1853,15 @@ class German implements Translation {
 
   @override
   String get update => 'Update';
+
+  @override
+  String get redeemInvitation => 'Redeem Invitation';
+
+  @override
+  String get redeemInvitationMessage =>
+      'Please enter the invitation code to start collaborating with your love one.';
+
+  @override
+  String get redeemInvitationTimer =>
+      'Code will  be expire after 15 minutes for security reasons.';
 }

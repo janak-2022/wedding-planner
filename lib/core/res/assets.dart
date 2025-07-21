@@ -129,6 +129,7 @@ class AppIcons {
 
   static const icInviteCollaborator = 'assets/icons/ic_invite_collaborator.svg';
   static const icRedeemInvitation = 'assets/icons/ic_redeem_invitation.svg';
+  static const icRedeemInvitationHeader = 'assets/icons/ic_redeem_invitation_header.svg';
   static const icMyEarnings = 'assets/icons/ic_my_earnings.svg';
 }
 

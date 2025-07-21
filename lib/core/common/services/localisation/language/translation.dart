@@ -1180,4 +1180,10 @@ abstract interface class Translation {
   String get budgetTrackers;
 
   String get update;
+
+  String get redeemInvitation;
+
+  String get redeemInvitationMessage;
+
+  String get redeemInvitationTimer;
 }

@@ -24,7 +24,9 @@ class PlanTogetherScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.redeemInvitations,
                   icon: AppIcons.icRedeemInvitation,
-                  onMenuTap: () {},
+                  onMenuTap: () {
+                    showRedeemInvitationAlert(context);
+                  },
                 ),
                 BuildMenuItem(
                   label: context.strings.myEarnings,
