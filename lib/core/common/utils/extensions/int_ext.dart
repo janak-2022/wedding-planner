@@ -1,3 +1,6 @@
+import 'package:intl/intl.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
 extension IntExt on num {
   String toShortAmount({bool allowDecimal = true}) {
     String format(num n, String suffix) {
@@ -18,6 +21,12 @@ extension IntExt on num {
           ? (this % 1 == 0 ? toStringAsFixed(0) : toStringAsFixed(1))
           : toStringAsFixed(0);
     }
+  }
+
+  String toMonthName({String format = 'MMM'}) {
+    final monthIndex = this.toInt();
+    final date = DateTime(2000, monthIndex + 1);
+    return DateFormat(format).format(date);
   }
 }
 

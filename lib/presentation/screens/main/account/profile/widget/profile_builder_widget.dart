@@ -44,3 +44,16 @@ class ProfileBuilderWidget extends StatelessWidget {
     );
   }
 }
+
+class CurrencyBuilderWidget extends StatelessWidget {
+  const CurrencyBuilderWidget({super.key, required this.builder});
+
+  final BlocWidgetBuilder<Currency> builder;
+
+  @override
+  Widget build(BuildContext context) {
+    return ProfileBuilderWidget(
+      builder: (context, data) => builder.call(context, data.getCurrency()),
+    );
+  }
+}

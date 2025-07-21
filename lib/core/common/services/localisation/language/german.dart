@@ -1823,4 +1823,13 @@ class German implements Translation {
   @override
   String get shareWithFriendsMessage =>
       'Teilen Sie es mit Ihren Freunden und als Dankeschön für das Weitererzählen geben wir Ihnen eine Provision.';
+
+  @override
+  String get month => 'Month';
+
+  @override
+  String get withdraw => 'Withdraw';
+
+  @override
+  String get totalEarning => 'Total Earning';
 }

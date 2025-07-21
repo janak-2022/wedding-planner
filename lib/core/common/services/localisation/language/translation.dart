@@ -1160,4 +1160,10 @@ abstract interface class Translation {
   String get addCollaboratorMessage;
 
   String get myEarnings;
+
+  String get month;
+
+  String get withdraw;
+
+  String get totalEarning;
 }

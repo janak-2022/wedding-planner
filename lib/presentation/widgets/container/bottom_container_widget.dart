@@ -14,7 +14,7 @@ class BottomContainerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       color: backgroundColor,
-      padding: EdgeInsets.fromLTRB(20, 20, 20, 50),
+      padding: EdgeInsets.fromLTRB(20, 20, 20, 30),
       child: child,
     );
   }

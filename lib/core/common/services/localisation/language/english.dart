@@ -1823,4 +1823,13 @@ class English implements Translation {
   @override
   String get shareWithFriendsMessage =>
       'Share it with your friends and as a thank you for spreading the word, we\'ll give you commission.';
+
+  @override
+  String get month => 'Month';
+
+  @override
+  String get withdraw => 'Withdraw';
+
+  @override
+  String get totalEarning => 'Total Earning';
 }

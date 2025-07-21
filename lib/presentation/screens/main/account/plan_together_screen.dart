@@ -29,9 +29,7 @@ class PlanTogetherScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.myEarnings,
                   icon: AppIcons.icMyEarnings,
-                  onMenuTap: () {
-                    MyEarningsRoute().push<void>(context);
-                  },
+                  onMenuTap: () => EarningsRoute().push<void>(context),
                 ),
               ],
             ),
@@ -40,10 +38,7 @@ class PlanTogetherScreen extends StatelessWidget {
               icon: AppIcons.icBuyPremiumStar,
               message: context.strings.buyPremiumDescription,
               button: context.strings.pro,
-              buttonPadding: EdgeInsets.symmetric(
-                vertical: 4,
-                horizontal: 30,
-              ),
+              buttonPadding: EdgeInsets.symmetric(vertical: 4, horizontal: 30),
               onTap: () {},
             ),
             Spacer(),

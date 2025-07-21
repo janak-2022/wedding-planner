@@ -380,7 +380,7 @@ void _diPresentations() {
   _registerFactory(() => ContactUsCubit());
   _registerFactory(() => FeatureRequestCubit());
   _registerFactory(() => NotificationCubit());
-  _registerFactory(() => MyEarningsCubit());
+  _registerFactory(() => EarningsCubit());
 
   // Screens
   _registerSingleton(SplashScreen.new);
@@ -451,5 +451,5 @@ void _diPresentations() {
   _registerSingleton(PlanTogetherScreen.new);
   _registerSingleton(InviteCollaboratorScreen.new);
   _registerSingleton(ReferralProgramScreen.new);
-  _registerSingleton(MyEarningsScreen.new);
+  _registerSingleton(EarningsScreen.new);
 }

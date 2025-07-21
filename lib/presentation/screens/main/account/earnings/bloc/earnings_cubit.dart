@@ -4,14 +4,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-part 'my_earnings_cubit.freezed.dart';
-part 'my_earnings_state.dart';
+part 'earnings_cubit.freezed.dart';
 
-class MyEarningsCubit extends Cubit<MyEarningsState> {
-  MyEarningsCubit() : super(const MyEarningsState.initial());
+part 'earnings_state.dart';
+
+class EarningsCubit extends Cubit<EarningsState> {
+  EarningsCubit() : super(const EarningsState.initial());
 
   final selectedTabIndex = ValueNotifier(0);
   final totalEarnings = ValueNotifier('€150.00');
+
   final earningsData = ValueNotifier<List<FlSpot>>([
     const FlSpot(0, 30),
     const FlSpot(1, 45),
@@ -21,7 +23,12 @@ class MyEarningsCubit extends Cubit<MyEarningsState> {
     const FlSpot(5, 60),
     const FlSpot(6, 55),
     const FlSpot(7, 70),
+    const FlSpot(8, 70),
+    const FlSpot(9, 70),
+    const FlSpot(10, 70),
+    const FlSpot(11, 70),
   ]);
+
   final transactions = ValueNotifier<List<TransactionData>>([
     TransactionData(
       name: 'Reena Malik',
@@ -53,9 +60,9 @@ class MyEarningsCubit extends Cubit<MyEarningsState> {
 
   Future<void> loadEarningsData({bool refresh = false}) async {
     if (refresh) {
-      emit(const MyEarningsState.refresh());
+      emit(const EarningsState.refresh());
     } else {
-      emit(const MyEarningsState.loading());
+      emit(const EarningsState.loading());
     }
 
     // Simulate API call
@@ -64,7 +71,7 @@ class MyEarningsCubit extends Cubit<MyEarningsState> {
     // Here you would typically fetch data from your API
     // For now, we'll use the default data
 
-    emit(const MyEarningsState.success());
+    emit(const EarningsState.success());
   }
 }
 
