@@ -45,7 +45,12 @@ class AccountScreen extends StatelessWidget {
                 vertical: 4,
                 horizontal: 30,
               ),
-              onTap: () {},
+              onTap: () async {
+                final result = await showBuyPremiumAlert(context);
+                if(result == true){
+
+                }
+              },
             ),
             SizedBox(height: 16),
             BuildMenuSection(

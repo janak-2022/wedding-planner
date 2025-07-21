@@ -1166,4 +1166,18 @@ abstract interface class Translation {
   String get withdraw;
 
   String get totalEarning;
+
+  String get upgradeToPremium;
+
+  String get upgradeToPremiumMessage;
+
+  String get rsvpManagement;
+
+  String get monthlyNewsletters;
+
+  String get tenCategories;
+
+  String get budgetTrackers;
+
+  String get update;
 }

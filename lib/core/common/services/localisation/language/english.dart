@@ -1832,4 +1832,25 @@ class English implements Translation {
 
   @override
   String get totalEarning => 'Total Earning';
+
+  @override
+  String get upgradeToPremium => 'Upgrade to Premium';
+
+  @override
+  String get upgradeToPremiumMessage => 'Remove restrictions, ads and unlock all premium features. Please update now.';
+
+  @override
+  String get rsvpManagement => 'RSVP Management';
+
+  @override
+  String get monthlyNewsletters => 'Monthly newsletters';
+
+  @override
+  String get tenCategories => '10 Categories';
+
+  @override
+  String get budgetTrackers => 'Budget trackers, Guests lists, and vendor';
+
+  @override
+  String get update => 'Update';
 }

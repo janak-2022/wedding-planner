@@ -103,7 +103,10 @@ class _HomeScreenState extends State<HomeScreen> {
                             vertical: 4,
                             horizontal: 30,
                           ),
-                          onTap: () {},
+                          onTap: () async {
+                            final result = await showBuyPremiumAlert(context);
+                            if (result == true) {}
+                          },
                         ),
                         SizedBox(height: 16),
                         HomeTasksWidget(data: data.checklistCount),

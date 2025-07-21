@@ -39,7 +39,12 @@ class PlanTogetherScreen extends StatelessWidget {
               message: context.strings.buyPremiumDescription,
               button: context.strings.pro,
               buttonPadding: EdgeInsets.symmetric(vertical: 4, horizontal: 30),
-              onTap: () {},
+              onTap: () async {
+                final result = await showBuyPremiumAlert(context);
+                if(result == true){
+
+                }
+              },
             ),
             Spacer(),
             DrawerFooterWidget(),
