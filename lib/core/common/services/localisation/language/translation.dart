@@ -1145,6 +1145,8 @@ abstract interface class Translation {
 
   String get inviteCollaborators;
 
+  String get inviteCollaboratorsMessage;
+
   String get redeemInvitations;
 
   String get copy;
@@ -1186,4 +1188,8 @@ abstract interface class Translation {
   String get redeemInvitationMessage;
 
   String get redeemInvitationTimer;
+
+  String get sendInvite;
+
+  String get orScanQrCode;
 }

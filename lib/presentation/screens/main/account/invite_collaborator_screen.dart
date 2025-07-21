@@ -37,7 +37,9 @@ class InviteCollaboratorScreen extends StatelessWidget {
       bottomNavigationBar: BottomContainerWidget(
         child: ButtonWidget.elevated(
           text: context.strings.addCollaborator,
-          onPressed: () {},
+          onPressed: () {
+            showInviteCollaboratorAlert(context);
+          },
         ),
       ),
     );

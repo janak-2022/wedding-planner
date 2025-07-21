@@ -68,6 +68,7 @@ dependencies:
   showcaseview: ^4.0.1
   sign_in_with_apple: ^7.0.1
   url_launcher: ^6.3.2
+  pretty_qr_code: ^3.4.0
 
 dev_dependencies:
   flutter_test:

@@ -1798,6 +1798,10 @@ class German implements Translation {
   String get inviteCollaborators => 'Invite Collaborators';
 
   @override
+  String get inviteCollaboratorsMessage =>
+      'Share this code with your partner or Guests so they can access your wedding';
+
+  @override
   String get redeemInvitations => 'Redeem Invitations';
 
   @override
@@ -1837,7 +1841,8 @@ class German implements Translation {
   String get upgradeToPremium => 'Upgrade to Premium';
 
   @override
-  String get upgradeToPremiumMessage => 'Remove restrictions, ads and unlock all premium features. Please update now.';
+  String get upgradeToPremiumMessage =>
+      'Remove restrictions, ads and unlock all premium features. Please update now.';
 
   @override
   String get rsvpManagement => 'RSVP Management';
@@ -1864,4 +1869,10 @@ class German implements Translation {
   @override
   String get redeemInvitationTimer =>
       'Code will  be expire after 15 minutes for security reasons.';
+
+  @override
+  String get sendInvite => 'Send Invite';
+
+  @override
+  String get orScanQrCode => 'OR SCAN QR CODE';
 }
