@@ -1147,9 +1147,17 @@ abstract interface class Translation {
 
   String get redeemInvitations;
 
-  String get myEarnings;
+  String get copy;
+
+  String get share;
+
+  String get earnSubscriptionPlanByReferring;
+
+  String get shareWithFriendsMessage;
 
   String get addCollaborator;
 
   String get addCollaboratorMessage;
+
+  String get myEarnings;
 }

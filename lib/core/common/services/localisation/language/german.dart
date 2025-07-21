@@ -1809,4 +1809,18 @@ class German implements Translation {
   @override
   String get addCollaboratorMessage =>
       'Add your partner or Guests to start collaborators with them';
+
+  @override
+  String get copy => 'Kopieren';
+
+  @override
+  String get share => 'Teilen';
+
+  @override
+  String get earnSubscriptionPlanByReferring =>
+      'Verdienen Sie Abonnement\nPlan durch Empfehlungen';
+
+  @override
+  String get shareWithFriendsMessage =>
+      'Teilen Sie es mit Ihren Freunden und als Dankeschön für das Weitererzählen geben wir Ihnen eine Provision.';
 }

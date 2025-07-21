@@ -30,7 +30,9 @@ class AccountScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.referralProgram,
                   icon: AppIcons.icReferralProgram,
-                  onMenuTap: () {},
+                  onMenuTap: () {
+                    ReferralProgramRoute().push<void>(context);
+                  },
                 ),
               ],
             ),

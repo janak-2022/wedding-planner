@@ -29,7 +29,9 @@ class PlanTogetherScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.myEarnings,
                   icon: AppIcons.icMyEarnings,
-                  onMenuTap: () {},
+                  onMenuTap: () {
+                    MyEarningsRoute().push<void>(context);
+                  },
                 ),
               ],
             ),

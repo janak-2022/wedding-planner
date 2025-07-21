@@ -53,7 +53,8 @@ class English implements Translation {
   String get erNewPasswordEmpty => 'New password cannot be empty';
 
   @override
-  String get erNewPasswordSameAsOld => 'New password cannot be same as old password';
+  String get erNewPasswordSameAsOld =>
+      'New password cannot be same as old password';
 
   @override
   String get signupTitle => 'Create your account';
@@ -1808,4 +1809,18 @@ class English implements Translation {
   @override
   String get addCollaboratorMessage =>
       'Add your partner or Guests to start collaborators with them';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get earnSubscriptionPlanByReferring =>
+      'Earn Subscription\nPlan By Referring';
+
+  @override
+  String get shareWithFriendsMessage =>
+      'Share it with your friends and as a thank you for spreading the word, we\'ll give you commission.';
 }

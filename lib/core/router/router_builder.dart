@@ -39,6 +39,8 @@ class RoutesNames {
   static const String notificationSettings = 'notification-settings';
   static const String planTogether = 'plan-together';
   static const String inviteCollaborator = 'invite-collaborator';
+  static const String referralProgram = 'referral-program';
+  static const String myEarning = 'my-earning';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -473,6 +475,38 @@ class InviteCollaboratorRoute extends GoRouteData
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return sl<InviteCollaboratorScreen>();
+  }
+}
+
+@TypedGoRoute<ReferralProgramRoute>(
+  name: RoutesNames.referralProgram,
+  path: '${RoutesNames.root}${RoutesNames.referralProgram}',
+)
+class ReferralProgramRoute extends GoRouteData with _$ReferralProgramRoute {
+  const ReferralProgramRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<MyEarningsCubit>(),
+      child: sl<MyEarningsScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<MyEarningsRoute>(
+  name: RoutesNames.myEarning,
+  path: '${RoutesNames.root}${RoutesNames.myEarning}',
+)
+class MyEarningsRoute extends GoRouteData with _$MyEarningsRoute {
+  const MyEarningsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<MyEarningsCubit>(),
+      child: sl<MyEarningsScreen>(),
+    );
   }
 }
 
