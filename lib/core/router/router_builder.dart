@@ -488,8 +488,8 @@ class ReferralProgramRoute extends GoRouteData with _$ReferralProgramRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => sl<EarningsCubit>(),
-      child: sl<EarningsScreen>(),
+      create: (context) => sl<ReferralProgramCubit>(),
+      child: sl<ReferralProgramScreen>(),
     );
   }
 }
