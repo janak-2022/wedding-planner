@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_html/flutter_html.dart' show Html;
+import 'package:flutter_html/flutter_html.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -71,6 +71,16 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
               child: Html(
                 data: data.description,
                 onLinkTap: onLinkTap,
+                style: {
+                  "body": Style(fontFamily: 'Nunito'),
+                  "div": Style(fontFamily: 'Nunito'),
+                  "h1": Style(fontFamily: 'Nunito'),
+                  "h3": Style(fontFamily: 'Nunito'),
+                  "li": Style(fontFamily: 'Nunito'),
+                  "ol": Style(fontFamily: 'Nunito'),
+                  "p": Style(fontFamily: 'Nunito'),
+                  "span": Style(fontFamily: 'Nunito'),
+                },
               ),
             ),
             orElse: () => SizedBox.shrink(),
