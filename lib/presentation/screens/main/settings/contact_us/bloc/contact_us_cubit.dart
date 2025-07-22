@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'contact_us_cubit.freezed.dart';
@@ -20,7 +21,7 @@ class ContactUsCubit extends Cubit<ContactUsState> {
   final description = TextEditingController();
   final attachments = ValueNotifier<List<String>>([]);
 
-  Future<void> onSendMessage() async {
+  Future<void> onSendMessage(BuildContext context) async {
     if (formKey.currentState?.validate() ?? false) {
       emit(const ContactUsState.loading());
 
@@ -51,6 +52,7 @@ class ContactUsCubit extends Cubit<ContactUsState> {
         (response) {
           response.message.showToast();
           emit(const ContactUsState.success());
+          context.pop();
         },
       );
     }

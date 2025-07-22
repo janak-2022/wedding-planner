@@ -16,7 +16,7 @@ class ContactUsScreen extends StatelessWidget {
       body: BlocBuilder<ContactUsCubit, ContactUsState>(
         builder: (context, state) {
           return SingleChildScrollView(
-            padding: EdgeInsets.all(16),
+            padding: EdgeInsets.all(20),
             child: Form(
               key: cubit.formKey,
               child: Column(
@@ -88,7 +88,7 @@ class ContactUsScreen extends StatelessWidget {
                             loading: () => ButtonState.loading,
                             orElse: () => ButtonState.enable,
                           ),
-                          onPressed: () => cubit.onSendMessage(),
+                          onPressed: () => cubit.onSendMessage(context),
                         ),
                       ],
                     ),

@@ -1,0 +1,1 @@
+export 'footer_logo_content.dart';

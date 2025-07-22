@@ -1198,4 +1198,14 @@ abstract interface class Translation {
   String get erMessageEmpty;
 
   String get submitFeedbackDetails;
+
+  String get submitFeedbackTitle;
+
+  String get submitFeedbackModule;
+
+  String get tellUsMore;
+
+  String get erSelectOptionEmpty;
+
+  String get erDescriptionEmpty;
 }

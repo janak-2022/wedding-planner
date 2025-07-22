@@ -12,6 +12,7 @@ export 'menu_repository_impl.dart';
 export 'password_repository_impl.dart';
 export 'profile_repository_impl.dart';
 export 'relationship_repository_impl.dart';
+export 'settings_repository_impl.dart';
 export 'supplier_repository_impl.dart';
 export 'table_repository_impl.dart';
 export 'tag_repository_impl.dart';

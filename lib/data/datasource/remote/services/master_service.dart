@@ -163,9 +163,4 @@ abstract class MasterService {
     @Query(qkLimit) int limit,
     @Body() PaginationParams params,
   );
-
-  @POST(epContactUs)
-  Future<HttpResponse<GenericResponse<FileUploadData>>> contactUs(
-      @Body() ContactUsParams params,
-  );
 }

@@ -1,0 +1,32 @@
+import 'package:dartz/dartz.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+class SettingsRepositoryImpl implements SettingsRepository {
+  final SettingsDataSource _dataSource;
+
+  SettingsRepositoryImpl(this._dataSource);
+
+  @override
+  ResultFuture<BaseResponse> contactUs(ContactUsParams params) async {
+    try {
+      final result = await _dataSource.contactUs(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
+  ResultFuture<BaseResponse> submitFeedback(FeedbackParams params) async {
+    try {
+      final result = await _dataSource.submitFeedback(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+}

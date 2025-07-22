@@ -1885,4 +1885,19 @@ class German implements Translation {
   @override
   String get submitFeedbackDetails =>
       'We love to get feature requests for the perfect wedding planner! Here you can submit a new feature request anonymously.We love to get feature requests for the perfect wedding planner! Here you can submit a new feature request anonymously.';
+
+  @override
+  String get submitFeedbackTitle => 'What would you like to do?';
+
+  @override
+  String get submitFeedbackModule => 'What’s your feedback about?';
+
+  @override
+  String get tellUsMore => 'Tell us more...';
+
+  @override
+  String get erSelectOptionEmpty => 'Please select an option.';
+
+  @override
+  String get erDescriptionEmpty => 'Please enter description.';
 }

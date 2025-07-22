@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
-import 'package:perfect_wedding_planner/presentation/widgets/footer/footer_logo_content.dart';
 
 class DrawerMenuWidget extends StatelessWidget {
   const DrawerMenuWidget(this.context, {super.key, required this.theme});

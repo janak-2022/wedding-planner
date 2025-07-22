@@ -47,6 +47,7 @@ void _diCore() {
   _registerSingleton(() => SupplierService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => TimetableService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => MasterService(sl(), baseUrl: baseUrl));
+  _registerSingleton(() => SettingsService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => WeddingService(sl(), baseUrl: baseUrl));
 }
 
@@ -114,6 +115,9 @@ void _diDataSources() {
   _registerSingleton<MasterDataSource>(() {
     return MasterDataSourceImpl(sl(), sl(), sl());
   });
+  _registerSingleton<SettingsDataSource>(() {
+    return SettingsDataSourceImpl(sl(), sl(), sl());
+  });
 }
 
 void _diRepositories() {
@@ -173,6 +177,9 @@ void _diRepositories() {
   });
   _registerSingleton<MasterRepository>(() {
     return MasterRepositoryImpl(sl());
+  });
+  _registerSingleton<SettingsRepository>(() {
+    return SettingsRepositoryImpl(sl());
   });
 }
 
@@ -310,6 +317,7 @@ void _diUseCases() {
 
   // Settings Use Cases
   _registerSingleton(() => ContactUsUC(sl()));
+  _registerSingleton(() => SubmitFeedbackUC(sl()));
 }
 
 void _diPresentations() {
@@ -381,6 +389,7 @@ void _diPresentations() {
   _registerFactory(() => StaticPageCubit(sl()));
   _registerFactory(() => GalleryCubit(sl()));
   _registerFactory(() => ContactUsCubit(sl()));
+  _registerFactory(() => SubmitFeedbackCubit(sl()));
   _registerFactory(() => FeatureRequestCubit());
   _registerFactory(() => NotificationCubit());
   _registerFactory(() => EarningsCubit());

@@ -10,8 +10,6 @@ abstract interface class MasterDataSource {
   Future<StaticPageData> getStaticPage(StaticPage params);
 
   Future<List<GalleryImage>> getStaticGallery();
-
-  Future<BaseResponse> contactUs(ContactUsParams params);
 }
 
 class MasterDataSourceImpl implements MasterDataSource {
@@ -83,35 +81,6 @@ class MasterDataSourceImpl implements MasterDataSource {
       });
 
       return response.data?.docs ?? [];
-    } on ApiException {
-      rethrow;
-    } on NetworkException {
-      rethrow;
-    }
-  }
-
-  @override
-  Future<BaseResponse> contactUs(ContactUsParams params) async {
-    try {
-      final response = await request(_networkInfo, () {
-        return _apis.contactUs(params);
-      });
-
-      await requestUploadMultiples(
-        _networkInfo,
-        _apis,
-        files: response.data?.images ?? [],
-        attachments: params.attachments ?? [],
-      );
-
-      await requestUploadMultiples(
-        _networkInfo,
-        _apis,
-        files: response.data?.documents ?? [],
-        attachments: params.documents ?? [],
-      );
-
-      return BaseResponse(status: response.status, message: response.message);
     } on ApiException {
       rethrow;
     } on NetworkException {

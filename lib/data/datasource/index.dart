@@ -14,6 +14,7 @@ export 'password_data_source.dart';
 export 'profile_data_source.dart';
 export 'relationship_data_source.dart';
 export 'remote/index.dart';
+export 'settings_data_source.dart';
 export 'supplier_data_source.dart';
 export 'table_data_source.dart';
 export 'tag_data_source.dart';
