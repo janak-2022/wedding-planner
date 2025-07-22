@@ -29,6 +29,10 @@ abstract interface class Translation {
 
   String get erNameEmpty;
 
+  String get erFirstNameEmpty;
+
+  String get erLastNameEmpty;
+
   String get erPhoneNumberEmpty;
 
   String get erPhoneNumberInvalid;
@@ -470,10 +474,6 @@ abstract interface class Translation {
   String get save;
 
   String get erFieldNameSelect;
-
-  String get erFirsNameEmpty;
-
-  String get erLastNameEmpty;
 
   String get guest;
 
@@ -1194,4 +1194,6 @@ abstract interface class Translation {
   String get orScanQrCode;
 
   String get invitationCodeCopied;
+
+  String get erMessageEmpty;
 }

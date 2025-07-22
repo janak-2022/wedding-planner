@@ -74,7 +74,7 @@ class _GuestNameWidget extends StatelessWidget {
             inputFormatters: [CapitalizeWordsFormatter()],
             validator: (value) => context.validator.validateEmptyField(
               value,
-              context.strings.erFirsNameEmpty,
+              context.strings.erFirstNameEmpty,
             ),
           ),
         ),

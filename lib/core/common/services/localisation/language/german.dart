@@ -37,6 +37,12 @@ class German implements Translation {
   String get erNameEmpty => 'Name cannot be empty.';
 
   @override
+  String get erFirstNameEmpty => 'Please enter first name.';
+
+  @override
+  String get erLastNameEmpty => 'Please enter last name.';
+
+  @override
   String get erEmailEmpty => 'Email cannot be empty.';
 
   @override
@@ -736,12 +742,6 @@ class German implements Translation {
 
   @override
   String get erFieldNameSelect => 'Please select field name.';
-
-  @override
-  String get erFirsNameEmpty => 'Please enter first name.';
-
-  @override
-  String get erLastNameEmpty => 'Please enter last name.';
 
   @override
   String get guest => 'Guest';
@@ -1878,4 +1878,7 @@ class German implements Translation {
 
   @override
   String get invitationCodeCopied => 'Invitation Code Copied';
+
+  @override
+  String get erMessageEmpty => 'Please enter your message.';
 }
