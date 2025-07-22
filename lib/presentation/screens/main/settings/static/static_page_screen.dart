@@ -48,7 +48,8 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
             body: NestedScrollView(
               headerSliverBuilder: (context, _) => [
                 CollapsibleAppBar(
-                  titleBuilder: (_) => '',
+                  titleBuilder: (collapsed) =>
+                      collapsed ? context.strings.aboutUs : '',
                   cover: AppImages.imgAboutUsCover,
                   expandedHeight: 260,
                   expandedForegroundColor: Colors.white,
@@ -65,49 +66,16 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
-            success: (data) => _StaticPageContentWidget(data: data),
+            success: (data) => SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: Html(
+                data: data.description,
+                onLinkTap: onLinkTap,
+              ),
+            ),
             orElse: () => SizedBox.shrink(),
           );
         },
-      ),
-    );
-  }
-}
-
-class _StaticPageContentWidget extends StatelessWidget {
-  const _StaticPageContentWidget({required this.data});
-
-  final StaticPageData data;
-
-  @override
-  Widget build(BuildContext context) {
-    final cubit = context.read<StaticPageCubit>();
-
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ValueListenableBuilder(
-            valueListenable: cubit.type,
-            builder: (context, snapshot, child) {
-              if (snapshot == StaticPage.aboutUs) {
-                return Text(
-                  context.strings.aboutUs,
-                  style: context.textStyles.textStyle28.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                );
-              } else {
-                return SizedBox.shrink();
-              }
-            },
-          ),
-          Html(
-            data: data.description,
-            onLinkTap: onLinkTap,
-          ),
-        ],
       ),
     );
   }
