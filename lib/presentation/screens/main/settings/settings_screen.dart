@@ -227,9 +227,6 @@ class _CurrencyDropDownWidget extends StatelessWidget {
 
     return ProfileBuilderWidget(
       builder: (context, data) {
-        logger.fine(data.currency);
-        logger.fine(data.getCurrency().name);
-
         return CustomFormDropdownButton2<Currency>(
           key: ValueKey(data.getCurrency()),
           value: data.getCurrency(),

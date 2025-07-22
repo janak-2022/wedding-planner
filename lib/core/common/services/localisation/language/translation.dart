@@ -1196,4 +1196,6 @@ abstract interface class Translation {
   String get invitationCodeCopied;
 
   String get erMessageEmpty;
+
+  String get submitFeedbackDetails;
 }

@@ -46,7 +46,7 @@ const epProfile = '$_prefixUserProfile/me';
 const epProfileUpdate = '$_prefixUserProfile';
 const epLogout = '$_prefixUserProfile/logout';
 const epChangePassword = '$_prefixUserProfile/change-password';
-
+const epContactUs = '$_prefixUserProfile/contact-us';
 
 // Table API
 const epTables = '$_prefixWeddingGuest/table';

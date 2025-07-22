@@ -10,6 +10,8 @@ abstract interface class MasterDataSource {
   Future<StaticPageData> getStaticPage(StaticPage params);
 
   Future<List<GalleryImage>> getStaticGallery();
+
+  Future<BaseResponse> contactUs(ContactUsParams params);
 }
 
 class MasterDataSourceImpl implements MasterDataSource {
@@ -86,16 +88,34 @@ class MasterDataSourceImpl implements MasterDataSource {
     } on NetworkException {
       rethrow;
     }
+  }
 
-    /*  return [
-      'https://images.unsplash.com/photo-1710609942195-b9dab8f48fc6?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-      'https://images.unsplash.com/photo-1710609942195-b9dab8f48fc6?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-      'https://images.unsplash.com/photo-1710609942195-b9dab8f48fc6?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-      'https://images.unsplash.com/photo-1710609942195-b9dab8f48fc6?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-      'https://images.unsplash.com/photo-1710609942195-b9dab8f48fc6?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-      'https://images.unsplash.com/photo-1710609942195-b9dab8f48fc6?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-      'https://images.unsplash.com/photo-1710609942195-b9dab8f48fc6?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-      'https://images.unsplash.com/photo-1710609942195-b9dab8f48fc6?q=80&w=627&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
-    ];*/
+  @override
+  Future<BaseResponse> contactUs(ContactUsParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _apis.contactUs(params);
+      });
+
+      await requestUploadMultiples(
+        _networkInfo,
+        _apis,
+        files: response.data?.images ?? [],
+        attachments: params.attachments ?? [],
+      );
+
+      await requestUploadMultiples(
+        _networkInfo,
+        _apis,
+        files: response.data?.documents ?? [],
+        attachments: params.documents ?? [],
+      );
+
+      return BaseResponse(status: response.status, message: response.message);
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
   }
 }

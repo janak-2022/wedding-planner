@@ -1881,4 +1881,8 @@ class German implements Translation {
 
   @override
   String get erMessageEmpty => 'Please enter your message.';
+
+  @override
+  String get submitFeedbackDetails =>
+      'We love to get feature requests for the perfect wedding planner! Here you can submit a new feature request anonymously.We love to get feature requests for the perfect wedding planner! Here you can submit a new feature request anonymously.';
 }

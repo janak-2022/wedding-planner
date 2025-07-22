@@ -1,8 +1,9 @@
 import 'package:bloc/bloc.dart';
-import 'package:meta/meta.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
+part 'submit_feedback_cubit.freezed.dart';
 part 'submit_feedback_state.dart';
 
 class SubmitFeedbackCubit extends Cubit<SubmitFeedbackState> {
-  SubmitFeedbackCubit() : super(SubmitFeedbackInitial());
+  SubmitFeedbackCubit() : super(SubmitFeedbackState.initial());
 }

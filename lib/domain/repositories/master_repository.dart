@@ -10,4 +10,6 @@ abstract interface class MasterRepository {
   ResultFuture<StaticPageData> getStaticPage(StaticPage params);
 
   ResultFuture<List<GalleryImage>> getStaticGallery();
+
+  ResultFuture<BaseResponse> contactUs(ContactUsParams params);
 }

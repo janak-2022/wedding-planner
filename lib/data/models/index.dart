@@ -3,6 +3,7 @@ export 'auth/index.dart';
 export 'budget/index.dart';
 export 'category/index.dart';
 export 'checklist/index.dart';
+export 'contact/index.dart';
 export 'count/index.dart';
 export 'countdown/index.dart';
 export 'dropdown/index.dart';

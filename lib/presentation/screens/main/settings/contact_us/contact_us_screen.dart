@@ -3,14 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class ContactUsScreen extends StatefulWidget {
+class ContactUsScreen extends StatelessWidget {
   const ContactUsScreen({super.key});
 
-  @override
-  State<ContactUsScreen> createState() => _ContactUsScreenState();
-}
-
-class _ContactUsScreenState extends State<ContactUsScreen> {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<ContactUsCubit>();
@@ -18,122 +13,91 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
     return ScaffoldWidget(
       backgroundColor: AppColors.cTabBackground,
       appBar: AppBarWidget(title: context.strings.contactUs),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
-        child: Form(
-          key: cubit.formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                context.strings.anyQuestionOrRemarks,
-                style: context.textStyles.textStyle28.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 16),
-              ContainerWidget(
-                padding: const EdgeInsets.all(16),
-                background: Colors.white,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _HeaderWidget(),
-                    const SizedBox(height: 16),
-                    Row(
+      body: BlocBuilder<ContactUsCubit, ContactUsState>(
+        builder: (context, state) {
+          return SingleChildScrollView(
+            padding: EdgeInsets.all(16),
+            child: Form(
+              key: cubit.formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.strings.anyQuestionOrRemarks,
+                    style: context.textStyles.textStyle28.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  ContainerWidget(
+                    padding: const EdgeInsets.all(16),
+                    background: Colors.white,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Expanded(
-                          child: InputTextWidget(
-                            controller: cubit.firstName,
-                            hintText: context.strings.firstName,
-                            keyboardType: TextInputType.name,
-                            prefixIcon: SvgPicture.asset(AppIcons.icPersonMale),
-                            autoValidateMode:
-                                AutovalidateMode.onUserInteraction,
-                            textInputAction: TextInputAction.next,
-                            validator: (value) =>
-                                context.validator.validateEmptyField(
-                                  value,
-                                  context.strings.erFirstNameEmpty,
-                                ),
-                          ),
+                        _HeaderWidget(),
+                        const SizedBox(height: 16),
+                        _NameWidget(),
+                        const SizedBox(height: 16),
+                        InputTextWidget(
+                          controller: cubit.email,
+                          hintText: context.strings.email,
+                          keyboardType: TextInputType.name,
+                          prefixIcon: SvgPicture.asset(AppIcons.icMail),
+                          autoValidateMode: AutovalidateMode.onUserInteraction,
+                          textInputAction: TextInputAction.next,
+                          validator: (value) =>
+                              context.validator.validateEmail(value),
                         ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: InputTextWidget(
-                            controller: cubit.lastName,
-                            hintText: context.strings.lastName,
-                            keyboardType: TextInputType.name,
-                            prefixIcon: SvgPicture.asset(AppIcons.icPersonMale),
-                            autoValidateMode:
-                                AutovalidateMode.onUserInteraction,
-                            textInputAction: TextInputAction.next,
-                            validator: (value) =>
-                                context.validator.validateEmptyField(
-                                  value,
-                                  context.strings.erLastNameEmpty,
-                                ),
+                        const SizedBox(height: 16),
+                        MobileNumberInputWidget(
+                          controller: cubit.phone,
+                          validator: (value) =>
+                              context.validator.validatePhoneNumber(value),
+                        ),
+                        const SizedBox(height: 16),
+                        InputTextWidget(
+                          controller: cubit.description,
+                          hintText: context.strings.writeYourMessage,
+                          maxLines: 5,
+                          maxLength: 400,
+                          autoValidateMode: AutovalidateMode.onUserInteraction,
+                          validator: (value) =>
+                              context.validator.validateEmptyField(
+                                value,
+                                context.strings.erMessageEmpty,
+                              ),
+                        ),
+                        const SizedBox(height: 16),
+                        AttachmentWidget(
+                          allowedPDF: true,
+                          attachments: cubit.attachments,
+                          foregroundColor: Theme.of(context).primaryColorDark,
+                          onDelete: (String value, int index) {
+                            if (value.isLocalFile) {
+                              final items = [...cubit.attachments.value];
+                              cubit.attachments.value = items..removeAt(index);
+                            }
+                          },
+                        ),
+                        const SizedBox(height: 36),
+                        ButtonWidget(
+                          autoResize: false,
+                          text: context.strings.sendMessage,
+                          state: cubit.state.maybeWhen(
+                            loading: () => ButtonState.loading,
+                            orElse: () => ButtonState.enable,
                           ),
+                          onPressed: () => cubit.onSendMessage(),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 16),
-                    InputTextWidget(
-                      controller: cubit.email,
-                      hintText: context.strings.email,
-                      keyboardType: TextInputType.name,
-                      prefixIcon: SvgPicture.asset(AppIcons.icMail),
-                      autoValidateMode: AutovalidateMode.onUserInteraction,
-                      textInputAction: TextInputAction.next,
-                      validator: (value) =>
-                          context.validator.validateEmail(value),
-                    ),
-                    const SizedBox(height: 16),
-                    MobileNumberInputWidget(
-                      controller: cubit.phone,
-                      validator: (value) =>
-                          context.validator.validatePhoneNumber(value),
-                    ),
-                    const SizedBox(height: 16),
-                    InputTextWidget(
-                      controller: cubit.description,
-                      hintText: context.strings.writeYourMessage,
-                      maxLines: 5,
-                      maxLength: 400,
-                      autoValidateMode: AutovalidateMode.onUserInteraction,
-                      validator: (value) =>
-                          context.validator.validateEmptyField(
-                            value,
-                            context.strings.erMessageEmpty,
-                          ),
-                    ),
-                    const SizedBox(height: 16),
-                    AttachmentWidget(
-                      attachments: cubit.attachments,
-                      foregroundColor: Theme.of(context).primaryColorDark,
-                      onDelete: (String value, int index) {
-                        if (value.isLocalFile) {
-                          final items = [...cubit.attachments.value];
-                          cubit.attachments.value = items..removeAt(index);
-                        }
-                      },
-                    ),
-                    const SizedBox(height: 36),
-                    ButtonWidget(
-                      autoResize: false,
-                      text: context.strings.sendMessage,
-                      state: cubit.state.maybeWhen(
-                        loading: () => ButtonState.loading,
-                        orElse: () => ButtonState.enable,
-                      ),
-                      onPressed: () => cubit.onSendMessage(),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -166,6 +130,54 @@ class _HeaderWidget extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _NameWidget extends StatelessWidget {
+  const _NameWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<ContactUsCubit>();
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: InputTextWidget(
+            controller: cubit.firstName,
+            hintText: context.strings.firstName,
+            keyboardType: TextInputType.name,
+            prefixIcon: SvgPicture.asset(AppIcons.icPersonMale),
+            textInputAction: TextInputAction.next,
+            autoValidateMode: AutovalidateMode.onUserInteraction,
+            textCapitalization: TextCapitalization.words,
+            inputFormatters: [CapitalizeWordsFormatter()],
+            validator: (value) => context.validator.validateEmptyField(
+              value,
+              context.strings.erFirstNameEmpty,
+            ),
+          ),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: InputTextWidget(
+            controller: cubit.lastName,
+            hintText: context.strings.lastName,
+            keyboardType: TextInputType.name,
+            prefixIcon: SvgPicture.asset(AppIcons.icPersonMale),
+            textInputAction: TextInputAction.next,
+            autoValidateMode: AutovalidateMode.onUserInteraction,
+            textCapitalization: TextCapitalization.words,
+            inputFormatters: [CapitalizeWordsFormatter()],
+            validator: (value) => context.validator.validateEmptyField(
+              value,
+              context.strings.erLastNameEmpty,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

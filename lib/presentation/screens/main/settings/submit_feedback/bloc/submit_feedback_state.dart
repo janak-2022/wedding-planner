@@ -1,6 +1,12 @@
 part of 'submit_feedback_cubit.dart';
 
-@immutable
-sealed class SubmitFeedbackState {}
+@freezed
+class SubmitFeedbackState with _$SubmitFeedbackState {
+  const factory SubmitFeedbackState.initial() = _Initial;
 
-final class SubmitFeedbackInitial extends SubmitFeedbackState {}
+  const factory SubmitFeedbackState.loading() = _Loading;
+
+  const factory SubmitFeedbackState.success() = _Success;
+
+  const factory SubmitFeedbackState.failed() = _Failed;
+}

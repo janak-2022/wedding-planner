@@ -7,7 +7,9 @@ part 'contact_us_cubit.freezed.dart';
 part 'contact_us_state.dart';
 
 class ContactUsCubit extends Cubit<ContactUsState> {
-  ContactUsCubit() : super(const ContactUsState.initial());
+  ContactUsCubit(this._contactUsUC) : super(const ContactUsState.initial());
+
+  final ContactUsUC _contactUsUC;
 
   final formKey = GlobalKey<FormState>();
 
@@ -19,6 +21,38 @@ class ContactUsCubit extends Cubit<ContactUsState> {
   final attachments = ValueNotifier<List<String>>([]);
 
   Future<void> onSendMessage() async {
-    if (formKey.currentState?.validate() ?? false) {}
+    if (formKey.currentState?.validate() ?? false) {
+      emit(const ContactUsState.loading());
+
+      final images = this.attachments.value
+          .where((e) => e.isImageFile())
+          .toList();
+
+      final documents = this.attachments.value
+          .where((e) => e.isPdfFile())
+          .toList();
+
+      final params = ContactUsParams(
+        firstName: firstName.text.trim(),
+        lastName: lastName.text.trim(),
+        email: email.text.trim(),
+        mobile: phone.mobileNumber,
+        countryDialCode: phone.plusDialCode,
+        message: description.text.trim(),
+        attachments: images.isNotEmpty ? images : null,
+        documents: documents.isNotEmpty ? documents : null,
+      );
+
+      (await _contactUsUC(params)).fold(
+        (error) {
+          error.message.showSnackBar();
+          emit(ContactUsState.failed());
+        },
+        (response) {
+          response.message.showToast();
+          emit(const ContactUsState.success());
+        },
+      );
+    }
   }
 }
