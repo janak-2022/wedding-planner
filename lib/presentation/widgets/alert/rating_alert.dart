@@ -53,6 +53,11 @@ Future<bool?> showRatingAlert(BuildContext context) async {
                       style: TextButton.styleFrom(
                         foregroundColor: Colors.blueAccent,
                         padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.only(
+                            bottomLeft: Radius.circular(10),
+                          ),
+                        ),
                       ),
                       child: Text(context.strings.notNow),
                     ),
@@ -64,6 +69,11 @@ Future<bool?> showRatingAlert(BuildContext context) async {
                       style: TextButton.styleFrom(
                         foregroundColor: Colors.blueAccent,
                         padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.only(
+                            bottomRight: Radius.circular(10),
+                          ),
+                        ),
                       ),
                       child: Text(context.strings.submit),
                     ),
