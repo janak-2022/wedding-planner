@@ -128,7 +128,6 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                       ),
                       onPressed: () => cubit.onSendMessage(),
                     ),
-                    const SizedBox(height: 8),
                   ],
                 ),
               ),
