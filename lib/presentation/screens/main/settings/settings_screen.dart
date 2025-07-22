@@ -81,7 +81,7 @@ class SettingsScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.rateUs,
                   icon: AppIcons.icStarOutline,
-                  onMenuTap: () {},
+                  onMenuTap: () => showRatingAlert(context),
                 ),
                 BuildMenuItem(
                   label: context.strings.requestAFeature,

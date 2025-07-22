@@ -1906,4 +1906,14 @@ class English implements Translation {
   @override
   String get feedbackAlertMessage =>
       'We’re so glad you’re enjoying Perfect Wedding Planner. Please take a few seconds to rate us in App Store, It would mean a lot!';
+
+  @override
+  String get ratingTitle => 'Enjoying Perfect Wedding Planner ?';
+
+  @override
+  String get ratingMessage =>
+      'Please rate it on the App Store and give us love.';
+
+  @override
+  String get notNow => 'Not Now';
 }

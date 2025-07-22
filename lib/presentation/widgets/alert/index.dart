@@ -6,4 +6,5 @@ export 'alerts.dart';
 export 'export_file_alert.dart';
 export 'invite_collaborator_alert.dart';
 export 'premium_alert.dart';
+export 'rating_alert.dart';
 export 'redeem_invitation_alert.dart';

@@ -1212,4 +1212,10 @@ abstract interface class Translation {
   String get feedbackAlertTitle;
 
   String get feedbackAlertMessage;
+
+  String get ratingTitle;
+
+  String get ratingMessage;
+
+  String get notNow;
 }
