@@ -19,14 +19,15 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
   }
 
   String _getTitle(BuildContext context, StaticPage type) {
-    if (type == StaticPage.aboutUs) {
-      return context.strings.aboutUs;
-    } else if (type == StaticPage.privacyPolicy) {
-      return context.strings.privacyPolicy;
-    } else if (type == StaticPage.termsAndConditions) {
-      return context.strings.termsConditions;
-    } else {
-      return context.strings.appName;
+    switch (type) {
+      case StaticPage.aboutUs:
+        return context.strings.aboutUs;
+      case StaticPage.privacyPolicy:
+        return context.strings.privacyPolicy;
+      case StaticPage.termsAndConditions:
+        return context.strings.termsConditions;
+      default:
+        return context.strings.appName;
     }
   }
 
@@ -57,7 +58,7 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
                   onBack: () => context.pop(),
                 ),
               ],
-              body: child ?? SizedBox.shrink(),
+              body: child ?? const SizedBox.shrink(),
             ),
           );
         }
@@ -65,7 +66,7 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
       child: BlocBuilder<StaticPageCubit, StaticPageState>(
         builder: (context, state) {
           return state.maybeWhen(
-            loading: () => Center(child: LoadingWidget()),
+            loading: () => const Center(child: LoadingWidget()),
             success: (data) => SingleChildScrollView(
               padding: const EdgeInsets.all(20),
               child: Html(
@@ -83,7 +84,7 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
                 },
               ),
             ),
-            orElse: () => SizedBox.shrink(),
+            orElse: () => const SizedBox.shrink(),
           );
         },
       ),

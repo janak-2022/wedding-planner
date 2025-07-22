@@ -40,17 +40,14 @@ class StaticPageCubit extends Cubit<StaticPageState> {
 }
 
 Future<void> onLinkTap(String? url, _, _) async {
-  if (url == null || url.isEmpty) {
-    return;
-  }
-  final cleanUrl = url.replaceAll('"', '');
-  final uri = Uri.tryParse(cleanUrl);
-  if (uri == null) {
-    return;
-  }
+  if (url == null || url.isEmpty) return;
+
+  final uri = Uri.tryParse(url.replaceAll('"', ''));
+  if (uri == null) return;
+
   try {
     if (await canLaunchUrl(uri)) {
-      unawaited(launchUrl(uri));
+      await launchUrl(uri);
     }
-  } on Object catch (error, st) {}
+  } catch (_) {}
 }
