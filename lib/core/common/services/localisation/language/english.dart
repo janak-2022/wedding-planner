@@ -1899,4 +1899,11 @@ class English implements Translation {
 
   @override
   String get erDescriptionEmpty => 'Please enter description.';
+
+  @override
+  String get feedbackAlertTitle => 'Thanks for your feedback!';
+
+  @override
+  String get feedbackAlertMessage =>
+      'We’re so glad you’re enjoying Perfect Wedding Planner. Please take a few seconds to rate us in App Store, It would mean a lot!';
 }

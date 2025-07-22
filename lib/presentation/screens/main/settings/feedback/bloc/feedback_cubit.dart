@@ -4,12 +4,12 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-part 'submit_feedback_cubit.freezed.dart';
-part 'submit_feedback_state.dart';
+part 'feedback_cubit.freezed.dart';
 
-class SubmitFeedbackCubit extends Cubit<SubmitFeedbackState> {
-  SubmitFeedbackCubit(this._submitFeedbackUC)
-    : super(SubmitFeedbackState.initial());
+part 'feedback_state.dart';
+
+class FeedbackCubit extends Cubit<FeedbackState> {
+  FeedbackCubit(this._submitFeedbackUC) : super(FeedbackState.initial());
 
   final SubmitFeedbackUC _submitFeedbackUC;
 
@@ -21,7 +21,7 @@ class SubmitFeedbackCubit extends Cubit<SubmitFeedbackState> {
 
   Future<void> onSubmitFeedback(BuildContext context) async {
     if (formKey.currentState?.validate() ?? false) {
-      emit(const SubmitFeedbackState.loading());
+      emit(const FeedbackState.loading());
 
       final params = FeedbackParams(
         title: question1.value ?? '',
@@ -32,11 +32,12 @@ class SubmitFeedbackCubit extends Cubit<SubmitFeedbackState> {
       (await _submitFeedbackUC(params)).fold(
         (error) {
           error.message.showSnackBar();
-          emit(const SubmitFeedbackState.failed());
+          emit(const FeedbackState.failed());
         },
-        (response) {
+        (response) async {
           response.message.showToast();
-          emit(const SubmitFeedbackState.success());
+          emit(const FeedbackState.success());
+          await showFeedbackSuccessAlert(context);
           context.pop();
         },
       );

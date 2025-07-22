@@ -33,7 +33,7 @@ class RoutesNames {
   static const String staticPage = 'static-page';
   static const String gallery = 'gallery';
   static const String contactUs = 'contact-us';
-  static const String submitFeedback = 'submitFeedback';
+  static const String feedback = 'submitFeedback';
   static const String featureRequest = 'featureRequest';
   static const String notifications = 'notifications';
   static const String notificationSettings = 'notification-settings';
@@ -386,18 +386,18 @@ class ContactUsRoute extends GoRouteData with _$ContactUsRoute {
   }
 }
 
-@TypedGoRoute<SubmitFeedbackRoute>(
-  name: RoutesNames.submitFeedback,
-  path: '${RoutesNames.root}${RoutesNames.submitFeedback}',
+@TypedGoRoute<FeedbackRoute>(
+  name: RoutesNames.feedback,
+  path: '${RoutesNames.root}${RoutesNames.feedback}',
 )
-class SubmitFeedbackRoute extends GoRouteData with _$SubmitFeedbackRoute {
-  const SubmitFeedbackRoute();
+class FeedbackRoute extends GoRouteData with _$FeedbackRoute {
+  const FeedbackRoute();
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
-      create: (context) => sl<SubmitFeedbackCubit>(),
-      child: sl<SubmitFeedbackScreen>(),
+      create: (context) => sl<FeedbackCubit>(),
+      child: sl<FeedbackScreen>(),
     );
   }
 }

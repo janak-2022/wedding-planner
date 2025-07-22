@@ -76,9 +76,7 @@ class SettingsScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.contactUs,
                   icon: AppIcons.icContactUs,
-                  onMenuTap: () {
-                    ContactUsRoute().push<void>(context);
-                  },
+                  onMenuTap: () => ContactUsRoute().push<void>(context),
                 ),
                 BuildMenuItem(
                   label: context.strings.rateUs,
@@ -88,16 +86,12 @@ class SettingsScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.requestAFeature,
                   icon: AppIcons.icRequestAFeature,
-                  onMenuTap: () {
-                    FeatureRequestRoute().push<void>(context);
-                  },
+                  onMenuTap: () => FeatureRequestRoute().push<void>(context),
                 ),
                 BuildMenuItem(
                   label: context.strings.submitFeedback,
                   icon: AppIcons.icSubmitFeedback,
-                  onMenuTap: () {
-                    SubmitFeedbackRoute().push<void>(context);
-                  },
+                  onMenuTap: () => FeedbackRoute().push<void>(context),
                 ),
               ],
             ),

@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class SubmitFeedbackScreen extends StatelessWidget {
-  const SubmitFeedbackScreen({super.key});
+class FeedbackScreen extends StatelessWidget {
+  const FeedbackScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<SubmitFeedbackCubit>();
+    final cubit = context.read<FeedbackCubit>();
 
     return ScaffoldWidget(
       appBar: AppBarWidget(title: context.strings.submitFeedback),
-      body: BlocBuilder<SubmitFeedbackCubit, SubmitFeedbackState>(
+      body: BlocBuilder<FeedbackCubit, FeedbackState>(
         builder: (context, state) {
           return SingleChildScrollView(
             child: Form(
@@ -146,7 +146,7 @@ class _DescriptionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<SubmitFeedbackCubit>();
+    final cubit = context.read<FeedbackCubit>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

@@ -389,7 +389,7 @@ void _diPresentations() {
   _registerFactory(() => StaticPageCubit(sl()));
   _registerFactory(() => GalleryCubit(sl()));
   _registerFactory(() => ContactUsCubit(sl()));
-  _registerFactory(() => SubmitFeedbackCubit(sl()));
+  _registerFactory(() => FeedbackCubit(sl()));
   _registerFactory(() => FeatureRequestCubit());
   _registerFactory(() => NotificationCubit());
   _registerFactory(() => EarningsCubit());
@@ -456,7 +456,7 @@ void _diPresentations() {
   _registerSingleton(StaticPageScreen.new);
   _registerSingleton(GalleryScreen.new);
   _registerSingleton(ContactUsScreen.new);
-  _registerSingleton(SubmitFeedbackScreen.new);
+  _registerSingleton(FeedbackScreen.new);
   _registerSingleton(FeatureRequestScreen.new);
   _registerSingleton(NotificationsScreen.new);
   _registerSingleton(NotificationSettingsScreen.new);

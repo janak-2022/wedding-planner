@@ -126,11 +126,11 @@ class AppIcons {
   static const icAboutUs = 'assets/icons/ic_about_us.svg';
   static const icDeleteOutline = 'assets/icons/ic_delete_outline.svg';
   static const icDeleteAccount = 'assets/icons/ic_delete_account.svg';
-
   static const icInviteCollaborator = 'assets/icons/ic_invite_collaborator.svg';
   static const icRedeemInvitation = 'assets/icons/ic_redeem_invitation.svg';
   static const icRedeemInvitationHeader = 'assets/icons/ic_redeem_invitation_header.svg';
   static const icMyEarnings = 'assets/icons/ic_my_earnings.svg';
+  static const icFeedbackHeart = 'assets/icons/ic_feedback_heart.png';
 }
 
 class AppImages {

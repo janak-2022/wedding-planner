@@ -1208,4 +1208,8 @@ abstract interface class Translation {
   String get erSelectOptionEmpty;
 
   String get erDescriptionEmpty;
+
+  String get feedbackAlertTitle;
+
+  String get feedbackAlertMessage;
 }
