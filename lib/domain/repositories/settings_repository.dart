@@ -6,4 +6,6 @@ abstract interface class SettingsRepository {
   ResultFuture<BaseResponse> contactUs(ContactUsParams params);
 
   ResultFuture<BaseResponse> submitFeedback(FeedbackParams params);
+
+  ResultFuture<BaseResponse> featureRequest(FeatureParams params);
 }

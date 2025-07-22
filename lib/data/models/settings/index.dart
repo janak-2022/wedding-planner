@@ -1,2 +1,3 @@
 export 'contact_us_params.dart';
+export 'feature_params.dart';
 export 'feedback_params.dart';

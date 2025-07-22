@@ -62,7 +62,7 @@ class FeedbackScreen extends StatelessWidget {
                         const SizedBox(height: 60),
                         FooterLogoContent(),
                         const SizedBox(height: 26),
-                        ButtonWidget(
+                        ButtonWidget.elevated(
                           autoResize: false,
                           text: context.strings.submitFeedback,
                           state: cubit.state.maybeWhen(

@@ -81,7 +81,7 @@ class ContactUsScreen extends StatelessWidget {
                           },
                         ),
                         const SizedBox(height: 36),
-                        ButtonWidget(
+                        ButtonWidget.elevated(
                           autoResize: false,
                           text: context.strings.sendMessage,
                           state: cubit.state.maybeWhen(

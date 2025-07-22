@@ -29,4 +29,16 @@ class SettingsRepositoryImpl implements SettingsRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<BaseResponse> featureRequest(FeatureParams params) async {
+    try {
+      final result = await _dataSource.featureRequest(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }

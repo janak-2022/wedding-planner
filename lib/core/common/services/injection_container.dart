@@ -318,6 +318,7 @@ void _diUseCases() {
   // Settings Use Cases
   _registerSingleton(() => ContactUsUC(sl()));
   _registerSingleton(() => SubmitFeedbackUC(sl()));
+  _registerSingleton(() => FeatureRequestUC(sl()));
 }
 
 void _diPresentations() {
@@ -390,7 +391,7 @@ void _diPresentations() {
   _registerFactory(() => GalleryCubit(sl()));
   _registerFactory(() => ContactUsCubit(sl()));
   _registerFactory(() => FeedbackCubit(sl()));
-  _registerFactory(() => FeatureRequestCubit());
+  _registerFactory(() => FeatureRequestCubit(sl()));
   _registerFactory(() => NotificationCubit());
   _registerFactory(() => EarningsCubit());
 

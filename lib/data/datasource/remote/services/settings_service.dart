@@ -18,4 +18,9 @@ abstract class SettingsService {
   Future<HttpResponse<BaseResponse>> submitFeedback(
     @Body() FeedbackParams params,
   );
+
+  @POST(epFeatureRequest)
+  Future<HttpResponse<BaseResponse>> featureRequest(
+    @Body() FeatureParams params,
+  );
 }
