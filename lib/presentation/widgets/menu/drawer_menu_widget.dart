@@ -118,7 +118,11 @@ class DrawerMenuWidget extends StatelessWidget {
                       label: context.strings.notes,
                       icon: AppIcons.icNote,
                       activeIcon: AppIcons.icNote,
-                      onMenuTap: () async {},
+                      onMenuTap: () async {
+                        _onThemeChanged(context);
+                        await NotesRoute().push<void>(context);
+                        _onLoadPreviousTheme();
+                      },
                     ),
                     _DrawerMenuItemWidget(
                       label: context.strings.usefulInformation,

@@ -1222,4 +1222,6 @@ abstract interface class Translation {
   List<String> get feedbackActions;
 
   List<String> get feedbackTopics;
+
+  String get noteHints;
 }

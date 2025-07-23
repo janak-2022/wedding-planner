@@ -9,4 +9,5 @@ export 'mixins/index.dart';
 export 'share_helper.dart';
 export 'snackbar_helper.dart';
 export 'typedefs.dart';
+export 'utils.dart';
 export 'validations/index.dart';

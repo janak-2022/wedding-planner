@@ -41,6 +41,8 @@ class RoutesNames {
   static const String inviteCollaborator = 'invite-collaborator';
   static const String referralProgram = 'referral-program';
   static const String earning = 'earning';
+  static const String notes = 'notes';
+  static const String noteDetails = 'note-details';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -503,6 +505,38 @@ class EarningsRoute extends GoRouteData with _$EarningsRoute {
     return BlocProvider(
       create: (context) => sl<EarningsCubit>(),
       child: sl<EarningsScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<NotesRoute>(
+  name: RoutesNames.notes,
+  path: '${RoutesNames.root}${RoutesNames.notes}',
+)
+class NotesRoute extends GoRouteData with _$NotesRoute {
+  const NotesRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<NotesCubit>(),
+      child: sl<NotesScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<NoteDetailsRoute>(
+  name: RoutesNames.noteDetails,
+  path: '${RoutesNames.root}${RoutesNames.noteDetails}',
+)
+class NoteDetailsRoute extends GoRouteData with _$NoteDetailsRoute {
+  const NoteDetailsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<NoteDetailsCubit>(),
+      child: sl<NoteDetailsScreen>(),
     );
   }
 }

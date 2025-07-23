@@ -1,10 +1,77 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:perfect_wedding_planner/index.dart';
 
-class NoteDetailsScreen extends StatelessWidget {
+class NoteDetailsScreen extends StatefulWidget {
   const NoteDetailsScreen({super.key});
 
   @override
+  State<NoteDetailsScreen> createState() => _NoteDetailsScreenState();
+}
+
+class _NoteDetailsScreenState extends State<NoteDetailsScreen>
+    with SingleTickerProviderStateMixin {
+  @override
+  void initState() {
+    super.initState();
+    context.read<NoteDetailsCubit>().init(context);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    final cubit = context.read<NoteDetailsCubit>();
+
+    return ScaffoldWidget(
+      appBar: AppBarWidget(
+        title: context.strings.notes,
+        actions: [
+          ValueListenableBuilder(
+            valueListenable: cubit.preview,
+            builder: (context, snapshot, _) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: IconButton(
+                  onPressed: () => cubit.preview.value = !snapshot,
+                  icon: SvgPicture.asset(
+                    snapshot
+                        ? AppIcons.icEditDropdown
+                        : AppIcons.icPasswordVisible,
+                    width: snapshot ? 22 : 18,
+                    height: snapshot ? 22 : 18,
+                    colorFilter: ColorFilter.mode(
+                      AppColors.cTextDark,
+                      BlendMode.srcATop,
+                    ),
+                  ),
+                  style: IconButton.styleFrom(minimumSize: const Size(40, 40)),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+        child: BorderedContainerWidget(
+          padding: EdgeInsets.symmetric(horizontal: 10),
+          background: AppColors.cTabBackground,
+          child: ValueListenableBuilder(
+            valueListenable: cubit.preview,
+            builder: (context, snapshot, _) {
+              return snapshot
+                  ? MarkupPreviewWidget(controller: cubit.controller)
+                  : MarkupEditorWidget(controller: cubit.controller);
+            },
+          ),
+        ),
+      ),
+      bottomNavigationBar: BottomContainerWidget(
+        child: ButtonWidget.elevated(
+          text: context.strings.save,
+          onPressed: () {},
+        ),
+      ),
+    );
   }
 }

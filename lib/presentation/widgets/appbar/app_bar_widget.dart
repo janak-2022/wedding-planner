@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -12,6 +11,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     this.automaticallyDrawer = false,
     this.automaticallyBackButton = true,
     this.onFilter,
+    this.actions = const [],
   });
 
   final String? title;
@@ -20,6 +20,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final bool automaticallyDrawer;
   final bool automaticallyBackButton;
   final void Function(MenuType type)? onFilter;
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -61,6 +62,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
             icon: SvgPicture.asset(AppIcons.icBottomMenu),
             style: IconButton.styleFrom(minimumSize: Size(40, 40)),
           ),
+        ...actions,
       ],
     );
   }

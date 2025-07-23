@@ -5,7 +5,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:perfect_wedding_planner/core/common/utils/utils.dart';
 import 'package:perfect_wedding_planner/index.dart' hide FileType;
 
 class AttachmentWidget extends StatelessWidget {

@@ -131,6 +131,13 @@ class AppIcons {
   static const icRedeemInvitationHeader = 'assets/icons/ic_redeem_invitation_header.svg';
   static const icMyEarnings = 'assets/icons/ic_my_earnings.svg';
   static const icFeedbackHeart = 'assets/icons/ic_feedback_heart.png';
+
+  static const icFormatFontBold = 'assets/icons/ic_format_font_bold.svg';
+  static const icFormatFontItalic = 'assets/icons/ic_format_font_italic.svg';
+  static const icFormatFontList = 'assets/icons/ic_format_font_list.svg';
+  static const icFormatFontSize = 'assets/icons/ic_format_font_size.svg';
+  static const icFormatFontUnderline =
+      'assets/icons/ic_format_font_underline.svg';
 }
 
 class AppImages {

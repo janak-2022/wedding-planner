@@ -71,7 +71,7 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
               padding: const EdgeInsets.all(20),
               child: Html(
                 data: data.description,
-                onLinkTap: onLinkTap,
+                onLinkTap: Utils().onLinkTap,
                 style: {
                   "body": Style(fontFamily: 'Nunito'),
                   "div": Style(fontFamily: 'Nunito'),

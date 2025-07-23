@@ -16,6 +16,7 @@ export 'guest/index.dart';
 export 'home/index.dart';
 export 'mobile/index.dart';
 export 'move_delete/index.dart';
+export 'note/index.dart';
 export 'notification/index.dart';
 export 'pagination/index.dart';
 export 'settings/index.dart';

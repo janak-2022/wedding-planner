@@ -29,6 +29,7 @@ const _prefixWeddingBudget = '$_prefixWedding/${pkWId}/budget';
 const _prefixWeddingSupplier = '$_prefixWedding/${pkWId}/supplier';
 const _prefixWeddingTimetable = '$_prefixWedding/${pkWId}/time-table';
 const _prefixWeddingCategory = '$_prefixWedding/${pkWId}/category';
+const _prefixWeddingNote = '$_prefixWedding/${pkWId}/note';
 
 // Auth API
 const epLogin = '$_prefixAppAuth/login';
@@ -143,3 +144,8 @@ const epGallery = '$_prefixWedding/${pkWId}/gallery';
 
 // Home API
 const epHomes = '$_prefixWeddingHome';
+
+// Note API
+const epNotes = '$_prefixWeddingNote';
+const epNoteCreate = '$_prefixWeddingNote/create';
+const epNoteDetails = '$_prefixWeddingNote/{${pkId}}';

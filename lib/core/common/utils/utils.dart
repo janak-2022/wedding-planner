@@ -57,4 +57,17 @@ class Utils {
       logger.fine('Could not launch dialer for: $uri');
     }
   }
+
+  Future<void> onLinkTap(String? url, _, _) async {
+    if (url == null || url.isEmpty) return;
+
+    final uri = Uri.tryParse(url.replaceAll('"', ''));
+    if (uri == null) return;
+
+    try {
+      if (await canLaunchUrl(uri)) {
+        await launchUrl(uri);
+      }
+    } catch (_) {}
+  }
 }

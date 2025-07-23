@@ -1944,4 +1944,7 @@ class English implements Translation {
     'Bugs or Errors',
     'Other',
   ];
+
+  @override
+  String get noteHints => 'Start writing Notes here, so you do not skip anything important...';
 }
