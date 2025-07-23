@@ -1218,4 +1218,8 @@ abstract interface class Translation {
   String get ratingMessage;
 
   String get notNow;
+
+  List<String> get feedbackActions;
+
+  List<String> get feedbackTopics;
 }

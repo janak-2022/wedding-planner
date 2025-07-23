@@ -24,7 +24,7 @@ class FeatureRequestCubit extends Cubit<FeatureRequestState> {
 
       final params = FeatureParams(
         feature: title.text.trim(),
-        description: description.text.trim(),
+        requirement: description.text.trim(),
       );
 
       (await _featureRequestUC(params)).fold(
@@ -35,7 +35,6 @@ class FeatureRequestCubit extends Cubit<FeatureRequestState> {
         (response) async {
           response.message.showToast();
           emit(const FeatureRequestState.success());
-          await showFeedbackSuccessAlert(context);
           context.pop();
         },
       );

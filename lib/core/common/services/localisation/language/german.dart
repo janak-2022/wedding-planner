@@ -1917,4 +1917,32 @@ class German implements Translation {
 
   @override
   String get notNow => 'Not Now';
+
+  @override
+  List<String> get feedbackActions => [
+    'Report a Problem',
+    'Suggest a Feature',
+    'Ask a Question',
+    'Request Support',
+    'Share a Compliment',
+    'Give General Feedback',
+    'Request a New Category',
+    'Report a Bug',
+    'Submit an Idea',
+    'Other',
+  ];
+
+  @override
+  List<String> get feedbackTopics => [
+    'App Design / UI',
+    'App Performance / Speed',
+    'Login / Registration Issues',
+    'Notifications',
+    'Payments or Billing',
+    'Account Settings',
+    'Feature Functionality',
+    'Navigation / Usability',
+    'Bugs or Errors',
+    'Other',
+  ];
 }

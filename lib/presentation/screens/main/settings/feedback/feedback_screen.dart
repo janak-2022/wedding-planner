@@ -36,25 +36,13 @@ class FeedbackScreen extends StatelessWidget {
                       children: [
                         _QuestionDetailsWidget(
                           title: context.strings.submitFeedbackTitle,
-                          items: [
-                            'Option 1',
-                            'Option 2',
-                            'Option 3',
-                            'Option 4',
-                            'Option 5',
-                          ],
+                          items: context.strings.feedbackActions,
                           valueNotifier: cubit.question1,
                         ),
                         SizedBox(height: 16),
                         _QuestionDetailsWidget(
                           title: context.strings.submitFeedbackModule,
-                          items: [
-                            'Option 1',
-                            'Option 2',
-                            'Option 3',
-                            'Option 4',
-                            'Option 5',
-                          ],
+                          items: context.strings.feedbackTopics,
                           valueNotifier: cubit.question2,
                         ),
                         const SizedBox(height: 16),

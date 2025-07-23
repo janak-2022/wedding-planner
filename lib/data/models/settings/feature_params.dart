@@ -9,7 +9,7 @@ abstract class FeatureParams with _$FeatureParams {
 
   const factory FeatureParams({
     @Default('') String feature,
-    @Default('') String description,
+    @Default('') String requirement,
   }) = _FeatureParams;
 
   factory FeatureParams.fromJson(Map<String, dynamic> json) =>
