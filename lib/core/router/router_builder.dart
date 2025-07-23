@@ -444,10 +444,7 @@ class NotificationSettingsRoute extends GoRouteData
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<NotificationCubit>(),
-      child: sl<NotificationSettingsScreen>(),
-    );
+    return sl<NotificationSettingsScreen>();
   }
 }
 

@@ -20,6 +20,7 @@ abstract class UserProfile with _$UserProfile {
     @Default(true) bool weddingCreated,
     Wedding? wedding,
     @Default([]) List<Wedding> weddings,
+    @Default(NotificationSettings()) NotificationSettings notification,
   }) = _UserProfile;
 
   factory UserProfile.fromJson(Map<String, dynamic> json) =>
@@ -37,6 +38,7 @@ abstract class UserProfile with _$UserProfile {
       currency: currency,
       language: language,
       wedding: wedding?.getParams(),
+      notification: notification,
     );
   }
 }
@@ -77,5 +79,27 @@ abstract class Wedding with _$Wedding {
       season: season?.toJson(),
       budget: budget > 0 ? budget : null,
     );
+  }
+}
+
+@freezed
+abstract class NotificationSettings with _$NotificationSettings {
+  const NotificationSettings._();
+
+  const factory NotificationSettings({
+    @Default(false) bool emailNotification,
+    @Default(false) bool newsLetterNotification,
+    @Default(false) bool eventNotification,
+    @Default(false) bool dueDateNotification,
+  }) = _NotificationSettings;
+
+  factory NotificationSettings.fromJson(Map<String, dynamic> json) =>
+      _$NotificationSettingsFromJson(json);
+
+  bool get allNotifications {
+    return emailNotification &&
+        newsLetterNotification &&
+        eventNotification &&
+        dueDateNotification;
   }
 }

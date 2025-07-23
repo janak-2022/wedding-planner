@@ -36,6 +36,12 @@ class ProfileCubit extends Cubit<ProfileState> {
   final season = ValueNotifier<WeddingSeason?>(null);
   final day = ValueNotifier<WeddingDay?>(null);
 
+  final allNotifications = ValueNotifier<bool>(false);
+  final emailNotifications = ValueNotifier<bool>(false);
+  final newsletterNotifications = ValueNotifier<bool>(false);
+  final upcomingEventNotifications = ValueNotifier<bool>(false);
+  final dueDateNotifications = ValueNotifier<bool>(false);
+
   Future<void> initProfile() async {
     emit(ProfileState.loading());
     (await _getLocalProfileUC()).fold(
@@ -86,6 +92,12 @@ class ProfileCubit extends Cubit<ProfileState> {
     season.value = data.wedding?.season;
 
     day.value = data.wedding?.days;
+
+    allNotifications.value = data.notification.allNotifications;
+    emailNotifications.value = data.notification.emailNotification;
+    newsletterNotifications.value = data.notification.newsLetterNotification;
+    upcomingEventNotifications.value = data.notification.eventNotification;
+    dueDateNotifications.value = data.notification.dueDateNotification;
   }
 
   Future<void> onUpdateProfile(BuildContext context, UserProfile data) async {
@@ -129,6 +141,7 @@ class ProfileCubit extends Cubit<ProfileState> {
         emit(ProfileState.failed(error.message));
       },
       (response) {
+        logger.fine(response.notification);
         LoadingDialog(context).hide();
         emit(ProfileState.success(response));
       },

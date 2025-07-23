@@ -13,6 +13,7 @@ abstract class ProfileParams with _$ProfileParams {
     @JsonKey(includeIfNull: false) String? currency,
     @JsonKey(includeIfNull: false) String? language,
     @JsonKey(includeIfNull: false) WeddingParams? wedding,
+    @Default(NotificationSettings()) NotificationSettings notification,
   }) = _ProfileParams;
 
   factory ProfileParams.fromJson(Map<String, dynamic> json) =>

@@ -5,115 +5,118 @@ import 'package:perfect_wedding_planner/index.dart';
 class NotificationSettingsScreen extends StatelessWidget {
   const NotificationSettingsScreen({super.key});
 
-  void _invalidateNotification(BuildContext context) {
-    final cubit = context.read<NotificationCubit>();
+  void _onUpdateNotificationSettings(BuildContext context, UserProfile data) {
+    final cubit = context.read<ProfileCubit>();
 
-    final allEnabled =
-        cubit.emailNotifications.value &&
-        cubit.newsletterNotifications.value &&
-        cubit.upcomingEventNotifications.value &&
-        cubit.dueDateNotifications.value;
+    final notification = data.notification.copyWith(
+      emailNotification: cubit.emailNotifications.value,
+      newsLetterNotification: cubit.newsletterNotifications.value,
+      eventNotification: cubit.upcomingEventNotifications.value,
+      dueDateNotification: cubit.dueDateNotifications.value,
+    );
 
-    cubit.allNotifications.value = allEnabled;
+    cubit.allNotifications.value = notification.allNotifications;
+
+    cubit.onUpdateSettings(context, data.copyWith(notification: notification));
   }
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<NotificationCubit>();
+    final cubit = context.read<ProfileCubit>();
 
     return ScaffoldWidget(
       appBar: AppBarWidget(title: context.strings.notification),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: 10),
-            ValueListenableBuilder(
-              valueListenable: cubit.allNotifications,
-              builder: (context, snapshot, _) {
-                return _NotificationTypeSwitchWidget(
-                  title: context.strings.turnAllNotificationsTitle,
-                  subtitle: context.strings.turnAllNotificationsSubtitle,
-                  snapshot: snapshot,
-                  onChanged: (value) {
-                    cubit.allNotifications.value = value;
-                    cubit.emailNotifications.value = value;
-                    cubit.newsletterNotifications.value = value;
-                    cubit.upcomingEventNotifications.value = value;
-                    cubit.dueDateNotifications.value = value;
-                    cubit.onUpdateNotificationSettings(context);
+      body: ProfileBuilderWidget(
+        builder: (context, data) {
+          return SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: 10),
+                ValueListenableBuilder(
+                  valueListenable: cubit.allNotifications,
+                  builder: (context, snapshot, _) {
+                    return _NotificationTypeSwitchWidget(
+                      title: context.strings.turnAllNotificationsTitle,
+                      subtitle: context.strings.turnAllNotificationsSubtitle,
+                      snapshot: snapshot,
+                      onChanged: (value) {
+                        cubit.emailNotifications.value = value;
+                        cubit.newsletterNotifications.value = value;
+                        cubit.upcomingEventNotifications.value = value;
+                        cubit.dueDateNotifications.value = value;
+                        _onUpdateNotificationSettings(context, data);
+                      },
+                    );
                   },
-                );
-              },
-            ),
-            Divider(height: 10),
-            ValueListenableBuilder(
-              valueListenable: cubit.emailNotifications,
-              builder: (context, snapshot, _) {
-                return _NotificationTypeSwitchWidget(
-                  title: context.strings.emailNotificationsTitle,
-                  subtitle: context.strings.emailNotificationsSubtitle,
-                  snapshot: snapshot,
-                  onChanged: (value) {
-                    cubit.emailNotifications.value = value;
-                    _invalidateNotification(context);
-                    cubit.onUpdateNotificationSettings(context);
+                ),
+                Divider(height: 10),
+                ValueListenableBuilder(
+                  valueListenable: cubit.emailNotifications,
+                  builder: (context, snapshot, _) {
+                    return _NotificationTypeSwitchWidget(
+                      title: context.strings.emailNotificationsTitle,
+                      subtitle: context.strings.emailNotificationsSubtitle,
+                      snapshot: snapshot,
+                      onChanged: (value) {
+                        cubit.emailNotifications.value = value;
+                        _onUpdateNotificationSettings(context, data);
+                      },
+                    );
                   },
-                );
-              },
-            ),
-            Divider(height: 10),
-            ValueListenableBuilder(
-              valueListenable: cubit.newsletterNotifications,
-              builder: (context, snapshot, _) {
-                return _NotificationTypeSwitchWidget(
-                  title: context.strings.emailNewsletterNotificationsTitle,
-                  subtitle:
-                      context.strings.emailNewsletterNotificationsSubtitle,
-                  snapshot: snapshot,
-                  onChanged: (value) {
-                    cubit.newsletterNotifications.value = value;
-                    _invalidateNotification(context);
-                    cubit.onUpdateNotificationSettings(context);
+                ),
+                Divider(height: 10),
+                ValueListenableBuilder(
+                  valueListenable: cubit.newsletterNotifications,
+                  builder: (context, snapshot, _) {
+                    return _NotificationTypeSwitchWidget(
+                      title: context.strings.emailNewsletterNotificationsTitle,
+                      subtitle:
+                          context.strings.emailNewsletterNotificationsSubtitle,
+                      snapshot: snapshot,
+                      onChanged: (value) {
+                        cubit.newsletterNotifications.value = value;
+                        _onUpdateNotificationSettings(context, data);
+                      },
+                    );
                   },
-                );
-              },
-            ),
-            Divider(height: 10),
-            ValueListenableBuilder(
-              valueListenable: cubit.upcomingEventNotifications,
-              builder: (context, snapshot, _) {
-                return _NotificationTypeSwitchWidget(
-                  title: context.strings.upcomingEventNotificationsTitle,
-                  subtitle: context.strings.upcomingEventNotificationsSubtitle,
-                  snapshot: snapshot,
-                  onChanged: (value) {
-                    cubit.upcomingEventNotifications.value = value;
-                    _invalidateNotification(context);
-                    cubit.onUpdateNotificationSettings(context);
+                ),
+                Divider(height: 10),
+                ValueListenableBuilder(
+                  valueListenable: cubit.upcomingEventNotifications,
+                  builder: (context, snapshot, _) {
+                    return _NotificationTypeSwitchWidget(
+                      title: context.strings.upcomingEventNotificationsTitle,
+                      subtitle:
+                          context.strings.upcomingEventNotificationsSubtitle,
+                      snapshot: snapshot,
+                      onChanged: (value) {
+                        cubit.upcomingEventNotifications.value = value;
+                        _onUpdateNotificationSettings(context, data);
+                      },
+                    );
                   },
-                );
-              },
-            ),
-            Divider(height: 10),
-            ValueListenableBuilder(
-              valueListenable: cubit.dueDateNotifications,
-              builder: (context, snapshot, _) {
-                return _NotificationTypeSwitchWidget(
-                  title: context.strings.dueDateNotificationsTitle,
-                  subtitle: context.strings.dueDateNotificationsSubtitle,
-                  snapshot: snapshot,
-                  onChanged: (value) {
-                    cubit.dueDateNotifications.value = value;
-                    _invalidateNotification(context);
-                    cubit.onUpdateNotificationSettings(context);
+                ),
+                Divider(height: 10),
+                ValueListenableBuilder(
+                  valueListenable: cubit.dueDateNotifications,
+                  builder: (context, snapshot, _) {
+                    return _NotificationTypeSwitchWidget(
+                      title: context.strings.dueDateNotificationsTitle,
+                      subtitle: context.strings.dueDateNotificationsSubtitle,
+                      snapshot: snapshot,
+                      onChanged: (value) {
+                        cubit.dueDateNotifications.value = value;
+                        _onUpdateNotificationSettings(context, data);
+                      },
+                    );
                   },
-                );
-              },
+                ),
+                Divider(height: 10),
+              ],
             ),
-            Divider(height: 10),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

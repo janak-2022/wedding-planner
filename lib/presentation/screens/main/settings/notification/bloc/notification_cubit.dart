@@ -1,5 +1,4 @@
 import 'package:bloc/bloc.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/data/index.dart';
 
@@ -8,12 +7,6 @@ part 'notification_state.dart';
 
 class NotificationCubit extends Cubit<NotificationState> {
   NotificationCubit() : super(const NotificationState.initial());
-
-  final allNotifications = ValueNotifier<bool>(false);
-  final emailNotifications = ValueNotifier<bool>(false);
-  final newsletterNotifications = ValueNotifier<bool>(false);
-  final upcomingEventNotifications = ValueNotifier<bool>(false);
-  final dueDateNotifications = ValueNotifier<bool>(false);
 
   void init() => _getNotifications();
 
@@ -55,6 +48,4 @@ class NotificationCubit extends Cubit<NotificationState> {
       emit(NotificationState.success(items));
     });
   }
-
-  Future<void> onUpdateNotificationSettings(BuildContext context) async {}
 }
