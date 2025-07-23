@@ -55,4 +55,6 @@ class NotificationCubit extends Cubit<NotificationState> {
       emit(NotificationState.success(items));
     });
   }
+
+  Future<void> onUpdateNotificationSettings(BuildContext context) async {}
 }
