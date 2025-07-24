@@ -105,7 +105,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           onTap: () async {
                             final result = await showBuyPremiumAlert(context);
-                            if (result == true) {}
+                            if (result == true) {
+                              context.strings.comingSoon.showToast();
+                            }
                           },
                         ),
                         SizedBox(height: 16),

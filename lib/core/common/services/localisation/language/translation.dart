@@ -1234,4 +1234,6 @@ abstract interface class Translation {
   String get deleteNote;
 
   String get deleteNoteMessage;
+
+  String get comingSoon;
 }

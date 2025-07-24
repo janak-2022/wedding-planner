@@ -71,7 +71,9 @@ class SettingsScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.faqs,
                   icon: AppIcons.icFaq,
-                  onMenuTap: () {},
+                  onMenuTap: () {
+                    context.strings.comingSoon.showToast();
+                  },
                 ),
                 BuildMenuItem(
                   label: context.strings.contactUs,
@@ -81,7 +83,10 @@ class SettingsScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.rateUs,
                   icon: AppIcons.icStarOutline,
-                  onMenuTap: () => showRatingAlert(context),
+                  onMenuTap: () async {
+                    /*await showRatingAlert(context);*/
+                    context.strings.comingSoon.showToast();
+                  },
                 ),
                 BuildMenuItem(
                   label: context.strings.requestAFeature,

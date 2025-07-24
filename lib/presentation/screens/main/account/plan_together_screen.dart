@@ -18,20 +18,26 @@ class PlanTogetherScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.inviteCollaborators,
                   icon: AppIcons.icInviteCollaborator,
-                  onMenuTap: () =>
-                      InviteCollaboratorRoute().push<void>(context),
+                  onMenuTap: () {
+                    context.strings.comingSoon.showToast();
+                    // InviteCollaboratorRoute().push<void>(context);
+                  },
                 ),
                 BuildMenuItem(
                   label: context.strings.redeemInvitations,
                   icon: AppIcons.icRedeemInvitation,
                   onMenuTap: () {
-                    showRedeemInvitationAlert(context);
+                    context.strings.comingSoon.showToast();
+                    //showRedeemInvitationAlert(context);
                   },
                 ),
                 BuildMenuItem(
                   label: context.strings.myEarnings,
                   icon: AppIcons.icMyEarnings,
-                  onMenuTap: () => EarningsRoute().push<void>(context),
+                  onMenuTap: () {
+                    context.strings.comingSoon.showToast();
+                    // EarningsRoute().push<void>(context);
+                  },
                 ),
               ],
             ),
@@ -44,7 +50,7 @@ class PlanTogetherScreen extends StatelessWidget {
               onTap: () async {
                 final result = await showBuyPremiumAlert(context);
                 if(result == true){
-
+                  context.strings.comingSoon.showToast();
                 }
               },
             ),

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:perfect_wedding_planner/index.dart';
-import 'package:share_plus/share_plus.dart';
 
 class ReferralProgramScreen extends StatelessWidget {
   const ReferralProgramScreen({super.key});
@@ -10,9 +8,7 @@ class ReferralProgramScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ScaffoldWidget(
       backgroundColor: AppColors.greenPrimary,
-      appBar: AppBarWidget(
-        title: context.strings.referralProgram,
-      ),
+      appBar: AppBarWidget(title: context.strings.referralProgram),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -49,7 +45,7 @@ class _HeaderSection extends StatelessWidget {
         Text(
           context.strings.shareWithFriendsMessage,
           style: context.textStyles.textStyle16.copyWith(
-            color: Colors.white.withOpacity(0.9),
+            color: Colors.white.withValues(alpha: 0.9),
             height: 1.4,
           ),
         ),
@@ -85,7 +81,7 @@ class _ReferralCodeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ContainerWidget(
-      background: Colors.white.withOpacity(0.1),
+      background: Colors.white.withValues(alpha: 0.1),
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
       borderRadius: BorderRadius.circular(12),
       child: Row(
@@ -115,7 +111,9 @@ class _CopyButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextButton(
-      onPressed: () => () {},
+      onPressed: () {
+        context.strings.comingSoon.showToast();
+      },
       child: Text(
         context.strings.copy,
         style: context.textStyles.textStyle14.copyWith(
@@ -140,15 +138,16 @@ class _ShareButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextButton(
-      onPressed: () => () async {
-        final result = await ShareHelper().shareInvitation(
+      onPressed: () async {
+        context.strings.comingSoon.showToast();
+        /*final result = await ShareHelper().shareInvitation(
           context,
           'WEED1234',
           'WEED1234',
         );
         if (result.status == ShareResultStatus.success) {
           "WEED1234".showToast();
-        }
+        }*/
       },
       child: Text(
         context.strings.share,

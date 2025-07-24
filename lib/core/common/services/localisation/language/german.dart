@@ -1964,4 +1964,7 @@ class German implements Translation {
   @override
   String get deleteNoteMessage =>
       'Are you sure you want to delete this Note? This action cannot be undone.';
+
+  @override
+  String get comingSoon => 'Coming Soon';
 }

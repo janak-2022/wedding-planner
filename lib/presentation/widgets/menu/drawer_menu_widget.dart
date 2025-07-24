@@ -128,7 +128,9 @@ class DrawerMenuWidget extends StatelessWidget {
                       label: context.strings.usefulInformation,
                       icon: AppIcons.icUsefulInformation,
                       activeIcon: AppIcons.icUsefulInformation,
-                      onMenuTap: () async {},
+                      onMenuTap: () async {
+                        context.strings.comingSoon.showToast();
+                      },
                     ),
                   ],
                 ),
@@ -174,7 +176,9 @@ class DrawerMenuWidget extends StatelessWidget {
                   button: context.strings.buy,
                   onTap: () async {
                     final result = await showBuyPremiumAlert(context);
-                    if (result == true) {}
+                    if (result == true) {
+                      context.strings.comingSoon.showToast();
+                    }
                   },
                 ),
                 const SizedBox(height: 16),
