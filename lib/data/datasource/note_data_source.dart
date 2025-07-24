@@ -5,9 +5,7 @@ abstract interface class NoteDataSource {
 
   Future<GenericResponse<List<Note>>> getNotes(PaginationParams params);
 
-  Future<GenericResponse<Note>> createNote(Note params);
-
-  Future<GenericResponse<Note>> updateNote(Note params);
+  Future<GenericResponse<Note>> saveNote(Note params);
 
   Future<BaseResponse> deleteNote(String params);
 
@@ -41,13 +39,17 @@ class NoteDataSourceImpl implements NoteDataSource {
   }
 
   @override
-  Future<GenericResponse<Note>> createNote(Note params) async {
+  Future<GenericResponse<Note>> saveNote(Note params) async {
     try {
       final response = await request(_networkInfo, () {
-        return _apis.createNote(params.note);
+        if (params.id.isEmpty) {
+          return _apis.createNote(params.note);
+        } else {
+          return _apis.updateNote(params.id, params.note);
+        }
       });
 
-      final details = await getNoteDetails(response.data?.id ?? '');
+      final details = await getNoteDetails(response.data?.id ?? params.id);
 
       return GenericResponse.success(
         message: response.message,
@@ -58,20 +60,6 @@ class NoteDataSourceImpl implements NoteDataSource {
     } on NetworkException {
       rethrow;
     }
-  }
-
-  @override
-  Future<GenericResponse<Note>> updateNote(Note params) async {
-    final response = await request(_networkInfo, () {
-      return _apis.updateNote(params.id ?? '', params.note);
-    });
-
-    final details = await getNoteDetails(response.data?.id ?? '');
-
-    return GenericResponse.success(
-      message: response.message,
-      data: details.data,
-    );
   }
 
   @override

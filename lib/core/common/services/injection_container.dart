@@ -329,8 +329,7 @@ void _diUseCases() {
 
   // Note Use Cases
   _registerSingleton(() => GetNotesUC(sl()));
-  _registerSingleton(() => CreateNoteUC(sl()));
-  _registerSingleton(() => UpdateNoteUC(sl()));
+  _registerSingleton(() => SaveNoteUC(sl()));
   _registerSingleton(() => DeleteNoteUC(sl()));
 }
 
@@ -408,7 +407,7 @@ void _diPresentations() {
   _registerFactory(() => NotificationCubit());
   _registerFactory(() => EarningsCubit());
   _registerFactory(() => NotesCubit(sl()));
-  _registerFactory(() => NoteDetailsCubit(sl(), sl(), sl()));
+  _registerFactory(() => NoteDetailsCubit(sl(), sl()));
 
   // Screens
   _registerSingleton(SplashScreen.new);

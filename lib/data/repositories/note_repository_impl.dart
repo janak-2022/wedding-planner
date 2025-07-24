@@ -21,21 +21,9 @@ class NoteRepositoryImpl implements NoteRepository {
   }
 
   @override
-  ResultFuture<GenericResponse<Note>> createNote(Note params) async {
+  ResultFuture<GenericResponse<Note>> saveNote(Note params) async {
     try {
-      final result = await _dataSource.createNote(params);
-      return Right(result);
-    } on ApiException catch (e) {
-      return Left(Failure.fromApiException(e));
-    } on NetworkException catch (e) {
-      return Left(Failure.fromNetworkException(e));
-    }
-  }
-
-  @override
-  ResultFuture<GenericResponse<Note>> updateNote(Note params) async {
-    try {
-      final result = await _dataSource.updateNote(params);
+      final result = await _dataSource.saveNote(params);
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));

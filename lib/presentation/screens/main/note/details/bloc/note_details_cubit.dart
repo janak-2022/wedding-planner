@@ -1,29 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'note_details_cubit.freezed.dart';
 part 'note_details_state.dart';
 
 class NoteDetailsCubit extends Cubit<NoteDetailsState> {
-  NoteDetailsCubit(this._createNoteUC, this._updateNoteUC, this._deleteNoteUC)
+  NoteDetailsCubit(this._saveNoteUC, this._deleteNoteUC)
     : super(const NoteDetailsState.initial());
 
-  final CreateNoteUC _createNoteUC;
-  final UpdateNoteUC _updateNoteUC;
+  final SaveNoteUC _saveNoteUC;
   final DeleteNoteUC _deleteNoteUC;
 
   final formKey = GlobalKey<FormState>();
+
+  final data = ValueNotifier<Note>(Note());
 
   final controller = TextEditingController();
   final preview = ValueNotifier(true);
 
   void init(BuildContext context) {
-    final data = context.getExtras<Note>();
-    if (data != null) {
-      controller.text = data.note;
-    }
+    data.value = context.getExtras<Note>() ?? Note();
+    controller.text = data.value.note;
   }
 
   Future<void> onSaveNote(BuildContext context) async {
@@ -33,33 +33,41 @@ class NoteDetailsCubit extends Cubit<NoteDetailsState> {
       emit(NoteDetailsState.loading());
       preview.value = true;
 
-      final data = context.getExtras<Note>();
+      final params = data.value.copyWith(note: controller.text.trim());
 
-      final params = Note(id: data?.id ?? '', note: controller.text.trim());
+      (await _saveNoteUC.call(params)).fold(
+        (error) {
+          error.message.showSnackBar();
+          emit(NoteDetailsState.failed());
+        },
+        (response) {
+          data.value = response.data ?? Note();
+          response.message.showToast();
+          emit(NoteDetailsState.success());
+        },
+      );
+    }
+  }
 
-      if (data != null) {
-        (await _updateNoteUC.call(params)).fold(
-          (error) {
-            error.message.showSnackBar();
-            emit(NoteDetailsState.failed());
-          },
-          (response) {
-            response.message.showToast();
-            emit(NoteDetailsState.success());
-          },
-        );
-      } else {
-        (await _createNoteUC.call(params)).fold(
-          (error) {
-            error.message.showSnackBar();
-            emit(NoteDetailsState.failed());
-          },
-          (response) {
-            response.message.showToast();
-            emit(NoteDetailsState.success());
-          },
-        );
-      }
+  Future<void> onDeleteNote(BuildContext context) async {
+    final result = await showDeleteConfirmationDialog(
+      context,
+      message: context.strings.deleteNoteMessage,
+    );
+
+    if (result == true) {
+      LoadingDialog(context).show();
+      (await _deleteNoteUC(data.value.id)).fold(
+        (error) {
+          LoadingDialog(context).hide();
+          error.message.showSnackBar();
+        },
+        (response) {
+          LoadingDialog(context).hide();
+          response.message.showToast();
+          context.pop(data.value.copyWith(deleted: true));
+        },
+      );
     }
   }
 }

@@ -1950,4 +1950,17 @@ class English implements Translation {
 
   @override
   String get erNotesEmpty => 'Please enter notes.';
+
+  @override
+  String get note => 'Note';
+
+  @override
+  String get updatedOn => 'Updated on:';
+
+  @override
+  String get deleteNote => 'Delete Note';
+
+  @override
+  String get deleteNoteMessage =>
+      'Are you sure you want to delete this Note? This action cannot be undone.';
 }

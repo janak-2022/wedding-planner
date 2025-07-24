@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class NoteDetailsScreen extends StatefulWidget {
@@ -25,6 +26,7 @@ class _NoteDetailsScreenState extends State<NoteDetailsScreen>
     return ScaffoldWidget(
       appBar: AppBarWidget(
         title: context.strings.notes,
+        onBack: () => context.pop(cubit.data.value),
         actions: [
           BlocBuilder<NoteDetailsCubit, NoteDetailsState>(
             builder: (context, state) {
@@ -82,13 +84,28 @@ class _NoteDetailsScreenState extends State<NoteDetailsScreen>
       bottomNavigationBar: BlocBuilder<NoteDetailsCubit, NoteDetailsState>(
         builder: (context, state) {
           return BottomContainerWidget(
-            child: ButtonWidget.elevated(
-              text: context.strings.save,
-              state: state.maybeWhen(
-                loading: () => ButtonState.loading,
-                orElse: () => ButtonState.enable,
-              ),
-              onPressed: () => cubit.onSaveNote(context),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ButtonWidget.elevated(
+                  text: context.strings.save,
+                  state: state.maybeWhen(
+                    loading: () => ButtonState.loading,
+                    orElse: () => ButtonState.enable,
+                  ),
+                  onPressed: () => cubit.onSaveNote(context),
+                ),
+                ...cubit.data.value.id.isNotEmpty
+                    ? [
+                        SizedBox(height: 16),
+                        DeleteButtonWidget(
+                          name: context.strings.deleteNote,
+                          onTap: () => cubit.onDeleteNote(context),
+                        ),
+                      ]
+                    : [],
+              ],
             ),
           );
         },

@@ -1226,4 +1226,12 @@ abstract interface class Translation {
   String get noteHints;
 
   String get erNotesEmpty;
+
+  String get note;
+
+  String get updatedOn;
+
+  String get deleteNote;
+
+  String get deleteNoteMessage;
 }

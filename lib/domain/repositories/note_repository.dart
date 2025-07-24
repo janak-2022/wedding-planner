@@ -5,9 +5,7 @@ abstract interface class NoteRepository {
 
   ResultFuture<GenericResponse<List<Note>>> getNotes(PaginationParams params);
 
-  ResultFuture<GenericResponse<Note>> createNote(Note params);
-
-  ResultFuture<GenericResponse<Note>> updateNote(Note params);
+  ResultFuture<GenericResponse<Note>> saveNote(Note params);
 
   ResultFuture<BaseResponse> deleteNote(String params);
 }

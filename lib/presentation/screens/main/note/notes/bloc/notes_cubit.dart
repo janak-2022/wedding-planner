@@ -16,19 +16,34 @@ class NotesCubit extends Cubit<NotesState> {
   Future<void> refresh() async => await _getNotes(refresh: true);
 
   Future<void> _getNotes({bool refresh = false}) async {
-    /*emit(refresh ? NotesState.refresh() : NotesState.loading());
+    emit(refresh ? NotesState.refresh() : NotesState.loading());
 
     final params = PaginationParams(pagination: false, page: 1);
 
-    (await _getTimetablesUC(params)).fold(
-          (error) => emit(TimetablesState.failed(error.message)),
-          (response) => _getTemplates(response),
-    );*/
+    (await _getNotesUC(params)).fold(
+      (error) => emit(NotesState.failed(error.message)),
+      (response) => emit(NotesState.success(response.data ?? [])),
+    );
   }
 
-  Future<void> onCreateNote(BuildContext context, dynamic item) async {
-    NoteDetailsRoute().push<dynamic>(context).then((result) {
-      if (result != null) {}
-    });
+  Future<void> onCreateNote(BuildContext context, Note? item) async {
+    final result = await NoteDetailsRoute($extra: item).push<Note>(context);
+    if (result != null && result.id.isNotEmpty) {
+      final items = [...state.items];
+
+      final index = items.indexWhere((e) => e.id == result.id);
+
+      if (index != -1) {
+        if (result.deleted) {
+          items.removeAt(index);
+        } else {
+          items[index] = result;
+        }
+      } else {
+        items.insert(0, result);
+      }
+
+      emit(NotesState.success(items));
+    }
   }
 }

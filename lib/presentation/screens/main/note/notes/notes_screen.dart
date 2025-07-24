@@ -27,7 +27,69 @@ class _NotesScreenState extends State<NotesScreen> {
         heroTag: context.strings.notes,
         onPressed: () => cubit.onCreateNote(context, null),
       ),
-      body: Container(),
+      body: BlocBuilder<NotesCubit, NotesState>(
+        buildWhen: (_, state) => state.maybeWhen(
+          refresh: () => false,
+          orElse: () => true,
+        ),
+        builder: (context, state) {
+          return state.maybeWhen(
+            loading: () => Center(child: LoadingWidget()),
+            success: (items) => _ListListWidget(items: items),
+            orElse: () => SizedBox.shrink(),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _ListListWidget extends StatelessWidget {
+  const _ListListWidget({required this.items});
+
+  final List<Note> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<NotesCubit>();
+
+    return RefreshIndicator(
+      onRefresh: () async => await cubit.refresh(),
+      child: ListView.separated(
+        itemCount: items.length,
+        separatorBuilder: (_, _) => Divider(height: 20),
+        padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+        itemBuilder: (context, index) {
+          final item = items[index];
+
+          return InkWell(
+            splashColor: Colors.transparent,
+            onTap: () => cubit.onCreateNote(context, item),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${context.strings.note} ${index + 1}',
+                    style: context.textStyles.textStyle16.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  SizedBox(height: 6),
+                  Text(
+                    '${context.strings.updatedOn} ${item.updatedAt?.toDateTime()}',
+                    style: context.textStyles.textStyle16.copyWith(
+                      color: AppColors.cTextLight,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 }

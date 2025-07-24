@@ -19,7 +19,7 @@ abstract class NoteService {
   );
 
   @PUT(epNoteDetails)
-  Future<HttpResponse<GenericResponse<FileUploadData>>> updateNote(
+  Future<HttpResponse<GenericResponse<Note>>> updateNote(
     @Path(pkId) String id,
     @Field('note') String params,
   );

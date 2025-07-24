@@ -10,6 +10,8 @@ abstract class Note with _$Note {
   const factory Note({
     @JsonKey(name: '_id') @Default('') String id,
     @Default('') String note,
+    DateTime? updatedAt,
+    @Default(false) bool deleted,
   }) = _Note;
 
   factory Note.fromJson(Map<String, dynamic> json) => _$NoteFromJson(json);
