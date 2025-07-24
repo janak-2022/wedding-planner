@@ -127,17 +127,19 @@ class AuthCubit extends Cubit<AuthState> {
   }) async {
     try {
       if (type == AuthType.facebook) {
-        final data = await _authManager.signInWithFacebook();
+        context.strings.comingSoon.showToast();
+        /*final data = await _authManager.signInWithFacebook();
         logger.fine(data);
-        socialLogin(context, type: type, data: data);
+        socialLogin(context, type: type, data: data);*/
       } else if (type == AuthType.google) {
         final data = await _authManager.signInWithGoogle();
         logger.fine(data);
         socialLogin(context, type: type, data: data);
       } else if (type == AuthType.apple) {
-        final data = await _authManager.signInWithApple();
+        context.strings.comingSoon.showToast();
+        /*final data = await _authManager.signInWithApple();
         logger.fine(data);
-        socialLogin(context, type: type, data: data);
+        socialLogin(context, type: type, data: data);*/
       }
     } catch (e, st) {
       logger.severe(e, st);
