@@ -89,6 +89,8 @@ class _UserDetailsWidget extends StatelessWidget {
           prefixIcon: SvgPicture.asset(AppIcons.icPersonMale),
           autoValidateMode: AutovalidateMode.onUserInteraction,
           textInputAction: TextInputAction.next,
+          textCapitalization: TextCapitalization.words,
+          inputFormatters: [CapitalizeWordsFormatter()],
           validator: (value) => context.validator.validateName(value),
         ),
         SizedBox(height: 16),

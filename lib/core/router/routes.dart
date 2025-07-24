@@ -63,14 +63,14 @@ class Routes {
         '${RoutesNames.root}${RoutesNames.createCategories}',
       ];
 
+      if (state.matchedLocation.contains(RoutesNames.invite)) {
+        final code = state.uri.queryParameters[pCode];
+        aCubit.invitationCode.text = code ?? '';
+      }
+
       return aCubit.state.maybeWhen(
         initial: () => const SplashRoute().location,
         failed: (initial) {
-          if (state.matchedLocation.contains(RoutesNames.invite)) {
-            final code = state.uri.queryParameters[pCode];
-            aCubit.invitationCode.text = code ?? '';
-          }
-
           if (initial != null) {
             if (!initial.isIntroCompleted) {
               return const LandingRoute().location;
