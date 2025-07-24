@@ -7,7 +7,9 @@ part 'notes_cubit.freezed.dart';
 part 'notes_state.dart';
 
 class NotesCubit extends Cubit<NotesState> {
-  NotesCubit() : super(const NotesState.initial());
+  NotesCubit(this._getNotesUC) : super(const NotesState.initial());
+
+  final GetNotesUC _getNotesUC;
 
   void init(BuildContext context) => _getNotes();
 

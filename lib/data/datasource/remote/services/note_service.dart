@@ -17,4 +17,18 @@ abstract class NoteService {
   Future<HttpResponse<GenericResponse<Note>>> createNote(
     @Field('note') String params,
   );
+
+  @PUT(epNoteDetails)
+  Future<HttpResponse<GenericResponse<FileUploadData>>> updateNote(
+    @Path(pkId) String id,
+    @Field('note') String params,
+  );
+
+  @DELETE(epNoteDetails)
+  Future<HttpResponse<BaseResponse>> deleteNote(@Path(pkId) String id);
+
+  @GET(epNoteDetails)
+  Future<HttpResponse<GenericResponse<Note>>> getNoteDetails(
+    @Path(pkId) String id,
+  );
 }

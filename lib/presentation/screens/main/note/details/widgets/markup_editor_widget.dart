@@ -3,7 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class MarkupEditorWidget extends StatelessWidget {
-  const MarkupEditorWidget({required this.controller, super.key});
+  const MarkupEditorWidget({super.key, required this.controller});
 
   final TextEditingController controller;
 
@@ -19,10 +19,10 @@ class MarkupEditorWidget extends StatelessWidget {
             controller: controller,
             keyboardType: TextInputType.multiline,
             textInputAction: TextInputAction.newline,
-            // Ensures Enter key is available
             maxLines: null,
             cursorHeight: 16,
             expands: true,
+
             style: context.textStyles.textStyle16.copyWith(
               fontWeight: FontWeight.w500,
               height: 1.8,
@@ -49,8 +49,11 @@ class MarkupEditorWidget extends StatelessWidget {
             ),
           ),
         ),
-        const Divider(),
-        _MarkupActionsWidget(controller: controller, focusNode: focusNode),
+        const Divider(height: 10),
+        _MarkupActionsWidget(
+          controller: controller,
+          focusNode: focusNode,
+        ),
       ],
     );
   }
@@ -60,7 +63,6 @@ class _MarkupActionsWidget extends StatelessWidget {
   const _MarkupActionsWidget({
     required this.controller,
     required this.focusNode,
-    super.key,
   });
 
   final TextEditingController controller;

@@ -26,26 +26,39 @@ class _NoteDetailsScreenState extends State<NoteDetailsScreen>
       appBar: AppBarWidget(
         title: context.strings.notes,
         actions: [
-          ValueListenableBuilder(
-            valueListenable: cubit.preview,
-            builder: (context, snapshot, _) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: IconButton(
-                  onPressed: () => cubit.preview.value = !snapshot,
-                  icon: SvgPicture.asset(
-                    snapshot
-                        ? AppIcons.icEditDropdown
-                        : AppIcons.icPasswordVisible,
-                    width: snapshot ? 22 : 18,
-                    height: snapshot ? 22 : 18,
-                    colorFilter: ColorFilter.mode(
-                      AppColors.cTextDark,
-                      BlendMode.srcATop,
+          BlocBuilder<NoteDetailsCubit, NoteDetailsState>(
+            builder: (context, state) {
+              bool loading = state.maybeWhen(
+                loading: () => true,
+                orElse: () => false,
+              );
+
+              return ValueListenableBuilder(
+                valueListenable: cubit.preview,
+                builder: (context, snapshot, _) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: IconButton(
+                      onPressed: loading
+                          ? null
+                          : () => cubit.preview.value = !snapshot,
+                      icon: SvgPicture.asset(
+                        snapshot
+                            ? AppIcons.icEditDropdown
+                            : AppIcons.icPasswordVisible,
+                        width: snapshot ? 22 : 18,
+                        height: snapshot ? 22 : 18,
+                        colorFilter: ColorFilter.mode(
+                          AppColors.cTextDark,
+                          BlendMode.srcATop,
+                        ),
+                      ),
+                      style: IconButton.styleFrom(
+                        minimumSize: const Size(40, 40),
+                      ),
                     ),
-                  ),
-                  style: IconButton.styleFrom(minimumSize: const Size(40, 40)),
-                ),
+                  );
+                },
               );
             },
           ),
@@ -66,11 +79,19 @@ class _NoteDetailsScreenState extends State<NoteDetailsScreen>
           ),
         ),
       ),
-      bottomNavigationBar: BottomContainerWidget(
-        child: ButtonWidget.elevated(
-          text: context.strings.save,
-          onPressed: () {},
-        ),
+      bottomNavigationBar: BlocBuilder<NoteDetailsCubit, NoteDetailsState>(
+        builder: (context, state) {
+          return BottomContainerWidget(
+            child: ButtonWidget.elevated(
+              text: context.strings.save,
+              state: state.maybeWhen(
+                loading: () => ButtonState.loading,
+                orElse: () => ButtonState.enable,
+              ),
+              onPressed: () => cubit.onSaveNote(context),
+            ),
+          );
+        },
       ),
     );
   }

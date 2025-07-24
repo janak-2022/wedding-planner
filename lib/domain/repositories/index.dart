@@ -9,6 +9,7 @@ export 'guest_repository.dart';
 export 'home_repository.dart';
 export 'master_repository.dart';
 export 'menu_repository.dart';
+export 'note_repository.dart';
 export 'password_repository.dart';
 export 'profile_repository.dart';
 export 'relationship_repository.dart';

@@ -530,7 +530,9 @@ class NotesRoute extends GoRouteData with _$NotesRoute {
   path: '${RoutesNames.root}${RoutesNames.noteDetails}',
 )
 class NoteDetailsRoute extends GoRouteData with _$NoteDetailsRoute {
-  const NoteDetailsRoute();
+  const NoteDetailsRoute({this.$extra});
+
+  final Note? $extra;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {

@@ -7,6 +7,7 @@ export 'dropdown/index.dart';
 export 'guest/index.dart';
 export 'home/index.dart';
 export 'master/index.dart';
+export 'note/index.dart';
 export 'password/index.dart';
 export 'profile/index.dart';
 export 'settings/index.dart';

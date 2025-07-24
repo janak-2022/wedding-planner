@@ -6,7 +6,7 @@ class NoteDetailsState with _$NoteDetailsState {
 
   const factory NoteDetailsState.loading() = _Loading;
 
-  const factory NoteDetailsState.success(dynamic data) = _Success;
+  const factory NoteDetailsState.success() = _Success;
 
-  const factory NoteDetailsState.failed(String message) = _Failed;
+  const factory NoteDetailsState.failed() = _Failed;
 }

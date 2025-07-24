@@ -1947,4 +1947,7 @@ class English implements Translation {
 
   @override
   String get noteHints => 'Start writing Notes here, so you do not skip anything important...';
+
+  @override
+  String get erNotesEmpty => 'Please enter notes.';
 }

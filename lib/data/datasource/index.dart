@@ -10,6 +10,7 @@ export 'home_data_source.dart';
 export 'local/index.dart';
 export 'master_data_source.dart';
 export 'menu_data_source.dart';
+export 'note_data_source.dart';
 export 'password_data_source.dart';
 export 'profile_data_source.dart';
 export 'relationship_data_source.dart';
