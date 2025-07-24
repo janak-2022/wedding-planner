@@ -33,7 +33,7 @@ class _RedeemInvitationWidgetState extends State<_RedeemInvitationWidget> {
           children: [
             SizedBox(height: 30),
             SvgPicture.asset(
-              AppIcons.icFeedbackHeart,
+              AppIcons.icRedeemInvitationHeader,
               width: 100,
               height: 100,
             ),

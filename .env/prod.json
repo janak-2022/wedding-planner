@@ -1,6 +1,6 @@
 {
   "env": "prod",
-  "base_url": "https://wedding-planner-backend.apps.openxcell.dev/",
+  "base_url": "https://api.perfectweddingplanner.de/",
   "app_link": "https://perfectweddingplanner.de",
   "google_server_key": "978934128534-rr4bktudqg85umns8kgpuhodli0649u7.apps.googleusercontent.com"
 }
