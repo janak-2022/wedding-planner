@@ -11,7 +11,7 @@ class ShareHelper {
   factory ShareHelper() => _instance;
 
   String generateInvitationLink(String inviteCode) {
-    return '$appLink/invite?code=$inviteCode';
+    return '$appLink/${RoutesNames.invite}?${pCode}=$inviteCode';
   }
 
   Future<void> copyInvitationLinkToClipboard(
@@ -55,10 +55,4 @@ class ShareHelper {
 
     return SharePlus.instance.share(params);
   }
-
-  Future<ShareResult> inviteCollaborator(
-    BuildContext context,
-    String name,
-    String inviteCode,
-  ) async => shareInvitation(context, name, inviteCode);
 }

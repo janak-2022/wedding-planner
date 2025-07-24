@@ -4,7 +4,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'phone_cubit.freezed.dart';
-
 part 'phone_state.dart';
 
 class PhoneCubit extends Cubit<PhoneState> {

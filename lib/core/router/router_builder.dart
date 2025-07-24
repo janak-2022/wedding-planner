@@ -16,6 +16,8 @@ const String pLastName = 'last-name';
 class RoutesNames {
   static const String root = '/';
 
+  static const String invite = 'invite';
+
   static const String splash = 'splash';
   static const String landing = 'landing';
   static const String currency = 'currency';

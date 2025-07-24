@@ -4,7 +4,19 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class RegisterScreen extends StatelessWidget {
+class RegisterScreen extends StatefulWidget {
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
+  @override
+  void initState() {
+    super.initState();
+    final code = context.read<AuthCubit>().invitationCode.text;
+    context.read<RegisterCubit>().invitationCode.text = code;
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<RegisterCubit>();

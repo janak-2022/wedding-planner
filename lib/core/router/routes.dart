@@ -25,7 +25,7 @@ class Routes {
       sl<RouterStateNotifier>().stream,
     ]),
     redirect: (context, state) {
-      logger.fine('ROUTE: ${state.matchedLocation}');
+      logger.fine('ROUTE: ${state.uri}');
 
       final aCubit = sl<AuthCubit>();
       final pCubit = sl<ProfileCubit>();
@@ -65,6 +65,11 @@ class Routes {
       return aCubit.state.maybeWhen(
         initial: () => const SplashRoute().location,
         failed: (initial) {
+          if (state.matchedLocation.contains(RoutesNames.invite)) {
+            final code = state.uri.queryParameters[pCode];
+            aCubit.invitationCode.text = code ?? '';
+          }
+
           if (initial != null) {
             if (!initial.isIntroCompleted) {
               return const LandingRoute().location;
@@ -78,6 +83,11 @@ class Routes {
               protectedRoutes.contains(state.matchedLocation)) {
             return const LoginRoute().location;
           }
+
+          if (state.matchedLocation.contains(RoutesNames.invite)) {
+            return LoginRoute().location;
+          }
+
           return null;
         },
         success: () => pCubit.state.maybeWhen(

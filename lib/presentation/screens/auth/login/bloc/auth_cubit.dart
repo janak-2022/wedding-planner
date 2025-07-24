@@ -22,6 +22,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   final phone = MobileController();
   final password = TextEditingController();
+  final invitationCode = TextEditingController();
 
   /*final phone = MobileController(initialNumber: '7656789067');
   final password = TextEditingController(text: 'Admin@1234');*/
@@ -56,7 +57,7 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
-  Future<void> initParams() async {
+  Future<void> initParams(BuildContext context) async {
     final params = await _loginUc.getLoginParams();
 
     email.text = params.email ?? '';
@@ -88,6 +89,7 @@ class AuthCubit extends Cubit<AuthState> {
       final params = LoginParams(
         password: password.text.trim(),
         rememberMe: rememberMe.value,
+        inviteCode: invitationCode.text,
       );
 
       final body = isPhoneSelected.value

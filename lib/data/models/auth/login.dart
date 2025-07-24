@@ -14,6 +14,7 @@ abstract class LoginParams with _$LoginParams {
     @JsonKey(includeIfNull: false) String? countryDialCode,
     required String password,
     @Default(false) bool rememberMe,
+    @JsonKey(includeIfNull: false) String? inviteCode,
   }) = _LoginParams;
 
   factory LoginParams.fromJson(Map<String, Object?> json) =>
