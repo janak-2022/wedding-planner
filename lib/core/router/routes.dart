@@ -27,8 +27,9 @@ class Routes {
     redirect: (context, state) {
       logger.fine('ROUTE: ${state.uri}');
 
-      final aCubit = sl<AuthCubit>();
-      final pCubit = sl<ProfileCubit>();
+      final aCubit = context.read<AuthCubit>();
+      final pCubit = context.read<ProfileCubit>();
+      final lCubit = context.read<LocaleCubit>();
 
       logger.fine('AUTH: ${aCubit.state}');
       logger.fine('PROFILE: ${pCubit.state}');
@@ -78,8 +79,9 @@ class Routes {
               return const CurrencyRoute().location;
             }
           }
-          if (state.matchedLocation == const SplashRoute().location ||
-              state.matchedLocation == const CurrencyRoute().location ||
+
+          if (state.matchedLocation.contains(RoutesNames.splash) ||
+              state.matchedLocation.contains(RoutesNames.currency) ||
               protectedRoutes.contains(state.matchedLocation)) {
             return const LoginRoute().location;
           }
@@ -108,15 +110,12 @@ class Routes {
               return const HomeRoute().location;
             }
 
-            context.read<LocaleCubit>().changeLocale(
-              context,
-              data.getLanguage(),
-            );
+            lCubit.changeLocale(context, data.getLanguage());
 
             return null;
           },
           failed: (message) {
-            if (state.matchedLocation == const SplashRoute().location) {
+            if (state.matchedLocation.contains(RoutesNames.splash)) {
               pCubit.onPerformLogout(context);
               return const LoginRoute().location;
             }

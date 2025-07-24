@@ -160,6 +160,7 @@ class AuthCubit extends Cubit<AuthState> {
       email: data.user?.email ?? '',
       token: data.credential?.accessToken ?? '',
       type: type,
+      inviteCode: invitationCode.text,
     );
 
     (await _socialLoginUC(params)).fold(
