@@ -67,5 +67,7 @@
     		</array>
     	</dict>
     </array>
+    <key>FlutterDeepLinkingEnabled</key>
+    <string>YES</string>
 </dict>
 </plist>

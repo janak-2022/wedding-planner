@@ -55,6 +55,10 @@
                         android:scheme="@string/schema"/>
             </intent-filter>
 
+            <meta-data
+                    android:name="flutter_deeplinking_enabled"
+                    android:value="true"/>
+
         </activity>
         <meta-data
                 android:name="flutterEmbedding"

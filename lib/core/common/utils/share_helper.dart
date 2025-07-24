@@ -14,13 +14,20 @@ class ShareHelper {
     return '$appLink/invite?code=$inviteCode';
   }
 
-  Future<void> copyInvitationLinkToClipboard(BuildContext context, String inviteCode) async {
+  Future<void> copyInvitationLinkToClipboard(
+    BuildContext context,
+    String inviteCode,
+  ) async {
     final link = generateInvitationLink(inviteCode);
     await Clipboard.setData(ClipboardData(text: link));
     context.strings.invitationCodeCopied.showToast();
   }
 
-  Future<ShareResult> shareInvitation(BuildContext context, String name, String inviteCode) async {
+  Future<ShareResult> shareInvitation(
+    BuildContext context,
+    String name,
+    String inviteCode,
+  ) async {
     final box = context.findRenderObject() as RenderBox?;
     final link = generateInvitationLink(inviteCode);
 
@@ -33,7 +40,11 @@ class ShareHelper {
     return SharePlus.instance.share(params);
   }
 
-  Future<ShareResult> shareFile(BuildContext context, String title, String path) async {
+  Future<ShareResult> shareFile(
+    BuildContext context,
+    String title,
+    String path,
+  ) async {
     final box = context.findRenderObject() as RenderBox?;
 
     final params = ShareParams(
@@ -44,4 +55,10 @@ class ShareHelper {
 
     return SharePlus.instance.share(params);
   }
+
+  Future<ShareResult> inviteCollaborator(
+    BuildContext context,
+    String name,
+    String inviteCode,
+  ) async => shareInvitation(context, name, inviteCode);
 }

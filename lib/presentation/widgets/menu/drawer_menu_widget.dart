@@ -169,7 +169,7 @@ class DrawerMenuWidget extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
                 PremiumContentWidget(
                   icon: AppIcons.icBuyPremium,
                   message: context.strings.buyPremiumDescription,

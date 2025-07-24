@@ -1,7 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'signup.freezed.dart';
-
 part 'signup.g.dart';
 
 @freezed
@@ -16,6 +15,7 @@ abstract class RegisterParams with _$RegisterParams {
     @Default('') String password,
     @Default('') String currency,
     @Default('') String language,
+    @JsonKey(includeIfNull: false) String? inviteCode,
     @Default(false) bool socialAuth,
   }) = _RegisterParams;
 

@@ -31,6 +31,7 @@ class RegisterCubit extends Cubit<RegisterState> {
         name: name.text.trim(),
         email: email.text.trim(),
         password: password.text.trim(),
+        inviteCode: invitationCode.text.trim(),
       );
 
       PhoneNumberRoute($extra: params).pushReplacement(context);

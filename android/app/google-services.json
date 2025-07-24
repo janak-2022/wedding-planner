@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "978934128534-ufvkiq9o9o117avk94cb7alv5esjah7o.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "de.perfect.weddingplanner",
+            "certificate_hash": "d59455e3bf1f39b73dd7bf22cce7cb2d94907011"
+          }
+        },
+        {
           "client_id": "978934128534-rr4bktudqg85umns8kgpuhodli0649u7.apps.googleusercontent.com",
           "client_type": 3
         }
