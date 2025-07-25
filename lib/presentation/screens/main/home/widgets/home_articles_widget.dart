@@ -1,10 +1,11 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class HomeArticlesWidget extends StatelessWidget {
   const HomeArticlesWidget({super.key, required this.items});
 
-  final List<Timetable> items;
+  final List<Blog> items;
 
   @override
   Widget build(BuildContext context) {
@@ -12,11 +13,11 @@ class HomeArticlesWidget extends StatelessWidget {
       height: 94,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        itemCount: 4,
+        itemCount: items.length,
         itemBuilder: (context, index) {
           return Padding(
             padding: EdgeInsets.only(right: 12),
-            child: _ArticleCardWidget(),
+            child: _ArticleCardWidget(item: items[index]),
           );
         },
       ),
@@ -25,7 +26,9 @@ class HomeArticlesWidget extends StatelessWidget {
 }
 
 class _ArticleCardWidget extends StatelessWidget {
-  const _ArticleCardWidget();
+  const _ArticleCardWidget({required this.item});
+
+  final Blog item;
 
   @override
   Widget build(BuildContext context) {
@@ -40,27 +43,48 @@ class _ArticleCardWidget extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: Image.asset(
-                AppImages.imgIntro1,
+              child: CachedNetworkImage(
+                imageUrl: item.cover,
+                cacheManager: CachedNetworkImageProvider.defaultCacheManager,
+                fit: BoxFit.cover,
                 width: 74,
                 height: 74,
-                fit: BoxFit.cover,
+                cacheKey: item.cover,
+                progressIndicatorBuilder: (context, url, downloadProgress) {
+                  return Center(child: LoadingWidget());
+                },
+                errorWidget: (context, url, error) {
+                  return Container(
+                    width: 74,
+                    height: 74,
+                    color: AppColors.cTabBackground,
+                    child: Icon(
+                      Icons.image_outlined,
+                      color: Colors.black26,
+                      size: 46,
+                    ),
+                  );
+                },
               ),
             ),
             const SizedBox(width: 10),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    'Collectivity Plays the Music of Jimi',
-                    style: context.textStyles.textStyle16,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                  SizedBox(
+                    height: context.textStyles.textStyle16.fontSize! * 2.8,
+                    child: Text(
+                      item.title,
+                      style: context.textStyles.textStyle16,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'By Maries',
+                    item.createdAt?.todMMMYyyy() ?? '',
                     style: context.textStyles.textStyle12.copyWith(
                       color: AppColors.cTextLight,
                     ),

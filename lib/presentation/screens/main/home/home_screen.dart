@@ -152,7 +152,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           },
                         ),
                         SizedBox(height: 16),
-                        HomeArticlesWidget(items: data.timeTable),
+                        HomeArticlesWidget(items: data.blogs),
                         SizedBox(height: 16),
                       ],
                     ),

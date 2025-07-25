@@ -1,5 +1,5 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:flutter/foundation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'home_data.freezed.dart';
@@ -17,6 +17,7 @@ abstract class HomeData with _$HomeData {
     @Default(Countdown()) Countdown countdown,
     @Default([]) List<Checklist> checklists,
     @Default([]) List<Timetable> timeTable,
+    @Default([]) List<Blog> blogs,
   }) = _HomeData;
 
   factory HomeData.fromJson(Map<String, dynamic> json) =>
