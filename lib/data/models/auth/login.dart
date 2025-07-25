@@ -4,6 +4,10 @@ import 'package:perfect_wedding_planner/index.dart';
 part 'login.freezed.dart';
 part 'login.g.dart';
 
+String? _emptyToNull(String? value) {
+  return (value == null || value.isEmpty) ? null : value;
+}
+
 @freezed
 abstract class LoginParams with _$LoginParams {
   LoginParams._();
@@ -14,7 +18,9 @@ abstract class LoginParams with _$LoginParams {
     @JsonKey(includeIfNull: false) String? countryDialCode,
     required String password,
     @Default(false) bool rememberMe,
-    @JsonKey(includeIfNull: false) String? inviteCode,
+    @JsonKey(toJson: _emptyToNull)
+    @JsonKey(includeIfNull: false)
+    String? inviteCode,
   }) = _LoginParams;
 
   factory LoginParams.fromJson(Map<String, Object?> json) =>
@@ -51,7 +57,9 @@ abstract class SocialParams with _$SocialParams {
     @Default('') String token,
     @Default('') String currency,
     @Default('') String language,
-    @JsonKey(includeIfNull: false) String? inviteCode,
+    @JsonKey(toJson: _emptyToNull)
+    @JsonKey(includeIfNull: false)
+    String? inviteCode,
     required AuthType type,
   }) = _SocialParams;
 

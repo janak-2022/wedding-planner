@@ -43,6 +43,10 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
+  void clearInvitation() {
+    invitationCode.clear();
+  }
+
   Future<void> init() async {
     emit(const AuthState.loading());
     (await _authUc()).fold(
@@ -103,6 +107,7 @@ class AuthCubit extends Cubit<AuthState> {
         (error) {
           emit(AuthState.failed());
           if (error is ApiFailure && !(error.body?.isVerified ?? true)) {
+            clearInvitation();
             error.message.showToast();
 
             final params = VerificationParams(
@@ -116,6 +121,7 @@ class AuthCubit extends Cubit<AuthState> {
           }
         },
         (response) async {
+          clearInvitation();
           response.message.showToast();
           emit(AuthState.success());
         },
@@ -167,6 +173,7 @@ class AuthCubit extends Cubit<AuthState> {
       (error) {
         emit(AuthState.failed());
         if (error is ApiFailure && !(error.body?.isVerified ?? true)) {
+          clearInvitation();
           final body = RegisterParams(socialAuth: true, email: params.email);
           PhoneNumberRoute($extra: body).push<void>(context);
         } else {
@@ -174,6 +181,7 @@ class AuthCubit extends Cubit<AuthState> {
         }
       },
       (response) async {
+        clearInvitation();
         if (response.status == 201) {
           emit(AuthState.failed());
           final body = RegisterParams(socialAuth: true, email: params.email);

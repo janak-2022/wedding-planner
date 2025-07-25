@@ -100,8 +100,12 @@ class AuthDataSourceImpl implements AuthDataSource {
         () => _apis.login(params),
       );
 
-      final countryCode = params.countryDialCode?.replaceAll('+', '');
-      _preference.setLoginParams(params.copyWith(countryDialCode: countryCode));
+      _preference.setLoginParams(
+        params.copyWith(
+          countryDialCode: params.countryDialCode?.replaceAll('+', ''),
+          inviteCode: null,
+        ),
+      );
 
       await _preference.setToken(response.token);
 

@@ -15,6 +15,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.initState();
     final code = context.read<AuthCubit>().invitationCode.text;
     context.read<RegisterCubit>().invitationCode.text = code;
+    context.read<AuthCubit>().clearInvitation();
   }
 
   @override
