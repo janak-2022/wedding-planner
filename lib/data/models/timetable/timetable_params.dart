@@ -12,11 +12,20 @@ abstract class TimetableParams with _$TimetableParams {
   const factory TimetableParams({
     @JsonKey(includeFromJson: false, includeToJson: false) String? id,
     @Default('') String name,
-    @JsonKey(toJson: _dateToString) DateTime? date,
-    @JsonKey(toJson: _timeToString, fromJson: _stringToTime)
+    @JsonKey(toJson: _dateToString, includeIfNull: false) DateTime? date,
+    @JsonKey(
+      toJson: _timeToString,
+      fromJson: _stringToTime,
+      includeIfNull: false,
+    )
     TimeOfDay? startTime,
-    @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? endTime,
-    String? note,
+    @JsonKey(
+      toJson: _timeToString,
+      fromJson: _stringToTime,
+      includeIfNull: false,
+    )
+    TimeOfDay? endTime,
+    @JsonKey(includeIfNull: false) String? note,
     @Default(false) bool cover,
     String? coverUrl,
     @Default([]) List<ActivityParams> activity,
