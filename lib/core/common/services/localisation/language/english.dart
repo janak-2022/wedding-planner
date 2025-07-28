@@ -1973,4 +1973,7 @@ class English implements Translation {
   @override
   String get noHomeDescription =>
       'We couldn\'t load your dashboard.\nPlease check your connection and try again.';
+
+  @override
+  String get by => 'By %s';
 }

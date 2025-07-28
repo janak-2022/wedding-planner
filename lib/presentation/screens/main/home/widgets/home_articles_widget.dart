@@ -84,7 +84,7 @@ class _ArticleCardWidget extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    item.createdAt?.todMMMYyyy() ?? '',
+                    context.strings.by.format([item.author]),
                     style: context.textStyles.textStyle12.copyWith(
                       color: AppColors.cTextLight,
                     ),

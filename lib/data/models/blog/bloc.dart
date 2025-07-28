@@ -10,6 +10,7 @@ abstract class Blog with _$Blog {
     @JsonKey(name: '_id') @Default('') String id,
     @Default('') String cover,
     @Default('') String title,
+    @Default('') String author,
     @Default('') String description,
     DateTime? createdAt,
   }) = _Blog;

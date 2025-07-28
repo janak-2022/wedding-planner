@@ -1240,4 +1240,6 @@ abstract interface class Translation {
   String get noHomeTitle;
 
   String get noHomeDescription;
+
+  String get by;
 }
