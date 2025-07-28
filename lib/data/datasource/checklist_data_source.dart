@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:collection/collection.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 abstract interface class ChecklistDataSource {

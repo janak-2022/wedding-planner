@@ -99,7 +99,7 @@ Future<void> requestUploadMultiples(
           networkInfo,
           retrofit,
           endpoint: item.data.url,
-          filePath: attachments[index] ?? '',
+          filePath: attachments[index],
           fields: item.data.fields,
         );
       }).toList(),

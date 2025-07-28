@@ -1,6 +1,5 @@
 import 'package:dartz/dartz.dart';
 import 'package:perfect_wedding_planner/index.dart';
-import 'package:retrofit/dio.dart';
 
 class HomeRepositoryImpl implements HomeRepository {
   final HomeDataSource _dataSource;

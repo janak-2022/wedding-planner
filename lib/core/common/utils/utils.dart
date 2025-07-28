@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:open_file/open_file.dart';
 import 'package:perfect_wedding_planner/index.dart';
 import 'package:url_launcher/url_launcher.dart';

@@ -45,7 +45,7 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
   final website = TextEditingController();
   final favourite = ValueNotifier(false);
   final rating = ValueNotifier<double>(0);
-  final status = ValueNotifier<SupplierStatus?>(null);
+  final status = ValueNotifier(SupplierStatus.identified);
 
   final budget = ValueNotifier<Budget?>(null);
   final attachments = ValueNotifier<List<String>>([]);
@@ -86,7 +86,7 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
         rating.value = ratingToJson(
           response.data?.rating ?? Rating.none,
         ).toDouble();
-        status.value = response.data?.status;
+        status.value = response.data?.status ?? SupplierStatus.identified;
         budget.value = response.data?.budget;
         attachments.value = response.data?.attachments ?? [];
         payments.value = response.data?.budget?.paymentParams ?? [];
@@ -137,7 +137,7 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
       socialMedia: socialMedia != null ? [socialMedia] : null,
       website: website.text.trim(),
       isFavorite: favourite.value,
-      status: status.value?.name ?? '',
+      status: status.value.name,
       rating: rating.value.toInt(),
       attachments: images.isNotEmpty ? images : null,
       documents: documents.isNotEmpty ? documents : null,

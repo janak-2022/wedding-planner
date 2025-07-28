@@ -389,7 +389,7 @@ class _SupplierStatusWidget extends StatelessWidget {
       valueListenable: cubit.status,
       builder: (context, snapshot, _) {
         return SegmentButtonsWidget(
-          selected: snapshot?.when(
+          selected: snapshot.when(
             identified: () => segments[0],
             requested: () => segments[1],
             rejected: () => segments[2],

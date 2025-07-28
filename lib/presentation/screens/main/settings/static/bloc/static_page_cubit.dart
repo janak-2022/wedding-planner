@@ -4,7 +4,6 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 part 'static_page_cubit.freezed.dart';
 part 'static_page_state.dart';

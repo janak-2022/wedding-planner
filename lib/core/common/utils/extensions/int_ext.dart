@@ -1,5 +1,4 @@
 import 'package:intl/intl.dart';
-import 'package:perfect_wedding_planner/index.dart';
 
 extension IntExt on num {
   String toShortAmount({bool allowDecimal = true}) {
