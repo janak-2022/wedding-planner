@@ -163,10 +163,13 @@ class _GuestDetailsWidget extends StatelessWidget {
     return expandable
         ? LabelSectionWidget(
             title: (snapshot) => snapshot ? context.strings.less : context.strings.more,
+            foreground: Colors.white,
+            background: Theme.of(context).primaryColor,
             autoWidth: true,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                SizedBox(height: 10),
                 GuestAgeGenderWidget(age: age, gender: gender),
                 SizedBox(height: 10),
                 _GuestTypeWidget(ageGroup: ageGroup),

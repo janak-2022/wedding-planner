@@ -158,9 +158,12 @@ class _MoreDetailsWidget extends StatelessWidget {
       title: (snapshot) =>
           snapshot ? context.strings.less : context.strings.more,
       autoWidth: true,
+      foreground: Colors.white,
+      background: Theme.of(context).primaryColor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          SizedBox(height: 10),
           MobileNumberInputWidget(
             controller: cubit.mobile,
             validator: (value) => context.validator.validatePhoneNumber(value),
@@ -305,70 +308,65 @@ class _OtherDetailsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CreateSupplierCubit>();
 
-    return LabelSectionWidget(
-      title: (_) => context.strings.others,
-      foreground: AppColors.cTextDark,
-      expanded: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ValueListenableBuilder(
-            valueListenable: cubit.favourite,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ValueListenableBuilder(
+          valueListenable: cubit.favourite,
+          builder: (context, snapshot, _) {
+            return TextButton.icon(
+              onPressed: () => cubit.favourite.value = !snapshot,
+              label: Text(context.strings.markAsFavourite),
+              icon: SvgPicture.asset(
+                snapshot ? AppIcons.icHeartFill : AppIcons.icHeartOutline,
+              ),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.cTextLight,
+                textStyle: context.textStyles.textStyle16.copyWith(
+                  fontWeight: FontWeight.w500,
+                  height: 1.5,
+                ),
+              ),
+            );
+          },
+        ),
+        SizedBox(height: 12),
+        _SupplierStatusWidget(),
+        SizedBox(height: 12),
+        _SupplierRatingWidget(),
+        SizedBox(height: 12),
+        AttachmentWidget(
+          attachments: cubit.attachments,
+          allowedPDF: true,
+          onDelete: (String value, int index) {
+            if (value.isLocalFile) {
+              final items = [...cubit.attachments.value];
+              cubit.attachments.value = items..removeAt(index);
+            } else {
+              cubit.onDeleteAttachment(context, value);
+            }
+          },
+        ),
+        SizedBox(height: 16),
+        ValueListenableBuilder(
+          valueListenable: cubit.budget,
+          builder: (context, snapshot, child) {
+            return snapshot != null && child != null
+                ? child
+                : SizedBox.shrink();
+          },
+          child: ValueListenableBuilder(
+            valueListenable: cubit.payments,
             builder: (context, snapshot, _) {
-              return TextButton.icon(
-                onPressed: () => cubit.favourite.value = !snapshot,
-                label: Text(context.strings.markAsFavourite),
-                icon: SvgPicture.asset(
-                  snapshot ? AppIcons.icHeartFill : AppIcons.icHeartOutline,
-                ),
-                style: TextButton.styleFrom(
-                  foregroundColor: AppColors.cTextLight,
-                  textStyle: context.textStyles.textStyle16.copyWith(
-                    fontWeight: FontWeight.w500,
-                    height: 1.5,
-                  ),
-                ),
+              return PaymentsWidget(
+                items: snapshot,
+                onTap: (item) =>
+                    cubit.showCreatePaymentAlert(context, item: item),
               );
             },
           ),
-          SizedBox(height: 12),
-          _SupplierStatusWidget(),
-          SizedBox(height: 12),
-          _SupplierRatingWidget(),
-          SizedBox(height: 12),
-          AttachmentWidget(
-            attachments: cubit.attachments,
-            allowedPDF: true,
-            onDelete: (String value, int index) {
-              if (value.isLocalFile) {
-                final items = [...cubit.attachments.value];
-                cubit.attachments.value = items..removeAt(index);
-              } else {
-                cubit.onDeleteAttachment(context, value);
-              }
-            },
-          ),
-          SizedBox(height: 16),
-          ValueListenableBuilder(
-            valueListenable: cubit.budget,
-            builder: (context, snapshot, child) {
-              return snapshot != null && child != null
-                  ? child
-                  : SizedBox.shrink();
-            },
-            child: ValueListenableBuilder(
-              valueListenable: cubit.payments,
-              builder: (context, snapshot, _) {
-                return PaymentsWidget(
-                  items: snapshot,
-                  onTap: (item) =>
-                      cubit.showCreatePaymentAlert(context, item: item),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

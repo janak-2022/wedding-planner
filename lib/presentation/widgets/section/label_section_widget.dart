@@ -7,6 +7,7 @@ class LabelSectionWidget extends StatefulWidget {
     required this.title,
     required this.child,
     this.foreground,
+    this.background = Colors.transparent,
     this.expanded = false,
     this.autoWidth = false,
   });
@@ -14,6 +15,7 @@ class LabelSectionWidget extends StatefulWidget {
   final String Function(bool value) title;
   final Widget child;
   final Color? foreground;
+  final Color background;
   final bool expanded;
   final bool autoWidth;
 
@@ -41,19 +43,26 @@ class _LabelSectionWidgetState extends State<LabelSectionWidget> {
             TextButton(
               onPressed: () => expanded.value = !snapshot,
               style: TextButton.styleFrom(
-                foregroundColor: widget.foreground ?? Theme.of(context).primaryColorDark,
+                backgroundColor: widget.background,
+                foregroundColor:
+                    widget.foreground ?? Theme.of(context).primaryColorDark,
                 textStyle: context.textStyles.textStyle16.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
                 iconSize: 26,
-                padding: EdgeInsets.symmetric(vertical: 5),
+                padding: EdgeInsets.symmetric(vertical: 2, horizontal: 10),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
+                  SizedBox(width: 4),
                   Text(widget.title.call(snapshot)),
-                  widget.autoWidth ? SizedBox.shrink() :Spacer(),
+                  widget.autoWidth ? SizedBox(width: 10) : Spacer(),
                   Icon(
-                    snapshot ? Icons.expand_less_rounded : Icons.expand_more_rounded,
+                    snapshot
+                        ? Icons.expand_less_rounded
+                        : Icons.expand_more_rounded,
                     size: 26,
                   ),
                 ],
