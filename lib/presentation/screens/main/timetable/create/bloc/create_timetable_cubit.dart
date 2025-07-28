@@ -31,8 +31,8 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
       image.value = data.value?.cover ?? '';
       title.text = data.value?.name ?? '';
       date.value = data.value?.date;
-      startTime.value = data.value?.startTime ?? TimeOfDay(hour: 0, minute: 0);
-      endTime.value = data.value?.endTime ?? TimeOfDay(hour: 0, minute: 0);
+      startTime.value = data.value?.startTime ;
+      endTime.value = data.value?.endTime;
       description.text = data.value?.note ?? '';
       activities.value = data.value?.activities ?? [];
     }
@@ -70,13 +70,15 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
     if (formKey.currentState?.validate() ?? false) {
       emit(const CreateTimetableState.submit());
 
+      final note = description.text.trim();
+
       final params = TimetableParams(
         id: data.value?.id,
         name: title.text.trim(),
         date: date.value,
         startTime: startTime.value,
         endTime: endTime.value,
-        note: description.text.trim(),
+        note: note.isNotEmpty ? note : null,
         cover: image.value.isNotEmpty && image.value.isLocalFile,
         coverUrl: image.value.isNotEmpty ? image.value : null,
         activity: activities.value,

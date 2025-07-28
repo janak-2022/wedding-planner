@@ -51,6 +51,8 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                 ValueListenableBuilder(
                   valueListenable: cubit.image,
                   builder: (context, snapshot, _) {
+                    logger.fine('COVER: $snapshot');
+
                     return CollapsibleAppBar(
                       titleBuilder: (_) => context.strings.timetable,
                       cover: snapshot,
@@ -111,11 +113,6 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                             hintText: context.strings.date,
                             selected: snapshot,
                             onDateChange: (value) => cubit.date.value = value,
-                            validator: (value) =>
-                                context.validator.validateEmptyField(
-                                  value,
-                                  context.strings.erEventDateEmpty,
-                                ),
                           );
                         },
                       ),
@@ -132,11 +129,6 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                                   selected: snapshot,
                                   onTimeChange: (value) =>
                                       cubit.startTime.value = value,
-                                  validator: (value) =>
-                                      context.validator.validateEmptyField(
-                                        value,
-                                        context.strings.erStartTimeEmpty,
-                                      ),
                                 );
                               },
                             ),
@@ -151,11 +143,6 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                                   selected: snapshot,
                                   onTimeChange: (value) =>
                                       cubit.endTime.value = value,
-                                  validator: (value) =>
-                                      context.validator.validateEmptyField(
-                                        value,
-                                        context.strings.erEndTimeEmpty,
-                                      ),
                                 );
                               },
                             ),
@@ -169,11 +156,6 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                         maxLines: 5,
                         maxLength: 400,
                         autoValidateMode: AutovalidateMode.onUserInteraction,
-                        validator: (value) =>
-                            context.validator.validateEmptyField(
-                              value,
-                              context.strings.erEventNoteEmpty,
-                            ),
                       ),
                       _TimetableActivitiesWidget(),
                     ],

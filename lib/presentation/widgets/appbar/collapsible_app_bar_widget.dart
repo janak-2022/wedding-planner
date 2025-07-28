@@ -154,6 +154,7 @@ class _CoverImageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    logger.fine('COVER IMAGE: $image');
     if (image.isEmpty) {
       return Container(
         width: double.infinity,

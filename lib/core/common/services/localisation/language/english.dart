@@ -1966,4 +1966,11 @@ class English implements Translation {
 
   @override
   String get comingSoon => 'Coming Soon';
+
+  @override
+  String get noHomeTitle => 'Something Went Wrong';
+
+  @override
+  String get noHomeDescription =>
+      'We couldn\'t load your dashboard.\nPlease check your connection and try again.';
 }

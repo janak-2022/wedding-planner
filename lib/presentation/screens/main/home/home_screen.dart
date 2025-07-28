@@ -32,13 +32,11 @@ class _HomeScreenState extends State<HomeScreen> {
           backgroundColor: AppColors.cTabBackground,
           drawer: DrawerMenuWidget(context, theme: ThemeType.green),
           appBar: state.maybeWhen(
-            loading: () {
-              return AppBarWidget(
-                automaticallyDrawer: true,
-                title: context.strings.home,
-              );
-            },
-            orElse: () => null,
+            success: (_) => null,
+            orElse: () => AppBarWidget(
+              automaticallyDrawer: true,
+              title: context.strings.home,
+            ),
           ),
           body: state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
@@ -47,6 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 headerSliverBuilder: (_, _) {
                   return [
                     CollapsibleAppBar(
+                      key: UniqueKey(),
                       titleBuilder: (collapsed) =>
                           collapsed ? context.strings.home : null,
                       cover: data.countdown.cover.isNotEmpty
@@ -160,6 +159,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               );
             },
+            failed: () => Center(
+              child: FirstPageErrorWidget(
+                message: context.strings.noHomeDescription,
+                onRetry: () => cubit.init(context),
+              ),
+            ),
             orElse: () => SizedBox.shrink(),
           ),
         );

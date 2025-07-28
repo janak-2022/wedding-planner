@@ -16,7 +16,7 @@ abstract class TimetableParams with _$TimetableParams {
     @JsonKey(toJson: _timeToString, fromJson: _stringToTime)
     TimeOfDay? startTime,
     @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? endTime,
-    @Default('') String note,
+    String? note,
     @Default(false) bool cover,
     String? coverUrl,
     @Default([]) List<ActivityParams> activity,
@@ -49,16 +49,13 @@ abstract class ActivityParams with _$ActivityParams {
 
 String? _dateToString(DateTime? value) => value?.toIso8601String();
 
-String _timeToString(TimeOfDay? time) {
-  final now = DateTime.now();
-  final dt = DateTime(
-    now.year,
-    now.month,
-    now.day,
-    time?.hour ?? 0,
-    time?.minute ?? 0,
-  );
-  return DateFormat.jm().format(dt);
+String? _timeToString(TimeOfDay? time) {
+  if (time != null) {
+    final now = DateTime.now();
+    final dt = DateTime(now.year, now.month, now.day, time.hour, time.minute);
+    return DateFormat.jm().format(dt);
+  }
+  return null;
 }
 
 TimeOfDay _stringToTime(String timeString) {
