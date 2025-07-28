@@ -30,8 +30,6 @@ abstract class UserProfile with _$UserProfile {
 
   Language getLanguage() => Language.fromKey(language);
 
-  bool get isCollaborator => id != wedding?.user;
-
   ProfileParams get params {
     return ProfileParams(
       name: name,
@@ -51,7 +49,7 @@ abstract class Wedding with _$Wedding {
     @JsonKey(name: '_id') @Default('') String id,
     @Default('') String inviteCode,
     @Default('') String cover,
-    @Default('') String user,
+    @Default(WeddingUser()) WeddingUser user,
     @Default(0) int budget,
     WeddingDay? days,
     WeddingSeason? season,
@@ -80,6 +78,22 @@ abstract class Wedding with _$Wedding {
       budget: budget > 0 ? budget : null,
     );
   }
+}
+
+@freezed
+abstract class WeddingUser with _$WeddingUser {
+  const WeddingUser._();
+
+  const factory WeddingUser({
+    @JsonKey(name: '_id') @Default('') String id,
+    @Default('') String name,
+    @Default('') String email,
+    @Default('') String mobile,
+    @Default('') String countryDialCode,
+  }) = _WeddingUser;
+
+  factory WeddingUser.fromJson(Map<String, dynamic> json) =>
+      _$WeddingUserFromJson(json);
 }
 
 @freezed
