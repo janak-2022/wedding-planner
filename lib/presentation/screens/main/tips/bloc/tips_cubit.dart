@@ -59,6 +59,6 @@ class TipsCubit extends Cubit<TipsState> {
   void onFavourite(BuildContext context, Blog data) {}
 
   Future<void> onShareTips(BuildContext context, Blog data) async {
-    await ShareHelper.instance.shareTips(data.id);
+    await ShareHelper.instance.shareTips(data.title, data.id);
   }
 }

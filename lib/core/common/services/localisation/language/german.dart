@@ -1947,7 +1947,8 @@ class German implements Translation {
   ];
 
   @override
-  String get noteHints => 'Start writing Notes here, so you do not skip anything important...';
+  String get noteHints =>
+      'Start writing Notes here, so you do not skip anything important...';
 
   @override
   String get erNotesEmpty => 'Please enter notes.';
@@ -1988,4 +1989,7 @@ class German implements Translation {
   @override
   String get noNotesDescription =>
       'We couldn\'t load your notes.\nPlease check your connection and try again.';
+
+  @override
+  String get shareTipText => 'Read this tip on Perfect Wedding Planner:\n%s';
 }

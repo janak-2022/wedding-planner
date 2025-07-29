@@ -22,25 +22,28 @@ class _TipsDetailsScreenState extends State<TipsDetailsScreen> {
   Widget build(BuildContext context) {
     final cubit = context.read<TipsCubit>();
 
-    return ScaffoldWidget(
-      safeArea: false,
-      body: BlocBuilder<TipsCubit, TipsState>(
-        buildWhen: (_, state) => state.maybeWhen(
-          refresh: () => false,
-          orElse: () => true,
+    return BlocBuilder<TipsCubit, TipsState>(
+      buildWhen: (_, state) =>
+          state.maybeWhen(refresh: () => false, orElse: () => true),
+      builder: (context, state) => ScaffoldWidget(
+        safeArea: false,
+        appBar: state.maybeWhen(
+          success: () => null,
+          orElse: () => AppBarWidget(
+            automaticallyDrawer: true,
+            title: context.strings.usefulInformation,
+          ),
         ),
-        builder: (context, state) {
-          return state.maybeWhen(
-            loading: () => Center(child: LoadingWidget()),
-            success: () => ValueListenableBuilder(
-              valueListenable: cubit.data,
-              builder: (context, snapshot, _) {
-                return _TipsContentWidget(data: snapshot);
-              },
-            ),
-            orElse: () => SizedBox.shrink(),
-          );
-        },
+        body: state.maybeWhen(
+          loading: () => Center(child: LoadingWidget()),
+          success: () => ValueListenableBuilder(
+            valueListenable: cubit.data,
+            builder: (context, snapshot, _) {
+              return _TipsContentWidget(data: snapshot);
+            },
+          ),
+          orElse: () => SizedBox.shrink(),
+        ),
       ),
     );
   }

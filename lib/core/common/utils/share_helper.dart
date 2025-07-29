@@ -85,7 +85,11 @@ class ShareHelper {
     );
   }
 
-  Future<ShareResult> shareTips(String id) {
-    return _shareText(text: generateTipsLink(id));
+  Future<ShareResult> shareTips(String title, String id) {
+    final message = _context.strings.shareTipText.format([
+      generateTipsLink(id),
+    ]);
+
+    return _shareText(text: message.trim());
   }
 }
