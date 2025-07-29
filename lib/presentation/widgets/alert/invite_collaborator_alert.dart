@@ -108,7 +108,7 @@ class _InviteCollaboratorAlertWidget extends StatelessWidget {
                         width: double.infinity,
                         child: TextButton(
                           onPressed: () {
-                            ShareHelper.instance.copyInvitation(
+                            ShareHelper.instance.copyText(
                               data.wedding?.inviteCode ?? '',
                             );
                           },

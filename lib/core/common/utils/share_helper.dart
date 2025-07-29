@@ -30,6 +30,14 @@ class ShareHelper {
     toastMessage.showToast();
   }
 
+  Future<void> _copyTextToClipboard({
+    required String text,
+    required String toastMessage,
+  }) async {
+    await Clipboard.setData(ClipboardData(text: text.trim()));
+    toastMessage.showToast();
+  }
+
   Future<ShareResult> _shareText({
     required String text,
     String? subject,
@@ -77,10 +85,9 @@ class ShareHelper {
     );
   }
 
-  Future<void> copyInvitation(String code) {
-    return _copyLinkToClipboard(
-      path: '/${RoutesNames.invite}',
-      query: {pCode: code},
+  Future<void> copyText(String code) {
+    return _copyTextToClipboard(
+      text: code,
       toastMessage: _context.strings.invitationCodeCopied,
     );
   }
