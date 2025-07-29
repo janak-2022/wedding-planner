@@ -8,7 +8,7 @@ part 'blog_service.g.dart';
 abstract class BlogService {
   factory BlogService(Dio dio, {required String baseUrl}) = _BlogService;
 
-  @GET(epBlogs)
+  @POST(epBlogs)
   Future<HttpResponse<GenericResponse<PaginationData<Blog>>>> getBlogs(
     @Query(qkPage) int page,
     @Query(qkLimit) int limit,
@@ -18,7 +18,7 @@ abstract class BlogService {
   @GET(epBlogDetails)
   Future<HttpResponse<GenericResponse<Blog>>> getBlog(@Path(pkId) String id);
 
-  @GET(epUsefulInformation)
+  @POST(epUsefulInformation)
   Future<HttpResponse<GenericResponse<PaginationData<Blog>>>> getTips();
 
   @GET(epUsefulInformationDetails)

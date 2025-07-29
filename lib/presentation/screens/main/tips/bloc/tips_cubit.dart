@@ -19,13 +19,13 @@ class TipsCubit extends Cubit<TipsState> {
   void init(BuildContext context) {
     data.value = context.getExtras<Blog>();
     if (data.value != null) {
-      _getTipsDetails();
+      getTipsDetails();
     } else {
-      _getTips();
+      getTips();
     }
   }
 
-  Future<void> _getTips({bool refresh = false}) async {
+  Future<void> getTips({bool refresh = false}) async {
     emit(refresh ? TipsState.loading() : TipsState.loading());
 
     (await _getTipsUC(PaginationParams())).fold(
@@ -40,7 +40,7 @@ class TipsCubit extends Cubit<TipsState> {
     );
   }
 
-  Future<void> _getTipsDetails({bool refresh = false}) async {
+  Future<void> getTipsDetails({bool refresh = false}) async {
     emit(refresh ? TipsState.loading() : TipsState.loading());
 
     (await _getTipsDetailsUC(data.value?.id ?? '')).fold(

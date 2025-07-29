@@ -1,5 +1,8 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flexible_grid_view_plus/flexible_grid_view_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class TipsScreen extends StatefulWidget {
@@ -33,7 +36,7 @@ class _TipsScreenState extends State<TipsScreen> {
             success: () => ValueListenableBuilder(
               valueListenable: cubit.items,
               builder: (context, snapshot, _) {
-                return _NotesListWidget(items: snapshot);
+                return _NotesListWidget(items: [...snapshot]);
               },
             ),
             orElse: () => SizedBox.shrink(),
@@ -51,38 +54,140 @@ class _NotesListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<NotesCubit>();
+    final cubit = context.read<TipsCubit>();
 
     return RefreshIndicator(
-      onRefresh: () async => await cubit.refresh(),
-      child: ListView.separated(
-        itemCount: items.length,
-        separatorBuilder: (_, _) => Divider(height: 20),
+      onRefresh: () async => await cubit.getTips(refresh: true),
+      child: FlexibleGridViewPlus<Blog>.builder(
+        axisCount: context.isTablet
+            ? GridLayoutEnum.threeElementsInRow
+            : GridLayoutEnum.twoElementsInRow,
+        crossAxisSpacing: 16,
+        mainAxisSpacing: 16,
+        items: items,
+        shrinkWrap: true,
         padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-        itemBuilder: (context, index) {
-          final item = items[index];
-
-          return InkWell(
-            splashColor: Colors.transparent,
-            onTap: () {},
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${context.strings.note} ${index + 1}',
-                    style: context.textStyles.textStyle16.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+        physics: NeverScrollableScrollPhysics(),
+        itemBuilder: (context, index, item) {
+          return _TipsCardWidget(
+            key: ValueKey(item),
+            item: item,
+            onTap: () async {
+              TipsDetailsRoute($extra: item).push<Blog>(context).then((result) {
+                if (result != null) {
+                  cubit.items.value = this.items.updateAt(index, result);
+                }
+              });
+            },
           );
         },
       ),
     );
+  }
+}
+
+class _TipsCardWidget extends StatelessWidget {
+  const _TipsCardWidget({
+    super.key,
+    required this.item,
+    required this.onTap,
+  });
+
+  final Blog item;
+  final void Function() onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      splashColor: Colors.transparent,
+      onTap: () => onTap.call(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: _CoverImageWidget(image: item.cover),
+          ),
+          SizedBox(height: 8),
+          Text(
+            item.title,
+            style: context.textStyles.textStyle14.copyWith(
+              fontWeight: FontWeight.w600,
+              color: AppColors.cTextDark,
+            ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          SizedBox(
+            height: 32,
+            child: Text(
+              item.description.isNotEmpty ? item.description : '-',
+              style: context.textStyles.textStyle12.copyWith(
+                color: AppColors.cTextLight,
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CoverImageWidget extends StatelessWidget {
+  const _CoverImageWidget({required this.image});
+
+  final String image;
+
+  @override
+  Widget build(BuildContext context) {
+    if (image.isNotEmpty) {
+      return CachedNetworkImage(
+        imageUrl: image,
+        fit: BoxFit.cover,
+        height: 150,
+        width: double.infinity,
+        cacheKey: image,
+        cacheManager: CachedNetworkImageProvider.defaultCacheManager,
+        fadeInDuration: const Duration(milliseconds: 200),
+        fadeOutDuration: const Duration(milliseconds: 200),
+        progressIndicatorBuilder: (context, url, downloadProgress) {
+          return Center(child: LoadingWidget());
+        },
+        errorWidget: (context, url, error) {
+          return Container(
+            color: AppColors.cTextLight.withValues(alpha: 0.1),
+            child: Center(
+              child: SvgPicture.asset(
+                AppIcons.icImagePlaceholder,
+                width: 100,
+                fit: BoxFit.fitWidth,
+                colorFilter: ColorFilter.mode(
+                  AppColors.cTextLight.withValues(alpha: 0.5),
+                  BlendMode.srcIn,
+                ),
+              ),
+            ),
+          );
+        },
+      );
+    } else {
+      return Container(
+        height: 150,
+        color: AppColors.cTextLight.withValues(alpha: 0.1),
+        child: Center(
+          child: SvgPicture.asset(
+            AppIcons.icImagePlaceholder,
+            width: 100,
+            fit: BoxFit.fitWidth,
+            colorFilter: ColorFilter.mode(
+              AppColors.cTextLight.withValues(alpha: 0.5),
+              BlendMode.srcIn,
+            ),
+          ),
+        ),
+      );
+    }
   }
 }
