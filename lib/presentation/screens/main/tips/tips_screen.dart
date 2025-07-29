@@ -66,8 +66,8 @@ class _NotesListWidget extends StatelessWidget {
         mainAxisSpacing: 16,
         items: items,
         shrinkWrap: true,
+        physics: AlwaysScrollableScrollPhysics(),
         padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-        physics: NeverScrollableScrollPhysics(),
         itemBuilder: (context, index, item) {
           return _TipsCardWidget(
             key: ValueKey(item),
