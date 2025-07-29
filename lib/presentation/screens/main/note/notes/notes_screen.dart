@@ -35,7 +35,25 @@ class _NotesScreenState extends State<NotesScreen> {
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
-            success: (items) => _NotesListWidget(items: items),
+            success: (items) {
+              if (items.isEmpty) {
+                return Center(
+                  child: NoDataFoundWidget(
+                    image: AppImages.imgNoEventData,
+                    title: context.strings.noNotesTitle,
+                    description: context.strings.noNotesMessage,
+                  ),
+                );
+              } else {
+                return _NotesListWidget(items: items);
+              }
+            },
+            failed: (message) => Center(
+              child: FirstPageErrorWidget(
+                message: context.strings.noNotesDescription,
+                onRetry: () => cubit.init(context),
+              ),
+            ),
             orElse: () => SizedBox.shrink(),
           );
         },

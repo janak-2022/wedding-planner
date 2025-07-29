@@ -1242,4 +1242,10 @@ abstract interface class Translation {
   String get noHomeDescription;
 
   String get by;
+
+  String get noNotesTitle;
+
+  String get noNotesMessage;
+
+  String get noNotesDescription;
 }

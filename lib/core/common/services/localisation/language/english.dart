@@ -1976,4 +1976,15 @@ class English implements Translation {
 
   @override
   String get by => 'By %s';
+
+  @override
+  String get noNotesTitle => 'No Notes Yet';
+
+  @override
+  String get noNotesMessage =>
+      'Your ideas will live here.\nTap the "+" button to create your first note.';
+
+  @override
+  String get noNotesDescription =>
+      'We couldn\'t load your notes.\nPlease check your connection and try again.';
 }
