@@ -73,7 +73,7 @@ class _NotesListWidget extends StatelessWidget {
             key: ValueKey(item),
             item: item,
             onTap: () async {
-              TipsDetailsRoute($extra: item).push<Blog>(context).then((result) {
+              TipsDetailsRoute(id: item.id).push<Blog>(context).then((result) {
                 if (result != null) {
                   cubit.items.value = this.items.updateAt(index, result);
                 }

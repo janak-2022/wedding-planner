@@ -6,53 +6,86 @@ import 'package:share_plus/share_plus.dart';
 class ShareHelper {
   ShareHelper._();
 
-  static final ShareHelper _instance = ShareHelper._();
+  static final ShareHelper instance = ShareHelper._();
 
-  factory ShareHelper() => _instance;
+  late BuildContext _context;
 
-  String generateInvitationLink(String inviteCode) {
-    return '$appLink/${RoutesNames.invite}?${pCode}=$inviteCode';
+  void init(BuildContext context) {
+    _context = context;
   }
 
-  Future<void> copyInvitationLinkToClipboard(
-    BuildContext context,
-    String inviteCode,
-  ) async {
-    final link = generateInvitationLink(inviteCode);
+  String _generateLink(String path, [Map<String, String>? query]) {
+    return Uri.parse(
+      appLink,
+    ).replace(path: path, queryParameters: query).toString();
+  }
+
+  Future<void> _copyLinkToClipboard({
+    required String path,
+    Map<String, String>? query,
+    required String toastMessage,
+  }) async {
+    final link = _generateLink(path, query);
     await Clipboard.setData(ClipboardData(text: link));
-    context.strings.invitationCodeCopied.showToast();
+    toastMessage.showToast();
   }
 
-  Future<ShareResult> shareInvitation(
-    BuildContext context,
-    String name,
-    String inviteCode,
-  ) async {
-    final box = context.findRenderObject() as RenderBox?;
-    final link = generateInvitationLink(inviteCode);
+  Future<ShareResult> _shareText({
+    required String text,
+    String? subject,
+  }) async {
+    final box = _context.findRenderObject() as RenderBox?;
+    final position = box!.localToGlobal(Offset.zero) & box.size;
 
-    final params = ShareParams(
-      text: context.strings.invitationText.format([name, link]),
-      subject: context.strings.invitationSubject,
-      sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
+    return SharePlus.instance.share(
+      ShareParams(
+        text: text,
+        subject: subject,
+        sharePositionOrigin: position,
+      ),
     );
-
-    return SharePlus.instance.share(params);
   }
 
-  Future<ShareResult> shareFile(
-    BuildContext context,
-    String title,
-    String path,
-  ) async {
-    final box = context.findRenderObject() as RenderBox?;
+  Future<ShareResult> shareFile(String title, String path) async {
+    final box = _context.findRenderObject() as RenderBox?;
+    final position = box!.localToGlobal(Offset.zero) & box.size;
 
-    final params = ShareParams(
-      subject: title,
-      files: [XFile(path)],
-      sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
+    return SharePlus.instance.share(
+      ShareParams(
+        subject: title,
+        files: [XFile(path)],
+        sharePositionOrigin: position,
+      ),
     );
+  }
 
-    return SharePlus.instance.share(params);
+  String generateInvitationLink(String code) =>
+      _generateLink('/${RoutesNames.invite}', {pCode: code});
+
+  String generateTipsLink(String id) =>
+      _generateLink('/${RoutesNames.usefulInformation}/$id');
+
+  Future<ShareResult> invite(String name, String code) {
+    final message = _context.strings.invitationText.format([
+      name,
+      generateInvitationLink(code),
+    ]);
+
+    return _shareText(
+      text: message,
+      subject: _context.strings.invitationSubject,
+    );
+  }
+
+  Future<void> copyInvitation(String code) {
+    return _copyLinkToClipboard(
+      path: '/${RoutesNames.invite}',
+      query: {pCode: code},
+      toastMessage: _context.strings.invitationCodeCopied,
+    );
+  }
+
+  Future<ShareResult> shareTips(String id) {
+    return _shareText(text: generateTipsLink(id));
   }
 }

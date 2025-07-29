@@ -45,8 +45,8 @@ class RoutesNames {
   static const String earning = 'earning';
   static const String notes = 'notes';
   static const String noteDetails = 'note-details';
-  static const String tips = 'tips';
-  static const String tipsDetails = 'tips-details';
+  static const String usefulInformations = 'useful-informations';
+  static const String usefulInformation = 'useful-information';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -548,8 +548,8 @@ class NoteDetailsRoute extends GoRouteData with _$NoteDetailsRoute {
 }
 
 @TypedGoRoute<TipsRoute>(
-  name: RoutesNames.tips,
-  path: '${RoutesNames.root}${RoutesNames.tips}',
+  name: RoutesNames.usefulInformations,
+  path: '${RoutesNames.root}${RoutesNames.usefulInformations}',
 )
 class TipsRoute extends GoRouteData with _$TipsRoute {
   const TipsRoute();
@@ -564,13 +564,13 @@ class TipsRoute extends GoRouteData with _$TipsRoute {
 }
 
 @TypedGoRoute<TipsDetailsRoute>(
-  name: RoutesNames.tipsDetails,
-  path: '${RoutesNames.root}${RoutesNames.tipsDetails}',
+  name: RoutesNames.usefulInformation,
+  path: '${RoutesNames.root}${RoutesNames.usefulInformation}/:${pId}',
 )
 class TipsDetailsRoute extends GoRouteData with _$TipsDetailsRoute {
-  const TipsDetailsRoute({this.$extra});
+  const TipsDetailsRoute({required this.id});
 
-  final Blog? $extra;
+  final String id;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {

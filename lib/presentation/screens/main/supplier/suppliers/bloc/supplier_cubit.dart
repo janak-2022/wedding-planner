@@ -64,7 +64,10 @@ class SupplierCubit extends Cubit<SupplierState> {
     }
   }
 
-  Future<void> getSuppliers({required SupplierTabs? tab, bool refresh = false}) async {
+  Future<void> getSuppliers({
+    required SupplierTabs? tab,
+    bool refresh = false,
+  }) async {
     if (refresh) {
       emit(const SupplierState.refresh());
     } else {
@@ -152,7 +155,10 @@ class SupplierCubit extends Cubit<SupplierState> {
           .map((e) => e.id)
           .toList();
     } else if (tab.value == SupplierTabs.favorite) {
-      return favourites.value.where((e) => e.selected).map((e) => e.id).toList();
+      return favourites.value
+          .where((e) => e.selected)
+          .map((e) => e.id)
+          .toList();
     }
     return [];
   }
@@ -214,7 +220,10 @@ class SupplierCubit extends Cubit<SupplierState> {
   ) async {
     LoadingDialog(context).show();
 
-    final params = ExportParams(exportType: SegmentType.supplier, type: fileType);
+    final params = ExportParams(
+      exportType: SegmentType.supplier,
+      type: fileType,
+    );
 
     (await _exportUC(params)).fold(
       (error) {
@@ -231,7 +240,10 @@ class SupplierCubit extends Cubit<SupplierState> {
         );
 
         if (result?.isNotEmpty ?? false) {
-          ShareHelper().shareFile(context, context.strings.suppliersExported, result ?? '');
+          ShareHelper.instance.shareFile(
+            context.strings.suppliersExported,
+            result ?? '',
+          );
         }
       },
     );

@@ -13,7 +13,6 @@ class CollapsibleAppBar extends StatefulWidget {
     required this.cover,
     this.coverContent,
     this.expandedHeight = 260,
-    this.actions,
     this.onBack,
     this.collapsedForegroundColor = AppColors.cTextDark,
     this.expandedForegroundColor = Colors.white,
@@ -24,7 +23,6 @@ class CollapsibleAppBar extends StatefulWidget {
   final String cover;
   final Widget? coverContent;
   final double expandedHeight;
-  final Widget? actions;
   final VoidCallback? onBack;
   final Color collapsedForegroundColor;
   final Color expandedForegroundColor;
@@ -154,7 +152,6 @@ class _CoverImageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    logger.fine('COVER IMAGE: $image');
     if (image.isEmpty) {
       return Container(
         width: double.infinity,

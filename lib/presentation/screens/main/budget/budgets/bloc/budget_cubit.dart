@@ -45,15 +45,25 @@ class BudgetCubit extends Cubit<BudgetState> {
     categoryRefreshKey.currentState?.show();
   }
 
-  Future<void> onCreateBudget(BuildContext context, {String? id, String? title}) async {
-    final result = await CreateExpenseRoute(id: id, title: title).push<Budget>(context);
+  Future<void> onCreateBudget(
+    BuildContext context, {
+    String? id,
+    String? title,
+  }) async {
+    final result = await CreateExpenseRoute(
+      id: id,
+      title: title,
+    ).push<Budget>(context);
     if (result != null) {
       onRefresh();
     }
   }
 
   Future<void> onUpdateBudget(BuildContext context, int? budget) async {
-    final result = await showCreateBudgetAlert(context, budget: budget.toString());
+    final result = await showCreateBudgetAlert(
+      context,
+      budget: budget.toString(),
+    );
 
     if (result != null) {
       LoadingDialog(context).show();
@@ -240,7 +250,10 @@ class BudgetCubit extends Cubit<BudgetState> {
         );
 
         if (result?.isNotEmpty ?? false) {
-          ShareHelper().shareFile(context, context.strings.budgetsExported, result ?? '');
+          ShareHelper.instance.shareFile(
+            context.strings.budgetsExported,
+            result ?? '',
+          );
         }
       },
     );

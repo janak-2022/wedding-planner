@@ -16,6 +16,7 @@ class _WeddingPlannerAppState extends State<WeddingPlannerApp> {
   void initState() {
     super.initState();
     sl<AppLinkService>().init();
+    ShareHelper.instance.init(context);
   }
 
   @override

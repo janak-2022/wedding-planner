@@ -35,11 +35,7 @@ class HomeCubit extends Cubit<HomeState> {
     String inviteCode,
   ) async {
     if (inviteCode.isNotEmpty) {
-      final result = await ShareHelper().shareInvitation(
-        context,
-        name,
-        inviteCode,
-      );
+      final result = await ShareHelper.instance.invite(name, inviteCode);
       if (result.status == ShareResultStatus.success) {
         context.strings.inviteSent.showToast();
       }

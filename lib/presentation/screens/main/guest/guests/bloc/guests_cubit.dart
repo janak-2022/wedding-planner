@@ -247,7 +247,9 @@ class GuestsCubit extends Cubit<GuestsState> {
     } else if (tab.value == GuestTabs.relationship) {
       return relationship.value.expand((e) => e.getGuestSelectedIds()).toList();
     } else if (tab.value == GuestTabs.accommodation) {
-      return accommodation.value.expand((e) => e.getAccommodationGuestIds()).toList();
+      return accommodation.value
+          .expand((e) => e.getAccommodationGuestIds())
+          .toList();
     }
     return [];
   }
@@ -267,7 +269,11 @@ class GuestsCubit extends Cubit<GuestsState> {
   }
 
   Future<void> onMoveGuests(BuildContext context) async {
-    final result = await showMoveGuestDialog(context, tab.value, getGuestIds().length);
+    final result = await showMoveGuestDialog(
+      context,
+      tab.value,
+      getGuestIds().length,
+    );
     if (result != null) {
       LoadingDialog(context).show();
 
@@ -338,7 +344,10 @@ class GuestsCubit extends Cubit<GuestsState> {
         );
 
         if (result?.isNotEmpty ?? false) {
-          ShareHelper().shareFile(context, context.strings.guestListExported, result ?? '');
+          ShareHelper.instance.shareFile(
+            context.strings.guestListExported,
+            result ?? '',
+          );
         }
       },
     );

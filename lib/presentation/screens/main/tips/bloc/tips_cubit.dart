@@ -13,12 +13,13 @@ class TipsCubit extends Cubit<TipsState> {
   final GetTipsUC _getTipsUC;
   final GetTipsDetailsUC _getTipsDetailsUC;
 
-  final data = ValueNotifier<Blog?>(null);
+  final data = ValueNotifier<Blog>(Blog());
   final items = ValueNotifier<List<Blog>>([]);
 
   void init(BuildContext context) {
-    data.value = context.getExtras<Blog>();
-    if (data.value != null) {
+    data.value = data.value.copyWith(id: context.getPathParam(pId));
+
+    if (data.value.id.isNotEmpty) {
       getTipsDetails();
     } else {
       getTips();
@@ -26,7 +27,7 @@ class TipsCubit extends Cubit<TipsState> {
   }
 
   Future<void> getTips({bool refresh = false}) async {
-    emit(refresh ? TipsState.loading() : TipsState.loading());
+    emit(refresh ? TipsState.refresh() : TipsState.loading());
 
     (await _getTipsUC(PaginationParams())).fold(
       (error) {
@@ -41,9 +42,9 @@ class TipsCubit extends Cubit<TipsState> {
   }
 
   Future<void> getTipsDetails({bool refresh = false}) async {
-    emit(refresh ? TipsState.loading() : TipsState.loading());
+    emit(refresh ? TipsState.refresh() : TipsState.loading());
 
-    (await _getTipsDetailsUC(data.value?.id ?? '')).fold(
+    (await _getTipsDetailsUC(data.value.id)).fold(
       (error) {
         error.message.showSnackBar();
         emit(TipsState.failed());
@@ -53,5 +54,11 @@ class TipsCubit extends Cubit<TipsState> {
         emit(TipsState.success());
       },
     );
+  }
+
+  void onFavourite(BuildContext context, Blog data) {}
+
+  Future<void> onShareTips(BuildContext context, Blog data) async {
+    await ShareHelper.instance.shareTips(data.id);
   }
 }

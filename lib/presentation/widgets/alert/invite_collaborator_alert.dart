@@ -27,11 +27,7 @@ class _InviteCollaboratorAlertWidget extends StatelessWidget {
     String inviteCode,
   ) async {
     if (inviteCode.isNotEmpty) {
-      final result = await ShareHelper().shareInvitation(
-        context,
-        name,
-        inviteCode,
-      );
+      final result = await ShareHelper.instance.invite(name, inviteCode);
       if (result.status == ShareResultStatus.success) {
         context.strings.inviteSent.showToast();
       }
@@ -112,8 +108,7 @@ class _InviteCollaboratorAlertWidget extends StatelessWidget {
                         width: double.infinity,
                         child: TextButton(
                           onPressed: () {
-                            ShareHelper().copyInvitationLinkToClipboard(
-                              context,
+                            ShareHelper.instance.copyInvitation(
                               data.wedding?.inviteCode ?? '',
                             );
                           },
@@ -170,7 +165,7 @@ class _InviteCollaboratorAlertWidget extends StatelessWidget {
                         width: 110,
                         height: 110,
                         child: PrettyQrView.data(
-                          data: ShareHelper().generateInvitationLink(
+                          data: ShareHelper.instance.generateInvitationLink(
                             data.wedding?.inviteCode ?? '',
                           ),
                         ),
