@@ -129,7 +129,9 @@ class DrawerMenuWidget extends StatelessWidget {
                       icon: AppIcons.icUsefulInformation,
                       activeIcon: AppIcons.icUsefulInformation,
                       onMenuTap: () async {
-                        context.strings.comingSoon.showToast();
+                        _onThemeChanged(context);
+                        await TipsRoute().push<void>(context);
+                        _onLoadPreviousTheme();
                       },
                     ),
                   ],

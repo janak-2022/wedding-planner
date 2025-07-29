@@ -1,6 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'bloc.freezed.dart';part 'bloc.g.dart';
+part 'bloc.freezed.dart';
+
+part 'bloc.g.dart';
 
 @freezed
 abstract class Blog with _$Blog {
@@ -13,6 +15,7 @@ abstract class Blog with _$Blog {
     @Default('') String author,
     @Default('') String description,
     DateTime? createdAt,
+    @Default(false) bool favourite,
   }) = _Blog;
 
   factory Blog.fromJson(Map<String, Object?> json) => _$BlogFromJson(json);

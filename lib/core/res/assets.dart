@@ -161,7 +161,7 @@ class AppImages {
   static const impTemplate2 = 'assets/images/img_template_2.png';
   static const impTemplate3 = 'assets/images/img_template_3.png';
   static const impTemplate4 = 'assets/images/img_template_4.png';
-  static const impTemplate5 = 'assets/images/img_template_5.jpg';
+  static const impTemplate5 = 'assets/images/img_template_5.png';
 
   static const imgFeatureRequest = 'assets/images/img_feature_request.png';
   static const imgAboutUsCover = 'assets/images/img_about_us_cover.jpg';

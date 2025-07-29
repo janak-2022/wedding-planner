@@ -35,7 +35,7 @@ class _NotesScreenState extends State<NotesScreen> {
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
-            success: (items) => _ListListWidget(items: items),
+            success: (items) => _NotesListWidget(items: items),
             orElse: () => SizedBox.shrink(),
           );
         },
@@ -44,8 +44,8 @@ class _NotesScreenState extends State<NotesScreen> {
   }
 }
 
-class _ListListWidget extends StatelessWidget {
-  const _ListListWidget({required this.items});
+class _NotesListWidget extends StatelessWidget {
+  const _NotesListWidget({required this.items});
 
   final List<Note> items;
 

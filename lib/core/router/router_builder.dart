@@ -45,6 +45,8 @@ class RoutesNames {
   static const String earning = 'earning';
   static const String notes = 'notes';
   static const String noteDetails = 'note-details';
+  static const String tips = 'tips';
+  static const String tipsDetails = 'tips-details';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -541,6 +543,40 @@ class NoteDetailsRoute extends GoRouteData with _$NoteDetailsRoute {
     return BlocProvider(
       create: (context) => sl<NoteDetailsCubit>(),
       child: sl<NoteDetailsScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<TipsRoute>(
+  name: RoutesNames.tips,
+  path: '${RoutesNames.root}${RoutesNames.tips}',
+)
+class TipsRoute extends GoRouteData with _$TipsRoute {
+  const TipsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<TipsCubit>(),
+      child: sl<TipsScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<TipsDetailsRoute>(
+  name: RoutesNames.tipsDetails,
+  path: '${RoutesNames.root}${RoutesNames.tipsDetails}',
+)
+class TipsDetailsRoute extends GoRouteData with _$TipsDetailsRoute {
+  const TipsDetailsRoute({this.$extra});
+
+  final Blog? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<TipsCubit>(),
+      child: sl<TipsDetailsScreen>(),
     );
   }
 }

@@ -1,6 +1,7 @@
 export 'accommodation_repository.dart';
 export 'attachment_repository.dart';
 export 'auth_repository.dart';
+export 'blog_repository.dart';
 export 'budget_repository.dart';
 export 'category_repository.dart';
 export 'checklist_repository.dart';

@@ -1,4 +1,5 @@
 export 'auth_service.dart';
+export 'blog_service.dart';
 export 'budget_service.dart';
 export 'checklist_service.dart';
 export 'guest_service.dart';

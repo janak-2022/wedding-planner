@@ -12,3 +12,4 @@ export 'note/index.dart';
 export 'settings/index.dart';
 export 'supplier/index.dart';
 export 'timetable/index.dart';
+export 'tips/index.dart';

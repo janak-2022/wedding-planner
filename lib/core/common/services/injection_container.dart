@@ -50,6 +50,7 @@ void _diCore() {
   _registerSingleton(() => SettingsService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => WeddingService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => NoteService(sl(), baseUrl: baseUrl));
+  _registerSingleton(() => BlogService(sl(), baseUrl: baseUrl));
 }
 
 ThemeCubit registerThemeCubit(BuildContext context) {
@@ -122,6 +123,9 @@ void _diDataSources() {
   _registerSingleton<NoteDataSource>(() {
     return NoteDataSourceImpl(sl(), sl());
   });
+  _registerSingleton<BlogDataSource>(() {
+    return BlogDataSourceImpl(sl(), sl());
+  });
 }
 
 void _diRepositories() {
@@ -187,6 +191,9 @@ void _diRepositories() {
   });
   _registerSingleton<NoteRepository>(() {
     return NoteRepositoryImpl(sl());
+  });
+  _registerSingleton<BlogRepository>(() {
+    return BlogRepositoryImpl(sl());
   });
 }
 
@@ -331,6 +338,12 @@ void _diUseCases() {
   _registerSingleton(() => GetNotesUC(sl()));
   _registerSingleton(() => SaveNoteUC(sl()));
   _registerSingleton(() => DeleteNoteUC(sl()));
+
+  // Blog and Useful Info Use Cases
+  _registerSingleton(() => GetBlogsUC(sl()));
+  _registerSingleton(() => GetBlogUC(sl()));
+  _registerSingleton(() => GetTipsUC(sl()));
+  _registerSingleton(() => GetTipsDetailsUC(sl()));
 }
 
 void _diPresentations() {
@@ -408,6 +421,7 @@ void _diPresentations() {
   _registerFactory(() => EarningsCubit());
   _registerFactory(() => NotesCubit(sl()));
   _registerFactory(() => NoteDetailsCubit(sl(), sl()));
+  _registerFactory(() => TipsCubit(sl(), sl()));
 
   // Screens
   _registerSingleton(SplashScreen.new);
@@ -481,4 +495,6 @@ void _diPresentations() {
   _registerSingleton(EarningsScreen.new);
   _registerSingleton(NotesScreen.new);
   _registerSingleton(NoteDetailsScreen.new);
+  _registerSingleton(TipsScreen.new);
+  _registerSingleton(TipsDetailsScreen.new);
 }
