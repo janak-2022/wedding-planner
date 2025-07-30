@@ -959,6 +959,8 @@ abstract interface class Translation {
 
   String get showInWidget;
 
+  String get showOnDashboard;
+
   String get eventTitle;
 
   String get startTime;

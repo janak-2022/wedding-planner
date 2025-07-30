@@ -13,8 +13,9 @@ abstract class Countdown with _$Countdown {
     @JsonKey(toJson: _dateToString) DateTime? date,
     @Default('') String layout,
     @Default('') String cover,
-    @Default(false) bool showInWidget,
-    @Default(false) bool enableNotification,
+    @Default(false) bool dashboard,
+    @Default(false) bool widget,
+    @Default(false) bool notification,
     @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool deleted,
   }) = _Countdown;
 

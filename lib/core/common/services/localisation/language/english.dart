@@ -1506,6 +1506,9 @@ class English implements Translation {
   String get showInWidget => 'Show in Widget';
 
   @override
+  String get showOnDashboard => 'Show on Dashboard';
+
+  @override
   String get eventTitle => 'Event Title';
 
   @override

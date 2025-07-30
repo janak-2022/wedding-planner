@@ -52,16 +52,35 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                       const SizedBox(height: 10),
                       InputTextWidget(
                         controller: TextEditingController(
+                          text: context.strings.showOnDashboard,
+                        ),
+                        hintText: context.strings.showOnDashboard,
+                        suffixIcon: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: SwitchWidget(
+                            value: snapshot.dashboard,
+                            onChanged: (value) {
+                              cubit.data.value = snapshot.copyWith(
+                                dashboard: value,
+                              );
+                            },
+                          ),
+                        ),
+                        onTap: () {},
+                      ),
+                      const SizedBox(height: 10),
+                      InputTextWidget(
+                        controller: TextEditingController(
                           text: context.strings.showInWidget,
                         ),
                         hintText: context.strings.showInWidget,
                         suffixIcon: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: SwitchWidget(
-                            value: snapshot.showInWidget,
+                            value: snapshot.widget,
                             onChanged: (value) {
                               cubit.data.value = snapshot.copyWith(
-                                showInWidget: value,
+                                widget: value,
                               );
                             },
                           ),
@@ -77,10 +96,10 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                         suffixIcon: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: SwitchWidget(
-                            value: snapshot.enableNotification,
+                            value: snapshot.notification,
                             onChanged: (value) {
                               cubit.data.value = snapshot.copyWith(
-                                enableNotification: value,
+                                notification: value,
                               );
                             },
                           ),
