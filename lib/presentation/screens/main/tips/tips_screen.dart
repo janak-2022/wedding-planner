@@ -120,11 +120,11 @@ class _TipsCardWidget extends StatelessWidget {
                 IconButton(
                   onPressed: () => cubit.onFavourite(context, item),
                   icon: SvgPicture.asset(
-                    item.favourite
+                    item.favorite
                         ? AppIcons.icHeartFill
                         : AppIcons.icHeartOutline,
                     colorFilter: ColorFilter.mode(
-                      item.favourite ? AppColors.greenPrimary : Colors.white,
+                      item.favorite ? AppColors.greenPrimary : Colors.white,
                       BlendMode.srcATop,
                     ),
                   ),

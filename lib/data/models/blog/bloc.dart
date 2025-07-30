@@ -15,7 +15,7 @@ abstract class Blog with _$Blog {
     @Default('') String author,
     @Default('') String description,
     DateTime? createdAt,
-    @Default(false) bool favourite,
+    @Default(false) bool favorite,
   }) = _Blog;
 
   factory Blog.fromJson(Map<String, Object?> json) => _$BlogFromJson(json);

@@ -103,7 +103,7 @@ class BlogDataSourceImpl implements BlogDataSource {
         return _apis.favourite(params.id);
       });
 
-      return params.copyWith(favourite: !params.favourite);
+      return params.copyWith(favorite: !params.favorite);
     } on ApiException {
       rethrow;
     } on NetworkException {
