@@ -7,11 +7,12 @@ part 'tips_cubit.freezed.dart';
 part 'tips_state.dart';
 
 class TipsCubit extends Cubit<TipsState> {
-  TipsCubit(this._getTipsUC, this._getTipsDetailsUC)
+  TipsCubit(this._getTipsUC, this._getTipsDetailsUC, this._tipsFavouriteUC)
     : super(const TipsState.initial());
 
   final GetTipsUC _getTipsUC;
   final GetTipsDetailsUC _getTipsDetailsUC;
+  final TipsFavouriteUC _tipsFavouriteUC;
 
   final data = ValueNotifier<Blog>(Blog());
   final items = ValueNotifier<List<Blog>>([]);
@@ -56,7 +57,28 @@ class TipsCubit extends Cubit<TipsState> {
     );
   }
 
-  void onFavourite(BuildContext context, Blog data) {}
+  Future<void> onFavourite(BuildContext context, Blog data) async {
+    LoadingDialog(context).show();
+    (await _tipsFavouriteUC(data)).fold(
+      (error) {
+        error.message.showSnackBar();
+        LoadingDialog(context).hide();
+      },
+      (response) {
+        LoadingDialog(context).hide();
+        if (items.value.isNotEmpty) {
+          final items = [...this.items.value];
+
+          this.items.value = items.updateWhere(
+            (e) => e.id == response.id,
+            response,
+          );
+        } else {
+          this.data.value = response;
+        }
+      },
+    );
+  }
 
   Future<void> onShareTips(BuildContext context, Blog data) async {
     await ShareHelper.instance.shareTips(data.title, data.id);

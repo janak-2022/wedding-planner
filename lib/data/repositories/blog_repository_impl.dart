@@ -55,4 +55,16 @@ class BlogRepositoryImpl implements BlogRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<Blog> favourite(Blog params) async {
+    try {
+      final result = await _dataSource.favourite(params);
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }

@@ -21,7 +21,6 @@ const _prefixAppAuth = '$_prefixApiApp/auth';
 const _prefixUser = '$_prefixApiApp/user';
 const _prefixWedding = '$_prefixApiApp/wedding';
 const _prefixBlog = '$_prefixApiApp/blog';
-const _prefixUsefulInformation = '$_prefixApiApp/useful-information';
 
 const _prefixUserProfile = '$_prefixUser/profile';
 const _prefixWeddingHome = '$_prefixWedding/${pkWId}/homepage';
@@ -32,6 +31,7 @@ const _prefixWeddingSupplier = '$_prefixWedding/${pkWId}/supplier';
 const _prefixWeddingTimetable = '$_prefixWedding/${pkWId}/time-table';
 const _prefixWeddingCategory = '$_prefixWedding/${pkWId}/category';
 const _prefixWeddingNote = '$_prefixWedding/${pkWId}/note';
+const _prefixWeddingTips = '$_prefixWedding/${pkWId}/useful-information';
 
 // Auth API
 const epLogin = '$_prefixAppAuth/login';
@@ -157,5 +157,6 @@ const epBlogs = '$_prefixBlog';
 const epBlogDetails = '$_prefixBlog/{${pkId}}';
 
 // Useful Information API
-const epUsefulInformation = '$_prefixUsefulInformation';
-const epUsefulInformationDetails = '$_prefixUsefulInformation/{${pkId}}';
+const epUsefulInformation = '$_prefixWeddingTips';
+const epUsefulInformationDetails = '$_prefixWeddingTips/{${pkId}}';
+const epTipsFavourite = '$_prefixWeddingTips/{${pkId}}';

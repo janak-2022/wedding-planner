@@ -10,4 +10,6 @@ abstract interface class BlogRepository {
   ResultFuture<List<Blog>> getTips(PaginationParams params);
 
   ResultFuture<Blog> getTipsDetails(String params);
+
+  ResultFuture<Blog> favourite(Blog params);
 }

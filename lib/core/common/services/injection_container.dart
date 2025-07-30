@@ -344,6 +344,7 @@ void _diUseCases() {
   _registerSingleton(() => GetBlogUC(sl()));
   _registerSingleton(() => GetTipsUC(sl()));
   _registerSingleton(() => GetTipsDetailsUC(sl()));
+  _registerSingleton(() => TipsFavouriteUC(sl()));
 }
 
 void _diPresentations() {
@@ -421,7 +422,7 @@ void _diPresentations() {
   _registerFactory(() => EarningsCubit());
   _registerFactory(() => NotesCubit(sl()));
   _registerFactory(() => NoteDetailsCubit(sl(), sl()));
-  _registerFactory(() => TipsCubit(sl(), sl()));
+  _registerFactory(() => TipsCubit(sl(), sl(), sl()));
 
   // Screens
   _registerSingleton(SplashScreen.new);

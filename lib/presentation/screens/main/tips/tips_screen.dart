@@ -98,6 +98,8 @@ class _TipsCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<TipsCubit>();
+
     return InkWell(
       splashColor: Colors.transparent,
       onTap: () => onTap.call(),
@@ -106,7 +108,33 @@ class _TipsCardWidget extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
-            child: _CoverImageWidget(image: item.cover),
+            child: Stack(
+              alignment: Alignment.topRight,
+              children: [
+                _CoverImageWidget(image: item.cover),
+                Container(
+                  height: 150,
+                  width: double.infinity,
+                  color: Colors.black.withValues(alpha: 0.3),
+                ),
+                IconButton(
+                  onPressed: () => cubit.onFavourite(context, item),
+                  icon: SvgPicture.asset(
+                    item.favourite
+                        ? AppIcons.icHeartFill
+                        : AppIcons.icHeartOutline,
+                    colorFilter: ColorFilter.mode(
+                      item.favourite ? AppColors.greenPrimary : Colors.white,
+                      BlendMode.srcATop,
+                    ),
+                  ),
+                  style: IconButton.styleFrom(
+                    minimumSize: const Size(40, 40),
+                    padding: EdgeInsets.zero,
+                  ),
+                ),
+              ],
+            ),
           ),
           SizedBox(height: 8),
           Text(

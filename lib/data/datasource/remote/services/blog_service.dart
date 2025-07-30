@@ -25,4 +25,7 @@ abstract class BlogService {
   Future<HttpResponse<GenericResponse<Blog>>> getTipsDetails(
     @Path(pkId) String id,
   );
+
+  @PUT(epTipsFavourite)
+  Future<HttpResponse<BaseResponse>> favourite(@Path(pkId) String id);
 }

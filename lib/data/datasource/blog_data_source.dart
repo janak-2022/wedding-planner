@@ -12,6 +12,8 @@ abstract interface class BlogDataSource {
   Future<List<Blog>> getTips(PaginationParams params);
 
   Future<Blog> getTipsDetails(String params);
+
+  Future<Blog> favourite(Blog params);
 }
 
 class BlogDataSourceImpl implements BlogDataSource {
@@ -87,6 +89,21 @@ class BlogDataSourceImpl implements BlogDataSource {
         message: response.message,
         statusCode: response.status,
       );
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<Blog> favourite(Blog params) async {
+    try {
+      await request(_networkInfo, () {
+        return _apis.favourite(params.id);
+      });
+
+      return params.copyWith(favourite: !params.favourite);
     } on ApiException {
       rethrow;
     } on NetworkException {
