@@ -4,7 +4,7 @@ import 'package:perfect_wedding_planner/index.dart';
 class CountdownRepositoryImpl implements CountdownRepository {
   CountdownRepositoryImpl(this._dataSource);
 
-  final CountdownDataSourceImpl _dataSource;
+  final CountdownDataSource _dataSource;
 
   @override
   ResultFuture<List<Countdown>> getCountdowns(PaginationParams params) async {

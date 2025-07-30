@@ -7,7 +7,9 @@ part 'countdown_cubit.freezed.dart';
 part 'countdown_state.dart';
 
 class CountdownCubit extends Cubit<CountdownState> {
-  CountdownCubit() : super(const CountdownState.initial());
+  CountdownCubit(this._getCountdownsUC) : super(const CountdownState.initial());
+
+  final GetCountdownsUC _getCountdownsUC;
 
   Future<void> onCountDownTap(BuildContext context) async {
     await CreateCountdownRoute().push<dynamic>(context);

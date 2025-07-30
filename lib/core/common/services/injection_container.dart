@@ -423,8 +423,8 @@ void _diPresentations() {
   _registerFactory(() => TimetableDetailsCubit(sl(), sl()));
 
   // Countdown Cubit
-  _registerFactory(() => CountdownCubit());
-  _registerFactory(() => CreateCountdownCubit());
+  _registerFactory(() => CountdownCubit(sl()));
+  _registerFactory(() => CreateCountdownCubit(sl(), sl(), sl(), sl()));
   _registerFactory(() => CountdownTemplateCubit());
 
   // Settings Cubit
