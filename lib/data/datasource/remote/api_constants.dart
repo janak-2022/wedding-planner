@@ -29,6 +29,7 @@ const _prefixWeddingChecklist = '$_prefixWedding/${pkWId}/checklist';
 const _prefixWeddingBudget = '$_prefixWedding/${pkWId}/budget';
 const _prefixWeddingSupplier = '$_prefixWedding/${pkWId}/supplier';
 const _prefixWeddingTimetable = '$_prefixWedding/${pkWId}/time-table';
+const _prefixWeddingCountdown = '$_prefixWedding/${pkWId}/countdown';
 const _prefixWeddingCategory = '$_prefixWedding/${pkWId}/category';
 const _prefixWeddingNote = '$_prefixWedding/${pkWId}/note';
 const _prefixWeddingTips = '$_prefixWedding/${pkWId}/useful-information';
@@ -124,7 +125,11 @@ const epTimetableTemplates = '$_prefixWeddingTimetable/template';
 const epTimetables = '$_prefixWeddingTimetable';
 const epCreateTimetable = '$_prefixWeddingTimetable/create';
 const epTimetableDetails = '$_prefixWeddingTimetable/{${pkId}}';
-const epTimetableDelete = '$_prefixWeddingTimetable/delete';
+
+// Countdown API
+const epCountdowns = '$_prefixWeddingCountdown';
+const epCreateCountdown = '$_prefixWeddingCountdown/create';
+const epCountdownDetails = '$_prefixWeddingCountdown/{${pkId}}';
 
 // Category API
 const epCategories = '$_prefixWeddingCategory';

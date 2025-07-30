@@ -46,6 +46,7 @@ void _diCore() {
   _registerSingleton(() => GuestService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => SupplierService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => TimetableService(sl(), baseUrl: baseUrl));
+  _registerSingleton(() => CountdownService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => MasterService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => SettingsService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => WeddingService(sl(), baseUrl: baseUrl));
@@ -110,6 +111,9 @@ void _diDataSources() {
   });
   _registerSingleton<TimetableDataSource>(() {
     return TimetableDataSourceImpl(sl(), sl(), sl());
+  });
+  _registerSingleton<CountdownDataSource>(() {
+    return CountdownDataSourceImpl(sl(), sl(), sl());
   });
   _registerSingleton<AttachmentDataSource>(() {
     return AttachmentDataSourceImpl(sl(), sl());
@@ -179,6 +183,9 @@ void _diRepositories() {
   });
   _registerSingleton<TimetableRepository>(() {
     return TimetableRepositoryImpl(sl());
+  });
+  _registerSingleton<CountdownRepository>(() {
+    return CountdownRepositoryImpl(sl());
   });
   _registerSingleton<AttachmentRepository>(() {
     return AttachmentRepositoryImpl(sl());
@@ -319,7 +326,12 @@ void _diUseCases() {
   _registerSingleton(() => DeleteTimelineUC(sl()));
   _registerSingleton(() => GetTimetableUC(sl()));
 
-  _registerSingleton(() => GetStaticPageUseCase(sl()));
+  // Countdown Use Cases
+  _registerSingleton(() => GetCountdownsUC(sl()));
+  _registerSingleton(() => CreateCountdownUC(sl()));
+  _registerSingleton(() => UpdateCountdownUC(sl()));
+  _registerSingleton(() => DeleteCountdownUC(sl()));
+  _registerSingleton(() => GetCountdownUC(sl()));
 
   // Attachment Use Cases
   _registerSingleton(() => DeleteAttachmentUC(sl()));
@@ -345,6 +357,9 @@ void _diUseCases() {
   _registerSingleton(() => GetTipsUC(sl()));
   _registerSingleton(() => GetTipsDetailsUC(sl()));
   _registerSingleton(() => TipsFavouriteUC(sl()));
+
+  // Static Page Use Cases
+  _registerSingleton(() => GetStaticPageUseCase(sl()));
 }
 
 void _diPresentations() {
