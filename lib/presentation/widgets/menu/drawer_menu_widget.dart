@@ -185,6 +185,8 @@ class DrawerMenuWidget extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 DrawerFooterWidget(),
+                const SizedBox(height: 16),
+                _VersionInfoWidget(),
               ],
             ),
           ),
@@ -359,6 +361,34 @@ class DrawerFooterWidget extends StatelessWidget {
             ],
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _VersionInfoWidget extends StatelessWidget {
+  const _VersionInfoWidget();
+
+  Future<String> _getVersionDetails() async {
+    final build = await buildNumber;
+    final versionCode = await version;
+
+    return 'v$versionCode ($build)';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: FutureBuilder(
+        future: _getVersionDetails(),
+        builder: (context, snapshot) {
+          return Text(
+            snapshot.data ?? '',
+            style: context.textStyles.textStyle12.copyWith(
+              color: AppColors.cTextLight,
+            ),
+          );
+        },
       ),
     );
   }
