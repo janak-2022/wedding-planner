@@ -74,9 +74,15 @@ class _TipsContentWidget extends StatelessWidget {
                   IconButton(
                     onPressed: () => cubit.onFavourite(context, data),
                     icon: SvgPicture.asset(
-                      AppIcons.icHeartOutline,
+                      data.favorite
+                          ? AppIcons.icHeartFill
+                          : AppIcons.icHeartOutline,
                       colorFilter: ColorFilter.mode(
-                        collapsed ? AppColors.cTextDark : Colors.white,
+                        data.favorite
+                            ? AppColors.greenPrimary
+                            : collapsed
+                            ? AppColors.cTextDark
+                            : Colors.white,
                         BlendMode.srcATop,
                       ),
                     ),
