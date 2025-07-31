@@ -22,7 +22,9 @@ class CountdownTemplateScreen extends StatelessWidget {
           return BottomContainerWidget(
             child: ButtonWidget.elevated(
               text: context.strings.save,
-              state: snapshot != null ? ButtonState.enable : ButtonState.disable,
+              state: snapshot != null
+                  ? ButtonState.enable
+                  : ButtonState.disable,
               onPressed: () => context.pop(cubit.data.value),
             ),
           );
@@ -41,7 +43,13 @@ class CountdownTemplateScreen extends StatelessWidget {
             ),
             itemCount: snapshot.length,
             itemBuilder: (context, index) {
-              return _CoverImageWidget(key: ValueKey(index), item: snapshot[index]);
+              if (snapshot[index] != TemplateType.none) {
+                return _CoverImageWidget(
+                  key: ValueKey(index),
+                  item: snapshot[index],
+                );
+              }
+              return SizedBox.shrink();
             },
           );
         },
@@ -90,7 +98,10 @@ class _CoverImageWidget extends StatelessWidget {
               ),
               snapshot == item
                   ? Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 6),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: 6,
+                        horizontal: 6,
+                      ),
                       child: SvgPicture.asset(
                         AppIcons.icCheckboxSelected,
                         width: 26,

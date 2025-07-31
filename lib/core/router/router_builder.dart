@@ -944,7 +944,9 @@ class CountdownTemplateRoute extends GoRouteData with _$CountdownTemplateRoute {
   path: '${RoutesNames.root}${RoutesNames.createCountdown}',
 )
 class CreateCountdownRoute extends GoRouteData with _$CreateCountdownRoute {
-  CreateCountdownRoute();
+  const CreateCountdownRoute({this.$extra});
+
+  final Countdown? $extra;
 
   @override
   Widget build(BuildContext context, GoRouterState state) {

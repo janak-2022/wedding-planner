@@ -11,64 +11,106 @@ class CountdownScreen extends StatefulWidget {
 
 class _CountdownScreenState extends State<CountdownScreen> {
   @override
+  void initState() {
+    super.initState();
+    context.read<CountdownCubit>().init(context);
+  }
+
+  @override
   Widget build(BuildContext context) {
     final cubit = context.read<CountdownCubit>();
 
     return ScaffoldWidget(
       appBar: AppBarWidget(title: context.strings.countdown),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => cubit.onCountDownTap(context),
+        onPressed: () => cubit.onCreateCountdown(context, null),
         child: const Icon(Icons.add, size: 32),
       ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              BlocBuilder<CountdownCubit, CountdownState>(
-                builder: (context, state) {
-                  Size size = MediaQuery.of(context).size;
-                  return CarouselSlider(
-                    items: [
-                      CountdownItemWidget(
-                        key: ValueKey(0),
-                        cover: AppImages.imgIntro1,
-                        title: 'James & Marie',
-                        date: DateTime(2025, 07, 30, 12, 30, 00),
-                        onPressed: () {},
-                      ),
-                      CountdownItemWidget(
-                        key: ValueKey(1),
-                        cover: AppImages.imgIntro1,
-                        title: 'James & Marie',
-                        date: DateTime(2025, 07, 30, 12, 30, 00),
-                        onPressed: () {},
-                      ),
-                      CountdownItemWidget(
-                        key: ValueKey(2),
-                        cover: AppImages.imgIntro1,
-                        title: 'James & Marie',
-                        date: DateTime(2025, 07, 30, 12, 30, 00),
-                        onPressed: () {},
-                      ),
-                    ],
-                    options: CarouselOptions(
-                      height: size.height * 0.7,
-                      autoPlay: true,
-                      viewportFraction: 0.85,
-                      enlargeFactor: 0.2,
-                      enlargeCenterPage: true,
-                      enableInfiniteScroll: true,
-                      onPageChanged: (index, reason) {},
-                    ),
-                  );
-                },
-              ),
-            ],
-          ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 16),
+        child: BlocBuilder<CountdownCubit, CountdownState>(
+          builder: (context, state) {
+            return state.maybeWhen(
+              loading: () => Center(child: LoadingWidget()),
+              failed: (message) {
+                return Center(
+                  child: FirstPageErrorWidget(
+                    onRetry: () => cubit.refresh(),
+                  ),
+                );
+              },
+              success: (items) {
+                Size size = MediaQuery.of(context).size;
+
+                return CarouselSlider.builder(
+                  itemCount: items.length,
+                  itemBuilder: (context, index, _) {
+                    return _CountdownItemWidget(
+                      key: ValueKey(items[index].id),
+                      item: items[index],
+                    );
+                  },
+                  options: CarouselOptions(
+                    height: size.height * 0.7,
+                    autoPlay: true,
+                    viewportFraction: 0.85,
+                    enlargeFactor: 0.2,
+                    enlargeCenterPage: true,
+                    enableInfiniteScroll: true,
+                    onPageChanged: (index, reason) {},
+                  ),
+                );
+              },
+              orElse: () => SizedBox.shrink(),
+            );
+          },
         ),
       ),
+    );
+  }
+}
+
+class _CountdownItemWidget extends StatelessWidget {
+  const _CountdownItemWidget({super.key, required this.item});
+
+  final Countdown item;
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.read<CountdownCubit>();
+
+    return item.layout.when(
+      template1: () => CountdownTemplateCoverWidget(
+        key: ValueKey(item.id),
+        item: item,
+        content: CountdownTemplateWidget1(item: item),
+        onPressed: () => cubit.onCreateCountdown(context, item),
+      ),
+      template2: () => CountdownTemplateCoverWidget(
+        key: ValueKey(item.id),
+        item: item,
+        content: CountdownTemplateWidget2(item: item),
+        onPressed: () => cubit.onCreateCountdown(context, item),
+      ),
+      template3: () => CountdownTemplateCoverWidget(
+        key: ValueKey(item.id),
+        item: item,
+        content: CountdownTemplateWidget3(item: item),
+        onPressed: () => cubit.onCreateCountdown(context, item),
+      ),
+      template4: () => CountdownTemplateCoverWidget(
+        key: ValueKey(item.id),
+        item: item,
+        content: CountdownTemplateWidget4(item: item),
+        onPressed: () => cubit.onCreateCountdown(context, item),
+      ),
+      template5: () => CountdownTemplateCoverWidget(
+        key: ValueKey(item.id),
+        item: item,
+        content: CountdownTemplateWidget5(item: item),
+        onPressed: () => cubit.onCreateCountdown(context, item),
+      ),
+      none: () => SizedBox.shrink(),
     );
   }
 }

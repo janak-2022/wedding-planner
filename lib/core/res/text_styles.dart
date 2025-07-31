@@ -14,7 +14,7 @@ class TestStyles {
   TextStyle get textStyle => TextStyle(
     color: AppColors.cTextDark,
     fontWeight: FontWeight.w400,
-    fontFamily: 'Nunito',
+    fontFamily: AppFonts.nunito,
   );
 
   TextStyle get textStyle8 => textStyle.copyWith(fontSize: 8);
@@ -44,4 +44,8 @@ class TestStyles {
   TextStyle get textStyle32 => textStyle.copyWith(fontSize: 32);
 
   TextStyle get textStyle36 => textStyle.copyWith(fontSize: 36);
+
+  TextStyle get textStyle38 => textStyle.copyWith(fontSize: 38);
+
+  TextStyle get textStyle40 => textStyle.copyWith(fontSize: 40);
 }

@@ -12,13 +12,11 @@ part 'create_countdown_state.dart';
 
 class CreateCountdownCubit extends Cubit<CreateCountdownState> {
   CreateCountdownCubit(
-    this._getCountdownUC,
     this._createCountdownUC,
     this._updateCountdownUC,
     this._deleteCountdownUC,
   ) : super(const CreateCountdownState.initial());
 
-  final GetCountdownUC _getCountdownUC;
   final CreateCountdownUC _createCountdownUC;
   final UpdateCountdownUC _updateCountdownUC;
   final DeleteCountdownUC _deleteCountdownUC;
@@ -28,16 +26,19 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
   final title = TextEditingController();
   final data = ValueNotifier(Countdown());
 
-  Future<void> onSelectTemplate(
-    BuildContext context, {
-    TemplateType? template,
-  }) async {
-    final result = await CountdownTemplateRoute(
-      $extra: template,
-    ).push<TemplateType>(context);
-    if (result != null) {
-      data.value = data.value.copyWith(layout: result.name);
-    }
+  void init(BuildContext context) {
+    data.value = context.getExtras<Countdown>() ?? Countdown();
+    title.text = data.value.title;
+  }
+
+  void onSelectTemplate(BuildContext context, {TemplateType? template}) {
+    CountdownTemplateRoute($extra: template).push<TemplateType>(context).then(
+      (result) {
+        if (result != null) {
+          data.value = data.value.copyWith(layout: result);
+        }
+      },
+    );
   }
 
   Future<void> onSelectImage(BuildContext context, String? image) async {

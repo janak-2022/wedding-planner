@@ -167,4 +167,15 @@ class AppImages {
   static const imgAboutUsCover = 'assets/images/img_about_us_cover.jpg';
 }
 
-class AppVideos {}
+class AppFonts {
+  static const String nunito = 'Nunito';
+  static const String kaufman = 'Kaufman';
+  static const String martina = 'Martina';
+  static const String magnoliaScript = 'Magnolia Script';
+  static const String timesNewRoman = 'Times New Roman';
+  static const String viLucBinhHoa = 'VI Luc Binh Hoa';
+  static const String poppins = 'Poppins';
+  static const String rozhaOne = 'Rozha One';
+  static const String centuryGothic = 'Century Gothic';
+  static const String chivo = 'Chivo';
+}

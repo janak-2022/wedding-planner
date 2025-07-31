@@ -424,7 +424,7 @@ void _diPresentations() {
 
   // Countdown Cubit
   _registerFactory(() => CountdownCubit(sl()));
-  _registerFactory(() => CreateCountdownCubit(sl(), sl(), sl(), sl()));
+  _registerFactory(() => CreateCountdownCubit(sl(), sl(), sl()));
   _registerFactory(() => CountdownTemplateCubit());
 
   // Settings Cubit

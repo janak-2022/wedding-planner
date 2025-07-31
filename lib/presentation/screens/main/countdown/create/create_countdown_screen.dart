@@ -11,6 +11,13 @@ class CreateCountdownScreen extends StatefulWidget {
 }
 
 class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<CreateCountdownCubit>().init(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<CreateCountdownCubit>();
@@ -144,18 +151,18 @@ class _DateTimeWidget extends StatelessWidget {
 class _LayoutWidget extends StatelessWidget {
   const _LayoutWidget({required this.layout});
 
-  final String layout;
+  final TemplateType layout;
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<CreateCountdownCubit>();
 
     return InputTextWidget(
-      key: layout.isNotEmpty ? ValueKey(layout) : null,
+      key: layout != TemplateType.none ? ValueKey(layout) : null,
       controller: TextEditingController(),
       hintText: context.strings.chooseLayout,
       prefixIcon: SvgPicture.asset(AppIcons.icLayout),
-      suffixIcon: layout.isNotEmpty
+      suffixIcon: layout != TemplateType.none
           ? Padding(
               padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
               child: ThemeIconWidget(icon: AppIcons.icCheckboxSelected),
@@ -163,12 +170,12 @@ class _LayoutWidget extends StatelessWidget {
           : SizedBox.shrink(),
       autoValidateMode: AutovalidateMode.onUserInteraction,
       validator: (_) => context.validator.validateEmptyField(
-        layout,
+        layout.name,
         context.strings.erLayoutTemplateEmpty,
       ),
       onTap: () => cubit.onSelectTemplate(
         context,
-        template: TemplateType.fromName(layout),
+        template: TemplateType.fromName(layout.name),
       ),
     );
   }

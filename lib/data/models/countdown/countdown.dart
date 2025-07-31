@@ -12,7 +12,9 @@ abstract class Countdown with _$Countdown {
     @JsonKey(name: '_id') @Default('') String id,
     @Default('') String title,
     @JsonKey(toJson: _dateToString) DateTime? date,
-    @Default('') String layout,
+    @JsonKey(unknownEnumValue: TemplateType.none)
+    @Default(TemplateType.none)
+    TemplateType layout,
     @Default('') String cover,
     @Default(false) bool dashboard,
     @Default(false) bool widget,
@@ -27,8 +29,8 @@ abstract class Countdown with _$Countdown {
       id: id,
       title: title,
       date: date,
-      layout: layout,
-      cover: cover.isNotEmpty,
+      layout: layout.name,
+      cover: cover.isNotEmpty && cover.isLocalFile,
       coverUrl: cover,
       dashboard: dashboard,
       widget: widget,

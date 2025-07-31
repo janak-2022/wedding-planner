@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+class CountdownTemplateWidget1 extends StatelessWidget {
+  const CountdownTemplateWidget1({super.key, required this.item});
+
+  final Countdown item;
+
+  String getCountdownMessage(BuildContext context, DateTime targetDate) {
+    final now = DateTime.now();
+    final difference = targetDate.difference(now).inDays;
+    final formattedDate = DateFormat('MM/dd').format(targetDate);
+
+    if (difference <= 0) {
+      return 'Today is the day! $formattedDate';
+    } else if (difference == 1) {
+      return 'Just 1 More Day! $formattedDate';
+    } else {
+      return 'Just $difference\nMore Days! $formattedDate';
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.black.withValues(alpha: 0),
+                  Color(0xFF919982),
+                ],
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Spacer(),
+              Text(
+                item.title,
+                style: context.textStyles.textStyle40.copyWith(
+                  color: Colors.white,
+                  fontFamily: AppFonts.kaufman,
+                ),
+              ),
+              Text(
+                getCountdownMessage(context, item.date ?? DateTime.now()),
+                style: context.textStyles.textStyle26.copyWith(
+                  color: Colors.white,
+                  fontFamily: AppFonts.martina,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

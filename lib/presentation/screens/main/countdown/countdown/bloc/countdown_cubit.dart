@@ -11,7 +11,39 @@ class CountdownCubit extends Cubit<CountdownState> {
 
   final GetCountdownsUC _getCountdownsUC;
 
-  Future<void> onCountDownTap(BuildContext context) async {
-    await CreateCountdownRoute().push<dynamic>(context);
+  void init(BuildContext context) => _getCountdowns();
+
+  Future<void> refresh() async => await _getCountdowns(refresh: true);
+
+  Future<void> _getCountdowns({bool refresh = false}) async {
+    emit(refresh ? CountdownState.refresh() : CountdownState.loading());
+
+    final params = PaginationParams(pagination: false, page: 1);
+
+    (await _getCountdownsUC(params)).fold(
+      (error) => emit(CountdownState.failed(error.message)),
+      (response) => emit(CountdownState.success(response)),
+    );
+  }
+
+  Future<void> onCreateCountdown(BuildContext context, Countdown? item) async {
+    CreateCountdownRoute($extra: item).push<Countdown>(context).then((result) {
+      if (result != null) {
+        final countdowns = [...state.items];
+        final index = countdowns.indexWhere((e) => e.id == result.id);
+
+        if (index != -1) {
+          if (result.deleted) {
+            countdowns.removeAt(index);
+            emit(CountdownState.success(countdowns));
+          } else {
+            final items = countdowns.updateAt(index, result);
+            emit(CountdownState.success(items));
+          }
+        } else {
+          emit(CountdownState.success([result, ...countdowns]));
+        }
+      }
+    });
   }
 }

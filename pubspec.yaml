@@ -110,3 +110,40 @@ flutter:
           weight: 800
         - asset: assets/fonts/Nunito/Nunito-Black.ttf
           weight: 900
+
+    - family: Kaufman
+      fonts:
+        - asset: assets/fonts/Kaufman.ttf
+
+    - family: Martina
+      fonts:
+        - asset: assets/fonts/Martina.ttf
+
+    - family: Magnolia Script
+      fonts:
+        - asset: assets/fonts/MagnoliaScript.otf
+
+    - family: Times New Roman
+      fonts:
+        - asset: assets/fonts/TimesNewRoman.ttf
+
+    - family: VI Luc Binh Hoa
+      fonts:
+        - asset: assets/fonts/VILucBinhHoa.ttf
+
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/Poppins-Regular.ttf
+
+    - family: Rozha One
+      fonts:
+        - asset: assets/fonts/RozhaOne-Regular.ttf
+
+    - family: Century Gothic
+      fonts:
+        - asset: assets/fonts/CenturyGothic-Bold.ttf
+          weight: 700
+
+    - family: Chivo
+      fonts:
+        - asset: assets/fonts/Chivo-Regular.ttf
