@@ -110,7 +110,7 @@ class CountdownTemplateWidget2 extends StatelessWidget {
               Text(
                 item.title.toUpperCase(),
                 style: context.textStyles.textStyle.copyWith(
-                  fontSize: 36,
+                  fontSize: 42,
                   color: Colors.white,
                   fontFamily: AppFonts.viLucBinhHoa,
                 ),

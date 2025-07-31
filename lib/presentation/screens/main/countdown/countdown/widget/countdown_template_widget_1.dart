@@ -60,8 +60,20 @@ class CountdownTemplateWidget1 extends StatelessWidget {
                 style: context.textStyles.textStyle.copyWith(
                   fontSize: 26,
                   color: Colors.white,
-                  fontFamily: AppFonts.martina,
+                  fontFamily: AppFonts.marian,
                 ),
+              ),
+              SizedBox(height: 10),
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.18),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.3),
+                  ),
+                ),
+                child: CountdownTimerWidget(date: item.date ?? DateTime.now()),
               ),
             ],
           ),

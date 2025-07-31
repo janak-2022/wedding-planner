@@ -170,7 +170,7 @@ class AppImages {
 class AppFonts {
   static const String nunito = 'Nunito';
   static const String kaufman = 'Kaufman';
-  static const String martina = 'Martina';
+  static const String marian = 'Marian';
   static const String magnoliaScript = 'Magnolia Script';
   static const String timesNewRoman = 'Times New Roman';
   static const String viLucBinhHoa = 'VI Luc Binh Hoa';
