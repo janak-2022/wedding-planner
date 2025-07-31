@@ -52,7 +52,7 @@ class _CountdownScreenState extends State<CountdownScreen> {
                   },
                   options: CarouselOptions(
                     height: size.height * 0.7,
-                    autoPlay: true,
+                    autoPlay: false,
                     viewportFraction: 0.85,
                     enlargeFactor: 0.2,
                     enlargeCenterPage: true,

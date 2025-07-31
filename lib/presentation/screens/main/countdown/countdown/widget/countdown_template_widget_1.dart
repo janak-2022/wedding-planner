@@ -49,14 +49,16 @@ class CountdownTemplateWidget1 extends StatelessWidget {
               const Spacer(),
               Text(
                 item.title,
-                style: context.textStyles.textStyle40.copyWith(
+                style: context.textStyles.textStyle.copyWith(
+                  fontSize: 40,
                   color: Colors.white,
                   fontFamily: AppFonts.kaufman,
                 ),
               ),
               Text(
                 getCountdownMessage(context, item.date ?? DateTime.now()),
-                style: context.textStyles.textStyle26.copyWith(
+                style: context.textStyles.textStyle.copyWith(
+                  fontSize: 26,
                   color: Colors.white,
                   fontFamily: AppFonts.martina,
                 ),

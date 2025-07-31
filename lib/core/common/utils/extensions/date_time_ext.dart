@@ -38,6 +38,10 @@ extension DateTimeExt on DateTime {
     return _formatDateTo('d MMM yyyy');
   }
 
+  String todMMMMYyyy() {
+    return _formatDateTo('d MMMM yyyy');
+  }
+
   String todMMMYy() {
     return _formatDateTo('d MMM yy');
   }
