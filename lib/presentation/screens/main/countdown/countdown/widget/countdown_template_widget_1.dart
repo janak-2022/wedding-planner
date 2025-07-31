@@ -15,7 +15,7 @@ class CountdownTemplateWidget1 extends StatelessWidget {
     if (difference <= 0) {
       return 'Today is the day! $formattedDate';
     } else if (difference == 1) {
-      return 'Just 1 More Day! $formattedDate';
+      return 'Just $difference\nMore Day! $formattedDate';
     } else {
       return 'Just $difference\nMore Days! $formattedDate';
     }

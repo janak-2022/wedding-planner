@@ -6,11 +6,11 @@ class CountdownTemplateWidget2 extends StatelessWidget {
 
   final Countdown item;
 
-  String getCountdownNumber(DateTime targetDate) {
+  String getCountdownNumber(DateTime date) {
     final now = DateTime.now();
-    if (!targetDate.isAfter(now)) return '0';
+    if (!date.isAfter(now)) return '0';
 
-    final days = targetDate.difference(now).inDays;
+    final days = date.difference(now).inDays;
 
     if (days < 30) {
       return days.toString();
@@ -21,18 +21,20 @@ class CountdownTemplateWidget2 extends StatelessWidget {
     }
   }
 
-  String getCountdownUnit(DateTime targetDate) {
+  String getCountdownUnit(DateTime date) {
     final now = DateTime.now();
-    if (!targetDate.isAfter(now)) return 'DAYS UNTIL';
+    if (!date.isAfter(now)) return 'DAYS UNTIL';
 
-    final days = targetDate.difference(now).inDays;
+    final days = date.difference(now).inDays;
 
     if (days < 30) {
-      return 'DAYS UNTIL';
+      return days == 1 ? 'DAY UNTIL' : 'DAYS UNTIL';
     } else if (days < 365) {
-      return 'MONTHS UNTIL';
+      final months = (days / 30).floor();
+      return months == 1 ? 'MONTH UNTIL' : 'MONTHS UNTIL';
     } else {
-      return 'YEARS UNTIL';
+      final years = (days / 365).floor();
+      return years == 1 ? 'YEAR UNTIL' : 'YEARS UNTIL';
     }
   }
 
@@ -44,14 +46,7 @@ class CountdownTemplateWidget2 extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.black26,
-                  Colors.black26,
-                ],
-              ),
+              color: AppColors.cTextDark.withValues(alpha: 0.4),
             ),
           ),
         ),
@@ -95,7 +90,7 @@ class CountdownTemplateWidget2 extends StatelessWidget {
                       Text(
                         '"I DO"',
                         style: context.textStyles.textStyle.copyWith(
-                          fontSize: 40,
+                          fontSize: 52,
                           color: Colors.white,
                           fontFamily: AppFonts.timesNewRoman,
                           height: 1.2,
