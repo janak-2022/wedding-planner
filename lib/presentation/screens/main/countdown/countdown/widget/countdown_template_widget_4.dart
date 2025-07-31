@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -9,31 +8,72 @@ class CountdownTemplateWidget4 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: Stack(
-        children: [
-          Positioned.fill(
-            child: CachedNetworkImage(
-              imageUrl: item.cover,
-              fit: BoxFit.cover,
-              cacheKey: item.cover,
-              cacheManager: CachedNetworkImageProvider.defaultCacheManager,
-              progressIndicatorBuilder: (_, _, _) {
-                return Center(child: LoadingWidget());
-              },
-              errorWidget: (_, _, _) => Container(
-                width: double.infinity,
-                child: Icon(
-                  Icons.image_outlined,
-                  size: 100,
-                  color: Colors.white,
-                ),
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Positioned.fill(
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  AppColors.cTextDark.withValues(alpha: 0.2),
+                  AppColors.cTextDark,
+                ],
               ),
             ),
           ),
-        ],
-      ),
+        ),
+        Padding(
+          padding: EdgeInsets.all(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const Spacer(),
+              Text(
+                'SAVE THE DATE',
+                style: context.textStyles.textStyle.copyWith(
+                  fontSize: 36,
+                  color: Colors.white,
+                  fontFamily: AppFonts.centuryGothic,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              Text(
+                'Thank you for joining us as we\nbegin our new life together.',
+                style: context.textStyles.textStyle.copyWith(
+                  fontSize: 16,
+                  color: Colors.white,
+                  fontFamily: AppFonts.centuryGothic,
+                  fontWeight: FontWeight.w400,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 16),
+              Container(
+                padding: EdgeInsets.symmetric(vertical: 16, horizontal: 30),
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.white, width: 2),
+                ),
+                child: Text(
+                  item.title,
+                  style: context.textStyles.textStyle.copyWith(
+                    fontSize: 36,
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontFamily: AppFonts.chivo,
+                    height: 1,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

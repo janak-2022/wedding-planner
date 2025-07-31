@@ -141,9 +141,12 @@ flutter:
 
     - family: Century Gothic
       fonts:
+        - asset: assets/fonts/CenturyGothic-Regular.ttf
+          weight: 400
         - asset: assets/fonts/CenturyGothic-Bold.ttf
           weight: 700
 
     - family: Chivo
       fonts:
-        - asset: assets/fonts/Chivo-Regular.ttf
+        - asset: assets/fonts/Chivo-Bold.ttf
+          weight: 700
