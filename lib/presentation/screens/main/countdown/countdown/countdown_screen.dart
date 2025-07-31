@@ -42,6 +42,16 @@ class _CountdownScreenState extends State<CountdownScreen> {
               success: (items) {
                 Size size = MediaQuery.of(context).size;
 
+                if (items.isEmpty) {
+                  return Center(
+                    child: NoDataFoundWidget(
+                      image: AppImages.imgNoCountdown,
+                      title: context.strings.noCountdownTitle,
+                      description: context.strings.noCountdownDescription,
+                    ),
+                  );
+                }
+
                 return CarouselSlider.builder(
                   itemCount: items.length,
                   itemBuilder: (context, index, _) {

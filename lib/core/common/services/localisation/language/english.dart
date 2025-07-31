@@ -1995,4 +1995,11 @@ class English implements Translation {
 
   @override
   String get shareTipText => 'Read this tip on Perfect Wedding Planner:\n%s';
+
+  @override
+  String get noCountdownTitle => 'There are no Countdown';
+
+  @override
+  String get noCountdownDescription =>
+      'Once you start adding countdown, they’ll appear here.\nTap the + button below to begin.';
 }

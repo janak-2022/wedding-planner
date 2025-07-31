@@ -1252,4 +1252,8 @@ abstract interface class Translation {
   String get noNotesDescription;
 
   String get shareTipText;
+
+  String get noCountdownTitle;
+
+  String get noCountdownDescription;
 }
