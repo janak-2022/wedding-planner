@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_countdown_cubit.freezed.dart';
@@ -46,7 +48,35 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
   }
 
   Future<void> onSaveCountdown(BuildContext context) async {
-    if (formKey.currentState?.validate() ?? false) {}
+    if (formKey.currentState?.validate() ?? false) {
+      emit(const CreateCountdownState.submit());
+
+      final params = data.value.params.copyWith(title: title.text);
+
+      if (params.id?.isNotEmpty ?? false) {
+        (await _updateCountdownUC(params)).fold(
+          (error) {
+            error.message.showSnackBar();
+            emit(CreateCountdownState.failed());
+          },
+          (response) {
+            emit(const CreateCountdownState.success());
+            context.pop(response.data);
+          },
+        );
+      } else {
+        (await _createCountdownUC(params)).fold(
+          (error) {
+            error.message.showSnackBar();
+            emit(CreateCountdownState.failed());
+          },
+          (response) {
+            emit(const CreateCountdownState.success());
+            context.pop(response.data);
+          },
+        );
+      }
+    }
   }
 
   Future<void> onDeleteCountdown(BuildContext context) async {
@@ -54,6 +84,16 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
       context,
       message: context.strings.deleteCountdownMessage,
     );
-    if (result == true) {}
+
+    if (result == true) {
+      LoadingDialog(context).show();
+      (await _deleteCountdownUC(data.value.id)).fold(
+        (error) => LoadingDialog(context).hide(),
+        (response) {
+          LoadingDialog(context).hide();
+          context.pop(data.value.copyWith(deleted: true));
+        },
+      );
+    }
   }
 }
