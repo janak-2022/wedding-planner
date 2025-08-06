@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -54,7 +56,7 @@ class SocialAuthManager {
   }
 
   /// 🔹 Apple Sign-In (iOS only or Android via Web flow)
-  Future<UserCredential> signInWithApple() async {
+  Future<UserCredential> signInWithApple1() async {
     try {
       final appleCredential = await SignInWithApple.getAppleIDCredential(
         scopes: [
@@ -75,12 +77,40 @@ class SocialAuthManager {
     }
   }
 
+  Future<UserCredential> signInWithApple() async {
+    try {
+      final webAuth = WebAuthenticationOptions(
+        clientId: 'de.perfect.weddingplanner.service',
+        redirectUri: Uri.parse(
+          'https://perfact-wedding-planner.firebaseapp.com/__/auth/handler',
+        ),
+      );
+
+      final appleCredential = await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+        webAuthenticationOptions: Platform.isAndroid ? webAuth : null,
+      );
+
+      final oauthCredential = OAuthProvider("apple.com").credential(
+        idToken: appleCredential.identityToken,
+        accessToken: appleCredential.authorizationCode,
+      );
+
+      return await _auth.signInWithCredential(oauthCredential);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
   /// 🔸 Sign out from all providers
   Future<void> signOut() async {
     try {
       await GoogleSignIn.instance.signOut();
       // await FacebookAuth.instance.logOut();
-      // await _auth.signOut();
+      await _auth.signOut();
     } catch (e) {
       print('Sign out error: $e');
       rethrow;

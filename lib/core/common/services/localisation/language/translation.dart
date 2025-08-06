@@ -1256,4 +1256,6 @@ abstract interface class Translation {
   String get noCountdownTitle;
 
   String get noCountdownDescription;
+
+  String get weddingUser;
 }

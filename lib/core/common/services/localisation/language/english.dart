@@ -2002,4 +2002,7 @@ class English implements Translation {
   @override
   String get noCountdownDescription =>
       'Once you start adding countdown, they’ll appear here.\nTap the + button below to begin.';
+
+  @override
+  String get weddingUser => 'Wedding User';
 }

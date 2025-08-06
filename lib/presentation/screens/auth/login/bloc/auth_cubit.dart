@@ -144,13 +144,20 @@ class AuthCubit extends Cubit<AuthState> {
         logger.fine(data);
         socialLogin(context, type: type, data: data);
       } else if (type == AuthType.apple) {
-        context.strings.comingSoon.showToast();
-        /*final data = await _authManager.signInWithApple();
+        final data = await _authManager.signInWithApple();
         logger.fine(data);
-        socialLogin(context, type: type, data: data);*/
+        socialLogin(context, type: type, data: data);
       }
     } catch (e, st) {
       logger.severe(e, st);
+    }
+  }
+
+  String _getUserName(BuildContext context, String? name) {
+    if (name?.isNotEmpty ?? false) {
+      return name ?? context.strings.weddingUser;
+    } else {
+      return context.strings.weddingUser;
     }
   }
 
@@ -162,7 +169,7 @@ class AuthCubit extends Cubit<AuthState> {
     emit(AuthState.loading());
 
     final params = SocialParams(
-      name: data.user?.displayName ?? '',
+      name: _getUserName(context, data.user?.displayName),
       email: data.user?.email ?? '',
       token: data.credential?.accessToken ?? '',
       type: type,
