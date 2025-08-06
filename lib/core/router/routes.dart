@@ -119,6 +119,7 @@ class Routes {
               pCubit.onPerformLogout(context);
               return const LoginRoute().location;
             }
+
             return null;
           },
           orElse: () => null,

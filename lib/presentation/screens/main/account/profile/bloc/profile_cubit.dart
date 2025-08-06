@@ -56,7 +56,13 @@ class ProfileCubit extends Cubit<ProfileState> {
   Future<void> getProfile() async {
     emit(ProfileState.loading());
     (await _getProfileUC()).fold(
-      (error) => initProfile(),
+      (error) {
+        if (error.statusCode == 401) {
+          emit(ProfileState.initial());
+        } else {
+          initProfile();
+        }
+      },
       (response) {
         _onLoadProfileData(response);
         emit(ProfileState.success(response));
@@ -68,7 +74,13 @@ class ProfileCubit extends Cubit<ProfileState> {
     emit(ProfileState.refresh());
 
     (await _getProfileUC()).fold(
-      (error) => initProfile(),
+      (error) {
+        if (error.statusCode == 401) {
+          emit(ProfileState.initial());
+        } else {
+          initProfile();
+        }
+      },
       (response) {
         _onLoadProfileData(response);
         emit(ProfileState.success(response));
