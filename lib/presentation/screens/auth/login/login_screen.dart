@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -124,12 +126,18 @@ class _LoginScreenState extends State<LoginScreen> {
                           type: AuthType.facebook,
                         ),
                       ),
-                      SizedBox(width: 20),
-                      _SocialIcon(
-                        icon: AppIcons.icApple,
-                        onTap: () =>
-                            cubit.onSocialAuth(context, type: AuthType.apple),
-                      ),
+                      ...Platform.isIOS
+                          ? [
+                              SizedBox(width: 20),
+                              _SocialIcon(
+                                icon: AppIcons.icApple,
+                                onTap: () => cubit.onSocialAuth(
+                                  context,
+                                  type: AuthType.apple,
+                                ),
+                              ),
+                            ]
+                          : [],
                       SizedBox(width: 20),
                       _SocialIcon(
                         icon: AppIcons.icGoogle,

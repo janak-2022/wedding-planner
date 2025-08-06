@@ -35,21 +35,34 @@
                 android:taskAffinity=""
                 android:theme="@style/LaunchTheme"
                 android:windowSoftInputMode="adjustResize"
-            tools:targetApi="11">
+                tools:targetApi="11">
+
             <meta-data
                     android:name="io.flutter.embedding.android.NormalTheme"
                     android:resource="@style/NormalTheme"/>
+
+            <!-- Existing launcher intent-filter -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
 
+            <!-- 🔥 REQUIRED for Sign in with Apple on Android -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
-
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
+                <data
+                        android:scheme="https"
+                        android:host="perfact-wedding-planner.firebaseapp.com"
+                        android:pathPrefix="/__/auth/handler"/>
+            </intent-filter>
 
+            <!-- Optional: dynamic schema from strings.xml -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
                 <data
                         android:host="@string/host"
                         android:scheme="@string/schema"/>
