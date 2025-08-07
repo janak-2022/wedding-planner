@@ -15,8 +15,11 @@ class AuthInterceptor extends Interceptor {
       final id = await (await _preference.getWedding())?.id ?? '';
 
       if (token.isNotEmpty) {
-        options.headers['Accept-Language'] = language;
         options.headers['Authorization'] = 'Bearer $token';
+      }
+
+      if (language.isNotEmpty) {
+        options.headers['Accept-Language'] = language;
       }
 
       options.contentType = Headers.jsonContentType;
