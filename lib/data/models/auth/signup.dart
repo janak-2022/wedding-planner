@@ -19,9 +19,8 @@ abstract class RegisterParams with _$RegisterParams {
     @Default('') String password,
     @Default('') String currency,
     @Default('') String language,
-    @JsonKey(toJson: _emptyToNull)
-    @JsonKey(includeIfNull: false)
-    String? inviteCode,
+    @JsonKey(includeIfNull: false, toJson: _emptyToNull) String? inviteCode,
+    @JsonKey(includeIfNull: false, toJson: _emptyToNull) String? referralCode,
     @JsonKey(includeToJson: false) @Default(false) bool socialAuth,
   }) = _RegisterParams;
 

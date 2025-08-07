@@ -107,11 +107,10 @@ class _InviteCollaboratorAlertWidget extends StatelessWidget {
                       child: SizedBox(
                         width: double.infinity,
                         child: TextButton(
-                          onPressed: () {
-                            ShareHelper.instance.copyText(
-                              data.wedding?.inviteCode ?? '',
-                            );
-                          },
+                          onPressed: () => ShareHelper.instance.copyText(
+                            data.wedding?.inviteCode ?? '',
+                            context.strings.invitationCodeCopied,
+                          ),
                           style: TextButton.styleFrom(
                             foregroundColor: Theme.of(context).primaryColorDark,
                             textStyle: context.textStyles.textStyle18,

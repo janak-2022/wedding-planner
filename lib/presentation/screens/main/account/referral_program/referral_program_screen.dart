@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ReferralProgramScreen extends StatelessWidget {
   const ReferralProgramScreen({super.key});
@@ -17,7 +18,14 @@ class ReferralProgramScreen extends StatelessWidget {
             const SizedBox(height: 20),
             _HeaderSection(),
             const SizedBox(height: 50),
-            _ReferralCodeSection(),
+            ProfileBuilderWidget(
+              builder: (context, data) {
+                return _ReferralCodeSection(
+                  name: data.name,
+                  code: /*data.referralCode*/ 'WEED1234',
+                );
+              },
+            ),
           ],
         ),
       ),
@@ -55,77 +63,55 @@ class _HeaderSection extends StatelessWidget {
 }
 
 class _ReferralCodeSection extends StatelessWidget {
-  const _ReferralCodeSection();
+  const _ReferralCodeSection({required this.name, required this.code});
+
+  final String name;
+  final String code;
 
   @override
   Widget build(BuildContext context) {
-    const referralCode = 'WEED1234';
-
     return Row(
       children: [
-        Expanded(
-          child: _ReferralCodeCard(code: referralCode),
-        ),
-        const SizedBox(width: 12),
-        _ShareButton(),
+        Expanded(child: _ReferralCodeCard(code: code)),
+        const SizedBox(width: 16),
+        _ShareButton(name: name, code: code),
       ],
     );
   }
 }
 
 class _ReferralCodeCard extends StatelessWidget {
-  final String code;
-
   const _ReferralCodeCard({required this.code});
+  final String code;
 
   @override
   Widget build(BuildContext context) {
-    return ContainerWidget(
-      background: Colors.white.withValues(alpha: 0.1),
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-      borderRadius: BorderRadius.circular(12),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              code,
-              style: context.textStyles.textStyle16.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 1.2,
-              ),
+    return TextFormField(
+      controller: TextEditingController(text: code),
+      style: context.textStyles.textStyle16.copyWith(
+        fontWeight: FontWeight.w500,
+        color: Colors.white,
+      ),
+      readOnly: true,
+      decoration: InputDecoration(
+        filled: true,
+        fillColor: Colors.white.withValues(alpha: 0.1),
+        suffix: TextButton(
+          onPressed: () => ShareHelper.instance.copyText(
+            code,
+            context.strings.referralCodeCopied,
+          ),
+          child: Text(
+            context.strings.copy,
+            style: context.textStyles.textStyle14.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.w600,
             ),
           ),
-          _CopyButton(code: code),
-        ],
-      ),
-    );
-  }
-}
-
-class _CopyButton extends StatelessWidget {
-  final String code;
-
-  const _CopyButton({required this.code});
-
-  @override
-  Widget build(BuildContext context) {
-    return TextButton(
-      onPressed: () {
-        context.strings.comingSoon.showToast();
-      },
-      child: Text(
-        context.strings.copy,
-        style: context.textStyles.textStyle14.copyWith(
-          color: Colors.white,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-      style: TextButton.styleFrom(
-        foregroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
+          style: TextButton.styleFrom(
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          ),
         ),
       ),
     );
@@ -133,21 +119,19 @@ class _CopyButton extends StatelessWidget {
 }
 
 class _ShareButton extends StatelessWidget {
-  const _ShareButton();
+  const _ShareButton({required this.name, required this.code});
+
+  final String name;
+  final String code;
 
   @override
   Widget build(BuildContext context) {
     return TextButton(
       onPressed: () async {
-        context.strings.comingSoon.showToast();
-        /*final result = await ShareHelper().shareInvitation(
-          context,
-          'WEED1234',
-          'WEED1234',
-        );
+        final result = await ShareHelper.instance.refer(name, code);
         if (result.status == ShareResultStatus.success) {
-          "WEED1234".showToast();
-        }*/
+          context.strings.referralSent.showToast();
+        }
       },
       child: Text(
         context.strings.share,
@@ -158,9 +142,9 @@ class _ShareButton extends StatelessWidget {
       ),
       style: TextButton.styleFrom(
         backgroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 20),
+        padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 30),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(12),
         ),
       ),
     );

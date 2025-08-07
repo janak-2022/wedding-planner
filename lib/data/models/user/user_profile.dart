@@ -21,6 +21,7 @@ abstract class UserProfile with _$UserProfile {
     Wedding? wedding,
     @Default([]) List<Wedding> weddings,
     @Default(NotificationSettings()) NotificationSettings notification,
+    @Default('') String referralCode,
   }) = _UserProfile;
 
   factory UserProfile.fromJson(Map<String, dynamic> json) =>

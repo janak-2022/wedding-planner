@@ -23,9 +23,7 @@ class AuthCubit extends Cubit<AuthState> {
   final phone = MobileController();
   final password = TextEditingController();
   final invitationCode = TextEditingController();
-
-  /*final phone = MobileController(initialNumber: '7656789067');
-  final password = TextEditingController(text: 'Admin@1234');*/
+  final referralCode = TextEditingController();
 
   final rememberMe = ValueNotifier(false);
 
@@ -45,6 +43,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   void clearInvitation() {
     invitationCode.clear();
+    referralCode.clear();
   }
 
   Future<void> init() async {
@@ -93,7 +92,7 @@ class AuthCubit extends Cubit<AuthState> {
       final params = LoginParams(
         password: password.text.trim(),
         rememberMe: rememberMe.value,
-        inviteCode: invitationCode.text,
+        inviteCode: invitationCode.text.trim(),
       );
 
       final body = isPhoneSelected.value
@@ -173,7 +172,8 @@ class AuthCubit extends Cubit<AuthState> {
       email: data.user?.email ?? '',
       token: data.credential?.accessToken ?? '',
       type: type,
-      inviteCode: invitationCode.text,
+      inviteCode: invitationCode.text.trim(),
+      referralCode: referralCode.text.trim(),
     );
 
     (await _socialLoginUC(params)).fold(

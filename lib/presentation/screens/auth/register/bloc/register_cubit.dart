@@ -4,7 +4,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'register_cubit.freezed.dart';
-
 part 'register_state.dart';
 
 class RegisterCubit extends Cubit<RegisterState> {
@@ -17,6 +16,7 @@ class RegisterCubit extends Cubit<RegisterState> {
   final password = TextEditingController();
   final conPassword = TextEditingController();
   final invitationCode = TextEditingController();
+  final referralCode = TextEditingController();
 
   final isAgreeToGDPR = ValueNotifier(false);
 
@@ -32,6 +32,7 @@ class RegisterCubit extends Cubit<RegisterState> {
         email: email.text.trim(),
         password: password.text.trim(),
         inviteCode: invitationCode.text.trim(),
+        referralCode: referralCode.text.trim(),
       );
 
       PhoneNumberRoute($extra: params).pushReplacement(context);
@@ -45,6 +46,7 @@ class RegisterCubit extends Cubit<RegisterState> {
     password.dispose();
     conPassword.dispose();
     invitationCode.dispose();
+    referralCode.dispose();
     return super.close();
   }
 }

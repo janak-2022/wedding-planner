@@ -64,8 +64,16 @@ class Routes {
       ];
 
       if (state.matchedLocation.contains(RoutesNames.invite)) {
-        final code = state.uri.queryParameters[pCode];
-        aCubit.invitationCode.text = code ?? '';
+        final inviteCode = state.uri.queryParameters[pInviteCode] ?? '';
+        final referralCode = state.uri.queryParameters[pReferralCode] ?? '';
+
+        if (inviteCode.isNotEmpty) {
+          aCubit.invitationCode.text = inviteCode;
+          aCubit.referralCode.clear();
+        } else if (referralCode.isNotEmpty) {
+          aCubit.invitationCode.clear();
+          aCubit.referralCode.text = referralCode;
+        }
       }
 
       return aCubit.state.maybeWhen(

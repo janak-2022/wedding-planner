@@ -68,7 +68,10 @@ class ShareHelper {
   }
 
   String generateInvitationLink(String code) =>
-      _generateLink('/${RoutesNames.invite}', {pCode: code});
+      _generateLink('/${RoutesNames.invite}', {pInviteCode: code});
+
+  String generateReferralLink(String code) =>
+      _generateLink('/${RoutesNames.invite}', {pReferralCode: code});
 
   String generateTipsLink(String id) =>
       _generateLink('/${RoutesNames.usefulInformation}/$id');
@@ -85,11 +88,20 @@ class ShareHelper {
     );
   }
 
-  Future<void> copyText(String code) {
-    return _copyTextToClipboard(
-      text: code,
-      toastMessage: _context.strings.invitationCodeCopied,
+  Future<ShareResult> refer(String name, String code) {
+    final message = _context.strings.referralText.format([
+      name,
+      generateReferralLink(code),
+    ]);
+
+    return _shareText(
+      text: message,
+      subject: _context.strings.referralSubject,
     );
+  }
+
+  Future<void> copyText(String code, String message) {
+    return _copyTextToClipboard(text: code, toastMessage: message);
   }
 
   Future<ShareResult> shareTips(String title, String id) {

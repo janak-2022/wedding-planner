@@ -12,6 +12,8 @@ const String pMobile = 'mobile';
 const String pImage = 'image';
 const String pFirstName = 'first-name';
 const String pLastName = 'last-name';
+const String pInviteCode = 'invite-code';
+const String pReferralCode = 'referral-code';
 
 class RoutesNames {
   static const String root = '/';

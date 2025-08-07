@@ -13,8 +13,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
   @override
   void initState() {
     super.initState();
-    final code = context.read<AuthCubit>().invitationCode.text;
-    context.read<RegisterCubit>().invitationCode.text = code;
+    final inviteCode = context.read<AuthCubit>().invitationCode.text;
+    final referralCode = context.read<AuthCubit>().referralCode.text;
+
+    context.read<RegisterCubit>().invitationCode.text = inviteCode;
+    context.read<RegisterCubit>().referralCode.text = referralCode;
+
     context.read<AuthCubit>().clearInvitation();
   }
 
@@ -51,7 +55,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               SizedBox(height: 30),
               _UserDetailsWidget(),
               SizedBox(height: 16),
-              _InvitationCodeWidget(),
+              _CodeWidget(),
               const SizedBox(height: 10),
               GDPRContentWidget(isAgreeToGDPR: cubit.isAgreeToGDPR),
               SizedBox(height: 30),
@@ -136,8 +140,8 @@ class _UserDetailsWidget extends StatelessWidget {
   }
 }
 
-class _InvitationCodeWidget extends StatelessWidget {
-  const _InvitationCodeWidget();
+class _CodeWidget extends StatelessWidget {
+  const _CodeWidget();
 
   @override
   Widget build(BuildContext context) {
@@ -162,6 +166,27 @@ class _InvitationCodeWidget extends StatelessWidget {
         InputTextWidget(
           controller: cubit.invitationCode,
           hintText: context.strings.inviteCode,
+          textInputAction: TextInputAction.next,
+          keyboardType: TextInputType.text,
+          prefixIcon: SvgPicture.asset(AppIcons.icMailOpen),
+        ),
+        SizedBox(height: 16),
+        TextButton.icon(
+          label: Text(context.strings.doYouHaveAnyReferralCode),
+          iconAlignment: IconAlignment.end,
+          icon: InfoIconWidget(size: 16, onTap: () {}),
+          style: TextButton.styleFrom(foregroundColor: AppColors.cTextDark),
+          onPressed: () {
+            showInvitationInformationDialog(
+              context,
+              message: context.strings.referralDetails,
+            );
+          },
+        ),
+        SizedBox(height: 10),
+        InputTextWidget(
+          controller: cubit.referralCode,
+          hintText: context.strings.referralCode,
           textInputAction: TextInputAction.done,
           keyboardType: TextInputType.text,
           prefixIcon: SvgPicture.asset(AppIcons.icMailOpen),

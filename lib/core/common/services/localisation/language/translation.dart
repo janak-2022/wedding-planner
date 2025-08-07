@@ -55,7 +55,11 @@ abstract interface class Translation {
 
   String get doYouHaveAnyInvitationCode;
 
+  String get doYouHaveAnyReferralCode;
+
   String get inviteCode;
+
+  String get referralCode;
 
   String get continueTxt;
 
@@ -136,6 +140,8 @@ abstract interface class Translation {
   String get information;
 
   String get invitationDetails;
+
+  String get referralDetails;
 
   String get okay;
 
@@ -811,9 +817,15 @@ abstract interface class Translation {
 
   String get inviteSent;
 
+  String get referralSent;
+
   String get invitationSubject;
 
   String get invitationText;
+
+  String get referralSubject;
+
+  String get referralText;
 
   String get erPlanningPaymentStatus;
 
@@ -1196,6 +1208,8 @@ abstract interface class Translation {
   String get orScanQrCode;
 
   String get invitationCodeCopied;
+
+  String get referralCodeCopied;
 
   String get erMessageEmpty;
 

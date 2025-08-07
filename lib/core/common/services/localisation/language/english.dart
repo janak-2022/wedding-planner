@@ -91,7 +91,13 @@ class English implements Translation {
   String get doYouHaveAnyInvitationCode => 'Do you have any invitation code?';
 
   @override
+  String get doYouHaveAnyReferralCode => 'Do you have any referral code?';
+
+  @override
   String get inviteCode => 'Invite Code';
+
+  @override
+  String get referralCode => 'Referral Code';
 
   @override
   String get continueTxt => 'Continue';
@@ -220,6 +226,10 @@ class English implements Translation {
   @override
   String get invitationDetails =>
       'It looks like you\'re asking about an invitation code, but it\'s not clear which service or platform you\'re referring to Many apps.';
+
+  @override
+  String get referralDetails =>
+      'It looks like you\'re asking about an referral code, but it\'s not clear which service or platform you\'re referring to Many apps.';
 
   @override
   String get okay => 'Okay';
@@ -1276,11 +1286,21 @@ class English implements Translation {
   String get inviteSent => 'Invite sent!';
 
   @override
+  String get referralSent => 'Referral sent!';
+
+  @override
   String get invitationSubject => 'Join Me on Perfect Wedding Planner!';
 
   @override
   String get invitationText =>
       '%s has invited you to plan his wedding on Perfect Wedding Planner!\nDownload the app here: %s';
+
+  @override
+  String get referralSubject => 'You’ve Been Referred to Perfect Wedding Planner!';
+
+  @override
+  String get referralText =>
+      '%s has referred you to Perfect Wedding Planner!\nDownload the app and start planning your perfect day: %s';
 
   @override
   String get erPlanningPaymentStatus =>
@@ -1881,6 +1901,9 @@ class English implements Translation {
 
   @override
   String get invitationCodeCopied => 'Invitation Code Copied';
+
+  @override
+  String get referralCodeCopied => 'Referral Code Copied';
 
   @override
   String get erMessageEmpty => 'Please enter your message.';

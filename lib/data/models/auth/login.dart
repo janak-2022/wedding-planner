@@ -57,9 +57,8 @@ abstract class SocialParams with _$SocialParams {
     @Default('') String token,
     @Default('') String currency,
     @Default('') String language,
-    @JsonKey(toJson: _emptyToNull)
-    @JsonKey(includeIfNull: false)
-    String? inviteCode,
+    @JsonKey(includeIfNull: false, toJson: _emptyToNull) String? inviteCode,
+    @JsonKey(includeIfNull: false, toJson: _emptyToNull) String? referralCode,
     required AuthType type,
   }) = _SocialParams;
 
