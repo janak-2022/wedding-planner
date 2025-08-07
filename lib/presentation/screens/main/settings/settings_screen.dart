@@ -1,9 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
+
+  Future<void> _rateTheApp(BuildContext context) async {
+    final result = await showRatingAlert(context);
+    if (result ?? false) {
+      if (await InAppReview.instance.isAvailable()) {
+        await InAppReview.instance.requestReview();
+      } else {
+        await InAppReview.instance.openStoreListing(
+          appStoreId: 'YOUR_IOS_APP_ID',
+        );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,10 +97,7 @@ class SettingsScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.rateUs,
                   icon: AppIcons.icStarOutline,
-                  onMenuTap: () async {
-                    /*await showRatingAlert(context);*/
-                    context.strings.comingSoon.showToast();
-                  },
+                  onMenuTap: () async => _rateTheApp(context),
                 ),
                 BuildMenuItem(
                   label: context.strings.requestAFeature,
