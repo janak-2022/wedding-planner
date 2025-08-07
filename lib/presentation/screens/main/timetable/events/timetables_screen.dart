@@ -43,7 +43,7 @@ class _TimetablesScreenState extends State<TimetablesScreen> {
             ),
             success: (items, templates) {
               if (items.isNotEmpty || templates.isNotEmpty) {
-                return _TimetableContextWidget(
+                return _TimetableContentWidget(
                   items: items,
                   templates: templates,
                 );
@@ -65,8 +65,8 @@ class _TimetablesScreenState extends State<TimetablesScreen> {
   }
 }
 
-class _TimetableContextWidget extends StatelessWidget {
-  const _TimetableContextWidget({required this.items, required this.templates});
+class _TimetableContentWidget extends StatelessWidget {
+  const _TimetableContentWidget({required this.items, required this.templates});
 
   final List<Timetable> items;
   final List<Timetable> templates;
@@ -225,6 +225,8 @@ class _CoverImageWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (image.isNotEmpty) {
+      logger.fine(image);
+
       return CachedNetworkImage(
         imageUrl: image,
         fit: BoxFit.cover,

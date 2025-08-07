@@ -54,8 +54,9 @@ class TimetablesCubit extends Cubit<TimetablesState> {
           final items = [...state.items]..removeWhere((e) => e.id == result.id);
           emit(TimetablesState.success(items, state.templates));
         } else {
-          state.items.updateWhere((e) => e.id == result.id, result);
-          emit(TimetablesState.success(state.items, state.templates));
+          final items = [...state.items];
+          items.updateWhere((e) => e.id == result.id, result);
+          emit(TimetablesState.success([...items], state.templates));
         }
       } else {
         final items = [result, ...state.items];

@@ -18,7 +18,7 @@ class TimetablesState with _$TimetablesState {
 
 extension TimetablesStateX on TimetablesState {
   List<Timetable> get items => maybeWhen(
-    success: (items, _) => [...items],
+    success: (items, _) => items,
     orElse: () => <Timetable>[],
   );
 
