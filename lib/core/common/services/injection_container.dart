@@ -360,6 +360,7 @@ void _diUseCases() {
 
   // Static Page Use Cases
   _registerSingleton(() => GetStaticPageUseCase(sl()));
+  _registerSingleton(() => GetFaqsUC(sl()));
 }
 
 void _diPresentations() {
@@ -438,6 +439,7 @@ void _diPresentations() {
   _registerFactory(() => NotesCubit(sl()));
   _registerFactory(() => NoteDetailsCubit(sl(), sl()));
   _registerFactory(() => TipsCubit(sl(), sl(), sl()));
+  _registerFactory(() => FaqsCubit(sl()));
 
   // Screens
   _registerSingleton(SplashScreen.new);
@@ -513,4 +515,5 @@ void _diPresentations() {
   _registerSingleton(NoteDetailsScreen.new);
   _registerSingleton(TipsScreen.new);
   _registerSingleton(TipsDetailsScreen.new);
+  _registerSingleton(FaqsScreen.new);
 }

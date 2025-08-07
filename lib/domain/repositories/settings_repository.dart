@@ -8,4 +8,6 @@ abstract interface class SettingsRepository {
   ResultFuture<BaseResponse> submitFeedback(FeedbackParams params);
 
   ResultFuture<BaseResponse> featureRequest(FeatureParams params);
+
+  ResultFuture<List<Faqs>> getFaqs(PaginationParams params);
 }

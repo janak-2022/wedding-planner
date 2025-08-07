@@ -49,6 +49,7 @@ class RoutesNames {
   static const String noteDetails = 'note-details';
   static const String usefulInformations = 'useful-informations';
   static const String usefulInformation = 'useful-information';
+  static const String faqs = 'faqs';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -492,10 +493,7 @@ class ReferralProgramRoute extends GoRouteData with _$ReferralProgramRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return BlocProvider(
-      create: (context) => sl<ReferralProgramCubit>(),
-      child: sl<ReferralProgramScreen>(),
-    );
+    return sl<ReferralProgramScreen>();
   }
 }
 
@@ -579,6 +577,22 @@ class TipsDetailsRoute extends GoRouteData with _$TipsDetailsRoute {
     return BlocProvider(
       create: (context) => sl<TipsCubit>(),
       child: sl<TipsDetailsScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<FaqsRoute>(
+  name: RoutesNames.faqs,
+  path: '${RoutesNames.root}${RoutesNames.faqs}',
+)
+class FaqsRoute extends GoRouteData with _$FaqsRoute {
+  const FaqsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<FaqsCubit>(),
+      child: sl<FaqsScreen>(),
     );
   }
 }

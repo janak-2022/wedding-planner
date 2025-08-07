@@ -23,4 +23,9 @@ abstract class SettingsService {
   Future<HttpResponse<BaseResponse>> featureRequest(
     @Body() FeatureParams params,
   );
+
+  @POST(epFaqs)
+  Future<HttpResponse<GenericResponse<PaginationData<Faqs>>>> getFaqs(
+    @Body() PaginationParams params,
+  );
 }

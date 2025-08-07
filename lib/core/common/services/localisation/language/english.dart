@@ -2028,4 +2028,8 @@ class English implements Translation {
 
   @override
   String get weddingUser => 'Wedding User';
+
+  @override
+  String get noFaqsDescription =>
+      'No FAQs found at the moment.\nPlease check back later or contact support if you have questions.';
 }

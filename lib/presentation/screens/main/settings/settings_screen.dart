@@ -85,9 +85,7 @@ class SettingsScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.faqs,
                   icon: AppIcons.icFaq,
-                  onMenuTap: () {
-                    context.strings.comingSoon.showToast();
-                  },
+                  onMenuTap: () => FaqsRoute().push<void>(context),
                 ),
                 BuildMenuItem(
                   label: context.strings.contactUs,

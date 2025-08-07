@@ -8,6 +8,8 @@ abstract interface class SettingsDataSource {
   Future<BaseResponse> submitFeedback(FeedbackParams params);
 
   Future<BaseResponse> featureRequest(FeatureParams params);
+
+  Future<List<Faqs>> getFaqs(PaginationParams params);
 }
 
 class SettingsDataSourceImpl implements SettingsDataSource {
@@ -69,6 +71,21 @@ class SettingsDataSourceImpl implements SettingsDataSource {
       });
 
       return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<Faqs>> getFaqs(PaginationParams params) async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _apis.getFaqs(params);
+      });
+
+      return response.data?.docs ?? [];
     } on ApiException {
       rethrow;
     } on NetworkException {

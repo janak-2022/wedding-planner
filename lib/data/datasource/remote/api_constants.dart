@@ -53,6 +53,7 @@ const epChangePassword = '$_prefixUserProfile/change-password';
 const epContactUs = '$_prefixUserProfile/contact-us';
 const epFeedback = '$_prefixUserProfile/feedback';
 const epFeatureRequest = '$_prefixUserProfile/feature-request';
+const epFaqs = '$_prefixApiApp/faq';
 
 // Table API
 const epTables = '$_prefixWeddingGuest/table';
