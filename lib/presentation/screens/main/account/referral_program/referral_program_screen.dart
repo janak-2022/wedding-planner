@@ -22,7 +22,7 @@ class ReferralProgramScreen extends StatelessWidget {
               builder: (context, data) {
                 return _ReferralCodeSection(
                   name: data.name,
-                  code: /*data.referralCode*/ 'WEED1234',
+                  code: data.referralCode,
                 );
               },
             ),
