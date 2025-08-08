@@ -1,8 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-Future<bool?> showRatingAlert(BuildContext context) async {
+Future<void> rateTheApp(BuildContext context) async {
+  final result = await _showRatingAlert(context);
+  if (result ?? false) {
+    if (await InAppReview.instance.isAvailable()) {
+      await InAppReview.instance.requestReview();
+    } else {
+      await InAppReview.instance.openStoreListing(
+        appStoreId: '6749756843',
+      );
+    }
+  }
+}
+
+Future<bool?> _showRatingAlert(BuildContext context) async {
   return await showDialog<bool>(
     context: context,
     barrierDismissible: false,

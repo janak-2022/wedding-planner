@@ -348,7 +348,7 @@ class DrawerFooterWidget extends StatelessWidget {
               Text('•', style: TextStyle(color: AppColors.greenPrimary)),
               const SizedBox(width: 8),
               TextButton(
-                onPressed: () {},
+                onPressed: () => rateTheApp(context),
                 child: Text(
                   context.strings.rateThisApp,
                   style: context.textStyles.textStyle10.copyWith(
