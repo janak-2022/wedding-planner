@@ -9,6 +9,7 @@ Future<void> main() async {
     WidgetsFlutterBinding.ensureInitialized();
     initSystemOverlay();
     initLogger();
+    await requestAtt();
     di();
     await FirebaseHelper.instance.initialize();
     runApp(const WeddingPlannerApp());

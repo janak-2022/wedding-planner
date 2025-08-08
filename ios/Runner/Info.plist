@@ -69,5 +69,7 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSUserTrackingUsageDescription</key>
+    <string>Your data, including product interaction, crash data, diagnostic information, device ID, and usage data, will be used to improve your experience. This helps us enhance app functionality and provide a better service to you.</string>
 </dict>
 </plist>
