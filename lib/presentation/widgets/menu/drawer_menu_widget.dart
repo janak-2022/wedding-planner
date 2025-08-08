@@ -10,11 +10,8 @@ class DrawerMenuWidget extends StatelessWidget {
   final BuildContext context;
   final ThemeType theme;
 
-  void _onThemeChanged(
-    BuildContext context, {
-    ThemeType theme = ThemeType.green,
-  }) {
-    context.read<ThemeCubit>().changeTheme(theme);
+  void _onThemeChanged(BuildContext context, {ThemeType? theme}) {
+    context.read<ThemeCubit>().changeTheme(theme ?? ThemeType.green);
     Scaffold.of(context).closeDrawer();
   }
 
