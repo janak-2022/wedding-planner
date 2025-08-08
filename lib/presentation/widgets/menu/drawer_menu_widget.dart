@@ -335,7 +335,7 @@ class DrawerFooterWidget extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               TextButton(
-                onPressed: () {},
+                onPressed: () => FeedbackRoute().push<void>(context),
                 child: Text(
                   context.strings.giveFeedback,
                   style: context.textStyles.textStyle10.copyWith(
