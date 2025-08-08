@@ -14,10 +14,7 @@ class LocaleCubit extends Cubit<Locale> {
   }
 
   Future<void> changeLocale(BuildContext context, Language language) async {
-    final locale = await _appLocalization.getAppLocale();
-    if (locale.languageCode != language.languageCode) {
-      await _appLocalization.setAppLocale(language.locale);
-      emit(language.locale);
-    }
+    await _appLocalization.setAppLocale(language.locale);
+    emit(language.locale);
   }
 }

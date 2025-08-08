@@ -153,7 +153,6 @@ class ProfileCubit extends Cubit<ProfileState> {
         emit(ProfileState.failed(error.message));
       },
       (response) {
-        logger.fine(response.notification);
         LoadingDialog(context).hide();
         emit(ProfileState.success(response));
       },

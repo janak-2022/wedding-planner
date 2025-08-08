@@ -48,8 +48,8 @@ class _WeddingPlannerAppState extends State<WeddingPlannerApp> {
       ],
       child: Builder(
         builder: (context) {
-          final tCubit = context.watch<ThemeCubit>();
           final lCubit = context.watch<LocaleCubit>();
+          final tCubit = context.watch<ThemeCubit>();
 
           return MaterialApp.router(
             scaffoldMessengerKey: SnackBarHelper.instance.key,
