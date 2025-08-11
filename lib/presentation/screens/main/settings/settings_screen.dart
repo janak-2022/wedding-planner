@@ -158,7 +158,6 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ],
             ),
-
             SizedBox(height: 42),
             FooterLogoContent(),
           ],

@@ -25,6 +25,11 @@ class SearchInputWidget extends StatelessWidget {
           onSearch(value.trim());
         }
       },
+      onChanged: (value) {
+        if (value.trim().isNotEmpty) {
+          onSearch(value.trim());
+        }
+      },
       maxLength: 48,
       autofocus: true,
       cursorHeight: 16,
