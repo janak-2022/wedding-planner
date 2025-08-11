@@ -25,7 +25,5 @@ abstract class SettingsService {
   );
 
   @POST(epFaqs)
-  Future<HttpResponse<GenericResponse<PaginationData<Faqs>>>> getFaqs(
-    @Body() PaginationParams params,
-  );
+  Future<HttpResponse<GenericResponse<List<FaqsCategory>>>> getFaqs();
 }

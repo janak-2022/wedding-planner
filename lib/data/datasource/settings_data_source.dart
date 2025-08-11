@@ -9,7 +9,7 @@ abstract interface class SettingsDataSource {
 
   Future<BaseResponse> featureRequest(FeatureParams params);
 
-  Future<List<Faqs>> getFaqs(PaginationParams params);
+  Future<List<FaqsCategory>> getFaqs();
 }
 
 class SettingsDataSourceImpl implements SettingsDataSource {
@@ -79,13 +79,13 @@ class SettingsDataSourceImpl implements SettingsDataSource {
   }
 
   @override
-  Future<List<Faqs>> getFaqs(PaginationParams params) async {
+  Future<List<FaqsCategory>> getFaqs() async {
     try {
       final response = await request(_networkInfo, () {
-        return _apis.getFaqs(params);
+        return _apis.getFaqs();
       });
 
-      return response.data?.docs ?? [];
+      return response.data ?? [];
     } on ApiException {
       rethrow;
     } on NetworkException {

@@ -2063,4 +2063,10 @@ class German implements Translation {
   @override
   String get noFaqsDescription =>
       'Momentan wurden keine FAQs gefunden.\nBitte schau später noch einmal vorbei oder kontaktiere den Support, wenn du Fragen hast.';
+
+  @override
+  String get howCanWeHelpYou => 'How can we help you?';
+
+  @override
+  String get viewAll => 'View All';
 }

@@ -6,7 +6,17 @@ class FaqsState with _$FaqsState {
 
   const factory FaqsState.loading() = _Loading;
 
-  const factory FaqsState.success(List<Faqs> items) = _Success;
+  const factory FaqsState.success(
+    List<FaqsCategory> items,
+    List<FaqsCategory> filtered,
+  ) = _Success;
 
   const factory FaqsState.failed(String message) = _Failed;
+}
+
+extension FaqsStateX on FaqsState {
+  List<FaqsCategory> get items => maybeWhen(
+    success: (items, filtered) => items,
+    orElse: () => const [],
+  );
 }

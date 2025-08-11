@@ -2032,4 +2032,10 @@ class English implements Translation {
   @override
   String get noFaqsDescription =>
       'No FAQs found at the moment.\nPlease check back later or contact support if you have questions.';
+
+  @override
+  String get howCanWeHelpYou => 'How can we help you?';
+
+  @override
+  String get viewAll => 'View All';
 }

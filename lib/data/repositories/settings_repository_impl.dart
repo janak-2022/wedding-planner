@@ -43,9 +43,9 @@ class SettingsRepositoryImpl implements SettingsRepository {
   }
 
   @override
-  ResultFuture<List<Faqs>> getFaqs(PaginationParams params) async {
+  ResultFuture<List<FaqsCategory>> getFaqs() async {
     try {
-      final result = await _dataSource.getFaqs(params);
+      final result = await _dataSource.getFaqs();
       return Right(result);
     } on ApiException catch (e) {
       return Left(Failure.fromApiException(e));

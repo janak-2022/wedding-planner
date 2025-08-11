@@ -7,7 +7,7 @@ class CollapsibleSectionWidget extends StatefulWidget {
   const CollapsibleSectionWidget({
     super.key,
     required this.title,
-    required this.count,
+    this.count = '',
     required this.content,
     this.icon,
     this.initiallyExpanded = false,
@@ -22,7 +22,8 @@ class CollapsibleSectionWidget extends StatefulWidget {
   final Widget selectionWidget;
 
   @override
-  State<CollapsibleSectionWidget> createState() => _CollapsibleSectionWidgetState();
+  State<CollapsibleSectionWidget> createState() =>
+      _CollapsibleSectionWidgetState();
 }
 
 class _CollapsibleSectionWidgetState extends State<CollapsibleSectionWidget> {
@@ -51,6 +52,7 @@ class _CollapsibleSectionWidgetState extends State<CollapsibleSectionWidget> {
             InkWell(
               onTap: () => _isExpanded.value = !snapshot,
               splashColor: Colors.transparent,
+              borderRadius: BorderRadius.circular(14),
               child: Container(
                 padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                 decoration: BoxDecoration(
@@ -62,12 +64,19 @@ class _CollapsibleSectionWidgetState extends State<CollapsibleSectionWidget> {
                     widget.selectionWidget,
                     widget.icon != null ? widget.icon! : SizedBox.shrink(),
                     Expanded(
-                      child: Text(
-                        '${widget.title} (${widget.count})',
-                        style: context.textStyles.textStyle16.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
+                      child: widget.count.isNotEmpty
+                          ? Text(
+                              '${widget.title} (${widget.count})',
+                              style: context.textStyles.textStyle16.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            )
+                          : Text(
+                              widget.title,
+                              style: context.textStyles.textStyle16.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                     ),
                     Transform.rotate(
                       angle: snapshot ? math.pi / 2 : -math.pi / 2,

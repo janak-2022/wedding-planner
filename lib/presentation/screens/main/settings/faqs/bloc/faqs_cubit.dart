@@ -10,13 +10,21 @@ class FaqsCubit extends Cubit<FaqsState> {
 
   final GetFaqsUC _getFaqsUC;
 
+  final 
+
   void init() => _getFaqs();
 
   Future<void> _getFaqs() async {
     emit(const FaqsState.loading());
-    (await _getFaqsUC(PaginationParams(pagination: false))).fold(
+    (await _getFaqsUC()).fold(
       (error) => emit(FaqsState.failed(error.message)),
-      (response) => emit(FaqsState.success(response)),
+      (response) {
+        emit(FaqsState.success(response, response));
+      },
     );
+  }
+
+  void filter(List<FaqsCategory> items) {
+    emit(FaqsState.success(state.items, [...items]));
   }
 }

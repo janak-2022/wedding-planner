@@ -1,11 +1,10 @@
 import 'package:perfect_wedding_planner/index.dart';
 
-class GetFaqsUC extends UseCaseWithParams<List<Faqs>, PaginationParams> {
+class GetFaqsUC extends UseCaseWithoutParams<List<FaqsCategory>> {
   const GetFaqsUC(this._repository);
 
   final SettingsRepository _repository;
 
   @override
-  ResultFuture<List<Faqs>> call(PaginationParams params) =>
-      _repository.getFaqs(params);
+  ResultFuture<List<FaqsCategory>> call() => _repository.getFaqs();
 }
