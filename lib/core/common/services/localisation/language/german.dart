@@ -1721,6 +1721,9 @@ class German implements Translation {
   String get changePassword => 'Passwort ändern';
 
   @override
+  String get changeAppIcon => 'Change App Icon';
+
+  @override
   String get cmsSection => 'CMS-Bereich';
 
   @override
@@ -2069,4 +2072,7 @@ class German implements Translation {
 
   @override
   String get viewAll => 'View All';
+
+  @override
+  String get noPriority => 'No Priority';
 }

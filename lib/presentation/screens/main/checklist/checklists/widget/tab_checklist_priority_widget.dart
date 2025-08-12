@@ -132,7 +132,7 @@ class _ChecklistContentWidget extends StatelessWidget {
 
         return CollapsibleSectionWidget(
           key: ValueKey(item.groupName),
-          title: priority ?? context.strings.others,
+          title: priority ?? context.strings.noPriority,
           count: item.count.toString(),
           selectionWidget: cubit.selection.value
               ? Padding(

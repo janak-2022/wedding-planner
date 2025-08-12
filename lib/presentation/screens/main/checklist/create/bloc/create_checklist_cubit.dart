@@ -97,7 +97,7 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
       title: taskTitle.text.trim(),
       status: status.value,
       category: category.value?.id,
-      priority: priority.value ?? TaskPriority.low,
+      priority: priority.value,
       assign: assignTask.value?.id,
       dueDate: dueDate.value,
       note: notes.text.trim(),

@@ -1077,6 +1077,8 @@ abstract interface class Translation {
 
   String get changePassword;
 
+  String get changeAppIcon;
+
   String get customizeCategories;
 
   String get faqs;
@@ -1278,4 +1280,6 @@ abstract interface class Translation {
   String get howCanWeHelpYou;
 
   String get viewAll;
+
+  String get noPriority;
 }

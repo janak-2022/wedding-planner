@@ -1695,6 +1695,9 @@ class English implements Translation {
   String get changePassword => 'Change Password';
 
   @override
+  String get changeAppIcon => 'Change App Icon';
+
+  @override
   String get cmsSection => 'CMS Section';
 
   @override
@@ -2038,4 +2041,7 @@ class English implements Translation {
 
   @override
   String get viewAll => 'View All';
+
+  @override
+  String get noPriority => 'No Priority';
 }
