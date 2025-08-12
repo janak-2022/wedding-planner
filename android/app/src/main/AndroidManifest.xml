@@ -73,6 +73,14 @@
                     android:value="true"/>
 
         </activity>
+
+        <meta-data
+                android:name="com.facebook.sdk.ApplicationId"
+                android:value="@string/facebook_app_id"/>
+        <meta-data
+                android:name="com.facebook.sdk.ClientToken"
+                android:value="@string/facebook_client_token"/>
+
         <meta-data
                 android:name="flutterEmbedding"
                 android:value="2"/>
@@ -82,5 +90,8 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+    </queries>
+    <queries>
+        <provider android:authorities="com.facebook.katana.provider.PlatformProvider"/>
     </queries>
 </manifest>

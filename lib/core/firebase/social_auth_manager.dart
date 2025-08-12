@@ -85,7 +85,7 @@ class SocialAuthManager {
   Future<void> signOut() async {
     try {
       await GoogleSignIn.instance.signOut();
-      // await FacebookAuth.instance.logOut();
+      await FacebookAuth.instance.logOut();
       await _auth.signOut();
     } catch (e) {
       print('Sign out error: $e');

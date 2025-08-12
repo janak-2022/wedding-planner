@@ -134,10 +134,9 @@ class AuthCubit extends Cubit<AuthState> {
   }) async {
     try {
       if (type == AuthType.facebook) {
-        context.strings.comingSoon.showToast();
-        /*final data = await _authManager.signInWithFacebook();
+        final data = await _authManager.signInWithFacebook();
         logger.fine(data);
-        socialLogin(context, type: type, data: data);*/
+        socialLogin(context, type: type, data: data);
       } else if (type == AuthType.google) {
         final data = await _authManager.signInWithGoogle();
         logger.fine(data);

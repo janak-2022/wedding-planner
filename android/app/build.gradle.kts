@@ -1,6 +1,6 @@
-import java.util.Properties
 import java.io.FileInputStream
 import java.nio.charset.StandardCharsets
+import java.util.Properties
 
 plugins {
     id("com.android.application")
@@ -66,18 +66,24 @@ android {
             resValue("string", "app_name", "Wedding")
             resValue("string", "schema", "https")
             resValue("string", "host", "perfectweddingplanner.de")
+            resValue("string", "facebook_app_id", "727937576727252")
+            resValue("string", "facebook_client_token", "1afe2b81e3975b2ff16416b1be73b68a")
         }
         create("uat") {
             dimension = "flavour"
             resValue("string", "app_name", "Wedding")
             resValue("string", "schema", "https")
             resValue("string", "host", "perfectweddingplanner.de")
+            resValue("string", "facebook_app_id", "727937576727252")
+            resValue("string", "facebook_client_token", "1afe2b81e3975b2ff16416b1be73b68a")
         }
         create("prod") {
             dimension = "flavour"
             resValue("string", "app_name", "Wedding")
             resValue("string", "schema", "https")
             resValue("string", "host", "perfectweddingplanner.de")
+            resValue("string", "facebook_app_id", "727937576727252")
+            resValue("string", "facebook_client_token", "1afe2b81e3975b2ff16416b1be73b68a")
         }
     }
 }

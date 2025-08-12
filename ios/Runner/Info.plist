@@ -29,11 +29,18 @@
 			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+			    <string>fb727937576727252</string>
 				<string>com.googleusercontent.apps.978934128534-2cvph7vut34ml91rdq944choqb1qegcr</string>
 				<string>de.perfect.weddingplanner</string>
 			</array>
 		</dict>
 	</array>
+	<key>FacebookAppID</key>
+    <string>727937576727252</string>
+    <key>FacebookClientToken</key>
+    <string>1afe2b81e3975b2ff16416b1be73b68a</string>
+    <key>FacebookDisplayName</key>
+    <string>Perfect Wedding Planner</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>FlutterDeepLinkingEnabled</key>
