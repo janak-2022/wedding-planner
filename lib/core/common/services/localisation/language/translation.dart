@@ -1282,4 +1282,8 @@ abstract interface class Translation {
   String get viewAll;
 
   String get noPriority;
+
+  String get storeBuildRequiredAndroid;
+
+  String get storeBuildRequiredIOS;
 }

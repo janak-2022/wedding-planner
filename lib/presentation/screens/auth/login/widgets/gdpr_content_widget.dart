@@ -58,33 +58,35 @@ class _GDPRContentWidgetState extends State<GDPRContentWidget> {
                 onChanged: (value) => widget.isAgreeToGDPR.value = !snapshot,
               ),
               SizedBox(width: 10),
-              RichText(
-                text: TextSpan(
-                  style: context.textStyles.textStyle16.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.cTextDark,
+              Expanded(
+                child: RichText(
+                  text: TextSpan(
+                    style: context.textStyles.textStyle16.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.cTextDark,
+                    ),
+                    children: [
+                      TextSpan(text: context.strings.agreeTo),
+                      TextSpan(text: ' '),
+                      TextSpan(
+                        text: context.strings.gdpr,
+                        style: TextStyle(
+                          decoration: TextDecoration.underline,
+                          color: AppColors.greenPrimary,
+                        ),
+                        recognizer: _gdprTapRecognizer,
+                      ),
+                      TextSpan(text: ' '),
+                      TextSpan(
+                        text: context.strings.termsConditions,
+                        style: TextStyle(
+                          decoration: TextDecoration.underline,
+                          color: AppColors.greenPrimary,
+                        ),
+                        recognizer: _termsTapRecognizer,
+                      ),
+                    ],
                   ),
-                  children: [
-                    TextSpan(text: context.strings.agreeTo),
-                    TextSpan(text: ' '),
-                    TextSpan(
-                      text: context.strings.gdpr,
-                      style: TextStyle(
-                        decoration: TextDecoration.underline,
-                        color: AppColors.greenPrimary,
-                      ),
-                      recognizer: _gdprTapRecognizer,
-                    ),
-                    TextSpan(text: ' '),
-                    TextSpan(
-                      text: context.strings.termsConditions,
-                      style: TextStyle(
-                        decoration: TextDecoration.underline,
-                        color: AppColors.greenPrimary,
-                      ),
-                      recognizer: _termsTapRecognizer,
-                    ),
-                  ],
                 ),
               ),
             ],

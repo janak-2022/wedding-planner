@@ -22,7 +22,7 @@ class DrawerMenuWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      width: MediaQuery.of(context).size.width * 0.7,
+      width: MediaQuery.of(context).size.width * 0.8,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
       backgroundColor: AppColors.cDrawerBackground,
       child: Column(

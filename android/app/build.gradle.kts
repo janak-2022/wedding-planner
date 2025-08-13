@@ -43,20 +43,24 @@ android {
     }
 
     signingConfigs {
-        create("release") {
-            storeFile = keystoreProperties["storeFile"]?.let { file(it) } ?: file("default.keystore")
-            storePassword = keystoreProperties["storePassword"] as String
+        create("config") {
             keyAlias = keystoreProperties["keyAlias"] as String
             keyPassword = keystoreProperties["keyPassword"] as String
+            storeFile = file(keystoreProperties["storeFile"] as String)
+            storePassword = keystoreProperties["storePassword"] as String
         }
     }
     buildTypes {
         debug {
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.getByName("config")
         }
         release {
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.getByName("config")
         }
+        getByName("profile") {
+            signingConfig = signingConfigs.getByName("config")
+        }
+
     }
 
     flavorDimensions += "flavour"

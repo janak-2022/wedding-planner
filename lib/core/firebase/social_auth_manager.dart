@@ -24,6 +24,7 @@ class SocialAuthManager {
     await googleSignIn.initialize(serverClientId: clientId);
 
     await googleSignIn.signOut();
+    await _auth.signOut();
 
     final googleUser = await googleSignIn.authenticate(scopeHint: ['email']);
     final googleAuth = await googleUser.authentication;
@@ -47,6 +48,8 @@ class SocialAuthManager {
 
   Future<AuthCredential> _getFacebookCredential() async {
     await FacebookAuth.instance.logOut();
+    await _auth.signOut();
+
     final LoginResult result = await FacebookAuth.instance.login(
         loginTracking: LoginTracking.enabled);
 
@@ -72,6 +75,8 @@ class SocialAuthManager {
   }
 
   Future<AuthCredential> _getAppleCredential() async {
+    await _auth.signOut();
+
     final appleCredential = await SignInWithApple.getAppleIDCredential(
       scopes: [
         AppleIDAuthorizationScopes.email,

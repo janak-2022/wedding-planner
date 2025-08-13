@@ -2075,4 +2075,12 @@ class German implements Translation {
 
   @override
   String get noPriority => 'No Priority';
+
+  @override
+  String get storeBuildRequiredAndroid =>
+      'The app must be installed from the Play Store to submit a review.';
+
+  @override
+  String get storeBuildRequiredIOS =>
+      'The app must be installed from the App Store to submit a review.';
 }
