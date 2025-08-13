@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -297,14 +298,19 @@ class _DueDateFilterWidget extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              Text(
-                status.when(
-                  overDue: () => context.strings.overdue,
-                  dueThisMonth: () => context.strings.dueThisMonth,
-                ),
-                style: context.textStyles.textStyle16.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: selected ? Colors.white : AppColors.cTextLight,
+              Expanded(
+                child: AutoSizeText(
+                  status.when(
+                    overDue: () => context.strings.overdue,
+                    dueThisMonth: () => context.strings.dueThisMonth,
+                  ),
+                  style: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: selected ? Colors.white : AppColors.cTextLight,
+                  ),
+                  minFontSize: 10,
+                  maxFontSize: 16,
+                  maxLines: 1,
                 ),
               ),
             ],

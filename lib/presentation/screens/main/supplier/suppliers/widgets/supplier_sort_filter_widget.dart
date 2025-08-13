@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -252,13 +253,14 @@ class _PaymentFilterWidget extends StatelessWidget {
         splashColor: Colors.transparent,
         onTap: () => onSelect.call(status),
         child: Container(
+          height: 45,
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
           decoration: BoxDecoration(
             color: selected ? Theme.of(context).primaryColor : AppColors.cTabBackground,
             borderRadius: BorderRadius.circular(10),
           ),
           alignment: Alignment.center,
-          child: Text(
+          child: AutoSizeText(
             status.when(
               noPayment: () => context.strings.noPayment,
               partial: () => context.strings.partial,
@@ -268,6 +270,9 @@ class _PaymentFilterWidget extends StatelessWidget {
               fontWeight: FontWeight.w600,
               color: selected ? Colors.white : AppColors.cTextLight,
             ),
+            minFontSize: 10,
+            maxFontSize: 14,
+            maxLines: 1,
           ),
         ),
       ),

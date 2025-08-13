@@ -81,7 +81,7 @@ class CountdownTemplateWidget2 extends StatelessWidget {
                       Text(
                         getCountdownUnit(item.date ?? DateTime.now()),
                         style: context.textStyles.textStyle.copyWith(
-                          fontSize: 26,
+                          fontSize: 24,
                           color: Colors.white,
                           fontFamily: AppFonts.timesNewRoman,
                           height: 1.2,

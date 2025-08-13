@@ -1,3 +1,4 @@
+import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -111,13 +112,18 @@ class _SegmentButtonWidget extends StatelessWidget {
                   const SizedBox(width: 6),
                 ]
               : [],
-          Text(
-            item.title,
-            style: context.textStyles.textStyle14.copyWith(
-              color: checked
-                  ? Theme.of(context).primaryColorDark
-                  : AppColors.cTextDark,
-              fontWeight: FontWeight.w500,
+          Flexible(
+            child: AutoSizeText(
+              item.title,
+              style: context.textStyles.textStyle14.copyWith(
+                color: checked
+                    ? Theme.of(context).primaryColorDark
+                    : AppColors.cTextDark,
+                fontWeight: FontWeight.w500,
+              ),
+              minFontSize: 12,
+              maxFontSize: 14,
+              maxLines: 1,
             ),
           ),
         ],
