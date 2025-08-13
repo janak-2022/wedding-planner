@@ -96,9 +96,10 @@ class _LanguageDropDownWidget extends StatelessWidget {
               validator: (item) {
                 return item == null ? context.strings.erLanguageEmpty : null;
               },
-              onChanged: (item) {
+              onChanged: (item) async {
                 if (item != null) {
                   cubit.language.value = item;
+                  await cubit.changeLocale(context);
                   if (item == Language.english) {
                     cubit.currency.value = Currency.usd;
                   } else if (item == Language.russian) {

@@ -32,6 +32,10 @@ class CurrencyCubit extends Cubit<CurrencyState> {
     );
   }
 
+  Future<void> changeLocale(BuildContext context) async {
+    await context.read<LocaleCubit>().changeLocale(context, language.value);
+  }
+
   Future<void> onSavePreferences(BuildContext context) async {
     final cubit = context.read<LocaleCubit>();
 
