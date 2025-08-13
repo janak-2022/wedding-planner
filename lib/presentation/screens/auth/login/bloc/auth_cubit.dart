@@ -159,6 +159,20 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
+  String _getUserEmail(UserCredential data) {
+    final email = data.user?.email;
+    if (email != null && email.isNotEmpty) {
+      return email;
+    }
+
+    final profileEmail = data.additionalUserInfo?.profile?['email'];
+    if (profileEmail is String && profileEmail.isNotEmpty) {
+      return profileEmail;
+    }
+
+    return '';
+  }
+
   Future<void> socialLogin(
     BuildContext context, {
     required UserCredential data,
@@ -166,9 +180,13 @@ class AuthCubit extends Cubit<AuthState> {
   }) async {
     emit(AuthState.loading());
 
+    final email = _getUserEmail(data);
+
+    logger.fine(data);
+
     final params = SocialParams(
       name: _getUserName(context, data.user?.displayName),
-      email: data.user?.email ?? '',
+      email: email,
       token: data.credential?.accessToken ?? '',
       type: type,
       inviteCode: invitationCode.text.trim(),

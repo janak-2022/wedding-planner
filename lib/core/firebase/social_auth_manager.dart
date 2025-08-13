@@ -10,8 +10,9 @@ class SocialAuthManager {
   /// 🔹 Google Sign-In
   Future<UserCredential> signInWithGoogle() async {
     try {
-      final googleCred = await _getGoogleCredential();
-      return await _signInWithCredential(googleCred);
+      final credential = await _getGoogleCredential();
+
+      return await _auth.signInWithCredential(credential);
     } catch (e) {
       logger.fine('Google sign-in error: $e');
       rethrow;
@@ -36,9 +37,8 @@ class SocialAuthManager {
   /// 🔹 Facebook Sign-In
   Future<UserCredential> signInWithFacebook() async {
     try {
-      final facebookCred = await _getFacebookCredential();
-      logger.fine(facebookCred);
-      return await _signInWithCredential(facebookCred);
+      final credential = await _getFacebookCredential();
+      return await _auth.signInWithCredential(credential);
     } catch (e) {
       logger.fine('Facebook sign-in error: $e');
       rethrow;
@@ -47,15 +47,11 @@ class SocialAuthManager {
 
   Future<AuthCredential> _getFacebookCredential() async {
     await FacebookAuth.instance.logOut();
-
     final LoginResult result = await FacebookAuth.instance.login(
-      loginTracking: LoginTracking.enabled,
-    );
+        loginTracking: LoginTracking.enabled);
 
     if (result.status == LoginStatus.success && result.accessToken != null) {
-      return FacebookAuthProvider.credential(
-        result.accessToken!.tokenString,
-      );
+      return FacebookAuthProvider.credential(result.accessToken!.tokenString);
     } else {
       throw FirebaseAuthException(
         code: 'FACEBOOK_LOGIN_FAILED',
@@ -67,8 +63,8 @@ class SocialAuthManager {
   /// 🔹 Apple Sign-In
   Future<UserCredential> signInWithApple() async {
     try {
-      final appleCred = await _getAppleCredential();
-      return await _signInWithCredential(appleCred);
+      final credential = await _getAppleCredential();
+      return await _auth.signInWithCredential(credential);
     } catch (e) {
       logger.fine('Apple sign-in error: $e');
       rethrow;
@@ -86,47 +82,6 @@ class SocialAuthManager {
       idToken: appleCredential.identityToken,
       accessToken: appleCredential.authorizationCode,
     );
-  }
-
-  /// Main entry point for handling provider sign-in + linking
-  Future<UserCredential> _signInWithCredential(
-    AuthCredential credential,
-  ) async {
-    try {
-      return await _auth.signInWithCredential(credential);
-    } on FirebaseAuthException catch (e) {
-      if (e.code == 'account-exists-with-different-credential') {
-        final email = e.email;
-        if (email == null) {
-          logger.fine('No email provided in account-exists error');
-          throw FirebaseAuthException(
-            code: 'EMAIL_NOT_FOUND',
-            message: 'Could not retrieve email for sign-in. Please try again.',
-          );
-        }
-
-        // Fetch existing providers for the email
-        final providers = await _auth.fetchSignInMethodsForEmail(email);
-        logger.fine('Providers for $email: $providers');
-        if (providers.isEmpty) {
-          // Handle rare case where no providers are found
-          throw FirebaseAuthException(
-            code: 'NO_PROVIDERS_FOUND',
-            message:
-                'No providers found for this email. Please contact support.',
-          );
-        }
-
-        // Inform user to use the existing provider
-        throw FirebaseAuthException(
-          code: 'ACCOUNT_EXISTS_WITH_DIFFERENT_PROVIDER',
-          message:
-              'This account is already registered with ${providers.join(', ')}. Please sign in using one of those providers.',
-        );
-      }
-      logger.fine('Sign-in error: ${e.code}, ${e.message}');
-      rethrow;
-    }
   }
 
   /// 🔸 Sign out from all providers
