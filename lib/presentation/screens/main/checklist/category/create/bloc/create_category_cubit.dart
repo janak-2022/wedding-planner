@@ -4,8 +4,9 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-part 'create_category_state.dart';
 part 'create_category_cubit.freezed.dart';
+
+part 'create_category_state.dart';
 
 class CreateCategoryCubit extends Cubit<CreateCategoryState> {
   CreateCategoryCubit(
@@ -50,7 +51,10 @@ class CreateCategoryCubit extends Cubit<CreateCategoryState> {
 
       if (item.value?.id?.isNotEmpty ?? false) {
         (await _updateCategoryUC(param.copyWith(id: item.value?.id))).fold(
-          (error) => emit(CreateCategoryState.failed()),
+          (error) {
+            error.message.showSnackBar();
+            emit(CreateCategoryState.failed());
+          },
           (response) {
             emit(CreateCategoryState.success());
             context.pop(response.data);
@@ -58,7 +62,10 @@ class CreateCategoryCubit extends Cubit<CreateCategoryState> {
         );
       } else {
         (await _createCategoryUC(param)).fold(
-          (error) => emit(CreateCategoryState.failed()),
+          (error) {
+            error.message.showSnackBar();
+            emit(CreateCategoryState.failed());
+          },
           (response) {
             emit(CreateCategoryState.success());
             context.pop(response.data);
