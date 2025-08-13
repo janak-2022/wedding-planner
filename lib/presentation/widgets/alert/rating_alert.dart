@@ -13,9 +13,7 @@ Future<void> rateTheApp(BuildContext context) async {
       if (await InAppReview.instance.isAvailable()) {
         await InAppReview.instance.requestReview();
       } else {
-        await InAppReview.instance.openStoreListing(
-          appStoreId: '6749756843',
-        );
+        await InAppReview.instance.openStoreListing(appStoreId: appStoreId);
       }
     }
   } else {

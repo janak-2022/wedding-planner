@@ -15,14 +15,15 @@ const ekEnv = 'env';
 const ekBaseUrl = 'base_url';
 const ekAppLink = 'app_link';
 const ekGoogleServerKey = 'google_server_key';
-/*const ekIOSClientId = 'ios_client_id';
-const ekAndroidClientId = 'android_client_id';*/
+const ekAppStoreId = 'app_store_id';
 
 // env variables
 const String env = String.fromEnvironment(ekEnv);
 const String appLink = String.fromEnvironment(ekAppLink);
 
 String get clientId => const String.fromEnvironment(ekGoogleServerKey);
+
+String get appStoreId => const String.fromEnvironment(ekAppStoreId);
 
 bool get dev => env == Flavour.dev.value;
 
