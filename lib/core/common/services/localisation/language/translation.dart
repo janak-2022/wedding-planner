@@ -1286,4 +1286,8 @@ abstract interface class Translation {
   String get storeBuildRequiredAndroid;
 
   String get storeBuildRequiredIOS;
+
+  String get gamificationHeader;
+
+  String get gamificationButton;
 }

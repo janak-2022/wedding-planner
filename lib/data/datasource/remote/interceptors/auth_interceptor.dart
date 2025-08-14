@@ -43,4 +43,21 @@ class AuthInterceptor extends Interceptor {
     }
     handler.next(error);
   }
+
+  @override
+  void onResponse(
+    Response<dynamic> response,
+    ResponseInterceptorHandler handler,
+  ) {
+    super.onResponse(response, handler);
+    try {
+      final data = BaseResponse.fromJson(response.data as Map<String, dynamic>);
+      if (data.gamification != null) {
+        showGamificationAlert(data: data.gamification!);
+      }
+    } catch (e) {
+      logger.severe('Failed to parse response into Model: $e');
+      logger.fine(response.data);
+    }
+  }
 }

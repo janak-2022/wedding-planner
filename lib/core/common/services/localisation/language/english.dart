@@ -2052,4 +2052,10 @@ class English implements Translation {
   @override
   String get storeBuildRequiredIOS =>
       'The app must be installed from the App Store to submit a review.';
+
+  @override
+  String get gamificationHeader => 'New Milestone!';
+
+  @override
+  String get gamificationButton => 'Let’s Keep Planning';
 }

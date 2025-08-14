@@ -13,10 +13,12 @@ class Routes {
   factory Routes() => _instance;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
+  final rootNavigatorKey = GlobalKey<NavigatorState>();
 
   final isBottomNavVisible = ValueNotifier(true);
 
   late final router = GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: '${RoutesNames.root}${RoutesNames.splash}',
     routes: $appRoutes,
     refreshListenable: GoRouterRefreshStream([

@@ -138,6 +138,7 @@ class AppIcons {
   static const icFormatFontUnderline =
       'assets/icons/ic_format_font_underline.svg';
   static const icShare = 'assets/icons/ic_share.svg';
+  static const icGamificationBg = 'assets/icons/ic_gamification.svg';
 }
 
 class AppImages {
@@ -157,7 +158,6 @@ class AppImages {
   static const imgNoCountdown = 'assets/images/img_no_countdown_found.svg';
   static const imgChangePassword = 'assets/images/img_change_password.svg';
   static const imgInviteCollaborator = 'assets/images/img_invite_collaborator.svg';
-
 
   static const impTemplate1 = 'assets/images/img_template_1.png';
   static const impTemplate2 = 'assets/images/img_template_2.png';
