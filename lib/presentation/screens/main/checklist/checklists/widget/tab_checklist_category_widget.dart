@@ -15,7 +15,8 @@ class TabChecklistCategoryWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.categoryRefreshKey,
-      onRefresh: () async => await cubit.getChecklists(tab: CheckListTabs.category, refresh: true),
+      onRefresh: () async =>
+          await cubit.getChecklists(tab: CheckListTabs.category, refresh: true),
       child: BlocBuilder<ChecklistCubit, ChecklistState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.categories.value.isEmpty,
@@ -90,7 +91,10 @@ class _CountsHeaderWidget extends StatelessWidget {
           title: context.strings.totalTasks,
           total: snapshot.total.toString(),
           items: List.generate(counts.length, (index) {
-            return CountData(count: counts[index].count, name: counts[index].groupName);
+            return CountData(
+              count: counts[index].count,
+              name: counts[index].groupName,
+            );
           }),
         );
       },
@@ -172,7 +176,8 @@ class _CollapsibleSectionWidget extends StatefulWidget {
   final Widget selectionWidget;
 
   @override
-  State<_CollapsibleSectionWidget> createState() => _CollapsibleSectionWidgetState();
+  State<_CollapsibleSectionWidget> createState() =>
+      _CollapsibleSectionWidgetState();
 }
 
 class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
@@ -186,7 +191,9 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final completed = widget.item.checklists.where((e) => e.status == TaskStatus.done).length;
+    final completed = widget.item.checklists
+        .where((e) => e.status == TaskStatus.done)
+        .length;
 
     final total = widget.item.checklists.length;
 
@@ -339,20 +346,21 @@ class _ChecklistTaskWidget extends StatelessWidget {
                         ),
                       ),
                       Spacer(),
-                      item.priority.when(
-                        low: () => SizedBox.shrink(),
-                        medium: () => SizedBox.shrink(),
-                        high: () {
-                          return Padding(
-                            padding: const EdgeInsets.only(left: 8),
-                            child: SvgPicture.asset(
-                              AppIcons.icFlag,
-                              height: 20,
-                              width: 20,
-                            ),
-                          );
-                        },
-                      ),
+                      item.priority?.when(
+                            low: () => SizedBox.shrink(),
+                            medium: () => SizedBox.shrink(),
+                            high: () {
+                              return Padding(
+                                padding: const EdgeInsets.only(left: 8),
+                                child: SvgPicture.asset(
+                                  AppIcons.icFlag,
+                                  height: 20,
+                                  width: 20,
+                                ),
+                              );
+                            },
+                          ) ??
+                          SizedBox.shrink(),
                     ],
                   ),
                   SizedBox(height: 8),
@@ -370,7 +378,8 @@ class _ChecklistTaskWidget extends StatelessWidget {
                           ? ShortNameWidget(name: item.assign?.name ?? '')
                           : SizedBox.shrink(),
                       Spacer(),
-                      (item.dueDate?.isBeforeToday ?? false) && item.status != TaskStatus.done
+                      (item.dueDate?.isBeforeToday ?? false) &&
+                              item.status != TaskStatus.done
                           ? ColoredLabelWidget(text: context.strings.overdue)
                           : SizedBox.shrink(),
                       SizedBox(width: 5),

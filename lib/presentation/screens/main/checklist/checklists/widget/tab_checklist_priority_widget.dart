@@ -12,7 +12,8 @@ class TabChecklistPriorityWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.priorityRefreshKey,
-      onRefresh: () async => await cubit.getChecklists(tab: CheckListTabs.priority, refresh: true),
+      onRefresh: () async =>
+          await cubit.getChecklists(tab: CheckListTabs.priority, refresh: true),
       child: BlocBuilder<ChecklistCubit, ChecklistState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.priorities.value.isEmpty,
@@ -93,7 +94,10 @@ class _CountsHeaderWidget extends StatelessWidget {
           title: context.strings.totalTasks,
           total: snapshot.total.toString(),
           items: List.generate(counts.length, (index) {
-            return CountData(count: counts[index].count, name: counts[index].groupName);
+            return CountData(
+              count: counts[index].count,
+              name: counts[index].groupName,
+            );
           }),
         );
       },
@@ -230,46 +234,94 @@ class _ChecklistTaskWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  item.title,
-                  style: context.textStyles.textStyle14.copyWith(
-                    fontWeight: FontWeight.w500,
-                    height: 1,
-                  ),
-                ),
-                SizedBox(height: 8),
                 Row(
                   children: [
                     Text(
-                      item.dueDate?.todMMMYyyy() ?? '',
+                      item.title,
                       style: context.textStyles.textStyle14.copyWith(
-                        color: AppColors.cTextLight,
+                        fontWeight: FontWeight.w500,
                         height: 1,
                       ),
                     ),
-                    SizedBox(width: 5),
-                    item.assign != null
-                        ? ShortNameWidget(name: item.assign?.name ?? '')
-                        : SizedBox.shrink(),
                     Spacer(),
-                    item.priority.when(
-                      low: () => SizedBox.shrink(),
-                      medium: () => SizedBox.shrink(),
-                      high: () {
-                        return SvgPicture.asset(
-                          AppIcons.icFlag,
-                          height: 20,
-                          width: 20,
-                        );
-                      },
+                    item.status.when(
+                      toDo: () => ColoredLabelWidget(
+                        text: context.strings.todo,
+                        background: Theme.of(
+                          context,
+                        ).primaryColor.withAlpha(30),
+                        foreground: Theme.of(context).primaryColorDark,
+                      ),
+                      inProgress: () => ColoredLabelWidget(
+                        text: context.strings.inProgress,
+                        background: Theme.of(
+                          context,
+                        ).primaryColor.withAlpha(150),
+                        foreground: Colors.white,
+                      ),
+                      done: () => ColoredLabelWidget(
+                        text: context.strings.done,
+                        background: Theme.of(context).primaryColor,
+                        foreground: Colors.white,
+                      ),
                     ),
                   ],
                 ),
+                _CheckListRowWidget(item: item),
               ],
             ),
           ),
         ],
       ),
     );
+  }
+}
+
+class _CheckListRowWidget extends StatelessWidget {
+  const _CheckListRowWidget({required this.item});
+
+  final Checklist item;
+
+  @override
+  Widget build(BuildContext context) {
+    if (item.dueDate != null ||
+        item.assign != null ||
+        item.priority == TaskPriority.high) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: 8),
+          Row(
+            children: [
+              Text(
+                item.dueDate?.todMMMYyyy() ?? '',
+                style: context.textStyles.textStyle14.copyWith(
+                  color: AppColors.cTextLight,
+                  height: 1,
+                ),
+              ),
+              SizedBox(width: 5),
+              item.assign != null
+                  ? ShortNameWidget(name: item.assign?.name ?? '')
+                  : SizedBox.shrink(),
+              Spacer(),
+              item.priority?.when(
+                    low: () => SizedBox.shrink(),
+                    medium: () => SizedBox.shrink(),
+                    high: () {
+                      return SvgPicture.asset(
+                        AppIcons.icFlag,
+                        height: 20,
+                        width: 20,
+                      );
+                    },
+                  ) ??
+                  SizedBox.shrink(),
+            ],
+          ),
+        ],
+      );
+    }
+    return SizedBox.shrink();
   }
 }

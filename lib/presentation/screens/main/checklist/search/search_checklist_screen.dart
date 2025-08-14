@@ -143,20 +143,21 @@ class _SearchItemWidget extends StatelessWidget {
                 ),
               ),
               Spacer(),
-              item.priority.when(
-                low: () => SizedBox.shrink(),
-                medium: () => SizedBox.shrink(),
-                high: () {
-                  return Padding(
-                    padding: const EdgeInsets.only(left: 8),
-                    child: SvgPicture.asset(
-                      AppIcons.icFlag,
-                      height: 20,
-                      width: 20,
-                    ),
-                  );
-                },
-              ),
+              item.priority?.when(
+                    low: () => SizedBox.shrink(),
+                    medium: () => SizedBox.shrink(),
+                    high: () {
+                      return Padding(
+                        padding: const EdgeInsets.only(left: 8),
+                        child: SvgPicture.asset(
+                          AppIcons.icFlag,
+                          height: 20,
+                          width: 20,
+                        ),
+                      );
+                    },
+                  ) ??
+                  SizedBox.shrink(),
             ],
           ),
           SizedBox(height: 8),

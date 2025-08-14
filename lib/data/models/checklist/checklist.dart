@@ -15,9 +15,7 @@ abstract class Checklist with _$Checklist {
     @JsonKey(unknownEnumValue: TaskStatus.toDo)
     @Default(TaskStatus.toDo)
     TaskStatus status,
-    @JsonKey(unknownEnumValue: TaskPriority.low)
-    @Default(TaskPriority.low)
-    TaskPriority priority,
+    TaskPriority? priority,
     Category? category,
     WeddingData? wedding,
     WeddingUsers? assign,

@@ -12,7 +12,8 @@ class TabChecklistStatusWidget extends BaseTabContainerWidget {
 
     return RefreshIndicator(
       key: cubit.statusRefreshKey,
-      onRefresh: () async => await cubit.getChecklists(tab: CheckListTabs.status, refresh: true),
+      onRefresh: () async =>
+          await cubit.getChecklists(tab: CheckListTabs.status, refresh: true),
       child: BlocBuilder<ChecklistCubit, ChecklistState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.status.value.isEmpty,
@@ -93,7 +94,10 @@ class _CountsHeaderWidget extends StatelessWidget {
           title: context.strings.totalTasks,
           total: snapshot.total.toString(),
           items: List.generate(counts.length, (index) {
-            return CountData(count: counts[index].count, name: counts[index].groupName);
+            return CountData(
+              count: counts[index].count,
+              name: counts[index].groupName,
+            );
           }),
         );
       },
@@ -234,39 +238,61 @@ class _ChecklistTaskWidget extends StatelessWidget {
                     height: 1,
                   ),
                 ),
-                SizedBox(height: 8),
-                Row(
-                  children: [
-                    Text(
-                      item.dueDate?.todMMMYyyy() ?? '',
-                      style: context.textStyles.textStyle14.copyWith(
-                        color: AppColors.cTextLight,
-                        height: 1,
-                      ),
-                    ),
-                    SizedBox(width: 5),
-                    item.assign != null
-                        ? ShortNameWidget(name: item.assign?.name ?? '')
-                        : SizedBox.shrink(),
-                    Spacer(),
-                    item.priority.when(
-                      low: () => SizedBox.shrink(),
-                      medium: () => SizedBox.shrink(),
-                      high: () {
-                        return SvgPicture.asset(
-                          AppIcons.icFlag,
-                          height: 20,
-                          width: 20,
-                        );
-                      },
-                    ),
-                  ],
-                ),
+                _CheckListRowWidget(item: item),
               ],
             ),
           ),
         ],
       ),
     );
+  }
+}
+
+class _CheckListRowWidget extends StatelessWidget {
+  const _CheckListRowWidget({required this.item});
+
+  final Checklist item;
+
+  @override
+  Widget build(BuildContext context) {
+    if (item.dueDate != null ||
+        item.assign != null ||
+        item.priority == TaskPriority.high) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: 8),
+          Row(
+            children: [
+              Text(
+                item.dueDate?.todMMMYyyy() ?? '',
+                style: context.textStyles.textStyle14.copyWith(
+                  color: AppColors.cTextLight,
+                  height: 1,
+                ),
+              ),
+              SizedBox(width: 5),
+              item.assign != null
+                  ? ShortNameWidget(name: item.assign?.name ?? '')
+                  : SizedBox.shrink(),
+              Spacer(),
+              item.priority?.when(
+                    low: () => SizedBox.shrink(),
+                    medium: () => SizedBox.shrink(),
+                    high: () {
+                      return SvgPicture.asset(
+                        AppIcons.icFlag,
+                        height: 20,
+                        width: 20,
+                      );
+                    },
+                  ) ??
+                  SizedBox.shrink(),
+            ],
+          ),
+        ],
+      );
+    }
+    return SizedBox.shrink();
   }
 }
