@@ -6,6 +6,7 @@ export 'currency.dart';
 export 'due_status.dart';
 export 'file_type.dart';
 export 'gender.dart';
+export 'icons.dart';
 export 'import_export_types.dart';
 export 'language.dart';
 export 'payment_status.dart';

@@ -23,7 +23,7 @@ class _AppIconsWidget extends StatefulWidget {
 }
 
 class _AppIconsWidgetState extends State<_AppIconsWidget> {
-  final icon = ValueNotifier('Icon 1');
+  final icon = ValueNotifier(IconType.icon1);
 
   @override
   Widget build(BuildContext context) {
@@ -65,33 +65,21 @@ class _AppIconsWidgetState extends State<_AppIconsWidget> {
                   ),
                 ],
               ),
-              SizedBox(height: 30),
-              _IconsWidget(
-                name: 'Icon 1',
-                background: AppColors.greenPrimary,
-                selected: snapshot == 'Icon 1',
-                onTap: () => icon.value = 'Icon 1',
-              ),
-              SizedBox(height: 10),
-              _IconsWidget(
-                name: 'Icon 2',
-                background: AppColors.bluePrimary,
-                selected: snapshot == 'Icon 2',
-                onTap: () => icon.value = 'Icon 2',
-              ),
-              SizedBox(height: 10),
-              _IconsWidget(
-                name: 'Icon 3',
-                background: AppColors.pinkPrimary,
-                selected: snapshot == 'Icon 3',
-                onTap: () => icon.value = 'Icon 3',
-              ),
-              SizedBox(height: 10),
-              _IconsWidget(
-                name: 'Icon 4',
-                background: AppColors.orangePrimary,
-                selected: snapshot == 'Icon 4',
-                onTap: () => icon.value = 'Icon 4',
+              SizedBox(height: 20),
+              ListView.separated(
+                itemCount: IconType.values.length,
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                separatorBuilder: (_, _) => SizedBox(height: 10),
+                itemBuilder: (context, index) {
+                  final item = IconType.values[index];
+
+                  return InkWell(
+                    splashColor: Colors.transparent,
+                    onTap: () => icon.value = item,
+                    child: _IconsWidget(icon: item, selected: snapshot == item),
+                  );
+                },
               ),
               SizedBox(height: 30),
               Padding(
@@ -116,51 +104,43 @@ class _AppIconsWidgetState extends State<_AppIconsWidget> {
 
 class _IconsWidget extends StatelessWidget {
   const _IconsWidget({
-    required this.name,
-    required this.background,
+    required this.icon,
     this.selected = false,
-    required this.onTap,
   });
 
-  final String name;
-  final Color background;
+  final IconType icon;
   final bool selected;
-  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      splashColor: Colors.transparent,
-      onTap: () => onTap(),
-      child: Row(
-        children: [
-          SizedBox(width: 10),
-          Container(
-            decoration: BoxDecoration(
-              color: background,
-              borderRadius: BorderRadius.circular(25),
-            ),
-            padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-            child: Image.asset(AppIcons.icAppLogo, width: 30, height: 30),
+    return Row(
+      children: [
+        SizedBox(width: 30),
+        Container(
+          decoration: BoxDecoration(
+            color: icon.color,
+            borderRadius: BorderRadius.circular(24),
           ),
-          SizedBox(width: 10),
-          Text(
-            name,
-            style: context.textStyles.textStyle20.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
+          padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+          child: Image.asset(AppIcons.icAppLogo, width: 26, height: 26),
+        ),
+        SizedBox(width: 16),
+        Text(
+          icon.name,
+          style: context.textStyles.textStyle20.copyWith(
+            fontWeight: FontWeight.w600,
           ),
-          Spacer(),
-          IgnorePointer(
-            child: CheckboxWidget(
-              value: selected,
-              size: 30,
-              onChanged: (value) {},
-            ),
+        ),
+        Spacer(),
+        IgnorePointer(
+          child: CheckboxWidget(
+            value: selected,
+            size: 30,
+            onChanged: (value) {},
           ),
-          SizedBox(width: 10),
-        ],
-      ),
+        ),
+        SizedBox(width: 10),
+      ],
     );
   }
 }
