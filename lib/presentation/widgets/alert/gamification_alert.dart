@@ -114,8 +114,6 @@ class _GamificationIconWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(width: 180, height: 180);
-
     return ClipRRect(
       borderRadius: BorderRadius.circular(90),
       child: Image.network(
