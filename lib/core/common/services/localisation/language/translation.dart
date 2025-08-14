@@ -1290,4 +1290,12 @@ abstract interface class Translation {
   String get gamificationHeader;
 
   String get gamificationButton;
+
+  String get subscriptionPlan;
+
+  String get monthly;
+
+  String get yearly;
+
+  String get lifetime;
 }

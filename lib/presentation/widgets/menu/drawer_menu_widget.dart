@@ -176,7 +176,9 @@ class DrawerMenuWidget extends StatelessWidget {
                   onTap: () async {
                     final result = await showBuyPremiumAlert(context);
                     if (result == true) {
-                      context.strings.comingSoon.showToast();
+                      _onThemeChanged(context);
+                      SubscriptionRoute().push<void>(context);
+                      _onLoadPreviousTheme();
                     }
                   },
                 ),

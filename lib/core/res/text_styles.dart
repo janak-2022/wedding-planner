@@ -48,4 +48,6 @@ class TestStyles {
   TextStyle get textStyle38 => textStyle.copyWith(fontSize: 38);
 
   TextStyle get textStyle40 => textStyle.copyWith(fontSize: 40);
+
+  TextStyle get textStyle48 => textStyle.copyWith(fontSize: 48);
 }

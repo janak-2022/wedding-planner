@@ -2089,4 +2089,16 @@ class German implements Translation {
 
   @override
   String get gamificationButton => 'Let’s Keep Planning';
+
+  @override
+  String get subscriptionPlan => 'Subscription Plan';
+
+  @override
+  String get monthly => 'Monthly';
+
+  @override
+  String get yearly => 'Yearly';
+
+  @override
+  String get lifetime => 'Lifetime';
 }

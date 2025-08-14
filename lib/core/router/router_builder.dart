@@ -50,6 +50,7 @@ class RoutesNames {
   static const String usefulInformations = 'useful-informations';
   static const String usefulInformation = 'useful-information';
   static const String faqs = 'faqs';
+  static const String subscription = 'subscription';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -454,6 +455,19 @@ class NotificationSettingsRoute extends GoRouteData
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return sl<NotificationSettingsScreen>();
+  }
+}
+
+@TypedGoRoute<SubscriptionRoute>(
+  name: RoutesNames.subscription,
+  path: '${RoutesNames.root}${RoutesNames.subscription}',
+)
+class SubscriptionRoute extends GoRouteData with _$SubscriptionRoute {
+  const SubscriptionRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return sl<SubscriptionScreen>();
   }
 }
 

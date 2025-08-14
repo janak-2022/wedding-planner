@@ -102,7 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         onTap: () async {
                           final result = await showBuyPremiumAlert(context);
                           if (result == true) {
-                            context.strings.comingSoon.showToast();
+                            SubscriptionRoute().push<void>(context);
                           }
                         },
                       ),
