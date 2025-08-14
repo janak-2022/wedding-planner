@@ -29,7 +29,7 @@ class AuthInterceptor extends Interceptor {
       }
     }
 
-    handler.next(options);
+    super.onRequest(options, handler);
   }
 
   @override
@@ -41,14 +41,11 @@ class AuthInterceptor extends Interceptor {
         await context.read<ProfileCubit>().onPerformLogout(context);
       }
     }
-    handler.next(error);
+    super.onError(error, handler);
   }
 
   @override
-  void onResponse(
-    Response<dynamic> response,
-    ResponseInterceptorHandler handler,
-  ) {
+  void onResponse(response, handler) {
     super.onResponse(response, handler);
     try {
       final data = BaseResponse.fromJson(response.data as Map<String, dynamic>);
@@ -57,7 +54,6 @@ class AuthInterceptor extends Interceptor {
       }
     } catch (e) {
       logger.severe('Failed to parse response into Model: $e');
-      logger.fine(response.data);
     }
   }
 }
