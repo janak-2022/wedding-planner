@@ -45,12 +45,16 @@ class AuthInterceptor extends Interceptor {
   }
 
   @override
-  void onResponse(response, handler) {
-    super.onResponse(response, handler);
+  Future<void> onResponse(response, handler) async {
     try {
       final data = BaseResponse.fromJson(response.data as Map<String, dynamic>);
-      if (data.gamification != null) {
-        showGamificationAlert(data: data.gamification!);
+      if (data.gamification.isNotEmpty) {
+        for (final gamification in data.gamification) {
+          await showGamificationAlert(data: gamification);
+        }
+        super.onResponse(response, handler);
+      } else {
+        super.onResponse(response, handler);
       }
     } catch (e) {
       logger.severe('Failed to parse response into Model: $e');

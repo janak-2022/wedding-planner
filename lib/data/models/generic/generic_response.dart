@@ -20,7 +20,7 @@ abstract class BaseResponse with _$BaseResponse, _ResponseFields {
     @Default(0) int status,
     @Default('') String message,
     @Default('') String token,
-    Gamification? gamification,
+    @Default([]) List<Gamification> gamification,
   }) = _BaseResponse;
 
   factory BaseResponse.fromJson(Map<String, Object?> json) =>

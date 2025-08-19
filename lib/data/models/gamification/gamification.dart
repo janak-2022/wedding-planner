@@ -11,7 +11,7 @@ abstract class Gamification with _$Gamification {
     @JsonKey(name: '_id') @Default('') String id,
     @Default('') String icon,
     @Default('') String title,
-    @Default('') String message,
+    @Default('') String description,
   }) = _Gamification;
 
   factory Gamification.fromJson(Map<String, Object?> json) =>

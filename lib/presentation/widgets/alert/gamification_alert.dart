@@ -3,13 +3,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-void showGamificationAlert({required Gamification data}) {
-  final context = Routes().rootNavigatorKey.currentContext;
+Future<void> showGamificationAlert({required Gamification data}) async {
+  final context = Routes().rootNavigatorKey.currentState?.overlay?.context;
   if (context == null) return;
 
-  showDialog<void>(
+  await showDialog<void>(
     context: context,
     barrierDismissible: true,
+    useRootNavigator: false,
     builder: (context) => Dialog(
       backgroundColor: Colors.white,
       insetPadding: EdgeInsets.symmetric(horizontal: 30),
@@ -83,7 +84,7 @@ class _GamificationContentWidget extends StatelessWidget {
           ),
           SizedBox(height: 6),
           Text(
-            data.message,
+            data.description,
             style: context.textStyles.textStyle14.copyWith(
               color: AppColors.cTextLight,
             ),
