@@ -1,42 +1,39 @@
-import 'dart:ui';
-
 import 'package:perfect_wedding_planner/index.dart';
 
 enum IconType {
-  icon1(AppIcons.icAppLogo, 'Icon 1', AppColors.greenPrimary),
-  icon2(AppIcons.icAppLogo, 'Icon 2', AppColors.bluePrimary),
-  icon3(AppIcons.icAppLogo, 'Icon 3', AppColors.pinkPrimary),
-  icon4(AppIcons.icAppLogo, 'Icon 4', AppColors.orangePrimary);
+  blue(AppIcons.icAppIconBlue, 'Icon 1'),
+  green(AppIcons.icAppIconGreen, 'Icon 2'),
+  orange(AppIcons.icAppIconOrange, 'Icon 3'),
+  pink(AppIcons.icAppIconPink, 'Icon 4');
 
   final String icon;
-  final String name;
-  final Color color;
+  final String title;
 
-  const IconType(this.icon, this.name, this.color);
+  const IconType(this.icon, this.title);
 
-  static IconType? fromName(String name) {
+  static IconType? fromName(String title) {
     try {
-      return IconType.values.firstWhere((e) => e.name == name);
+      return IconType.values.firstWhere((e) => e.title == title);
     } catch (_) {
       return null;
     }
   }
 
   T when<T>({
-    required T Function() icon1,
-    required T Function() icon2,
-    required T Function() icon3,
-    required T Function() icon4,
+    required T Function() blue,
+    required T Function() green,
+    required T Function() orange,
+    required T Function() pink,
   }) {
     switch (this) {
-      case IconType.icon1:
-        return icon1();
-      case IconType.icon2:
-        return icon2();
-      case IconType.icon3:
-        return icon3();
-      case IconType.icon4:
-        return icon4();
+      case IconType.blue:
+        return blue();
+      case IconType.green:
+        return green();
+      case IconType.orange:
+        return orange();
+      case IconType.pink:
+        return pink();
     }
   }
 }

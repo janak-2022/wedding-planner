@@ -140,6 +140,11 @@ class AppIcons {
   static const icShare = 'assets/icons/ic_share.svg';
   static const icGamificationBg = 'assets/icons/ic_gamification.svg';
   static const icReset = 'assets/icons/ic_reset.svg';
+
+  static const icAppIconBlue = 'assets/icons/ic_app_icon_blue.png';
+  static const icAppIconGreen = 'assets/icons/ic_app_icon_green.png';
+  static const icAppIconOrange = 'assets/icons/ic_app_icon_orange.png';
+  static const icAppIconPink = 'assets/icons/ic_app_icon_pink.png';
 }
 
 class AppImages {

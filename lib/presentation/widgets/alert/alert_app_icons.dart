@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dynamic_icon_plus/flutter_dynamic_icon_plus.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -23,7 +24,17 @@ class _AppIconsWidget extends StatefulWidget {
 }
 
 class _AppIconsWidgetState extends State<_AppIconsWidget> {
-  final icon = ValueNotifier(IconType.icon1);
+  final icon = ValueNotifier(IconType.green);
+
+  @override
+  void initState() {
+    super.initState();
+    FlutterDynamicIconPlus.alternateIconName.then((icon) {
+      if (icon != null) {
+        this.icon.value = IconType.values.firstWhere((e) => e.name == icon);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +101,16 @@ class _AppIconsWidgetState extends State<_AppIconsWidget> {
                   child: ButtonWidget.elevated(
                     text: context.strings.save,
                     autoResize: false,
-                    onPressed: () => context.pop(),
+                    onPressed: () async {
+                      if (snapshot != IconType.green) {
+                        await FlutterDynamicIconPlus.setAlternateIconName(
+                          iconName: snapshot.name,
+                        );
+                      } else {
+                        await FlutterDynamicIconPlus.setAlternateIconName();
+                      }
+                      context.pop();
+                    },
                   ),
                 ),
               ),
@@ -115,18 +135,20 @@ class _IconsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        SizedBox(width: 30),
-        Container(
-          decoration: BoxDecoration(
-            color: icon.color,
-            borderRadius: BorderRadius.circular(24),
+        SizedBox(width: 40),
+        ClipRRect(
+          clipBehavior: Clip.hardEdge,
+          borderRadius: BorderRadius.circular(28),
+          child: Image.asset(
+            icon.icon,
+            width: 56,
+            height: 56,
+            fit: BoxFit.fill,
           ),
-          padding: EdgeInsets.symmetric(vertical: 10, horizontal: 10),
-          child: Image.asset(AppIcons.icAppLogo, width: 26, height: 26),
         ),
         SizedBox(width: 16),
         Text(
-          icon.name,
+          icon.title,
           style: context.textStyles.textStyle20.copyWith(
             fontWeight: FontWeight.w600,
           ),

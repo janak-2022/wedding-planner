@@ -78,5 +78,47 @@
 	</array>
 	<key>NSUserTrackingUsageDescription</key>
     <string>Your data, including product interaction, crash data, diagnostic information, device ID, and usage data, will be used to improve your experience. This helps us enhance app functionality and provide a better service to you.</string>
+    <key>CFBundleIcons</key>
+    <dict>
+        <key>CFBundlePrimaryIcon</key>
+        <dict>
+            <key>CFBundleIconFiles</key>
+            <array>
+                <string>AppIcon</string>
+            </array>
+            <key>UIPrerenderedIcon</key>
+            <false/>
+        </dict>
+        <key>CFBundleAlternateIcons</key>
+        <dict>
+            <key>blue</key>
+            <dict>
+                <key>CFBundleIconFiles</key>
+                <array>
+                    <string>blue</string>
+                </array>
+                <key>UIPrerenderedIcon</key>
+                <false/>
+            </dict>
+            <key>pink</key>
+            <dict>
+                <key>CFBundleIconFiles</key>
+                <array>
+                    <string>pink</string>
+                </array>
+                <key>UIPrerenderedIcon</key>
+                <false/>
+            </dict>
+            <key>orange</key>
+            <dict>
+                <key>CFBundleIconFiles</key>
+                <array>
+                    <string>orange</string>
+                </array>
+                <key>UIPrerenderedIcon</key>
+                <false/>
+            </dict>
+        </dict>
+    </dict>
 </dict>
 </plist>
