@@ -8,11 +8,13 @@ class NoDataFoundWidget extends StatelessWidget {
     required this.image,
     required this.title,
     required this.description,
+    this.onRetry,
   });
 
   final String image;
   final String title;
   final String description;
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +38,11 @@ class NoDataFoundWidget extends StatelessWidget {
             color: AppColors.cTextLight,
           ),
           textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 12),
+        TextButton(
+          onPressed: onRetry,
+          child: Text(context.strings.retry),
         ),
       ],
     );

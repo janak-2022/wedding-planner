@@ -53,6 +53,7 @@ class TabGuestStatusWidget extends BaseTabContainerWidget {
                   image: AppImages.imgNoGuestData,
                   title: context.strings.noGuestTitle,
                   description: context.strings.noGuestDescription,
+                  onRetry: ()=> cubit.statusRefreshKey.currentState?.show(),
                 ),
               );
             },

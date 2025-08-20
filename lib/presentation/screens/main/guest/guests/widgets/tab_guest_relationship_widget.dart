@@ -51,6 +51,7 @@ class TabGuestRelationshipWidget extends BaseTabContainerWidget {
                   image: AppImages.imgNoGuestData,
                   title: context.strings.noGuestTitle,
                   description: context.strings.noGuestDescription,
+                  onRetry: ()=> cubit.relationRefreshKey.currentState?.show(),
                 ),
               );
             },
