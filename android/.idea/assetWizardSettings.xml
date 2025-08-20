@@ -79,7 +79,7 @@
                                             <option name="values">
                                               <map>
                                                 <entry key="color" value="000000" />
-                                                <entry key="imagePath" value="$USER_HOME$/Downloads/ic_app_icon.png" />
+                                                <entry key="imagePath" value="$USER_HOME$/Downloads/icons/pink.png" />
                                                 <entry key="scalingPercent" value="116" />
                                                 <entry key="trimmed" value="true" />
                                               </map>
@@ -114,7 +114,7 @@
                                   <option name="values">
                                     <map>
                                       <entry key="backgroundColor" value="7da89b" />
-                                      <entry key="outputName" value="ic_splash" />
+                                      <entry key="outputName" value="ic_pink" />
                                     </map>
                                   </option>
                                 </PersistentState>
@@ -302,11 +302,6 @@
                                 </PersistentState>
                               </value>
                             </entry>
-                          </map>
-                        </option>
-                        <option name="values">
-                          <map>
-                            <entry key="outputIconType" value="LAUNCHER_LEGACY" />
                           </map>
                         </option>
                       </PersistentState>

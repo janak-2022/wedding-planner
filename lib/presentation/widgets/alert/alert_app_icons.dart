@@ -36,6 +36,15 @@ class _AppIconsWidgetState extends State<_AppIconsWidget> {
     });
   }
 
+  Future<void> _onChangeAppIcon(String? name) async {
+    if (await FlutterDynamicIconPlus.supportsAlternateIcons) {
+      await FlutterDynamicIconPlus.setAlternateIconName(iconName: name);
+      logger.fine("Current icon: ${await FlutterDynamicIconPlus.alternateIconName}");
+    } else {
+      logger.fine('Dynamic App Icon Not Supported.');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -103,11 +112,9 @@ class _AppIconsWidgetState extends State<_AppIconsWidget> {
                     autoResize: false,
                     onPressed: () async {
                       if (snapshot != IconType.green) {
-                        await FlutterDynamicIconPlus.setAlternateIconName(
-                          iconName: snapshot.name,
-                        );
+                        _onChangeAppIcon(snapshot.name);
                       } else {
-                        await FlutterDynamicIconPlus.setAlternateIconName();
+                        _onChangeAppIcon(null);
                       }
                       context.pop();
                     },
