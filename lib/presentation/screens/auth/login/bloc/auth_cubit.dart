@@ -29,7 +29,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   final isPhoneSelected = ValueNotifier<bool>(true);
 
-  final isAgreeToGDPR = ValueNotifier(false);
+  /*final isAgreeToGDPR = ValueNotifier(false);*/
 
   bool isLoading(BuildContext context) {
     return state.maybeWhen(
@@ -39,6 +39,13 @@ class AuthCubit extends Cubit<AuthState> {
         return cubit.state.maybeWhen(loading: () => true, orElse: () => false);
       },
     );
+  }
+
+  void cleanFields() {
+    phone.updateCountry(country: CountryItem.defaultCountry());
+    phone.mobileNumber = '';
+    email.text = '';
+    password.text = '';
   }
 
   void clearInvitation() {
@@ -82,10 +89,10 @@ class AuthCubit extends Cubit<AuthState> {
     AuthType type = AuthType.normal,
   }) async {
     if (formKey.currentState?.validate() ?? false) {
-      if (!isAgreeToGDPR.value) {
+      /*if (!isAgreeToGDPR.value) {
         context.strings.erGDPRSelect.showSnackBar();
         return;
-      }
+      }*/
 
       emit(AuthState.loading());
 

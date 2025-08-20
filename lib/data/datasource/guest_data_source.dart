@@ -21,6 +21,8 @@ abstract interface class GuestDataSource {
 
   Future<BaseResponse> deleteGuests(MoveDeleteParams params);
 
+  Future<BaseResponse> resetGuests();
+
   Future<PaginationData<Guest>> searchGuest(PaginationParams params);
 }
 
@@ -177,6 +179,21 @@ class GuestDataSourceImpl implements GuestDataSource {
     try {
       final response = await request(_networkInfo, () {
         return _apis.deleteGuests(params);
+      });
+
+      return response;
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<BaseResponse> resetGuests() async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _apis.resetGuests();
       });
 
       return response;

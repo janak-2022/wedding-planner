@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-enum MenuType { sortFilter, analytics, select, search, export, none }
+enum MenuType { sortFilter, analytics, select, search, reset, export, none }
 
 class MenuBottomSheetWidget extends StatelessWidget {
+  const MenuBottomSheetWidget({this.reset = false});
+
+  final bool reset;
+
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -61,6 +65,16 @@ class MenuBottomSheetWidget extends StatelessWidget {
             onTap: () => context.pop(MenuType.search),
           ),
           Divider(thickness: 1, indent: 80),
+          ...reset
+              ? [
+                  _MenuItemWidget(
+                    menuTitle: context.strings.reset,
+                    menuIcon: AppIcons.icReset,
+                    onTap: () => context.pop(MenuType.reset),
+                  ),
+                  Divider(thickness: 1, indent: 80),
+                ]
+              : [],
           _MenuItemWidget(
             menuTitle: context.strings.export,
             menuIcon: AppIcons.icExportMenu,

@@ -139,6 +139,7 @@ class AppIcons {
       'assets/icons/ic_format_font_underline.svg';
   static const icShare = 'assets/icons/ic_share.svg';
   static const icGamificationBg = 'assets/icons/ic_gamification.svg';
+  static const icReset = 'assets/icons/ic_reset.svg';
 }
 
 class AppImages {

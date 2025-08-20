@@ -14,6 +14,7 @@ class GuestsCubit extends Cubit<GuestsState> {
     this._deleteGuestsUC,
     this._getCountsUC,
     this._exportUC,
+    this._resetGuestsUC,
   ) : super(const GuestsState.initial());
 
   final GetGuestsUC _getGuestsUC;
@@ -21,6 +22,7 @@ class GuestsCubit extends Cubit<GuestsState> {
   final DeleteGuestsUC _deleteGuestsUC;
   final GetCountsUC _getCountsUC;
   final ExportUC _exportUC;
+  final ResetGuestsUC _resetGuestsUC;
 
   final tab = ValueNotifier(GuestTabs.status);
   final filter = ValueNotifier(GuestFilterData());
@@ -351,5 +353,34 @@ class GuestsCubit extends Cubit<GuestsState> {
         }
       },
     );
+  }
+
+  Future<void> onResetGuests(BuildContext context) async {
+    final result = await showResetConfirmationDialog(
+      context,
+      message: context.strings.resetGuestsMessage,
+    );
+
+    if (result == true) {
+      LoadingDialog(context).show();
+
+      (await _resetGuestsUC()).fold(
+        (error) {
+          error.message.showSnackBar();
+          LoadingDialog(context).hide();
+        },
+        (response) async {
+          response.message.showToast();
+
+          await statusRefreshKey.currentState?.show();
+          await tableRefreshKey.currentState?.show();
+          await menuRefreshKey.currentState?.show();
+          await relationRefreshKey.currentState?.show();
+          await accommodationRefreshKey.currentState?.show();
+
+          LoadingDialog(context).hide();
+        },
+      );
+    }
   }
 }

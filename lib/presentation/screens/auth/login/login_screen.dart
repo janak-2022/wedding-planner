@@ -87,8 +87,8 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
-                  GDPRContentWidget(isAgreeToGDPR: cubit.isAgreeToGDPR),
+                  /*const SizedBox(height: 10),
+                  GDPRContentWidget(isAgreeToGDPR: cubit.isAgreeToGDPR),*/
                   const SizedBox(height: 26),
                   ButtonWidget.elevated(
                     text: context.strings.login,
@@ -200,14 +200,20 @@ class _ToggleButtonWidget extends StatelessWidget {
                 text: context.strings.phoneNumber,
                 snapshot: snapshot,
                 enabled: cubit.isLoading(context) ? false : true,
-                onTap: () => cubit.isPhoneSelected.value = true,
+                onTap: () {
+                  cubit.isPhoneSelected.value = true;
+                  cubit.cleanFields();
+                },
               ),
               _buildSwitchWidget(
                 context: context,
                 text: context.strings.email,
                 snapshot: !snapshot,
                 enabled: cubit.isLoading(context) ? false : true,
-                onTap: () => cubit.isPhoneSelected.value = false,
+                onTap: () {
+                  cubit.isPhoneSelected.value = false;
+                  cubit.cleanFields();
+                },
               ),
             ],
           ),
@@ -255,7 +261,7 @@ class _UserDetailsWidget extends StatelessWidget {
 
     return ValueListenableBuilder(
       valueListenable: cubit.isPhoneSelected,
-      builder: (context, snapshot, child) {
+      builder: (context, snapshot, _) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -278,21 +284,21 @@ class _UserDetailsWidget extends StatelessWidget {
                         context.validator.validateEmail(value),
                   ),
             SizedBox(height: 16),
-            child ?? SizedBox.shrink(),
+            InputTextWidget(
+              key: UniqueKey(),
+              controller: cubit.password,
+              isPassword: true,
+              hintText: context.strings.password,
+              textInputAction: TextInputAction.done,
+              autoValidateMode: AutovalidateMode.onUserInteraction,
+              prefixIcon: SvgPicture.asset(AppIcons.icLock),
+              onSubmitted: (_) => cubit.login(context),
+              enabled: cubit.isLoading(context) ? false : true,
+              validator: (value) => context.validator.validatePassword(value),
+            ),
           ],
         );
       },
-      child: InputTextWidget(
-        controller: cubit.password,
-        isPassword: true,
-        hintText: context.strings.password,
-        textInputAction: TextInputAction.done,
-        autoValidateMode: AutovalidateMode.onUserInteraction,
-        prefixIcon: SvgPicture.asset(AppIcons.icLock),
-        onSubmitted: (_) => cubit.login(context),
-        enabled: cubit.isLoading(context) ? false : true,
-        validator: (value) => context.validator.validatePassword(value),
-      ),
     );
   }
 }

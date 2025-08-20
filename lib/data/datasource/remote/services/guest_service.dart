@@ -45,6 +45,9 @@ abstract class GuestService {
     @Body() MoveDeleteParams params,
   );
 
+  @DELETE(epGuestsReset)
+  Future<HttpResponse<BaseResponse>> resetGuests();
+
   @POST(epGuestSearch)
   Future<HttpResponse<GenericResponse<PaginationData<Guest>>>> searchGuest(
     @Query(qkPage) int page,

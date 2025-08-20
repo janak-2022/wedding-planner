@@ -800,6 +800,12 @@ class English implements Translation {
       'Are you sure you want to delete this Guests? This action cannot be undone.';
 
   @override
+  String get resetGuestList => 'Reset Guest List';
+
+  @override
+  String get resetGuestsMessage => 'Are you sure you want to reset the entire guest list? This action cannot be undone.';
+
+  @override
   String get addFromContact => 'Add from Contacts';
 
   @override

@@ -10,6 +10,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     this.onClose,
     this.automaticallyDrawer = false,
     this.automaticallyBackButton = true,
+    this.automaticallyResetButton = false,
     this.onFilter,
     this.actions = const [],
   });
@@ -19,6 +20,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback? onClose;
   final bool automaticallyDrawer;
   final bool automaticallyBackButton;
+  final bool automaticallyResetButton;
   final void Function(MenuType type)? onFilter;
   final List<Widget> actions;
 
@@ -56,7 +58,10 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
         if (onFilter != null)
           IconButton(
             onPressed: () async {
-              final result = await showMenuDialog(context);
+              final result = await showMenuDialog(
+                context,
+                automaticallyResetButton,
+              );
               onFilter?.call(result ?? MenuType.none);
             },
             icon: SvgPicture.asset(AppIcons.icBottomMenu),

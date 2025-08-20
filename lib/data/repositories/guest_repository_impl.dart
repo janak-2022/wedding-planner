@@ -105,6 +105,18 @@ class GuestRepositoryImpl implements GuestRepository {
   }
 
   @override
+  ResultFuture<BaseResponse> resetGuests() async {
+    try {
+      final result = await _dataSource.resetGuests();
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
   ResultFuture<PaginationData<Guest>> searchGuest(
     PaginationParams params,
   ) async {

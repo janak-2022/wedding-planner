@@ -280,6 +280,7 @@ void _diUseCases() {
   _registerSingleton(() => GetGuestUC(sl()));
   _registerSingleton(() => MoveGuestsUC(sl()));
   _registerSingleton(() => DeleteGuestsUC(sl()));
+  _registerSingleton(() => ResetGuestsUC(sl()));
   _registerSingleton(() => GetGuestAnalyticsUC(sl()));
   _registerSingleton(() => SearchGuestUC(sl()));
 
@@ -394,7 +395,7 @@ void _diPresentations() {
   _registerFactory(() => SearchChecklistCubit(sl(), sl()));
 
   // GuestList Cubit
-  _registerFactory(() => GuestsCubit(sl(), sl(), sl(), sl(), sl()));
+  _registerFactory(() => GuestsCubit(sl(), sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => SearchGuestCubit(sl(), sl()));
 

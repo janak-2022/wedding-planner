@@ -511,6 +511,10 @@ abstract interface class Translation {
 
   String get deleteGuestMessage;
 
+  String get resetGuestList;
+
+  String get resetGuestsMessage;
+
   String get addFromContact;
 
   String get addManually;

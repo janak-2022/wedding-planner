@@ -808,6 +808,13 @@ class German implements Translation {
       'Bist du sicher, dass du diesen Gast löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.';
 
   @override
+  String get resetGuestList => 'Reset Guest List';
+
+  @override
+  String get resetGuestsMessage =>
+      'Are you sure you want to reset the entire guest list? This action cannot be undone.';
+
+  @override
   String get addFromContact => 'Aus Kontakten hinzufügen';
 
   @override

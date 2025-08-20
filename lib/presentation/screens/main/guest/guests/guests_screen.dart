@@ -9,7 +9,8 @@ class GuestsScreen extends StatefulWidget {
   State<GuestsScreen> createState() => _GuestListScreenState();
 }
 
-class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProviderStateMixin {
+class _GuestListScreenState extends State<GuestsScreen>
+    with SingleTickerProviderStateMixin {
   TabController? _tabController;
 
   final _tabKeys = List.generate(2, (_) => GlobalKey());
@@ -25,8 +26,10 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
       if (cubit.status.value.isEmpty) cubit.getGuests(tab: GuestTabs.status);
       if (cubit.table.value.isEmpty) cubit.getGuests(tab: GuestTabs.table);
       if (cubit.menu.value.isEmpty) cubit.getGuests(tab: GuestTabs.menu);
-      if (cubit.relationship.value.isEmpty) cubit.getGuests(tab: GuestTabs.relationship);
-      if (cubit.accommodation.value.isEmpty) cubit.getGuests(tab: GuestTabs.accommodation);
+      if (cubit.relationship.value.isEmpty)
+        cubit.getGuests(tab: GuestTabs.relationship);
+      if (cubit.accommodation.value.isEmpty)
+        cubit.getGuests(tab: GuestTabs.accommodation);
     });
   }
 
@@ -66,6 +69,9 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
             }
           },
         );
+        break;
+      case MenuType.reset:
+        cubit.onResetGuests(context);
         break;
       case MenuType.export:
         final result = await showExportFileAlert(context);
@@ -109,7 +115,10 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
                         ? '${context.strings.selected} ($count)'
                         : context.strings.guestList,
                     automaticallyDrawer: true,
-                    onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
+                    automaticallyResetButton: true,
+                    onFilter: snapshot
+                        ? null
+                        : (type) => _onMenuChanged(context, type),
                     onClose: !snapshot
                         ? null
                         : () {
@@ -139,26 +148,35 @@ class _GuestListScreenState extends State<GuestsScreen> with SingleTickerProvide
                     builder: (context, state) {
                       return Container(
                         height: kToolbarHeight - 15,
-                        decoration: BoxDecoration(color: AppColors.cTabBackground),
+                        decoration: BoxDecoration(
+                          color: AppColors.cTabBackground,
+                        ),
                         child: TabBar(
                           controller: _tabController,
                           isScrollable: true,
                           tabs: List.generate(tabs.length, (index) {
                             return index == 0 || index == 3
                                 ? RectShowcaseWidget(
-                                    showcaseKey: index == 0 ? _tabKeys.first : _tabKeys.last,
+                                    showcaseKey: index == 0
+                                        ? _tabKeys.first
+                                        : _tabKeys.last,
                                     title: tabs[index].localizedValue(context),
                                     description: index == 0
                                         ? descriptions.first
                                         : descriptions.last,
                                     controller: controller,
-                                    child: Tab(text: tabs[index].localizedValue(context)),
+                                    child: Tab(
+                                      text: tabs[index].localizedValue(context),
+                                    ),
                                   )
-                                : Tab(text: tabs[index].localizedValue(context));
+                                : Tab(
+                                    text: tabs[index].localizedValue(context),
+                                  );
                           }),
                           onTap: (index) {
                             if (state.isLoading) {
-                              _tabController?.index = _tabController?.previousIndex ?? 0;
+                              _tabController?.index =
+                                  _tabController?.previousIndex ?? 0;
                             } else {
                               if (cubit.tab.value != tabs[index]) {
                                 cubit.tab.value = tabs[index];

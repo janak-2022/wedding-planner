@@ -172,6 +172,38 @@ Future<bool?> showInvitationInformationDialog(
   );
 }
 
+Future<bool?> showResetConfirmationDialog(
+  BuildContext context, {
+  required String message,
+}) {
+  return showCustomDialog(
+    context,
+    icon: AppIcons.icDelete,
+    iconColor: AppColors.cRed,
+    title: context.strings.reset,
+    message: message,
+    actions: Row(
+      children: [
+        Expanded(
+          child: ButtonWidget.outline(
+            text: context.strings.cancel,
+            autoResize: false,
+            onPressed: () => context.pop(false),
+          ),
+        ),
+        SizedBox(width: 10),
+        Expanded(
+          child: ButtonWidget.elevated(
+            text: context.strings.reset,
+            autoResize: false,
+            onPressed: () => context.pop(true),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
 Future<bool?> showDeleteConfirmationDialog(
   BuildContext context, {
   required String message,
@@ -262,10 +294,10 @@ Future<bool?> showDeleteAccountDialog(BuildContext context) {
   );
 }
 
-Future<MenuType?> showMenuDialog(BuildContext context) async {
+Future<MenuType?> showMenuDialog(BuildContext context, bool reset) async {
   return await showBottomSheetDialog<MenuType>(
     context,
-    child: MenuBottomSheetWidget(),
+    child: MenuBottomSheetWidget(reset: reset),
     isScrollControlled: false,
     isDraggable: false,
   );
