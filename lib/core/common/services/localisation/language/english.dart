@@ -1613,6 +1613,9 @@ class English implements Translation {
   String get createCountdown => 'Create Countdown';
 
   @override
+  String get editCountdown => 'Edit Countdown';
+
+  @override
   String get dateAndTime => 'Date & Time';
 
   @override

@@ -1027,6 +1027,8 @@ abstract interface class Translation {
 
   String get createCountdown;
 
+  String get editCountdown;
+
   String get dateAndTime;
 
   String get chooseLayout;

@@ -53,6 +53,14 @@ class ProfileCubit extends Cubit<ProfileState> {
     );
   }
 
+  void invalidateProfile() {
+    final data = state.maybeWhen(success: (data) => data, orElse: () => null);
+    if (data != null) {
+      emit(ProfileState.loading());
+      Future.microtask(() => emit(ProfileState.success(data.copyWith())));
+    }
+  }
+
   Future<void> getProfile() async {
     emit(ProfileState.loading());
     (await _getProfileUC()).fold(

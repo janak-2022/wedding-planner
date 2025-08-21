@@ -11,7 +11,6 @@ class CreateCountdownScreen extends StatefulWidget {
 }
 
 class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
-
   @override
   void initState() {
     super.initState();
@@ -25,97 +24,107 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
     return BlocBuilder<CreateCountdownCubit, CreateCountdownState>(
       builder: (context, state) {
         return ScaffoldWidget(
-          appBar: AppBarWidget(title: context.strings.createCountdown),
-          bottomNavigationBar: _ButtonContainerWidget(),
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-            child: Form(
-              key: cubit.formKey,
-              child: ValueListenableBuilder(
-                valueListenable: cubit.data,
-                child: InputTextWidget(
-                  controller: cubit.title,
-                  hintText: context.strings.title,
-                  textInputAction: TextInputAction.done,
-                  autoValidateMode: AutovalidateMode.onUserInteraction,
-                  textCapitalization: TextCapitalization.words,
-                  inputFormatters: [CapitalizeWordsFormatter()],
-                  prefixIcon: SvgPicture.asset(AppIcons.icEvent),
-                  validator: (value) => context.validator.validateEmptyField(
-                    value,
-                    context.strings.erTitleEmpty,
+          appBar: AppBarWidget(
+            title: cubit.data.value.id.isNotEmpty
+                ? context.strings.editCountdown
+                : context.strings.createCountdown,
+          ),
+          bottomNavigationBar: state.maybeWhen(
+            loading: () => SizedBox.shrink(),
+            orElse: () => _ButtonContainerWidget(),
+          ),
+          body: state.maybeWhen(
+            loading: () => Center(child: LoadingWidget()),
+            orElse: () => SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+              child: Form(
+                key: cubit.formKey,
+                child: ValueListenableBuilder(
+                  valueListenable: cubit.data,
+                  child: InputTextWidget(
+                    controller: cubit.title,
+                    hintText: context.strings.title,
+                    textInputAction: TextInputAction.done,
+                    autoValidateMode: AutovalidateMode.onUserInteraction,
+                    textCapitalization: TextCapitalization.words,
+                    inputFormatters: [CapitalizeWordsFormatter()],
+                    prefixIcon: SvgPicture.asset(AppIcons.icEvent),
+                    validator: (value) => context.validator.validateEmptyField(
+                      value,
+                      context.strings.erTitleEmpty,
+                    ),
                   ),
+                  builder: (_, snapshot, child) {
+                    return Column(
+                      children: [
+                        child ?? SizedBox.shrink(),
+                        const SizedBox(height: 10),
+                        _DateTimeWidget(date: snapshot.date),
+                        const SizedBox(height: 10),
+                        _LayoutWidget(layout: snapshot.layout),
+                        const SizedBox(height: 10),
+                        _AttachmentWidget(cover: snapshot.cover),
+                        const SizedBox(height: 10),
+                        InputTextWidget(
+                          controller: TextEditingController(
+                            text: context.strings.showOnDashboard,
+                          ),
+                          hintText: context.strings.showOnDashboard,
+                          suffixIcon: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: SwitchWidget(
+                              value: snapshot.dashboard,
+                              onChanged: (value) {
+                                cubit.data.value = snapshot.copyWith(
+                                  dashboard: value,
+                                );
+                              },
+                            ),
+                          ),
+                          onTap: () {},
+                        ),
+                        const SizedBox(height: 10),
+                        InputTextWidget(
+                          controller: TextEditingController(
+                            text: context.strings.showInWidget,
+                          ),
+                          hintText: context.strings.showInWidget,
+                          suffixIcon: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: SwitchWidget(
+                              value: snapshot.widget,
+                              onChanged: (value) {
+                                cubit.data.value = snapshot.copyWith(
+                                  widget: value,
+                                );
+                              },
+                            ),
+                          ),
+                          onTap: () {},
+                        ),
+                        const SizedBox(height: 10),
+                        InputTextWidget(
+                          controller: TextEditingController(
+                            text: context.strings.enableNotification,
+                          ),
+                          hintText: context.strings.enableNotification,
+                          suffixIcon: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: SwitchWidget(
+                              value: snapshot.notification,
+                              onChanged: (value) {
+                                cubit.data.value = snapshot.copyWith(
+                                  notification: value,
+                                );
+                              },
+                            ),
+                          ),
+                          onTap: () {},
+                        ),
+                      ],
+                    );
+                  },
                 ),
-                builder: (_, snapshot, child) {
-                  return Column(
-                    children: [
-                      child ?? SizedBox.shrink(),
-                      const SizedBox(height: 10),
-                      _DateTimeWidget(date: snapshot.date),
-                      const SizedBox(height: 10),
-                      _LayoutWidget(layout: snapshot.layout),
-                      const SizedBox(height: 10),
-                      _AttachmentWidget(cover: snapshot.cover),
-                      const SizedBox(height: 10),
-                      InputTextWidget(
-                        controller: TextEditingController(
-                          text: context.strings.showOnDashboard,
-                        ),
-                        hintText: context.strings.showOnDashboard,
-                        suffixIcon: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: SwitchWidget(
-                            value: snapshot.dashboard,
-                            onChanged: (value) {
-                              cubit.data.value = snapshot.copyWith(
-                                dashboard: value,
-                              );
-                            },
-                          ),
-                        ),
-                        onTap: () {},
-                      ),
-                      const SizedBox(height: 10),
-                      InputTextWidget(
-                        controller: TextEditingController(
-                          text: context.strings.showInWidget,
-                        ),
-                        hintText: context.strings.showInWidget,
-                        suffixIcon: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: SwitchWidget(
-                            value: snapshot.widget,
-                            onChanged: (value) {
-                              cubit.data.value = snapshot.copyWith(
-                                widget: value,
-                              );
-                            },
-                          ),
-                        ),
-                        onTap: () {},
-                      ),
-                      const SizedBox(height: 10),
-                      InputTextWidget(
-                        controller: TextEditingController(
-                          text: context.strings.enableNotification,
-                        ),
-                        hintText: context.strings.enableNotification,
-                        suffixIcon: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: SwitchWidget(
-                            value: snapshot.notification,
-                            onChanged: (value) {
-                              cubit.data.value = snapshot.copyWith(
-                                notification: value,
-                              );
-                            },
-                          ),
-                        ),
-                        onTap: () {},
-                      ),
-                    ],
-                  );
-                },
               ),
             ),
           ),

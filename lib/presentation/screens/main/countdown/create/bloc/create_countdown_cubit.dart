@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -12,11 +11,13 @@ part 'create_countdown_state.dart';
 
 class CreateCountdownCubit extends Cubit<CreateCountdownState> {
   CreateCountdownCubit(
+    this._getCountdownUC,
     this._createCountdownUC,
     this._updateCountdownUC,
     this._deleteCountdownUC,
   ) : super(const CreateCountdownState.initial());
 
+  final GetCountdownUC _getCountdownUC;
   final CreateCountdownUC _createCountdownUC;
   final UpdateCountdownUC _updateCountdownUC;
   final DeleteCountdownUC _deleteCountdownUC;
@@ -29,6 +30,22 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
   void init(BuildContext context) {
     data.value = context.getExtras<Countdown>() ?? Countdown();
     title.text = data.value.title;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _getCountdownDetails(context, data.value.id);
+    });
+  }
+
+  Future<void> _getCountdownDetails(BuildContext context, String id) async {
+    emit(const CreateCountdownState.loading());
+    (await _getCountdownUC(id)).fold(
+      (error) => emit(const CreateCountdownState.failed()),
+      (response) {
+        if (response.data != null) {
+          data.value = response.data ?? data.value;
+        }
+        emit(const CreateCountdownState.success());
+      },
+    );
   }
 
   void onSelectTemplate(BuildContext context, {TemplateType? template}) {
@@ -61,6 +78,7 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
             emit(CreateCountdownState.failed());
           },
           (response) {
+            context.read<ProfileCubit>().invalidateProfile();
             emit(const CreateCountdownState.success());
             context.pop(response.data);
           },
@@ -72,6 +90,7 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
             emit(CreateCountdownState.failed());
           },
           (response) {
+            context.read<ProfileCubit>().invalidateProfile();
             emit(const CreateCountdownState.success());
             context.pop(response.data);
           },

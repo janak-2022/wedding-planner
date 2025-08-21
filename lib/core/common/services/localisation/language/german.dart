@@ -1640,6 +1640,9 @@ class German implements Translation {
   String get createCountdown => 'Countdown erstellen';
 
   @override
+  String get editCountdown => 'Edit Countdown';
+
+  @override
   String get dateAndTime => 'Datum & Uhrzeit';
 
   @override
