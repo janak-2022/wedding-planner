@@ -41,4 +41,13 @@ class HomeCubit extends Cubit<HomeState> {
       }
     }
   }
+
+  Future<void> onCountdownDetails(BuildContext context, HomeData data) async {
+    final item = data.countdown;
+    CreateCountdownRoute($extra: item).push<Countdown>(context).then((result) {
+      if (result != null) {
+        emit(HomeState.success(data.copyWith(countdown: result)));
+      }
+    });
+  }
 }

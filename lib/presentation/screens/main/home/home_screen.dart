@@ -57,8 +57,12 @@ class _HomeScreenState extends State<HomeScreen> {
                         left: 20,
                         right: 20,
                         bottom: 60,
-                        child: CountdownTimerWidget(
-                          date: data.countdown.date ?? DateTime.now(),
+                        child: InkWell(
+                          splashColor: Colors.transparent,
+                          onTap: () => cubit.onCountdownDetails(context, data),
+                          child: CountdownTimerWidget(
+                            date: data.countdown.date ?? DateTime.now(),
+                          ),
                         ),
                       ),
                       expandedHeight: 260,
@@ -68,9 +72,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         return Padding(
                           padding: const EdgeInsets.only(right: 10),
                           child: IconButton(
-                            onPressed: () {
-                              NotificationsRoute().push<void>(context);
-                            },
+                            onPressed: () =>
+                                NotificationsRoute().push<void>(context),
                             icon: SvgPicture.asset(
                               collapsed
                                   ? AppIcons.icNotificationBlack
