@@ -436,6 +436,7 @@ void _diPresentations() {
   _registerFactory(() => FeedbackCubit(sl()));
   _registerFactory(() => FeatureRequestCubit(sl()));
   _registerFactory(() => NotificationCubit());
+  _registerFactory(() => SubscriptionCubit());
   _registerFactory(() => EarningsCubit());
   _registerFactory(() => NotesCubit(sl()));
   _registerFactory(() => NoteDetailsCubit(sl(), sl()));

@@ -66,7 +66,7 @@ class _CountdownScreenState extends State<CountdownScreen> {
                     viewportFraction: 0.85,
                     enlargeFactor: 0.2,
                     enlargeCenterPage: true,
-                    enableInfiniteScroll: true,
+                    enableInfiniteScroll: false,
                     onPageChanged: (index, reason) {},
                   ),
                 );

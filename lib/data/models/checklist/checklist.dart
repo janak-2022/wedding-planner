@@ -25,6 +25,7 @@ abstract class Checklist with _$Checklist {
     @Default('') String note,
     @Default([]) List<String> attachments,
     @Default([]) List<DropDown> tag,
+    @Default([]) List<String> subtask,
     @JsonKey(includeFromJson: false, includeToJson: false)
     @Default(false)
     bool selected,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class SubscriptionScreen extends StatefulWidget {
@@ -16,6 +17,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
   @override
   void initState() {
     super.initState();
+    context.read<SubscriptionCubit>().init();
     _tabController = TabController(length: 3, vsync: this);
   }
 

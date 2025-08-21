@@ -467,7 +467,10 @@ class SubscriptionRoute extends GoRouteData with _$SubscriptionRoute {
 
   @override
   Widget build(BuildContext context, GoRouterState state) {
-    return sl<SubscriptionScreen>();
+    return BlocProvider(
+      create: (context) => sl<SubscriptionCubit>(),
+      child: sl<SubscriptionScreen>(),
+    );
   }
 }
 

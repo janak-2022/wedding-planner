@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class SubscriptionLifetimeWidget extends StatelessWidget {
@@ -6,6 +7,8 @@ class SubscriptionLifetimeWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<SubscriptionCubit>();
+
     final items = [
       'RSVP Management',
       'Monthly newsletters',
@@ -97,7 +100,7 @@ class SubscriptionLifetimeWidget extends StatelessWidget {
                     ButtonWidget.elevated(
                       text: 'Choose Plan',
                       autoResize: false,
-                      onPressed: () {},
+                      onPressed: () => cubit.onLifetimePurchase(context),
                     ),
                     SizedBox(height: 10),
                   ],

@@ -280,6 +280,7 @@ class _CheckListNotesWidget extends StatelessWidget {
       hintText: context.strings.notes,
       prefixIcon: SvgPicture.asset(AppIcons.icNote),
       textInputAction: TextInputAction.next,
+      maxLength: 400,
     );
   }
 }
