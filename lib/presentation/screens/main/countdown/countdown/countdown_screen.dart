@@ -10,6 +10,8 @@ class CountdownScreen extends StatefulWidget {
 }
 
 class _CountdownScreenState extends State<CountdownScreen> {
+  final currentPage = ValueNotifier(0);
+
   @override
   void initState() {
     super.initState();
@@ -52,23 +54,38 @@ class _CountdownScreenState extends State<CountdownScreen> {
                   );
                 }
 
-                return CarouselSlider.builder(
-                  itemCount: items.length,
-                  itemBuilder: (context, index, _) {
-                    return _CountdownItemWidget(
-                      key: ValueKey(items[index].id),
-                      item: items[index],
-                    );
-                  },
-                  options: CarouselOptions(
-                    height: size.height * 0.7,
-                    autoPlay: false,
-                    viewportFraction: 0.85,
-                    enlargeFactor: 0.2,
-                    enlargeCenterPage: true,
-                    enableInfiniteScroll: false,
-                    onPageChanged: (index, reason) {},
-                  ),
+                return Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    CarouselSlider.builder(
+                      itemCount: items.length,
+                      itemBuilder: (context, index, _) {
+                        return _CountdownItemWidget(
+                          key: ValueKey(items[index].id),
+                          item: items[index],
+                        );
+                      },
+                      options: CarouselOptions(
+                        height: size.height * 0.7,
+                        autoPlay: false,
+                        viewportFraction: 0.85,
+                        enlargeFactor: 0.2,
+                        enlargeCenterPage: true,
+                        enableInfiniteScroll: false,
+                        onPageChanged: (index, reason) =>
+                            currentPage.value = index,
+                      ),
+                    ),
+                    Expanded(
+                      child: Align(
+                        alignment: Alignment.center,
+                        child: _CountdownIndicatorWidget(
+                          totalPages: items.length,
+                          currentPage: currentPage,
+                        ),
+                      ),
+                    ),
+                  ],
                 );
               },
               orElse: () => SizedBox.shrink(),
@@ -121,6 +138,43 @@ class _CountdownItemWidget extends StatelessWidget {
         onPressed: () => cubit.onCreateCountdown(context, item),
       ),
       none: () => SizedBox.shrink(),
+    );
+  }
+}
+
+class _CountdownIndicatorWidget extends StatelessWidget {
+  const _CountdownIndicatorWidget({
+    required this.totalPages,
+    required this.currentPage,
+  });
+
+  final int totalPages;
+  final ValueNotifier<int> currentPage;
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<int>(
+      valueListenable: currentPage,
+      builder: (context, page, _) {
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List.generate(
+            totalPages,
+            (index) => AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              margin: const EdgeInsets.symmetric(horizontal: 4),
+              width: page == index ? 10 : 6,
+              height: page == index ? 10 : 6,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: page == index
+                    ? Theme.of(context).primaryColor
+                    : Colors.grey.shade300,
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
