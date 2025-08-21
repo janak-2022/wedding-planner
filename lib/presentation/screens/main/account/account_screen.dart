@@ -18,9 +18,7 @@ class AccountScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.myProfile,
                   icon: AppIcons.icPersonMale,
-                  onMenuTap: () {
-                    ProfileRoute().push<void>(context);
-                  },
+                  onMenuTap: () => ProfileRoute().push<void>(context),
                 ),
                 BuildMenuItem(
                   label: context.strings.mySubscriptionPlan,
@@ -49,7 +47,7 @@ class AccountScreen extends StatelessWidget {
               ),
               onTap: () async {
                 final result = await showBuyPremiumAlert(context);
-                if(result == true){
+                if (result == true) {
                   SubscriptionRoute().push<void>(context);
                 }
               },

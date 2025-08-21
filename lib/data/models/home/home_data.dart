@@ -10,11 +10,11 @@ abstract class HomeData with _$HomeData {
   const HomeData._();
 
   const factory HomeData({
+    Countdown? countdown,
     @Default(BudgetCount()) BudgetCount budgetCount,
     @Default(ChecklistCount()) ChecklistCount checklistCount,
     @Default(GuestCount()) GuestCount guestCount,
     @Default(SupplierCount()) SupplierCount supplierCount,
-    @Default(Countdown()) Countdown countdown,
     @Default([]) List<Checklist> checklists,
     @Default([]) List<Timetable> timeTable,
     @Default([]) List<Blog> blogs,

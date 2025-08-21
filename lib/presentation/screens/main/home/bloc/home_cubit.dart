@@ -20,9 +20,7 @@ class HomeCubit extends Cubit<HomeState> {
     emit(refresh ? HomeState.refresh() : HomeState.loading());
 
     (await _getHomeUC()).fold(
-      (error) {
-        emit(HomeState.failed());
-      },
+      (error) => emit(HomeState.failed()),
       (response) {
         emit(HomeState.success(response.data ?? HomeData()));
       },
@@ -43,11 +41,16 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   Future<void> onCountdownDetails(BuildContext context, HomeData data) async {
-    final item = data.countdown;
-    CreateCountdownRoute($extra: item).push<Countdown>(context).then((result) {
-      if (result != null) {
-        emit(HomeState.success(data.copyWith(countdown: result)));
-      }
-    });
+    if (data.countdown != null) {
+      CreateCountdownRoute(
+        $extra: data.countdown,
+      ).push<Countdown>(context).then((result) {
+        if (result != null) {
+          emit(HomeState.success(data.copyWith(countdown: result)));
+        }
+      });
+    } else {
+      ProfileRoute().push<void>(context);
+    }
   }
 }
