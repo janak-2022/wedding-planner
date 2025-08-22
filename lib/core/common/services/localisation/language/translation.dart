@@ -1304,4 +1304,6 @@ abstract interface class Translation {
   String get yearly;
 
   String get lifetime;
+
+  String get restorePurchase;
 }

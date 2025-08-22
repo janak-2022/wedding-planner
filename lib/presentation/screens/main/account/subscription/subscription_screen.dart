@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class SubscriptionScreen extends StatefulWidget {
@@ -23,6 +24,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<SubscriptionCubit>();
+
     final size = MediaQuery.of(context).size;
 
     return ScaffoldWidget(
@@ -83,13 +86,31 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
               );
             },
             options: CarouselOptions(
-              height: size.height * 0.7,
+              height: size.height * 0.65,
               viewportFraction: 0.75,
               enableInfiniteScroll: false,
               onPageChanged: (index, reason) =>
                   _tabController?.animateTo(index),
             ),
           ),
+          Expanded(
+            child: Center(
+              child: TextButton.icon(
+                onPressed: () => cubit.onRestorePurchase(),
+                iconAlignment: IconAlignment.start,
+                label: Text(context.strings.restorePurchase),
+                icon: Icon(Icons.refresh),
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.blueAccent,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  textStyle: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                  padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10)
+                ),
+              ),
+            ),
+          )
         ],
       ),
     );

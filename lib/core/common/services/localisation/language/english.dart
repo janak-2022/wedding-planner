@@ -2079,4 +2079,7 @@ class English implements Translation {
 
   @override
   String get lifetime => 'Lifetime';
+
+  @override
+  String get restorePurchase => 'Restore Purchase';
 }
