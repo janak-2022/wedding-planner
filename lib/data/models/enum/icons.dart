@@ -11,11 +11,11 @@ enum IconType {
 
   const IconType(this.icon, this.title);
 
-  static IconType? fromName(String title) {
+  static IconType fromName(String name) {
     try {
-      return IconType.values.firstWhere((e) => e.title == title);
+      return IconType.values.firstWhere((e) => e.name == name);
     } catch (_) {
-      return null;
+      return IconType.green;
     }
   }
 

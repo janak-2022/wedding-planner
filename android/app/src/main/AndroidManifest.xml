@@ -32,9 +32,9 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round">
 
-        <service
-            android:name="com.solusibejo.flutter_dynamic_icon_plus.FlutterDynamicIconPlusService"
-            android:stopWithTask="false" />
+        <!-- <service
+             android:name="com.solusibejo.flutter_dynamic_icon_plus.FlutterDynamicIconPlusService"
+             android:stopWithTask="false" />-->
 
         <activity
             android:name=".MainActivity"
@@ -50,12 +50,6 @@
             <meta-data
                 android:name="io.flutter.embedding.android.NormalTheme"
                 android:resource="@style/NormalTheme" />
-
-            <!-- Existing launcher intent-filter -->
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
 
             <!-- 🔥 REQUIRED for Sign in with Apple on Android -->
             <intent-filter android:autoVerify="true">
@@ -87,6 +81,19 @@
                 android:value="true" />
 
         </activity>
+
+        <activity-alias
+            android:name=".green"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
 
         <activity-alias
             android:name=".blue"
