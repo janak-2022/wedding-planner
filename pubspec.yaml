@@ -164,3 +164,19 @@ flutter:
           weight: 400
         - asset: assets/fonts/OleoScript-Bold.ttf
           weight: 700
+
+    - family: Jaro
+      fonts:
+        - asset: assets/fonts/Jaro-Regular.ttf
+
+    - family: IstokWeb
+      fonts:
+        - asset: assets/fonts/IstokWeb-Regular.ttf
+
+    - family: Italianno
+      fonts:
+        - asset: assets/fonts/Italianno-Regular.ttf
+
+    - family: OleoScriptSwashCaps
+      fonts:
+        - asset: assets/fonts/OleoScriptSwashCaps-Bold.ttf

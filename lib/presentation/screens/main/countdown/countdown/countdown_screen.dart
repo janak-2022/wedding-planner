@@ -171,7 +171,7 @@ class _CountdownItemWidget extends StatelessWidget {
       template8: () => CountdownTemplateCoverWidget(
         key: ValueKey(item.id),
         item: item,
-        content: CountdownTemplateWidget3(item: item),
+        content: CountdownTemplateWidget8(item: item),
       ),
       none: () => SizedBox.shrink(),
     );

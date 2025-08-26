@@ -195,4 +195,8 @@ class AppFonts {
   static const String oldStandardTT = 'OldStandardTT';
   static const String originalSurfer = 'OriginalSurfer';
   static const String oleoScript = 'OleoScript';
+  static const String jaro = 'Jaro';
+  static const String istokWeb = 'IstokWeb';
+  static const String italianno = 'Italianno';
+  static const String oleoScriptSwashCaps = 'OleoScriptSwashCaps';
 }
