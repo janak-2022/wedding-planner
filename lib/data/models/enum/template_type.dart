@@ -7,6 +7,8 @@ enum TemplateType {
   template4(AppImages.impTemplate4),
   template5(AppImages.impTemplate5),
   template6(AppImages.impTemplate6),
+  template7(AppImages.impTemplate7),
+  template8(AppImages.impTemplate8),
   none('');
 
   final String cover;
@@ -28,6 +30,8 @@ enum TemplateType {
     required T Function() template4,
     required T Function() template5,
     required T Function() template6,
+    required T Function() template7,
+    required T Function() template8,
     required T Function() none,
   }) {
     switch (this) {
@@ -43,6 +47,10 @@ enum TemplateType {
         return template5();
       case TemplateType.template6:
         return template6();
+      case TemplateType.template7:
+        return template7();
+      case TemplateType.template8:
+        return template8();
       case TemplateType.none:
         return none();
     }

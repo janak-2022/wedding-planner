@@ -31,7 +31,9 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
     data.value = context.getExtras<Countdown>() ?? Countdown();
     title.text = data.value.title;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _getCountdownDetails(context, data.value.id);
+      if (data.value.id.isNotEmpty) {
+        _getCountdownDetails(context, data.value.id);
+      }
     });
   }
 

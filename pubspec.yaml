@@ -157,3 +157,10 @@ flutter:
     - family: OriginalSurfer
       fonts:
         - asset: assets/fonts/OriginalSurfer-Regular.ttf
+
+    - family: OleoScript
+      fonts:
+        - asset: assets/fonts/OleoScript-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/OleoScript-Bold.ttf
+          weight: 700

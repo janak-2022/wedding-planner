@@ -6,3 +6,4 @@ export 'countdown_template_widget_3.dart';
 export 'countdown_template_widget_4.dart';
 export 'countdown_template_widget_5.dart';
 export 'countdown_template_widget_6.dart';
+export 'countdown_template_widget_7.dart';

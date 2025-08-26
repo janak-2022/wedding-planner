@@ -171,6 +171,8 @@ class AppImages {
   static const impTemplate4 = 'assets/images/img_template_4.png';
   static const impTemplate5 = 'assets/images/img_template_5.png';
   static const impTemplate6 = 'assets/images/img_template_6.png';
+  static const impTemplate7 = 'assets/images/img_template_7.png';
+  static const impTemplate8 = 'assets/images/img_template_8.png';
 
   static const imgFeatureRequest = 'assets/images/img_feature_request.png';
   static const imgAboutUsCover = 'assets/images/img_about_us_cover.jpg';
@@ -192,4 +194,5 @@ class AppFonts {
   static const String lusitana = 'Lusitana';
   static const String oldStandardTT = 'OldStandardTT';
   static const String originalSurfer = 'OriginalSurfer';
+  static const String oleoScript = 'OleoScript';
 }
