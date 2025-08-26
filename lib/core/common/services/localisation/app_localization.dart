@@ -81,11 +81,10 @@ class AppLocalizationsDelegate extends LocalizationsDelegate<Translation> {
 
   Future<Translation> _load(Locale locale) async {
     switch (locale.languageCode) {
+      case 'fr':
+        return sl<French>();
       case 'de':
         return sl<German>();
-
-      /*case 'fr':
-        return sl<French>();
       case 'es':
         return sl<Spanish>();
       case 'nl':
@@ -93,7 +92,7 @@ class AppLocalizationsDelegate extends LocalizationsDelegate<Translation> {
       case 'it':
         return sl<Italian>();
       case 'ru':
-        return sl<Russian>();*/
+        return sl<Russian>();
       default:
         return sl<English>();
     }

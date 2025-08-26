@@ -2,810 +2,802 @@ import 'package:perfect_wedding_planner/index.dart';
 
 class German implements Translation {
   @override
-  String get appName => 'Perfekter Hochzeitsplaner';
+  String get appName => 'Perfect Wedding Planner';
 
   @override
   String get splashSubtitle =>
-      'Wir freuen uns, deinen aufregendsten Tag mit dir zu planen';
+      'We are happy to plan your most exiting day with you';
 
   @override
-  String get yes => 'Ja';
+  String get yes => 'Yes';
 
   @override
-  String get no => 'Nein';
+  String get no => 'No';
 
   @override
-  String get yesDelete => 'Ja, löschen';
+  String get yesDelete => 'Yes, Delete';
 
   @override
-  String get cancel => 'Abbrechen';
+  String get cancel => 'Cancel';
 
   @override
-  String get logout => 'Abmelden';
+  String get logout => 'Logout';
 
   @override
   String get logoutMessage =>
-      'Oh nein! Du gehst... Bist du sicher, dass du dich abmelden möchtest?';
+      'Oh no! You\'re leaving...Are you sure you want to logout?';
 
   @override
-  String get erPhoneNumberEmpty => 'Telefonnummer darf nicht leer sein.';
+  String get erPhoneNumberEmpty => 'Phone number cannot be empty.';
 
   @override
-  String get erPhoneNumberInvalid =>
-      'Bitte gib eine gültige Telefonnummer ein.';
+  String get erPhoneNumberInvalid => 'Please enter a valid phone number.';
 
   @override
-  String get erNameEmpty => 'Name darf nicht leer sein.';
+  String get erNameEmpty => 'Name cannot be empty.';
 
   @override
-  String get erFirstNameEmpty => 'Bitte gib den Vornamen ein.';
+  String get erFirstNameEmpty => 'Please enter first name.';
 
   @override
-  String get erLastNameEmpty => 'Bitte gib den Nachnamen ein.';
+  String get erLastNameEmpty => 'Please enter last name.';
 
   @override
-  String get erEmailEmpty => 'E-Mail darf nicht leer sein.';
+  String get erEmailEmpty => 'Email cannot be empty.';
 
   @override
-  String get erEmailInvalid => 'Bitte gib eine gültige E-Mail-Adresse ein.';
+  String get erEmailInvalid => 'Please enter a valid email address.';
 
   @override
-  String get erPasswordEmpty => 'Passwort darf nicht leer sein.';
+  String get erPasswordEmpty => 'Password cannot be empty.';
 
   @override
   String get erPasswordInvalid =>
-      'Das Passwort muss mindestens 8 Zeichen lang sein, mindestens einen Großbuchstaben, einen Kleinbuchstaben, eine Zahl und ein Sonderzeichen enthalten.';
+      'Password must be at least 8 characters long, with at least one uppercase letter, one lowercase letter, one number, and one special character.';
 
   @override
-  String get erNewPasswordEmpty => 'Neues Passwort darf nicht leer sein';
+  String get erNewPasswordEmpty => 'New password cannot be empty';
 
   @override
   String get erNewPasswordSameAsOld =>
-      'Neues Passwort darf nicht mit dem alten Passwort übereinstimmen';
+      'New password cannot be same as old password';
 
   @override
-  String get signupTitle => 'Erstelle dein Konto';
+  String get signupTitle => 'Create your account';
 
   @override
   String get signupSubtitle =>
-      'Willkommen beim Perfekten Hochzeitsplaner. Bitte erstelle ein Konto, um fortzufahren';
+      'Welcome to Perfect Wedding Planner. PLease create an account to continue';
 
   @override
   String get name => 'Name';
 
   @override
-  String get email => 'E-Mail';
+  String get email => 'Email';
 
   @override
-  String get password => 'Passwort';
+  String get password => 'Password';
 
   @override
-  String get confirmPassword => 'Passwort bestätigen';
+  String get confirmPassword => 'Confirm Password';
 
   @override
-  String get newPassword => 'Neues Passwort';
+  String get newPassword => 'New Password';
 
   @override
-  String get oldPassword => 'Altes Passwort';
+  String get oldPassword => 'Old Password';
 
   @override
-  String get doYouHaveAnyInvitationCode => 'Hast du einen Einladungscode?';
+  String get doYouHaveAnyInvitationCode => 'Do you have any invitation code?';
 
   @override
-  String get doYouHaveAnyReferralCode => 'Hast du einen Empfehlungscode?';
+  String get doYouHaveAnyReferralCode => 'Do you have any referral code?';
 
   @override
-  String get inviteCode => 'Einladungscode';
+  String get inviteCode => 'Invite Code';
 
   @override
-  String get referralCode => 'Empfehlungscode';
+  String get referralCode => 'Referral Code';
 
   @override
-  String get continueTxt => 'Weiter';
+  String get continueTxt => 'Continue';
 
   @override
-  String get erConfirmPasswordEmpty => 'Bitte bestätige dein Passwort';
+  String get erConfirmPasswordEmpty => 'Please confirm your Password';
 
   @override
-  String get erPasswordNotMatch => 'Passwörter stimmen nicht überein';
+  String get erPasswordNotMatch => 'Passwords do not match';
 
   @override
-  String get phoneNumberTitle => 'Verifiziere deine Telefonnummer';
+  String get phoneNumberTitle => 'Verify your phone number';
 
   @override
   String get phoneNumberSubtitle =>
-      'Wir senden dir einen Code. Das hilft, dein Konto sicher zu halten';
+      'We\'ll send you a code. It helps keep your account secure';
 
   @override
-  String get verifyPhoneTitle => 'Wir haben eine SMS gesendet';
+  String get verifyPhoneTitle => 'We just sent an sms';
 
   @override
-  String get verifyPhoneSubtitle =>
-      'Gib den Sicherheitscode ein, den wir an %s gesendet haben';
+  String get verifyPhoneSubtitle => 'Enter the security code we sent to%s';
 
   @override
-  String get alreadyHaveAnAccount => 'Hast du bereits ein Konto?';
+  String get alreadyHaveAnAccount => 'Already have an account?';
 
   @override
-  String get login => 'Anmelden';
+  String get login => 'Login';
 
   @override
-  String get sendCode => 'Code senden';
+  String get sendCode => 'Send Code';
 
   @override
-  String get phoneNumber => 'Telefonnummer';
+  String get phoneNumber => 'Phone Number';
 
   @override
-  String get introTitle1 =>
-      'Verwalte deine Hochzeitspläne in einfachen Schritten';
+  String get introTitle1 => 'Manage Your Wedding Plans In Simple Steps';
 
   @override
   String get introMessage1 =>
-      'Dieser Hochzeitsplaner hilft dir, nach Datum, Monat und Jahr zu planen und zu verwalten. Erledige Aufgaben mit Leichtigkeit mit unserem Planer.';
+      'This Wedding Planner helps you in managing and planning according to the date, month, and year. Get tasks done with ease with our planner.';
 
   @override
-  String get introTitle2 => 'Erstelle deine Checkliste und verwalte Aufgaben';
+  String get introTitle2 => 'Do Your Checklist and Manage Tasks';
 
   @override
   String get introMessage2 =>
-      'Behalte deine Hochzeitsaufgaben im Griff, indem du sie alle im Portal des Perfekten Hochzeitsplaners hinzufügst.';
+      'Keep Your Weddings Tasks On Your Fingertips By Adding Them All on the Perfect Wedding Planner Portal.';
 
   @override
-  String get introTitle3 => 'Verwalte dein Budget einfach über unsere App';
+  String get introTitle3 => 'Manage your budget with ease through our app';
 
   @override
   String get introMessage3 =>
-      'Behalte den Überblick über dein Budget, indem du es in die App eingibst. Dies hilft dir, deine Hochzeit zu planen und Aufgaben von deiner Checkliste zu streichen.';
+      'Keep a track of your budget by adding them into the app. This helps you plan your wedding and cross tasks off your checklist.';
 
   @override
-  String get introTitle4 =>
-      'Strategische Tischzuweisung für den Komfort der Gäste';
+  String get introTitle4 => 'Strategically Assigning Tables for Guests Comfort';
 
   @override
   String get introMessage4 =>
-      'Weise Tische den Gästen zu, indem du sie mit vertrauten Gesichtern und kompatiblen Persönlichkeiten gruppierst, während du besondere Bedürfnisse berücksichtigst und Konflikte vermeidest.';
+      'Assign tables to Guests by grouping them with familiar faces and compatible personalities, while considering special needs and avoiding conflicts.';
 
   @override
-  String get introTitle5 => 'Buche einen Lieferanten für deine Hochzeit';
+  String get introTitle5 => 'Book a supplier for your wedding';
 
   @override
   String get introMessage5 =>
-      'Treffe potenzielle Hochzeitslieferanten, um sicherzustellen, dass sie deinen Bedürfnissen und deinem Budget entsprechen, bespreche Veranstaltungen und speichere ihre Verträge in unserer App.';
+      'Meet potential wedding Supplier to ensure they match your needs, budget, discuss events and save their contracts in your our.';
 
   @override
-  String get skip => 'ÜBERSPRINGEN';
+  String get skip => 'SKIP';
 
   @override
-  String get getStarted => 'Loslegen';
+  String get getStarted => 'Get Started';
 
   @override
-  String get currencyTitle => 'Wähle deine Sprache und Währung';
+  String get currencyTitle => 'Select Your Language and Currency';
 
   @override
   String get currencySubtitle =>
-      'Bitte wähle deine Sprachpräferenzen, um Inhalte spezifisch für deinen Standort zu sehen.';
+      'Please select your Language preferences to see content specific to your location.';
 
   @override
-  String get language => 'Sprache';
+  String get language => 'Language';
 
   @override
-  String get currency => 'Währung';
+  String get currency => 'Currency';
 
   @override
-  String get selectLanguage => 'Sprache auswählen';
+  String get selectLanguage => 'Select Language';
 
   @override
-  String get selectCurrency => 'Währung auswählen';
+  String get selectCurrency => 'Select Currency';
 
   @override
-  String get savePreferences => 'Präferenzen speichern';
+  String get savePreferences => 'Save Preferences';
 
   @override
-  String get erLanguageEmpty => 'Bitte wähle eine Sprache aus.';
+  String get erLanguageEmpty => 'Please select a language.';
 
   @override
-  String get erCurrencyEmpty => 'Bitte wähle eine Währung aus.';
+  String get erCurrencyEmpty => 'Please select a currency.';
 
   @override
-  String get loginSubtitle => 'Setze deine Hochzeitsreise mit uns fort.';
+  String get loginSubtitle => 'Continue your wedding journey with us.';
 
   @override
-  String get rememberMe => 'An mich erinnern';
+  String get rememberMe => 'Remember Me';
 
   @override
-  String get forgotPassword => 'Passwort vergessen?';
+  String get forgotPassword => 'Forgot Password?';
 
   @override
-  String get or => 'oder';
+  String get or => 'or';
 
   @override
-  String get doNotHaveAnAccount => 'Hast du kein Konto? ';
+  String get doNotHaveAnAccount => 'Don’t have an account? ';
 
   @override
-  String get registerNow => 'Jetzt registrieren';
+  String get registerNow => 'Register Now';
 
   @override
-  String get information => 'Informationen';
+  String get information => 'Information';
 
   @override
   String get invitationDetails =>
-      'Es scheint, als würdest du nach einem Einladungscode fragen, aber es ist nicht klar, auf welchen Dienst oder welche Plattform du dich beziehst. Viele Apps.';
+      'It looks like you\'re asking about an invitation code, but it\'s not clear which service or platform you\'re referring to Many apps.';
 
   @override
   String get referralDetails =>
-      'Es scheint, als würdest du nach einem Empfehlungscode fragen, aber es ist nicht klar, auf welchen Dienst oder welche Plattform du dich beziehst. Viele Apps.';
+      'It looks like you\'re asking about an referral code, but it\'s not clear which service or platform you\'re referring to Many apps.';
 
   @override
   String get okay => 'Okay';
 
   @override
-  String get searchHere => 'Hier suchen...';
+  String get searchHere => 'Search here...';
 
   @override
-  String get next => 'Weiter';
+  String get next => 'Next';
 
   @override
-  String get close => 'Schließen';
+  String get close => 'Close';
 
   @override
-  String get iDoNotKnowYet => 'Ich weiß es noch nicht';
+  String get iDoNotKnowYet => 'I don\'t know yet';
 
   @override
-  String get weddingDateTitle1 => 'Hast du ein Hochzeitsdatum?';
+  String get weddingDateTitle1 => 'Do you have a wedding date?';
 
   @override
   String get weddingDateSubtitle1 =>
-      'Bitte wähle dein Hochzeitsdatum oder überspringe die Frage einfach';
+      'Please select your wedding date or simply skip the question';
 
   @override
-  String get weddingDateTitle => 'Wann planst du zu heiraten?';
+  String get weddingDateTitle => 'When do you plan on getting married?';
 
   @override
   String get weddingDateSubtitle =>
-      'Teile uns dein Hochzeitsdatum mit oder überspringe die Frage einfach';
+      'Let us know your wedding date or simply skip the question';
 
   @override
-  String get weddingDate => 'Hochzeitsdatum';
+  String get weddingDate => 'Wedding date';
 
   @override
-  String get erWeddingDateEmpty => 'Bitte wähle dein Hochzeitsdatum';
+  String get erWeddingDateEmpty => 'Please select your Wedding Date';
 
   @override
-  String get aboutSoulMateTitle =>
-      'Erzähle uns von dir und deinem Seelenverwandten';
+  String get aboutSoulMateTitle => 'Tell us about you and your soul mate';
 
   @override
   String get aboutSoulMateSubtitle =>
-      'Bitte gib den vollständigen Namen ein. Diese Informationen werden verwendet, um dein Konto zu verwalten';
+      'Please enter full name. This information will be used to maintain your account';
 
   @override
-  String get select => 'Auswählen';
+  String get select => 'Select';
 
   @override
-  String get enterGroomName => 'Name des Bräutigams eingeben';
+  String get enterGroomName => 'Enter Groom Name';
 
   @override
-  String get enterBrideName => 'Name der Braut eingeben';
+  String get enterBrideName => 'Enter Bride Name';
 
   @override
-  String get enterName => 'Name eingeben';
+  String get enterName => 'Enter Name';
 
   @override
-  String get bride => 'Braut';
+  String get bride => 'Bride';
 
   @override
-  String get groom => 'Bräutigam';
+  String get groom => 'Groom';
 
   @override
-  String get other => 'Andere';
+  String get other => 'Other';
 
   @override
-  String get weddingYearTitle => 'In welchem Jahr planst du zu heiraten?';
+  String get weddingYearTitle => 'In which year do you plan to get married?';
 
   @override
   String get weddingYearSubtitle =>
-      'Teile uns dein Hochzeitsdatum mit oder klicke auf Überspringen, wenn du unsicher bist';
+      'Tell us your date of marriage or if not sure, click on skip button';
 
   @override
   String get weddingSeasonTitle =>
-      'In welcher Jahreszeit planst du deine Hochzeit?';
+      'Tell us the season you plan your wedding in?';
 
   @override
-  String get weddingSeasonSubtitle =>
-      'Wähle deine gewünschte Hochzeitsjahreszeit';
+  String get weddingSeasonSubtitle => 'Pick your desired wedding season';
 
   @override
-  String get weddingDayTitle => 'Erzähle uns von deinem Hochzeitstag?';
+  String get weddingDayTitle => 'Tell us about your wedding day?';
 
   @override
-  String get weddingDaySubtitle => 'Wähle den Tag, an dem du heiraten möchtest';
+  String get weddingDaySubtitle =>
+      'Pick the day you plan to getting married on';
 
   @override
-  String get weddingBudgetTitle => 'Hast du ein Hochzeitsbudget im Kopf?';
+  String get weddingBudgetTitle => 'Do you have a wedding budget in mind?';
 
   @override
   String get weddingBudgetSubtitle =>
-      'Gib dein Budget ein, das du jederzeit anpassen kannst';
+      'Enter your budget with flexibility to edit anytime';
 
   @override
-  String get enterAmount => 'Betrag eingeben';
+  String get enterAmount => 'Enter Amount';
 
   @override
-  String get done => 'Fertig';
+  String get done => 'Done';
 
   @override
-  String get edit => 'Bearbeiten';
+  String get edit => 'Edit';
 
   @override
-  String get didNotGetCode => 'Hast du den Code nicht erhalten?';
+  String get didNotGetCode => 'Didn\'t get the code?';
 
   @override
-  String get resendIt => 'Erneut senden';
+  String get resendIt => 'Resend it';
 
   @override
-  String get erAmountEmpty => 'Bitte gib einen Betrag ein';
+  String get erAmountEmpty => 'Please enter Amount';
 
   @override
-  String get erAmountInvalid => 'Der Betrag muss größer als 0 sein.';
+  String get erAmountInvalid => 'Amount must be greater than 0.';
 
   @override
-  String get erVerificationCodeEmpty =>
-      'Verifizierungscode darf nicht leer sein.';
+  String get erVerificationCodeEmpty => 'Verification code cannot be empty.';
 
   @override
   String get erVerificationCodeInvalid =>
-      'Bitte gib einen gültigen 6-stelligen Verifizierungscode ein.';
+      'Please enter valid 6-digit verification code.';
 
   @override
-  String get resetPasswordTitle => 'Neues Passwort erstellen';
+  String get resetPasswordTitle => 'Create new password';
 
   @override
   String get resetPasswordSubtitle =>
-      'Dein neues Passwort muss sich vom vorherigen unterscheiden';
+      'Your new password must be different from previous';
 
   @override
   String get resetPasswordInfo =>
-      'Verwende mindestens 8 Zeichen, einen Großbuchstaben, einen Kleinbuchstaben und eine Zahl in deinem Passwort';
+      'Use at least 8 characters one uppercase letter one lowercase letter and one number in your password';
 
   @override
-  String get createNewPassword => 'Neues Passwort erstellen';
+  String get createNewPassword => 'Create New Password';
 
   @override
-  String get home => 'Startseite';
+  String get home => 'Home';
 
   @override
-  String get checklist => 'Checkliste';
+  String get checklist => 'Checklist';
 
   @override
-  String get guests => 'Gäste';
+  String get guests => 'Guests';
 
   @override
   String get budget => 'Budget';
 
   @override
-  String get supplier => 'Lieferant';
+  String get supplier => 'Supplier';
 
   @override
   String get status => 'Status';
 
   @override
-  String get table => 'Tisch';
+  String get table => 'Table';
 
   @override
-  String get menu => 'Menü';
+  String get menu => 'Menu';
 
   @override
-  String get relationship => 'Beziehung';
+  String get relationship => 'Relationship';
 
   @override
-  String get guestList => 'Gästeliste';
+  String get guestList => 'Guest List';
 
   @override
-  String get totalGuests => 'Gesamtzahl Gäste';
+  String get totalGuests => 'Total Guests';
 
   @override
-  String get attending => 'Teilnehmend';
+  String get attending => 'Attending';
 
   @override
-  String get declined => 'Abgelehnt';
+  String get declined => 'Declined';
 
   @override
-  String get invited => 'Eingeladen';
+  String get invited => 'Invited';
 
   @override
-  String get toInvite => 'Einladen';
+  String get toInvite => 'To Invite';
 
   @override
-  String get allocatedFully => 'Vollständig zugeteilt';
+  String get allocatedFully => 'Allocated to Full';
 
   @override
-  String get partiallyFilled => 'Teilweise gefüllt';
+  String get partiallyFilled => 'Partially Filled';
 
   @override
-  String get notAllocated => 'Nicht zugeteilt';
+  String get notAllocated => 'Not Allocated';
 
   @override
-  String get veg => 'Vegetarisch';
+  String get veg => 'Veg';
 
   @override
-  String get nonVeg => 'Nicht-vegetarisch';
+  String get nonVeg => 'Non - Veg';
 
   @override
-  String get accommodation => "Unterkunft";
+  String get accommodation => "Accommodation";
 
   @override
-  String get addAttachment => 'Anhang hinzufügen';
+  String get addAttachment => 'Add Attachment';
 
   @override
-  String get addCompanion => 'Begleitperson hinzufügen';
+  String get addCompanion => 'Add Companion';
 
   @override
-  String get addNewField => 'Neues Feld hinzufügen';
+  String get addNewField => 'Add New Field';
 
   @override
-  String get addTag => 'Tag hinzufügen';
+  String get addTag => 'Add Tag';
 
   @override
-  String get additionalEvent => 'Zusätzliche Veranstaltung';
+  String get additionalEvent => 'Additional Event';
 
   @override
-  String get address => 'Adresse';
+  String get address => 'Address';
 
   @override
-  String get age => "Alter";
+  String get age => "Age";
 
   @override
-  String get description => 'Beschreibung';
+  String get description => 'Description';
 
   @override
-  String get firstName => 'Vorname';
+  String get firstName => 'First Name';
 
   @override
-  String get gifts => 'Geschenke';
+  String get gifts => 'Gifts';
 
   @override
-  String get lastName => 'Nachname';
+  String get lastName => 'Last Name';
 
   @override
-  String get less => 'Weniger';
+  String get less => 'Less';
 
   @override
-  String get more => 'Mehr';
+  String get more => 'More';
 
   @override
-  String get notes => 'Notizen';
+  String get notes => 'Notes';
 
   @override
   String get tags => 'Tags';
 
   @override
-  String get value => 'Wert';
+  String get value => 'Value';
 
   @override
-  String get summer => 'Sommer';
+  String get summer => 'Summer';
 
   @override
   String get winter => 'Winter';
 
   @override
-  String get autumn => 'Herbst';
+  String get autumn => 'Autumn';
 
   @override
-  String get spring => 'Frühling';
+  String get spring => 'Spring';
 
   @override
-  String get monToThurs => 'Mo - Do';
+  String get monToThurs => 'Mon - Thur';
 
   @override
-  String get friToSun => 'Fr - So';
+  String get friToSun => 'Fri - Sun';
 
   @override
-  String get enterWeddingYear => 'Hochzeitsjahr eingeben';
+  String get enterWeddingYear => 'Enter Wedding Year';
 
   @override
-  String get erMarriageYearEmpty => 'Bitte wähle dein Hochzeitsjahr';
+  String get erMarriageYearEmpty => 'Please select your Wedding Year';
 
   @override
-  String get erMarriageYearOtherEmpty => 'Bitte gib dein Hochzeitsjahr ein';
+  String get erMarriageYearOtherEmpty => 'Please enter your Wedding Year';
 
   @override
-  String get erMarriageYearLengthInvalid =>
-      'Bitte gib ein gültiges 4-stelliges Jahr ein';
+  String get erMarriageYearLengthInvalid => 'Please enter a valid 4-digit year';
 
   @override
   String get erMarriageYearInvalid =>
-      'Das Jahr darf nicht mehr als 10 Jahre in der Zukunft liegen';
+      'Year cannot be more than 10 years from now';
 
   @override
-  String get erMarriageYearPast =>
-      'Das Jahr darf nicht in der Vergangenheit liegen';
+  String get erMarriageYearPast => 'Year cannot be in the past';
 
   @override
-  String get erPartnerTypeEmpty => 'Bitte wähle zwischen Bräutigam oder Braut';
+  String get erPartnerTypeEmpty => 'Please select from Groom or Bride';
 
   @override
-  String get erMarriageSeasonEmpty => 'Bitte wähle deine Hochzeitsjahreszeit';
+  String get erMarriageSeasonEmpty => 'Please select your Wedding Season';
 
   @override
-  String get erMarriageDayEmpty => 'Bitte wähle deinen Hochzeitstag';
+  String get erMarriageDayEmpty => 'Please select your Wedding Day';
 
   @override
-  String get erWeddingBudgetEmpty => 'Bitte gib dein Hochzeitsbudget ein';
+  String get erWeddingBudgetEmpty => 'Please enter your Wedding Budget';
 
   @override
-  String get tagName => 'Tag-Name';
+  String get tagName => 'Tag name';
 
   @override
-  String get groomFamily => 'Familie des Bräutigams';
+  String get groomFamily => 'Groom Family';
 
   @override
-  String get brideFamily => 'Familie der Braut';
+  String get brideFamily => 'Bride Family';
 
   @override
-  String get groomFriends => 'Freunde des Bräutigams';
+  String get groomFriends => 'Groom Friends';
 
   @override
-  String get brideFriends => 'Freunde der Braut';
+  String get brideFriends => 'Bride Friends';
 
   @override
-  String get others => 'Andere';
+  String get others => 'Others';
 
   @override
   String get m => 'M';
 
   @override
-  String get f => 'W';
+  String get f => 'F';
 
   @override
   String get d => 'D';
 
   @override
-  String get adult => 'Erwachsener';
+  String get adult => 'Adult';
 
   @override
-  String get child => 'Kind';
+  String get child => 'Child';
 
   @override
   String get baby => 'Baby';
 
   @override
-  String get addNewAccommodation => 'Neue Unterkunft hinzufügen';
+  String get addNewAccommodation => 'Add New Accommodation';
 
   @override
-  String get editAccommodation => 'Unterkunft bearbeiten';
+  String get editAccommodation => 'Edit Accommodation';
 
   @override
-  String get addNewRelationship => 'Neue Beziehung hinzufügen';
+  String get addNewRelationship => 'Add New Relationship';
 
   @override
-  String get editRelationship => 'Beziehung bearbeiten';
+  String get editRelationship => 'Edit Relationship';
 
   @override
-  String get addNewTable => 'Neuen Tisch hinzufügen';
+  String get addNewTable => 'Add New Table';
 
   @override
-  String get editTable => 'Tisch bearbeiten';
+  String get editTable => 'Edit Table';
 
   @override
-  String get addNewMenu => 'Neues Menü hinzufügen';
+  String get addNewMenu => 'Add New Menu';
 
   @override
-  String get editMenu => 'Menü bearbeiten';
+  String get editMenu => 'Edit Menu';
 
   @override
-  String get addNewEvent => 'Neue Veranstaltung hinzufügen';
+  String get addNewEvent => 'Add New Event';
 
   @override
-  String get addEvent => 'Veranstaltung hinzufügen';
+  String get addEvent => 'Add Event';
 
   @override
-  String get editEvent => 'Veranstaltung bearbeiten';
+  String get editEvent => 'Edit Event';
 
   @override
-  String get sortAndFilter => "Sortieren & Filtern";
+  String get sortAndFilter => "Sort & Filter";
 
   @override
-  String get analytics => "Analyse";
+  String get analytics => "Analytics";
 
   @override
-  String get search => "Suche";
+  String get search => "Search";
 
   @override
-  String get export => "Exportieren";
+  String get export => "Export";
 
   @override
-  String get sortByHint => "Sortieren nach...";
+  String get sortByHint => "Sort by...";
 
   @override
-  String get sortBy => "Sortieren nach";
+  String get sortBy => "Sort By";
 
   @override
   String get filter => "Filter";
 
   @override
-  String get priority => 'Priorität';
+  String get priority => 'Priority';
 
   @override
-  String get notInvited => "Nicht eingeladen";
+  String get notInvited => "Not Invited";
 
   @override
-  String get mandatory => "Obligatorisch";
+  String get mandatory => "Mandatory";
 
   @override
   String get optional => "Optional";
 
   @override
-  String get apply => "Anwenden";
+  String get apply => "Apply";
 
   @override
-  String get reset => "Zurücksetzen";
+  String get reset => "Reset";
 
   @override
-  String get enterTableName => 'Tischnamen eingeben';
+  String get enterTableName => 'Enter Table Name';
 
   @override
-  String get enterTableCapacity => 'Tischkapazität eingeben';
+  String get enterTableCapacity => 'Enter Table Capacity';
 
   @override
-  String get addGuest => 'Gast hinzufügen';
+  String get addGuest => 'Add Guest';
 
   @override
-  String get guestSummary => 'Gästezusammenfassung';
+  String get guestSummary => 'Guest Summary';
 
   @override
-  String get erTableNameEmpty => 'Tischnamen darf nicht leer sein.';
+  String get erTableNameEmpty => 'Table name cannot be empty.';
 
   @override
-  String get erTableCapacityEmpty => 'Tischkapazität darf nicht leer sein.';
+  String get erTableCapacityEmpty => 'Table capacity cannot be empty.';
 
   @override
-  String get enterMenu => 'Menü eingeben';
+  String get enterMenu => 'Enter Menu';
 
   @override
-  String get erMenuNameEmpty => 'Menüname darf nicht leer sein.';
+  String get erMenuNameEmpty => 'Menu name cannot be empty.';
 
   @override
-  String get enterEventName => 'Veranstaltungsname eingeben';
+  String get enterEventName => 'Enter Event Name';
 
   @override
-  String get erTableCapacity => 'Tischkapazität eingeben';
+  String get erTableCapacity => 'Enter Table Capacity';
 
   @override
   String get noGuestDescription =>
-      'Du hast keine Gäste hinzugefügt.\nBitte klicke auf +, um einen neuen Gast hinzuzufügen.';
+      'You don’t have any Guests added.\nPlease chick + to add a new Guests.';
 
   @override
-  String get noGuestTitle => 'Es gibt keine Gäste';
+  String get noGuestTitle => 'There are no Guests';
 
   @override
   String get noEventDescription =>
-      'Du hast keine Aufgaben hinzugefügt.\nBitte klicke auf +, um eine neue Aufgabe hinzuzufügen.';
+      'You don’t have any task added.\nPlease click + to add a new task.';
 
   @override
-  String get noEventTitle => 'Es gibt keine Aufgaben';
+  String get noEventTitle => 'There are no Task';
 
   @override
-  String get noResults => 'Keine Ergebnisse';
+  String get noResults => 'No Results';
 
   @override
   String get noResultsDescription =>
-      'Entschuldigung, es gibt keine Ergebnisse für diese Suche.\nBitte versuche es mit einer anderen Suche';
+      'Sorry, there are no results for this search.\nPlease try another';
 
   @override
   String get noBudgetDescription =>
-      'Wenn du ein Budget im Sinn hast, klicke auf "+" \num eines hinzuzufügen.';
+      'If you have a budget in mind, click on "+" \nsign to add.';
 
   @override
-  String get noBudgetTitle => 'Kein Budget hinzugefügt';
+  String get noBudgetTitle => 'No Budget Added';
 
   @override
   String get noSupplierDescription =>
-      'Möchtest du einen Lieferanten hinzufügen? \nKlicke einfach auf +, um einen Lieferanten hinzuzufügen.';
+      'Do you want any Supplier added \njust click + to add a supplier.';
 
   @override
-  String get noSupplierTitle => 'Kein Lieferant hinzugefügt';
+  String get noSupplierTitle => 'No supplier added';
 
   @override
-  String get category => 'Kategorie';
+  String get category => 'Category';
 
   @override
-  String get date => 'Datum';
+  String get date => 'Date';
 
   @override
-  String get inProgress => 'In Bearbeitung';
+  String get inProgress => 'In Progress';
 
   @override
-  String get todo => 'Zu erledigen';
+  String get todo => 'To Do';
 
   @override
-  String get totalTask => 'Gesamtaufgabe';
+  String get totalTask => 'Total Task';
 
   @override
-  String get totalTasks => 'Gesamtaufgaben';
+  String get totalTasks => 'Total Tasks';
 
-  String get erEventNameEmpty => 'Veranstaltungsname darf nicht leer sein.';
-
-  @override
-  String get enterRelationship => 'Beziehung eingeben';
+  String get erEventNameEmpty => 'Event name cannot be empty.';
 
   @override
-  String get erRelationshipNameEmpty => 'Beziehung darf nicht leer sein.';
+  String get enterRelationship => 'Enter Relationship';
 
   @override
-  String get enterHotelName => 'Hotelname eingeben';
+  String get erRelationshipNameEmpty => 'Relationship cannot be empty.';
 
   @override
-  String get enterHotelCapacity => 'Hotelkapazität eingeben';
+  String get enterHotelName => 'Enter Hotel Name';
 
   @override
-  String get erHotelNameEmpty => 'Hotelname darf nicht leer sein.';
+  String get enterHotelCapacity => 'Enter Hotel Capacity';
 
   @override
-  String get erHotelCapacityEmpty => 'Hotelkapazität darf nicht leer sein.';
+  String get erHotelNameEmpty => 'Hotel name cannot be empty.';
 
   @override
-  String get bookedVehicle => 'Gebuchtes Fahrzeug';
+  String get erHotelCapacityEmpty => 'Hotel capacity cannot be empty.';
 
   @override
-  String get newMenu => 'Neues Menü';
+  String get bookedVehicle => 'Booked Vehicle';
 
   @override
-  String get enterFieldName => 'Feldname eingeben';
+  String get newMenu => 'New Menu';
 
   @override
-  String get erFieldNameEmpty => 'Feldname darf nicht leer sein.';
+  String get enterFieldName => 'Enter Field Name';
 
   @override
-  String get save => 'Speichern';
+  String get erFieldNameEmpty => 'Field name cannot be empty.';
 
   @override
-  String get erFieldNameSelect => 'Bitte wähle einen Feldnamen aus.';
+  String get save => 'Save';
 
   @override
-  String get guest => 'Gast';
+  String get erFieldNameSelect => 'Please select field name.';
 
   @override
-  String get delete => 'Löschen';
+  String get guest => 'Guest';
 
   @override
-  String get deleteMainGuest => 'Hauptgast löschen';
+  String get delete => 'Delete';
 
   @override
-  String get addNewTag => 'Neuen Tag hinzufügen';
+  String get deleteMainGuest => 'Delete Main Guest';
 
   @override
-  String get editTag => 'Tag bearbeiten';
+  String get addNewTag => 'Add New Tag';
 
   @override
-  String get enterTagName => 'Tag-Namen eingeben';
+  String get editTag => 'Edit Tag';
 
   @override
-  String get erTagNameEmpty => 'Tag-Name darf nicht leer sein.';
+  String get enterTagName => 'Enter Tag Name';
 
   @override
-  String get selectImage => 'Bild auswählen';
+  String get erTagNameEmpty => 'Tag name cannot be empty.';
 
   @override
-  String get takePhoto => 'Foto aufnehmen';
+  String get selectImage => 'Select Image';
 
   @override
-  String get upload => 'Hochladen';
+  String get takePhoto => 'Take Photo';
 
   @override
-  String get photoLibrary => 'Fotobibliothek';
+  String get upload => 'Upload';
 
   @override
-  String get selectDocument => 'Dokument auswählen';
+  String get photoLibrary => 'Photo Library';
 
   @override
-  String get attachment => 'Anhang';
+  String get selectDocument => 'Select Document';
 
   @override
-  String get erInvitationStatusEmpty => 'Bitte wähle den Einladungsstatus aus.';
+  String get attachment => 'Attachment';
+
+  @override
+  String get erInvitationStatusEmpty => 'Please select invitation status.';
 
   @override
   String get deleteGuestMessage =>
-      'Bist du sicher, dass du diesen Gast löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.';
+      'Are you sure you want to delete this Guests? This action cannot be undone.';
 
   @override
   String get resetGuestList => 'Reset Guest List';
@@ -815,87 +807,87 @@ class German implements Translation {
       'Are you sure you want to reset the entire guest list? This action cannot be undone.';
 
   @override
-  String get addFromContact => 'Aus Kontakten hinzufügen';
+  String get addFromContact => 'Add from Contacts';
 
   @override
-  String get addManually => 'Manuell hinzufügen';
+  String get addManually => 'Add Manually';
 
   @override
-  String get addChecklist => 'Checkliste hinzufügen';
+  String get addChecklist => 'Add Checklist';
 
   @override
-  String get taskTitle => 'Aufgabentitel';
+  String get taskTitle => 'Task Title';
 
   @override
-  String get erTaskStatusEmpty => 'Bitte wähle den Aufgabenstatus aus.';
+  String get erTaskStatusEmpty => 'Please select task status.';
 
   @override
-  String get dueDate => 'Fälligkeitsdatum';
+  String get dueDate => 'Due Date';
 
   @override
-  String get high => 'Hoch';
+  String get high => 'High';
 
   @override
-  String get low => 'Niedrig';
+  String get low => 'Low';
 
   @override
-  String get medium => 'Mittel';
+  String get medium => 'Medium';
 
   @override
-  String get erPriorityEmpty => 'Bitte wähle die Prioritätsstufe aus.';
+  String get erPriorityEmpty => 'Please select priority level.';
 
   @override
-  String get assignTask => 'Diese Aufgabe zuweisen';
+  String get assignTask => 'Assign This Task';
 
   @override
-  String get addTask => 'Aufgabe hinzufügen';
+  String get addTask => 'Add Task';
 
   @override
-  String get editTask => 'Aufgabe bearbeiten';
+  String get editTask => 'Edit Task';
 
   @override
-  String get guestAnalytics => 'Gästeanalyse';
+  String get guestAnalytics => 'Guest Analytics';
 
   @override
-  String get overview => 'Übersicht';
+  String get overview => 'Overview';
 
   @override
-  String get addNewCategory => 'Neue Kategorie hinzufügen';
+  String get addNewCategory => 'Add New Category';
 
-  String get inviteStatus => 'Einladungsstatus';
-
-  @override
-  String get guestsRelationship => 'Gästebeziehung';
+  String get inviteStatus => 'Invite Status';
 
   @override
-  String get ageGroup => 'Altersgruppe';
+  String get guestsRelationship => 'Guests Relationship';
 
   @override
-  String get gender => 'Geschlecht';
+  String get ageGroup => 'Age Group';
 
   @override
-  String get totalInvited => 'Gesamt eingeladen';
+  String get gender => 'Gender';
 
   @override
-  String get totalAttending => 'Gesamt teilnehmend';
+  String get totalInvited => 'Total Invited';
 
   @override
-  String get notSelected => 'Nicht ausgewählt';
+  String get totalAttending => 'Total Attending';
 
   @override
-  String get male => 'Männlich';
+  String get notSelected => 'Not Selected';
 
   @override
-  String get female => 'Weiblich';
+  String get male => 'Male';
+
+  @override
+  String get female => 'Female';
 
   @override
   String get trans => 'Trans';
 
   @override
-  String get sortOldestFirst => 'Älteste zuerst';
+  String get sortOldestFirst => 'Oldest First';
 
   @override
-  String get sortNewestFirst => 'Neueste zuerst';
+  String get sortNewestFirst => 'Newest First';
 
   @override
   String get sortNameAToZ => 'Name A → Z';
@@ -904,307 +896,297 @@ class German implements Translation {
   String get sortNameZToA => 'Name Z → A';
 
   @override
-  String get categoryName => 'Kategoriename';
+  String get categoryName => 'Category Name';
 
   @override
-  String get deleteCategory => 'Kategorie löschen';
+  String get deleteCategory => 'Delete Category';
 
   @override
-  String get editCategory => 'Kategorie bearbeiten';
+  String get editCategory => 'Edit Category';
 
   @override
-  String get erCategoryNameEmpty => 'Kategoriename darf nicht leer sein.';
+  String get erCategoryNameEmpty => 'Category name cannot be empty.';
 
   @override
-  String get erCategoryIconEmpty => 'Bitte wähle ein Kategorie-Symbol aus.';
+  String get erCategoryIconEmpty => 'Please select category icon.';
 
   @override
-  String get moveToButton => 'Verschieben nach...';
+  String get moveToButton => 'Move To...';
 
   @override
-  String get moveTo => 'Verschieben nach';
+  String get moveTo => 'Move To';
 
   @override
-  String get move => 'Verschieben';
+  String get move => 'Move';
 
   @override
   String get deleteCategoryMessage =>
-      'Bist du sicher, dass du diese Kategorie löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.';
+      'Are you sure you want to delete this Category? This action cannot be undone.';
 
   @override
-  String get totalBudget => 'Gesamtbudget';
+  String get totalBudget => 'Total Budget';
 
   @override
-  String get paid => 'Bezahlt';
+  String get paid => 'Paid';
 
   @override
-  String get planning => 'Planung';
+  String get planning => 'Planning';
 
   @override
-  String get booked => 'Gebucht';
+  String get booked => 'Booked';
 
   @override
-  String get remaining => 'Verbleibend';
+  String get remaining => 'Remaining';
 
   @override
-  String get erSelectStatusInvalid =>
-      'Bitte wähle den Status zum Verschieben aus.';
+  String get erSelectStatusInvalid => 'Please select status to move.';
 
   @override
-  String get erSelectPriorityInvalid =>
-      'Bitte wähle die Priorität zum Verschieben aus.';
+  String get erSelectPriorityInvalid => 'Please select priority to move.';
 
   @override
-  String get erSelectItemEmpty =>
-      'Bitte wähle ein Element zum Verschieben aus.';
+  String get erSelectItemEmpty => 'Please select an item to move.';
 
   @override
-  String get erMoveGuestSelect => 'Bitte wähle einen Gast zum Verschieben aus.';
+  String get erMoveGuestSelect => 'Please select guest to move.';
 
   @override
-  String get erDeleteGuestSelect => 'Bitte wähle einen Gast zum Löschen aus.';
+  String get erDeleteGuestSelect => 'Please select guest to delete.';
 
   @override
-  String get selected => 'Ausgewählt';
+  String get selected => 'Selected';
 
   @override
-  String get erTitleEmpty => "Bitte gib einen Titel ein.";
+  String get erTitleEmpty => "Please enter title.";
 
   @override
-  String get addExpense => 'Ausgabe hinzufügen';
+  String get addExpense => 'Add Expense';
 
   @override
-  String get expenseTitle => 'Ausgabentitel';
+  String get expenseTitle => 'Expense Title';
 
   @override
-  String get budgetAmount => 'Budgetbetrag';
+  String get budgetAmount => 'Budget Amount';
 
   @override
-  String get erExpanseTitleEmpty => "Bitte gib einen Ausgabentitel ein.";
+  String get erExpanseTitleEmpty => "Please enter Expense title.";
 
   @override
-  String get erBudgetAmountEmpty => "Bitte gib einen Budgetbetrag ein.";
+  String get erBudgetAmountEmpty => "Please enter Budget Amount.";
 
   @override
-  String get erPaymentTypeEmpty => "Bitte wähle eine Zahlungsart aus.";
+  String get erPaymentTypeEmpty => "Please select Payment Type.";
 
   @override
-  String get payment => 'Zahlung';
+  String get payment => 'Payment';
 
   @override
-  String get addPayment => 'Zahlung hinzufügen';
+  String get addPayment => 'Add Payment';
 
   @override
-  String get title => 'Titel';
+  String get title => 'Title';
 
   @override
-  String get erSelectTableItemEmpty =>
-      'Bitte wähle einen Tisch zum Verschieben aus.';
+  String get erSelectTableItemEmpty => 'Please select table to move.';
 
   @override
-  String get erSelectMenuItemEmpty =>
-      'Bitte wähle ein Menü zum Verschieben aus.';
+  String get erSelectMenuItemEmpty => 'Please select menu to move.';
 
   @override
   String get erSelectRelationshipItemEmpty =>
-      'Bitte wähle eine Beziehung zum Verschieben aus.';
+      'Please select relationship to move.';
 
   @override
   String get erSelectAccommodationItemEmpty =>
-      'Bitte wähle eine Unterkunft zum Verschieben aus.';
+      'Please select accommodation move.';
 
   @override
-  String get erSelectCategoryInvalid => 'Bitte wähle eine Kategorie aus.';
+  String get erSelectCategoryInvalid => 'Please select category.';
 
   @override
-  String get companion => 'Begleitperson';
+  String get companion => 'Companion';
 
   @override
-  String get personNotFound => 'Person nicht gefunden?';
+  String get personNotFound => 'Person not found?';
 
   @override
-  String get invite => 'Einladen';
+  String get invite => 'Invite';
 
   @override
-  String get erTaskDueDateEmpty =>
-      'Bitte wähle das Fälligkeitsdatum der Aufgabe aus.';
+  String get erTaskDueDateEmpty => 'Please select due date of task.';
 
   @override
-  String get deleteCheckList => 'Checkliste löschen';
+  String get deleteCheckList => 'Delete Check List';
 
   @override
   String get deleteTaskMessage =>
-      'Bist du sicher, dass du diese Aufgabe löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.';
+      'Are you sure you want to delete this Task? This action cannot be undone.';
 
   @override
   String get deleteBudgetMessage =>
-      'Bist du sicher, dass du dieses Budget löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.';
+      'Are you sure you want to delete this Budget? This action cannot be undone.';
 
   @override
-  String get tasksDone => 'Erledigte Aufgaben';
+  String get tasksDone => 'Tasks Done';
 
   @override
-  String get overdue => 'Überfällig';
+  String get overdue => 'Overdue';
 
   @override
-  String get overdueBy => 'Überfällig um';
+  String get overdueBy => 'Overdue by';
 
   @override
-  String get startDate => 'Startdatum';
+  String get startDate => 'Start Date';
 
   @override
-  String get endDate => 'Enddatum';
+  String get endDate => 'End Date';
 
   @override
-  String get dueThisMonth => 'Diesen Monat fällig';
+  String get dueThisMonth => 'Due this Month';
 
   @override
-  String get selectCategory => 'Kategorie auswählen';
+  String get selectCategory => 'Select Category';
 
   @override
-  String get selectTaskOwner => 'Aufgabenverantwortlichen auswählen';
+  String get selectTaskOwner => 'Select Task Owner';
 
   @override
   String get tutorialGuestStatus =>
-      'Mit einem einfachen Klick auf den Status kannst du direkt alle Statusdaten der Gäste sehen.';
+      'By simple click on the status you can directly see all the status of the Guests data.';
 
   @override
   String get tutorialGuestRelationship =>
-      'Mit einem einfachen Klick auf die Beziehung kannst du direkt alle Beziehungsdaten der Gäste sehen.';
+      'By simple click on the relationship you can directly see all the Guests relationship data.';
 
   @override
-  String get tutorialGuestAddTitle => 'Neue Gäste hinzufügen';
+  String get tutorialGuestAddTitle => 'Add New Guests';
 
   @override
   String get tutorialGuestAddMessage =>
-      'Füge Gäste zu deiner Einladungsliste hinzu, indem du auf das "+"-Zeichen unten klickst, und finde die Liste deiner eingeladenen Gäste.';
+      'Add Guests to your invitation list by clicking on the "+" sign below and find the list of your invited Guests.';
 
   @override
   String get tutorialCheckListStatus =>
-      'Mit einem einfachen Klick auf den Status kannst du direkt alle Statusdaten der Checkliste sehen.';
+      'By simple click on the status you can directly see all the status of the checklist data.';
 
   @override
   String get tutorialCheckListDate =>
-      'Mit einem einfachen Klick auf das Datum kannst du direkt alle datumsbezogenen Checklistendaten sehen.';
+      'By simple click on the date you can directly see all the date wise checklist data.';
 
   @override
-  String get tutorialCheckListAddTitle => 'Neue Aufgabe hinzufügen';
+  String get tutorialCheckListAddTitle => 'Add New Task';
 
   @override
   String get tutorialCheckListAddTaskMessage =>
-      'Um eine Checkliste für deine Hochzeit zu erstellen, füge hier neue Aufgaben hinzu, die du erledigen möchtest.';
+      'To create a checklist for your wedding, add new tasks you want to complete here.';
 
   @override
   String get tutorialBudgetStatus =>
-      'Mit einem einfachen Klick auf den Status kannst du direkt alle Statusdaten des Budgets sehen.';
+      'By simple click on the status you can directly see all the status of the budget data.';
 
   @override
   String get tutorialBudgetDate =>
-      'Mit einem einfachen Klick auf das Datum kannst du direkt alle datumsbezogenen Budgetdaten sehen.';
+      'By simple click on the date you can directly see all the date wise budget data.';
 
   @override
-  String get tutorialBudgetAddTitle => 'Neues Budget hinzufügen';
+  String get tutorialBudgetAddTitle => 'Add New Budget';
 
   @override
   String get tutorialBudgetAddMessage =>
-      'Füge das gewünschte Budget hinzu, das du für die Hochzeit festgelegt hast, um weiter zu planen.';
+      'Add the desired budget you have set for the wedding to plan things further.';
 
   @override
   String get tutorialSupplierStatus =>
-      'Mit einem einfachen Klick auf den Status kannst du direkt alle Statusdaten der Lieferanten sehen.';
+      'By simple click on the status you can directly see all the status of the supplier data.';
 
   @override
   String get tutorialSupplierCategory =>
-      'Mit einem einfachen Klick auf die Kategorie kannst du direkt alle Statusdaten der Lieferanten sehen.';
+      'By simple click on the Category you can directly see all the status of the supplier data.';
 
   @override
-  String get tutorialSupplierAddTitle => 'Neuen Lieferanten hinzufügen';
+  String get tutorialSupplierAddTitle => 'Add New Supplier';
 
   @override
   String get tutorialSupplierAddMessage =>
-      'Füge den gewünschten Lieferanten hinzu, den du für die Hochzeit festgelegt hast, um weiter zu planen.';
+      'Add the desired supplier you have set for the wedding to plan things further.';
 
   @override
-  String get previous => 'Zurück';
+  String get previous => 'Previous';
 
   @override
-  String get paymentAmount => 'Zahlungsbetrag';
+  String get paymentAmount => 'Payment Amount';
 
   @override
-  String get erPaymentAmountEmpty => 'Bitte gib den Zahlungsbetrag ein.';
+  String get erPaymentAmountEmpty => 'Please enter Payment Amount.';
 
   @override
-  String get erDueDateEmpty => 'Bitte gib das Fälligkeitsdatum ein.';
+  String get erDueDateEmpty => 'Please enter Due Date.';
 
   @override
-  String get erPaymentDateEmpty => 'Bitte gib das Zahlungsdatum ein.';
+  String get erPaymentDateEmpty => 'Please enter Payment Date.';
 
   @override
-  String get paymentDate => 'Zahlungsdatum';
+  String get paymentDate => 'Payment Date';
 
   @override
-  String get pending => 'Ausstehend';
+  String get pending => 'Pending';
 
   @override
-  String get deleteInstalment => 'Rate löschen';
+  String get deleteInstalment => 'Delete Instalment';
 
   @override
-  String get editPayment => 'Zahlung bearbeiten';
+  String get editPayment => 'Edit Payment';
 
   @override
   String get paymentDeleteConfirmation =>
-      'Bist du sicher, dass du diese Zahlung löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.';
+      'Are you sure you want to delete this Payment? This action cannot be undone.';
 
   @override
   String get confirmationPaymentMessage =>
-      'Möchtest du dieses Budget mit einem Lieferanten verknüpfen?';
+      'Do you want to link this budget with any one of supplier?';
 
   @override
-  String get confirmation => 'Bestätigung';
+  String get confirmation => 'Conformation';
 
   @override
-  String get addTotalBudget => 'Gesamtbudget hinzufügen';
+  String get addTotalBudget => 'Add Total Budget';
 
   @override
-  String get addBudget => 'Budget hinzufügen';
+  String get addBudget => 'Add Budget';
 
   @override
-  String get amount => "Betrag";
+  String get amount => "Amount";
 
   @override
-  String get editTotalBudget => 'Gesamtbudget bearbeiten';
+  String get editTotalBudget => 'Edit Total Budget';
 
   @override
-  String get erMoveChecklistSelect =>
-      'Bitte wähle eine Aufgabe zum Verschieben aus.';
+  String get erMoveChecklistSelect => 'Please select task to move.';
 
   @override
-  String get erDeleteChecklistSelect =>
-      'Bitte wähle eine Aufgabe zum Löschen aus.';
+  String get erDeleteChecklistSelect => 'Please select task to delete.';
 
   @override
-  String get erMoveBudgetSelect =>
-      'Bitte wähle ein Budget zum Verschieben aus.';
+  String get erMoveBudgetSelect => 'Please select budget to move.';
 
   @override
-  String get erDeleteBudgetSelect => 'Bitte wähle ein Budget zum Löschen aus.';
+  String get erDeleteBudgetSelect => 'Please select budget to delete.';
 
   @override
-  String get erSelectCategoryItemEmpty =>
-      'Bitte wähle eine Kategorie zum Verschieben aus.';
+  String get erSelectCategoryItemEmpty => 'Please select category to move.';
 
   @override
-  String get selectDate => 'Datum auswählen';
+  String get selectDate => 'Select Date';
 
   @override
-  String get erSelectDateEmpty => 'Bitte wähle ein Datum zum Verschieben aus.';
+  String get erSelectDateEmpty => 'Please select date to move.';
 
   @override
-  String get exportData => 'Daten exportieren';
+  String get exportData => 'Export Data';
 
   @override
   String get exportDataDescription =>
-      'Wenn du Daten exportieren möchtest, wähle bitte dein gewünschtes Format';
+      'If You Want To Export Data, Please Choose Your Desired Format';
 
   @override
   String get excel => 'Excel';
@@ -1213,869 +1195,857 @@ class German implements Translation {
   String get pdf => 'PDF';
 
   @override
-  String get checklistAnalytics => 'Checklistenanalyse';
+  String get checklistAnalytics => 'Checklist Analytics';
 
   @override
-  String get downloading => 'Herunterladen';
+  String get downloading => 'Downloading';
 
   @override
-  String get exportTitle => 'Download abgeschlossen';
+  String get exportTitle => 'Download Complete';
 
   @override
   String get exportMessage =>
-      'Der ausgewählte Bericht wurde generiert und im Dokumentenverzeichnis als %s gespeichert.';
+      'The selected report has been generated and saved to the documents directory as %s.';
 
   @override
-  String get notAssigned => 'Nicht zugewiesen';
+  String get notAssigned => 'Not Assigned';
 
   @override
-  String get taskOwner => 'Aufgabenverantwortlicher';
+  String get taskOwner => 'Task Owner';
 
   @override
-  String get recentSearch => 'Letzte Suche';
+  String get recentSearch => 'Recent search';
 
   @override
-  String get guestSearchHint => 'Nach Gästenamen suchen...';
+  String get guestSearchHint => 'Search for Guests name...';
 
   @override
-  String get checklistSearchHint => 'Nach Kategorien suchen...';
+  String get checklistSearchHint => 'Search for Categories...';
 
   @override
-  String get budgetSearchHint => 'Nach Budgets suchen...';
+  String get budgetSearchHint => 'Search for budgets...';
 
   @override
-  String get guestSearchTitle => 'Gäste suchen';
+  String get guestSearchTitle => 'Search Guests';
 
   @override
   String get guestSearchDescription =>
-      'Gib einen Namen in die Suchleiste ein, um in deiner Gästeliste zu suchen.';
+      'Type a name in the search bar\nto begin looking through your guest list.';
 
   @override
-  String get checklistSearchTitle => 'Checklisten suchen';
+  String get checklistSearchTitle => 'Search Checklists';
 
   @override
   String get checklistSearchDescription =>
-      'Gib einen Namen in die Suchleiste ein, um in deiner Checkliste zu suchen.';
+      'Type a name in the search bar\nto begin looking through your check list.';
 
   @override
-  String get budgetSearchTitle => 'Budgets suchen';
+  String get budgetSearchTitle => 'Search Budgets';
 
   @override
   String get budgetSearchDescription =>
-      'Gib einen Namen in die Suchleiste ein, um in deinen Budgets zu suchen.';
+      'Type a name in the search bar\nto begin looking through your budgets.';
 
   @override
-  String get budgetAnalytics => 'Budgetanalyse';
+  String get budgetAnalytics => 'Budget Analytics';
 
   @override
-  String get completed => 'Abgeschlossen';
+  String get completed => 'Completed';
 
   @override
-  String get expenses => 'Ausgaben';
+  String get expenses => 'Expenses';
 
   @override
-  String get totalPaid => 'Gesamt bezahlt';
+  String get totalPaid => 'Total Paid';
 
   @override
-  String get editExpense => "Ausgabe bearbeiten";
+  String get editExpense => "Edit Expense";
 
   @override
-  String get addInstallment => 'Rate hinzufügen';
+  String get addInstallment => 'Add Installment';
 
   @override
-  String get price => 'Preis';
+  String get price => 'Price';
 
   @override
-  String get pendingPayment => 'Ausstehende Zahlung ';
+  String get pendingPayment => 'Pending Payment ';
 
   @override
-  String get deleteExpense => 'Ausgabe löschen';
+  String get deleteExpense => 'Delete Expense';
 
   @override
   String get erTableCapacityMessage =>
-      '%s hat nur eine Kapazität von %s. Du versuchst, %s Gäste zuzuweisen. Bitte wähle einen anderen Tisch oder reduziere die Anzahl der Gäste.';
+      '%s has only a capacity of %s. You are trying to assign %s guests. Please select another table or reduce the number of guests.';
 
   @override
   String get erTableNoCapacityMessage =>
-      '%s hat keine verfügbare Kapazität. Bitte wähle einen anderen Tisch.';
+      '%s has no available capacity. Please select a different table.';
 
   @override
   String get erAccommodationCapacityMessage =>
-      '%s hat nur eine Kapazität von %s. Du versuchst, %s Gäste zuzuweisen. Bitte wähle eine andere Unterkunft oder reduziere die Anzahl der Gäste.';
+      '%s has only a capacity of %s. You are trying to assign %s guests. Please select another accommodation or reduce the number of guests.';
 
   @override
   String get erAccommodationNoCapacityMessage =>
-      '%s hat keine verfügbare Kapazität. Bitte wähle eine andere Unterkunft.';
+      '%s has no available capacity. Please select a different accommodation.';
 
   @override
-  String get inviteSent => 'Einladung gesendet!';
+  String get inviteSent => 'Invite sent!';
 
   @override
-  String get referralSent => 'Empfehlung gesendet!';
+  String get referralSent => 'Referral sent!';
 
   @override
-  String get invitationSubject =>
-      'Schließe dich mir auf dem Perfekten Hochzeitsplaner an!';
+  String get invitationSubject => 'Join Me on Perfect Wedding Planner!';
 
   @override
   String get invitationText =>
-      '%s hat dich eingeladen, seine Hochzeit auf dem Perfekten Hochzeitsplaner zu planen!\nLade die App hier herunter: %s';
+      '%s has invited you to plan his wedding on Perfect Wedding Planner!\nDownload the app here: %s';
 
   @override
   String get referralSubject =>
-      'Du wurdest zum Perfekten Hochzeitsplaner empfohlen!';
+      'You’ve Been Referred to Perfect Wedding Planner!';
 
   @override
   String get referralText =>
-      '%s hat dich zum Perfekten Hochzeitsplaner empfohlen!\nLade die App herunter und beginne, deinen perfekten Tag zu planen: %s';
+      '%s has referred you to Perfect Wedding Planner!\nDownload the app and start planning your perfect day: %s';
 
   @override
   String get erPlanningPaymentStatus =>
-      'Bitte ändere den Budgetstatus auf Gebucht oder Bezahlt, um die Zahlung hinzuzufügen.';
+      'Please change the budget status to Booked or Paid to add the payment.';
 
   @override
-  String get outOf => '%s von %s';
+  String get outOf => '%s out of %s';
 
   @override
-  String get outOfDone => '%s von %s erledigt';
+  String get outOfDone => '%s out of %s Done';
 
   @override
-  String get favourite => 'Favorit';
+  String get favourite => 'Favourite';
 
   @override
-  String get identified => 'Identifiziert';
+  String get identified => 'Identified';
 
   @override
-  String get requested => 'Angefragt';
+  String get requested => 'Requested';
 
   @override
-  String get rejected => 'Abgelehnt';
+  String get rejected => 'Rejected';
 
   @override
-  String get guestListExported => 'Gästeliste exportiert';
+  String get guestListExported => 'Guest List Exported';
 
   @override
-  String get checkListExported => 'Checkliste exportiert';
+  String get checkListExported => 'Check List Exported';
 
   @override
-  String get budgetsExported => 'Budgets exportiert';
+  String get budgetsExported => 'Budgets Exported';
 
   @override
-  String get suppliersExported => 'Lieferanten exportiert';
+  String get suppliersExported => 'Suppliers Exported';
 
   @override
-  String get noPayment => 'Keine Zahlung';
+  String get noPayment => 'No Payment';
 
   @override
-  String get partial => 'Teilweise';
+  String get partial => 'Partial';
 
   @override
-  String get fullPayment => 'Vollständige Zahlung';
+  String get fullPayment => 'Full Payment';
 
   @override
-  String get ourRating => 'Unsere Bewertung';
+  String get ourRating => 'Our Rating';
 
   @override
-  String get supplierAnalytics => 'Lieferantenanalyse';
+  String get supplierAnalytics => 'Supplier Analytics';
 
   @override
-  String get erMoveSupplierSelect =>
-      'Bitte wähle Lieferanten zum Verschieben aus.';
+  String get erMoveSupplierSelect => 'Please select suppliers to move.';
 
   @override
-  String get erDeleteSupplierSelect =>
-      'Bitte wähle Lieferanten zum Löschen aus.';
+  String get erDeleteSupplierSelect => 'Please select suppliers to delete.';
 
   @override
   String get deleteSupplierMessage =>
-      'Bist du sicher, dass du diesen Lieferanten löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.';
+      'Are you sure you want to delete this Supplier? This action cannot be undone.';
 
   @override
-  String get supplierSearchHint => 'Nach Lieferanten suchen...';
+  String get supplierSearchHint => 'Search for suppliers...';
 
   @override
-  String get supplierSearchTitle => 'Lieferanten suchen';
+  String get supplierSearchTitle => 'Search Suppliers';
 
   @override
   String get supplierSearchDescription =>
-      'Gib einen Namen in die Suchleiste ein, um in deinen Lieferanten zu suchen.';
+      'Type a name in the search bar\nto begin looking through your suppliers.';
 
   @override
-  String get addSupplier => 'Lieferanten hinzufügen';
+  String get addSupplier => 'Add Supplier';
 
   @override
-  String get editSupplier => 'Lieferanten bearbeiten';
+  String get editSupplier => 'Edit Supplier';
 
   @override
-  String get deleteSupplier => 'Lieferanten löschen';
+  String get deleteSupplier => 'Delete Supplier';
 
   @override
-  String get supplierName => 'Lieferantenname';
+  String get supplierName => 'Supplier Name';
 
   @override
-  String get socialMedia => 'Soziale Medien';
+  String get socialMedia => 'Social Media';
 
   @override
   String get website => 'Website';
 
   @override
-  String get markAsFavourite => 'Als Favorit markieren';
+  String get markAsFavourite => 'Mark as Favourite';
 
   @override
-  String get rating => 'Bewertung';
+  String get rating => 'Rating';
 
   @override
-  String get budgetAlreadyAdded => 'Budget bereits hinzugefügt?';
+  String get budgetAlreadyAdded => 'Budget already added?';
 
   @override
-  String get linkNow => 'Jetzt verknüpfen';
+  String get linkNow => 'Link Now';
 
   @override
-  String get gotoSupplier => 'Zum Lieferanten gehen';
+  String get gotoSupplier => 'Go to Supplier';
 
   @override
-  String get linkToBudget => 'Mit Budget verknüpfen';
+  String get linkToBudget => 'Link to Budget';
 
   @override
   String get linkToBudgetConfirmationMessage =>
-      'Möchtest du das Element mit dem bestehenden Budget zusammenführen?';
+      'Do you want to merge the item with the existing budget?';
 
   @override
-  String get linkToSupplier => 'Mit Lieferanten verknüpfen';
+  String get linkToSupplier => 'Link to Supplier';
 
   @override
   String get linkToSupplierConfirmationMessage =>
-      'Möchtest du das Element mit dem bestehenden Lieferanten zusammenführen?';
+      'Do you want to merge the item with the existing supplier?';
 
   @override
-  String get yesMergeWithExisting =>
-      'Ja, mit bestehendem Element zusammenführen';
+  String get yesMergeWithExisting => 'Yes, Merge with Existing Item';
 
   @override
-  String get noCreateNewBudget => 'Nein, ein neues Budget erstellen';
+  String get noCreateNewBudget => 'No. Create a New Budget';
 
   @override
-  String get noCreateNewSupplier => 'Nein, einen neuen Lieferanten erstellen';
+  String get noCreateNewSupplier => 'No. Create a New Supplier';
 
   @override
   String get linkToBudgetMessage =>
-      'Verknüpfe diesen Lieferanten mit dem bestehenden Budget, bitte suche nach dem Budgettitel';
+      'Link this supplier with the existing budget, Please search for budget title';
 
   @override
   String get linkToSupplierMessage =>
-      'Verknüpfe dieses Budget mit dem bestehenden Lieferanten, bitte suche nach dem Lieferantennamen';
+      'Link this budget with the existing supplier, Please search for supplier name';
 
   @override
-  String get selectYourBudget => 'Wähle dein Budget';
+  String get selectYourBudget => 'Select your budget';
 
   @override
-  String get erSelectBudget =>
-      'Bitte wähle ein Budget zum Verknüpfen mit dem Lieferanten aus.';
+  String get erSelectBudget => 'Please select budget to link with supplier.';
 
   @override
-  String get enterLinkHere => 'Gib hier den %s-Link ein';
+  String get enterLinkHere => 'Enter %s link here';
 
   @override
-  String get totalSuppliers => 'Gesamtzahl Lieferanten';
+  String get totalSuppliers => 'Total Suppliers';
 
   @override
-  String get totalSupplier => 'Gesamtzahl Lieferant';
+  String get totalSupplier => 'Total Supplier';
 
   @override
-  String get totalActive => 'Gesamt aktiv';
+  String get totalActive => 'Total Active';
 
   @override
-  String get ratingStar => '%s Stern';
+  String get ratingStar => '%s Star';
 
   @override
-  String get erSupplierStatus => 'Bitte wähle deinen Bestellstatus aus.';
+  String get erSupplierStatus => 'Please select your order status.';
 
   @override
   String get countdown => "Countdown";
 
   @override
-  String get myAccount => "Mein Konto";
+  String get myAccount => "My Account";
 
   @override
-  String get planTogether => "Zusammen planen";
+  String get planTogether => "Plan Together";
 
   @override
-  String get settingManagement => "Einstellungsverwaltung";
+  String get settingManagement => "Setting Management";
 
   @override
-  String get timetable => "Zeitplan";
+  String get timetable => "Timetable";
 
   @override
-  String get usefulInformation => "Nützliche Informationen";
+  String get usefulInformation => "Useful Information";
 
   @override
   String get buyPremiumDescription =>
-      "Kaufe Premium, um uneingeschränkten Zugang zu allen Funktionen zu erhalten";
+      "Buy Premium To Get Unlimited Access To All Features";
 
   @override
-  String get buy => "Kaufen";
+  String get buy => "Buy";
 
   @override
-  String get giveFeedback => 'Feedback geben';
+  String get giveFeedback => 'Give Feedback';
 
   @override
-  String get inMunich => 'In München';
+  String get inMunich => 'In Munich';
 
   @override
-  String get madeWith => 'Hergestellt mit';
+  String get madeWith => 'Made with';
 
   @override
-  String get rateThisApp => 'Diese App bewerten';
+  String get rateThisApp => 'Rate This App';
 
   @override
   String get followPerfectWeddingPlannerOnSocialMedia =>
-      'Folge dem Perfekten Hochzeitsplaner\nin sozialen Medien';
+      'Follow Perfect wedding Planner\non Social Media';
 
   @override
-  String get addNewActivity => 'Neue Aktivität hinzufügen';
+  String get addNewActivity => 'Add New Activity';
 
   @override
-  String get readMore => 'Mehr lesen';
+  String get readMore => 'Read More';
 
   @override
-  String get readLess => 'Weniger lesen';
+  String get readLess => 'Read Less';
 
   @override
-  String get removeFromFavourites => 'Aus Favoriten entfernen';
+  String get removeFromFavourites => 'Remove from Favourites';
 
   @override
   String get removeFromFavouritesMessage =>
-      'Bist du sicher, dass du dies aus den Favoriten entfernen möchtest?';
+      'Are you sure you want to remove from the favourites?';
 
   @override
-  String get remainingBudget => '%s verbleibend oder gehe zum Budget';
+  String get remainingBudget => '%s Remaining or go to budget';
 
   @override
-  String get enableNotification => 'Benachrichtigungen aktivieren';
+  String get enableNotification => 'Enable Notification';
 
   @override
-  String get showInWidget => 'Im Widget anzeigen';
+  String get showInWidget => 'Show in Widget';
 
   @override
-  String get showOnDashboard => 'Auf dem Dashboard anzeigen';
+  String get showOnDashboard => 'Show on Dashboard';
 
   @override
-  String get eventTitle => 'Veranstaltungstitel';
+  String get eventTitle => 'Event Title';
 
   @override
-  String get startTime => 'Startzeit';
+  String get startTime => 'Start Time';
 
   @override
-  String get endTime => 'Endzeit';
+  String get endTime => 'End Time';
 
   @override
-  String get addANotes => 'Notizen hinzufügen...';
+  String get addANotes => 'Add a Notes...';
 
   @override
-  String get subActivity => 'Unteraktivität';
+  String get subActivity => 'Sub Activity';
 
   @override
-  String get editActivity => 'Aktivität bearbeiten';
+  String get editActivity => 'Edit Activity';
 
   @override
-  String get deleteActivity => 'Aktivität löschen';
+  String get deleteActivity => 'Delete Activity';
 
   @override
-  String get erActivityNameEmpty => 'Bitte gib den Aktivitätsnamen ein.';
+  String get erActivityNameEmpty => 'Please enter activity name.';
 
   @override
-  String get erActivityDateEmpty => 'Bitte wähle das Aktivitätsdatum aus.';
+  String get erActivityDateEmpty => 'Please select activity date.';
 
   @override
-  String get erStartTimeEmpty => 'Bitte wähle die Startzeit aus';
+  String get erStartTimeEmpty => 'Please select start time';
 
   @override
-  String get erEndTimeEmpty => 'Bitte wähle die Endzeit aus';
+  String get erEndTimeEmpty => 'Please select end time';
 
   @override
-  String get erEventDateEmpty => 'Bitte wähle das Veranstaltungsdatum aus.';
+  String get erEventDateEmpty => 'Please select event date.';
 
   @override
-  String get erEventNoteEmpty =>
-      'Veranstaltungs- oder Aktivitätsnotizen dürfen nicht leer sein.';
+  String get erEventNoteEmpty => 'Event or Activity notes cannot be empty.';
 
   @override
-  String get retry => 'Erneut versuchen';
+  String get retry => 'Retry';
 
   @override
   String get erFirstPageError =>
-      'Hoppla! Wir konnten die Daten nicht laden. Bitte überprüfe deine Verbindung und versuche es erneut.';
+      'Oops! We couldn’t load the data. Please check your connection and try again.';
 
   @override
-  String get erNextPageError =>
-      'Beim Laden weiterer Daten ist etwas schiefgelaufen.';
+  String get erNextPageError => 'Something went wrong while loading more data.';
 
   @override
-  String get noTimetableTitle => 'Es gibt keine Zeitpläne';
+  String get noTimetableTitle => 'There are no Timetables';
 
   @override
   String get noTimetableDescription =>
-      'Sobald du mit dem Hinzufügen von Zeitplänen beginnst, erscheinen sie hier.\nTippe unten auf die + Schaltfläche, um zu beginnen.';
+      'Once you start adding timetables, they’ll appear here.\nTap the + button below to begin.';
 
   @override
-  String get deleteEvent => 'Veranstaltung löschen';
+  String get deleteEvent => 'Delete Event';
 
   @override
   String get deleteEventMessage =>
-      'Bist du sicher, dass du diese Veranstaltung löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.';
+      'Are you sure you want to delete this Event? This action cannot be undone.';
 
   @override
-  String get days => 'Tage';
+  String get days => 'Days';
 
   @override
-  String get hours => 'Stunden';
+  String get hours => 'Hours';
 
   @override
-  String get minutes => 'Minuten';
+  String get minutes => 'Minutes';
 
   @override
-  String get seconds => 'Sekunden';
+  String get seconds => 'Seconds';
 
   @override
-  String get createCountdown => 'Countdown erstellen';
+  String get createCountdown => 'Create Countdown';
 
   @override
   String get editCountdown => 'Edit Countdown';
 
   @override
-  String get dateAndTime => 'Datum & Uhrzeit';
+  String get dateAndTime => 'Date & Time';
 
   @override
-  String get chooseLayout => 'Layout auswählen';
+  String get chooseLayout => 'Choose Layout';
 
   @override
-  String get deleteCountdown => 'Countdown löschen';
+  String get deleteCountdown => 'Delete Countdown';
 
   @override
-  String get erDateTimeEmpty => 'Bitte wähle Datum und Uhrzeit aus.';
+  String get erDateTimeEmpty => 'Please select date and time.';
 
   @override
-  String get erLayoutTemplateEmpty => 'Bitte wähle eine Layout-Vorlage aus.';
+  String get erLayoutTemplateEmpty => 'Please select layout template.';
 
   @override
-  String get erLayoutCoverEmpty => 'Bitte wähle ein Titelbild aus.';
+  String get erLayoutCoverEmpty => 'Please select cover image.';
 
   @override
   String get deleteCountdownMessage =>
-      'Bist du sicher, dass du diesen Countdown löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.';
+      'Are you sure you want to delete this Countdown? This action cannot be undone.';
 
   @override
-  String get selectTemplate => 'Vorlage auswählen';
+  String get selectTemplate => 'Select Template';
 
   @override
-  String get supplierAlreadyAdded => 'Lieferant bereits hinzugefügt?';
+  String get supplierAlreadyAdded => 'Supplier already added?';
 
   @override
   String get saveConfirmationMessage =>
-      'Möchtest du deine Änderungen speichern, bevor du diesen Bildschirm verlässt?';
+      'Do you want to save your changes before leaving this screen?';
 
   @override
   String get erPaymentTypeInvalid =>
-      'Bitte wähle den Zahlungsstatus Ausstehend oder Bezahlt, um fortzufahren.';
+      'Please select payment status Pending or Paid to proceed.';
 
   @override
   String get invitePremiumDescription =>
-      'Die Planung deiner Hochzeit macht mit deinen Freunden mehr Spaß';
+      'Planning your wedding is more fun with your friends';
 
   @override
-  String get upcomingTasks => 'Kommende Aufgaben';
+  String get upcomingTasks => 'Upcoming Tasks';
 
   @override
-  String get spent => '%s ausgegeben';
+  String get spent => '%s spent';
 
   @override
-  String get noUpcomingTasks => "Du hast keine geplanten Aufgaben.";
+  String get noUpcomingTasks => "You have no tasks scheduled.";
 
   @override
   String get pro => 'Pro';
 
   @override
-  String get myProfile => 'Mein Profil';
+  String get myProfile => 'My Profile';
 
   @override
-  String get mySubscriptionPlan => 'Mein Abonnementplan';
+  String get mySubscriptionPlan => 'My Subscription Plan';
 
   @override
-  String get referralProgram => 'Empfehlungsprogramm';
+  String get referralProgram => 'Referral Program';
 
   @override
-  String get profile => 'Profil';
+  String get profile => 'Profile';
 
   @override
-  String get myWeddingDetails => 'Meine Hochzeitsdetails';
+  String get myWeddingDetails => 'My Wedding Details';
 
   @override
-  String get year => 'Jahr';
+  String get year => 'Year';
 
   @override
-  String get season => 'Jahreszeit';
+  String get season => 'Season';
 
   @override
-  String get day => 'Tag';
+  String get day => 'Day';
 
   @override
-  String get events => 'Veranstaltungen';
+  String get events => 'Events';
 
   @override
   String get faqs => 'FAQs';
 
   @override
-  String get aboutUs => 'Über uns';
+  String get aboutUs => 'About Us';
 
   @override
-  String get changePassword => 'Passwort ändern';
+  String get changePassword => 'Change Password';
 
   @override
   String get changeAppIcon => 'Change App Icon';
 
   @override
-  String get cmsSection => 'CMS-Bereich';
+  String get cmsSection => 'CMS Section';
 
   @override
-  String get contactUs => 'Kontaktiere uns';
+  String get contactUs => 'Contact Us';
 
   @override
-  String get customizeCategories => 'Kategorien anpassen';
+  String get customizeCategories => 'Customize Categories';
 
   @override
-  String get dangerZone => 'Gefahrenzone';
+  String get dangerZone => 'Danger Zone';
 
   @override
-  String get deleteAccount => 'Konto löschen';
+  String get deleteAccount => 'Delete Account';
 
   @override
   String get deleteAccountMessage =>
-      'Bist du sicher, dass du dein Konto löschen möchtest? Dein Konto wird in 48 Stunden gelöscht.';
+      'Are you sure you want to delete your account? Your account will be deleted in 48 hours.';
 
   @override
-  String get notification => 'Benachrichtigung';
+  String get notification => 'Notification';
 
   @override
-  String get notificationSettings => 'Benachrichtigungseinstellungen';
+  String get notificationSettings => 'Notification Settings';
 
   @override
-  String get privacyPolicy => 'Datenschutzrichtlinie';
+  String get privacyPolicy => 'Privacy Policy';
 
   @override
-  String get rateUs => 'Bewerte uns';
+  String get rateUs => 'Rate Us';
 
   @override
-  String get requestAFeature => 'Eine Funktion anfordern';
+  String get requestAFeature => 'Request A Feature';
 
   @override
-  String get submitFeedback => 'Feedback senden';
+  String get submitFeedback => 'Submit Feedback';
 
   @override
-  String get termsConditions => 'Nutzungsbedingungen';
+  String get termsConditions => 'Terms & Conditions';
 
   @override
-  String get languageCurrency => 'Sprache & Währung';
+  String get languageCurrency => 'Language & Currency';
 
   @override
-  String get chooseTemplate => 'Vorlage auswählen';
+  String get chooseTemplate => 'Choose Template';
 
   @override
-  String get anyQuestionOrRemarks => 'Hast du Fragen oder Anmerkungen?';
+  String get anyQuestionOrRemarks => 'Any question or remarks?';
 
   @override
-  String get contactInformation => 'Kontaktinformationen';
+  String get contactInformation => 'Contact Information';
 
   @override
-  String get saySomethingToUs => 'Sag uns etwas';
+  String get saySomethingToUs => 'Say something to us';
 
   @override
-  String get sendMessage => 'Nachricht senden';
+  String get sendMessage => 'Send Message';
 
   @override
   String get weddingEmail => 'perfectwedding@gmail.com';
 
   @override
-  String get writeYourMessage => 'Schreibe deine Nachricht...';
+  String get writeYourMessage => 'Write your message...';
 
   @override
-  String get featureRequest => 'Funktionsanfrage';
+  String get featureRequest => 'Feature Request';
 
   @override
   String get featureRequestDesc =>
-      'Wir freuen uns über Funktionsanfragen für den Perfekten Hochzeitsplaner! Hier kannst du anonym eine neue Funktionsanfrage stellen.';
+      'We love to get feature requests for the perfect wedding planner! Here you can submit a new feature request anonymously.';
 
   @override
-  String get featureRequestQue1 => 'Welche Funktion wünschst du dir?';
+  String get featureRequestQue1 => 'Which feature do you wish?';
 
   @override
-  String get featureRequestQue2 =>
-      'Warum ist diese Funktion für dich wertvoll?';
+  String get featureRequestQue2 => 'Why is this feature valuable to you?';
 
   @override
-  String get submit => 'Einreichen';
+  String get submit => 'Submit';
 
   @override
-  String get clear => 'Löschen';
+  String get clear => 'Clear';
 
   @override
-  String get agreeTo => 'Ich stimme den';
+  String get agreeTo => 'I agree to the';
 
   @override
-  String get gdpr => 'DSGVO';
+  String get gdpr => 'GDPR';
 
   @override
-  String get erGDPRSelect => 'Du musst den DSGVO-Bedingungen zustimmen';
+  String get erGDPRSelect => 'You must agree to the GDPR Terms & Conditions';
 
   @override
-  String get turnAllNotificationsTitle => 'Alle Benachrichtigungen aktivieren';
+  String get turnAllNotificationsTitle => 'Turn All Notifications';
 
   @override
-  String get turnAllNotificationsSubtitle =>
-      'Für tägliche Updates wirst du sie erhalten';
+  String get turnAllNotificationsSubtitle => 'For daily update you will get it';
 
   @override
-  String get emailNotificationsTitle => 'E-Mail-Benachrichtigungen';
+  String get emailNotificationsTitle => 'Email Notifications';
 
   @override
-  String get emailNotificationsSubtitle => 'Für Fälligkeitsdaten';
+  String get emailNotificationsSubtitle => 'For Due date';
 
   @override
-  String get emailNewsletterNotificationsTitle => 'E-Mail-Newsletter-Option';
+  String get emailNewsletterNotificationsTitle => 'Email-Newsletter Option';
 
   @override
-  String get emailNewsletterNotificationsSubtitle => 'Tipps und Hinweise';
+  String get emailNewsletterNotificationsSubtitle => 'Hints and tips';
 
   @override
-  String get upcomingEventNotificationsTitle =>
-      'Erinnerung an kommende Veranstaltungen';
+  String get upcomingEventNotificationsTitle => 'Upcoming Event Reminder';
 
   @override
   String get upcomingEventNotificationsSubtitle =>
-      'Für tägliche Updates wirst du sie erhalten';
+      'For daily update you will get it';
 
   @override
-  String get dueDateNotificationsTitle => 'Erinnerung an Fälligkeitsdaten';
+  String get dueDateNotificationsTitle => 'Due Date Reminder';
 
   @override
-  String get dueDateNotificationsSubtitle =>
-      'Für tägliche Updates wirst du sie erhalten';
+  String get dueDateNotificationsSubtitle => 'For daily update you will get it';
 
   @override
-  String get inviteCollaborators => 'Mitarbeiter einladen';
+  String get inviteCollaborators => 'Invite Collaborators';
 
   @override
   String get inviteCollaboratorsMessage =>
-      'Teile diesen Code mit deinem Partner oder Gästen, damit sie auf deine Hochzeit zugreifen können';
+      'Share this code with your partner or Guests so they can access your wedding';
 
   @override
-  String get redeemInvitations => 'Einladungen einlösen';
+  String get redeemInvitations => 'Redeem Invitations';
 
   @override
-  String get myEarnings => 'Meine Einnahmen';
+  String get myEarnings => 'My Earnings';
 
   @override
-  String get addCollaborator => 'Mitarbeiter hinzufügen';
+  String get addCollaborator => 'Add Collaborator';
 
   @override
   String get addCollaboratorMessage =>
-      'Füge deinen Partner oder Gäste hinzu, um mit ihnen zusammenzuarbeiten';
+      'Add your partner or Guests to start collaborators with them';
 
   @override
-  String get copy => 'Kopieren';
+  String get copy => 'Copy';
 
   @override
-  String get share => 'Teilen';
+  String get share => 'Share';
 
   @override
   String get earnSubscriptionPlanByReferring =>
-      'Verdiene ein Abonnement\nPlan durch Empfehlungen';
+      'Earn Subscription\nPlan By Referring';
 
   @override
   String get shareWithFriendsMessage =>
-      'Teile es mit deinen Freunden und als Dankeschön für das Weitererzählen geben wir dir eine Provision.';
+      'Share it with your friends and as a thank you for spreading the word, we\'ll give you commission.';
 
   @override
-  String get month => 'Monat';
+  String get month => 'Month';
 
   @override
-  String get withdraw => 'Abheben';
+  String get withdraw => 'Withdraw';
 
   @override
-  String get totalEarning => 'Gesamteinnahmen';
+  String get totalEarning => 'Total Earning';
 
   @override
-  String get upgradeToPremium => 'Auf Premium upgraden';
+  String get upgradeToPremium => 'Upgrade to Premium';
 
   @override
   String get upgradeToPremiumMessage =>
-      'Entferne Einschränkungen, Werbung und schalte alle Premium-Funktionen frei. Bitte aktualisiere jetzt.';
+      'Remove restrictions, ads and unlock all premium features. Please update now.';
 
   @override
-  String get rsvpManagement => 'RSVP-Verwaltung';
+  String get rsvpManagement => 'RSVP Management';
 
   @override
-  String get monthlyNewsletters => 'Monatliche Newsletter';
+  String get monthlyNewsletters => 'Monthly newsletters';
 
   @override
-  String get tenCategories => '10 Kategorien';
+  String get tenCategories => '10 Categories';
 
   @override
-  String get budgetTrackers => 'Budget-Tracker, Gästelisten und Anbieter';
+  String get budgetTrackers => 'Budget trackers, Guests lists, and vendor';
 
   @override
-  String get update => 'Aktualisieren';
+  String get update => 'Update';
 
   @override
-  String get redeemInvitation => 'Einladung einlösen';
+  String get redeemInvitation => 'Redeem Invitation';
 
   @override
   String get redeemInvitationMessage =>
-      'Bitte gib den Einladungscode ein, um mit deinem Liebsten zusammenzuarbeiten.';
+      'Please enter the invitation code to start collaborating with your love one.';
 
   @override
   String get redeemInvitationTimer =>
-      'Der Code verfällt aus Sicherheitsgründen nach 15 Minuten.';
+      'Code will  be expire after 15 minutes for security reasons.';
 
   @override
-  String get sendInvite => 'Einladung senden';
+  String get sendInvite => 'Send Invite';
 
   @override
-  String get orScanQrCode => 'ODER QR-CODE SCANNEN';
+  String get orScanQrCode => 'OR SCAN QR CODE';
 
   @override
-  String get invitationCodeCopied => 'Einladungscode kopiert';
+  String get invitationCodeCopied => 'Invitation Code Copied';
 
   @override
-  String get referralCodeCopied => 'Empfehlungscode kopiert';
+  String get referralCodeCopied => 'Referral Code Copied';
 
   @override
-  String get erMessageEmpty => 'Bitte gib deine Nachricht ein.';
+  String get erMessageEmpty => 'Please enter your message.';
 
   @override
   String get submitFeedbackDetails =>
-      'Wir freuen uns über Funktionsanfragen für den Perfekten Hochzeitsplaner! Hier kannst du anonym eine neue Funktionsanfrage stellen.';
+      'We love to get feature requests for the perfect wedding planner! Here you can submit a new feature request anonymously.We love to get feature requests for the perfect wedding planner! Here you can submit a new feature request anonymously.';
 
   @override
-  String get submitFeedbackTitle => 'Was möchtest du tun?';
+  String get submitFeedbackTitle => 'What would you like to do?';
 
   @override
-  String get submitFeedbackModule => 'Worum geht es bei deinem Feedback?';
+  String get submitFeedbackModule => 'What’s your feedback about?';
 
   @override
-  String get tellUsMore => 'Erzähle uns mehr...';
+  String get tellUsMore => 'Tell us more...';
 
   @override
-  String get erSelectOptionEmpty => 'Bitte wähle eine Option aus.';
+  String get erSelectOptionEmpty => 'Please select an option.';
 
   @override
-  String get erDescriptionEmpty => 'Bitte gib eine Beschreibung ein.';
+  String get erDescriptionEmpty => 'Please enter description.';
 
   @override
-  String get feedbackAlertTitle => 'Danke für dein Feedback!';
+  String get feedbackAlertTitle => 'Thanks for your feedback!';
 
   @override
   String get feedbackAlertMessage =>
-      'Wir freuen uns, dass dir der Perfekte Hochzeitsplaner gefällt. Bitte nimm dir ein paar Sekunden Zeit, um uns im App Store zu bewerten, das würde viel bedeuten!';
+      'We’re so glad you’re enjoying Perfect Wedding Planner. Please take a few seconds to rate us in App Store, It would mean a lot!';
 
   @override
-  String get ratingTitle => 'Gefällt dir der Perfekte Hochzeitsplaner?';
+  String get ratingTitle => 'Enjoying Perfect Wedding Planner ?';
 
   @override
   String get ratingMessage =>
-      'Bitte bewerte ihn im App Store und zeige uns deine Unterstützung.';
+      'Please rate it on the App Store and give us love.';
 
   @override
-  String get notNow => 'Jetzt nicht';
+  String get notNow => 'Not Now';
 
   @override
   List<String> get feedbackActions => [
-    'Ein Problem melden',
-    'Eine Funktion vorschlagen',
-    'Eine Frage stellen',
-    'Support anfordern',
-    'Ein Kompliment teilen',
-    'Allgemeines Feedback geben',
-    'Eine neue Kategorie anfordern',
-    'Einen Fehler melden',
-    'Eine Idee einreichen',
-    'Andere',
+    'Report a Problem',
+    'Suggest a Feature',
+    'Ask a Question',
+    'Request Support',
+    'Share a Compliment',
+    'Give General Feedback',
+    'Request a New Category',
+    'Report a Bug',
+    'Submit an Idea',
+    'Other',
   ];
 
   @override
   List<String> get feedbackTopics => [
-    'App-Design / UI',
-    'App-Leistung / Geschwindigkeit',
-    'Anmelde- / Registrierungsprobleme',
-    'Benachrichtigungen',
-    'Zahlungen oder Abrechnung',
-    'Kontoeinstellungen',
-    'Funktionsfunktionalität',
-    'Navigation / Benutzbarkeit',
-    'Fehler oder Irrtümer',
-    'Andere',
+    'App Design / UI',
+    'App Performance / Speed',
+    'Login / Registration Issues',
+    'Notifications',
+    'Payments or Billing',
+    'Account Settings',
+    'Feature Functionality',
+    'Navigation / Usability',
+    'Bugs or Errors',
+    'Other',
   ];
 
   @override
   String get noteHints =>
-      'Beginne hier mit dem Schreiben von Notizen, damit du nichts Wichtiges übersiehst...';
+      'Start writing Notes here, so you do not skip anything important...';
 
   @override
-  String get erNotesEmpty => 'Bitte gib Notizen ein.';
+  String get erNotesEmpty => 'Please enter notes.';
 
   @override
-  String get note => 'Notiz';
+  String get note => 'Note';
 
   @override
-  String get updatedOn => 'Aktualisiert am:';
+  String get updatedOn => 'Updated on:';
 
   @override
-  String get deleteNote => 'Notiz löschen';
+  String get deleteNote => 'Delete Note';
 
   @override
   String get deleteNoteMessage =>
-      'Bist du sicher, dass du diese Notiz löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.';
+      'Are you sure you want to delete this Note? This action cannot be undone.';
 
   @override
-  String get comingSoon => 'Demnächst';
+  String get comingSoon => 'Coming Soon';
 
   @override
-  String get noHomeTitle => 'Etwas ist schiefgelaufen';
+  String get noHomeTitle => 'Something Went Wrong';
 
   @override
   String get noHomeDescription =>
-      'Wir konnten dein Dashboard nicht laden.\nBitte überprüfe deine Verbindung und versuche es erneut.';
+      'We couldn\'t load your dashboard.\nPlease check your connection and try again.';
 
   @override
-  String get by => 'Von %s';
+  String get by => 'By %s';
 
   @override
-  String get noNotesTitle => 'Noch keine Notizen';
+  String get noNotesTitle => 'No Notes Yet';
 
   @override
   String get noNotesMessage =>
-      'Deine Ideen werden hier gespeichert.\nTippe auf die "+"-Schaltfläche, um deine erste Notiz zu erstellen.';
+      'Your ideas will live here.\nTap the "+" button to create your first note.';
 
   @override
   String get noNotesDescription =>
-      'Wir konnten deine Notizen nicht laden.\nBitte überprüfe deine Verbindung und versuche es erneut.';
+      'We couldn\'t load your notes.\nPlease check your connection and try again.';
 
   @override
-  String get shareTipText =>
-      'Lies diesen Tipp auf dem Perfekten Hochzeitsplaner:\n%s';
+  String get shareTipText => 'Read this tip on Perfect Wedding Planner:\n%s';
 
   @override
-  String get noCountdownTitle => 'Es gibt keinen Countdown';
+  String get noCountdownTitle => 'There are no Countdown';
 
   @override
   String get noCountdownDescription =>
-      'Sobald du mit dem Hinzufügen von Countdowns beginnst, erscheinen sie hier.\nTippe unten auf die + Schaltfläche, um zu beginnen.';
+      'Once you start adding countdown, they’ll appear here.\nTap the + button below to begin.';
 
   @override
-  String get weddingUser => 'Hochzeitsnutzer';
+  String get weddingUser => 'Wedding User';
 
   @override
   String get noFaqsDescription =>
-      'Momentan wurden keine FAQs gefunden.\nBitte schau später noch einmal vorbei oder kontaktiere den Support, wenn du Fragen hast.';
+      'No FAQs found at the moment.\nPlease check back later or contact support if you have questions.';
 
   @override
   String get howCanWeHelpYou => 'How can we help you?';
