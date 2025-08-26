@@ -50,6 +50,11 @@ extension DateTimeExt on DateTime {
     return _formatDateTo('d MMM');
   }
 
+
+  String todMM() {
+    return _formatDateTo('d/MM');
+  }
+
   String toMMMYy() {
     return _formatDateTo('MMM yy');
   }

@@ -29,7 +29,7 @@ class CountdownTemplateWidget3 extends StatelessWidget {
             ),
           ),
           Text(
-            (item.date ?? DateTime.now()).getRemainingDays().toString(),
+            item.safeDate.getRemainingDays().toString(),
             style: context.textStyles.textStyle.copyWith(
               fontSize: 80,
               color: Colors.white,

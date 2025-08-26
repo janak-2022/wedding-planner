@@ -25,7 +25,7 @@ class CountdownTemplateWidget1 extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                (item.date ?? DateTime.now()).getRemainingDays().toString(),
+                item.safeDate.getRemainingDays().toString(),
                 style: context.textStyles.textStyle.copyWith(
                   fontSize: 56,
                   color: Colors.white,
@@ -74,7 +74,7 @@ class CountdownTemplateWidget1 extends StatelessWidget {
             ),
           ),
           Text(
-            (item.date ?? DateTime.now()).todMMMMYyyy(),
+            item.safeDate.todMMMMYyyy(),
             style: context.textStyles.textStyle.copyWith(
               fontSize: 16,
               color: Colors.white,

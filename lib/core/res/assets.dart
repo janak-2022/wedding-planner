@@ -176,6 +176,7 @@ class AppImages {
   static const imgAboutUsCover = 'assets/images/img_about_us_cover.jpg';
 
   static const bgTemplatePattern1 = 'assets/images/bg_template_pattern_1.png';
+  static const bgTemplatePattern2 = 'assets/images/bg_template_pattern_2.png';
   static const bgTemplatePattern3 = 'assets/images/bg_template_pattern_3.png';
   static const bgTemplatePattern5 = 'assets/images/bg_template_pattern_5.png';
 }

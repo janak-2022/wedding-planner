@@ -20,7 +20,7 @@ class CountdownTemplateWidget5 extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            (item.date ?? DateTime.now()).getRemainingDays().toString(),
+            item.safeDate.getRemainingDays().toString(),
             style: context.textStyles.textStyle.copyWith(
               fontSize: 96,
               color: Colors.white,
