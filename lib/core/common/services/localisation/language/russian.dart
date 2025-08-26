@@ -9,16 +9,16 @@ class Russian implements Translation {
       'We are happy to plan your most exiting day with you';
 
   @override
-  String get yes => 'Yes';
+  String get yes => 'Да';
 
   @override
-  String get no => 'No';
+  String get no => 'Нет';
 
   @override
   String get yesDelete => 'Yes, Delete';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'Отмена';
 
   @override
   String get logout => 'Logout';
@@ -100,7 +100,7 @@ class Russian implements Translation {
   String get referralCode => 'Referral Code';
 
   @override
-  String get continueTxt => 'Continue';
+  String get continueTxt => 'Продолжить';
 
   @override
   String get erConfirmPasswordEmpty => 'Please confirm your Password';
@@ -169,7 +169,7 @@ class Russian implements Translation {
       'Meet potential wedding Supplier to ensure they match your needs, budget, discuss events and save their contracts in your our.';
 
   @override
-  String get skip => 'SKIP';
+  String get skip => 'Пропустить';
 
   @override
   String get getStarted => 'Get Started';
@@ -238,7 +238,7 @@ class Russian implements Translation {
   String get searchHere => 'Search here...';
 
   @override
-  String get next => 'Next';
+  String get next => 'Далее';
 
   @override
   String get close => 'Close';
@@ -261,38 +261,38 @@ class Russian implements Translation {
       'Let us know your wedding date or simply skip the question';
 
   @override
-  String get weddingDate => 'Wedding date';
+  String get weddingDate => 'Дата свадьбы';
 
   @override
   String get erWeddingDateEmpty => 'Please select your Wedding Date';
 
   @override
-  String get aboutSoulMateTitle => 'Tell us about you and your soul mate';
+  String get aboutSoulMateTitle => 'Расскажи нам о себе и своём партнёре';
 
   @override
   String get aboutSoulMateSubtitle =>
-      'Please enter full name. This information will be used to maintain your account';
+      'Введи своё полное имя. Нужно для твоего аккаунта';
 
   @override
-  String get select => 'Select';
+  String get select => 'Выбери';
 
   @override
-  String get enterGroomName => 'Enter Groom Name';
+  String get enterGroomName => 'Введи имя жениха';
 
   @override
-  String get enterBrideName => 'Enter Bride Name';
+  String get enterBrideName => 'Введи имя невесты';
 
   @override
-  String get enterName => 'Enter Name';
+  String get enterName => 'Введи имя';
 
   @override
-  String get bride => 'Bride';
+  String get bride => 'Невеста';
 
   @override
-  String get groom => 'Groom';
+  String get groom => 'Жених';
 
   @override
-  String get other => 'Other';
+  String get other => 'Другое';
 
   @override
   String get weddingYearTitle => 'In which year do you plan to get married?';
@@ -326,10 +326,10 @@ class Russian implements Translation {
   String get enterAmount => 'Enter Amount';
 
   @override
-  String get done => 'Done';
+  String get done => 'Готово';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Редактировать';
 
   @override
   String get didNotGetCode => 'Didn\'t get the code?';
@@ -368,13 +368,13 @@ class Russian implements Translation {
   String get home => 'Home';
 
   @override
-  String get checklist => 'Checklist';
+  String get checklist => 'Контрольный список';
 
   @override
   String get guests => 'Guests';
 
   @override
-  String get budget => 'Budget';
+  String get budget => 'Бюджет';
 
   @override
   String get supplier => 'Supplier';
@@ -392,10 +392,10 @@ class Russian implements Translation {
   String get relationship => 'Relationship';
 
   @override
-  String get guestList => 'Guest List';
+  String get guestList => 'Список гостей';
 
   @override
-  String get totalGuests => 'Total Guests';
+  String get totalGuests => 'Всего гостей';
 
   @override
   String get attending => 'Attending';
@@ -467,7 +467,7 @@ class Russian implements Translation {
   String get more => 'More';
 
   @override
-  String get notes => 'Notes';
+  String get notes => 'Заметки';
 
   @override
   String get tags => 'Tags';
@@ -588,7 +588,7 @@ class Russian implements Translation {
   String get addNewEvent => 'Add New Event';
 
   @override
-  String get addEvent => 'Add Event';
+  String get addEvent => 'Добавь событие';
 
   @override
   String get editEvent => 'Edit Event';
@@ -748,7 +748,7 @@ class Russian implements Translation {
   String get erFieldNameEmpty => 'Field name cannot be empty.';
 
   @override
-  String get save => 'Save';
+  String get save => 'Сохранить';
 
   @override
   String get erFieldNameSelect => 'Please select field name.';
@@ -757,7 +757,7 @@ class Russian implements Translation {
   String get guest => 'Guest';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Удалить';
 
   @override
   String get deleteMainGuest => 'Delete Main Guest';
@@ -840,16 +840,16 @@ class Russian implements Translation {
   String get assignTask => 'Assign This Task';
 
   @override
-  String get addTask => 'Add Task';
+  String get addTask => 'Добавь задачу';
 
   @override
-  String get editTask => 'Edit Task';
+  String get editTask => 'Редактировать задачу';
 
   @override
   String get guestAnalytics => 'Guest Analytics';
 
   @override
-  String get overview => 'Overview';
+  String get overview => 'Обзор';
 
   @override
   String get addNewCategory => 'Add New Category';
@@ -924,10 +924,10 @@ class Russian implements Translation {
       'Are you sure you want to delete this Category? This action cannot be undone.';
 
   @override
-  String get totalBudget => 'Total Budget';
+  String get totalBudget => 'Общий бюджет';
 
   @override
-  String get paid => 'Paid';
+  String get paid => 'Оплачено';
 
   @override
   String get planning => 'Planning';
@@ -960,7 +960,7 @@ class Russian implements Translation {
   String get erTitleEmpty => "Please enter title.";
 
   @override
-  String get addExpense => 'Add Expense';
+  String get addExpense => 'Добавь расход';
 
   @override
   String get expenseTitle => 'Expense Title';
@@ -1593,7 +1593,7 @@ class Russian implements Translation {
       'Once you start adding timetables, they’ll appear here.\nTap the + button below to begin.';
 
   @override
-  String get deleteEvent => 'Delete Event';
+  String get deleteEvent => 'Удали событие';
 
   @override
   String get deleteEventMessage =>
@@ -1728,7 +1728,7 @@ class Russian implements Translation {
       'Are you sure you want to delete your account? Your account will be deleted in 48 hours.';
 
   @override
-  String get notification => 'Notification';
+  String get notification => 'Уведомление';
 
   @override
   String get notificationSettings => 'Notification Settings';
@@ -1764,7 +1764,7 @@ class Russian implements Translation {
   String get saySomethingToUs => 'Say something to us';
 
   @override
-  String get sendMessage => 'Send Message';
+  String get sendMessage => 'Отправь сообщение';
 
   @override
   String get weddingEmail => 'perfectwedding@gmail.com';
@@ -2000,7 +2000,7 @@ class Russian implements Translation {
   String get updatedOn => 'Updated on:';
 
   @override
-  String get deleteNote => 'Delete Note';
+  String get deleteNote => 'Удалить заметку';
 
   @override
   String get deleteNoteMessage =>

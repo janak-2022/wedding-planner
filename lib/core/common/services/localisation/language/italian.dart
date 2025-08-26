@@ -9,7 +9,7 @@ class Italian implements Translation {
       'We are happy to plan your most exiting day with you';
 
   @override
-  String get yes => 'Yes';
+  String get yes => 'Sì';
 
   @override
   String get no => 'No';
@@ -18,7 +18,7 @@ class Italian implements Translation {
   String get yesDelete => 'Yes, Delete';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'Annulla';
 
   @override
   String get logout => 'Logout';
@@ -100,7 +100,7 @@ class Italian implements Translation {
   String get referralCode => 'Referral Code';
 
   @override
-  String get continueTxt => 'Continue';
+  String get continueTxt => 'Continua';
 
   @override
   String get erConfirmPasswordEmpty => 'Please confirm your Password';
@@ -169,7 +169,7 @@ class Italian implements Translation {
       'Meet potential wedding Supplier to ensure they match your needs, budget, discuss events and save their contracts in your our.';
 
   @override
-  String get skip => 'SKIP';
+  String get skip => 'Salta';
 
   @override
   String get getStarted => 'Get Started';
@@ -238,7 +238,7 @@ class Italian implements Translation {
   String get searchHere => 'Search here...';
 
   @override
-  String get next => 'Next';
+  String get next => 'Avanti';
 
   @override
   String get close => 'Close';
@@ -261,38 +261,38 @@ class Italian implements Translation {
       'Let us know your wedding date or simply skip the question';
 
   @override
-  String get weddingDate => 'Wedding date';
+  String get weddingDate => 'Data del matrimonio';
 
   @override
   String get erWeddingDateEmpty => 'Please select your Wedding Date';
 
   @override
-  String get aboutSoulMateTitle => 'Tell us about you and your soul mate';
+  String get aboutSoulMateTitle => 'Raccontaci di te e del tuo partner';
 
   @override
   String get aboutSoulMateSubtitle =>
-      'Please enter full name. This information will be used to maintain your account';
+      'Inserisci il tuo nome completo. Serve per il tuo account.';
 
   @override
-  String get select => 'Select';
+  String get select => 'Seleziona';
 
   @override
-  String get enterGroomName => 'Enter Groom Name';
+  String get enterGroomName => 'Inserisci il nome dello sposo';
 
   @override
-  String get enterBrideName => 'Enter Bride Name';
+  String get enterBrideName => 'Inserisci il nome della sposa';
 
   @override
-  String get enterName => 'Enter Name';
+  String get enterName => 'Inserisci il nome';
 
   @override
-  String get bride => 'Bride';
+  String get bride => 'Sposa';
 
   @override
-  String get groom => 'Groom';
+  String get groom => 'Sposo';
 
   @override
-  String get other => 'Other';
+  String get other => 'Altro';
 
   @override
   String get weddingYearTitle => 'In which year do you plan to get married?';
@@ -326,10 +326,10 @@ class Italian implements Translation {
   String get enterAmount => 'Enter Amount';
 
   @override
-  String get done => 'Done';
+  String get done => 'Fatto';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Modifica';
 
   @override
   String get didNotGetCode => 'Didn\'t get the code?';
@@ -368,7 +368,7 @@ class Italian implements Translation {
   String get home => 'Home';
 
   @override
-  String get checklist => 'Checklist';
+  String get checklist => 'Lista di controllo';
 
   @override
   String get guests => 'Guests';
@@ -392,10 +392,10 @@ class Italian implements Translation {
   String get relationship => 'Relationship';
 
   @override
-  String get guestList => 'Guest List';
+  String get guestList => 'Lista degli invitati';
 
   @override
-  String get totalGuests => 'Total Guests';
+  String get totalGuests => 'Totale ospiti';
 
   @override
   String get attending => 'Attending';
@@ -467,7 +467,7 @@ class Italian implements Translation {
   String get more => 'More';
 
   @override
-  String get notes => 'Notes';
+  String get notes => 'Note';
 
   @override
   String get tags => 'Tags';
@@ -588,7 +588,7 @@ class Italian implements Translation {
   String get addNewEvent => 'Add New Event';
 
   @override
-  String get addEvent => 'Add Event';
+  String get addEvent => 'Aggiungi evento';
 
   @override
   String get editEvent => 'Edit Event';
@@ -748,7 +748,7 @@ class Italian implements Translation {
   String get erFieldNameEmpty => 'Field name cannot be empty.';
 
   @override
-  String get save => 'Save';
+  String get save => 'Salva';
 
   @override
   String get erFieldNameSelect => 'Please select field name.';
@@ -757,7 +757,7 @@ class Italian implements Translation {
   String get guest => 'Guest';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Elimina';
 
   @override
   String get deleteMainGuest => 'Delete Main Guest';
@@ -839,16 +839,16 @@ class Italian implements Translation {
   String get assignTask => 'Assign This Task';
 
   @override
-  String get addTask => 'Add Task';
+  String get addTask => 'Modifica compito';
 
   @override
-  String get editTask => 'Edit Task';
+  String get editTask => 'Taak bewerken';
 
   @override
   String get guestAnalytics => 'Guest Analytics';
 
   @override
-  String get overview => 'Overview';
+  String get overview => 'Panoramica';
 
   @override
   String get addNewCategory => 'Add New Category';
@@ -923,10 +923,10 @@ class Italian implements Translation {
       'Are you sure you want to delete this Category? This action cannot be undone.';
 
   @override
-  String get totalBudget => 'Total Budget';
+  String get totalBudget => 'Budget totale';
 
   @override
-  String get paid => 'Paid';
+  String get paid => 'Pagato';
 
   @override
   String get planning => 'Planning';
@@ -959,7 +959,7 @@ class Italian implements Translation {
   String get erTitleEmpty => "Please enter title.";
 
   @override
-  String get addExpense => 'Add Expense';
+  String get addExpense => 'Aggiungi spesa';
 
   @override
   String get expenseTitle => 'Expense Title';
@@ -1591,7 +1591,7 @@ class Italian implements Translation {
       'Once you start adding timetables, they’ll appear here.\nTap the + button below to begin.';
 
   @override
-  String get deleteEvent => 'Delete Event';
+  String get deleteEvent => 'Elimina evento';
 
   @override
   String get deleteEventMessage =>
@@ -1726,7 +1726,7 @@ class Italian implements Translation {
       'Are you sure you want to delete your account? Your account will be deleted in 48 hours.';
 
   @override
-  String get notification => 'Notification';
+  String get notification => 'Notifica';
 
   @override
   String get notificationSettings => 'Notification Settings';
@@ -1762,7 +1762,7 @@ class Italian implements Translation {
   String get saySomethingToUs => 'Say something to us';
 
   @override
-  String get sendMessage => 'Send Message';
+  String get sendMessage => 'Invia messaggio';
 
   @override
   String get weddingEmail => 'perfectwedding@gmail.com';
@@ -1998,7 +1998,7 @@ class Italian implements Translation {
   String get updatedOn => 'Updated on:';
 
   @override
-  String get deleteNote => 'Delete Note';
+  String get deleteNote => 'Elimina nota';
 
   @override
   String get deleteNoteMessage =>

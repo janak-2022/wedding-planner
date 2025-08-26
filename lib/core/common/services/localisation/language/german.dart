@@ -9,16 +9,16 @@ class German implements Translation {
       'We are happy to plan your most exiting day with you';
 
   @override
-  String get yes => 'Yes';
+  String get yes => 'Ja';
 
   @override
-  String get no => 'No';
+  String get no => 'Nein';
 
   @override
   String get yesDelete => 'Yes, Delete';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'Abbrechen';
 
   @override
   String get logout => 'Logout';
@@ -100,7 +100,7 @@ class German implements Translation {
   String get referralCode => 'Referral Code';
 
   @override
-  String get continueTxt => 'Continue';
+  String get continueTxt => 'Weiter';
 
   @override
   String get erConfirmPasswordEmpty => 'Please confirm your Password';
@@ -169,7 +169,7 @@ class German implements Translation {
       'Meet potential wedding Supplier to ensure they match your needs, budget, discuss events and save their contracts in your our.';
 
   @override
-  String get skip => 'SKIP';
+  String get skip => 'Überspringen';
 
   @override
   String get getStarted => 'Get Started';
@@ -238,7 +238,7 @@ class German implements Translation {
   String get searchHere => 'Search here...';
 
   @override
-  String get next => 'Next';
+  String get next => 'Weiter';
 
   @override
   String get close => 'Close';
@@ -261,38 +261,38 @@ class German implements Translation {
       'Let us know your wedding date or simply skip the question';
 
   @override
-  String get weddingDate => 'Wedding date';
+  String get weddingDate => 'Hochzeitsdatum';
 
   @override
   String get erWeddingDateEmpty => 'Please select your Wedding Date';
 
   @override
-  String get aboutSoulMateTitle => 'Tell us about you and your soul mate';
+  String get aboutSoulMateTitle => 'Erzähle uns von dir und deinem Partner';
 
   @override
   String get aboutSoulMateSubtitle =>
-      'Please enter full name. This information will be used to maintain your account';
+      'Gib deinen vollständigen Namen ein. Wir nutzen das für dein Konto.';
 
   @override
-  String get select => 'Select';
+  String get select => 'Wähle aus';
 
   @override
-  String get enterGroomName => 'Enter Groom Name';
+  String get enterGroomName => 'Gib den Namen des Bräutigams ein';
 
   @override
-  String get enterBrideName => 'Enter Bride Name';
+  String get enterBrideName => 'Gib den Namen der Braut ein';
 
   @override
-  String get enterName => 'Enter Name';
+  String get enterName => 'Gib den Namen ein';
 
   @override
-  String get bride => 'Bride';
+  String get bride => 'Braut';
 
   @override
-  String get groom => 'Groom';
+  String get groom => 'Bräutigam';
 
   @override
-  String get other => 'Other';
+  String get other => 'Andere';
 
   @override
   String get weddingYearTitle => 'In which year do you plan to get married?';
@@ -326,10 +326,10 @@ class German implements Translation {
   String get enterAmount => 'Enter Amount';
 
   @override
-  String get done => 'Done';
+  String get done => 'Fertig';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Bearbeiten';
 
   @override
   String get didNotGetCode => 'Didn\'t get the code?';
@@ -368,7 +368,7 @@ class German implements Translation {
   String get home => 'Home';
 
   @override
-  String get checklist => 'Checklist';
+  String get checklist => 'Checkliste';
 
   @override
   String get guests => 'Guests';
@@ -392,10 +392,10 @@ class German implements Translation {
   String get relationship => 'Relationship';
 
   @override
-  String get guestList => 'Guest List';
+  String get guestList => 'Gästeliste';
 
   @override
-  String get totalGuests => 'Total Guests';
+  String get totalGuests => 'Gesamtanzahl Gäste';
 
   @override
   String get attending => 'Attending';
@@ -467,7 +467,7 @@ class German implements Translation {
   String get more => 'More';
 
   @override
-  String get notes => 'Notes';
+  String get notes => 'Notizen';
 
   @override
   String get tags => 'Tags';
@@ -588,7 +588,7 @@ class German implements Translation {
   String get addNewEvent => 'Add New Event';
 
   @override
-  String get addEvent => 'Add Event';
+  String get addEvent => 'Termin hinzufügen';
 
   @override
   String get editEvent => 'Edit Event';
@@ -748,7 +748,7 @@ class German implements Translation {
   String get erFieldNameEmpty => 'Field name cannot be empty.';
 
   @override
-  String get save => 'Save';
+  String get save => 'Speichern';
 
   @override
   String get erFieldNameSelect => 'Please select field name.';
@@ -757,7 +757,7 @@ class German implements Translation {
   String get guest => 'Guest';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Löschen';
 
   @override
   String get deleteMainGuest => 'Delete Main Guest';
@@ -840,16 +840,16 @@ class German implements Translation {
   String get assignTask => 'Assign This Task';
 
   @override
-  String get addTask => 'Add Task';
+  String get addTask => 'Aufgabe hinzufügen';
 
   @override
-  String get editTask => 'Edit Task';
+  String get editTask => 'Aufgabe bearbeiten';
 
   @override
   String get guestAnalytics => 'Guest Analytics';
 
   @override
-  String get overview => 'Overview';
+  String get overview => 'Übersicht';
 
   @override
   String get addNewCategory => 'Add New Category';
@@ -924,10 +924,10 @@ class German implements Translation {
       'Are you sure you want to delete this Category? This action cannot be undone.';
 
   @override
-  String get totalBudget => 'Total Budget';
+  String get totalBudget => 'Gesamtbudget';
 
   @override
-  String get paid => 'Paid';
+  String get paid => 'Bezahlt';
 
   @override
   String get planning => 'Planning';
@@ -960,7 +960,7 @@ class German implements Translation {
   String get erTitleEmpty => "Please enter title.";
 
   @override
-  String get addExpense => 'Add Expense';
+  String get addExpense => 'Ausgabe hinzufügen';
 
   @override
   String get expenseTitle => 'Expense Title';
@@ -1593,7 +1593,7 @@ class German implements Translation {
       'Once you start adding timetables, they’ll appear here.\nTap the + button below to begin.';
 
   @override
-  String get deleteEvent => 'Delete Event';
+  String get deleteEvent => 'Termin löschen';
 
   @override
   String get deleteEventMessage =>
@@ -1728,7 +1728,7 @@ class German implements Translation {
       'Are you sure you want to delete your account? Your account will be deleted in 48 hours.';
 
   @override
-  String get notification => 'Notification';
+  String get notification => 'Benachrichtigung';
 
   @override
   String get notificationSettings => 'Notification Settings';
@@ -1764,7 +1764,7 @@ class German implements Translation {
   String get saySomethingToUs => 'Say something to us';
 
   @override
-  String get sendMessage => 'Send Message';
+  String get sendMessage => 'Nachricht senden';
 
   @override
   String get weddingEmail => 'perfectwedding@gmail.com';
@@ -2000,7 +2000,7 @@ class German implements Translation {
   String get updatedOn => 'Updated on:';
 
   @override
-  String get deleteNote => 'Delete Note';
+  String get deleteNote => 'Notiz löschen';
 
   @override
   String get deleteNoteMessage =>

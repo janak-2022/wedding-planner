@@ -9,16 +9,16 @@ class French implements Translation {
       'We are happy to plan your most exiting day with you';
 
   @override
-  String get yes => 'Yes';
+  String get yes => 'Oui';
 
   @override
-  String get no => 'No';
+  String get no => 'Non';
 
   @override
   String get yesDelete => 'Yes, Delete';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'Annuler';
 
   @override
   String get logout => 'Logout';
@@ -100,7 +100,7 @@ class French implements Translation {
   String get referralCode => 'Referral Code';
 
   @override
-  String get continueTxt => 'Continue';
+  String get continueTxt => 'Continuer';
 
   @override
   String get erConfirmPasswordEmpty => 'Please confirm your Password';
@@ -169,7 +169,7 @@ class French implements Translation {
       'Meet potential wedding Supplier to ensure they match your needs, budget, discuss events and save their contracts in your our.';
 
   @override
-  String get skip => 'SKIP';
+  String get skip => 'Passer';
 
   @override
   String get getStarted => 'Get Started';
@@ -238,7 +238,7 @@ class French implements Translation {
   String get searchHere => 'Search here...';
 
   @override
-  String get next => 'Next';
+  String get next => 'Suivant';
 
   @override
   String get close => 'Close';
@@ -261,38 +261,38 @@ class French implements Translation {
       'Let us know your wedding date or simply skip the question';
 
   @override
-  String get weddingDate => 'Wedding date';
+  String get weddingDate => 'Date du mariage';
 
   @override
   String get erWeddingDateEmpty => 'Please select your Wedding Date';
 
   @override
-  String get aboutSoulMateTitle => 'Tell us about you and your soul mate';
+  String get aboutSoulMateTitle => 'Parle-nous de toi et de ton partenaire';
 
   @override
   String get aboutSoulMateSubtitle =>
-      'Please enter full name. This information will be used to maintain your account';
+      'Entre ton nom complet. Ces infos servent pour ton compte.';
 
   @override
-  String get select => 'Select';
+  String get select => 'Sélectionne';
 
   @override
-  String get enterGroomName => 'Enter Groom Name';
+  String get enterGroomName => 'Entre le prénom du marié';
 
   @override
-  String get enterBrideName => 'Enter Bride Name';
+  String get enterBrideName => 'Entre le prénom de la mariée';
 
   @override
-  String get enterName => 'Enter Name';
+  String get enterName => 'Entre le prénom';
 
   @override
-  String get bride => 'Bride';
+  String get bride => 'Mariée';
 
   @override
-  String get groom => 'Groom';
+  String get groom => 'Marié';
 
   @override
-  String get other => 'Other';
+  String get other => 'Autre';
 
   @override
   String get weddingYearTitle => 'In which year do you plan to get married?';
@@ -326,10 +326,10 @@ class French implements Translation {
   String get enterAmount => 'Enter Amount';
 
   @override
-  String get done => 'Done';
+  String get done => 'Terminé';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Modifier';
 
   @override
   String get didNotGetCode => 'Didn\'t get the code?';
@@ -368,7 +368,7 @@ class French implements Translation {
   String get home => 'Home';
 
   @override
-  String get checklist => 'Checklist';
+  String get checklist => 'Liste de contrôle';
 
   @override
   String get guests => 'Guests';
@@ -392,10 +392,10 @@ class French implements Translation {
   String get relationship => 'Relationship';
 
   @override
-  String get guestList => 'Guest List';
+  String get guestList => 'Liste des invités';
 
   @override
-  String get totalGuests => 'Total Guests';
+  String get totalGuests => 'Nombre total d’invités';
 
   @override
   String get attending => 'Attending';
@@ -588,7 +588,7 @@ class French implements Translation {
   String get addNewEvent => 'Add New Event';
 
   @override
-  String get addEvent => 'Add Event';
+  String get addEvent => 'Ajouter un événement';
 
   @override
   String get editEvent => 'Edit Event';
@@ -748,7 +748,7 @@ class French implements Translation {
   String get erFieldNameEmpty => 'Field name cannot be empty.';
 
   @override
-  String get save => 'Save';
+  String get save => 'Enregistrer';
 
   @override
   String get erFieldNameSelect => 'Please select field name.';
@@ -757,7 +757,7 @@ class French implements Translation {
   String get guest => 'Guest';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Supprimer';
 
   @override
   String get deleteMainGuest => 'Delete Main Guest';
@@ -839,16 +839,16 @@ class French implements Translation {
   String get assignTask => 'Assign This Task';
 
   @override
-  String get addTask => 'Add Task';
+  String get addTask => 'Ajouter une tâche';
 
   @override
-  String get editTask => 'Edit Task';
+  String get editTask => 'Modifier une tâche';
 
   @override
   String get guestAnalytics => 'Guest Analytics';
 
   @override
-  String get overview => 'Overview';
+  String get overview => 'Vue d’ensemble';
 
   @override
   String get addNewCategory => 'Add New Category';
@@ -923,10 +923,10 @@ class French implements Translation {
       'Are you sure you want to delete this Category? This action cannot be undone.';
 
   @override
-  String get totalBudget => 'Total Budget';
+  String get totalBudget => 'Budget total';
 
   @override
-  String get paid => 'Paid';
+  String get paid => 'Payé';
 
   @override
   String get planning => 'Planning';
@@ -959,7 +959,7 @@ class French implements Translation {
   String get erTitleEmpty => "Please enter title.";
 
   @override
-  String get addExpense => 'Add Expense';
+  String get addExpense => 'Ajouter une dépense';
 
   @override
   String get expenseTitle => 'Expense Title';
@@ -1591,7 +1591,7 @@ class French implements Translation {
       'Once you start adding timetables, they’ll appear here.\nTap the + button below to begin.';
 
   @override
-  String get deleteEvent => 'Delete Event';
+  String get deleteEvent => 'Supprimer l’événement';
 
   @override
   String get deleteEventMessage =>
@@ -1762,7 +1762,7 @@ class French implements Translation {
   String get saySomethingToUs => 'Say something to us';
 
   @override
-  String get sendMessage => 'Send Message';
+  String get sendMessage => 'Envoyer un message';
 
   @override
   String get weddingEmail => 'perfectwedding@gmail.com';
@@ -1998,7 +1998,7 @@ class French implements Translation {
   String get updatedOn => 'Updated on:';
 
   @override
-  String get deleteNote => 'Delete Note';
+  String get deleteNote => 'Supprimer une note';
 
   @override
   String get deleteNoteMessage =>

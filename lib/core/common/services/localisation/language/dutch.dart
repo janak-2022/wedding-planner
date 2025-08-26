@@ -9,16 +9,16 @@ class Dutch implements Translation {
       'We are happy to plan your most exiting day with you';
 
   @override
-  String get yes => 'Yes';
+  String get yes => 'Ja';
 
   @override
-  String get no => 'No';
+  String get no => 'Nee';
 
   @override
   String get yesDelete => 'Yes, Delete';
 
   @override
-  String get cancel => 'Cancel';
+  String get cancel => 'Annuleren';
 
   @override
   String get logout => 'Logout';
@@ -100,7 +100,7 @@ class Dutch implements Translation {
   String get referralCode => 'Referral Code';
 
   @override
-  String get continueTxt => 'Continue';
+  String get continueTxt => 'Doorgaan';
 
   @override
   String get erConfirmPasswordEmpty => 'Please confirm your Password';
@@ -169,7 +169,7 @@ class Dutch implements Translation {
       'Meet potential wedding Supplier to ensure they match your needs, budget, discuss events and save their contracts in your our.';
 
   @override
-  String get skip => 'SKIP';
+  String get skip => 'Overslaan';
 
   @override
   String get getStarted => 'Get Started';
@@ -238,7 +238,7 @@ class Dutch implements Translation {
   String get searchHere => 'Search here...';
 
   @override
-  String get next => 'Next';
+  String get next => 'Volgende';
 
   @override
   String get close => 'Close';
@@ -261,38 +261,38 @@ class Dutch implements Translation {
       'Let us know your wedding date or simply skip the question';
 
   @override
-  String get weddingDate => 'Wedding date';
+  String get weddingDate => 'Trouwdatum';
 
   @override
   String get erWeddingDateEmpty => 'Please select your Wedding Date';
 
   @override
-  String get aboutSoulMateTitle => 'Tell us about you and your soul mate';
+  String get aboutSoulMateTitle => 'TVertel ons over jou en je partner';
 
   @override
   String get aboutSoulMateSubtitle =>
-      'Please enter full name. This information will be used to maintain your account';
+      'Vul je volledige naam in. Deze info is voor je account.';
 
   @override
-  String get select => 'Select';
+  String get select => 'Selecteer';
 
   @override
-  String get enterGroomName => 'Enter Groom Name';
+  String get enterGroomName => 'Vul de naam van de bruidegom in';
 
   @override
-  String get enterBrideName => 'Enter Bride Name';
+  String get enterBrideName => 'Vul de naam van de bruid in';
 
   @override
-  String get enterName => 'Enter Name';
+  String get enterName => 'Vul de naam in';
 
   @override
-  String get bride => 'Bride';
+  String get bride => 'Bruid';
 
   @override
-  String get groom => 'Groom';
+  String get groom => 'Bruidegom';
 
   @override
-  String get other => 'Other';
+  String get other => 'Anders';
 
   @override
   String get weddingYearTitle => 'In which year do you plan to get married?';
@@ -326,10 +326,10 @@ class Dutch implements Translation {
   String get enterAmount => 'Enter Amount';
 
   @override
-  String get done => 'Done';
+  String get done => 'Klaar';
 
   @override
-  String get edit => 'Edit';
+  String get edit => 'Bewerken';
 
   @override
   String get didNotGetCode => 'Didn\'t get the code?';
@@ -392,10 +392,10 @@ class Dutch implements Translation {
   String get relationship => 'Relationship';
 
   @override
-  String get guestList => 'Guest List';
+  String get guestList => 'Gastenlijst';
 
   @override
-  String get totalGuests => 'Total Guests';
+  String get totalGuests => 'Totaal gasten';
 
   @override
   String get attending => 'Attending';
@@ -467,7 +467,7 @@ class Dutch implements Translation {
   String get more => 'More';
 
   @override
-  String get notes => 'Notes';
+  String get notes => 'Notities';
 
   @override
   String get tags => 'Tags';
@@ -588,7 +588,7 @@ class Dutch implements Translation {
   String get addNewEvent => 'Add New Event';
 
   @override
-  String get addEvent => 'Add Event';
+  String get addEvent => 'Voeg evenement toe';
 
   @override
   String get editEvent => 'Edit Event';
@@ -748,7 +748,7 @@ class Dutch implements Translation {
   String get erFieldNameEmpty => 'Field name cannot be empty.';
 
   @override
-  String get save => 'Save';
+  String get save => 'Opslaan';
 
   @override
   String get erFieldNameSelect => 'Please select field name.';
@@ -757,7 +757,7 @@ class Dutch implements Translation {
   String get guest => 'Guest';
 
   @override
-  String get delete => 'Delete';
+  String get delete => 'Verwijderen';
 
   @override
   String get deleteMainGuest => 'Delete Main Guest';
@@ -803,7 +803,8 @@ class Dutch implements Translation {
   String get resetGuestList => 'Reset Guest List';
 
   @override
-  String get resetGuestsMessage => 'Are you sure you want to reset the entire guest list? This action cannot be undone.';
+  String get resetGuestsMessage =>
+      'Are you sure you want to reset the entire guest list? This action cannot be undone.';
 
   @override
   String get addFromContact => 'Add from Contacts';
@@ -839,16 +840,16 @@ class Dutch implements Translation {
   String get assignTask => 'Assign This Task';
 
   @override
-  String get addTask => 'Add Task';
+  String get addTask => 'Voeg taak toe';
 
   @override
-  String get editTask => 'Edit Task';
+  String get editTask => 'Taak bewerken';
 
   @override
   String get guestAnalytics => 'Guest Analytics';
 
   @override
-  String get overview => 'Overview';
+  String get overview => 'Overzicht';
 
   @override
   String get addNewCategory => 'Add New Category';
@@ -923,10 +924,10 @@ class Dutch implements Translation {
       'Are you sure you want to delete this Category? This action cannot be undone.';
 
   @override
-  String get totalBudget => 'Total Budget';
+  String get totalBudget => 'Totaalbudget';
 
   @override
-  String get paid => 'Paid';
+  String get paid => 'Betaald';
 
   @override
   String get planning => 'Planning';
@@ -959,7 +960,7 @@ class Dutch implements Translation {
   String get erTitleEmpty => "Please enter title.";
 
   @override
-  String get addExpense => 'Add Expense';
+  String get addExpense => 'Voeg uitgave toe';
 
   @override
   String get expenseTitle => 'Expense Title';
@@ -1302,7 +1303,8 @@ class Dutch implements Translation {
       '%s has invited you to plan his wedding on Perfect Wedding Planner!\nDownload the app here: %s';
 
   @override
-  String get referralSubject => 'You’ve Been Referred to Perfect Wedding Planner!';
+  String get referralSubject =>
+      'You’ve Been Referred to Perfect Wedding Planner!';
 
   @override
   String get referralText =>
@@ -1591,7 +1593,7 @@ class Dutch implements Translation {
       'Once you start adding timetables, they’ll appear here.\nTap the + button below to begin.';
 
   @override
-  String get deleteEvent => 'Delete Event';
+  String get deleteEvent => 'Evenement verwijderen';
 
   @override
   String get deleteEventMessage =>
@@ -1726,7 +1728,7 @@ class Dutch implements Translation {
       'Are you sure you want to delete your account? Your account will be deleted in 48 hours.';
 
   @override
-  String get notification => 'Notification';
+  String get notification => 'Notificatie';
 
   @override
   String get notificationSettings => 'Notification Settings';
@@ -1762,7 +1764,7 @@ class Dutch implements Translation {
   String get saySomethingToUs => 'Say something to us';
 
   @override
-  String get sendMessage => 'Send Message';
+  String get sendMessage => 'Stuur bericht';
 
   @override
   String get weddingEmail => 'perfectwedding@gmail.com';
@@ -1998,7 +2000,7 @@ class Dutch implements Translation {
   String get updatedOn => 'Updated on:';
 
   @override
-  String get deleteNote => 'Delete Note';
+  String get deleteNote => 'Verwijder notitie';
 
   @override
   String get deleteNoteMessage =>
