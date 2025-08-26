@@ -170,20 +170,24 @@ class AppImages {
   static const impTemplate3 = 'assets/images/img_template_3.png';
   static const impTemplate4 = 'assets/images/img_template_4.png';
   static const impTemplate5 = 'assets/images/img_template_5.png';
+  static const impTemplate6 = 'assets/images/img_template_6.png';
 
   static const imgFeatureRequest = 'assets/images/img_feature_request.png';
   static const imgAboutUsCover = 'assets/images/img_about_us_cover.jpg';
+
+  static const bgTemplatePattern1 = 'assets/images/bg_template_pattern_1.png';
+  static const bgTemplatePattern3 = 'assets/images/bg_template_pattern_3.png';
 }
 
 class AppFonts {
   static const String nunito = 'Nunito';
-  static const String kaufman = 'Kaufman';
-  static const String marian = 'Marian';
-  static const String magnoliaScript = 'Magnolia Script';
-  static const String timesNewRoman = 'Times New Roman';
-  static const String viLucBinhHoa = 'VI Luc Binh Hoa';
-  static const String poppins = 'Poppins';
-  static const String rozhaOne = 'Rozha One';
-  static const String centuryGothic = 'Century Gothic';
-  static const String chivo = 'Chivo';
+  static const String gerogia = 'Georgia';
+  static const String inriaSerif = 'InriaSerif';
+  static const String kameron = 'Kameron';
+  static const String kantumruyPro = 'KantumruyPro';
+  static const String kavivanar = 'Kavivanar';
+  static const String libreCaslonDisplay = 'LibreCaslonDisplay';
+  static const String lusitana = 'Lusitana';
+  static const String oldStandardTT = 'OldStandardTT';
+  static const String originalSurfer = 'OriginalSurfer';
 }

@@ -127,6 +127,17 @@ extension DateTimeExt on DateTime {
     if (time == null) return this;
     return DateTime(year, month, day, time.hour, time.minute);
   }
+
+  int getRemainingDays() {
+    final now = DateTime.now();
+
+    final today = DateTime(now.year, now.month, now.day);
+    final target = DateTime(this.year, this.month, this.day);
+
+    final difference = target.difference(today).inDays;
+
+    return difference > 0 ? difference : 0;
+  }
 }
 
 extension DurationExtensions on Duration {

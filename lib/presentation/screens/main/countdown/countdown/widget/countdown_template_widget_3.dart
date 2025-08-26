@@ -83,7 +83,7 @@ class CountdownTemplateWidget3 extends StatelessWidget {
                   style: context.textStyles.textStyle.copyWith(
                     fontSize: 36,
                     color: Colors.white,
-                    fontFamily: AppFonts.rozhaOne,
+                    fontFamily: AppFonts.lusitana,
                     height: 0.8,
                   ),
                   textAlign: TextAlign.center,
@@ -93,7 +93,7 @@ class CountdownTemplateWidget3 extends StatelessWidget {
                   style: context.textStyles.textStyle.copyWith(
                     fontSize: 72,
                     color: Colors.white,
-                    fontFamily: AppFonts.rozhaOne,
+                    fontFamily: AppFonts.lusitana,
                     height: 0.9,
                   ),
                   textAlign: TextAlign.center,
@@ -103,7 +103,7 @@ class CountdownTemplateWidget3 extends StatelessWidget {
                   style: context.textStyles.textStyle.copyWith(
                     fontSize: 36,
                     color: Colors.white,
-                    fontFamily: AppFonts.rozhaOne,
+                    fontFamily: AppFonts.lusitana,
                     height: 1,
                   ),
                   textAlign: TextAlign.center,
@@ -114,7 +114,7 @@ class CountdownTemplateWidget3 extends StatelessWidget {
                   style: context.textStyles.textStyle.copyWith(
                     fontSize: 38,
                     color: Colors.white,
-                    fontFamily: AppFonts.rozhaOne,
+                    fontFamily: AppFonts.lusitana,
                   ),
                   textAlign: TextAlign.center,
                 ),

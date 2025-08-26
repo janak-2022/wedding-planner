@@ -38,7 +38,7 @@ class CountdownTemplateWidget4 extends StatelessWidget {
                 style: context.textStyles.textStyle.copyWith(
                   fontSize: 36,
                   color: Colors.white,
-                  fontFamily: AppFonts.centuryGothic,
+                  fontFamily: AppFonts.oldStandardTT,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -47,7 +47,7 @@ class CountdownTemplateWidget4 extends StatelessWidget {
                 style: context.textStyles.textStyle.copyWith(
                   fontSize: 16,
                   color: Colors.white,
-                  fontFamily: AppFonts.centuryGothic,
+                  fontFamily: AppFonts.oldStandardTT,
                   fontWeight: FontWeight.w400,
                 ),
                 textAlign: TextAlign.center,
@@ -64,7 +64,7 @@ class CountdownTemplateWidget4 extends StatelessWidget {
                     fontSize: 36,
                     color: Colors.white,
                     fontWeight: FontWeight.w700,
-                    fontFamily: AppFonts.chivo,
+                    fontFamily: AppFonts.originalSurfer,
                     height: 1,
                   ),
                   textAlign: TextAlign.center,

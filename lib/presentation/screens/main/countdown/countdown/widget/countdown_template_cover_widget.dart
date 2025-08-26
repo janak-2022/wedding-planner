@@ -40,7 +40,7 @@ class CountdownTemplateCoverWidget extends StatelessWidget {
               ),
             ),
           ),
-          /*Positioned.fill(
+          Positioned.fill(
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(20),
@@ -54,23 +54,23 @@ class CountdownTemplateCoverWidget extends StatelessWidget {
                 ),
               ),
             ),
-          ),*/
-          Positioned.fill(child: content),
-          Align(
-            alignment: Alignment.topRight,
-            child: IconButton(
-              onPressed: onPressed,
-              icon: SvgPicture.asset(
-                AppIcons.icEditCountdown,
-                width: 28,
-                height: 28,
-              ),
-              style: IconButton.styleFrom(
-                minimumSize: const Size(42, 42),
-                padding: EdgeInsets.all(14),
-              ),
-            ),
           ),
+          Positioned.fill(child: content),
+          // Align(
+          //   alignment: Alignment.topRight,
+          //   child: IconButton(
+          //     onPressed: onPressed,
+          //     icon: SvgPicture.asset(
+          //       AppIcons.icEditCountdown,
+          //       width: 28,
+          //       height: 28,
+          //     ),
+          //     style: IconButton.styleFrom(
+          //       minimumSize: const Size(42, 42),
+          //       padding: EdgeInsets.all(14),
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

@@ -65,7 +65,7 @@ class CountdownTemplateWidget2 extends StatelessWidget {
                     style: context.textStyles.textStyle.copyWith(
                       fontSize: 84,
                       color: Colors.white,
-                      fontFamily: AppFonts.magnoliaScript,
+                      fontFamily: AppFonts.kameron,
                     ),
                   ),
                   SizedBox(
@@ -83,7 +83,7 @@ class CountdownTemplateWidget2 extends StatelessWidget {
                         style: context.textStyles.textStyle.copyWith(
                           fontSize: 24,
                           color: Colors.white,
-                          fontFamily: AppFonts.timesNewRoman,
+                          fontFamily: AppFonts.kantumruyPro,
                           height: 1.2,
                         ),
                       ),
@@ -92,7 +92,7 @@ class CountdownTemplateWidget2 extends StatelessWidget {
                         style: context.textStyles.textStyle.copyWith(
                           fontSize: 52,
                           color: Colors.white,
-                          fontFamily: AppFonts.timesNewRoman,
+                          fontFamily: AppFonts.kantumruyPro,
                           height: 1.2,
                         ),
                       ),
@@ -112,7 +112,7 @@ class CountdownTemplateWidget2 extends StatelessWidget {
                 style: context.textStyles.textStyle.copyWith(
                   fontSize: 42,
                   color: Colors.white,
-                  fontFamily: AppFonts.viLucBinhHoa,
+                  fontFamily: AppFonts.kavivanar,
                 ),
               ),
               Text(
@@ -120,7 +120,7 @@ class CountdownTemplateWidget2 extends StatelessWidget {
                 style: context.textStyles.textStyle.copyWith(
                   fontSize: 16,
                   color: Colors.white,
-                  fontFamily: AppFonts.poppins,
+                  fontFamily: AppFonts.libreCaslonDisplay,
                   letterSpacing: 4,
                 ),
               ),

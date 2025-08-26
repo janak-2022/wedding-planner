@@ -116,42 +116,44 @@ flutter:
         - asset: assets/fonts/Nunito/Nunito-Black.ttf
           weight: 900
 
-    - family: Kaufman
+    - family: Georgia
       fonts:
-        - asset: assets/fonts/Kaufman.ttf
+        - asset: assets/fonts/Georgia-Bold.ttf
+          weight: 700
 
-    - family: Marian
+    - family: InriaSerif
       fonts:
-        - asset: assets/fonts/MarinaRegular.otf
+        - asset: assets/fonts/InriaSerif-Bold.ttf
+          weight: 700
 
-    - family: Magnolia Script
+    - family: Kameron
       fonts:
-        - asset: assets/fonts/MagnoliaScript.otf
+        - asset: assets/fonts/Kameron-Regular.ttf
 
-    - family: Times New Roman
+    - family: KantumruyPro
       fonts:
-        - asset: assets/fonts/TimesNewRoman.ttf
+        - asset: assets/fonts/KantumruyPro-Regular.ttf
 
-    - family: VI Luc Binh Hoa
+    - family: Kavivanar
       fonts:
-        - asset: assets/fonts/VILucBinhHoa.ttf
+        - asset: assets/fonts/Kavivanar-Regular.ttf
 
-    - family: Poppins
+    - family: LibreCaslonDisplay
       fonts:
-        - asset: assets/fonts/Poppins-Regular.ttf
+        - asset: assets/fonts/LibreCaslonDisplay-Regular.ttf
 
-    - family: Rozha One
+    - family: Lusitana
       fonts:
-        - asset: assets/fonts/RozhaOne-Regular.ttf
+        - asset: assets/fonts/Lusitana-Bold.ttf
+          weight: 700
 
-    - family: Century Gothic
+    - family: OldStandardTT
       fonts:
-        - asset: assets/fonts/CenturyGothic-Regular.ttf
+        - asset: assets/fonts/OldStandardTT-Regular.ttf
           weight: 400
-        - asset: assets/fonts/CenturyGothic-Bold.ttf
+        - asset: assets/fonts/OldStandardTT-Bold.ttf
           weight: 700
 
-    - family: Chivo
+    - family: OriginalSurfer
       fonts:
-        - asset: assets/fonts/Chivo-Bold.ttf
-          weight: 700
+        - asset: assets/fonts/OriginalSurfer-Regular.ttf

@@ -7,78 +7,82 @@ class CountdownTemplateWidget1 extends StatelessWidget {
 
   final Countdown item;
 
-  String getCountdownMessage(BuildContext context, DateTime targetDate) {
-    final now = DateTime.now();
-    final difference = targetDate.difference(now).inDays;
-    final formattedDate = DateFormat('MM/dd').format(targetDate);
-
-    if (difference <= 0) {
-      return 'Today is the day! $formattedDate';
-    } else if (difference == 1) {
-      return 'Just $difference\nMore Day! $formattedDate';
-    } else {
-      return 'Just $difference\nMore Days! $formattedDate';
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.black.withValues(alpha: 0),
-                  Color(0xFF919982),
-                ],
-              ),
-            ),
-          ),
+    return Container(
+      margin: EdgeInsets.all(30),
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(AppImages.bgTemplatePattern1),
+          fit: BoxFit.fill,
         ),
-        Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            crossAxisAlignment: CrossAxisAlignment.start,
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              const Spacer(),
               Text(
-                item.title,
+                (item.date ?? DateTime.now()).getRemainingDays().toString(),
                 style: context.textStyles.textStyle.copyWith(
-                  fontSize: 40,
+                  fontSize: 56,
                   color: Colors.white,
-                  fontFamily: AppFonts.kaufman,
+                  fontFamily: AppFonts.originalSurfer,
                 ),
               ),
-              Text(
-                getCountdownMessage(context, item.date ?? DateTime.now()),
-                style: context.textStyles.textStyle.copyWith(
-                  fontSize: 26,
-                  color: Colors.white,
-                  fontFamily: AppFonts.marian,
-                ),
+              SizedBox(
+                height: 40,
+                child: VerticalDivider(thickness: 3, width: 32),
               ),
-              SizedBox(height: 10),
-              Container(
-                padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: 0.3),
+              Column(
+                children: [
+                  Text(
+                    'DAYS UNTIL',
+                    style: context.textStyles.textStyle.copyWith(
+                      fontSize: 16,
+                      color: Colors.white,
+                      fontFamily: AppFonts.libreCaslonDisplay,
+                    ),
                   ),
-                ),
-                child: CountdownTimerWidget(date: item.date ?? DateTime.now()),
+                  Text(
+                    '“I  DO”',
+                    style: context.textStyles.textStyle.copyWith(
+                      fontSize: 24,
+                      color: Colors.white,
+                      fontFamily: AppFonts.lusitana,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
-        ),
-      ],
+          Divider(
+            thickness: 2,
+            height: 32,
+            indent: 40,
+            endIndent: 40,
+          ),
+          Text(
+            item.title.toUpperCase(),
+            style: context.textStyles.textStyle.copyWith(
+              fontSize: 32,
+              color: Colors.white,
+              fontFamily: AppFonts.kantumruyPro,
+            ),
+          ),
+          Text(
+            (item.date ?? DateTime.now()).todMMMMYyyy(),
+            style: context.textStyles.textStyle.copyWith(
+              fontSize: 16,
+              color: Colors.white,
+              fontFamily: AppFonts.oldStandardTT,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
