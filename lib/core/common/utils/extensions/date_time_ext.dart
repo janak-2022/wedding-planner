@@ -136,4 +136,9 @@ extension DurationExtensions on Duration {
     String seconds = twoDigits(inSeconds.remainder(60));
     return "$minutes:$seconds";
   }
+
+  Duration safeDuration() {
+    if (this.inSeconds < 0) return Duration.zero;
+    return this;
+  }
 }
