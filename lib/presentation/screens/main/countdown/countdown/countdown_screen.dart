@@ -137,37 +137,31 @@ class _CountdownItemWidget extends StatelessWidget {
         key: ValueKey(item.id),
         item: item,
         content: CountdownTemplateWidget1(item: item),
-        onPressed: () => cubit.onCreateCountdown(context, item),
       ),
       template2: () => CountdownTemplateCoverWidget(
         key: ValueKey(item.id),
         item: item,
         content: CountdownTemplateWidget2(item: item),
-        onPressed: () => cubit.onCreateCountdown(context, item),
       ),
       template3: () => CountdownTemplateCoverWidget(
         key: ValueKey(item.id),
         item: item,
         content: CountdownTemplateWidget3(item: item),
-        onPressed: () => cubit.onCreateCountdown(context, item),
       ),
       template4: () => CountdownTemplateCoverWidget(
         key: ValueKey(item.id),
         item: item,
         content: CountdownTemplateWidget4(item: item),
-        onPressed: () => cubit.onCreateCountdown(context, item),
       ),
       template5: () => CountdownTemplateCoverWidget(
         key: ValueKey(item.id),
         item: item,
         content: CountdownTemplateWidget5(item: item),
-        onPressed: () => cubit.onCreateCountdown(context, item),
       ),
       template6: () => CountdownTemplateCoverWidget(
         key: ValueKey(item.id),
         item: item,
         content: CountdownTemplateWidget5(item: item),
-        onPressed: () => cubit.onCreateCountdown(context, item),
       ),
       none: () => SizedBox.shrink(),
     );
