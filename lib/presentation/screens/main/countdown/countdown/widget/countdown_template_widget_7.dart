@@ -44,7 +44,7 @@ class CountdownTemplateWidget7 extends StatelessWidget {
               Text(
                 'JUST ${item.safeDate.getRemainingDays()} DAYS TO GO',
                 style: context.textStyles.textStyle.copyWith(
-                  fontSize: 32,
+                  fontSize: 28,
                   color: Colors.white,
                   fontFamily: AppFonts.oleoScript,
                   fontWeight: FontWeight.w700,
@@ -53,7 +53,7 @@ class CountdownTemplateWidget7 extends StatelessWidget {
               Text(
                 item.title,
                 style: context.textStyles.textStyle.copyWith(
-                  fontSize: 32,
+                  fontSize: 28,
                   color: Colors.white,
                   fontFamily: AppFonts.oleoScript,
                   fontWeight: FontWeight.w700,
