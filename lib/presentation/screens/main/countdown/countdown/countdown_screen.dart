@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CountdownScreen extends StatefulWidget {
@@ -23,7 +24,32 @@ class _CountdownScreenState extends State<CountdownScreen> {
     final cubit = context.read<CountdownCubit>();
 
     return ScaffoldWidget(
-      appBar: AppBarWidget(title: context.strings.countdown),
+      appBar: AppBarWidget(
+        title: context.strings.countdown,
+        actions: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: IconButton(
+              onPressed: () {
+                final item = cubit.state.items[currentPage.value];
+                cubit.onCreateCountdown(context, item);
+              },
+              icon: SvgPicture.asset(
+                AppIcons.icEditDropdown,
+                width: 22,
+                height: 22,
+                colorFilter: ColorFilter.mode(
+                  AppColors.cTextDark,
+                  BlendMode.srcATop,
+                ),
+              ),
+              style: IconButton.styleFrom(
+                minimumSize: const Size(40, 40),
+              ),
+            ),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => cubit.onCreateCountdown(context, null),
         child: const Icon(Icons.add, size: 32),
@@ -111,31 +137,31 @@ class _CountdownItemWidget extends StatelessWidget {
         key: ValueKey(item.id),
         item: item,
         content: CountdownTemplateWidget1(item: item),
-        onPressed: () => cubit.onCreateCountdown(context, item),
       ),
       template2: () => CountdownTemplateCoverWidget(
         key: ValueKey(item.id),
         item: item,
         content: CountdownTemplateWidget2(item: item),
-        onPressed: () => cubit.onCreateCountdown(context, item),
       ),
       template3: () => CountdownTemplateCoverWidget(
         key: ValueKey(item.id),
         item: item,
         content: CountdownTemplateWidget3(item: item),
-        onPressed: () => cubit.onCreateCountdown(context, item),
       ),
       template4: () => CountdownTemplateCoverWidget(
         key: ValueKey(item.id),
         item: item,
         content: CountdownTemplateWidget4(item: item),
-        onPressed: () => cubit.onCreateCountdown(context, item),
       ),
       template5: () => CountdownTemplateCoverWidget(
         key: ValueKey(item.id),
         item: item,
         content: CountdownTemplateWidget5(item: item),
-        onPressed: () => cubit.onCreateCountdown(context, item),
+      ),
+      template6: () => CountdownTemplateCoverWidget(
+        key: ValueKey(item.id),
+        item: item,
+        content: CountdownTemplateWidget6(item: item),
       ),
       none: () => SizedBox.shrink(),
     );

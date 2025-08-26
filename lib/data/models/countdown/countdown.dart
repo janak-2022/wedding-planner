@@ -24,6 +24,8 @@ abstract class Countdown with _$Countdown {
 
   factory Countdown.fromJson(Map<String, dynamic> json) => _$CountdownFromJson(json);
 
+  DateTime get safeDate => date ?? DateTime.now();
+
   CountdownParams get params {
     return CountdownParams(
       id: id,

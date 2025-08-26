@@ -81,21 +81,6 @@ class _CoverImageWidget extends StatelessWidget {
                   child: Image.asset(item.cover, fit: BoxFit.cover),
                 ),
               ),
-              Positioned.fill(
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.transparent,
-                        Colors.black.withValues(alpha: 0.5),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
               snapshot == item
                   ? Padding(
                       padding: const EdgeInsets.symmetric(

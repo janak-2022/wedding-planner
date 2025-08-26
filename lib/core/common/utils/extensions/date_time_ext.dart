@@ -50,6 +50,11 @@ extension DateTimeExt on DateTime {
     return _formatDateTo('d MMM');
   }
 
+
+  String todMM() {
+    return _formatDateTo('d/MM');
+  }
+
   String toMMMYy() {
     return _formatDateTo('MMM yy');
   }
@@ -126,6 +131,17 @@ extension DateTimeExt on DateTime {
   DateTime at(TimeOfDay? time) {
     if (time == null) return this;
     return DateTime(year, month, day, time.hour, time.minute);
+  }
+
+  int getRemainingDays() {
+    final now = DateTime.now();
+
+    final today = DateTime(now.year, now.month, now.day);
+    final target = DateTime(this.year, this.month, this.day);
+
+    final difference = target.difference(today).inDays;
+
+    return difference > 0 ? difference : 0;
   }
 }
 

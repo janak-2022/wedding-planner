@@ -6,128 +6,71 @@ class CountdownTemplateWidget2 extends StatelessWidget {
 
   final Countdown item;
 
-  String getCountdownNumber(DateTime date) {
-    final now = DateTime.now();
-    if (!date.isAfter(now)) return '0';
-
-    final days = date.difference(now).inDays;
-
-    if (days < 30) {
-      return days.toString();
-    } else if (days < 365) {
-      return (days / 30).floor().toString();
-    } else {
-      return (days / 365).floor().toString();
-    }
-  }
-
-  String getCountdownUnit(DateTime date) {
-    final now = DateTime.now();
-    if (!date.isAfter(now)) return 'DAYS UNTIL';
-
-    final days = date.difference(now).inDays;
-
-    if (days < 30) {
-      return days == 1 ? 'DAY UNTIL' : 'DAYS UNTIL';
-    } else if (days < 365) {
-      final months = (days / 30).floor();
-      return months == 1 ? 'MONTH UNTIL' : 'MONTHS UNTIL';
-    } else {
-      final years = (days / 365).floor();
-      return years == 1 ? 'YEAR UNTIL' : 'YEARS UNTIL';
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              color: AppColors.cTextDark.withValues(alpha: 0.4),
+    return Container(
+      padding: EdgeInsets.all(30),
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(AppImages.bgTemplatePattern2),
+          fit: BoxFit.fill,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          Text(
+            item.title,
+            style: context.textStyles.textStyle.copyWith(
+              fontSize: 26,
+              color: Colors.white,
+              fontFamily: AppFonts.kavivanar,
             ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            crossAxisAlignment: CrossAxisAlignment.center,
+          Container(
+            width: 30,
+            height: 6,
+            margin: EdgeInsets.symmetric(vertical: 10),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(6),
+            ),
+          ),
+          Text(
+            'JUST ${item.safeDate.getRemainingDays()}'.toUpperCase(),
+            style: context.textStyles.textStyle.copyWith(
+              fontSize: 30,
+              color: Colors.white,
+              fontFamily: AppFonts.libreCaslonDisplay,
+              letterSpacing: 4,
+            ),
+          ),
+          Row(
             children: [
-              const Spacer(),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    getCountdownNumber(item.date ?? DateTime.now()),
-                    style: context.textStyles.textStyle.copyWith(
-                      fontSize: 84,
-                      color: Colors.white,
-                      fontFamily: AppFonts.magnoliaScript,
-                    ),
-                  ),
-                  SizedBox(
-                    height: 90,
-                    child: VerticalDivider(
-                      color: Colors.white,
-                      thickness: 3,
-                      width: 30,
-                    ),
-                  ),
-                  Column(
-                    children: [
-                      Text(
-                        getCountdownUnit(item.date ?? DateTime.now()),
-                        style: context.textStyles.textStyle.copyWith(
-                          fontSize: 24,
-                          color: Colors.white,
-                          fontFamily: AppFonts.timesNewRoman,
-                          height: 1.2,
-                        ),
-                      ),
-                      Text(
-                        '"I DO"',
-                        style: context.textStyles.textStyle.copyWith(
-                          fontSize: 52,
-                          color: Colors.white,
-                          fontFamily: AppFonts.timesNewRoman,
-                          height: 1.2,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              Divider(
-                color: Colors.white,
-                thickness: 3,
-                height: 20,
-                indent: 30,
-                endIndent: 30,
-              ),
               Text(
-                item.title.toUpperCase(),
+                'More Days!'.toUpperCase(),
                 style: context.textStyles.textStyle.copyWith(
-                  fontSize: 42,
+                  fontSize: 30,
                   color: Colors.white,
-                  fontFamily: AppFonts.viLucBinhHoa,
+                  fontFamily: AppFonts.libreCaslonDisplay,
+                  letterSpacing: 4,
                 ),
               ),
+              SizedBox(width: 10),
               Text(
-                item.date?.todMMMMYyyy().toUpperCase() ?? '',
+                item.safeDate.todMM().toUpperCase(),
                 style: context.textStyles.textStyle.copyWith(
-                  fontSize: 16,
+                  fontSize: 18,
                   color: Colors.white,
-                  fontFamily: AppFonts.poppins,
+                  fontFamily: AppFonts.libreCaslonDisplay,
                   letterSpacing: 4,
                 ),
               ),
             ],
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

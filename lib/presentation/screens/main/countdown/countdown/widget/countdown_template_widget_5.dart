@@ -6,78 +6,48 @@ class CountdownTemplateWidget5 extends StatelessWidget {
 
   final Countdown item;
 
-  String getCountdownNumber(DateTime date) {
-    final now = DateTime.now();
-    final days = date.difference(now).inDays;
-
-    return days > 0 ? days.toString() : '0';
-  }
-
-  String getCountdownUnit(DateTime date) {
-    final now = DateTime.now();
-    final days = date.difference(now).inDays;
-
-    if (days <= 0) return 'days left';
-    return days == 1 ? 'day left' : 'days left';
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Positioned.fill(
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              gradient: RadialGradient(
-                center: Alignment.center,
-                radius: 1.5,
-                colors: [
-                  AppColors.cTextDark.withValues(alpha: 0),
-                  AppColors.cTextDark,
-                ],
-              ),
+    return Container(
+      margin: EdgeInsets.all(40),
+      padding: EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(AppImages.bgTemplatePattern5),
+          fit: BoxFit.fill,
+        ),
+      ),
+      child: Column(
+        children: [
+          Text(
+            item.safeDate.getRemainingDays().toString(),
+            style: context.textStyles.textStyle.copyWith(
+              fontSize: 96,
+              color: Colors.white,
+              fontFamily: AppFonts.kameron,
+              height: 1,
             ),
           ),
-        ),
-        Padding(
-          padding: EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.end,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                getCountdownNumber(item.date ?? DateTime.now()),
-                style: context.textStyles.textStyle.copyWith(
-                  fontSize: 80,
-                  color: Colors.white,
-                  fontFamily: AppFonts.rozhaOne,
-                  height: 1,
-                ),
-              ),
-              Text(
-                getCountdownUnit(item.date ?? DateTime.now()),
-                style: context.textStyles.textStyle.copyWith(
-                  fontSize: 32,
-                  color: Colors.white,
-                  fontFamily: AppFonts.rozhaOne,
-                  height: 1,
-                ),
-              ),
-              const Spacer(),
-              Text(
-                item.title.toUpperCase(),
-                style: context.textStyles.textStyle.copyWith(
-                  fontSize: 38,
-                  color: Colors.white,
-                  fontFamily: AppFonts.rozhaOne,
-                ),
-              ),
-            ],
+          Text(
+            'days left',
+            style: context.textStyles.textStyle.copyWith(
+              fontSize: 40,
+              color: Colors.white,
+              fontFamily: AppFonts.kameron,
+              height: 1,
+            ),
           ),
-        ),
-      ],
+          const Spacer(),
+          Text(
+            item.title,
+            style: context.textStyles.textStyle.copyWith(
+              fontSize: 32,
+              color: Colors.white,
+              fontFamily: AppFonts.kameron,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
