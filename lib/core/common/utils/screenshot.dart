@@ -21,9 +21,13 @@ class Screenshot {
           .cast<RenderRepaintBoundary>();
 
       if (boundary != null) {
-        final image = await boundary.toImage();
+        final image = await boundary.toImage(
+          pixelRatio: MediaQuery.of(context).devicePixelRatio,
+        );
+
         final byteData = await image.toByteData(format: ImageByteFormat.png);
         final pngBytes = byteData?.buffer.asUint8List();
+
         if (pngBytes != null) {
           final filePath = await getSavePath(
             'screenshot_${DateTime.now().millisecondsSinceEpoch}.png',
