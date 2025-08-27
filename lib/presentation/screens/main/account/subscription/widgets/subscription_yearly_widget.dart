@@ -100,7 +100,7 @@ class SubscriptionYearlyWidget extends StatelessWidget {
                     ButtonWidget.elevated(
                       text: context.strings.choosePlan,
                       autoResize: false,
-                      onPressed: () => cubit.onLifetimePurchase(context),
+                      onPressed: () => cubit.onYearlyPurchase(context),
                     ),
                     SizedBox(height: 10),
                   ],

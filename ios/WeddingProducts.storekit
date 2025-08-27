@@ -41,12 +41,18 @@
     "_storefront" : "USA",
     "_storeKitErrors" : [
       {
-        "current" : null,
+        "current" : {
+          "index" : 2,
+          "type" : "generic"
+        },
         "enabled" : false,
         "name" : "Load Products"
       },
       {
-        "current" : null,
+        "current" : {
+          "index" : 1,
+          "type" : "purchase"
+        },
         "enabled" : false,
         "name" : "Purchase"
       },
@@ -88,7 +94,90 @@
     ]
   },
   "subscriptionGroups" : [
+    {
+      "id" : "3A7F761C",
+      "localizations" : [
+        {
+          "description" : "Subscriptions for PERFECT WEDDING PLANNER",
+          "displayName" : "Subscriptions",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Abonnements für PERFECT WEDDING PLANNER",
+          "displayName" : "Abonnements",
+          "locale" : "de"
+        }
+      ],
+      "name" : "de-perfect-weddingplanner-renewals",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
 
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "0.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "CE883762",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Monthly Subscription for PERFECT WEDDING PLANNER",
+              "displayName" : "Monthly Subscription",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Monatsabonnement für PERFECT WEDDING PLANNER",
+              "displayName" : "Monatliches Abonnement",
+              "locale" : "de"
+            }
+          ],
+          "productID" : "de_perfect_weddingplanner_monthly",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "de-perfect-weddingplanner-monthly",
+          "subscriptionGroupID" : "3A7F761C",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "4.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "AB9FC575",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Annual Subscription for PERFECT WEDDING PLANNER",
+              "displayName" : "Annual Subscription",
+              "locale" : "en_US"
+            },
+            {
+              "description" : "Jahresabonnement für PERFECT WEDDING PLANNER",
+              "displayName" : "Jahresabonnement",
+              "locale" : "de"
+            }
+          ],
+          "productID" : "de_perfect_weddingplanner_yearly",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "de-perfect-weddingplanner-yearly",
+          "subscriptionGroupID" : "3A7F761C",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
   ],
   "version" : {
     "major" : 4,
