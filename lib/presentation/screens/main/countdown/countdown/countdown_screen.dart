@@ -130,8 +130,6 @@ class _CountdownItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CountdownCubit>();
-
     return item.layout.when(
       template1: () => CountdownTemplateCoverWidget(
         key: ValueKey(item.id),
@@ -172,6 +170,26 @@ class _CountdownItemWidget extends StatelessWidget {
         key: ValueKey(item.id),
         item: item,
         content: CountdownTemplateWidget8(item: item),
+      ),
+      template9: () => CountdownTemplateCoverWidget(
+        key: ValueKey(item.id),
+        item: item,
+        content: CountdownTemplateWidget9(item: item),
+      ),
+      template10: () => CountdownTemplateCoverWidget(
+        key: ValueKey(item.id),
+        item: item,
+        content: CountdownTemplateWidget10(item: item),
+      ),
+      template11: () => CountdownTemplateCoverWidget(
+        key: ValueKey(item.id),
+        item: item,
+        content: CountdownTemplateWidget11(item: item),
+      ),
+      template12: () => CountdownTemplateCoverWidget(
+        key: ValueKey(item.id),
+        item: item,
+        content: CountdownTemplateWidget12(item: item),
       ),
       none: () => SizedBox.shrink(),
     );

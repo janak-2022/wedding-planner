@@ -1,6 +1,9 @@
 export 'countdown_item_widget.dart';
 export 'countdown_template_cover_widget.dart';
 export 'countdown_template_widget_1.dart';
+export 'countdown_template_widget_10.dart';
+export 'countdown_template_widget_11.dart';
+export 'countdown_template_widget_12.dart';
 export 'countdown_template_widget_2.dart';
 export 'countdown_template_widget_3.dart';
 export 'countdown_template_widget_4.dart';
@@ -8,3 +11,4 @@ export 'countdown_template_widget_5.dart';
 export 'countdown_template_widget_6.dart';
 export 'countdown_template_widget_7.dart';
 export 'countdown_template_widget_8.dart';
+export 'countdown_template_widget_9.dart';

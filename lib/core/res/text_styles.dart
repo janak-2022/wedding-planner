@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class TestStyles {
@@ -11,10 +12,11 @@ class TestStyles {
 
   static TestStyles? _instance;
 
-  TextStyle get textStyle => TextStyle(
-    color: AppColors.cTextDark,
-    fontWeight: FontWeight.w400,
-    fontFamily: AppFonts.nunito,
+  TextStyle get textStyle => GoogleFonts.nunito(
+    textStyle: TextStyle(
+      color: AppColors.cTextDark,
+      fontWeight: FontWeight.w400,
+    ),
   );
 
   TextStyle get textStyle8 => textStyle.copyWith(fontSize: 8);

@@ -1,19 +1,24 @@
 import 'package:perfect_wedding_planner/index.dart';
 
 enum TemplateType {
-  template1(AppImages.impTemplate1),
-  template2(AppImages.impTemplate2),
-  template3(AppImages.impTemplate3),
-  template4(AppImages.impTemplate4),
-  template5(AppImages.impTemplate5),
-  template6(AppImages.impTemplate6),
-  template7(AppImages.impTemplate7),
-  template8(AppImages.impTemplate8),
-  none('');
+  template1(AppImages.impTemplate1, AppImages.bgTemplateFrame1),
+  template2(AppImages.impTemplate2, AppImages.bgTemplateFrame2),
+  template3(AppImages.impTemplate3, AppImages.bgTemplateFrame3),
+  template4(AppImages.impTemplate4, ''),
+  template5(AppImages.impTemplate5, AppImages.bgTemplateFrame5),
+  template6(AppImages.impTemplate6, ''),
+  template7(AppImages.impTemplate7, AppImages.bgTemplateFrame7),
+  template8(AppImages.impTemplate8, AppImages.bgTemplateFrame8),
+  template9(AppImages.impTemplate9, AppImages.bgTemplateFrame9),
+  template10(AppImages.impTemplate10, AppImages.bgTemplateFrame3),
+  template11(AppImages.impTemplate11, AppImages.bgTemplateFrame11),
+  template12(AppImages.impTemplate12, AppImages.bgTemplateFrame12),
+  none('', '');
 
   final String cover;
+  final String frame;
 
-  const TemplateType(this.cover);
+  const TemplateType(this.cover, this.frame);
 
   static TemplateType? fromName(String name) {
     try {
@@ -32,6 +37,10 @@ enum TemplateType {
     required T Function() template6,
     required T Function() template7,
     required T Function() template8,
+    required T Function() template9,
+    required T Function() template10,
+    required T Function() template11,
+    required T Function() template12,
     required T Function() none,
   }) {
     switch (this) {
@@ -51,6 +60,14 @@ enum TemplateType {
         return template7();
       case TemplateType.template8:
         return template8();
+      case TemplateType.template9:
+        return template9();
+      case TemplateType.template10:
+        return template10();
+      case TemplateType.template11:
+        return template11();
+      case TemplateType.template12:
+        return template12();
       case TemplateType.none:
         return none();
     }

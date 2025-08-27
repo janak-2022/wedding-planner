@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CountdownTemplateWidget8 extends StatelessWidget {
@@ -9,53 +10,53 @@ class CountdownTemplateWidget8 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.fromLTRB(40, 12, 40, 26),
+      padding: EdgeInsets.symmetric(vertical: 40, horizontal: 20),
+      clipBehavior: Clip.hardEdge,
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(AppImages.bgTemplatePattern3),
-          fit: BoxFit.fill,
+          image: AssetImage(item.layout.frame),
+          fit: BoxFit.cover,
         ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Text(
-            'SAVE THE DATE',
-            style: context.textStyles.textStyle.copyWith(
-              fontSize: 28,
+            'Can’t wait to say\n“I Do” ✨',
+            style: GoogleFonts.oleoScriptSwashCaps(
+              fontSize: 32,
               color: Colors.white,
-              fontFamily: AppFonts.jaro,
-              height: 1,
+              fontWeight: FontWeight.w700,
             ),
+            textAlign: TextAlign.center,
           ),
           Spacer(),
           Text(
-            item.title,
-            style: context.textStyles.textStyle.copyWith(
-              fontSize: 40,
+            'Our Forever Starts In',
+            style: GoogleFonts.oleoScript(
+              fontSize: 26,
               color: Colors.white,
-              fontFamily: AppFonts.italianno,
+              fontWeight: FontWeight.w700,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          Text(
+            item.title,
+            style: GoogleFonts.openSans(
+              fontSize: 18,
+              color: Colors.white,
+              fontWeight: FontWeight.w600,
             ),
             textAlign: TextAlign.center,
           ),
           Text(
             item.safeDate.todMMMMYyyy(),
-            style: context.textStyles.textStyle.copyWith(
-              fontSize: 16,
+            style: GoogleFonts.openSans(
+              fontSize: 18,
               color: Colors.white,
-              fontFamily: AppFonts.istokWeb,
+              fontWeight: FontWeight.w600,
             ),
             textAlign: TextAlign.center,
-          ),
-          SizedBox(height: 10),
-          Text(
-            'Join us as we begin our new life together 🌸',
-            style: context.textStyles.textStyle.copyWith(
-              fontSize: 12,
-              color: Colors.white,
-              fontFamily: AppFonts.oleoScriptSwashCaps,
-              fontWeight: FontWeight.w700,
-            ),
           ),
         ],
       ),
