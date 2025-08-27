@@ -2100,4 +2100,7 @@ class English implements Translation {
 
   @override
   String get choosePlan => 'Choose Plan';
+
+  @override
+  String get saveTheDate => 'Save the Date';
 }

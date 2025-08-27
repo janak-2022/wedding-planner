@@ -1,6 +1,12 @@
+import 'dart:io';
+import 'dart:typed_data';
+import 'dart:ui';
+
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'countdown_cubit.freezed.dart';
@@ -10,6 +16,10 @@ class CountdownCubit extends Cubit<CountdownState> {
   CountdownCubit(this._getCountdownsUC) : super(const CountdownState.initial());
 
   final GetCountdownsUC _getCountdownsUC;
+
+  List<GlobalKey> getKeys(List<Countdown> items) {
+    return items.map((e) => GlobalKey()).toList();
+  }
 
   void init(BuildContext context) => _getCountdowns();
 
@@ -22,7 +32,9 @@ class CountdownCubit extends Cubit<CountdownState> {
 
     (await _getCountdownsUC(params)).fold(
       (error) => emit(CountdownState.failed(error.message)),
-      (response) => emit(CountdownState.success(response)),
+      (response) {
+        emit(CountdownState.success(response, getKeys(response)));
+      },
     );
   }
 
@@ -35,13 +47,14 @@ class CountdownCubit extends Cubit<CountdownState> {
         if (index != -1) {
           if (result.deleted) {
             countdowns.removeAt(index);
-            emit(CountdownState.success(countdowns));
+            emit(CountdownState.success(countdowns, getKeys(countdowns)));
           } else {
             final items = countdowns.updateAt(index, result);
-            emit(CountdownState.success(items));
+            emit(CountdownState.success(items, getKeys(items)));
           }
         } else {
-          emit(CountdownState.success([result, ...countdowns]));
+          final keys = getKeys([result, ...countdowns]);
+          emit(CountdownState.success([result, ...countdowns], keys));
         }
       }
     });

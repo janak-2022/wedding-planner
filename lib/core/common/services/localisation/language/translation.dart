@@ -1316,4 +1316,6 @@ abstract interface class Translation {
   String get foreverFreePlan;
 
   String get choosePlan;
+
+  String get saveTheDate;
 }
