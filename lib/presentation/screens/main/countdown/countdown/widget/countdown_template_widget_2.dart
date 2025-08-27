@@ -35,7 +35,7 @@ class CountdownTemplateWidget2 extends StatelessWidget {
             ),
           ),
           Text(
-            'JUST ${item.safeDate.getRemainingDays()}'.toUpperCase(),
+            'JUST ${item.days}'.toUpperCase(),
             style: GoogleFonts.libreCaslonDisplay(
               fontSize: 30,
               color: Colors.white,

@@ -36,7 +36,7 @@ class CountdownTemplateWidget7 extends StatelessWidget {
           ),
           Spacer(),
           Text(
-            'JUST ${item.safeDate.getRemainingDays()} DAYS TO GO',
+            'JUST ${item.days} DAYS TO GO',
             style: GoogleFonts.oleoScript(
               fontSize: 28,
               color: Colors.white,

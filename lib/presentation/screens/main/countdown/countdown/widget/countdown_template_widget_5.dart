@@ -21,7 +21,7 @@ class CountdownTemplateWidget5 extends StatelessWidget {
       child: Column(
         children: [
           Text(
-            item.safeDate.getRemainingDays().toString(),
+            item.days.toString(),
             style: GoogleFonts.kameron(
               fontSize: 96,
               color: Colors.white,

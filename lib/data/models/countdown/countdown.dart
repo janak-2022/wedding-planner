@@ -26,6 +26,10 @@ abstract class Countdown with _$Countdown {
 
   DateTime get safeDate => date ?? DateTime.now();
 
+  int get days => safeDate.getRemainingDays();
+
+  int get weeks => safeDate.getRemainingWeeks();
+
   CountdownParams get params {
     return CountdownParams(
       id: id,

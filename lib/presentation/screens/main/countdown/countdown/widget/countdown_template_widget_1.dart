@@ -25,7 +25,7 @@ class CountdownTemplateWidget1 extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                item.safeDate.getRemainingDays().toString(),
+                item.days.toString(),
                 style: GoogleFonts.originalSurfer(
                   fontSize: 56,
                   color: Colors.white,

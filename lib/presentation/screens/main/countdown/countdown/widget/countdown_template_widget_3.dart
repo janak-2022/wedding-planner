@@ -30,7 +30,7 @@ class CountdownTemplateWidget3 extends StatelessWidget {
             ),
           ),
           Text(
-            item.safeDate.getRemainingDays().toString(),
+            item.days.toString(),
             style: GoogleFonts.inriaSerif(
               fontSize: 80,
               color: Colors.white,
