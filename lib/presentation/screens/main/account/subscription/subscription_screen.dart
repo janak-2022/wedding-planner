@@ -18,7 +18,6 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
   @override
   void initState() {
     super.initState();
-    context.read<SubscriptionCubit>().init();
     _tabController = TabController(length: 3, vsync: this);
   }
 

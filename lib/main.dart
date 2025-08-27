@@ -10,7 +10,7 @@ Future<void> main() async {
     initSystemOverlay();
     initLogger();
     await requestAtt();
-    di();
+    await di();
     await FirebaseHelper.instance.initialize();
     runApp(const WeddingPlannerApp());
   }, (error, stack) => FirebaseHelper.instance.recordError(error, stack));

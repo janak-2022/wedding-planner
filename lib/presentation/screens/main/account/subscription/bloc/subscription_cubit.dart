@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -9,43 +7,57 @@ part 'subscription_cubit.freezed.dart';
 part 'subscription_state.dart';
 
 class SubscriptionCubit extends Cubit<SubscriptionState> {
-  SubscriptionCubit() : super(const SubscriptionState.initial());
+  SubscriptionCubit(this.iapService) : super(const SubscriptionState.initial());
 
-  IapService? _purchaseManager;
+  final IapService iapService;
 
   void init() {
-    _purchaseManager = IapService(
-      verifyPurchase: (details) async {
-        logger.fine("Verifying ${details.productID}");
-        return await true;
-      },
-      onDelivery: (details) async {
-        logger.fine("Delivering ${details.productID}");
-        if (details.productID == ProductTypes.lifetime.id) {
-          // unlock all features forever
-        }
-      },
-      onError: (error) {
-        logger.fine("Error: $error");
-      },
-    )..init();
-
-    _purchaseManager?.events.listen((event) {
-      logger.fine('Status: $event');
-    });
+    logger.fine('SubscriptionCubit init');
+    iapService.events.listen(
+      (event) => event.map(
+        storeAvailabilityChanged: (e) {
+          logger.fine("Store availability: ${e.isAvailable}");
+          return null;
+        },
+        productsUpdated: (e) {
+          logger.fine("Products: ${e.products}, notFound: ${e.notFoundIds}");
+          return null;
+        },
+        purchasePending: (_) {
+          logger.fine("Purchase pending...");
+          return null;
+        },
+        purchaseSucceeded: (e) {
+          logger.fine("Purchase succeeded: ${e.details}");
+          return null;
+        },
+        purchaseRestored: (e) {
+          logger.fine("Purchase restored: ${e.details}");
+          return null;
+        },
+        purchaseCancelled: (e) {
+          logger.fine("Purchase cancelled: ${e.details}");
+          return null;
+        },
+        purchaseError: (e) {
+          logger.fine("Error: ${e.error}");
+          return null;
+        },
+      ),
+    );
   }
 
   void onLifetimePurchase(BuildContext context) async {
-    _purchaseManager?.buy(ProductTypes.lifetime.id);
+    iapService.buy(ProductTypes.lifetime.id);
   }
 
   void onRestorePurchase() async {
-    _purchaseManager?.restorePurchases();
+    iapService.restorePurchases();
   }
 
   @override
   Future<void> close() {
-    _purchaseManager?.dispose();
+    iapService.dispose();
     return super.close();
   }
 }

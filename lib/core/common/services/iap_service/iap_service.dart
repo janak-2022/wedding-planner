@@ -1,6 +1,3 @@
-// A UI-less purchase manager for 3 products: monthly, yearly, lifetime
-// Platform: Android (Play Billing) + iOS (StoreKit)
-
 import 'dart:async';
 import 'dart:io';
 
@@ -9,101 +6,25 @@ import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 import 'package:in_app_purchase_storekit/store_kit_wrappers.dart';
+import 'package:perfect_wedding_planner/index.dart';
 
+/// ---- Product Types ----
 enum ProductTypes {
+  monthly('de_perfect_weddingplanner_monthly'),
+  yearly('de_perfect_weddingplanner_yearly'),
   lifetime('de_perfect_weddingplanner_lifetime');
 
   final String id;
-
   const ProductTypes(this.id);
 
   static Set<String> get ids => {for (final e in values) e.id};
 }
 
-// ---- Events ----
-sealed class PurchaseEvent {
-  const PurchaseEvent();
-}
-
-class StoreAvailabilityChanged extends PurchaseEvent {
-  const StoreAvailabilityChanged(this.isAvailable);
-
-  final bool isAvailable;
-
-  @override
-  String toString() => 'StoreAvailabilityChanged{isAvailable: $isAvailable}';
-}
-
-class ProductsUpdated extends PurchaseEvent {
-  const ProductsUpdated(this.products, this.notFoundIds);
-
-  final List<ProductDetails> products;
-  final List<String> notFoundIds;
-
-  @override
-  String toString() =>
-      'ProductsUpdated{products: $products, notFoundIds: $notFoundIds}';
-}
-
-class PurchasePending extends PurchaseEvent {
-  const PurchasePending();
-}
-
-class PurchaseSucceeded extends PurchaseEvent {
-  const PurchaseSucceeded(this.details);
-
-  final PurchaseDetails details;
-
-  @override
-  String toString() => 'PurchaseSucceeded{details: $details}';
-}
-
-class PurchaseRestored extends PurchaseEvent {
-  const PurchaseRestored(this.details);
-
-  final PurchaseDetails details;
-
-  @override
-  String toString() => 'PurchaseRestored{details: $details}';
-}
-
-class PurchaseCancelled extends PurchaseEvent {
-  const PurchaseCancelled(this.details);
-
-  final PurchaseDetails details;
-
-  @override
-  String toString() => 'PurchaseCancelled{details: $details}';
-}
-
-class PurchaseError extends PurchaseEvent {
-  const PurchaseError(this.error);
-
-  final IAPError error;
-
-  @override
-  String toString() => 'PurchaseError{error: $error}';
-}
-
-// ---- Typedefs ----
-typedef VerifyPurchase = Future<bool> Function(PurchaseDetails purchase);
-typedef OnDelivery = Future<void> Function(PurchaseDetails details);
-typedef OnIAPError = void Function(IAPError error);
-
-// ---- Service ----
+/// ---- Service ----
 class IapService {
-  IapService({
-    required VerifyPurchase verifyPurchase,
-    required OnDelivery onDelivery,
-    OnIAPError? onError,
-  }) : _verifyPurchase = verifyPurchase,
-       _onDelivery = onDelivery,
-       _onError = onError;
+  IapService();
 
   final InAppPurchase _iap = InAppPurchase.instance;
-  final VerifyPurchase _verifyPurchase;
-  final OnDelivery _onDelivery;
-  final OnIAPError? _onError;
 
   final _events = StreamController<PurchaseEvent>.broadcast();
   StreamSubscription<List<PurchaseDetails>>? _subscription;
@@ -119,13 +40,15 @@ class IapService {
     try {
       _subscription = _iap.purchaseStream.listen(
         _onPurchaseUpdates,
-        onError: (Object e) => _handleError(
-          IAPError(
-            source: 'purchaseStream',
-            code: 'stream_error',
-            message: e.toString(),
-          ),
-        ),
+        onError: (Object e) {
+          _handleError(
+            IAPError(
+              source: 'purchaseStream',
+              code: 'stream_error',
+              message: e.toString(),
+            ),
+          );
+        },
       );
 
       if (Platform.isIOS) {
@@ -136,7 +59,8 @@ class IapService {
       }
 
       _isAvailable = await _iap.isAvailable();
-      _events.add(StoreAvailabilityChanged(_isAvailable));
+      _events.add(PurchaseEvent.storeAvailabilityChanged(_isAvailable));
+
       if (_isAvailable) await _fetchProducts();
     } catch (e) {
       _handleError(
@@ -151,7 +75,9 @@ class IapService {
 
   Future<List<ProductDetails>> getProducts() async {
     try {
-      if (_products.isEmpty && _isAvailable) await _fetchProducts();
+      if (_products.isEmpty && _isAvailable) {
+        await _fetchProducts();
+      }
     } catch (e) {
       _handleError(
         IAPError(
@@ -236,16 +162,9 @@ class IapService {
       _notFoundIds = resp.notFoundIDs;
 
       if (resp.error != null) {
-        _handleError(
-          IAPError(
-            source: resp.error!.source,
-            code: resp.error!.code,
-            message: resp.error!.message,
-            details: resp.error!.details,
-          ),
-        );
+        _handleError(resp.error!);
       }
-      _events.add(ProductsUpdated(_products, _notFoundIds));
+      _events.add(PurchaseEvent.productsUpdated(_products, _notFoundIds));
     } catch (e) {
       _handleError(
         IAPError(
@@ -262,9 +181,8 @@ class IapService {
       try {
         switch (purchase.status) {
           case PurchaseStatus.pending:
-            _events.add(const PurchasePending());
+            _events.add(const PurchaseEvent.purchasePending());
             break;
-
           case PurchaseStatus.error:
             _handleError(
               purchase.error ??
@@ -275,30 +193,14 @@ class IapService {
                   ),
             );
             break;
-
           case PurchaseStatus.purchased:
-          case PurchaseStatus.restored:
-            final valid = await _verifyPurchase(purchase);
-            if (valid) {
-              await _onDelivery(purchase);
-              _events.add(
-                purchase.status == PurchaseStatus.purchased
-                    ? PurchaseSucceeded(purchase)
-                    : PurchaseRestored(purchase),
-              );
-            } else {
-              _handleError(
-                IAPError(
-                  source: 'verification',
-                  code: 'verification_failed',
-                  message: 'Purchase verification failed',
-                ),
-              );
-            }
+            _events.add(PurchaseEvent.purchaseSucceeded(purchase));
             break;
-
+          case PurchaseStatus.restored:
+            _events.add(PurchaseEvent.purchaseRestored(purchase));
+            break;
           case PurchaseStatus.canceled:
-            _events.add(PurchaseCancelled(purchase));
+            _events.add(PurchaseEvent.purchaseCancelled(purchase));
             break;
         }
 
@@ -327,17 +229,15 @@ class IapService {
     }
   }
 
-  void _handleError(IAPError err) {
-    _events.add(PurchaseError(err));
-    _onError?.call(err);
+  void _handleError(IAPError error) {
+    _events.add(PurchaseEvent.purchaseError(error));
   }
 }
 
-// ---- iOS Delegate ----
+/// ---- iOS Delegate ----
 class _PaymentQueueDelegate implements SKPaymentQueueDelegateWrapper {
   @override
   bool shouldContinueTransaction(transaction, storefront) => true;
-
   @override
   bool shouldShowPriceConsent() => false;
 }

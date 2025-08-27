@@ -6,13 +6,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 final sl = GetIt.instance;
 
-void di() {
+Future<void> di() async {
   sl.allowReassignment = true;
+
   _diCore();
   _diDataSources();
   _diRepositories();
   _diUseCases();
   _diPresentations();
+
+  await sl.allReady();
 }
 
 // Generic registration methods
@@ -24,8 +27,19 @@ void _registerFactory<T extends Object>(T Function() factory) {
   sl.registerFactory<T>(factory);
 }
 
+void _registerAsyncSingleton<T extends Object>(Future<T> Function() factory) {
+  sl.registerLazySingletonAsync<T>(factory);
+}
+
 void _diCore() {
   _registerSingleton<NetworkInfo>(() => NetworkInfoImpl());
+
+  _registerAsyncSingleton<IapService>(() async {
+    final iapService = IapService();
+    await iapService.init();
+    return iapService;
+  });
+
   _registerSingleton(() => AuthInterceptor(sl()));
   _registerSingleton<Dio>(() => DioClient(sl()).getDioClient());
   _registerSingleton(SharedPreferencesAsync.new);
@@ -436,7 +450,12 @@ void _diPresentations() {
   _registerFactory(() => FeedbackCubit(sl()));
   _registerFactory(() => FeatureRequestCubit(sl()));
   _registerFactory(() => NotificationCubit());
-  _registerFactory(() => SubscriptionCubit());
+
+  sl.registerSingletonAsync<SubscriptionCubit>(() async {
+    final ipService = await sl.getAsync<IapService>();
+    return SubscriptionCubit(ipService);
+  });
+
   _registerFactory(() => EarningsCubit());
   _registerFactory(() => NotesCubit(sl()));
   _registerFactory(() => NoteDetailsCubit(sl(), sl()));
