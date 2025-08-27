@@ -33,13 +33,7 @@ void _registerAsyncSingleton<T extends Object>(Future<T> Function() factory) {
 
 void _diCore() {
   _registerSingleton<NetworkInfo>(() => NetworkInfoImpl());
-
-  _registerAsyncSingleton<IapService>(() async {
-    final iapService = IapService();
-    await iapService.init();
-    return iapService;
-  });
-
+  _registerSingleton<IapService>(() => IapServiceImpl());
   _registerSingleton(() => AuthInterceptor(sl()));
   _registerSingleton<Dio>(() => DioClient(sl()).getDioClient());
   _registerSingleton(SharedPreferencesAsync.new);
@@ -451,10 +445,7 @@ void _diPresentations() {
   _registerFactory(() => FeatureRequestCubit(sl()));
   _registerFactory(() => NotificationCubit());
 
-  sl.registerSingletonAsync<SubscriptionCubit>(() async {
-    final ipService = await sl.getAsync<IapService>();
-    return SubscriptionCubit(ipService);
-  });
+  _registerSingleton(() => SubscriptionCubit(sl()));
 
   _registerFactory(() => EarningsCubit());
   _registerFactory(() => NotesCubit(sl()));

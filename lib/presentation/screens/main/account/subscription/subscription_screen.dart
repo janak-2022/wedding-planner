@@ -67,7 +67,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
           ),
           SizedBox(height: 20),
           Text(
-            'Enjoy all our feature by subscribing regularly',
+            context.strings.subscriptionHeader,
             style: context.textStyles.textStyle14,
           ),
           SizedBox(height: 30),

@@ -11,8 +11,7 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
 
   final IapService iapService;
 
-  void init() {
-    logger.fine('SubscriptionCubit init');
+  Future<void> init() async {
     iapService.events.listen(
       (event) => event.map(
         storeAvailabilityChanged: (e) {
@@ -28,15 +27,15 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
           return null;
         },
         purchaseSucceeded: (e) {
-          logger.fine("Purchase succeeded: ${e.details}");
+          logger.fine("Purchase succeeded: ${e.details.string()}");
           return null;
         },
         purchaseRestored: (e) {
-          logger.fine("Purchase restored: ${e.details}");
+          logger.fine("Purchase restored: ${e.details.string()}");
           return null;
         },
         purchaseCancelled: (e) {
-          logger.fine("Purchase cancelled: ${e.details}");
+          logger.fine("Purchase cancelled: ${e.details.string()}");
           return null;
         },
         purchaseError: (e) {
@@ -45,10 +44,21 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
         },
       ),
     );
+
+    await iapService.init();
+    await iapService.restorePurchases();
+  }
+
+  void onMonthlyPurchase(BuildContext context) async {
+    iapService.buyMonthlySubscription();
+  }
+
+  void onYearlyPurchase(BuildContext context) async {
+    iapService.buyYearlySubscription();
   }
 
   void onLifetimePurchase(BuildContext context) async {
-    iapService.buy(ProductTypes.lifetime.id);
+    iapService.buyLifetimeSubscription();
   }
 
   void onRestorePurchase() async {

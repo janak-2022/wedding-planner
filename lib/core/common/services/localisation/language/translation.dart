@@ -1306,4 +1306,14 @@ abstract interface class Translation {
   String get lifetime;
 
   String get restorePurchase;
+
+  String get subscriptionHeader;
+
+  String get mostPopular;
+
+  String get advancedPlan;
+
+  String get foreverFreePlan;
+
+  String get choosePlan;
 }

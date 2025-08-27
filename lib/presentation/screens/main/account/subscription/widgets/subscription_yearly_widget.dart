@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class SubscriptionYearlyWidget extends StatelessWidget {
@@ -6,6 +7,8 @@ class SubscriptionYearlyWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<SubscriptionCubit>();
+
     final items = [
       'RSVP Management',
       'Monthly newsletters',
@@ -31,7 +34,7 @@ class SubscriptionYearlyWidget extends StatelessWidget {
                 color: Theme.of(context).primaryColor,
                 padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                 child: Text(
-                  '★ Most Popular',
+                  context.strings.mostPopular,
                   style: context.textStyles.textStyle14.copyWith(
                     fontWeight: FontWeight.w500,
                     color: Colors.white,
@@ -45,13 +48,13 @@ class SubscriptionYearlyWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Advanced Plan',
+                      context.strings.advancedPlan,
                       style: context.textStyles.textStyle20.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     Text(
-                      'Forever free, even after the launch',
+                      context.strings.foreverFreePlan,
                       style: context.textStyles.textStyle12.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -95,9 +98,9 @@ class SubscriptionYearlyWidget extends StatelessWidget {
                     ),
                     SizedBox(height: 50),
                     ButtonWidget.elevated(
-                      text: 'Choose Plan',
+                      text: context.strings.choosePlan,
                       autoResize: false,
-                      onPressed: () {},
+                      onPressed: () => cubit.onLifetimePurchase(context),
                     ),
                     SizedBox(height: 10),
                   ],

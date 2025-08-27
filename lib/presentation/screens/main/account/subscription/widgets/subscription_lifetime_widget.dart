@@ -34,7 +34,7 @@ class SubscriptionLifetimeWidget extends StatelessWidget {
                 color: Theme.of(context).primaryColor,
                 padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                 child: Text(
-                  '★ Most Popular',
+                  context.strings.mostPopular,
                   style: context.textStyles.textStyle14.copyWith(
                     fontWeight: FontWeight.w500,
                     color: Colors.white,
@@ -48,13 +48,13 @@ class SubscriptionLifetimeWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Advanced Plan',
+                      context.strings.advancedPlan,
                       style: context.textStyles.textStyle20.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     Text(
-                      'Forever free, even after the launch',
+                      context.strings.foreverFreePlan,
                       style: context.textStyles.textStyle12.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -98,7 +98,7 @@ class SubscriptionLifetimeWidget extends StatelessWidget {
                     ),
                     SizedBox(height: 50),
                     ButtonWidget.elevated(
-                      text: 'Choose Plan',
+                      text: context.strings.choosePlan,
                       autoResize: false,
                       onPressed: () => cubit.onLifetimePurchase(context),
                     ),

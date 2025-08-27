@@ -803,7 +803,8 @@ class French implements Translation {
   String get resetGuestList => 'Reset Guest List';
 
   @override
-  String get resetGuestsMessage => 'Are you sure you want to reset the entire guest list? This action cannot be undone.';
+  String get resetGuestsMessage =>
+      'Are you sure you want to reset the entire guest list? This action cannot be undone.';
 
   @override
   String get addFromContact => 'Add from Contacts';
@@ -1302,7 +1303,8 @@ class French implements Translation {
       '%s has invited you to plan his wedding on Perfect Wedding Planner!\nDownload the app here: %s';
 
   @override
-  String get referralSubject => 'You’ve Been Referred to Perfect Wedding Planner!';
+  String get referralSubject =>
+      'You’ve Been Referred to Perfect Wedding Planner!';
 
   @override
   String get referralText =>
@@ -2082,4 +2084,20 @@ class French implements Translation {
 
   @override
   String get restorePurchase => 'Restore Purchase';
+
+  @override
+  String get subscriptionHeader =>
+      'Enjoy all our feature by subscribing regularly';
+
+  @override
+  String get mostPopular => '★ Most Popular';
+
+  @override
+  String get advancedPlan => 'Advanced Plan';
+
+  @override
+  String get foreverFreePlan => 'Forever free, even after the launch';
+
+  @override
+  String get choosePlan => 'Choose Plan';
 }

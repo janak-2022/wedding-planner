@@ -2084,4 +2084,20 @@ class Dutch implements Translation {
 
   @override
   String get restorePurchase => 'Restore Purchase';
+
+  @override
+  String get subscriptionHeader =>
+      'Enjoy all our feature by subscribing regularly';
+
+  @override
+  String get mostPopular => '★ Most Popular';
+
+  @override
+  String get advancedPlan => 'Advanced Plan';
+
+  @override
+  String get foreverFreePlan => 'Forever free, even after the launch';
+
+  @override
+  String get choosePlan => 'Choose Plan';
 }
