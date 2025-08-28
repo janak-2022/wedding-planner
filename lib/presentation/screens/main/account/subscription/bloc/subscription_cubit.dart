@@ -21,11 +21,11 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
   Future<void> getSubscriptions() async {
     emit(SubscriptionState.loading());
     (await _getSubscriptionsUseCase()).fold(
-      (error) {
-        emit(SubscriptionState.failed(error.message));
-      },
+      (error) => emit(SubscriptionState.failed(error.message)),
       (response) {
-        emit(SubscriptionState.success(response));
+        final items = response.toList()
+          ..sort((a, b) => a.price.compareTo(b.price));
+        emit(SubscriptionState.success(items));
       },
     );
   }
