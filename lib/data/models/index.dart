@@ -23,6 +23,7 @@ export 'notification/index.dart';
 export 'pagination/index.dart';
 export 'settings/index.dart';
 export 'static_page/index.dart';
+export 'subscription/index.dart';
 export 'supplier/index.dart';
 export 'timetable/index.dart';
 export 'upload/index.dart';

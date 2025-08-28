@@ -60,6 +60,7 @@ void _diCore() {
   _registerSingleton(() => WeddingService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => NoteService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => BlogService(sl(), baseUrl: baseUrl));
+  _registerSingleton(() => SubscriptionService(sl(), baseUrl: baseUrl));
 }
 
 ThemeCubit registerThemeCubit(BuildContext context) {
@@ -138,6 +139,9 @@ void _diDataSources() {
   _registerSingleton<BlogDataSource>(() {
     return BlogDataSourceImpl(sl(), sl());
   });
+  _registerSingleton<SubscriptionDataSource>(() {
+    return SubscriptionDataSourceImpl(sl(), sl());
+  });
 }
 
 void _diRepositories() {
@@ -209,6 +213,9 @@ void _diRepositories() {
   });
   _registerSingleton<BlogRepository>(() {
     return BlogRepositoryImpl(sl());
+  });
+  _registerSingleton<SubscriptionRepository>(() {
+    return SubscriptionRepositoryImpl(sl());
   });
 }
 
@@ -370,6 +377,9 @@ void _diUseCases() {
   // Static Page Use Cases
   _registerSingleton(() => GetStaticPageUseCase(sl()));
   _registerSingleton(() => GetFaqsUC(sl()));
+
+  // Subscription Use Cases
+  _registerSingleton(() => GetSubscriptionsUseCase(sl()));
 }
 
 void _diPresentations() {
@@ -445,7 +455,7 @@ void _diPresentations() {
   _registerFactory(() => FeatureRequestCubit(sl()));
   _registerFactory(() => NotificationCubit());
 
-  _registerSingleton(() => SubscriptionCubit(sl()));
+  _registerSingleton(() => SubscriptionCubit(sl(), sl()));
 
   _registerFactory(() => EarningsCubit());
   _registerFactory(() => NotesCubit(sl()));

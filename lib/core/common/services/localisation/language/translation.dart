@@ -1329,6 +1329,10 @@ abstract interface class Translation {
 
   String get erSubtaskEmpty;
 
+  String get essential;
+
+  String get deluxe;
+
   String get subject;
 
   String get erSubjectEmpty;

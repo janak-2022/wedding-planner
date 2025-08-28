@@ -21,6 +21,7 @@ const _prefixAppAuth = '$_prefixApiApp/auth';
 const _prefixUser = '$_prefixApiApp/user';
 const _prefixWedding = '$_prefixApiApp/wedding';
 const _prefixBlog = '$_prefixApiApp/blog';
+const _prefixSubscription = '$_prefixApiApp/subscription';
 
 const _prefixUserProfile = '$_prefixUser/profile';
 const _prefixWeddingHome = '$_prefixWedding/${pkWId}/homepage';
@@ -167,3 +168,6 @@ const epBlogDetails = '$_prefixBlog/{${pkId}}';
 const epUsefulInformation = '$_prefixWeddingTips';
 const epUsefulInformationDetails = '$_prefixWeddingTips/{${pkId}}';
 const epTipsFavourite = '$_prefixWeddingTips/{${pkId}}';
+
+// Subscription API
+const epSubscription = '$_prefixSubscription';

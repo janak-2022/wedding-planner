@@ -2120,6 +2120,12 @@ class English implements Translation {
   String get erSubtaskEmpty => 'Please enter subtask.';
 
   @override
+  String get essential => '★ Essential';
+
+  @override
+  String get deluxe => '★ Deluxe';
+
+  @override
   String get subject => 'Subject';
 
   @override
