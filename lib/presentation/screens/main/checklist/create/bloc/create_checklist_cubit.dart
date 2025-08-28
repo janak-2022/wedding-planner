@@ -36,6 +36,7 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
   final priority = ValueNotifier<TaskPriority?>(null);
   final tags = ValueNotifier<List<DropDown>>([]);
   final attachments = ValueNotifier<List<String>>([]);
+  final subtasks = ValueNotifier<List<Subtask>>([]);
 
   void init(BuildContext context) {
     final id = context.getQueryParam(pId);
@@ -72,6 +73,7 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
         priority.value = response.data?.priority;
         attachments.value = response.data?.attachments ?? [];
         tags.value = response.data?.tag ?? [];
+        subtasks.value = response.data?.subtask ?? [];
 
         if (response.data?.assign != null) {
           assignTask.value = DropDown(
@@ -103,6 +105,7 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
       note: notes.text.trim(),
       attachments: attachments.isNotEmpty ? attachments : null,
       tag: tagList.isNotEmpty ? tagList : null,
+      subtask: subtasks.value.isNotEmpty ? subtasks.value : null,
     );
   }
 

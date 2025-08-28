@@ -1,4 +1,5 @@
 import 'package:country_picker/country_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
@@ -52,7 +53,9 @@ class CountryPickerWidget extends StatelessWidget {
       context: context,
       showPhoneCode: true,
       useSafeArea: true,
-      favorite: [CountryItem.defaultCountry().code],
+      favorite: kDebugMode
+          ? [CountryItem.defaultCountry().code, 'IN']
+          : [CountryItem.defaultCountry().code],
       countryListTheme: CountryListThemeData(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(20),

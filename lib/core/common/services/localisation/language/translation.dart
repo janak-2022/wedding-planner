@@ -1318,4 +1318,14 @@ abstract interface class Translation {
   String get choosePlan;
 
   String get saveTheDate;
+
+  String get subtasks;
+
+  String get addSubtask;
+
+  String get editSubtask;
+
+  String get enterSubtask;
+
+  String get erSubtaskEmpty;
 }

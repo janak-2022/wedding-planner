@@ -2103,4 +2103,19 @@ class Dutch implements Translation {
 
   @override
   String get saveTheDate => 'Save the Date';
+
+  @override
+  String get subtasks => 'Subtasks';
+
+  @override
+  String get addSubtask => 'Add Subtask';
+
+  @override
+  String get editSubtask => 'Edit Subtask';
+
+  @override
+  String get enterSubtask => 'Enter Subtask';
+
+  @override
+  String get erSubtaskEmpty => 'Please enter subtask.';
 }
