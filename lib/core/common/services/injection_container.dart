@@ -452,6 +452,7 @@ void _diPresentations() {
   _registerFactory(() => NoteDetailsCubit(sl(), sl()));
   _registerFactory(() => TipsCubit(sl(), sl(), sl()));
   _registerFactory(() => FaqsCubit(sl()));
+  _registerFactory(() => MyTicketsCubit());
 
   // Screens
   _registerSingleton(SplashScreen.new);
@@ -529,4 +530,5 @@ void _diPresentations() {
   _registerSingleton(TipsScreen.new);
   _registerSingleton(TipsDetailsScreen.new);
   _registerSingleton(FaqsScreen.new);
+  _registerSingleton(MyTicketsScreen.new);
 }

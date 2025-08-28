@@ -2118,4 +2118,22 @@ class Russian implements Translation {
 
   @override
   String get erSubtaskEmpty => 'Please enter subtask.';
+
+  @override
+  String get subject => 'Subject';
+
+  @override
+  String get erSubjectEmpty => 'Please enter subject.';
+
+  @override
+  String get myTickets => 'My Tickets';
+
+  @override
+  String get ticketId => 'Ticket ID';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get closed => 'Closed';
 }

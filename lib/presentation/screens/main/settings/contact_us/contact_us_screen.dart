@@ -57,6 +57,18 @@ class ContactUsScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 16),
                         InputTextWidget(
+                          controller: cubit.subject,
+                          hintText: context.strings.subject,
+                          autoValidateMode: AutovalidateMode.onUserInteraction,
+                          textInputAction: TextInputAction.next,
+                          validator: (value) =>
+                              context.validator.validateEmptyField(
+                                value,
+                                context.strings.erSubjectEmpty,
+                              ),
+                        ),
+                        const SizedBox(height: 16),
+                        InputTextWidget(
                           controller: cubit.description,
                           hintText: context.strings.writeYourMessage,
                           maxLines: 5,

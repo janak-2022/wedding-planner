@@ -141,6 +141,7 @@ class AppIcons {
   static const icShare = 'assets/icons/ic_share.svg';
   static const icGamificationBg = 'assets/icons/ic_gamification.svg';
   static const icReset = 'assets/icons/ic_reset.svg';
+  static const icTicket = 'assets/icons/ic_ticket.svg';
 
   static const icAppIconBlue = 'assets/icons/ic_app_icon_blue.png';
   static const icAppIconGreen = 'assets/icons/ic_app_icon_green.png';

@@ -18,4 +18,5 @@ export 'tabs.dart';
 export 'task_priority.dart';
 export 'task_status.dart';
 export 'template_type.dart';
+export 'ticket_status.dart';
 export 'wedding.dart';

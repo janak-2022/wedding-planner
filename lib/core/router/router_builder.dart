@@ -51,6 +51,7 @@ class RoutesNames {
   static const String usefulInformation = 'useful-information';
   static const String faqs = 'faqs';
   static const String subscription = 'subscription';
+  static const String myTickets = 'my-tickets';
 
   // Categories Routes
   static const String categories = 'categories';
@@ -607,6 +608,21 @@ class FaqsRoute extends GoRouteData with _$FaqsRoute {
     return BlocProvider(
       create: (context) => sl<FaqsCubit>(),
       child: sl<FaqsScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<MyTicketsRoute>(
+  name: RoutesNames.myTickets,
+  path: '${RoutesNames.root}${RoutesNames.myTickets}',
+)
+class MyTicketsRoute extends GoRouteData with _$MyTicketsRoute {
+  const MyTicketsRoute();
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<MyTicketsCubit>(),
+      child: sl<MyTicketsScreen>(),
     );
   }
 }
