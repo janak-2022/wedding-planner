@@ -17,7 +17,7 @@ class SubscriptionScreen extends StatelessWidget {
             loading: () => Center(child: LoadingWidget()),
             failed: (message) => Center(
               child: FirstPageErrorWidget(
-                onRetry: () => cubit.refresh(),
+                onRetry: () => cubit.getSubscriptions(),
               ),
             ),
             success: (items) => _SubscriptionsWidget(items: items),

@@ -30,6 +30,7 @@ abstract class SubscriptionDetail with _$SubscriptionDetail {
   const SubscriptionDetail._();
 
   const factory SubscriptionDetail({
+    @Default('') String header,
     @Default('') String title,
     @Default('') String subtitle,
     @Default([]) List<String> features,

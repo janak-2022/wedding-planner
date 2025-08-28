@@ -27,11 +27,7 @@ class SubscriptionDetailsWidget extends StatelessWidget {
                 color: Theme.of(context).primaryColor,
                 padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                 child: Text(
-                  item.duration.when(
-                    monthly: () => context.strings.essential,
-                    yearly: () => context.strings.mostPopular,
-                    lifetime: () => context.strings.deluxe,
-                  ),
+                  item.details.header,
                   style: context.textStyles.textStyle14.copyWith(
                     fontWeight: FontWeight.w500,
                     color: Colors.white,
@@ -58,7 +54,7 @@ class SubscriptionDetailsWidget extends StatelessWidget {
                     ),
                     SizedBox(height: 20),
                     Text(
-                      '${item.getCurrency().symbol} ${item.price}',
+                      '${Currency.eur.symbol}  ${item.price}',
                       style: context.textStyles.textStyle48.copyWith(
                         fontWeight: FontWeight.w700,
                         color: Theme.of(context).primaryColor,

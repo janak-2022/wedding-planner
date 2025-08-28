@@ -15,14 +15,10 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
 
   Future<void> init() async {
     await _initIapService();
-    await _getSubscriptions();
+    await getSubscriptions();
   }
 
-  Future<void> refresh() async {
-
-  }
-
-  Future<void> _getSubscriptions() async {
+  Future<void> getSubscriptions() async {
     emit(SubscriptionState.loading());
     (await _getSubscriptionsUseCase()).fold(
       (error) {
