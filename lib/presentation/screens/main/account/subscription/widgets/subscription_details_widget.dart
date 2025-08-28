@@ -2,21 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class SubscriptionLifetimeWidget extends StatelessWidget {
-  const SubscriptionLifetimeWidget({super.key});
+class SubscriptionDetailsWidget extends StatelessWidget {
+  const SubscriptionDetailsWidget({super.key, required this.item});
+
+  final Subscriptions item;
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<SubscriptionCubit>();
-
-    final items = [
-      'RSVP Management',
-      'Monthly newsletters',
-      '10 Categories',
-      'Chat Support',
-      'Budget trackers, Guests lists, and vendor',
-      'Venue Selection.',
-    ];
 
     return Column(
       children: [
@@ -34,7 +27,11 @@ class SubscriptionLifetimeWidget extends StatelessWidget {
                 color: Theme.of(context).primaryColor,
                 padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                 child: Text(
-                  context.strings.mostPopular,
+                  item.duration.when(
+                    monthly: () => context.strings.essential,
+                    yearly: () => context.strings.mostPopular,
+                    lifetime: () => context.strings.deluxe,
+                  ),
                   style: context.textStyles.textStyle14.copyWith(
                     fontWeight: FontWeight.w500,
                     color: Colors.white,
@@ -48,20 +45,20 @@ class SubscriptionLifetimeWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      context.strings.advancedPlan,
+                      item.details.title,
                       style: context.textStyles.textStyle20.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     Text(
-                      context.strings.foreverFreePlan,
+                      item.details.subtitle,
                       style: context.textStyles.textStyle12.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     SizedBox(height: 20),
                     Text(
-                      '€ 9.99',
+                      '${item.getCurrency().symbol} ${item.price}',
                       style: context.textStyles.textStyle48.copyWith(
                         fontWeight: FontWeight.w700,
                         color: Theme.of(context).primaryColor,
@@ -69,7 +66,7 @@ class SubscriptionLifetimeWidget extends StatelessWidget {
                     ),
                     SizedBox(height: 20),
                     ListView.separated(
-                      itemCount: items.length,
+                      itemCount: item.details.features.length,
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
                       separatorBuilder: (_, _) => SizedBox(height: 10),
@@ -85,7 +82,7 @@ class SubscriptionLifetimeWidget extends StatelessWidget {
                             SizedBox(width: 10),
                             Expanded(
                               child: Text(
-                                items[index],
+                                item.details.features[index],
                                 style: context.textStyles.textStyle12.copyWith(
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.cTextLight,
@@ -100,7 +97,7 @@ class SubscriptionLifetimeWidget extends StatelessWidget {
                     ButtonWidget.elevated(
                       text: context.strings.choosePlan,
                       autoResize: false,
-                      onPressed: () => cubit.onLifetimePurchase(context),
+                      onPressed: () => cubit.onMonthlyPurchase(context),
                     ),
                     SizedBox(height: 10),
                   ],

@@ -1,0 +1,43 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:perfect_wedding_planner/index.dart';
+
+part 'subscriptions.freezed.dart';
+part 'subscriptions.g.dart';
+
+@freezed
+abstract class Subscriptions with _$Subscriptions {
+  const Subscriptions._();
+
+  const factory Subscriptions({
+    @JsonKey(name: '_id') @Default('') String id,
+    @Default('') String currency,
+    @Default(SubscriptionDetail()) SubscriptionDetail details,
+    @Default(false) bool isActive,
+    @Default(0.0) double price,
+    @JsonKey(unknownEnumValue: SubscriptionType.monthly)
+    @Default(SubscriptionType.monthly)
+    SubscriptionType duration,
+  }) = _Subscriptions;
+
+  factory Subscriptions.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionsFromJson(json);
+
+  Currency getCurrency() => Currency.fromKey(currency);
+}
+
+@freezed
+abstract class SubscriptionDetail with _$SubscriptionDetail {
+  const SubscriptionDetail._();
+
+  const factory SubscriptionDetail({
+    @Default('') String title,
+    @Default('') String subtitle,
+    @Default([]) List<String> features,
+    @Default('') String language,
+  }) = _SubscriptionDetail;
+
+  factory SubscriptionDetail.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionDetailFromJson(json);
+
+  Language getLanguage() => Language.fromKey(language);
+}

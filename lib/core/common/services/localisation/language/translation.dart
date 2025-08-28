@@ -1328,4 +1328,8 @@ abstract interface class Translation {
   String get enterSubtask;
 
   String get erSubtaskEmpty;
+
+  String get essential;
+
+  String get deluxe;
 }

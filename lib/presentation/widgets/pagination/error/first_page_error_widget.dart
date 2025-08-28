@@ -20,11 +20,7 @@ class FirstPageErrorWidget extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            icon ?? Icons.cloud_off,
-            size: 72,
-            color: AppColors.cTextLight,
-          ),
+          Icon(icon ?? Icons.cloud_off, size: 72, color: AppColors.cTextLight),
           const SizedBox(height: 24),
           Text(
             message ?? context.strings.erFirstPageError,
@@ -37,6 +33,9 @@ class FirstPageErrorWidget extends StatelessWidget {
           TextButton(
             onPressed: onRetry,
             child: Text(context.strings.retry),
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.symmetric(vertical: 6, horizontal: 16),
+            ),
           ),
         ],
       ),

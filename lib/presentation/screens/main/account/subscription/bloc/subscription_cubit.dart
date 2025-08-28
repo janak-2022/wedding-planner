@@ -7,11 +7,34 @@ part 'subscription_cubit.freezed.dart';
 part 'subscription_state.dart';
 
 class SubscriptionCubit extends Cubit<SubscriptionState> {
-  SubscriptionCubit(this.iapService) : super(const SubscriptionState.initial());
+  SubscriptionCubit(this.iapService, this._getSubscriptionsUseCase)
+    : super(const SubscriptionState.initial());
 
   final IapService iapService;
+  final GetSubscriptionsUseCase _getSubscriptionsUseCase;
 
   Future<void> init() async {
+    await _initIapService();
+    await _getSubscriptions();
+  }
+
+  Future<void> refresh() async {
+
+  }
+
+  Future<void> _getSubscriptions() async {
+    emit(SubscriptionState.loading());
+    (await _getSubscriptionsUseCase()).fold(
+      (error) {
+        emit(SubscriptionState.failed(error.message));
+      },
+      (response) {
+        emit(SubscriptionState.success(response));
+      },
+    );
+  }
+
+  Future<void> _initIapService() async {
     iapService.events.listen(
       (event) => event.map(
         storeAvailabilityChanged: (e) {
