@@ -19,6 +19,9 @@
 				<key>CFBundleIconFiles</key>
 				<array>
 					<string>blue</string>
+                    <string>blue120</string>
+                    <string>blue152</string>
+                    <string>blue167</string>
 				</array>
 				<key>UIPrerenderedIcon</key>
 				<false/>
@@ -28,6 +31,9 @@
 				<key>CFBundleIconFiles</key>
 				<array>
 					<string>orange</string>
+                    <string>orange120</string>
+                    <string>orange152</string>
+                    <string>orange167</string>
 				</array>
 				<key>UIPrerenderedIcon</key>
 				<false/>
@@ -37,6 +43,9 @@
 				<key>CFBundleIconFiles</key>
 				<array>
 					<string>pink</string>
+                    <string>pink120</string>
+                    <string>pink152</string>
+                    <string>pink167</string>
 				</array>
 				<key>UIPrerenderedIcon</key>
 				<false/>
