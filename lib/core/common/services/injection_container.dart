@@ -455,7 +455,7 @@ void _diPresentations() {
   _registerFactory(() => FeatureRequestCubit(sl()));
   _registerFactory(() => NotificationCubit());
   _registerSingleton(HomeWidgetService.new);
-  _registerFactory(() => SubscriptionCubit());
+  _registerFactory(() => SubscriptionCubit(sl(), sl()));
 
   _registerSingleton(() => SubscriptionCubit(sl(), sl()));
 
