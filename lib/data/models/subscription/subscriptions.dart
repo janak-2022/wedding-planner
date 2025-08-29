@@ -24,6 +24,20 @@ abstract class Subscriptions with _$Subscriptions {
       _$SubscriptionsFromJson(json);
 
   Currency getCurrency() => Currency.fromKey(currency);
+
+  DateTime get startDate {
+    return transactionDate ?? DateTime.now();
+  }
+
+  DateTime get endDate {
+    return product.when(
+      monthly: () => startDate.getMonthEndDate(),
+      yearly: () => startDate.getYearEndDate(),
+      lifetime: () => DateTime.now(),
+    );
+  }
+
+  int get remainingDays => endDate.getRemainingDays();
 }
 
 @freezed

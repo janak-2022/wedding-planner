@@ -156,6 +156,14 @@ extension DateTimeExt on DateTime {
 
     return weeks;
   }
+
+  DateTime getMonthEndDate() {
+    return DateTime(year, month + 1, day, hour, minute, second);
+  }
+
+  DateTime getYearEndDate() {
+    return DateTime(year + 1, month, day, hour, minute, second);
+  }
 }
 
 extension DurationExtensions on Duration {

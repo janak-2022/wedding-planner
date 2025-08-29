@@ -2177,4 +2177,20 @@ class English implements Translation {
   @override
   String get paymentFailedMessage =>
       'Unfortunately we have an issue with your payment, try other payment method.';
+
+  @override
+  String get cancelSubscriptionHeader =>
+      'Once you cancel plan you can’t enjoy features.';
+
+  @override
+  String get wantToCancel => 'Want to Cancel?';
+
+  @override
+  String get planDetails => 'Plan Details';
+
+  @override
+  String get planEndIn => 'End in: %s %s';
+
+  @override
+  String get never => 'Never Expire';
 }

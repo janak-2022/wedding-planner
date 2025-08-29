@@ -1364,4 +1364,14 @@ abstract interface class Translation {
   String get error;
 
   String get paymentFailedMessage;
+
+  String get cancelSubscriptionHeader;
+
+  String get wantToCancel;
+
+  String get planDetails;
+
+  String get planEndIn;
+
+  String get never;
 }
