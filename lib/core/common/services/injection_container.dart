@@ -530,6 +530,7 @@ void _diPresentations() {
   _registerSingleton(FeatureRequestScreen.new);
   _registerSingleton(NotificationsScreen.new);
   _registerSingleton(NotificationSettingsScreen.new);
+  _registerSingleton(SubscriptionsScreen.new);
   _registerSingleton(SubscriptionScreen.new);
   _registerSingleton(PlanTogetherScreen.new);
   _registerSingleton(InviteCollaboratorScreen.new);

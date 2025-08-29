@@ -3,21 +3,23 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'subscription.g.dart';
 
 @JsonEnum(alwaysCreate: true)
-enum SubscriptionType {
-  @JsonValue('monthly')
+enum ProductTypes {
+  @JsonValue('de_perfect_weddingplanner_monthly')
   monthly,
-  @JsonValue('yearly')
+  @JsonValue('de_perfect_weddingplanner_yearly')
   yearly,
-  @JsonValue('lifetime')
+  @JsonValue('de_perfect_weddingplanner_lifetime')
   lifetime;
 
-  static SubscriptionType? fromString(String value) {
-    return SubscriptionType.values.firstWhere((e) {
-      return _$SubscriptionTypeEnumMap[e] == value;
+  String get id => _$ProductTypesEnumMap[this]!;
+
+  static Set<String> get ids => {for (final e in values) e.id};
+
+  static ProductTypes? fromString(String value) {
+    return ProductTypes.values.firstWhere((e) {
+      return _$ProductTypesEnumMap[e] == value;
     });
   }
-
-  String toJson() => _$SubscriptionTypeEnumMap[this]!;
 
   T when<T>({
     required T Function() monthly,
@@ -25,11 +27,11 @@ enum SubscriptionType {
     required T Function() lifetime,
   }) {
     switch (this) {
-      case SubscriptionType.monthly:
+      case ProductTypes.monthly:
         return monthly();
-      case SubscriptionType.yearly:
+      case ProductTypes.yearly:
         return yearly();
-      case SubscriptionType.lifetime:
+      case ProductTypes.lifetime:
         return lifetime();
     }
   }

@@ -1344,4 +1344,14 @@ abstract interface class Translation {
   String get open;
 
   String get closed;
+
+  String get activeSubscription;
+
+  String get alreadySubscribed;
+
+  String get cancelSubscription;
+
+  String get cancelSubscriptionMessage;
+
+  String get erNoSubscriptionMessage;
 }

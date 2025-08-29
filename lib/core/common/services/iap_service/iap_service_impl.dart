@@ -7,20 +7,8 @@ import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 import 'package:in_app_purchase_storekit/store_kit_wrappers.dart';
 import 'package:perfect_wedding_planner/index.dart';
+import 'package:url_launcher/url_launcher.dart';
 
-/// ---- Product Types ----
-enum ProductTypes {
-  monthly('de_perfect_weddingplanner_monthly'),
-  yearly('de_perfect_weddingplanner_yearly'),
-  lifetime('de_perfect_weddingplanner_lifetime');
-
-  final String id;
-  const ProductTypes(this.id);
-
-  static Set<String> get ids => {for (final e in values) e.id};
-}
-
-/// ---- Concrete Implementation ----
 class IapServiceImpl implements IapService {
   IapServiceImpl();
 
@@ -108,14 +96,7 @@ class IapServiceImpl implements IapService {
   }
 
   @override
-  Future<void> buyMonthlySubscription() => _buyProduct(ProductTypes.monthly.id);
-
-  @override
-  Future<void> buyYearlySubscription() => _buyProduct(ProductTypes.yearly.id);
-
-  @override
-  Future<void> buyLifetimeSubscription() =>
-      _buyProduct(ProductTypes.lifetime.id);
+  Future<void> buProduct(String productId) => _buyProduct(productId);
 
   @override
   Future<void> restorePurchases() async {
@@ -126,6 +107,35 @@ class IapServiceImpl implements IapService {
         IAPError(
           source: 'restore',
           code: 'restore_failed',
+          message: e.toString(),
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<void> cancelSubscription() async {
+    try {
+      final url = Platform.isAndroid
+          ? 'https://play.google.com/store/account/subscriptions'
+          : 'https://apps.apple.com/account/subscriptions';
+
+      if (await canLaunchUrl(Uri.parse(url))) {
+        await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+      } else {
+        _handleError(
+          IAPError(
+            source: 'cancelSubscription',
+            code: 'launch_failed',
+            message: 'Could not launch subscription management page.',
+          ),
+        );
+      }
+    } catch (e) {
+      _handleError(
+        IAPError(
+          source: 'cancelSubscription',
+          code: 'cancel_failed',
           message: e.toString(),
         ),
       );

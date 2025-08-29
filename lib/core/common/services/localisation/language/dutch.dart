@@ -2142,4 +2142,22 @@ class Dutch implements Translation {
 
   @override
   String get closed => 'Closed';
+
+  @override
+  String get alreadySubscribed =>
+      'You already have an active subscription. Please cancel your current plan in the "My Subscription Plans" section before purchasing a new one.';
+
+  @override
+  String get activeSubscription => 'Active Subscription';
+
+  @override
+  String get cancelSubscription => 'Cancel Subscription';
+
+  @override
+  String get cancelSubscriptionMessage =>
+      'Canceling your subscription will end your access once the current billing period expires. Do you want to proceed?';
+
+  @override
+  String get erNoSubscriptionMessage =>
+      'You do not have an active subscription.\nSubscribe now to unlock premium features.';
 }

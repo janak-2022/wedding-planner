@@ -48,7 +48,7 @@ class PlanTogetherScreen extends StatelessWidget {
               onTap: () async {
                 final result = await showBuyPremiumAlert(context);
                 if(result == true){
-                  SubscriptionRoute().push<void>(context);
+                  SubscriptionsRoute().push<void>(context);
                 }
               },
             ),

@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
@@ -13,9 +14,11 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
   final IapService iapService;
   final GetSubscriptionsUseCase _getSubscriptionsUseCase;
 
+  final subscription = ValueNotifier<Subscriptions?>(null);
+
   Future<void> init() async {
-    await _initIapService();
     await getSubscriptions();
+    await _initIapService();
   }
 
   Future<void> getSubscriptions() async {
@@ -47,10 +50,12 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
         },
         purchaseSucceeded: (e) {
           logger.fine("Purchase succeeded: ${e.details.string()}");
+          subscription.value = state.getSubscription(e.details.productID);
           return null;
         },
         purchaseRestored: (e) {
           logger.fine("Purchase restored: ${e.details.string()}");
+          subscription.value = state.getSubscription(e.details.productID);
           return null;
         },
         purchaseCancelled: (e) {
@@ -68,20 +73,33 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
     await iapService.restorePurchases();
   }
 
-  void onMonthlyPurchase(BuildContext context) async {
-    iapService.buyMonthlySubscription();
+  void productPurchase(BuildContext context, Subscriptions data) async {
+    if (subscription.value != null) {
+      showInformationDialog(
+        context,
+        title: context.strings.activeSubscription,
+        message: context.strings.alreadySubscribed,
+      );
+    } else {
+      iapService.buProduct(data.product.id);
+    }
   }
 
-  void onYearlyPurchase(BuildContext context) async {
-    iapService.buyYearlySubscription();
+  void restorePurchase() async {
+    await iapService.restorePurchases();
   }
 
-  void onLifetimePurchase(BuildContext context) async {
-    iapService.buyLifetimeSubscription();
-  }
+  void cancelSubscription(BuildContext context, Subscriptions item) async {
+    final result = await showConfirmationDialog(
+      context,
+      title: context.strings.cancelSubscription,
+      message: context.strings.cancelSubscriptionMessage,
+    );
 
-  void onRestorePurchase() async {
-    iapService.restorePurchases();
+    if (result == true) {
+      await iapService.cancelSubscription();
+      await iapService.restorePurchases();
+    }
   }
 
   @override

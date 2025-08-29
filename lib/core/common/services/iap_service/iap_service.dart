@@ -13,29 +13,18 @@ extension PurchaseDetailsExt on PurchaseDetails {
   }
 }
 
-/// ---- IAP Service Interface ----
 abstract class IapService {
-  /// Stream of purchase events
   Stream<PurchaseEvent> get events;
 
-  /// Initialize the IAP service
   Future<void> init();
 
-  /// Fetch available products
   Future<List<ProductDetails>> getProducts();
 
-  /// Purchase monthly subscription
-  Future<void> buyMonthlySubscription();
+  Future<void> buProduct(String productId);
 
-  /// Purchase yearly subscription
-  Future<void> buyYearlySubscription();
-
-  /// Purchase lifetime subscription
-  Future<void> buyLifetimeSubscription();
-
-  /// Restore previous purchases
   Future<void> restorePurchases();
 
-  /// Dispose resources
+  Future<void> cancelSubscription();
+
   Future<void> dispose();
 }

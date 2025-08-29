@@ -14,9 +14,9 @@ abstract class Subscriptions with _$Subscriptions {
     @Default(SubscriptionDetail()) SubscriptionDetail details,
     @Default(false) bool isActive,
     @Default(0.0) double price,
-    @JsonKey(unknownEnumValue: SubscriptionType.monthly)
-    @Default(SubscriptionType.monthly)
-    SubscriptionType duration,
+    @JsonKey(name: 'productType', unknownEnumValue: ProductTypes.monthly)
+    @Default(ProductTypes.monthly)
+    ProductTypes product,
   }) = _Subscriptions;
 
   factory Subscriptions.fromJson(Map<String, dynamic> json) =>

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class SubscriptionDetailsWidget extends StatelessWidget {
-  const SubscriptionDetailsWidget({super.key, required this.item});
+class SubscriptionPlanWidget extends StatelessWidget {
+  const SubscriptionPlanWidget({required this.item});
 
   final Subscriptions item;
 
@@ -12,6 +12,7 @@ class SubscriptionDetailsWidget extends StatelessWidget {
     final cubit = context.read<SubscriptionCubit>();
 
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Material(
           color: Colors.white,
@@ -93,7 +94,7 @@ class SubscriptionDetailsWidget extends StatelessWidget {
                     ButtonWidget.elevated(
                       text: context.strings.choosePlan,
                       autoResize: false,
-                      onPressed: () => cubit.onMonthlyPurchase(context),
+                      onPressed: () => cubit.productPurchase(context, item),
                     ),
                     SizedBox(height: 10),
                   ],
