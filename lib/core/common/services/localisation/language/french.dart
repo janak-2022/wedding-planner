@@ -2163,4 +2163,18 @@ class French implements Translation {
 
   @override
   String get purchaseDate => 'Purchase Date: %s';
+
+  @override
+  String get congratulations => 'Congratulation';
+
+  @override
+  String get paymentSuccessMessage =>
+      'You successfully unlocked all premium features! Enjoy it!';
+
+  @override
+  String get error => 'Error';
+
+  @override
+  String get paymentFailedMessage =>
+      'Unfortunately we have an issue with your payment, try other payment method.';
 }

@@ -17,9 +17,9 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
 
   final subscription = ValueNotifier<Subscriptions?>(null);
 
-  Future<void> init() async {
+  Future<void> init(BuildContext context) async {
     await getSubscriptions();
-    await _initIapService();
+    await _initIapService(context);
   }
 
   Future<void> getSubscriptions() async {
@@ -34,7 +34,7 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
     );
   }
 
-  Future<void> _initIapService() async {
+  Future<void> _initIapService(BuildContext context) async {
     iapService.events.listen(
       (event) => event.map(
         storeAvailabilityChanged: (e) {
@@ -52,6 +52,7 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
         purchaseSucceeded: (e) {
           logger.fine("Purchase succeeded: ${e.details.string()}");
           subscription.value = state.getSubscription(e.details);
+          showPurchaseSuccessAlert(context);
           return null;
         },
         purchaseRestored: (e) {
@@ -65,6 +66,7 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
         },
         purchaseError: (e) {
           logger.fine("Error: ${e.error}");
+          showPurchaseFailedAlert(context);
           return null;
         },
       ),

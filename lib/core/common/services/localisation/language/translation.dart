@@ -1356,4 +1356,12 @@ abstract interface class Translation {
   String get erNoSubscriptionMessage;
 
   String get purchaseDate;
+
+  String get congratulations;
+
+  String get paymentSuccessMessage;
+
+  String get error;
+
+  String get paymentFailedMessage;
 }
