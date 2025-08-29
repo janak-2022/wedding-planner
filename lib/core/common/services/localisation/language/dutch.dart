@@ -2193,4 +2193,7 @@ class Dutch implements Translation {
 
   @override
   String get never => 'Never Expire';
+
+  @override
+  String get viewAllPlans => 'View All Plans';
 }

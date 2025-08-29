@@ -9,19 +9,32 @@ class SubscriptionScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<SubscriptionCubit>();
 
-    return ScaffoldWidget(
-      appBar: AppBarWidget(title: context.strings.mySubscriptionPlan),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
-        child: ValueListenableBuilder(
-          valueListenable: cubit.subscription,
-          builder: (context, snapshot, _) {
-            return snapshot != null
+    return ValueListenableBuilder(
+      valueListenable: cubit.subscription,
+      builder: (context, snapshot, _) {
+        return ScaffoldWidget(
+          appBar: AppBarWidget(title: context.strings.mySubscriptionPlan),
+          backgroundColor: snapshot != null
+              ? Colors.white
+              : AppColors.cTabBackground,
+          bottomNavigationBar: BottomContainerWidget(
+            child: TextButton(
+              onPressed: () => SubscriptionsRoute().push<void>(context),
+              child: Text(context.strings.viewAllPlans),
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.symmetric(vertical: 10),
+                tapTargetSize: MaterialTapTargetSize.padded,
+              ),
+            ),
+          ),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: snapshot != null
                 ? ActiveSubscriptionWidget(item: snapshot)
-                : _SubscriptionEmptyWidget();
-          },
-        ),
-      ),
+                : _SubscriptionEmptyWidget(),
+          ),
+        );
+      },
     );
   }
 }

@@ -52,14 +52,32 @@ class _ActivePlanHeaderWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            item.details.title,
-            style: context.textStyles.textStyle14.copyWith(
-              fontWeight: FontWeight.w500,
-              color: Colors.white,
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                item.details.title,
+                style: context.textStyles.textStyle14.copyWith(
+                  fontWeight: FontWeight.w500,
+                  color: Colors.white,
+                ),
+              ),
+              ContainerWidget(
+                background: Colors.white,
+                padding: EdgeInsets.fromLTRB(10, 8, 10, 10),
+                child: Text(
+                  item.details.header,
+                  style: context.textStyles.textStyle12.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.cTextLight,
+                    height: 0.5,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
           ),
-          SizedBox(height: 10),
+          SizedBox(height: 8),
           Text(
             '${Currency.eur.symbol} ${item.price}',
             style: context.textStyles.textStyle30.copyWith(
@@ -67,7 +85,7 @@ class _ActivePlanHeaderWidget extends StatelessWidget {
               color: Colors.white,
             ),
           ),
-          SizedBox(height: 10),
+          SizedBox(height: 8),
           Text(
             _getPlanSubtitle(context),
             style: context.textStyles.textStyle14.copyWith(

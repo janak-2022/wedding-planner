@@ -1374,4 +1374,6 @@ abstract interface class Translation {
   String get planEndIn;
 
   String get never;
+
+  String get viewAllPlans;
 }
