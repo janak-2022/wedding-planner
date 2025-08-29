@@ -76,6 +76,18 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+<!--    <key>CFBundleDisplayName</key>-->
+<!--    <string>Countdown Widget</string>-->
+<!--    <key>NSExtension</key>-->
+<!--    <dict>-->
+<!--      <key>NSExtensionAttributes</key>-->
+<!--      <dict>-->
+<!--        <key>WKAppBundleIdentifier</key>-->
+<!--        <string>$(PRODUCT_BUNDLE_IDENTIFIER).Runner</string>-->
+<!--      </dict>-->
+<!--      <key>NSExtensionPointIdentifier</key>-->
+<!--      <string>com.apple.widgetkit-extension</string>-->
+<!--    </dict>-->
 	<key>NSUserTrackingUsageDescription</key>
     <string>Your data, including product interaction, crash data, diagnostic information, device ID, and usage data, will be used to improve your experience. This helps us enhance app functionality and provide a better service to you.</string>
     <key>CFBundleIcons</key>

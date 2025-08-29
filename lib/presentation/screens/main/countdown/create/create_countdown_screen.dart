@@ -93,7 +93,7 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                             padding: const EdgeInsets.symmetric(horizontal: 16),
                             child: SwitchWidget(
                               value: snapshot.widget,
-                              onChanged: (value) {
+                              onChanged: (value) async {
                                 cubit.data.value = snapshot.copyWith(
                                   widget: value,
                                 );

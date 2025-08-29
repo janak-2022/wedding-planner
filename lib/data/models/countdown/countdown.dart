@@ -26,6 +26,8 @@ abstract class Countdown with _$Countdown {
 
   DateTime get safeDate => date ?? DateTime.now();
 
+  String get isoDate => safeDate.toIso8601String();
+
   CountdownParams get params {
     return CountdownParams(
       id: id,

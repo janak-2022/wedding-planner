@@ -426,7 +426,7 @@ void _diPresentations() {
 
   // Countdown Cubit
   _registerFactory(() => CountdownCubit(sl()));
-  _registerFactory(() => CreateCountdownCubit(sl(), sl(), sl(), sl()));
+  _registerFactory(() => CreateCountdownCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => CountdownTemplateCubit());
 
   // Settings Cubit
@@ -436,6 +436,7 @@ void _diPresentations() {
   _registerFactory(() => FeedbackCubit(sl()));
   _registerFactory(() => FeatureRequestCubit(sl()));
   _registerFactory(() => NotificationCubit());
+  _registerSingleton(HomeWidgetService.new);
   _registerFactory(() => SubscriptionCubit());
   _registerFactory(() => EarningsCubit());
   _registerFactory(() => NotesCubit(sl()));

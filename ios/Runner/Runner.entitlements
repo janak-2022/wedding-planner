@@ -12,5 +12,9 @@
 	<array>
 		<string>applinks:perfectweddingplanner.de</string>
 	</array>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.de.perfect.weddingplanner</string>
+	</array>
 </dict>
 </plist>

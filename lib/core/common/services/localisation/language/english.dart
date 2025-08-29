@@ -803,7 +803,8 @@ class English implements Translation {
   String get resetGuestList => 'Reset Guest List';
 
   @override
-  String get resetGuestsMessage => 'Are you sure you want to reset the entire guest list? This action cannot be undone.';
+  String get resetGuestsMessage =>
+      'Are you sure you want to reset the entire guest list? This action cannot be undone.';
 
   @override
   String get addFromContact => 'Add from Contacts';
@@ -1302,7 +1303,8 @@ class English implements Translation {
       '%s has invited you to plan his wedding on Perfect Wedding Planner!\nDownload the app here: %s';
 
   @override
-  String get referralSubject => 'You’ve Been Referred to Perfect Wedding Planner!';
+  String get referralSubject =>
+      'You’ve Been Referred to Perfect Wedding Planner!';
 
   @override
   String get referralText =>

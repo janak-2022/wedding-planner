@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_countdown_cubit.freezed.dart';
@@ -15,12 +16,14 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
     this._createCountdownUC,
     this._updateCountdownUC,
     this._deleteCountdownUC,
+    this._homeWidgetService,
   ) : super(const CreateCountdownState.initial());
 
   final GetCountdownUC _getCountdownUC;
   final CreateCountdownUC _createCountdownUC;
   final UpdateCountdownUC _updateCountdownUC;
   final DeleteCountdownUC _deleteCountdownUC;
+  final HomeWidgetService _homeWidgetService;
 
   final formKey = GlobalKey<FormState>();
 
@@ -35,6 +38,23 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
         _getCountdownDetails(context, data.value.id);
       }
     });
+  }
+
+  Future<void> updateCountdownWidget(
+    String eventName,
+    DateTime targetDate,
+  ) async {
+    await HomeWidget.saveWidgetData<String>('eventName', eventName);
+    await HomeWidget.saveWidgetData<String>(
+      'targetDate',
+      targetDate.toIso8601String(),
+    );
+
+    // Update widget
+    await HomeWidget.updateWidget(
+      name: 'CountdownWidget',
+      iOSName: 'CountdownWidget',
+    );
   }
 
   Future<void> _getCountdownDetails(BuildContext context, String id) async {
@@ -79,8 +99,9 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
             error.message.showSnackBar();
             emit(CreateCountdownState.failed());
           },
-          (response) {
+          (response) async {
             context.read<ProfileCubit>().invalidateProfile();
+            await _onShowCountdownWidget(response.data);
             emit(const CreateCountdownState.success());
             context.pop(response.data);
           },
@@ -91,8 +112,9 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
             error.message.showSnackBar();
             emit(CreateCountdownState.failed());
           },
-          (response) {
+          (response) async {
             context.read<ProfileCubit>().invalidateProfile();
+            await _onShowCountdownWidget(response.data);
             emit(const CreateCountdownState.success());
             context.pop(response.data);
           },
@@ -116,6 +138,14 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
           context.pop(data.value.copyWith(deleted: true));
         },
       );
+    }
+  }
+
+  Future<void> _onShowCountdownWidget(Countdown? data) async {
+    if (data != null && data.widget == true) {
+      await _homeWidgetService.updateCountdown(countdown: data);
+    } else {
+      await _homeWidgetService.disableCountdown();
     }
   }
 }
