@@ -86,7 +86,7 @@ class SettingsScreen extends StatelessWidget {
                 BuildMenuItem(
                   label: context.strings.myTickets,
                   icon: AppIcons.icTicket,
-                  onMenuTap: () => MyTicketsRoute().push<void>(context),
+                  onMenuTap: () => TicketsRoute().push<void>(context),
                 ),
                 BuildMenuItem(
                   label: context.strings.rateUs,
