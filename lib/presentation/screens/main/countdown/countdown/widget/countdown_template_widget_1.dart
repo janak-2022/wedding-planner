@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CountdownTemplateWidget1 extends StatelessWidget {
@@ -13,7 +13,7 @@ class CountdownTemplateWidget1 extends StatelessWidget {
       margin: EdgeInsets.all(30),
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(AppImages.bgTemplatePattern1),
+          image: AssetImage(item.layout.frame),
           fit: BoxFit.fill,
         ),
       ),
@@ -25,11 +25,10 @@ class CountdownTemplateWidget1 extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                item.safeDate.getRemainingDays().toString(),
-                style: context.textStyles.textStyle.copyWith(
+                item.days.toString(),
+                style: GoogleFonts.originalSurfer(
                   fontSize: 56,
                   color: Colors.white,
-                  fontFamily: AppFonts.originalSurfer,
                 ),
               ),
               SizedBox(
@@ -40,18 +39,16 @@ class CountdownTemplateWidget1 extends StatelessWidget {
                 children: [
                   Text(
                     'DAYS UNTIL',
-                    style: context.textStyles.textStyle.copyWith(
+                    style: GoogleFonts.libreCaslonDisplay(
                       fontSize: 16,
                       color: Colors.white,
-                      fontFamily: AppFonts.libreCaslonDisplay,
                     ),
                   ),
                   Text(
                     '“I  DO”',
-                    style: context.textStyles.textStyle.copyWith(
+                    style: GoogleFonts.lusitana(
                       fontSize: 24,
                       color: Colors.white,
-                      fontFamily: AppFonts.lusitana,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -67,19 +64,11 @@ class CountdownTemplateWidget1 extends StatelessWidget {
           ),
           Text(
             item.title.toUpperCase(),
-            style: context.textStyles.textStyle.copyWith(
-              fontSize: 32,
-              color: Colors.white,
-              fontFamily: AppFonts.kantumruyPro,
-            ),
+            style: GoogleFonts.kantumruyPro(fontSize: 32, color: Colors.white),
           ),
           Text(
             item.safeDate.todMMMMYyyy(),
-            style: context.textStyles.textStyle.copyWith(
-              fontSize: 16,
-              color: Colors.white,
-              fontFamily: AppFonts.oldStandardTT,
-            ),
+            style: GoogleFonts.oldStandardTt(fontSize: 16, color: Colors.white),
           ),
         ],
       ),

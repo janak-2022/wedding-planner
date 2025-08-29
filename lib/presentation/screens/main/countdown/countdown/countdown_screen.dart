@@ -27,23 +27,34 @@ class _CountdownScreenState extends State<CountdownScreen> {
       appBar: AppBarWidget(
         title: context.strings.countdown,
         actions: [
+          IconButton(
+            onPressed: () {
+              final item = cubit.state.items[currentPage.value];
+              cubit.onCreateCountdown(context, item);
+            },
+            icon: SvgPicture.asset(
+              AppIcons.icEditDropdown,
+              width: 22,
+              height: 22,
+              colorFilter: ColorFilter.mode(
+                AppColors.cTextDark,
+                BlendMode.srcATop,
+              ),
+            ),
+            style: IconButton.styleFrom(
+              minimumSize: const Size(40, 40),
+            ),
+          ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
+            padding: const EdgeInsets.only(right: 10),
             child: IconButton(
               onPressed: () {
-                final item = cubit.state.items[currentPage.value];
-                cubit.onCreateCountdown(context, item);
+                final key = cubit.state.keys[currentPage.value];
+                Screenshot.instance.takeScreenshotAndShare(context, key);
               },
-              icon: SvgPicture.asset(
-                AppIcons.icEditDropdown,
-                width: 22,
-                height: 22,
-                colorFilter: ColorFilter.mode(
-                  AppColors.cTextDark,
-                  BlendMode.srcATop,
-                ),
-              ),
+              icon: Icon(Icons.share_rounded),
               style: IconButton.styleFrom(
+                foregroundColor: AppColors.cTextDark,
                 minimumSize: const Size(40, 40),
               ),
             ),
@@ -67,7 +78,7 @@ class _CountdownScreenState extends State<CountdownScreen> {
                   ),
                 );
               },
-              success: (items) {
+              success: (items, keys) {
                 Size size = MediaQuery.of(context).size;
 
                 if (items.isEmpty) {
@@ -86,9 +97,12 @@ class _CountdownScreenState extends State<CountdownScreen> {
                     CarouselSlider.builder(
                       itemCount: items.length,
                       itemBuilder: (context, index, _) {
-                        return _CountdownItemWidget(
-                          key: ValueKey(items[index].id),
-                          item: items[index],
+                        return RepaintBoundary(
+                          key: keys[index],
+                          child: _CountdownItemWidget(
+                            key: ValueKey(items[index].id),
+                            item: items[index],
+                          ),
                         );
                       },
                       options: CarouselOptions(
@@ -130,8 +144,6 @@ class _CountdownItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.read<CountdownCubit>();
-
     return item.layout.when(
       template1: () => CountdownTemplateCoverWidget(
         key: ValueKey(item.id),
@@ -172,6 +184,26 @@ class _CountdownItemWidget extends StatelessWidget {
         key: ValueKey(item.id),
         item: item,
         content: CountdownTemplateWidget8(item: item),
+      ),
+      template9: () => CountdownTemplateCoverWidget(
+        key: ValueKey(item.id),
+        item: item,
+        content: CountdownTemplateWidget9(item: item),
+      ),
+      template10: () => CountdownTemplateCoverWidget(
+        key: ValueKey(item.id),
+        item: item,
+        content: CountdownTemplateWidget10(item: item),
+      ),
+      template11: () => CountdownTemplateCoverWidget(
+        key: ValueKey(item.id),
+        item: item,
+        content: CountdownTemplateWidget11(item: item),
+      ),
+      template12: () => CountdownTemplateCoverWidget(
+        key: ValueKey(item.id),
+        item: item,
+        content: CountdownTemplateWidget12(item: item),
       ),
       none: () => SizedBox.shrink(),
     );

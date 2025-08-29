@@ -15,13 +15,14 @@ class _WeddingPlannerAppState extends State<WeddingPlannerApp> {
   @override
   void initState() {
     super.initState();
-    sl<AppLinkService>().init();
     ShareHelper.instance.init(context);
+    sl<AppLinkService>().init();
   }
 
   @override
   void dispose() {
     sl<AppLinkService>().dispose();
+
     super.dispose();
   }
 
@@ -45,6 +46,7 @@ class _WeddingPlannerAppState extends State<WeddingPlannerApp> {
         _createBloc(() => sl<RelationshipCubit>()),
         _createBloc(() => sl<AccommodationCubit>()),
         _createBloc(() => sl<CategoriesCubit>()),
+        _createBloc(() => sl<SubscriptionCubit>()..init(context)),
       ],
       child: Builder(
         builder: (context) {

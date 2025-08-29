@@ -50,7 +50,6 @@ extension DateTimeExt on DateTime {
     return _formatDateTo('d MMM');
   }
 
-
   String todMM() {
     return _formatDateTo('d/MM');
   }
@@ -142,6 +141,28 @@ extension DateTimeExt on DateTime {
     final difference = target.difference(today).inDays;
 
     return difference > 0 ? difference : 0;
+  }
+
+  int getRemainingWeeks() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final target = DateTime(this.year, this.month, this.day);
+
+    final difference = target.difference(today).inDays;
+
+    if (difference <= 0) return 0;
+
+    final weeks = (difference / 7).ceil();
+
+    return weeks;
+  }
+
+  DateTime getMonthEndDate() {
+    return DateTime(year, month + 1, day, hour, minute, second);
+  }
+
+  DateTime getYearEndDate() {
+    return DateTime(year + 1, month, day, hour, minute, second);
   }
 }
 

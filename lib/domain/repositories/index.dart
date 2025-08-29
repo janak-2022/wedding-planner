@@ -16,6 +16,7 @@ export 'password_repository.dart';
 export 'profile_repository.dart';
 export 'relationship_repository.dart';
 export 'settings_repository.dart';
+export 'subscription_repository.dart';
 export 'supplier_repository.dart';
 export 'table_repository.dart';
 export 'tag_repository.dart';

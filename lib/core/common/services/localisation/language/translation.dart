@@ -1306,4 +1306,74 @@ abstract interface class Translation {
   String get lifetime;
 
   String get restorePurchase;
+
+  String get subscriptionHeader;
+
+  String get mostPopular;
+
+  String get advancedPlan;
+
+  String get foreverFreePlan;
+
+  String get choosePlan;
+
+  String get saveTheDate;
+
+  String get subtasks;
+
+  String get addSubtask;
+
+  String get editSubtask;
+
+  String get enterSubtask;
+
+  String get erSubtaskEmpty;
+
+  String get essential;
+
+  String get deluxe;
+
+  String get subject;
+
+  String get erSubjectEmpty;
+
+  String get myTickets;
+
+  String get ticketId;
+
+  String get open;
+
+  String get closed;
+
+  String get activeSubscription;
+
+  String get alreadySubscribed;
+
+  String get cancelSubscription;
+
+  String get cancelSubscriptionMessage;
+
+  String get erNoSubscriptionMessage;
+
+  String get purchaseDate;
+
+  String get congratulations;
+
+  String get paymentSuccessMessage;
+
+  String get error;
+
+  String get paymentFailedMessage;
+
+  String get cancelSubscriptionHeader;
+
+  String get wantToCancel;
+
+  String get planDetails;
+
+  String get planEndIn;
+
+  String get never;
+
+  String get viewAllPlans;
 }

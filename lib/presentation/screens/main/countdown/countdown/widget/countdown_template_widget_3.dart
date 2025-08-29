@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CountdownTemplateWidget3 extends StatelessWidget {
@@ -12,7 +13,7 @@ class CountdownTemplateWidget3 extends StatelessWidget {
       padding: EdgeInsets.fromLTRB(40, 40, 40, 16),
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(AppImages.bgTemplatePattern3),
+          image: AssetImage(item.layout.frame),
           fit: BoxFit.fill,
         ),
       ),
@@ -29,32 +30,23 @@ class CountdownTemplateWidget3 extends StatelessWidget {
             ),
           ),
           Text(
-            item.safeDate.getRemainingDays().toString(),
-            style: context.textStyles.textStyle.copyWith(
+            item.days.toString(),
+            style: GoogleFonts.inriaSerif(
               fontSize: 80,
               color: Colors.white,
-              fontFamily: AppFonts.inriaSerif,
               fontWeight: FontWeight.w700,
               height: 0.8,
             ),
           ),
           Text(
             'more days!',
-            style: context.textStyles.textStyle.copyWith(
-              fontSize: 32,
-              color: Colors.white,
-              fontFamily: AppFonts.kameron,
-            ),
+            style: GoogleFonts.kameron(fontSize: 32, color: Colors.white),
             textAlign: TextAlign.center,
           ),
           Spacer(),
           Text(
             item.title,
-            style: context.textStyles.textStyle.copyWith(
-              fontSize: 32,
-              color: Colors.white,
-              fontFamily: AppFonts.kameron,
-            ),
+            style: GoogleFonts.kameron(fontSize: 32, color: Colors.white),
             textAlign: TextAlign.center,
           ),
           SizedBox(height: 10),

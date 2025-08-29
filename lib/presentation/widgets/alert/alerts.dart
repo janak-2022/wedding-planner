@@ -624,3 +624,32 @@ Future<bool?> showSaveConfirmationAlert(BuildContext context) async {
     message: context.strings.saveConfirmationMessage,
   );
 }
+
+Future<void> showPurchaseSuccessAlert(BuildContext context) async {
+  return showCustomDialog<void>(
+    context,
+    icon: AppIcons.icConfirmation,
+    title: context.strings.confirmation,
+    message: context.strings.paymentSuccessMessage,
+    actions: ButtonWidget.elevated(
+      text: context.strings.continueTxt,
+      autoResize: false,
+      onPressed: () => context.pop(false),
+    ),
+  );
+}
+
+Future<void> showPurchaseFailedAlert(BuildContext context) async {
+  return showCustomDialog<void>(
+    context,
+    icon: AppIcons.icStatusDeclined,
+    title: context.strings.error,
+    message: context.strings.paymentFailedMessage,
+    iconColor: AppColors.cRed,
+    actions: ButtonWidget.elevated(
+      text: context.strings.continueTxt,
+      autoResize: false,
+      onPressed: () => context.pop(false),
+    ),
+  );
+}

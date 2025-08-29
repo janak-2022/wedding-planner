@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CountdownTemplateWidget4 extends StatelessWidget {
@@ -16,10 +17,9 @@ class CountdownTemplateWidget4 extends StatelessWidget {
         children: [
           Text(
             'SAVE THE DATE'.toUpperCase(),
-            style: context.textStyles.textStyle.copyWith(
+            style: GoogleFonts.oldStandardTt(
               fontSize: 32,
               color: Colors.white,
-              fontFamily: AppFonts.oldStandardTT,
               fontWeight: FontWeight.w700,
             ),
           ),
@@ -41,11 +41,7 @@ class CountdownTemplateWidget4 extends StatelessWidget {
           SizedBox(height: 16),
           Text(
             'Thank you for joining us as we begin our new life together',
-            style: context.textStyles.textStyle.copyWith(
-              fontSize: 18,
-              color: Colors.white,
-              fontFamily: AppFonts.oldStandardTT,
-            ),
+            style: GoogleFonts.oldStandardTt(fontSize: 18, color: Colors.white),
             textAlign: TextAlign.center,
           ),
           SizedBox(height: 30),
@@ -56,10 +52,9 @@ class CountdownTemplateWidget4 extends StatelessWidget {
             ),
             child: Text(
               'Zoya & Saad',
-              style: context.textStyles.textStyle.copyWith(
+              style: GoogleFonts.oldStandardTt(
                 fontSize: 32,
                 color: Colors.white,
-                fontFamily: AppFonts.oldStandardTT,
                 fontWeight: FontWeight.w700,
               ),
             ),

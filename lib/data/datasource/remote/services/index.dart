@@ -8,6 +8,7 @@ export 'home_service.dart';
 export 'master_service.dart';
 export 'note_service.dart';
 export 'settings_service.dart';
+export 'subscription_service.dart';
 export 'supplier_service.dart';
 export 'timetable_service.dart';
 export 'wedding_service.dart';

@@ -2084,4 +2084,116 @@ class English implements Translation {
 
   @override
   String get restorePurchase => 'Restore Purchase';
+
+  @override
+  String get subscriptionHeader =>
+      'Enjoy all our feature by subscribing regularly';
+
+  @override
+  String get mostPopular => '★ Most Popular';
+
+  @override
+  String get advancedPlan => 'Advanced Plan';
+
+  @override
+  String get foreverFreePlan => 'Forever free, even after the launch';
+
+  @override
+  String get choosePlan => 'Choose Plan';
+
+  @override
+  String get saveTheDate => 'Save the Date';
+
+  @override
+  String get subtasks => 'Subtasks';
+
+  @override
+  String get addSubtask => 'Add Subtask';
+
+  @override
+  String get editSubtask => 'Edit Subtask';
+
+  @override
+  String get enterSubtask => 'Enter Subtask';
+
+  @override
+  String get erSubtaskEmpty => 'Please enter subtask.';
+
+  @override
+  String get essential => '★ Essential';
+
+  @override
+  String get deluxe => '★ Deluxe';
+
+  @override
+  String get subject => 'Subject';
+
+  @override
+  String get erSubjectEmpty => 'Please enter subject.';
+
+  @override
+  String get myTickets => 'My Tickets';
+
+  @override
+  String get ticketId => 'Ticket ID';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get closed => 'Closed';
+
+  @override
+  String get alreadySubscribed =>
+      'You already have an active subscription. Please cancel your current plan in the "My Subscription Plans" section before purchasing a new one.';
+
+  @override
+  String get activeSubscription => 'Active Subscription';
+
+  @override
+  String get cancelSubscription => 'Cancel Subscription';
+
+  @override
+  String get cancelSubscriptionMessage =>
+      'Canceling your subscription will end your access once the current billing period expires. Do you want to proceed?';
+
+  @override
+  String get erNoSubscriptionMessage =>
+      'You do not have an active subscription.\nSubscribe now to unlock premium features.';
+
+  @override
+  String get purchaseDate => 'Purchase Date: %s';
+
+  @override
+  String get congratulations => 'Congratulation';
+
+  @override
+  String get paymentSuccessMessage =>
+      'You successfully unlocked all premium features! Enjoy it!';
+
+  @override
+  String get error => 'Error';
+
+  @override
+  String get paymentFailedMessage =>
+      'Unfortunately we have an issue with your payment, try other payment method.';
+
+  @override
+  String get cancelSubscriptionHeader =>
+      'Once you cancel plan you can’t enjoy features.';
+
+  @override
+  String get wantToCancel => 'Want to Cancel?';
+
+  @override
+  String get planDetails => 'Plan Details';
+
+  @override
+  String get planEndIn => 'End in: %s %s';
+
+  @override
+  String get never => 'Never Expire';
+
+  @override
+  String get viewAllPlans => 'View All Plans';
 }

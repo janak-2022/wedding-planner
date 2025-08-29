@@ -15,6 +15,7 @@ export 'profile/index.dart';
 export 'settings/index.dart';
 export 'setup/index.dart';
 export 'static_page/index.dart';
+export 'subscription/index.dart';
 export 'supplier/index.dart';
 export 'timetable/index.dart';
 export 'wedding/index.dart';

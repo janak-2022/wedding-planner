@@ -128,7 +128,8 @@ class AppIcons {
   static const icDeleteAccount = 'assets/icons/ic_delete_account.svg';
   static const icInviteCollaborator = 'assets/icons/ic_invite_collaborator.svg';
   static const icRedeemInvitation = 'assets/icons/ic_redeem_invitation.svg';
-  static const icRedeemInvitationHeader = 'assets/icons/ic_redeem_invitation_header.svg';
+  static const icRedeemInvitationHeader =
+      'assets/icons/ic_redeem_invitation_header.svg';
   static const icMyEarnings = 'assets/icons/ic_my_earnings.svg';
   static const icFeedbackHeart = 'assets/icons/ic_feedback_heart.png';
   static const icFormatFontBold = 'assets/icons/ic_format_font_bold.svg';
@@ -140,6 +141,7 @@ class AppIcons {
   static const icShare = 'assets/icons/ic_share.svg';
   static const icGamificationBg = 'assets/icons/ic_gamification.svg';
   static const icReset = 'assets/icons/ic_reset.svg';
+  static const icTicket = 'assets/icons/ic_ticket.svg';
 
   static const icAppIconBlue = 'assets/icons/ic_app_icon_blue.png';
   static const icAppIconGreen = 'assets/icons/ic_app_icon_green.png';
@@ -163,7 +165,11 @@ class AppImages {
   static const imgNoTimetableData = 'assets/images/img_no_timetable.svg';
   static const imgNoCountdown = 'assets/images/img_no_countdown_found.svg';
   static const imgChangePassword = 'assets/images/img_change_password.svg';
-  static const imgInviteCollaborator = 'assets/images/img_invite_collaborator.svg';
+  static const imgInviteCollaborator =
+      'assets/images/img_invite_collaborator.svg';
+
+  static const imgFeatureRequest = 'assets/images/img_feature_request.png';
+  static const imgAboutUsCover = 'assets/images/img_about_us_cover.jpg';
 
   static const impTemplate1 = 'assets/images/img_template_1.png';
   static const impTemplate2 = 'assets/images/img_template_2.png';
@@ -173,30 +179,23 @@ class AppImages {
   static const impTemplate6 = 'assets/images/img_template_6.png';
   static const impTemplate7 = 'assets/images/img_template_7.png';
   static const impTemplate8 = 'assets/images/img_template_8.png';
+  static const impTemplate9 = 'assets/images/img_template_9.png';
+  static const impTemplate10 = 'assets/images/img_template_10.png';
+  static const impTemplate11 = 'assets/images/img_template_11.png';
+  static const impTemplate12 = 'assets/images/img_template_12.png';
 
-  static const imgFeatureRequest = 'assets/images/img_feature_request.png';
-  static const imgAboutUsCover = 'assets/images/img_about_us_cover.jpg';
-
-  static const bgTemplatePattern1 = 'assets/images/bg_template_pattern_1.png';
-  static const bgTemplatePattern2 = 'assets/images/bg_template_pattern_2.png';
-  static const bgTemplatePattern3 = 'assets/images/bg_template_pattern_3.png';
-  static const bgTemplatePattern5 = 'assets/images/bg_template_pattern_5.png';
+  static const bgTemplateFrame1 = 'assets/images/bg_template_frame_1.png';
+  static const bgTemplateFrame2 = 'assets/images/bg_template_frame_2.png';
+  static const bgTemplateFrame3 = 'assets/images/bg_template_frame_3.png';
+  static const bgTemplateFrame5 = 'assets/images/bg_template_frame_5.png';
+  static const bgTemplateFrame7 = 'assets/images/bg_template_frame_7.png';
+  static const bgTemplateFrame8 = 'assets/images/bg_template_frame_8.png';
+  static const bgTemplateFrame9 = 'assets/images/bg_template_frame_9.png';
+  static const bgTemplateFrame11 = 'assets/images/bg_template_frame_11.png';
+  static const bgTemplateFrame12 = 'assets/images/bg_template_frame_12.png';
 }
 
 class AppFonts {
   static const String nunito = 'Nunito';
   static const String gerogia = 'Georgia';
-  static const String inriaSerif = 'InriaSerif';
-  static const String kameron = 'Kameron';
-  static const String kantumruyPro = 'KantumruyPro';
-  static const String kavivanar = 'Kavivanar';
-  static const String libreCaslonDisplay = 'LibreCaslonDisplay';
-  static const String lusitana = 'Lusitana';
-  static const String oldStandardTT = 'OldStandardTT';
-  static const String originalSurfer = 'OriginalSurfer';
-  static const String oleoScript = 'OleoScript';
-  static const String jaro = 'Jaro';
-  static const String istokWeb = 'IstokWeb';
-  static const String italianno = 'Italianno';
-  static const String oleoScriptSwashCaps = 'OleoScriptSwashCaps';
 }

@@ -7,6 +7,7 @@ export 'downloader.dart';
 export 'extensions/index.dart';
 export 'logger.dart';
 export 'mixins/index.dart';
+export 'screenshot.dart';
 export 'share_helper.dart';
 export 'snackbar_helper.dart';
 export 'typedefs.dart';

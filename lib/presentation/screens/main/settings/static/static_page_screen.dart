@@ -72,7 +72,7 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
               child: Html(
                 data: data.description,
                 onLinkTap: Utils().onLinkTap,
-                style: {
+                /*style: {
                   "body": Style(fontFamily: AppFonts.nunito),
                   "div": Style(fontFamily: AppFonts.nunito),
                   "h1": Style(fontFamily: AppFonts.nunito),
@@ -81,7 +81,7 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
                   "ol": Style(fontFamily: AppFonts.nunito),
                   "p": Style(fontFamily: AppFonts.nunito),
                   "span": Style(fontFamily: AppFonts.nunito),
-                },
+                },*/
               ),
             ),
             orElse: () => const SizedBox.shrink(),

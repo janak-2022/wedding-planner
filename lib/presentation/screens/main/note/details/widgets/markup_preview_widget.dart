@@ -18,7 +18,7 @@ class MarkupPreviewWidget extends StatelessWidget {
             child: Html(
               data: markdownToHtml(controller.text),
               onLinkTap: Utils().onLinkTap,
-              style: {
+              /*style: {
                 "h1": Style(fontFamily: AppFonts.nunito),
                 "h2": Style(fontFamily: AppFonts.nunito),
                 "h3": Style(fontFamily: AppFonts.nunito),
@@ -31,7 +31,7 @@ class MarkupPreviewWidget extends StatelessWidget {
                 "em": Style(fontFamily: AppFonts.nunito),
                 "ul": Style(fontFamily: AppFonts.nunito),
                 "li": Style(fontFamily: AppFonts.nunito),
-              },
+              },*/
             ),
           ),
         ),

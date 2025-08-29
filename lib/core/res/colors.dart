@@ -25,6 +25,13 @@ class AppColors {
   static const cDrawerBackground = Color(0xFFFBFBFB);
   static const cOrangeColor = Color(0xFFFEB97A);
 
+  static const cStatusGreenBg = Color(0xFF90E290);
+  static const cStatusGreen = Color(0xFF3BA43B);
+  static const cStatusGrayBg = Color(0xFFEDEDED);
+  static const cStatusGray = Color(0xFFB5B5B5);
+  static const cStatusOrangeBg = Color(0xFFFFE3BA);
+  static const cStatusOrange = Color(0xFFA47A3B);
+
   static MaterialColor get pinkPrimarySwatch => _getSwatchColor(pinkPrimary);
 
   static MaterialColor get bluePrimarySwatch => _getSwatchColor(bluePrimary);

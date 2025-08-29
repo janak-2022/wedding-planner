@@ -18,6 +18,7 @@ class ContactUsCubit extends Cubit<ContactUsState> {
   final lastName = TextEditingController();
   final phone = MobileController();
   final email = TextEditingController();
+  final subject = TextEditingController();
   final description = TextEditingController();
   final attachments = ValueNotifier<List<String>>([]);
 

@@ -1,118 +1,78 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class SubscriptionScreen extends StatefulWidget {
+class SubscriptionScreen extends StatelessWidget {
   const SubscriptionScreen({super.key});
-
-  @override
-  State<SubscriptionScreen> createState() => _SubscriptionScreenState();
-}
-
-class _SubscriptionScreenState extends State<SubscriptionScreen>
-    with SingleTickerProviderStateMixin {
-  TabController? _tabController;
-  CarouselSliderController controller = CarouselSliderController();
-
-  @override
-  void initState() {
-    super.initState();
-    context.read<SubscriptionCubit>().init();
-    _tabController = TabController(length: 3, vsync: this);
-  }
 
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<SubscriptionCubit>();
 
-    final size = MediaQuery.of(context).size;
+    return ValueListenableBuilder(
+      valueListenable: cubit.subscription,
+      builder: (context, snapshot, _) {
+        return ScaffoldWidget(
+          appBar: AppBarWidget(title: context.strings.mySubscriptionPlan),
+          backgroundColor: snapshot != null
+              ? Colors.white
+              : AppColors.cTabBackground,
+          bottomNavigationBar: BottomContainerWidget(
+            child: TextButton(
+              onPressed: () => SubscriptionsRoute().push<void>(context),
+              child: Text(context.strings.viewAllPlans),
+              style: TextButton.styleFrom(
+                padding: EdgeInsets.symmetric(vertical: 10),
+                tapTargetSize: MaterialTapTargetSize.padded,
+              ),
+            ),
+          ),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(20),
+            child: snapshot != null
+                ? ActiveSubscriptionWidget(item: snapshot)
+                : _SubscriptionEmptyWidget(),
+          ),
+        );
+      },
+    );
+  }
+}
 
-    return ScaffoldWidget(
-      appBar: AppBarWidget(title: context.strings.subscriptionPlan),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            height: kToolbarHeight - 15,
-            child: TabBar(
-              controller: _tabController,
-              tabAlignment: TabAlignment.fill,
-              labelPadding: EdgeInsets.zero,
-              indicatorWeight: 3,
-              indicator: BoxDecoration(
-                color: Colors.transparent,
-                border: Border(
-                  bottom: BorderSide(
-                    color: Theme.of(context).primaryColor,
-                    width: 3,
-                  ),
-                ),
-              ),
-              labelColor: Theme.of(context).primaryColor,
-              unselectedLabelColor: AppColors.cTextLight,
-              dividerColor: Theme.of(context).dividerColor,
-              labelStyle: context.textStyles.textStyle14.copyWith(
-                fontWeight: FontWeight.w500,
-              ),
-              unselectedLabelStyle: context.textStyles.textStyle14.copyWith(
-                fontWeight: FontWeight.w500,
-              ),
-              tabs: [
-                Tab(text: context.strings.monthly),
-                Tab(text: context.strings.yearly),
-                Tab(text: context.strings.lifetime),
-              ],
-              onTap: controller.animateToPage,
-            ),
+class _SubscriptionEmptyWidget extends StatelessWidget {
+  const _SubscriptionEmptyWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        SizedBox(height: 30),
+        Text(
+          context.strings.erNoSubscriptionMessage,
+          textAlign: TextAlign.center,
+          style: context.textStyles.textStyle16.copyWith(
+            color: AppColors.cTextLight,
           ),
-          SizedBox(height: 20),
-          Text(
-            'Enjoy all our feature by subscribing regularly',
-            style: context.textStyles.textStyle14,
+        ),
+        SizedBox(height: 30),
+        PremiumContentWidget(
+          icon: AppIcons.icBuyPremium,
+          message: context.strings.buyPremiumDescription,
+          button: context.strings.pro,
+          buttonPadding: EdgeInsets.symmetric(
+            vertical: 4,
+            horizontal: 30,
           ),
-          SizedBox(height: 30),
-          CarouselSlider.builder(
-            carouselController: controller,
-            itemCount: 3,
-            itemBuilder: (context, index, _) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: index == 0
-                    ? const SubscriptionMonthlyWidget()
-                    : index == 1
-                    ? const SubscriptionYearlyWidget()
-                    : const SubscriptionLifetimeWidget(),
-              );
-            },
-            options: CarouselOptions(
-              height: size.height * 0.65,
-              viewportFraction: 0.75,
-              enableInfiniteScroll: false,
-              onPageChanged: (index, reason) =>
-                  _tabController?.animateTo(index),
-            ),
-          ),
-          Expanded(
-            child: Center(
-              child: TextButton.icon(
-                onPressed: () => cubit.onRestorePurchase(),
-                iconAlignment: IconAlignment.start,
-                label: Text(context.strings.restorePurchase),
-                icon: Icon(Icons.refresh),
-                style: TextButton.styleFrom(
-                  foregroundColor: Colors.blueAccent,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  textStyle: context.textStyles.textStyle16.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
-                  padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10)
-                ),
-              ),
-            ),
-          )
-        ],
-      ),
+          onTap: () async {
+            final result = await showBuyPremiumAlert(context);
+            if (result == true) {
+              SubscriptionsRoute().push<void>(context);
+            }
+          },
+        ),
+      ],
     );
   }
 }

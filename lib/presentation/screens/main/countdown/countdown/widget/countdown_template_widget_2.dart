@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CountdownTemplateWidget2 extends StatelessWidget {
@@ -12,7 +13,7 @@ class CountdownTemplateWidget2 extends StatelessWidget {
       padding: EdgeInsets.all(30),
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(AppImages.bgTemplatePattern2),
+          image: AssetImage(item.layout.frame),
           fit: BoxFit.fill,
         ),
       ),
@@ -22,11 +23,7 @@ class CountdownTemplateWidget2 extends StatelessWidget {
         children: [
           Text(
             item.title,
-            style: context.textStyles.textStyle.copyWith(
-              fontSize: 26,
-              color: Colors.white,
-              fontFamily: AppFonts.kavivanar,
-            ),
+            style: GoogleFonts.kavivanar(fontSize: 26, color: Colors.white),
           ),
           Container(
             width: 30,
@@ -38,11 +35,10 @@ class CountdownTemplateWidget2 extends StatelessWidget {
             ),
           ),
           Text(
-            'JUST ${item.safeDate.getRemainingDays()}'.toUpperCase(),
-            style: context.textStyles.textStyle.copyWith(
+            'JUST ${item.days}'.toUpperCase(),
+            style: GoogleFonts.libreCaslonDisplay(
               fontSize: 30,
               color: Colors.white,
-              fontFamily: AppFonts.libreCaslonDisplay,
               letterSpacing: 4,
             ),
           ),
@@ -50,20 +46,18 @@ class CountdownTemplateWidget2 extends StatelessWidget {
             children: [
               Text(
                 'More Days!'.toUpperCase(),
-                style: context.textStyles.textStyle.copyWith(
+                style: GoogleFonts.libreCaslonDisplay(
                   fontSize: 30,
                   color: Colors.white,
-                  fontFamily: AppFonts.libreCaslonDisplay,
                   letterSpacing: 4,
                 ),
               ),
               SizedBox(width: 10),
               Text(
                 item.safeDate.todMM().toUpperCase(),
-                style: context.textStyles.textStyle.copyWith(
+                style: GoogleFonts.libreCaslonDisplay(
                   fontSize: 18,
                   color: Colors.white,
-                  fontFamily: AppFonts.libreCaslonDisplay,
                   letterSpacing: 4,
                 ),
               ),

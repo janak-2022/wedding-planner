@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CountdownTemplateWidget5 extends StatelessWidget {
@@ -13,38 +14,32 @@ class CountdownTemplateWidget5 extends StatelessWidget {
       padding: EdgeInsets.all(10),
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(AppImages.bgTemplatePattern5),
+          image: AssetImage(item.layout.frame),
           fit: BoxFit.fill,
         ),
       ),
       child: Column(
         children: [
           Text(
-            item.safeDate.getRemainingDays().toString(),
-            style: context.textStyles.textStyle.copyWith(
+            item.days.toString(),
+            style: GoogleFonts.kameron(
               fontSize: 96,
               color: Colors.white,
-              fontFamily: AppFonts.kameron,
               height: 1,
             ),
           ),
           Text(
             'days left',
-            style: context.textStyles.textStyle.copyWith(
+            style: GoogleFonts.kameron(
               fontSize: 40,
               color: Colors.white,
-              fontFamily: AppFonts.kameron,
               height: 1,
             ),
           ),
           const Spacer(),
           Text(
             item.title,
-            style: context.textStyles.textStyle.copyWith(
-              fontSize: 32,
-              color: Colors.white,
-              fontFamily: AppFonts.kameron,
-            ),
+            style: GoogleFonts.kameron(fontSize: 32, color: Colors.white),
           ),
         ],
       ),

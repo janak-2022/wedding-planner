@@ -6,13 +6,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 final sl = GetIt.instance;
 
-void di() {
+Future<void> di() async {
   sl.allowReassignment = true;
+
   _diCore();
   _diDataSources();
   _diRepositories();
   _diUseCases();
   _diPresentations();
+
+  await sl.allReady();
 }
 
 // Generic registration methods
@@ -24,8 +27,13 @@ void _registerFactory<T extends Object>(T Function() factory) {
   sl.registerFactory<T>(factory);
 }
 
+void _registerAsyncSingleton<T extends Object>(Future<T> Function() factory) {
+  sl.registerLazySingletonAsync<T>(factory);
+}
+
 void _diCore() {
   _registerSingleton<NetworkInfo>(() => NetworkInfoImpl());
+  _registerSingleton<IapService>(() => IapServiceImpl());
   _registerSingleton(() => AuthInterceptor(sl()));
   _registerSingleton<Dio>(() => DioClient(sl()).getDioClient());
   _registerSingleton(SharedPreferencesAsync.new);
@@ -52,6 +60,7 @@ void _diCore() {
   _registerSingleton(() => WeddingService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => NoteService(sl(), baseUrl: baseUrl));
   _registerSingleton(() => BlogService(sl(), baseUrl: baseUrl));
+  _registerSingleton(() => SubscriptionService(sl(), baseUrl: baseUrl));
 }
 
 ThemeCubit registerThemeCubit(BuildContext context) {
@@ -130,6 +139,9 @@ void _diDataSources() {
   _registerSingleton<BlogDataSource>(() {
     return BlogDataSourceImpl(sl(), sl());
   });
+  _registerSingleton<SubscriptionDataSource>(() {
+    return SubscriptionDataSourceImpl(sl(), sl());
+  });
 }
 
 void _diRepositories() {
@@ -201,6 +213,9 @@ void _diRepositories() {
   });
   _registerSingleton<BlogRepository>(() {
     return BlogRepositoryImpl(sl());
+  });
+  _registerSingleton<SubscriptionRepository>(() {
+    return SubscriptionRepositoryImpl(sl());
   });
 }
 
@@ -362,6 +377,9 @@ void _diUseCases() {
   // Static Page Use Cases
   _registerSingleton(() => GetStaticPageUseCase(sl()));
   _registerSingleton(() => GetFaqsUC(sl()));
+
+  // Subscription Use Cases
+  _registerSingleton(() => GetSubscriptionsUseCase(sl()));
 }
 
 void _diPresentations() {
@@ -438,11 +456,15 @@ void _diPresentations() {
   _registerFactory(() => NotificationCubit());
   _registerSingleton(HomeWidgetService.new);
   _registerFactory(() => SubscriptionCubit());
+
+  _registerSingleton(() => SubscriptionCubit(sl(), sl()));
+
   _registerFactory(() => EarningsCubit());
   _registerFactory(() => NotesCubit(sl()));
   _registerFactory(() => NoteDetailsCubit(sl(), sl()));
   _registerFactory(() => TipsCubit(sl(), sl(), sl()));
   _registerFactory(() => FaqsCubit(sl()));
+  _registerFactory(() => TicketsCubit());
 
   // Screens
   _registerSingleton(SplashScreen.new);
@@ -510,6 +532,7 @@ void _diPresentations() {
   _registerSingleton(FeatureRequestScreen.new);
   _registerSingleton(NotificationsScreen.new);
   _registerSingleton(NotificationSettingsScreen.new);
+  _registerSingleton(SubscriptionsScreen.new);
   _registerSingleton(SubscriptionScreen.new);
   _registerSingleton(PlanTogetherScreen.new);
   _registerSingleton(InviteCollaboratorScreen.new);
@@ -520,4 +543,5 @@ void _diPresentations() {
   _registerSingleton(TipsScreen.new);
   _registerSingleton(TipsDetailsScreen.new);
   _registerSingleton(FaqsScreen.new);
+  _registerSingleton(TicketsScreen.new);
 }
