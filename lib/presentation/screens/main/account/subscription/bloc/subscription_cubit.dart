@@ -2,6 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'subscription_cubit.freezed.dart';
@@ -50,12 +51,12 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
         },
         purchaseSucceeded: (e) {
           logger.fine("Purchase succeeded: ${e.details.string()}");
-          subscription.value = state.getSubscription(e.details.productID);
+          subscription.value = state.getSubscription(e.details);
           return null;
         },
         purchaseRestored: (e) {
           logger.fine("Purchase restored: ${e.details.string()}");
-          subscription.value = state.getSubscription(e.details.productID);
+          subscription.value = state.getSubscription(e.details);
           return null;
         },
         purchaseCancelled: (e) {

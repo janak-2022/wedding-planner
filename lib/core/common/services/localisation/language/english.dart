@@ -2160,4 +2160,7 @@ class English implements Translation {
   @override
   String get erNoSubscriptionMessage =>
       'You do not have an active subscription.\nSubscribe now to unlock premium features.';
+
+  @override
+  String get purchaseDate => 'Purchase Date: %s';
 }

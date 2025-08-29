@@ -1354,4 +1354,6 @@ abstract interface class Translation {
   String get cancelSubscriptionMessage;
 
   String get erNoSubscriptionMessage;
+
+  String get purchaseDate;
 }

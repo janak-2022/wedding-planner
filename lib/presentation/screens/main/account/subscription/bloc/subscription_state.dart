@@ -17,7 +17,13 @@ extension SubscriptionStateX on SubscriptionState {
     orElse: () => [],
   );
 
-  Subscriptions? getSubscription(String id) {
-    return items.firstWhereOrNull((e) => e.product.id == id);
+  Subscriptions? getSubscription(PurchaseDetails details) {
+    final item = items.firstWhereOrNull(
+      (e) => e.product.id == details.productID,
+    );
+
+    DateTime? dateTime = DateTime.tryParse(details.transactionDate ?? '');
+
+    return item?.copyWith(transactionDate: dateTime);
   }
 }

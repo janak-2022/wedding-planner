@@ -17,6 +17,7 @@ abstract class Subscriptions with _$Subscriptions {
     @JsonKey(name: 'productType', unknownEnumValue: ProductTypes.monthly)
     @Default(ProductTypes.monthly)
     ProductTypes product,
+    DateTime? transactionDate,
   }) = _Subscriptions;
 
   factory Subscriptions.fromJson(Map<String, dynamic> json) =>

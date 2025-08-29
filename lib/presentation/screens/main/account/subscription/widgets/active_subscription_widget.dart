@@ -90,23 +90,21 @@ class ActiveSubscriptionWidget extends StatelessWidget {
                         );
                       },
                     ),
-                    /*
-                    SizedBox(
-                      width: double.infinity,
-                      height: 50,
-                      child: ElevatedButton(
-                        onPressed: () => cubit.cancelSubscription(context, item),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.red,
-                        ),
-                        child: Text(
-                          context.strings.cancelSubscription,
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ),*/
                     SizedBox(height: 50),
                   ],
+                ),
+              ),
+              Container(
+                color: AppColors.cDivider,
+                padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+                child: Text(
+                  context.strings.purchaseDate.format(
+                      [item.transactionDate?.todMMMMYyyy() ?? '']),
+                  style: context.textStyles.textStyle14.copyWith(
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.cTextLight,
+                  ),
+                  textAlign: TextAlign.center,
                 ),
               ),
             ],
