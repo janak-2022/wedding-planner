@@ -40,23 +40,6 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
     });
   }
 
-  Future<void> updateCountdownWidget(
-    String eventName,
-    DateTime targetDate,
-  ) async {
-    await HomeWidget.saveWidgetData<String>('eventName', eventName);
-    await HomeWidget.saveWidgetData<String>(
-      'targetDate',
-      targetDate.toIso8601String(),
-    );
-
-    // Update widget
-    await HomeWidget.updateWidget(
-      name: 'CountdownWidget',
-      iOSName: 'CountdownWidget',
-    );
-  }
-
   Future<void> _getCountdownDetails(BuildContext context, String id) async {
     emit(const CreateCountdownState.loading());
     (await _getCountdownUC(id)).fold(
@@ -100,8 +83,8 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
             emit(CreateCountdownState.failed());
           },
           (response) async {
-            context.read<ProfileCubit>().invalidateProfile();
             await _onShowCountdownWidget(response.data);
+            context.read<ProfileCubit>().invalidateProfile();
             emit(const CreateCountdownState.success());
             context.pop(response.data);
           },
@@ -113,8 +96,8 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
             emit(CreateCountdownState.failed());
           },
           (response) async {
-            context.read<ProfileCubit>().invalidateProfile();
             await _onShowCountdownWidget(response.data);
+            context.read<ProfileCubit>().invalidateProfile();
             emit(const CreateCountdownState.success());
             context.pop(response.data);
           },

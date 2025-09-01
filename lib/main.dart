@@ -11,7 +11,6 @@ Future<void> main() async {
     initLogger();
     await requestAtt();
     di();
-    // Home widget init (iOS/Android)
     await sl<HomeWidgetService>().init();
     await FirebaseHelper.instance.initialize();
     runApp(const WeddingPlannerApp());

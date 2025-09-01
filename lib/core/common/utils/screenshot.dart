@@ -46,7 +46,7 @@ class Screenshot {
   }
 
   Future<String> getSavePath(String filename) async {
-    final dir = await getApplicationDocumentsDirectory();
+    final dir = await getApplicationCacheDirectory();
     return '${dir.path}/$filename';
   }
 }

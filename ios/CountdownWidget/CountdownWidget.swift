@@ -5,43 +5,39 @@ import SwiftUI
 struct SimpleEntry: TimelineEntry {
     let date: Date
     let title: String
-    let coverPath: String?
-    let countdownEnabled: Bool
+    let cover: String
 }
 
 // MARK: - Provider
 struct Provider: TimelineProvider {
+    private func getDataFromFlutter() -> SimpleEntry {
+        let defaults = UserDefaults(suiteName: "group.de.perfect.weddingplanner")
+
+        let title = defaults?.string(forKey: "title") ?? ""
+        let cover = defaults?.string(forKey: "cover") ?? ""
+        
+        let dateString = defaults?.string(forKey: "date") ?? ""
+        let date = ISO8601DateFormatter().date(from: dateString) ?? Date()
+
+        return SimpleEntry(date: date, title: title, cover: cover)
+    }
+    
     func placeholder(in context: Context) -> SimpleEntry {
-        SimpleEntry(date: Date(), title: "Our Wedding", coverPath: nil, countdownEnabled: true)
+        SimpleEntry(date: Date(), title: "", cover: "")
     }
     
     func getSnapshot(in context: Context, completion: @escaping (SimpleEntry) -> ()) {
-        let entry = loadEntry()
+        let entry = getDataFromFlutter()
         completion(entry)
     }
     
     func getTimeline(in context: Context, completion: @escaping (Timeline<SimpleEntry>) -> ()) {
-        let entry = loadEntry()
+        let entry = getDataFromFlutter()
         
-        // Refresh every 30 minutes
-        let nextUpdate = Calendar.current.date(byAdding: .minute, value: 30, to: Date())!
-        let timeline = Timeline(entries: [entry], policy: .after(nextUpdate))
+        print("📱 Widget loading - Title: \(entry.title), CoverPath: \(entry.cover)")
+        
+        let timeline = Timeline(entries: [entry], policy: .never)
         completion(timeline)
-    }
-    
-    private func loadEntry() -> SimpleEntry {
-        guard let defaults = UserDefaults(suiteName: "group.de.perfect.weddingplanner") else {
-            return SimpleEntry(date: Date(), title: "App Group Error", coverPath: nil, countdownEnabled: false)
-        }
-
-        let title = defaults.string(forKey: "title") ?? "Our Special Day"
-        let coverPath = defaults.string(forKey: "cover")
-        let countdownEnabled = defaults.bool(forKey: "countdown_enabled")
-
-        // Debug print
-        print("📱 Widget loading - Title: \(title), CoverPath: \(coverPath ?? "nil")")
-
-        return SimpleEntry(date: Date(), title: title, coverPath: coverPath, countdownEnabled: countdownEnabled)
     }
 }
 
@@ -50,42 +46,54 @@ struct CountdownWidgetEntryView: View {
     let entry: SimpleEntry
     
     var body: some View {
-        VStack(spacing: 8) {
-            VStack {
-                if let localPath = entry.coverPath { // ← This is now a LOCAL path
-                    // Check if file exists at LOCAL path
-                    if FileManager.default.fileExists(atPath: localPath),
-                       let imageData = try? Data(contentsOf: URL(fileURLWithPath: localPath)),
-                       let uiImage = UIImage(data: imageData) {
-                        
-                        Image(uiImage: uiImage)
-                            .resizable()
-                            .scaledToFill()
-                            .frame(width: 60, height: 60)
-                            .clipShape(Circle())
-                    } else {
-                        // Fallback if local file doesn't exist
-                        Image(systemName: "photo")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 30, height: 30)
-                    }
-                }
-                
-                Text(entry.title)
-                    .font(.headline)
+        ZStack {
+            // Background image from local path
+            if let uiImage = UIImage(contentsOfFile: entry.cover), !entry.cover.isEmpty {
+                Image(uiImage: uiImage)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .clipped()
             }
-            .padding()
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(
+
+            // Overlay gradient for readability
+            LinearGradient(
+                gradient: Gradient(colors: [Color.white, Color.clear]),
+                startPoint: .bottom,
+                endPoint: .top
+            )
+        }
+        .applyWidgetBackground()
+    }
+    
+    private func daysRemaining(from date: Date) -> Int {
+        let diff = Calendar.current.dateComponents([.day], from: Date(), to: date)
+        return diff.day ?? 0
+    }
+}
+
+extension View {
+    @ViewBuilder
+    func applyWidgetBackground() -> some View {
+        if #available(iOSApplicationExtension 17.0, *) {
+            self.containerBackground(for: .widget) {
                 LinearGradient(
-                    colors: [Color.blue, Color.purple],
+                    colors: [Color.green, Color.green],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            }
+        } else {
+            self.background(
+                LinearGradient(
+                    colors: [Color.green, Color.green],
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
                 )
             )
         }
-    }}
+    }
+}
 
 // MARK: - Widget
 struct CountdownWidget: Widget {
@@ -99,12 +107,4 @@ struct CountdownWidget: Widget {
         .description("Shows your wedding countdown with photo.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
-}
-
-// MARK: - Preview
-#Preview(as: .systemSmall) {
-    CountdownWidget()
-} timeline: {
-    SimpleEntry(date: .now, title: "Sarah & John's Wedding", coverPath: nil, countdownEnabled: true)
-    SimpleEntry(date: .now, title: "Countdown Disabled", coverPath: nil, countdownEnabled: false)
 }
