@@ -9,9 +9,7 @@ enum TicketStatus {
   @JsonValue('open')
   open,
   @JsonValue('closed')
-  closed,
-  @JsonValue('pending')
-  pending;
+  closed;
 
   String toJson() => _$TicketStatusEnumMap[this]!;
 
@@ -27,8 +25,6 @@ enum TicketStatus {
         return context.strings.open;
       case TicketStatus.closed:
         return context.strings.closed;
-      case TicketStatus.pending:
-        return context.strings.pending;
     }
   }
 
@@ -38,8 +34,6 @@ enum TicketStatus {
         return AppColors.cStatusGreen;
       case TicketStatus.closed:
         return AppColors.cStatusGray;
-      case TicketStatus.pending:
-        return AppColors.cStatusOrange;
     }
   }
 
@@ -49,23 +43,18 @@ enum TicketStatus {
         return AppColors.cStatusGreenBg;
       case TicketStatus.closed:
         return AppColors.cStatusGrayBg;
-      case TicketStatus.pending:
-        return AppColors.cStatusOrangeBg;
     }
   }
 
   T when<T>({
     required T Function() open,
     required T Function() closed,
-    required T Function() pending,
   }) {
     switch (this) {
       case TicketStatus.open:
         return open();
       case TicketStatus.closed:
         return closed();
-      case TicketStatus.pending:
-        return pending();
     }
   }
 }

@@ -5,6 +5,8 @@ abstract interface class SettingsDataSource {
 
   Future<BaseResponse> contactUs(ContactUsParams params);
 
+  Future<List<Ticket>> getTickets();
+
   Future<BaseResponse> submitFeedback(FeedbackParams params);
 
   Future<BaseResponse> featureRequest(FeatureParams params);
@@ -41,6 +43,21 @@ class SettingsDataSourceImpl implements SettingsDataSource {
       );
 
       return BaseResponse(status: response.status, message: response.message);
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<Ticket>> getTickets() async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _apis.getTickets(PaginationParams(pagination: false));
+      });
+
+      return response.data?.docs ?? [];
     } on ApiException {
       rethrow;
     } on NetworkException {

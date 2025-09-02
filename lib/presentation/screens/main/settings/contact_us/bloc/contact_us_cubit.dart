@@ -8,7 +8,8 @@ part 'contact_us_cubit.freezed.dart';
 part 'contact_us_state.dart';
 
 class ContactUsCubit extends Cubit<ContactUsState> {
-  ContactUsCubit(this._contactUsUC) : super(const ContactUsState.initial());
+  ContactUsCubit(this._contactUsUC)
+      : super(const ContactUsState.initial());
 
   final ContactUsUC _contactUsUC;
 
@@ -22,7 +23,7 @@ class ContactUsCubit extends Cubit<ContactUsState> {
   final description = TextEditingController();
   final attachments = ValueNotifier<List<String>>([]);
 
-  Future<void> onSendMessage(BuildContext context) async {
+  Future<void> onCreateTicket(BuildContext context) async {
     if (formKey.currentState?.validate() ?? false) {
       emit(const ContactUsState.loading());
 
@@ -40,6 +41,7 @@ class ContactUsCubit extends Cubit<ContactUsState> {
         email: email.text.trim(),
         mobile: phone.mobileNumber,
         countryDialCode: phone.plusDialCode,
+        subject: subject.text.trim(),
         message: description.text.trim(),
         attachments: images.isNotEmpty ? images : null,
         documents: documents.isNotEmpty ? documents : null,

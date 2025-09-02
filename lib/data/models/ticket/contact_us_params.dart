@@ -13,6 +13,7 @@ abstract class ContactUsParams with _$ContactUsParams {
     @Default('') String email,
     @Default('') String mobile,
     @Default('') String countryDialCode,
+    @Default('') String subject,
     @Default('') String message,
     @JsonKey(toJson: _toLength) List<String>? attachments,
     @JsonKey(toJson: _toLength) List<String>? documents,

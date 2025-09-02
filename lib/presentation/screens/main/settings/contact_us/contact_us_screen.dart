@@ -100,7 +100,7 @@ class ContactUsScreen extends StatelessWidget {
                             loading: () => ButtonState.loading,
                             orElse: () => ButtonState.enable,
                           ),
-                          onPressed: () => cubit.onSendMessage(context),
+                          onPressed: () => cubit.onCreateTicket(context),
                         ),
                       ],
                     ),

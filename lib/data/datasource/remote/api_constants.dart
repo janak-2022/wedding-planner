@@ -24,6 +24,7 @@ const _prefixBlog = '$_prefixApiApp/blog';
 const _prefixSubscription = '$_prefixApiApp/subscription';
 
 const _prefixUserProfile = '$_prefixUser/profile';
+const _prefixUserContactUs = '$_prefixUser/contact-us';
 const _prefixWeddingHome = '$_prefixWedding/${pkWId}/homepage';
 const _prefixWeddingGuest = '$_prefixWedding/${pkWId}/guest';
 const _prefixWeddingChecklist = '$_prefixWedding/${pkWId}/checklist';
@@ -51,10 +52,13 @@ const epProfile = '$_prefixUserProfile/me';
 const epProfileUpdate = '$_prefixUserProfile';
 const epLogout = '$_prefixUserProfile/logout';
 const epChangePassword = '$_prefixUserProfile/change-password';
-const epContactUs = '$_prefixUserProfile/contact-us';
 const epFeedback = '$_prefixUserProfile/feedback';
 const epFeatureRequest = '$_prefixUserProfile/feature-request';
 const epFaqs = '$_prefixApiApp/faq';
+
+// Tickets API
+const epCreateTicket = '$_prefixUserContactUs/create';
+const epTickets = '$_prefixUserContactUs';
 
 // Table API
 const epTables = '$_prefixWeddingGuest/table';

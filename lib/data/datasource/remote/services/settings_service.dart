@@ -9,9 +9,14 @@ abstract class SettingsService {
   factory SettingsService(Dio dio, {required String baseUrl}) =
       _SettingsService;
 
-  @POST(epContactUs)
+  @POST(epCreateTicket)
   Future<HttpResponse<GenericResponse<FileUploadData>>> contactUs(
     @Body() ContactUsParams params,
+  );
+
+  @POST(epTickets)
+  Future<HttpResponse<GenericResponse<PaginationData<Ticket>>>> getTickets(
+    @Body() PaginationParams params,
   );
 
   @POST(epFeedback)

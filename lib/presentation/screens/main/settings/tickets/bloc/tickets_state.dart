@@ -6,7 +6,9 @@ class TicketsState with _$TicketsState {
 
   const factory TicketsState.loading() = _Loading;
 
-  const factory TicketsState.success() = _Success;
+  const factory TicketsState.refresh() = _Refresh;
 
-  const factory TicketsState.failed() = _Failed;
+  const factory TicketsState.success(List<Ticket> items) = _Success;
+
+  const factory TicketsState.failed(String message) = _Failed;
 }

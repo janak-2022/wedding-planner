@@ -19,6 +19,18 @@ class SettingsRepositoryImpl implements SettingsRepository {
   }
 
   @override
+  ResultFuture<List<Ticket>> getTickets() async {
+    try {
+      final result = await _dataSource.getTickets();
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
+
+  @override
   ResultFuture<BaseResponse> submitFeedback(FeedbackParams params) async {
     try {
       final result = await _dataSource.submitFeedback(params);

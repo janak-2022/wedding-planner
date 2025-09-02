@@ -6,27 +6,19 @@ part 'tickets_cubit.freezed.dart';
 part 'tickets_state.dart';
 
 class TicketsCubit extends Cubit<TicketsState> {
-  TicketsCubit() : super(const TicketsState.initial());
+  TicketsCubit(this._getTicketsUC) : super(const TicketsState.initial());
 
-  var tickets = <Ticket>[
-    Ticket(id: '123456', subject: 'Lorem ipsum Dummy text', status: TicketStatus.open, date: '28 Aug, 2025'),
-    Ticket(id: '123456', subject: 'Lorem ipsum Dummy text', status: TicketStatus.closed, date: '28 Aug, 2025'),
-    Ticket(id: '123456', subject: 'Lorem ipsum Dummy text', status: TicketStatus.pending, date: '28 Aug, 2025'),
-  ];
+  final GetTicketsUC _getTicketsUC;
 
-  Future<void> refresh() async {}
-}
+  void init() => _getTickets();
 
-class Ticket {
-  final String id;
-  final String subject;
-  final TicketStatus status;
-  final String date;
+  Future<void> refresh() async => await _getTickets(refresh: true);
 
-  Ticket({
-    required this.id,
-    required this.subject,
-    required this.status,
-    required this.date,
-  });
+  Future<void> _getTickets({bool refresh = false}) async {
+    emit(refresh ? TicketsState.refresh() : TicketsState.loading());
+    (await _getTicketsUC()).fold(
+      (error) => emit(TicketsState.failed(error.message)),
+      (response) => emit(TicketsState.success(response)),
+    );
+  }
 }

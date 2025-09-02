@@ -359,6 +359,7 @@ void _diUseCases() {
 
   // Settings Use Cases
   _registerSingleton(() => ContactUsUC(sl()));
+  _registerSingleton(() => GetTicketsUC(sl()));
   _registerSingleton(() => SubmitFeedbackUC(sl()));
   _registerSingleton(() => FeatureRequestUC(sl()));
 
@@ -464,7 +465,7 @@ void _diPresentations() {
   _registerFactory(() => NoteDetailsCubit(sl(), sl()));
   _registerFactory(() => TipsCubit(sl(), sl(), sl()));
   _registerFactory(() => FaqsCubit(sl()));
-  _registerFactory(() => TicketsCubit());
+  _registerFactory(() => TicketsCubit(sl()));
 
   // Screens
   _registerSingleton(SplashScreen.new);

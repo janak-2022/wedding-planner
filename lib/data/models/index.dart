@@ -25,6 +25,7 @@ export 'settings/index.dart';
 export 'static_page/index.dart';
 export 'subscription/index.dart';
 export 'supplier/index.dart';
+export 'ticket/index.dart';
 export 'timetable/index.dart';
 export 'upload/index.dart';
 export 'user/index.dart';

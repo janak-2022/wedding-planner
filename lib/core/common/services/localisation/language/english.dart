@@ -2138,10 +2138,10 @@ class English implements Translation {
   String get ticketId => 'Ticket ID';
 
   @override
-  String get open => 'Open';
+  String get open => 'OPEN';
 
   @override
-  String get closed => 'Closed';
+  String get closed => 'CLOSED';
 
   @override
   String get alreadySubscribed =>
