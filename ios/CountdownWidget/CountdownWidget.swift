@@ -12,14 +12,17 @@ struct SimpleEntry: TimelineEntry {
 struct Provider: TimelineProvider {
     private func getDataFromFlutter() -> SimpleEntry {
         let defaults = UserDefaults(suiteName: "group.de.perfect.weddingplanner")
-
+        
         let title = defaults?.string(forKey: "title") ?? ""
         let cover = defaults?.string(forKey: "cover") ?? ""
         
+        let containerURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: "group.de.perfect.weddingplanner")
+        let fileURL = containerURL?.appendingPathComponent(cover)
+        
         let dateString = defaults?.string(forKey: "date") ?? ""
         let date = ISO8601DateFormatter().date(from: dateString) ?? Date()
-
-        return SimpleEntry(date: date, title: title, cover: cover)
+        
+        return SimpleEntry(date: date, title: title, cover: fileURL?.path ?? "")
     }
     
     func placeholder(in context: Context) -> SimpleEntry {
@@ -47,21 +50,23 @@ struct CountdownWidgetEntryView: View {
     
     var body: some View {
         ZStack {
-            // Background image from local path
-            if let uiImage = UIImage(contentsOfFile: entry.cover), !entry.cover.isEmpty {
-                Image(uiImage: uiImage)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .clipped()
+            if !entry.cover.isEmpty,
+               FileManager.default.fileExists(atPath: entry.cover),
+               let uiImage = UIImage(contentsOfFile: entry.cover) {
+                
+                //                VStack{
+                //                    Image(uiImage: uiImage).resizable().scaledToFill()
+                //                }
+                GeometryReader { geometry in
+                    Image(uiImage: uiImage)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: geometry.size.width, height: geometry.size.height)
+                        .padding(.zero) // Explicitly remove padding
+                }
+            } else {
+                LinearGradient(colors: [.green, .green], startPoint: .topLeading, endPoint: .bottomTrailing)
             }
-
-            // Overlay gradient for readability
-            LinearGradient(
-                gradient: Gradient(colors: [Color.white, Color.clear]),
-                startPoint: .bottom,
-                endPoint: .top
-            )
         }
         .applyWidgetBackground()
     }

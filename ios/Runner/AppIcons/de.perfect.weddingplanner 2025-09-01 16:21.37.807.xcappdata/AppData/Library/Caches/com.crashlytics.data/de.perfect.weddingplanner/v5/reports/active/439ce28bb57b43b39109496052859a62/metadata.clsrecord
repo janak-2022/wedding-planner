@@ -1,0 +1,4 @@
+{"identity":{"generator":"Crashlytics iOS SDK/11.15.0","display_version":"11.15.0","build_version":"11.15.0","started_at":1756723884,"session_id":"439ce28bb57b43b39109496052859a62","app_quality_session_id":"83591ec9da6840f794217f403c2940ca","install_id":"","beta_token":"","absolute_log_timestamps":true}}
+{"host":{"model":"iPhone12,1","machine":"N104AP","os_build_version":"22F76","os_display_version":"18.5.0","platform":"ios","firebase_platform":"ios","locale":"en_US"}}
+{"application":{"bundle_id":"de.perfect.weddingplanner","custom_bundle_id":null,"build_version":"4","display_version":"1.0.0","extension_id":null}}
+{"executable":{"architecture":"arm64","uuid":"b6808ba0b37b364e96b004811d89ac37","base":4331798528,"size":49152,"encrypted":false,"minimum_sdk_version":"0.0.0","built_sdk_version":"0.0.0"}}

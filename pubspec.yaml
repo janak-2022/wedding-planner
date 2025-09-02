@@ -77,6 +77,8 @@ dependencies:
   in_app_purchase: ^3.2.3
   google_fonts: ^6.3.0
   home_widget: ^0.8.0
+  flutter_cache_manager: ^3.4.1
+  flutter_image_compress: ^2.4.0
 
 dev_dependencies:
   flutter_test:

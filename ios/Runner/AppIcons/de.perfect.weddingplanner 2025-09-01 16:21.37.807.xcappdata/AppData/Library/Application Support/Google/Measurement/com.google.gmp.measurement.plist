@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>/google/measurement/app_instance_id</key>
+	<string>39FCA7F6E72644869E105AC5BB635F88</string>
+	<key>/google/measurement/app_version</key>
+	<string>1.0.0</string>
+	<key>/google/measurement/config_etag</key>
+	<string>5175703448525482570</string>
+	<key>/google/measurement/config_gmp_version</key>
+	<integer>111500</integer>
+	<key>/google/measurement/diversion_key</key>
+	<string>7CDCA</string>
+	<key>/google/measurement/first_open_timestamp_ms</key>
+	<integer>1755773998574</integer>
+	<key>/google/measurement/gmp_app_id</key>
+	<string>1:978934128534:ios:a00f725221c613367747b7</string>
+	<key>/google/measurement/hashed_idfa</key>
+	<string>e385dfc9715924cda725ac18cda1ce3c</string>
+	<key>/google/measurement/last_backoff</key>
+	<real>0.0</real>
+	<key>/google/measurement/last_delete_stale</key>
+	<real>1756708120.998482</real>
+	<key>/google/measurement/last_engagement_end</key>
+	<real>1756723694.173938</real>
+	<key>/google/measurement/last_failed_upload</key>
+	<real>0.0</real>
+	<key>/google/measurement/last_monitor_data_sampled_timestamp</key>
+	<real>1756708138.3617439</real>
+	<key>/google/measurement/last_successful_upload</key>
+	<real>1756723695.397867</real>
+	<key>/google/measurement/last_uploaded_event_millis</key>
+	<integer>1756723694173</integer>
+	<key>/google/measurement/midnight_offset</key>
+	<real>39749.873</real>
+	<key>/google/measurement/os_version</key>
+	<string>18.5</string>
+	<key>/google/measurement/previous_bundled_consent_signals</key>
+	<string>G1--</string>
+	<key>/google/measurement/session_number</key>
+	<integer>15</integer>
+	<key>/google/measurement/unmatched_first_open</key>
+	<integer>0</integer>
+</dict>
+</plist>

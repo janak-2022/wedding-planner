@@ -2,16 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class FirstPageErrorWidget extends StatelessWidget {
-  const FirstPageErrorWidget({
-    super.key,
-    this.message,
-    required this.onRetry,
-    this.icon,
-  });
+  const FirstPageErrorWidget({super.key, this.message, required this.onRetry});
 
   final String? message;
   final VoidCallback onRetry;
-  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +14,7 @@ class FirstPageErrorWidget extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon ?? Icons.cloud_off, size: 72, color: AppColors.cTextLight),
+          Icon(Icons.cloud_off, size: 72, color: AppColors.cTextLight),
           const SizedBox(height: 24),
           Text(
             message ?? context.strings.erFirstPageError,

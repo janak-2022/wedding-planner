@@ -11,13 +11,10 @@
   },
   "identifier" : "21EEABEF",
   "nonRenewingSubscriptions" : [
-
-  ],
-  "products" : [
     {
       "displayPrice" : "9.99",
       "familyShareable" : false,
-      "internalID" : "EB685378",
+      "internalID" : "27F0F951",
       "localizations" : [
         {
           "description" : "Lifetime purchase for PERFECT WEDDING PLANNER",
@@ -30,10 +27,13 @@
           "locale" : "de"
         }
       ],
-      "productID" : "de_perfect_weddingplanner_lifetime",
-      "referenceName" : "de-perfect-weddingplanner-lifetime",
-      "type" : "NonConsumable"
+      "productID" : "de_perfect_weddingplanner_non_renewals",
+      "referenceName" : "de-perfect-weddingplanner-non-renewals",
+      "type" : "NonRenewingSubscription"
     }
+  ],
+  "products" : [
+
   ],
   "settings" : {
     "_failTransactionsEnabled" : false,

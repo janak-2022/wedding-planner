@@ -8,7 +8,7 @@ enum ProductTypes {
   monthly,
   @JsonValue('de_perfect_weddingplanner_yearly')
   yearly,
-  @JsonValue('de_perfect_weddingplanner_lifetime')
+  @JsonValue('de_perfect_weddingplanner_non_renewals')
   lifetime;
 
   String get id => _$ProductTypesEnumMap[this]!;
