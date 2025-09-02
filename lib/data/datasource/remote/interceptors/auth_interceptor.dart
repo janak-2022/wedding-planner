@@ -58,6 +58,7 @@ class AuthInterceptor extends Interceptor {
       }
     } catch (e) {
       logger.severe('Failed to parse response into Model: $e');
+      super.onResponse(response, handler);
     }
   }
 }

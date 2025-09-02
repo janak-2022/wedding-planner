@@ -27,9 +27,11 @@ class _TicketsScreenState extends State<TicketsScreen> {
         builder: (context, state) {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
-            failed: (message) => FirstPageErrorWidget(
-              message: message,
-              onRetry: () => cubit.init(),
+            failed: (message) => Center(
+              child: FirstPageErrorWidget(
+                message: message,
+                onRetry: () => cubit.init(),
+              ),
             ),
             success: (items) => RefreshIndicator(
               onRefresh: () async => await cubit.refresh(),

@@ -42,7 +42,7 @@ class ContactUsScreen extends StatelessWidget {
                         InputTextWidget(
                           controller: cubit.email,
                           hintText: context.strings.email,
-                          keyboardType: TextInputType.name,
+                          keyboardType: TextInputType.emailAddress,
                           prefixIcon: SvgPicture.asset(AppIcons.icMail),
                           autoValidateMode: AutovalidateMode.onUserInteraction,
                           textInputAction: TextInputAction.next,

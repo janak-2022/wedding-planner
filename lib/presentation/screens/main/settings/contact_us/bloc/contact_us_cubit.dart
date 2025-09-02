@@ -15,12 +15,12 @@ class ContactUsCubit extends Cubit<ContactUsState> {
 
   final formKey = GlobalKey<FormState>();
 
-  final firstName = TextEditingController();
-  final lastName = TextEditingController();
-  final phone = MobileController();
-  final email = TextEditingController();
-  final subject = TextEditingController();
-  final description = TextEditingController();
+  final firstName = TextEditingController(text: 'Janak');
+  final lastName = TextEditingController(text: 'Khimsuriya');
+  final phone = MobileController(initialNumber: '8140900791');
+  final email = TextEditingController(text: 'janak.khimsuriya@openxcell.com');
+  final subject = TextEditingController(text: 'Payment Issue');
+  final description = TextEditingController(text: 'Payment Related Issue');
   final attachments = ValueNotifier<List<String>>([]);
 
   Future<void> onCreateTicket(BuildContext context) async {
