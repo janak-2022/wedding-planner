@@ -31,11 +31,13 @@
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/firebase_crashlytics-4.3.10/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/flutter_dynamic_icon_plus-1.3.1/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/flutter_facebook_auth-7.1.2/android" />
+            <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/flutter_image_compress_common-1.0.6/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/flutter_native_contact_picker-0.0.10/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/flutter_plugin_android_lifecycle-2.0.28/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/flutter_secure_storage-9.2.4/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/fluttertoast-8.2.12/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/google_sign_in_android-7.0.3/android" />
+            <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/home_widget-0.8.0/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/image_picker_android-0.8.12+24/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/in_app_purchase_android-0.4.0+3/android" />
             <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/in_app_review-2.0.10/android" />

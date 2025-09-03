@@ -90,6 +90,9 @@ android {
             resValue("string", "facebook_client_token", "1afe2b81e3975b2ff16416b1be73b68a")
         }
     }
+    buildFeatures {
+        viewBinding = true
+    }
 }
 
 flutter {
