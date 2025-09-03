@@ -46,7 +46,7 @@ class _WeddingPlannerAppState extends State<WeddingPlannerApp> {
         _createBloc(() => sl<RelationshipCubit>()),
         _createBloc(() => sl<AccommodationCubit>()),
         _createBloc(() => sl<CategoriesCubit>()),
-        _createBloc(() => sl<SubscriptionCubit>()..init(context)),
+        _createBloc(() => sl<SubscriptionCubit>()),
       ],
       child: Builder(
         builder: (context) {

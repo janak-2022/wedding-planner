@@ -20,7 +20,7 @@ abstract class IapService {
 
   Future<List<ProductDetails>> getProducts();
 
-  Future<void> buProduct(String productId);
+  Future<void> buProduct(String id, String userId);
 
   Future<void> restorePurchases();
 

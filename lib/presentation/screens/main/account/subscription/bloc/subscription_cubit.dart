@@ -76,7 +76,11 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
     await iapService.restorePurchases();
   }
 
-  void productPurchase(BuildContext context, Subscriptions data) async {
+  void productPurchase(
+    BuildContext context,
+    Subscriptions data,
+    String userId,
+  ) async {
     if (subscription.value != null) {
       showInformationDialog(
         context,
@@ -84,7 +88,7 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
         message: context.strings.alreadySubscribed,
       );
     } else {
-      iapService.buProduct(data.product.id);
+      iapService.buProduct(data.product.id, userId);
     }
   }
 
