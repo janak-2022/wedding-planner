@@ -4,11 +4,11 @@ part 'subscription.g.dart';
 
 @JsonEnum(alwaysCreate: true)
 enum ProductTypes {
-  @JsonValue('de_perfect_weddingplanner_monthly')
+  @JsonValue('de_pwp_premium_monthly')
   monthly,
-  @JsonValue('de_perfect_weddingplanner_yearly')
+  @JsonValue('de_pwp_premium_yearly')
   yearly,
-  @JsonValue('de_perfect_weddingplanner_non_renewals')
+  @JsonValue('de_pwp_premium_lifetime')
   lifetime;
 
   String get id => _$ProductTypesEnumMap[this]!;

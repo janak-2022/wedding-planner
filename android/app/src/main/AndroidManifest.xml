@@ -1,26 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="de.perfect.weddingplanner">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
-
     <uses-permission android:name="android.permission.READ_CONTACTS" />
-
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
-    <uses-permission android:name="android.permission.READ_CALENDAR" />
-
-    <!-- Provide required visibility configuration for API level 30 and above -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" /> <!-- Provide required visibility configuration for API level 30 and above -->
     <queries>
         <intent>
             <action android:name="android.intent.action.VIEW" />
+
             <data android:scheme="https" />
         </intent>
         <intent>
             <action android:name="android.intent.action.INSERT" />
+
             <data android:mimeType="vnd.android.cursor.item/event" />
         </intent>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT" />
+
             <data android:mimeType="text/plain" />
         </intent>
 
@@ -32,11 +32,35 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round">
+        <receiver
+            android:name=".CountdownWidgetSmall"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
 
-        <!-- <service
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/countdown_small_info" />
+        </receiver>
+
+<!--        <receiver-->
+<!--            android:name=".CountdownWidgetMedium"-->
+<!--            android:exported="true">-->
+<!--            <intent-filter>-->
+<!--                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />-->
+<!--            </intent-filter>-->
+
+<!--            <meta-data-->
+<!--                android:name="android.appwidget.provider"-->
+<!--                android:resource="@xml/countdown_medium_info" />-->
+<!--        </receiver>-->
+
+        <!--
+         <service
              android:name="com.solusibejo.flutter_dynamic_icon_plus.FlutterDynamicIconPlusService"
-             android:stopWithTask="false" />-->
-
+             android:stopWithTask="false" />
+        -->
         <activity
             android:name=".MainActivity"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
@@ -47,10 +71,16 @@
             android:taskAffinity=""
             android:theme="@style/LaunchTheme"
             android:windowSoftInputMode="adjustResize">
-
             <meta-data
                 android:name="io.flutter.embedding.android.NormalTheme"
                 android:resource="@style/NormalTheme" />
+
+            <!-- Comment MAIN + LAUNCHER intent-filter for Release mode -->
+            <!--<intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>-->
 
             <!-- 🔥 REQUIRED for Sign in with Apple on Android -->
             <intent-filter android:autoVerify="true">
@@ -80,9 +110,47 @@
             <meta-data
                 android:name="flutter_deeplinking_enabled"
                 android:value="true" />
-
         </activity>
 
+        <activity-alias
+            android:name=".pink"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_pink"
+            android:roundIcon="@mipmap/ic_pink_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".orange"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_orange"
+            android:roundIcon="@mipmap/ic_orange_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".blue"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_blue"
+            android:roundIcon="@mipmap/ic_blue_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
         <activity-alias
             android:name=".green"
             android:enabled="true"
@@ -92,48 +160,7 @@
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
 
-        <activity-alias
-            android:name=".blue"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_blue"
-            android:roundIcon="@mipmap/ic_blue_round"
-            android:targetActivity=".MainActivity">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <activity-alias
-            android:name=".orange"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_orange"
-            android:roundIcon="@mipmap/ic_orange_round"
-            android:targetActivity=".MainActivity">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
-
-        <activity-alias
-            android:name=".pink"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_pink"
-            android:roundIcon="@mipmap/ic_pink_round"
-            android:targetActivity=".MainActivity">
-
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
@@ -144,9 +171,9 @@
         <meta-data
             android:name="com.facebook.sdk.ClientToken"
             android:value="@string/facebook_client_token" />
-
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
     </application>
+
 </manifest>

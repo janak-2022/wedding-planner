@@ -11,29 +11,29 @@
   },
   "identifier" : "21EEABEF",
   "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
     {
       "displayPrice" : "9.99",
       "familyShareable" : false,
-      "internalID" : "27F0F951",
+      "internalID" : "1FA20926",
       "localizations" : [
         {
-          "description" : "Lifetime purchase for PERFECT WEDDING PLANNER",
-          "displayName" : "Lifetime Purchase",
+          "description" : "Unlock premium features forever one-time buy",
+          "displayName" : "Lifetime Access",
           "locale" : "en_US"
         },
         {
-          "description" : "Lebenslanger Kauf für PERFECT WEDDING PLANNER",
-          "displayName" : "Lebenslanger Kauf",
+          "description" : "Lebenslang Premium-Funktionen mit Einmalkauf",
+          "displayName" : "Lebenslanger Zugang",
           "locale" : "de"
         }
       ],
-      "productID" : "de_perfect_weddingplanner_non_renewals",
-      "referenceName" : "de-perfect-weddingplanner-non-renewals",
-      "type" : "NonRenewingSubscription"
+      "productID" : "de_pwp_premium_lifetime",
+      "referenceName" : "Premium Lifetime",
+      "type" : "NonConsumable"
     }
-  ],
-  "products" : [
-
   ],
   "settings" : {
     "_failTransactionsEnabled" : false,
@@ -98,17 +98,17 @@
       "id" : "3A7F761C",
       "localizations" : [
         {
-          "description" : "Subscriptions for PERFECT WEDDING PLANNER",
+          "description" : "Perfect Wedding Planner",
           "displayName" : "Subscriptions",
           "locale" : "en_US"
         },
         {
-          "description" : "Abonnements für PERFECT WEDDING PLANNER",
+          "description" : "Perfect Wedding Planner",
           "displayName" : "Abonnements",
           "locale" : "de"
         }
       ],
-      "name" : "de-perfect-weddingplanner-renewals",
+      "name" : "PWP Subscriptions",
       "subscriptions" : [
         {
           "adHocOffers" : [
@@ -124,19 +124,19 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "Monthly Subscription for PERFECT WEDDING PLANNER",
+              "description" : "Get full access to all premium features now",
               "displayName" : "Monthly Subscription",
               "locale" : "en_US"
             },
             {
-              "description" : "Monatsabonnement für PERFECT WEDDING PLANNER",
+              "description" : "Monatsplan: Vollzugriff auf Premium-Funktione",
               "displayName" : "Monatliches Abonnement",
               "locale" : "de"
             }
           ],
-          "productID" : "de_perfect_weddingplanner_monthly",
+          "productID" : "de_pwp_premium_monthly",
           "recurringSubscriptionPeriod" : "P1M",
-          "referenceName" : "de-perfect-weddingplanner-monthly",
+          "referenceName" : "Premium Monthly",
           "subscriptionGroupID" : "3A7F761C",
           "type" : "RecurringSubscription",
           "winbackOffers" : [
@@ -157,19 +157,19 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "Annual Subscription for PERFECT WEDDING PLANNER",
-              "displayName" : "Annual Subscription",
+              "description" : "Save with yearly plan, enjoy premium access",
+              "displayName" : "Yearly Subscription",
               "locale" : "en_US"
             },
             {
-              "description" : "Jahresabonnement für PERFECT WEDDING PLANNER",
-              "displayName" : "Jahresabonnement",
+              "description" : "Jahresplan: Unbegrenzter Premium-Zugang",
+              "displayName" : "Jährliches Abonnement",
               "locale" : "de"
             }
           ],
-          "productID" : "de_perfect_weddingplanner_yearly",
+          "productID" : "de_pwp_premium_yearly",
           "recurringSubscriptionPeriod" : "P1Y",
-          "referenceName" : "de-perfect-weddingplanner-yearly",
+          "referenceName" : "Premium Yearly",
           "subscriptionGroupID" : "3A7F761C",
           "type" : "RecurringSubscription",
           "winbackOffers" : [
