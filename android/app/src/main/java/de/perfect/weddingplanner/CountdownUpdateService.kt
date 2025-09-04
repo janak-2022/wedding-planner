@@ -1,5 +1,6 @@
 package de.perfect.weddingplanner
 
+import android.annotation.SuppressLint
 import android.app.Service
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
@@ -46,5 +47,22 @@ fun updateAllCountdownWidgets(context: Context) {
             )
             appWidgetManager.updateAppWidget(id, views)
         }
+    }
+}
+
+
+@SuppressLint("ImplicitSamInstance")
+fun stopServiceIfNoWidgets(context: Context) {
+    val appWidgetManager = AppWidgetManager.getInstance(context)
+
+    val smallIds = appWidgetManager.getAppWidgetIds(
+        ComponentName(context, CountdownWidgetSmall::class.java)
+    )
+    val mediumIds = appWidgetManager.getAppWidgetIds(
+        ComponentName(context, CountdownWidgetMedium::class.java)
+    )
+
+    if (smallIds.isEmpty() && mediumIds.isEmpty()) {
+        context.stopService(Intent(context, CountdownUpdateService::class.java))
     }
 }

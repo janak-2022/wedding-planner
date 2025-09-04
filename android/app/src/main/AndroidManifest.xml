@@ -40,7 +40,7 @@
         <receiver
             android:name=".CountdownWidgetSmall"
             android:exported="true"
-            android:label="Countdown Small">
+            android:label="Countdown Widget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -53,7 +53,7 @@
         <receiver
             android:name=".CountdownWidgetMedium"
             android:exported="true"
-            android:label="Countdown Medium">
+            android:label="Countdown Widget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

@@ -1,14 +1,16 @@
 package de.perfect.weddingplanner
 
-import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetPlugin
+import java.io.File
+import java.util.Date
+import java.util.concurrent.TimeUnit
 
 class CountdownWidgetSmall : AppWidgetProvider() {
     override fun onUpdate(
@@ -59,7 +61,6 @@ fun updateAppWidget(
 ) {
     try {
         val views = RemoteViews(context.packageName, layoutId)
-
         updateAppWidgetCommon(context, views)
 
         val pendingIntent = PendingIntent.getActivity(
@@ -68,7 +69,8 @@ fun updateAppWidget(
             Intent(context, MainActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        views.setOnClickPendingIntent(R.id.widget_root, pendingIntent)
+
+        views.setOnClickPendingIntent(android.R.id.background, pendingIntent)
 
         appWidgetManager.updateAppWidget(appWidgetId, views)
     } catch (e: Exception) {
@@ -79,31 +81,44 @@ fun updateAppWidget(
 fun updateAppWidgetCommon(context: Context, views: RemoteViews): RemoteViews {
     val data = HomeWidgetPlugin.getData(context)
 
-    /*val cover = File("${context.filesDir}${File.separator}${data.getString("cover", "")}")
+    val date = data.getString("date", "")?.parseIsoToDate() ?: Date()
+    val cover = File("${context.filesDir}${File.separator}${data.getString("cover", "")}")
 
     if (cover.exists()) {
         views.setImageViewBitmap(R.id.cover, BitmapFactory.decodeFile(cover.absolutePath))
-    }*/
+    }
 
-    /* views.setTextViewText(R.id.title, data.getString("title", ""))
-     views.setTextViewText(R.id.countdown, "60")
-     views.setTextViewText(R.id.subtitle, "Days Until")*/
+    views.setTextViewText(R.id.title, data.getString("title", ""))
+
+    timeRemaining(date).let {
+        views.setTextViewText(R.id.countdown, it.first.toString())
+        views.setTextViewText(R.id.subtitle, "${it.second} Until")
+    }
+
+    if (views.layoutId == R.layout.countdown_widget_medium) {
+        views.setTextViewText(R.id.date, date.toLongDateString())
+    }
 
     return views
 }
 
-@SuppressLint("ImplicitSamInstance")
-private fun stopServiceIfNoWidgets(context: Context) {
-    val appWidgetManager = AppWidgetManager.getInstance(context)
+fun timeRemaining(futureDate: Date): Pair<Int, String> {
+    val now = Date()
+    val diffMillis = futureDate.time - now.time
 
-    val smallIds = appWidgetManager.getAppWidgetIds(
-        ComponentName(context, CountdownWidgetSmall::class.java)
-    )
-    val mediumIds = appWidgetManager.getAppWidgetIds(
-        ComponentName(context, CountdownWidgetMedium::class.java)
-    )
+    if (diffMillis <= 0) return Pair(0, "")
 
-    if (smallIds.isEmpty() && mediumIds.isEmpty()) {
-        context.stopService(Intent(context, CountdownUpdateService::class.java))
-    }
+    val days = TimeUnit.MILLISECONDS.toDays(diffMillis).toInt()
+    if (days > 0) return Pair(days, "Days")
+
+    val hours = TimeUnit.MILLISECONDS.toHours(diffMillis).toInt()
+    if (hours > 0) return Pair(hours, "Hours")
+
+    val minutes = TimeUnit.MILLISECONDS.toMinutes(diffMillis).toInt()
+    if (minutes > 0) return Pair(minutes, "Minutes")
+
+    val seconds = TimeUnit.MILLISECONDS.toSeconds(diffMillis).toInt()
+    if (seconds > 0) return Pair(seconds, "Seconds")
+
+    return Pair(0, "")
 }
