@@ -625,8 +625,8 @@ Future<bool?> showSaveConfirmationAlert(BuildContext context) async {
   );
 }
 
-Future<void> showPurchaseSuccessAlert(BuildContext context) async {
-  return showCustomDialog<void>(
+void showPurchaseSuccessAlert(BuildContext context) {
+  showCustomDialog<void>(
     context,
     icon: AppIcons.icConfirmation,
     title: context.strings.confirmation,
@@ -639,8 +639,8 @@ Future<void> showPurchaseSuccessAlert(BuildContext context) async {
   );
 }
 
-Future<void> showPurchaseFailedAlert(BuildContext context) async {
-  return showCustomDialog<void>(
+void showPurchaseFailedAlert(BuildContext context) {
+  showCustomDialog<void>(
     context,
     icon: AppIcons.icStatusDeclined,
     title: context.strings.error,

@@ -15,6 +15,10 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     context.read<HomeCubit>().init(context);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<SubscriptionCubit>().init(context);
+    });
   }
 
   @override

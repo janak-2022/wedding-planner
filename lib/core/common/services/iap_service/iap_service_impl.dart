@@ -65,18 +65,19 @@ class IapServiceImpl implements IapService {
     return _products;
   }
 
-  Future<void> _buyProduct(
-    String productId, {
+  Future<void> _buyProduct(String id, {
+    required String userid,
     GooglePlayPurchaseDetails? oldSub,
   }) async {
     try {
       final product = _products.firstWhere(
-        (p) => p.id == productId,
-        orElse: () => throw StateError('Unknown productId: $productId'),
+        (p) => p.id == id,
+        orElse: () => throw StateError('Unknown productId: $id'),
       );
 
       final param = Platform.isAndroid
           ? GooglePlayPurchaseParam(
+              applicationUserName: userid,
               productDetails: product,
               changeSubscriptionParam: oldSub == null
                   ? null
@@ -85,7 +86,10 @@ class IapServiceImpl implements IapService {
                       replacementMode: ReplacementMode.withTimeProration,
                     ),
             )
-          : PurchaseParam(productDetails: product);
+          : PurchaseParam(
+              applicationUserName: userid,
+              productDetails: product,
+            );
 
       await _iap.buyNonConsumable(purchaseParam: param);
     } catch (e) {
@@ -96,7 +100,8 @@ class IapServiceImpl implements IapService {
   }
 
   @override
-  Future<void> buProduct(String productId) => _buyProduct(productId);
+  Future<void> buProduct(String id, String userid) =>
+      _buyProduct(id, userid: userid);
 
   @override
   Future<void> restorePurchases() async {

@@ -91,10 +91,14 @@ class SubscriptionPlanWidget extends StatelessWidget {
                       },
                     ),
                     SizedBox(height: 50),
-                    ButtonWidget.elevated(
-                      text: context.strings.choosePlan,
-                      autoResize: false,
-                      onPressed: () => cubit.productPurchase(context, item),
+                    ProfileBuilderWidget(
+                        builder: (context, data) =>
+                            ButtonWidget.elevated(
+                              text: context.strings.choosePlan,
+                              autoResize: false,
+                              onPressed: () =>
+                                  cubit.productPurchase(context, item, data.id),
+                            )
                     ),
                     SizedBox(height: 10),
                   ],
