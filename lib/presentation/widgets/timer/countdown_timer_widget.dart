@@ -16,7 +16,10 @@ class _CountdownTimerWidgetState extends State<CountdownTimerWidget> {
   @override
   void initState() {
     super.initState();
-    final duration = widget.date.difference(DateTime.now()).safeDuration();
+    final duration = widget.date
+        .toUtc()
+        .difference(DateTime.now())
+        .safeDuration();
     countdown = CountdownTimer(initialSeconds: duration.inSeconds);
     countdown.start();
   }

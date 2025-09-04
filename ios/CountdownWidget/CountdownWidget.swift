@@ -3,7 +3,8 @@ import SwiftUI
 
 // MARK: - Entry
 struct SimpleEntry: TimelineEntry {
-    let date: Date
+    let date: Date          // Refresh time (from WidgetKit)
+    let targetDate: Date    // Event target date
     let title: String
     let cover: String
 }
@@ -23,14 +24,14 @@ struct Provider: TimelineProvider {
         let dateString = defaults?.string(forKey: "date") ?? ""
         print("📅 Got raw date string from Flutter: \(dateString)")
         
-        // ✅ Parse into Date (fallback to `Date()` if parsing fails)
+        // Parse event date
         let parsedDate = dateString.asISODate ?? Date()
         
-        return SimpleEntry(date: parsedDate, title: title, cover: fileURL?.path ?? "")
+        return SimpleEntry(date: Date(), targetDate: parsedDate, title: title, cover: fileURL?.path ?? "")
     }
     
     func placeholder(in context: Context) -> SimpleEntry {
-        SimpleEntry(date: Date(), title: "", cover: "")
+        SimpleEntry(date: Date(), targetDate: Date(), title: "Event", cover: "")
     }
     
     func getSnapshot(in context: Context, completion: @escaping (SimpleEntry) -> ()) {
@@ -39,90 +40,169 @@ struct Provider: TimelineProvider {
     }
     
     func getTimeline(in context: Context, completion: @escaping (Timeline<SimpleEntry>) -> ()) {
-        let entry = getDataFromFlutter()
+        let baseEntry = getDataFromFlutter()
+        let currentDate = Date()
         
-        print("📱 Widget loading - Title: \(entry.title), CoverPath: \(entry.cover) , date \(entry.date)")
+        var entries: [SimpleEntry] = []
         
-        let timeline = Timeline(entries: [entry], policy: .never)
+        // Generate 60 entries (refresh every minute for 1 hour)
+        for minuteOffset in 0..<60 {
+            if let refreshDate = Calendar.current.date(byAdding: .second, value: minuteOffset, to: currentDate) {
+                let refreshedEntry = SimpleEntry(
+                    date: refreshDate,
+                    targetDate: baseEntry.targetDate,
+                    title: baseEntry.title,
+                    cover: baseEntry.cover
+                )
+                entries.append(refreshedEntry)
+            }
+        }
+        
+        // Reload after 1 hour
+        let reloadDate = Calendar.current.date(byAdding: .minute, value: 1, to: currentDate)!
+        let timeline = Timeline(entries: entries, policy: .after(reloadDate))
         completion(timeline)
     }
 }
 
 // MARK: - View
 struct CountdownWidgetEntryView: View {
+    
+    @Environment(\.widgetFamily) var family
     let entry: SimpleEntry
     
-    var daysLeft: Int {
-        Date().daysRemaining(to: entry.date)
+    var timeLeft: (value: Int, unit: String) {
+        entry.date.timeRemaining(to: entry.targetDate) // ✅ uses refresh date vs target date
     }
     
     var body: some View {
         ZStack {
-            // Background image
             if !entry.cover.isEmpty,
                FileManager.default.fileExists(atPath: entry.cover),
                let uiImage = UIImage(contentsOfFile: entry.cover) {
                 
-                GeometryReader { geometry in
+                GeometryReader { _ in
                     Image(uiImage: uiImage)
                         .resizable()
-                        .aspectRatio(contentMode: .fill)
-                        
+                        .scaledToFill()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .clipped()
                 }
             }
             
-            // Gradient overlay (fade to black at bottom)
             VStack {
-                Spacer()
                 LinearGradient(
                     gradient: Gradient(colors: [
-                        Color.black.opacity(0.7),
-                        Color.clear
+                        Color.black.opacity(0.3),
+                        Color.black.opacity(0.3),
+                        Color.black.opacity(0.3),
                     ]),
                     startPoint: .bottom,
                     endPoint: .top
                 )
-                .frame(height: 120)
             }
             
-            // Content (bottom-aligned)
-            VStack {
-                Spacer()
-                
-                HStack(alignment: .center, spacing: 20) {
-                    // Left side - countdown
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("\(daysLeft)")
+            switch family {
+            case .systemMedium:
+                mediumView
+            case .systemSmall:
+                smallView
+            default:
+                Text("Not supported")
+            }
+        }
+        .edgesIgnoringSafeArea(.all)
+        .widgetBackgroundClear()
+    }
+    
+    var mediumView: some View {
+        VStack() {
+            Spacer()
+            Spacer()
+            Spacer()
+            Spacer()
+            Spacer()
+            Spacer()
+            Spacer()
+            Spacer()
+          
+                if timeLeft.value == 0 {
+                    Text("Now")
+                        .font(.system(size: 48, weight: .regular))
+                        .foregroundColor(.white)
+                        .minimumScaleFactor(0.5)
+                        .lineLimit(1)
+                } else {
+                    HStack {
+                        Text("\(timeLeft.value)")
                             .font(.system(size: 48, weight: .regular))
                             .foregroundColor(.white)
                             .minimumScaleFactor(0.5)
                             .lineLimit(1)
-                        
-                        Text("Days Until")
-                            .font(.system(size: 22, weight: .regular))
-                            .foregroundColor(.white)
-                    }
-                    
-                    Spacer()
-                    
-                    // Right side - event details
-                    VStack(alignment: .trailing, spacing: 6) {
+                        Spacer()
                         Text(entry.title)
                             .font(.system(size: 22, weight: .regular))
                             .foregroundColor(.white)
                             .multilineTextAlignment(.trailing)
                             .lineLimit(2)
-                        
-                        Text(entry.date.formattedLong)
-                            .font(.system(size: 14, weight: .regular))
-                            .foregroundColor(.white)
                     }
                 }
-                .padding(20)
+                
+                Spacer()
+                
+//                VStack(alignment: .trailing, spacing: 6) {
+//                   
+//                    
+//                 
+//                }
+                HStack{
+                    if timeLeft.value != 0 {
+                        Text("\(timeLeft.unit) Until")
+                            .font(.system(size: 18, weight: .regular))
+                            .foregroundColor(.white)
+                    }
+                    Spacer()
+                    Text(entry.targetDate.formattedLong)
+                        .font(.system(size: 18, weight: .regular))
+                        .foregroundColor(.white)
+                }
+            Spacer()
+            Spacer()
+            
+            }.padding(.horizontal, 20)
+       
+           
+    }
+    
+    var smallView: some View {
+        VStack {
+            Text(entry.title)
+                .font(.system(size: 14, weight: .regular))
+                .foregroundColor(.white)
+                .shadow(radius: 3)
+            
+            Spacer()
+            
+            if timeLeft.value == 0 {
+                Text("Now")
+                    .font(.system(size: 36, weight: .regular, design: .rounded))
+                    .foregroundColor(.white)
+                    .shadow(radius: 3)
+            } else {
+                Text("\(timeLeft.value)")
+                    .font(.system(size: 36, weight: .regular, design: .rounded))
+                    .foregroundColor(.white)
+                    .shadow(radius: 3)
+                
+                Spacer()
+                
+                Text("\(timeLeft.unit) Until")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(.white)
+                    .shadow(radius: 3)
             }
         }
-        .edgesIgnoringSafeArea(.all)
-        .widgetBackgroundClear()
+        .padding()
     }
 }
 
@@ -138,7 +218,6 @@ extension View {
     }
 }
 
-
 extension Date {
     var formattedLong: String {
         let formatter = DateFormatter()
@@ -146,31 +225,34 @@ extension Date {
         return formatter.string(from: self)
     }
     
-    func daysRemaining(to futureDate: Date) -> Int {
+    func timeRemaining(to futureDate: Date) -> (value: Int, unit: String) {
         let calendar = Calendar.current
-        let startOfToday = calendar.startOfDay(for: Date())
-        let startOfFuture = calendar.startOfDay(for: futureDate)
+        let components = calendar.dateComponents([.day, .hour, .minute, .second], from: self, to: futureDate)
         
-        let components = calendar.dateComponents([.day], from: startOfToday, to: startOfFuture)
-        return components.day ?? 0
+        if let days = components.day, days > 0 {
+            return (days, "Days")
+        } else if let hours = components.hour, hours > 0 {
+            return (hours, "Hours")
+        } else if let minutes = components.minute, minutes > 0 {
+            return (minutes, "Minutes")
+        } else if let seconds = components.second, seconds > 0 {
+            return (seconds, "Seconds")
+        } else {
+            return (0, "")
+        }
     }
 }
 
-
-
 extension String {
-    /// Convert ISO string ("yyyy-MM-dd'T'HH:mm:ssZ" or with milliseconds) to Date
     var asISODate: Date? {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         
-        // Try with milliseconds first
         formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSZ"
         if let date = formatter.date(from: self) {
             return date
         }
         
-        // Fallback without milliseconds
         formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ssZ"
         return formatter.date(from: self)
     }
@@ -184,9 +266,9 @@ struct CountdownWidget: Widget {
         StaticConfiguration(kind: kind, provider: Provider()) { entry in
             CountdownWidgetEntryView(entry: entry)
         }
-        .contentMarginsDisabled() // Here
-        .configurationDisplayName("Camping Countdown")
-        .description("Shows your camping countdown with photo.")
+        .contentMarginsDisabled()
+        .configurationDisplayName("Event Countdown")
+        .description("Shows your event countdown with photo.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
