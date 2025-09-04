@@ -5,15 +5,17 @@ import android.content.pm.PackageManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
 
 class MainActivity : FlutterActivity() {
-    private val channelName = "dynamic_icon_channel"
+    private val iconChannelName = "dynamic_icon_channel"
+    private val appGroupChannelName = "app_group_storage"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
         MethodChannel(
-            flutterEngine.dartExecutor.binaryMessenger, channelName
+            flutterEngine.dartExecutor.binaryMessenger, iconChannelName
         ).setMethodCallHandler { call, result ->
             when (call.method) {
                 "changeIcon" -> {
@@ -24,6 +26,25 @@ class MainActivity : FlutterActivity() {
 
                 "getCurrentIcon" -> {
                     result.success(getCurrentIcon())
+                }
+
+                else -> result.notImplemented()
+            }
+        }
+
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger, appGroupChannelName
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "getAppGroupPath" -> {
+                    try {
+                        val filesDir: File = applicationContext.filesDir
+                        result.success(filesDir.absolutePath)
+                    } catch (e: Exception) {
+                        result.error(
+                            "PATH_ERROR", "Unable to get app group path", e.localizedMessage
+                        )
+                    }
                 }
 
                 else -> result.notImplemented()
