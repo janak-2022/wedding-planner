@@ -2233,4 +2233,8 @@ class Dutch implements Translation {
 
   @override
   String get infoGuestAccommodations => '';
+
+  @override
+  String get infoBudgetPayment =>
+      '💳 Add the payment plan with due date and status for this expense. This way you’ll always see what has already been paid and when the next payment is expected.';
 }

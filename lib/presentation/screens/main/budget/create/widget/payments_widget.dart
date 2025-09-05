@@ -21,7 +21,10 @@ class PaymentsWidget extends StatelessWidget {
               ),
             ),
             SizedBox(width: 4),
-            InfoIconWidget(size: 16),
+            InfoIconWidget(
+              size: 16,
+              tooltip: context.strings.infoBudgetPayment,
+            ),
           ],
         ),
         SizedBox(height: 10),

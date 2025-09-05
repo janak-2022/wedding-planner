@@ -1396,4 +1396,6 @@ abstract interface class Translation {
   String get infoGuestRelationships;
 
   String get infoGuestAccommodations;
+
+  String get infoBudgetPayment;
 }
