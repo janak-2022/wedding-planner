@@ -135,13 +135,22 @@ class _TemplatesWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 20),
-              Text(
-                context.strings.chooseTemplate,
-                style: context.textStyles.textStyle16.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+              Row(
+                children: [
+                  Text(
+                    context.strings.chooseTemplate,
+                    style: context.textStyles.textStyle16.copyWith(
+                      fontWeight: FontWeight.w600,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  SizedBox(width: 4),
+                  InfoIconWidget(
+                    size: 16,
+                    tooltip: context.strings.infoTimetableChooseTemplate,
+                  ),
+                ],
               ),
               SizedBox(height: 10),
               FlexibleGridViewPlus<Timetable>.builder(

@@ -2237,4 +2237,8 @@ class German implements Translation {
   @override
   String get infoBudgetPayment =>
       '💳 Add the payment plan with due date and status for this expense. This way you’ll always see what has already been paid and when the next payment is expected.';
+
+  @override
+  String get infoTimetableChooseTemplate =>
+      '🕒 Pick a ready-made template to quickly create your wedding day schedule . You can then adjust it to your own needs. You can also create your own Timetable from scratch.';
 }

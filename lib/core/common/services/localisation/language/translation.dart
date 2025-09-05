@@ -1398,4 +1398,6 @@ abstract interface class Translation {
   String get infoGuestAccommodations;
 
   String get infoBudgetPayment;
+
+  String get infoTimetableChooseTemplate;
 }
