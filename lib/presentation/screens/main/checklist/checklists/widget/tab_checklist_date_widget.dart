@@ -226,8 +226,16 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                                   height: 1,
                                 ),
                               ),
-                              const SizedBox(width: 6),
-                              InfoIconWidget(size: 16),
+                              ...!widget.item.hasAnyDueDate
+                                  ? [
+                                      const SizedBox(width: 6),
+                                      InfoIconWidget(
+                                        size: 16,
+                                        message:
+                                            context.strings.infoChecklistDate,
+                                      ),
+                                    ]
+                                  : [],
                               Spacer(),
                               Transform.rotate(
                                 angle: snapshot ? math.pi / 2 : -math.pi / 2,

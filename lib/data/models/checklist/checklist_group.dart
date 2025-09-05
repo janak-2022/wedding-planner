@@ -2,7 +2,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'checklist_group.freezed.dart';
-
 part 'checklist_group.g.dart';
 
 @freezed
@@ -35,4 +34,6 @@ abstract class ChecklistGroup with _$ChecklistGroup {
   List<String> getSelectedIds(){
     return checklists.where((e) => e.selected).map((e) => e.id).toList();
   }
+
+  bool get hasAnyDueDate => checklists.any((e) => e.dueDate != null);
 }

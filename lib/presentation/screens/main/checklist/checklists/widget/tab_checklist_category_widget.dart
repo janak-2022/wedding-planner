@@ -232,6 +232,17 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                                   height: 1,
                                 ),
                               ),
+                              ...widget.item.groupName.isEmpty
+                                  ? [
+                                      const SizedBox(width: 6),
+                                      InfoIconWidget(
+                                        size: 16,
+                                        message: context
+                                            .strings
+                                            .infoChecklistCategory,
+                                      ),
+                                    ]
+                                  : [],
                               Spacer(),
                               Transform.rotate(
                                 angle: snapshot ? math.pi / 2 : -math.pi / 2,
