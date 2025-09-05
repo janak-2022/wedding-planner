@@ -1,4 +1,5 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:initialKeyguardLayout="@layout/countdown_widget_small"
     android:initialLayout="@layout/countdown_widget_small"
     android:minWidth="48dp"
     android:minHeight="48dp"

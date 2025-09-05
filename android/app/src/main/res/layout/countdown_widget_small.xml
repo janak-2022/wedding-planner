@@ -15,7 +15,8 @@
         android:layout_alignParentBottom="true"
         android:background="@android:color/black"
         android:contentDescription="@string/todo"
-        android:scaleType="centerCrop" />
+        android:scaleType="centerCrop"
+        android:src="@drawable/placeholder" />
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -24,7 +25,8 @@
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:background="#80000000">
+        android:background="#80000000"
+        android:padding="20dp">
 
         <TextView
             android:id="@+id/title"
@@ -32,13 +34,13 @@
             android:layout_height="wrap_content"
             android:layout_alignParentTop="true"
             android:layout_centerHorizontal="true"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="20dp"
-            android:textAlignment="center"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="2"
+            android:text="Wedding Ceremony"
             android:textColor="@android:color/white"
-            android:textSize="12sp"
-            tools:text="Camping at Joshua" />
+            android:textSize="22sp"
+            tools:text="Wedding Ceremony" />
 
         <TextView
             android:id="@+id/countdown"
@@ -46,13 +48,12 @@
             android:layout_height="wrap_content"
             android:layout_above="@+id/subtitle"
             android:layout_below="@+id/title"
-            android:layout_centerInParent="true"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp"
+            android:layout_centerHorizontal="true"
             android:gravity="center"
+            android:text="20"
             android:textColor="@android:color/white"
-            android:textSize="40sp"
-            tools:text="13" />
+            android:textSize="64sp"
+            tools:text="20" />
 
         <TextView
             android:id="@+id/subtitle"
@@ -60,11 +61,9 @@
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
             android:layout_centerHorizontal="true"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginBottom="20dp"
+            android:text="Days Until"
             android:textColor="@android:color/white"
-            android:textSize="12sp"
+            android:textSize="22sp"
             tools:text="Hours Until" />
 
     </RelativeLayout>

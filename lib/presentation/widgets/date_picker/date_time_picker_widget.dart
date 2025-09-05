@@ -48,10 +48,17 @@ class DateTimePickerWidget extends StatelessWidget {
     return format.format(dateTime);
   }
 
+  DateTime getInitialDate() {
+    final now = DateTime.now();
+    return (selected == null || (!enablePastDates && selected!.isBefore(now)))
+        ? now
+        : selected!;
+  }
+
   Future<void> _showDateTimePickerDialog(BuildContext context) async {
     final date = await showDatePicker(
       context: context,
-      initialDate: selected ?? DateTime.now(),
+      initialDate: getInitialDate(),
       firstDate: enablePastDates ? DateTime(2000) : DateTime.now(),
       lastDate: DateTime(DateTime.now().year + 20),
     );
