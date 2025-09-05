@@ -72,7 +72,7 @@ struct CountdownWidgetEntryView: View {
     let entry: SimpleEntry
     
     var timeLeft: (value: Int, unit: String) {
-        entry.date.timeRemaining(to: entry.targetDate) // ✅ uses refresh date vs target date
+        entry.date.timeRemaining(to: entry.targetDate)
     }
     
     var body: some View {
@@ -88,27 +88,41 @@ struct CountdownWidgetEntryView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .clipped()
                 }
+            } else {
+                Image("placeholder")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .clipped()
             }
             
             VStack {
                 LinearGradient(
                     gradient: Gradient(colors: [
-                        Color.black.opacity(0.3),
-                        Color.black.opacity(0.3),
-                        Color.black.opacity(0.3),
+                        Color.black.opacity(0.5),
+                        Color.black.opacity(0.5),
+                        Color.black.opacity(0.5),
                     ]),
                     startPoint: .bottom,
                     endPoint: .top
                 )
             }
-            
-            switch family {
-            case .systemMedium:
-                mediumView
-            case .systemSmall:
-                smallView
-            default:
-                Text("Not supported")
+            if(entry.title.isEmpty){
+                Text("No Event")
+                    .font(.system(size: 36, weight: .regular, design: .rounded))
+                    .multilineTextAlignment(.center)
+                    .foregroundColor(.white)
+                    .opacity(0.5)
+                    .shadow(radius: 3).padding(20)
+            } else {
+                switch family {
+                case .systemMedium:
+                    mediumView
+                case .systemSmall:
+                    smallView
+                default:
+                    Text("Not supported")
+                }
             }
         }
         .edgesIgnoringSafeArea(.all)
@@ -125,53 +139,58 @@ struct CountdownWidgetEntryView: View {
             Spacer()
             Spacer()
             Spacer()
-          
-                if timeLeft.value == 0 {
-                    Text("Now")
+            if timeLeft.value == 0 {
+                HStack {
+                    Text("🎉")
                         .font(.system(size: 48, weight: .regular))
                         .foregroundColor(.white)
                         .minimumScaleFactor(0.5)
                         .lineLimit(1)
-                } else {
-                    HStack {
-                        Text("\(timeLeft.value)")
-                            .font(.system(size: 48, weight: .regular))
-                            .foregroundColor(.white)
-                            .minimumScaleFactor(0.5)
-                            .lineLimit(1)
-                        Spacer()
-                        Text(entry.title)
-                            .font(.system(size: 22, weight: .regular))
-                            .foregroundColor(.white)
-                            .multilineTextAlignment(.trailing)
-                            .lineLimit(2)
-                    }
-                }
-                
-                Spacer()
-                
-//                VStack(alignment: .trailing, spacing: 6) {
-//                   
-//                    
-//                 
-//                }
-                HStack{
-                    if timeLeft.value != 0 {
-                        Text("\(timeLeft.unit) Until")
-                            .font(.system(size: 18, weight: .regular))
-                            .foregroundColor(.white)
-                    }
                     Spacer()
-                    Text(entry.targetDate.formattedLong)
+                    Text(entry.title)
+                        .font(.system(size: 22, weight: .regular))
+                        .foregroundColor(.white)
+                        .multilineTextAlignment(.trailing)
+                        .lineLimit(2)
+                }
+            } else {
+                HStack {
+                    Text("\(timeLeft.value)")
+                        .font(.system(size: 48, weight: .regular))
+                        .foregroundColor(.white)
+                        .minimumScaleFactor(0.5)
+                        .lineLimit(1)
+                    Spacer()
+                    Text(entry.title)
+                        .font(.system(size: 22, weight: .regular))
+                        .foregroundColor(.white)
+                        .multilineTextAlignment(.trailing)
+                        .lineLimit(2)
+                }
+            }
+            
+            Spacer()
+            HStack{
+                if timeLeft.value != 0 {
+                    Text("\(timeLeft.unit) Until")
+                        .font(.system(size: 18, weight: .regular))
+                        .foregroundColor(.white)
+                } else {
+                    Text("It’s Time!")
                         .font(.system(size: 18, weight: .regular))
                         .foregroundColor(.white)
                 }
+                Spacer()
+                Text(entry.targetDate.formattedLong)
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(.white)
+            }
             Spacer()
             Spacer()
             
-            }.padding(.horizontal, 20)
-       
-           
+        }.padding(.horizontal, 20)
+        
+        
     }
     
     var smallView: some View {
@@ -184,8 +203,13 @@ struct CountdownWidgetEntryView: View {
             Spacer()
             
             if timeLeft.value == 0 {
-                Text("Now")
+                Text("🎉")
                     .font(.system(size: 36, weight: .regular, design: .rounded))
+                    .foregroundColor(.white)
+                    .shadow(radius: 3)
+                Spacer()
+                Text("It’s Time!")
+                    .font(.system(size: 18, weight: .regular))
                     .foregroundColor(.white)
                     .shadow(radius: 3)
             } else {
@@ -193,9 +217,7 @@ struct CountdownWidgetEntryView: View {
                     .font(.system(size: 36, weight: .regular, design: .rounded))
                     .foregroundColor(.white)
                     .shadow(radius: 3)
-                
                 Spacer()
-                
                 Text("\(timeLeft.unit) Until")
                     .font(.system(size: 18, weight: .regular))
                     .foregroundColor(.white)
