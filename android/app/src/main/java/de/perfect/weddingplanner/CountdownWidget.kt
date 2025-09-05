@@ -81,22 +81,41 @@ fun updateAppWidget(
 fun updateAppWidgetCommon(context: Context, views: RemoteViews): RemoteViews {
     val data = HomeWidgetPlugin.getData(context)
 
-    val date = data.getString("date", "")?.parseIsoToDate() ?: Date()
-    val cover = File("${context.filesDir}${File.separator}${data.getString("cover", "")}")
+    val title = data.getString("title", "") ?: ""
 
-    if (cover.exists()) {
-        views.setImageViewBitmap(R.id.cover, BitmapFactory.decodeFile(cover.absolutePath))
-    }
+    if (title.isNotEmpty()) {
+        val date = data.getString("date", "")?.parseIsoToDate() ?: Date()
+        val cover = File("${context.filesDir}${File.separator}${data.getString("cover", "")}")
 
-    views.setTextViewText(R.id.title, data.getString("title", ""))
+        if (cover.exists()) {
+            views.setImageViewBitmap(R.id.cover, BitmapFactory.decodeFile(cover.absolutePath))
+        }
 
-    timeRemaining(date).let {
-        views.setTextViewText(R.id.countdown, it.first.toString())
-        views.setTextViewText(R.id.subtitle, "${it.second} Until")
-    }
+        views.setTextViewText(R.id.title, title)
 
-    if (views.layoutId == R.layout.countdown_widget_medium) {
-        views.setTextViewText(R.id.date, date.toLongDateString())
+        timeRemaining(date).let {
+            if (it.first > 0) {
+                views.setTextViewText(R.id.countdown, it.first.toString())
+                views.setTextViewText(R.id.subtitle, "${it.second} Until")
+            } else {
+                views.setTextViewText(R.id.countdown, "\uD83C\uDF89")
+                views.setTextViewText(R.id.subtitle, "It’s Time!")
+            }
+        }
+
+        if (views.layoutId == R.layout.countdown_widget_medium) {
+            views.setTextViewText(R.id.date, date.toLongDateString())
+        }
+        views.setTextViewText(R.id.message, "")
+    } else {
+        views.setTextViewText(R.id.title, "")
+        views.setTextViewText(R.id.countdown, "")
+        views.setTextViewText(R.id.subtitle, "")
+
+        if (views.layoutId == R.layout.countdown_widget_medium) {
+            views.setTextViewText(R.id.date, "")
+        }
+        views.setTextViewText(R.id.message, "No Event")
     }
 
     return views
