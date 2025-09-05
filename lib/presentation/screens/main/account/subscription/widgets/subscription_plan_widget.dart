@@ -47,10 +47,19 @@ class SubscriptionPlanWidget extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    Text(
-                      item.details.subtitle,
-                      style: context.textStyles.textStyle12.copyWith(
-                        fontWeight: FontWeight.w600,
+                    SizedBox(
+                      height: 36,
+                      child: Text(
+                        item.details.subtitle,
+                        style: context.textStyles.textStyle12.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        strutStyle: const StrutStyle(
+                          forceStrutHeight: true,
+                          height: 1.2,
+                        ),
                       ),
                     ),
                     SizedBox(height: 20),
@@ -92,13 +101,12 @@ class SubscriptionPlanWidget extends StatelessWidget {
                     ),
                     SizedBox(height: 50),
                     ProfileBuilderWidget(
-                        builder: (context, data) =>
-                            ButtonWidget.elevated(
-                              text: context.strings.choosePlan,
-                              autoResize: false,
-                              onPressed: () =>
-                                  cubit.productPurchase(context, item, data.id),
-                            )
+                      builder: (context, data) => ButtonWidget.elevated(
+                        text: context.strings.choosePlan,
+                        autoResize: false,
+                        onPressed: () =>
+                            cubit.productPurchase(context, item, data.id),
+                      ),
                     ),
                     SizedBox(height: 10),
                   ],
