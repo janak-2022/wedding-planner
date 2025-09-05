@@ -6,7 +6,11 @@ import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
-class HomeWidgetService {
+class WidgetService {
+  const WidgetService(this._preference);
+
+  final PreferenceManager _preference;
+
   static const String _appGroup = 'group.de.perfect.weddingplanner';
 
   // 🔹 Two Android widget class names
@@ -22,7 +26,15 @@ class HomeWidgetService {
     await HomeWidget.setAppGroupId(_appGroup);
   }
 
-  Future<void> updateCountdown({required Countdown countdown}) async {
+  Future<void> updateDefault(Countdown? countdown) async {
+    if (!await _preference.isWidgetEnabled()) {
+      if (countdown != null && countdown.title.isNotEmpty) {
+        await updateWidget(countdown);
+      }
+    }
+  }
+
+  Future<void> updateWidget(Countdown countdown) async {
     try {
       logger.fine('🔄 Starting widget update...');
 
@@ -44,6 +56,8 @@ class HomeWidgetService {
         iOSName: _iOSWidgetName,
         androidName: _androidWidgetMedium,
       );
+
+      await _preference.setWidgetEnabled(true);
 
       logger.fine('✅ Widget update completed');
     } catch (e) {
@@ -98,8 +112,10 @@ class HomeWidgetService {
     }
   }
 
-  Future<void> disableCountdown() async {
-    await HomeWidget.saveWidgetData<bool>('countdown_enabled', false);
+  Future<void> clearCountdown() async {
+    await HomeWidget.saveWidgetData('cover', null);
+    await HomeWidget.saveWidgetData('title', null);
+    await HomeWidget.saveWidgetData('date', null);
 
     // 🔹 Disable both Android widgets + iOS widget
     await HomeWidget.updateWidget(

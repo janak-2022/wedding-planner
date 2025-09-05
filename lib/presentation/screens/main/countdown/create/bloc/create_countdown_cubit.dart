@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:go_router/go_router.dart';
-import 'package:home_widget/home_widget.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_countdown_cubit.freezed.dart';
@@ -16,14 +15,14 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
     this._createCountdownUC,
     this._updateCountdownUC,
     this._deleteCountdownUC,
-    this._homeWidgetService,
+    this._widgetService,
   ) : super(const CreateCountdownState.initial());
 
   final GetCountdownUC _getCountdownUC;
   final CreateCountdownUC _createCountdownUC;
   final UpdateCountdownUC _updateCountdownUC;
   final DeleteCountdownUC _deleteCountdownUC;
-  final HomeWidgetService _homeWidgetService;
+  final WidgetService _widgetService;
 
   final formKey = GlobalKey<FormState>();
 
@@ -126,9 +125,9 @@ class CreateCountdownCubit extends Cubit<CreateCountdownState> {
 
   Future<void> _onShowCountdownWidget(Countdown? data) async {
     if (data != null && data.widget == true) {
-      await _homeWidgetService.updateCountdown(countdown: data);
+      await _widgetService.updateWidget(data);
     } else {
-      await _homeWidgetService.disableCountdown();
+      await _widgetService.clearCountdown();
     }
   }
 }

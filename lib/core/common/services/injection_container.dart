@@ -406,7 +406,7 @@ void _diPresentations() {
   _registerSingleton(() => CategoriesCubit(sl()));
 
   // Home Cubit
-  _registerFactory(() => HomeCubit(sl()));
+  _registerFactory(() => HomeCubit(sl(), sl()));
 
   // CheckList Cubit
   _registerFactory(() => ChecklistCubit(sl(), sl(), sl(), sl(), sl()));
@@ -436,7 +436,9 @@ void _diPresentations() {
   _registerFactory(() => AnalyticsCubit(sl(), sl(), sl(), sl()));
 
   // Profile Cubit
-  _registerSingleton(() => ProfileCubit(sl(), sl(), sl(), sl(), sl(), sl()));
+  _registerSingleton(() {
+    return ProfileCubit(sl(), sl(), sl(), sl(), sl(), sl(), sl());
+  });
 
   // Timetable Cubit
   _registerFactory(() => TimetablesCubit(sl(), sl()));
@@ -455,7 +457,7 @@ void _diPresentations() {
   _registerFactory(() => FeedbackCubit(sl()));
   _registerFactory(() => FeatureRequestCubit(sl()));
   _registerFactory(() => NotificationCubit());
-  _registerSingleton(() => HomeWidgetService());
+  _registerSingleton(() => WidgetService(sl()));
   _registerFactory(() => SubscriptionCubit(sl(), sl()));
 
   _registerSingleton(() => SubscriptionCubit(sl(), sl()));

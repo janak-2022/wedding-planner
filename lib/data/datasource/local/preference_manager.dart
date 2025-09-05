@@ -30,6 +30,7 @@ class PreferenceManager {
   static const String _prefBudgetTutorial = 'budget-tutorial';
   static const String _prefSupplierTutorial = 'supplier-tutorial';
   static const String _prefLoginParams = 'login-params';
+  static const String _prefWidget = 'widget-enabled';
 
   final SharedPreferencesAsync _preferences;
 
@@ -249,6 +250,14 @@ class PreferenceManager {
       case ScreenTag.supplier:
         return _prefSupplierTutorial;
     }
+  }
+
+  Future<bool> isWidgetEnabled() async {
+    return await _getBoolPref(_prefWidget, defValue: false);
+  }
+
+  Future<void> setWidgetEnabled(bool value) async {
+    await _setPref(_prefWidget, value, _prefTypeBool);
   }
 
   Future<void> logout() async {

@@ -8,9 +8,11 @@ part 'home_cubit.freezed.dart';
 part 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
-  HomeCubit(this._getHomeUC) : super(const HomeState.initial());
+  HomeCubit(this._getHomeUC, this._widgetService)
+    : super(const HomeState.initial());
 
   final GetHomeUC _getHomeUC;
+  final WidgetService _widgetService;
 
   void init(BuildContext context) => _getHomePage();
 
@@ -21,7 +23,8 @@ class HomeCubit extends Cubit<HomeState> {
 
     (await _getHomeUC()).fold(
       (error) => emit(HomeState.failed()),
-      (response) {
+      (response) async {
+        await _widgetService.updateDefault(response.data?.countdown);
         emit(HomeState.success(response.data ?? HomeData()));
       },
     );

@@ -15,6 +15,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     this._deleteAccountUC,
     this._getLocalProfileUC,
     this._authManager,
+    this._widgetService,
   ) : super(const ProfileState.initial());
 
   final LogoutUC _logoutUc;
@@ -23,6 +24,7 @@ class ProfileCubit extends Cubit<ProfileState> {
   final DeleteAccountUC _deleteAccountUC;
   final GetLocalProfileUC _getLocalProfileUC;
   final SocialAuthManager _authManager;
+  final WidgetService _widgetService;
 
   final name = TextEditingController();
   final phone = MobileController();
@@ -187,6 +189,7 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   Future<void> onPerformLogout(BuildContext context) async {
+    await _widgetService.clearCountdown();
     await _authManager.signOut();
     if (!(state is _Initial)) {
       emit(ProfileState.initial());
