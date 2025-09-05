@@ -554,7 +554,7 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
 
             final name = item.name.isNotEmpty
                 ? item.name
-                : context.strings.others;
+                : context.strings.notAssigned;
 
             return ContainerWidget(
               background: Colors.white,
