@@ -2212,4 +2212,25 @@ class German implements Translation {
   @override
   String get infoChecklistCategory =>
       '📂 Tasks without a category land here. Add a category to stay structured – for example, “budget”, “venue” or “outfits”.';
+
+  @override
+  String get infoGuestTags =>
+      '🏷️ Add tags to guests for extra details and easy grouping. For example: “VIP”, “needs hotel”, or “gives speech”. This helps you manage preferences so no detail gets lost.';
+
+  @override
+  String get infoGuestEvents =>
+      '🎉 Select which additional events this guest will attend – also smaller occasions like the bachelor(ette) party, or wedding breakfast. This helps you manage RSVPs and plan each event smoothly.';
+
+  @override
+  String get infoGuestTables =>
+      '🍽️ Add a new table with a set capacity and assign guests to it for clear seating plans.';
+
+  @override
+  String get infoGuestMenus => '';
+
+  @override
+  String get infoGuestRelationships => '';
+
+  @override
+  String get infoGuestAccommodations => '';
 }

@@ -4,7 +4,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestRelationshipsWidget extends StatelessWidget {
-  const GuestRelationshipsWidget({required this.notifier, this.editable = true});
+  const GuestRelationshipsWidget({
+    required this.notifier,
+    this.editable = true,
+  });
 
   final ValueNotifier<DropDown?> notifier;
   final bool editable;
@@ -30,9 +33,16 @@ class GuestRelationshipsWidget extends StatelessWidget {
                     Spacer(),
                     editable
                         ? InkWell(
-                            child: SvgPicture.asset(AppIcons.icEditDropdown, width: 18, height: 18),
+                            child: SvgPicture.asset(
+                              AppIcons.icEditDropdown,
+                              width: 18,
+                              height: 18,
+                            ),
                             onTap: () {
-                              _showRelationshipBottomSheetDialog(context, item: item);
+                              _showRelationshipBottomSheetDialog(
+                                context,
+                                item: item,
+                              );
                             },
                           )
                         : SizedBox.shrink(),
@@ -51,7 +61,9 @@ class GuestRelationshipsWidget extends StatelessWidget {
               bottomWidget: editable
                   ? AddTextButtonInfoWidget(
                       text: context.strings.addNewRelationship,
-                      onPressed: () => _showRelationshipBottomSheetDialog(context),
+                      tooltip: context.strings.infoGuestRelationships,
+                      onPressed: () =>
+                          _showRelationshipBottomSheetDialog(context),
                     )
                   : null,
             );
@@ -61,7 +73,10 @@ class GuestRelationshipsWidget extends StatelessWidget {
     );
   }
 
-  Future<void> _showRelationshipBottomSheetDialog(BuildContext context, {DropDown? item}) async {
+  Future<void> _showRelationshipBottomSheetDialog(
+    BuildContext context, {
+    DropDown? item,
+  }) async {
     final result = await showFixedHeightBottomSheetDialog<DropDown>(
       context,
       fixedHeight: 250,
@@ -80,7 +95,8 @@ class _RelationshipCreateWidget extends StatefulWidget {
   final DropDown? item;
 
   @override
-  State<_RelationshipCreateWidget> createState() => _RelationshipCreateWidgetState();
+  State<_RelationshipCreateWidget> createState() =>
+      _RelationshipCreateWidgetState();
 }
 
 class _RelationshipCreateWidgetState extends State<_RelationshipCreateWidget> {
@@ -118,7 +134,9 @@ class _RelationshipCreateWidgetState extends State<_RelationshipCreateWidget> {
                   widget.item != null
                       ? context.strings.editRelationship
                       : context.strings.addNewRelationship,
-                  style: context.textStyles.textStyle22.copyWith(fontWeight: FontWeight.w700),
+                  style: context.textStyles.textStyle22.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 SizedBox(height: 16),
                 InputTextWidget(
@@ -141,7 +159,10 @@ class _RelationshipCreateWidgetState extends State<_RelationshipCreateWidget> {
                   onPressed: () {
                     if (formKey.currentState?.validate() ?? false) {
                       if (widget.item == null) {
-                        cubit.onCreateRelationship(context, name: name.text.trim());
+                        cubit.onCreateRelationship(
+                          context,
+                          name: name.text.trim(),
+                        );
                       } else {
                         cubit.onUpdateRelationship(
                           context,

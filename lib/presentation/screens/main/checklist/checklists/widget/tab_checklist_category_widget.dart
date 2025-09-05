@@ -237,7 +237,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                                       const SizedBox(width: 6),
                                       InfoIconWidget(
                                         size: 16,
-                                        message: context
+                                        tooltip: context
                                             .strings
                                             .infoChecklistCategory,
                                       ),

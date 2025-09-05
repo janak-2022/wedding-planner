@@ -17,11 +17,20 @@ class GuestEventsWidget extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              context.strings.events,
-              style: context.textStyles.textStyle16.copyWith(
-                fontWeight: FontWeight.w600,
-              ),
+            Row(
+              children: [
+                Text(
+                  context.strings.events,
+                  style: context.textStyles.textStyle16.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                SizedBox(width: 4),
+                InfoIconWidget(
+                  size: 18,
+                  tooltip: context.strings.infoGuestEvents,
+                ),
+              ],
             ),
             SizedBox(height: 6),
             Wrap(
@@ -159,6 +168,7 @@ class _EventsDropDownWidget extends StatelessWidget {
           },
           bottomWidget: AddTextButtonInfoWidget(
             text: context.strings.addNewEvent,
+            tooltip: context.strings.infoGuestEvents,
             onPressed: () => _onOpenEventDetails(context),
           ),
           customButton: _AddEventButton(

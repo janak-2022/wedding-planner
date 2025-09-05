@@ -61,7 +61,7 @@ class AssignTaskWidget extends StatelessWidget {
                     InfoIconWidget(
                       size: 16,
                       color: Theme.of(context).primaryColorDark,
-                      message: context.strings.infoChecklistAssign,
+                      tooltip: context.strings.infoChecklistAssign,
                     ),
                   ],
                 ),

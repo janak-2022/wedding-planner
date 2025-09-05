@@ -71,6 +71,7 @@ class GuestAccommodationsWidget extends StatelessWidget {
               bottomWidget: editable
                   ? AddTextButtonInfoWidget(
                       text: context.strings.addNewAccommodation,
+                      tooltip: context.strings.infoGuestAccommodations,
                       onPressed: () => _showAccommodationDialog(context),
                     )
                   : null,

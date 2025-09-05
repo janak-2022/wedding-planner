@@ -162,7 +162,8 @@ class _GuestDetailsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return expandable
         ? LabelSectionWidget(
-            title: (snapshot) => snapshot ? context.strings.less : context.strings.more,
+            title: (snapshot) =>
+                snapshot ? context.strings.less : context.strings.more,
             foreground: Colors.white,
             background: Theme.of(context).primaryColor,
             autoWidth: true,
@@ -180,7 +181,7 @@ class _GuestDetailsWidget extends StatelessWidget {
                 SizedBox(height: 10),
                 GuestEventsWidget(events: events),
                 SizedBox(height: 16),
-                TagsWidget(tags: tags),
+                TagsWidget(tags: tags, info: context.strings.infoGuestTags),
                 SizedBox(height: 10),
               ],
             ),
@@ -198,7 +199,7 @@ class _GuestDetailsWidget extends StatelessWidget {
               SizedBox(height: 10),
               GuestEventsWidget(events: events),
               SizedBox(height: 16),
-              TagsWidget(tags: tags),
+              TagsWidget(tags: tags, info: context.strings.infoGuestTags),
               SizedBox(height: 10),
             ],
           );

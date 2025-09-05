@@ -2,14 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class AddTextButtonInfoWidget extends StatelessWidget {
-  final String text;
-  final VoidCallback? onPressed;
 
   const AddTextButtonInfoWidget({
     super.key,
     required this.text,
+    this.tooltip = '',
     this.onPressed,
   });
+
+  final String text;
+  final String tooltip;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +33,7 @@ class AddTextButtonInfoWidget extends StatelessWidget {
           const SizedBox(width: 6),
           Text(text),
           const SizedBox(width: 6),
-          InfoIconWidget(size: 18),
+          InfoIconWidget(size: 18, tooltip: tooltip),
         ],
       ),
     );

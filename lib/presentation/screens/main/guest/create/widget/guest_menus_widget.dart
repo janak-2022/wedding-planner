@@ -56,6 +56,7 @@ class GuestMenusWidget extends StatelessWidget {
               bottomWidget: editable
                   ? AddTextButtonInfoWidget(
                       text: context.strings.addNewMenu,
+                      tooltip: context.strings.infoGuestMenus,
                       onPressed: () => _showMenuBottomSheetDialog(context),
                     )
                   : null,

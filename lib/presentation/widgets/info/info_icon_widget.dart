@@ -6,16 +6,16 @@ class InfoIconWidget extends StatelessWidget {
     super.key,
     required this.size,
     this.color,
-    this.message = '',
+    this.tooltip = '',
   });
 
-  final String message;
+  final String tooltip;
   final double size;
   final Color? color;
 
   void _showInfoAlert(BuildContext context) {
-    if (message.isNotEmpty) {
-      showTooltipInformationDialog(context, message: message);
+    if (tooltip.isNotEmpty) {
+      showTooltipInformationDialog(context, message: tooltip);
     }
   }
 

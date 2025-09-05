@@ -27,7 +27,7 @@ class TagsWidget extends StatelessWidget {
                   ),
                 ),
                 SizedBox(width: 4),
-                InfoIconWidget(size: 18, message: info),
+                InfoIconWidget(size: 18, tooltip: info),
               ],
             ),
             SizedBox(height: 6),
@@ -167,6 +167,7 @@ class _TagsDropDownWidget extends StatelessWidget {
           },
           bottomWidget: AddTextButtonInfoWidget(
             text: context.strings.addNewTag,
+            tooltip: context.strings.infoGuestTags,
             onPressed: () => _showTagBottomSheetDialog(context),
           ),
           customButton: _AddTagButton(

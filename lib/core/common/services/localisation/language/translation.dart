@@ -1384,4 +1384,16 @@ abstract interface class Translation {
   String get infoChecklistDate;
 
   String get infoChecklistCategory;
+
+  String get infoGuestTags;
+
+  String get infoGuestEvents;
+
+  String get infoGuestTables;
+
+  String get infoGuestMenus;
+
+  String get infoGuestRelationships;
+
+  String get infoGuestAccommodations;
 }

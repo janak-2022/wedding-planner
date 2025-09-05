@@ -34,7 +34,7 @@ class TitleContainerWidget extends StatelessWidget {
               ),
               SizedBox(width: 4),
               infoButton
-                  ? InfoIconWidget(size: 16, message: info)
+                  ? InfoIconWidget(size: 16, tooltip: info)
                   : SizedBox.shrink(),
             ],
           ),
