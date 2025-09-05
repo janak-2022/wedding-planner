@@ -153,7 +153,7 @@ class _CodeWidget extends StatelessWidget {
         TextButton.icon(
           label: Text(context.strings.doYouHaveAnyInvitationCode),
           iconAlignment: IconAlignment.end,
-          icon: InfoIconWidget(size: 16, onTap: () {}),
+          icon: InfoIconWidget(size: 16),
           style: TextButton.styleFrom(foregroundColor: AppColors.cTextDark),
           onPressed: () {
             showInvitationInformationDialog(
@@ -174,7 +174,7 @@ class _CodeWidget extends StatelessWidget {
         TextButton.icon(
           label: Text(context.strings.doYouHaveAnyReferralCode),
           iconAlignment: IconAlignment.end,
-          icon: InfoIconWidget(size: 16, onTap: () {}),
+          icon: InfoIconWidget(size: 16),
           style: TextButton.styleFrom(foregroundColor: AppColors.cTextDark),
           onPressed: () {
             showInvitationInformationDialog(

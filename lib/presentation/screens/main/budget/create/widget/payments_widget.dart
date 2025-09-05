@@ -21,7 +21,7 @@ class PaymentsWidget extends StatelessWidget {
               ),
             ),
             SizedBox(width: 4),
-            InfoIconWidget(size: 16, onTap: () {}),
+            InfoIconWidget(size: 16),
           ],
         ),
         SizedBox(height: 10),

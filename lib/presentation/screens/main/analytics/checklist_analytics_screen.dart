@@ -77,13 +77,13 @@ class _AnalyticsContentWidget extends StatelessWidget {
           TitleContainerWidget(
             title: context.strings.status,
             subTitle: '${context.strings.totalTask}: ${data.totalChecklist}',
-            onInfoTap: () {},
+            infoButton: true,
             content: _AnalyticsStatusWidget(data: data.distinctStatus),
           ),
           SizedBox(height: 10),
           TitleContainerWidget(
             title: context.strings.priority,
-            onInfoTap: () {},
+            infoButton: true,
             content: _AnalyticsPriorityWidget(data: data.distinctPriority),
           ),
           SizedBox(height: 10),
@@ -93,7 +93,7 @@ class _AnalyticsContentWidget extends StatelessWidget {
           SizedBox(height: 10),
           TitleContainerWidget(
             title: context.strings.category,
-            onInfoTap: () {},
+            infoButton: true,
             content: _AnalyticsCategoryWidget(data: data.distinctCategory),
           ),
           SizedBox(height: 10),
@@ -257,7 +257,7 @@ class _AnalyticsOverdueWidget extends StatelessWidget {
               ),
             ),
             SizedBox(width: 4),
-            InfoIconWidget(size: 16, onTap: () {}),
+            InfoIconWidget(size: 16),
             SizedBox(height: 10),
           ],
         ),
@@ -388,7 +388,7 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
                       TextButton.icon(
                         label: Text(context.strings.date),
                         iconAlignment: IconAlignment.end,
-                        icon: InfoIconWidget(size: 16, onTap: () {}),
+                        icon: InfoIconWidget(size: 16),
                         style: TextButton.styleFrom(
                           foregroundColor: AppColors.cTextDark,
                         ),
@@ -539,7 +539,7 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
               ),
             ),
             SizedBox(width: 4),
-            InfoIconWidget(size: 16, onTap: () {}),
+            InfoIconWidget(size: 16),
             SizedBox(height: 10),
           ],
         ),

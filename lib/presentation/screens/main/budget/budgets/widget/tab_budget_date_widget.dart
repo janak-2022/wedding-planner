@@ -228,7 +228,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                                 ),
                               ),
                               const SizedBox(width: 6),
-                              InfoIconWidget(size: 16, onTap: () {}),
+                              InfoIconWidget(size: 16),
                               Spacer(),
                               Transform.rotate(
                                 angle: snapshot ? math.pi / 2 : -math.pi / 2,

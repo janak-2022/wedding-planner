@@ -73,13 +73,13 @@ class _AnalyticsContentWidget extends StatelessWidget {
           SizedBox(height: 10),
           TitleContainerWidget(
             title: context.strings.inviteStatus,
-            onInfoTap: () {},
+            infoButton: true,
             content: _AnalyticsInviteStatusWidget(data: data.distinctStatus),
           ),
           SizedBox(height: 10),
           TitleContainerWidget(
             title: context.strings.guestsRelationship,
-            onInfoTap: () {},
+            infoButton: true,
             content: _AnalyticsGuestsRelationshipWidget(
               data: data.distinctRelationship,
             ),
@@ -87,19 +87,19 @@ class _AnalyticsContentWidget extends StatelessWidget {
           SizedBox(height: 10),
           TitleContainerWidget(
             title: context.strings.ageGroup,
-            onInfoTap: () {},
+            infoButton: true,
             content: _AnalyticsAgeGroupWidget(data: data.distinctAgeGroup),
           ),
           SizedBox(height: 10),
           TitleContainerWidget(
             title: context.strings.menu,
-            onInfoTap: () {},
+            infoButton: true,
             content: _AnalyticsMenuWidget(data: data.distinctMenu),
           ),
           SizedBox(height: 10),
           TitleContainerWidget(
             title: context.strings.gender,
-            onInfoTap: () {},
+            infoButton: true,
             content: _AnalyticsGenderWidget(data: data.distinctGender),
           ),
         ],

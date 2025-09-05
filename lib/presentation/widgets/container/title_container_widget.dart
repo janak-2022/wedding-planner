@@ -7,13 +7,15 @@ class TitleContainerWidget extends StatelessWidget {
     required this.title,
     this.subTitle = '',
     required this.content,
-    this.onInfoTap,
+    this.info = '',
+    this.infoButton = false,
   });
 
   final String title;
   final String subTitle;
   final Widget content;
-  final VoidCallback? onInfoTap;
+  final String info;
+  final bool infoButton;
 
   @override
   Widget build(BuildContext context) {
@@ -31,8 +33,8 @@ class TitleContainerWidget extends StatelessWidget {
                 ),
               ),
               SizedBox(width: 4),
-              onInfoTap != null
-                  ? InfoIconWidget(size: 16, onTap: () => onInfoTap?.call())
+              infoButton
+                  ? InfoIconWidget(size: 16, message: info)
                   : SizedBox.shrink(),
             ],
           ),

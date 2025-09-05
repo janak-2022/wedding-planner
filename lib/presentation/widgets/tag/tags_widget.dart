@@ -5,8 +5,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class TagsWidget extends StatelessWidget {
-  const TagsWidget({super.key, required this.tags});
+  const TagsWidget({super.key, required this.tags, this.info = ''});
 
+  final String info;
   final ValueNotifier<List<DropDown>> tags;
 
   @override
@@ -26,7 +27,7 @@ class TagsWidget extends StatelessWidget {
                   ),
                 ),
                 SizedBox(width: 4),
-                InfoIconWidget(size: 18, onTap: () {}),
+                InfoIconWidget(size: 18, message: info),
               ],
             ),
             SizedBox(height: 6),
@@ -51,7 +52,9 @@ class TagsWidget extends StatelessWidget {
                       foregroundColor: Theme.of(context).primaryColorDark,
                       onSelect: (value) {
                         if (value != null) {
-                          final index = tags.value.indexWhere((e) => e.id == value.id);
+                          final index = tags.value.indexWhere(
+                            (e) => e.id == value.id,
+                          );
                           if (index == -1) {
                             tags.value = [...snapshot, value];
                           } else {
@@ -109,7 +112,8 @@ class _TagChip extends StatelessWidget {
             style: IconButton.styleFrom(
               iconSize: 20,
               backgroundColor: Colors.transparent,
-              foregroundColor: foregroundColor ?? Theme.of(context).primaryColor,
+              foregroundColor:
+                  foregroundColor ?? Theme.of(context).primaryColor,
               padding: EdgeInsets.symmetric(vertical: 4, horizontal: 6),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -272,7 +276,9 @@ class _TagCreateWidgetState extends State<_TagCreateWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  widget.item != null ? context.strings.editTag : context.strings.addNewTag,
+                  widget.item != null
+                      ? context.strings.editTag
+                      : context.strings.addNewTag,
                   style: context.textStyles.textStyle22.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -351,7 +357,9 @@ class TagsBuilderWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(26),
                   border: Border.all(
                     width: 1.2,
-                    color: borderColor ?? Theme.of(context).primaryColor.getColorShade(4),
+                    color:
+                        borderColor ??
+                        Theme.of(context).primaryColor.getColorShade(4),
                   ),
                 ),
                 padding: EdgeInsets.symmetric(vertical: 2, horizontal: 10),

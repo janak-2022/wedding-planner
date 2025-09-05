@@ -75,7 +75,7 @@ class _AnalyticsContentWidget extends StatelessWidget {
           SizedBox(height: 10),
           TitleContainerWidget(
             title: context.strings.status,
-            onInfoTap: () {},
+            infoButton: true,
             content: _AnalyticsStatusWidget(data: data.distinctStatus),
           ),
           SizedBox(height: 10),
@@ -83,7 +83,7 @@ class _AnalyticsContentWidget extends StatelessWidget {
           SizedBox(height: 10),
           TitleContainerWidget(
             title: context.strings.category,
-            onInfoTap: () {},
+            infoButton: true,
             content: _AnalyticsCategoryWidget(data: data.distinctCategory),
           ),
           SizedBox(height: 10),
@@ -236,7 +236,7 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
                       TextButton.icon(
                         label: Text(context.strings.date),
                         iconAlignment: IconAlignment.end,
-                        icon: InfoIconWidget(size: 16, onTap: () {}),
+                        icon: InfoIconWidget(size: 16),
                         style: TextButton.styleFrom(foregroundColor: AppColors.cTextDark),
                         onPressed: () {
                           showInvitationInformationDialog(

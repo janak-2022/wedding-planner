@@ -4,7 +4,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class AssignTaskWidget extends StatelessWidget {
-  const AssignTaskWidget({required this.task, this.editable = true, this.onInvite});
+  const AssignTaskWidget({
+    required this.task,
+    this.editable = true,
+    this.onInvite,
+  });
 
   final bool editable;
   final ValueNotifier<DropDown?> task;
@@ -57,7 +61,7 @@ class AssignTaskWidget extends StatelessWidget {
                     InfoIconWidget(
                       size: 16,
                       color: Theme.of(context).primaryColorDark,
-                      onTap: (){},
+                      message: context.strings.infoChecklistAssign,
                     ),
                   ],
                 ),

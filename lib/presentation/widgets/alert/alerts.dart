@@ -172,6 +172,18 @@ Future<bool?> showInvitationInformationDialog(
   );
 }
 
+Future<bool?> showTooltipInformationDialog(
+  BuildContext context, {
+  required String message,
+}) {
+  return showInformationDialog(
+    context,
+    title: context.strings.information,
+    message: message,
+    positiveLabel: context.strings.okay,
+  );
+}
+
 Future<bool?> showResetConfirmationDialog(
   BuildContext context, {
   required String message,

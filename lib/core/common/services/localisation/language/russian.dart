@@ -2196,4 +2196,20 @@ class Russian implements Translation {
 
   @override
   String get viewAllPlans => 'View All Plans';
+
+  @override
+  String get infoChecklistTags =>
+      '🏷️ You can add tags to organize your tasks your way. For example, use tags like “ceremony” or “to buy” so you can quickly filter later.';
+
+  @override
+  String get infoChecklistAssign =>
+      '👥 You can assign this task to someone in your planning team. They’ll be notified and you’ll see who is responsible – e.g. “John takes care of flowers”.';
+
+  @override
+  String get infoChecklistDate =>
+      '📅 This section shows all tasks without a date. Add a due date so it appears in your timeline – for example, “book photographer by March 10”.';
+
+  @override
+  String get infoChecklistCategory =>
+      '📂 Tasks without a category land here. Add a category to stay structured – for example, “budget”, “venue” or “outfits”.';
 }

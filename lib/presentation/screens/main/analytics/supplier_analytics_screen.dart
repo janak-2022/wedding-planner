@@ -75,7 +75,7 @@ class _AnalyticsContentWidget extends StatelessWidget {
           SizedBox(height: 10),
           TitleContainerWidget(
             title: context.strings.rating,
-            onInfoTap: () {},
+            infoButton: true,
             content: _AnalyticsRatingWidget(
               data: data.distinctRating,
             ),
@@ -83,13 +83,13 @@ class _AnalyticsContentWidget extends StatelessWidget {
           SizedBox(height: 10),
           TitleContainerWidget(
             title: context.strings.status,
-            onInfoTap: () {},
+            infoButton: true,
             content: _AnalyticsStatusWidget(data: data.distinctStatus),
           ),
           SizedBox(height: 10),
           TitleContainerWidget(
             title: context.strings.category,
-            onInfoTap: () {},
+            infoButton: true,
             content: _AnalyticsCategoryWidget(data: data.distinctCategory),
           ),
           SizedBox(height: 10),

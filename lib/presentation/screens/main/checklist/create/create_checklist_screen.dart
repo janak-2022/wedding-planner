@@ -83,7 +83,10 @@ class _CreateChecklistScreenState extends State<CreateChecklistScreen> {
                       },
                     ),
                     SizedBox(height: 10),
-                    TagsWidget(tags: cubit.tags),
+                    TagsWidget(
+                      tags: cubit.tags,
+                      info: context.strings.infoChecklistTags,
+                    ),
                     SizedBox(height: 16),
                     SubtaskWidget(subtask: cubit.subtasks),
                     SizedBox(height: 32),

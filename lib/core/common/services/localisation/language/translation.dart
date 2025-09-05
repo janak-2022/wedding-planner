@@ -1376,4 +1376,12 @@ abstract interface class Translation {
   String get never;
 
   String get viewAllPlans;
+
+  String get infoChecklistTags;
+
+  String get infoChecklistAssign;
+
+  String get infoChecklistDate;
+
+  String get infoChecklistCategory;
 }

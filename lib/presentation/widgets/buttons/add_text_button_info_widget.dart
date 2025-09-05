@@ -30,7 +30,7 @@ class AddTextButtonInfoWidget extends StatelessWidget {
           const SizedBox(width: 6),
           Text(text),
           const SizedBox(width: 6),
-          InfoIconWidget(size: 18, onTap: () {}),
+          InfoIconWidget(size: 18),
         ],
       ),
     );
