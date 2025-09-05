@@ -66,20 +66,35 @@ Future<bool?> showBuyPremiumAlert(BuildContext context) async {
               ),
             ),
             SizedBox(height: 20),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _CheckItemWidget(title: context.strings.rsvpManagement),
-                  SizedBox(height: 10),
-                  _CheckItemWidget(title: context.strings.monthlyNewsletters),
-                  SizedBox(height: 10),
-                  _CheckItemWidget(title: context.strings.tenCategories),
-                  SizedBox(height: 10),
-                  _CheckItemWidget(title: context.strings.budgetTrackers),
-                ],
-              ),
+            ListView.separated(
+              itemCount: context.strings.premiumFeatures.length,
+              shrinkWrap: true,
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              physics: NeverScrollableScrollPhysics(),
+              separatorBuilder: (_, _) => SizedBox(height: 10),
+              itemBuilder: (context, index) {
+                return Row(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.check_rounded,
+                      color: Theme.of(context).primaryColor,
+                      size: 20,
+                    ),
+                    SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        context.strings.premiumFeatures[index],
+                        style: context.textStyles.textStyle12.copyWith(
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.cTextLight,
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
             ),
             SizedBox(height: 30),
             Padding(

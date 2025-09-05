@@ -1195,13 +1195,7 @@ abstract interface class Translation {
 
   String get upgradeToPremiumMessage;
 
-  String get rsvpManagement;
-
-  String get monthlyNewsletters;
-
-  String get tenCategories;
-
-  String get budgetTrackers;
+  List<String> get premiumFeatures;
 
   String get update;
 

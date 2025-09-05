@@ -20,7 +20,9 @@ class SubscriptionsScreen extends StatelessWidget {
                 onRetry: () => cubit.getSubscriptions(),
               ),
             ),
-            success: (items) => _SubscriptionsWidget(items: items),
+            success: (items) => SingleChildScrollView(
+              child: _SubscriptionsWidget(items: items),
+            ),
             orElse: () => SizedBox.shrink(),
           );
         },
@@ -118,22 +120,18 @@ class _SubscriptionsWidgetState extends State<_SubscriptionsWidget>
             onPageChanged: (index, reason) => _tabController?.animateTo(index),
           ),
         ),
-        Expanded(
-          child: Center(
-            child: TextButton.icon(
-              onPressed: () => cubit.restorePurchase(),
-              iconAlignment: IconAlignment.start,
-              label: Text(context.strings.restorePurchase),
-              icon: Icon(Icons.refresh),
-              style: TextButton.styleFrom(
-                foregroundColor: Colors.blueAccent,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                textStyle: context.textStyles.textStyle16.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-                padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-              ),
+        TextButton.icon(
+          onPressed: () => cubit.restorePurchase(),
+          iconAlignment: IconAlignment.start,
+          label: Text(context.strings.restorePurchase),
+          icon: Icon(Icons.refresh),
+          style: TextButton.styleFrom(
+            foregroundColor: Colors.blueAccent,
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            textStyle: context.textStyles.textStyle16.copyWith(
+              fontWeight: FontWeight.w600,
             ),
+            padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
           ),
         ),
       ],

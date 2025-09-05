@@ -1875,23 +1875,20 @@ class Spanish implements Translation {
   String get totalEarning => 'Total Earning';
 
   @override
-  String get upgradeToPremium => 'Upgrade to Premium';
+  String get upgradeToPremium => 'Unlock Premium ✨';
 
   @override
-  String get upgradeToPremiumMessage =>
-      'Remove restrictions, ads and unlock all premium features. Please update now.';
+  String get upgradeToPremiumMessage => 'Plan your wedding without limits.';
 
   @override
-  String get rsvpManagement => 'RSVP Management';
-
-  @override
-  String get monthlyNewsletters => 'Monthly newsletters';
-
-  @override
-  String get tenCategories => '10 Categories';
-
-  @override
-  String get budgetTrackers => 'Budget trackers, Guests lists, and vendor';
+  List<String> get premiumFeatures => [
+    'Ad-free experience',
+    'Unlimited entries (checklists, suppliers & budgets)',
+    'Unlimited timelines & activities',
+    'Excel & PDF export / import',
+    'Collaborate with selective rights',
+    'Countdown images without watermark',
+  ];
 
   @override
   String get update => 'Update';
@@ -2087,7 +2084,7 @@ class Spanish implements Translation {
 
   @override
   String get subscriptionHeader =>
-      'Enjoy all our feature by subscribing regularly';
+      'Upgrade to Premium – Plan without limits 💍';
 
   @override
   String get mostPopular => '★ Most Popular';
