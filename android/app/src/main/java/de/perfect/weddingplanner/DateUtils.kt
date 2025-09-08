@@ -7,7 +7,7 @@ import java.util.TimeZone
 
 fun String.parseIsoToDate(): Date? {
     return try {
-        val isoFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
+        val isoFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.getDefault())
         isoFormat.timeZone = TimeZone.getTimeZone("UTC")
         isoFormat.parse(this)
     } catch (e: Exception) {
