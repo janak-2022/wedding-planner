@@ -164,6 +164,23 @@ extension DateTimeExt on DateTime {
   DateTime getYearEndDate() {
     return DateTime(year + 1, month, day, hour, minute, second);
   }
+
+  DateTime? copy() {
+    try {
+      return DateTime(
+        year,
+        month,
+        day,
+        hour,
+        minute,
+        second,
+        millisecond,
+        microsecond,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
 }
 
 extension DurationExtensions on Duration {

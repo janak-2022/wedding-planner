@@ -75,7 +75,7 @@ class _HomeContainerWidget extends StatelessWidget {
     return ProfileBuilderWidget(
       builder: (context, data) {
         final cover = this.data.countdown?.cover ?? data.wedding?.cover ?? '';
-        final date = this.data.countdown?.date ?? data.wedding?.weddingDate;
+        final date = this.data.countdown?.safeDate ?? data.wedding?.weddingDate;
 
         return NestedScrollView(
           headerSliverBuilder: (_, _) {

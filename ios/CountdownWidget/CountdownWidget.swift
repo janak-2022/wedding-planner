@@ -25,7 +25,7 @@ struct Provider: TimelineProvider {
         print("📅 Got raw date string from Flutter: \(dateString)")
         
         // Parse event date
-        let parsedDate = dateString.asISODate ?? Date()
+        let parsedDate = dateString.toLocalDate()
         
         return SimpleEntry(date: Date(), targetDate: parsedDate, title: title, cover: fileURL?.path ?? "")
     }
@@ -266,17 +266,12 @@ extension Date {
 }
 
 extension String {
-    var asISODate: Date? {
+    func toLocalDate() -> Date {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
-        
-        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSZ"
-        if let date = formatter.date(from: self) {
-            return date
-        }
-        
-        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ssZ"
-        return formatter.date(from: self)
+        formatter.timeZone = TimeZone.current // Treat as local time
+        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSS"
+        return formatter.date(from: self) ?? Date()
     }
 }
 
