@@ -24,6 +24,8 @@ abstract interface class GuestDataSource {
   Future<BaseResponse> resetGuests();
 
   Future<PaginationData<Guest>> searchGuest(PaginationParams params);
+
+  Future<List<Gift>> getGifts();
 }
 
 class GuestDataSourceImpl implements GuestDataSource {
@@ -219,6 +221,21 @@ class GuestDataSourceImpl implements GuestDataSource {
         statusCode: response.status,
         message: response.message,
       );
+    } on ApiException {
+      rethrow;
+    } on NetworkException {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<Gift>> getGifts() async {
+    try {
+      final response = await request(_networkInfo, () {
+        return _apis.getGifts(PaginationParams());
+      });
+
+      return response.data?.docs ?? [];
     } on ApiException {
       rethrow;
     } on NetworkException {

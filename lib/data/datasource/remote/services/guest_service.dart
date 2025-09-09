@@ -54,4 +54,9 @@ abstract class GuestService {
     @Query(qkLimit) int limit,
     @Body() PaginationParams params,
   );
+
+  @POST(epGuestsGifts)
+  Future<HttpResponse<GenericResponse<PaginationData<Gift>>>> getGifts(
+    @Body() PaginationParams params,
+  );
 }
