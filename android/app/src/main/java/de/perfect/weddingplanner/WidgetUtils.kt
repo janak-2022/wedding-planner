@@ -83,16 +83,14 @@ fun timeRemaining(futureDate: Date): Pair<Int, String> {
     if (diffMillis <= 0) return Pair(0, "")
 
     val days = TimeUnit.MILLISECONDS.toDays(diffMillis).toInt()
-    if (days > 0) return Pair(days, "Days")
+    if (days > 0) return Pair(days, if (days == 1) "Day" else "Days")
 
     val hours = TimeUnit.MILLISECONDS.toHours(diffMillis).toInt()
-    if (hours > 0) return Pair(hours, "Hours")
+    if (hours > 0) return Pair(hours, if (hours == 1) "Hour" else "Hours")
 
     val minutes = TimeUnit.MILLISECONDS.toMinutes(diffMillis).toInt()
-    if (minutes > 0) return Pair(minutes, "Minutes")
+    if (minutes > 0) return Pair(minutes, if (minutes == 1) "Minute" else "Minutes")
 
-    val seconds = TimeUnit.MILLISECONDS.toSeconds(diffMillis).toInt()
-    if (seconds > 0) return Pair(seconds, "Seconds")
-
-    return Pair(0, "")
+    // Return 1 minute for less than a minute remaining or greater than 0 seconds
+    return Pair(1, "Minute")
 }
