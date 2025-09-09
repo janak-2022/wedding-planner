@@ -8,7 +8,7 @@ import java.util.TimeZone
 fun String.parseIsoToDate(): Date? {
     return try {
         val isoFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.getDefault())
-        isoFormat.timeZone = TimeZone.getTimeZone("UTC")
+        isoFormat.timeZone = TimeZone.getDefault()
         isoFormat.parse(this)
     } catch (e: Exception) {
         e.printStackTrace()
@@ -17,6 +17,6 @@ fun String.parseIsoToDate(): Date? {
 }
 
 fun Date.toLongDateString(): String {
-    val formatter = SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault())
+    val formatter = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
     return formatter.format(this)
 }
