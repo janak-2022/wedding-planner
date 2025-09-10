@@ -3,33 +3,22 @@ package de.perfect.weddingplanner
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
-import android.content.Intent
 
 /**
  * Base class for countdown widgets.
  * Subclasses only need to provide a layoutId.
  */
 abstract class BaseCountdownWidget(private val layoutId: Int) : AppWidgetProvider() {
-
     override fun onUpdate(context: Context, widgetManager: AppWidgetManager, widgetIds: IntArray) {
-        CountdownWidgetUpdater.startForegroundUpdates(context, this::class.java)
-        CountdownWidgetUpdater.maybeScheduleBackgroundAlarm(context, this::class.java)
+        CountdownWidgetUpdater.startUpdate(context)
 
         for (widgetId in widgetIds) {
             updateAppWidget(context, widgetManager, widgetId, layoutId)
         }
     }
 
-    override fun onReceive(context: Context, intent: Intent) {
-        super.onReceive(context, intent)
-        if (intent.action == CountdownWidgetUpdater.ACTION_COUNTDOWN_UPDATE) {
-            CountdownWidgetUpdater.updateWidgetAndStopIfFinished(context, this::class.java)
-        }
-    }
-
     override fun onDisabled(context: Context) {
-        CountdownWidgetUpdater.stopForegroundUpdates(this::class.java)
-        CountdownWidgetUpdater.cancelBackgroundAlarm(context, this::class.java)
+        CountdownWidgetUpdater.stopUpdate(context)
     }
 }
 

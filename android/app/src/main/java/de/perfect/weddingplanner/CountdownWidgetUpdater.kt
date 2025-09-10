@@ -9,102 +9,139 @@ import android.content.Context
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import es.antonborri.home_widget.HomeWidgetPlugin
 import java.util.concurrent.TimeUnit
 
 object CountdownWidgetUpdater {
 
+    private const val TAG = "CountdownWidgetUpdater"
+
     const val ACTION_COUNTDOWN_UPDATE = "de.perfect.weddingplanner.ACTION_COUNTDOWN_UPDATE"
+    private const val PENDING_INTENT_ID = 1001
 
-    private val handlerMap = mutableMapOf<Class<*>, Handler>()
-    private val runnableMap = mutableMapOf<Class<*>, Runnable>()
+    private var handler: Handler? = null
+    private var runnable: Runnable? = null
 
-    /** Foreground per-second updates */
-    fun startForegroundUpdates(context: Context, widgetClass: Class<*>) {
-        stopForegroundUpdates(widgetClass)
+    /** Start both foreground and background updates */
+    fun startUpdate(context: Context) {
+        val data = HomeWidgetPlugin.getData(context)
+        val remaining = data.getString("date", "")?.parseIsoToDate()?.remainingTime() ?: return
 
-        val handler = Handler(Looper.getMainLooper())
-        val runnable = object : Runnable {
+        if (remaining.finished) {
+            stopUpdate(context)
+            return
+        }
+
+        if (remaining.toMillis() <= TimeUnit.HOURS.toMillis(1)) {
+            Log.d(TAG, "Frequent updates started (≤1h remaining)")
+            startForeground(context)
+            scheduleBackgroundAlarm(context)
+        } else {
+            stopUpdate(context)
+        }
+    }
+
+    /** Stop both foreground and background updates */
+    fun stopUpdate(context: Context) {
+        Log.d(TAG, "Updates stopped")
+        stopForeground()
+        cancelBackgroundAlarm(context)
+    }
+
+    /** Foreground updates every minute */
+    private fun startForeground(context: Context) {
+        stopForeground()
+
+        if (handler == null) {
+            handler = Handler(Looper.getMainLooper())
+        }
+
+        runnable = object : Runnable {
             override fun run() {
-                updateWidgetAndStopIfFinished(context, widgetClass)
-                handler.postDelayed(this, 60_000L)
+                if (updateWidgetsAndStopIfFinished(context)) {
+                    handler?.postDelayed(this, TimeUnit.MINUTES.toMillis(1))
+                }
             }
         }
 
-        handlerMap[widgetClass] = handler
-        runnableMap[widgetClass] = runnable
-        handler.post(runnable)
+        handler?.post(runnable!!)
+
+        Log.d(TAG, "Foreground updates started")
     }
 
-    fun stopForegroundUpdates(widgetClass: Class<*>) {
-        runnableMap[widgetClass]?.let { handlerMap[widgetClass]?.removeCallbacks(it) }
-        runnableMap.remove(widgetClass)
-        handlerMap.remove(widgetClass)
+    private fun stopForeground() {
+        runnable?.let { handler?.removeCallbacks(it) }
+        runnable = null
+        handler = null
+        Log.d(TAG, "Foreground updates stopped")
     }
 
-    /** Schedule background alarm only if event is < 1 hour away */
-    fun maybeScheduleBackgroundAlarm(context: Context, widgetClass: Class<*>) {
-        cancelBackgroundAlarm(context, widgetClass)
-
-        val data = HomeWidgetPlugin.getData(context)
-        val date = data.getString("date", "")?.parseIsoToDate() ?: return
-
-        val totalMillis = timeRemaining(date).toMillis()
-        if (totalMillis in 1..TimeUnit.HOURS.toMillis(1)) {
-            scheduleBackgroundAlarm(context, widgetClass)
-        }
-    }
-
-    /** Background alarm: repeats every minute safely, layoutId passed via Intent */
+    /** Background alarm every minute */
     @SuppressLint("ShortAlarm")
-    private fun scheduleBackgroundAlarm(context: Context, widgetClass: Class<*>) {
-        val intent = Intent(context, widgetClass).apply { action = ACTION_COUNTDOWN_UPDATE }
+    private fun scheduleBackgroundAlarm(context: Context) {
+        cancelBackgroundAlarm(context)
+
+        val intent = Intent(context, CountdownWidgetReceiver::class.java).apply {
+            action = ACTION_COUNTDOWN_UPDATE
+        }
 
         val pendingIntent = PendingIntent.getBroadcast(
             context,
-            widgetClass.hashCode(),
+            PENDING_INTENT_ID,
             intent,
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
 
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        val triggerAt = System.currentTimeMillis() + 60_000L
 
-        alarmManager.setInexactRepeating(AlarmManager.RTC_WAKEUP, triggerAt, 60_000L, pendingIntent)
+        alarmManager.setInexactRepeating(
+            AlarmManager.RTC_WAKEUP,
+            System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(1),
+            TimeUnit.MINUTES.toMillis(1),
+            pendingIntent
+        )
+
+        Log.d(TAG, "Background alarm scheduled")
     }
 
-    fun cancelBackgroundAlarm(context: Context, widgetClass: Class<*>) {
+    private fun cancelBackgroundAlarm(context: Context) {
+        val intent = Intent(context, CountdownWidgetReceiver::class.java).apply {
+            action = ACTION_COUNTDOWN_UPDATE
+        }
+
         val pendingIntent = PendingIntent.getBroadcast(
             context,
-            widgetClass.hashCode(),
-            Intent(context, widgetClass),
+            PENDING_INTENT_ID,
+            intent,
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
+
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         alarmManager.cancel(pendingIntent)
+        pendingIntent.cancel()
+
+        Log.d(TAG, "Background alarm canceled")
     }
 
-    fun updateWidgetAndStopIfFinished(context: Context, widgetClass: Class<*>) {
-        val layoutId = when (widgetClass) {
-            CountdownWidgetSmall::class.java -> R.layout.countdown_widget_small
-            CountdownWidgetMedium::class.java -> R.layout.countdown_widget_medium
-            else -> return
+    fun updateWidgetsAndStopIfFinished(context: Context): Boolean {
+        val widgetManager = AppWidgetManager.getInstance(context)
+
+        val widgets = listOf(
+            CountdownWidgetSmall::class.java to R.layout.countdown_widget_small,
+            CountdownWidgetMedium::class.java to R.layout.countdown_widget_medium
+        )
+
+        val finished = widgets.all { (widgetClass, layoutId) ->
+            widgetManager.getAppWidgetIds(ComponentName(context, widgetClass)).all {
+                updateAppWidget(context, widgetManager, it, layoutId)
+            }
         }
-
-        val appWidgetManager = AppWidgetManager.getInstance(context)
-        val appWidgetIds = appWidgetManager.getAppWidgetIds(ComponentName(context, widgetClass))
-
-        var finished = true
-
-        for (appWidgetId in appWidgetIds) {
-            finished = updateAppWidget(context, appWidgetManager, appWidgetId, layoutId)
-        }
-
-        println("Finished ${widgetClass.simpleName}: $finished")
 
         if (finished) {
-            stopForegroundUpdates(widgetClass)
-            cancelBackgroundAlarm(context, widgetClass)
+            Log.d(TAG, "Countdown finished → stopping updates")
+            stopUpdate(context)
         }
+        return !finished
     }
 }

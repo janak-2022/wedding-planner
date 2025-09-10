@@ -5,11 +5,13 @@ import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
+import android.util.Log
 import android.widget.RemoteViews
 import es.antonborri.home_widget.HomeWidgetPlugin
 import java.io.File
 import java.util.Date
-import java.util.concurrent.TimeUnit
+
+private const val TAG = "WidgetUtils"
 
 fun updateAppWidget(
     context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int, layoutId: Int
@@ -30,7 +32,7 @@ fun updateAppWidget(
 
         finished
     } catch (e: Exception) {
-        e.printStackTrace()
+        Log.e(TAG, "updateAppWidget failed", e)
         false
     }
 }
@@ -50,8 +52,8 @@ fun updateAppWidgetCommon(context: Context, views: RemoteViews): Boolean {
 
         views.setTextViewText(R.id.title, title)
 
-        val remaining = timeRemaining(date)
-        println("Time Remaining: ${remaining.days}d ${remaining.hours}h ${remaining.minutes}m ${remaining.seconds}s")
+        val remaining = date.remainingTime()
+        Log.d(TAG, remaining.toString())
 
 
         return if (!remaining.finished) {
@@ -89,32 +91,18 @@ fun updateAppWidgetCommon(context: Context, views: RemoteViews): Boolean {
     }
 }
 
-fun timeRemaining(futureDate: Date): RemainingTime {
-    val now = Date()
-    var diffMillis = futureDate.time - now.time
-
-    if (diffMillis <= 0) return RemainingTime(finished = true)
-
-    val days = (diffMillis / TimeUnit.DAYS.toMillis(1)).toInt()
-    diffMillis -= TimeUnit.DAYS.toMillis(days.toLong())
-
-    val hours = (diffMillis / TimeUnit.HOURS.toMillis(1)).toInt()
-    diffMillis -= TimeUnit.HOURS.toMillis(hours.toLong())
-
-    val minutes = (diffMillis / TimeUnit.MINUTES.toMillis(1)).toInt()
-    diffMillis -= TimeUnit.MINUTES.toMillis(minutes.toLong())
-
-    /*val seconds = (diffMillis / 1000).toInt()*/
-
-    val finished = days <= 0 && hours <= 0 && minutes <= 0
-
-    return RemainingTime(days, hours, minutes, 0, finished)
-}
-
 data class RemainingTime(
     val days: Int = 0,
     val hours: Int = 0,
     val minutes: Int = 0,
     val seconds: Int = 0,
     val finished: Boolean = false
-)
+) {
+    override fun toString(): String {
+        return if (finished) {
+            "Finished"
+        } else {
+            "Time Remaining → ${days}d ${hours}h ${minutes}m ${seconds}s"
+        }
+    }
+}

@@ -26,12 +26,27 @@ class WidgetService {
     await HomeWidget.setAppGroupId(_appGroup);
   }
 
+  Future<void> invalidateWidget() async {
+    // 🔹 Update both Android widgets + iOS widget
+    await HomeWidget.updateWidget(
+      iOSName: _iOSWidgetName,
+      androidName: _androidWidgetSmall,
+    );
+
+    await HomeWidget.updateWidget(
+      iOSName: _iOSWidgetName,
+      androidName: _androidWidgetMedium,
+    );
+  }
+
   Future<void> updateDefault(Countdown? countdown) async {
     if (!await _preference.isWidgetEnabled()) {
       if (countdown != null && countdown.title.isNotEmpty) {
         await updateWidget(countdown);
+        return;
       }
     }
+    await invalidateWidget();
   }
 
   Future<void> updateWidget(Countdown countdown) async {
@@ -46,17 +61,7 @@ class WidgetService {
 
       logger.fine('💾 Data saved to widget: $cover');
 
-      // 🔹 Update both Android widgets + iOS widget
-      await HomeWidget.updateWidget(
-        iOSName: _iOSWidgetName,
-        androidName: _androidWidgetSmall,
-      );
-
-      await HomeWidget.updateWidget(
-        iOSName: _iOSWidgetName,
-        androidName: _androidWidgetMedium,
-      );
-
+      await invalidateWidget();
       await _preference.setWidgetEnabled(true);
 
       logger.fine('✅ Widget update completed');
