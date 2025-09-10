@@ -13,10 +13,10 @@ import java.util.concurrent.TimeUnit
 
 fun updateAppWidget(
     context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int, layoutId: Int
-) {
-    try {
+): Boolean {
+    return try {
         val views = RemoteViews(context.packageName, layoutId)
-        updateAppWidgetCommon(context, views)
+        val finished = updateAppWidgetCommon(context, views)
 
         val pendingIntent = PendingIntent.getActivity(
             context,
@@ -26,14 +26,16 @@ fun updateAppWidget(
         )
 
         views.setOnClickPendingIntent(android.R.id.background, pendingIntent)
-
         appWidgetManager.updateAppWidget(appWidgetId, views)
+
+        finished
     } catch (e: Exception) {
         e.printStackTrace()
+        false
     }
 }
 
-fun updateAppWidgetCommon(context: Context, views: RemoteViews): RemoteViews {
+fun updateAppWidgetCommon(context: Context, views: RemoteViews): Boolean {
     val data = HomeWidgetPlugin.getData(context)
 
     val title = data.getString("title", "") ?: ""
@@ -48,20 +50,31 @@ fun updateAppWidgetCommon(context: Context, views: RemoteViews): RemoteViews {
 
         views.setTextViewText(R.id.title, title)
 
-        timeRemaining(date).let {
-            if (it.first > 0) {
-                views.setTextViewText(R.id.countdown, it.first.toString())
-                views.setTextViewText(R.id.subtitle, "${it.second} Until")
-            } else {
-                views.setTextViewText(R.id.countdown, "\uD83C\uDF89")
-                views.setTextViewText(R.id.subtitle, "It’s Time!")
-            }
-        }
+        val remaining = timeRemaining(date)
+        println("timeRemaining: ${remaining.days}d ${remaining.hours}h ${remaining.minutes}m ${remaining.seconds}s")
 
-        if (views.layoutId == R.layout.countdown_widget_medium) {
-            views.setTextViewText(R.id.date, date.toLongDateString())
+
+        return if (!remaining.finished) {
+            val (value, unit) = when {
+                remaining.days > 0 -> remaining.days to if (remaining.days == 1) "Day" else "Days"
+                remaining.hours > 0 -> remaining.hours to if (remaining.hours == 1) "Hour" else "Hours"
+                remaining.minutes > 0 -> remaining.minutes to if (remaining.minutes == 1) "Minute" else "Minutes"
+                else -> remaining.seconds to if (remaining.seconds == 1) "Second" else "Seconds"
+            }
+
+            views.setTextViewText(R.id.countdown, value.toString())
+            views.setTextViewText(R.id.subtitle, "$unit Until")
+            false
+        } else {
+            views.setTextViewText(R.id.countdown, "\uD83C\uDF89")
+            views.setTextViewText(R.id.subtitle, "It’s Time!")
+            true
+        }.also {
+            if (views.layoutId == R.layout.countdown_widget_medium) {
+                views.setTextViewText(R.id.date, date.toLongDateString())
+            }
+            views.setTextViewText(R.id.message, "")
         }
-        views.setTextViewText(R.id.message, "")
     } else {
         views.setTextViewText(R.id.title, "")
         views.setTextViewText(R.id.countdown, "")
@@ -71,26 +84,37 @@ fun updateAppWidgetCommon(context: Context, views: RemoteViews): RemoteViews {
             views.setTextViewText(R.id.date, "")
         }
         views.setTextViewText(R.id.message, "No Event")
+
+        return true
     }
-
-    return views
 }
 
-fun timeRemaining(futureDate: Date): Pair<Int, String> {
+fun timeRemaining(futureDate: Date): RemainingTime {
     val now = Date()
-    val diffMillis = futureDate.time - now.time
+    var diffMillis = futureDate.time - now.time
 
-    if (diffMillis <= 0) return Pair(0, "")
+    if (diffMillis <= 0) return RemainingTime(finished = true)
 
-    val days = TimeUnit.MILLISECONDS.toDays(diffMillis).toInt()
-    if (days > 0) return Pair(days, if (days == 1) "Day" else "Days")
+    val days = (diffMillis / TimeUnit.DAYS.toMillis(1)).toInt()
+    diffMillis -= TimeUnit.DAYS.toMillis(days.toLong())
 
-    val hours = TimeUnit.MILLISECONDS.toHours(diffMillis).toInt()
-    if (hours > 0) return Pair(hours, if (hours == 1) "Hour" else "Hours")
+    val hours = (diffMillis / TimeUnit.HOURS.toMillis(1)).toInt()
+    diffMillis -= TimeUnit.HOURS.toMillis(hours.toLong())
 
-    val minutes = TimeUnit.MILLISECONDS.toMinutes(diffMillis).toInt()
-    if (minutes > 0) return Pair(minutes, if (minutes == 1) "Minute" else "Minutes")
+    val minutes = (diffMillis / TimeUnit.MINUTES.toMillis(1)).toInt()
+    diffMillis -= TimeUnit.MINUTES.toMillis(minutes.toLong())
 
-    // Return 1 minute for less than a minute remaining or greater than 0 seconds
-    return Pair(1, "Minute")
+    val seconds = (diffMillis / 1000).toInt()
+
+    val finished = days <= 0 && hours <= 0 && minutes <= 0 && seconds <= 0
+
+    return RemainingTime(days, hours, minutes, seconds, finished)
 }
+
+data class RemainingTime(
+    val days: Int = 0,
+    val hours: Int = 0,
+    val minutes: Int = 0,
+    val seconds: Int = 0,
+    val finished: Boolean = false
+)
