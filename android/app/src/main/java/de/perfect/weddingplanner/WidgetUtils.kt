@@ -51,7 +51,7 @@ fun updateAppWidgetCommon(context: Context, views: RemoteViews): Boolean {
         views.setTextViewText(R.id.title, title)
 
         val remaining = timeRemaining(date)
-        println("timeRemaining: ${remaining.days}d ${remaining.hours}h ${remaining.minutes}m ${remaining.seconds}s")
+        println("Time Remaining: ${remaining.days}d ${remaining.hours}h ${remaining.minutes}m ${remaining.seconds}s")
 
 
         return if (!remaining.finished) {
@@ -104,11 +104,11 @@ fun timeRemaining(futureDate: Date): RemainingTime {
     val minutes = (diffMillis / TimeUnit.MINUTES.toMillis(1)).toInt()
     diffMillis -= TimeUnit.MINUTES.toMillis(minutes.toLong())
 
-    val seconds = (diffMillis / 1000).toInt()
+    /*val seconds = (diffMillis / 1000).toInt()*/
 
-    val finished = days <= 0 && hours <= 0 && minutes <= 0 && seconds <= 0
+    val finished = days <= 0 && hours <= 0 && minutes <= 0
 
-    return RemainingTime(days, hours, minutes, seconds, finished)
+    return RemainingTime(days, hours, minutes, 0, finished)
 }
 
 data class RemainingTime(

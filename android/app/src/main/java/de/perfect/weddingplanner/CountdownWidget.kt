@@ -2,7 +2,6 @@ package de.perfect.weddingplanner
 
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 
@@ -13,7 +12,7 @@ import android.content.Intent
 abstract class BaseCountdownWidget(private val layoutId: Int) : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, widgetManager: AppWidgetManager, widgetIds: IntArray) {
-        CountdownWidgetUpdater.startForegroundUpdates(context, this::class.java, layoutId)
+        CountdownWidgetUpdater.startForegroundUpdates(context, this::class.java)
         CountdownWidgetUpdater.maybeScheduleBackgroundAlarm(context, this::class.java)
 
         for (widgetId in widgetIds) {
@@ -24,11 +23,7 @@ abstract class BaseCountdownWidget(private val layoutId: Int) : AppWidgetProvide
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         if (intent.action == CountdownWidgetUpdater.ACTION_COUNTDOWN_UPDATE) {
-            val widgetManager = AppWidgetManager.getInstance(context)
-            val widgetIds = widgetManager.getAppWidgetIds(ComponentName(context, this::class.java))
-            for (widgetId in widgetIds) {
-                updateAppWidget(context, widgetManager, widgetId, layoutId)
-            }
+            CountdownWidgetUpdater.updateWidgetAndStopIfFinished(context, this::class.java)
         }
     }
 
