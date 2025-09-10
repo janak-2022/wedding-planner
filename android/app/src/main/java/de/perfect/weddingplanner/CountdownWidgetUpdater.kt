@@ -7,7 +7,6 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import es.antonborri.home_widget.HomeWidgetPlugin
@@ -62,6 +61,7 @@ object CountdownWidgetUpdater {
         }
     }
 
+    /** Background alarm: repeats every second, battery-safe, no exact alarm permission needed */
     @SuppressLint("ShortAlarm")
     private fun scheduleBackgroundAlarm(context: Context, widgetClass: Class<*>) {
         val intent = Intent(context, widgetClass).apply { action = ACTION_COUNTDOWN_UPDATE }
@@ -74,17 +74,9 @@ object CountdownWidgetUpdater {
         )
 
         val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        val startAt = System.currentTimeMillis()
+        val triggerAt = System.currentTimeMillis() + 1000L
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            alarmManager.setInexactRepeating(
-                AlarmManager.RTC_WAKEUP, startAt, 1000L, pendingIntent
-            )
-        } else {
-            alarmManager.setRepeating(
-                AlarmManager.RTC_WAKEUP, startAt, 1000L, pendingIntent
-            )
-        }
+        alarmManager.setInexactRepeating(AlarmManager.RTC_WAKEUP, triggerAt, 1000L, pendingIntent)
     }
 
     fun cancelBackgroundAlarm(context: Context, widgetClass: Class<*>) {
