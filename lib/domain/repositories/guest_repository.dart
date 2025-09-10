@@ -24,4 +24,6 @@ abstract interface class GuestRepository {
   ResultFuture<BaseResponse> resetGuests();
 
   ResultFuture<PaginationData<Guest>> searchGuest(PaginationParams params);
+
+  ResultFuture<GiftResponse?> getGifts();
 }

@@ -129,4 +129,16 @@ class GuestRepositoryImpl implements GuestRepository {
       return Left(Failure.fromNetworkException(e));
     }
   }
+
+  @override
+  ResultFuture<GiftResponse?> getGifts() async {
+    try {
+      final result = await _dataSource.getGifts();
+      return Right(result);
+    } on ApiException catch (e) {
+      return Left(Failure.fromApiException(e));
+    } on NetworkException catch (e) {
+      return Left(Failure.fromNetworkException(e));
+    }
+  }
 }

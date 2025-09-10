@@ -92,6 +92,17 @@ class DrawerMenuWidget extends StatelessWidget {
                       },
                     ),
                     _DrawerMenuItemWidget(
+                      label: context.strings.gifts,
+                      icon: AppIcons.icMyEarnings,
+                      activeIcon: AppIcons.icMyEarnings,
+                      selected: context.routeName == RoutesNames.guestGifts,
+                      onMenuTap: () async {
+                        _onThemeChanged(context);
+                        await GuestGiftsRoute().push<void>(context);
+                        _onLoadPreviousTheme();
+                      },
+                    ),
+                    _DrawerMenuItemWidget(
                       label: context.strings.countdown,
                       icon: AppIcons.icCountdown,
                       activeIcon: AppIcons.icCountdown,

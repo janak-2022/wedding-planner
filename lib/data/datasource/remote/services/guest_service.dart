@@ -55,8 +55,6 @@ abstract class GuestService {
     @Body() PaginationParams params,
   );
 
-  @POST(epGuestsGifts)
-  Future<HttpResponse<GenericResponse<PaginationData<Gift>>>> getGifts(
-    @Body() PaginationParams params,
-  );
+  @GET(epGuestsGifts)
+  Future<HttpResponse<GenericResponse<GiftResponse>>> getGifts();
 }

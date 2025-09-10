@@ -72,6 +72,7 @@ class RoutesNames {
   static const String createGuest = "create-guest";
   static const String guestAnalytics = "guest-analytics";
   static const String searchGuest = 'search-guest';
+  static const String guestGifts = 'guest-gifts';
 
   // Budget Routes
   static const String budget = 'budget';
@@ -832,6 +833,22 @@ class SearchGuestRoute extends GoRouteData with _$SearchGuestRoute {
     return BlocProvider(
       create: (context) => sl<SearchGuestCubit>(),
       child: sl<SearchGuestScreen>(),
+    );
+  }
+}
+
+@TypedGoRoute<GuestGiftsRoute>(
+  name: RoutesNames.guestGifts,
+  path: '${RoutesNames.root}${RoutesNames.guestGifts}',
+)
+class GuestGiftsRoute extends GoRouteData with _$GuestGiftsRoute {
+  const GuestGiftsRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<GiftsCubit>(),
+      child: sl<GiftsScreen>(),
     );
   }
 }

@@ -39,11 +39,15 @@ class NoDataFoundWidget extends StatelessWidget {
           ),
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: 12),
-        TextButton(
-          onPressed: onRetry,
-          child: Text(context.strings.retry),
-        ),
+        ...onRetry != null
+            ? [
+                const SizedBox(height: 12),
+                TextButton(
+                  onPressed: onRetry,
+                  child: Text(context.strings.retry),
+                ),
+              ]
+            : [],
       ],
     );
   }

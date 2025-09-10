@@ -2238,4 +2238,17 @@ class German implements Translation {
   @override
   String get infoTimetableChooseTemplate =>
       '🕒 Pick a ready-made template to quickly create your wedding day schedule . You can then adjust it to your own needs. You can also create your own Timetable from scratch.';
+
+  @override
+  String get totalGifts => 'Total Gifts';
+
+  @override
+  String get noGiftsTitle => 'No Gifts Available';
+
+  @override
+  String get noGiftsMessage =>
+      'No gifts have been added yet.\nThey will appear here once available.';
+
+  @override
+  String get totalValue => 'Total Value';
 }

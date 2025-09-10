@@ -25,7 +25,7 @@ abstract interface class GuestDataSource {
 
   Future<PaginationData<Guest>> searchGuest(PaginationParams params);
 
-  Future<List<Gift>> getGifts();
+  Future<GiftResponse?> getGifts();
 }
 
 class GuestDataSourceImpl implements GuestDataSource {
@@ -229,13 +229,11 @@ class GuestDataSourceImpl implements GuestDataSource {
   }
 
   @override
-  Future<List<Gift>> getGifts() async {
+  Future<GiftResponse?> getGifts() async {
     try {
-      final response = await request(_networkInfo, () {
-        return _apis.getGifts(PaginationParams());
-      });
+      final response = await request(_networkInfo, () => _apis.getGifts());
 
-      return response.data?.docs ?? [];
+      return response.data;
     } on ApiException {
       rethrow;
     } on NetworkException {

@@ -111,29 +111,3 @@ Future<bool?> showBuyPremiumAlert(BuildContext context) async {
     ),
   );
 }
-
-class _CheckItemWidget extends StatelessWidget {
-  const _CheckItemWidget({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return TextButton.icon(
-      onPressed: null,
-      icon: Icon(
-        Icons.check_rounded,
-        color: Colors.green,
-      ),
-      label: Text(title),
-      style: TextButton.styleFrom(
-        alignment: Alignment.centerLeft,
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        textStyle: context.textStyles.textStyle12.copyWith(
-          color: AppColors.cTextLight,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
-  }
-}

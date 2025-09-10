@@ -1394,4 +1394,12 @@ abstract interface class Translation {
   String get infoBudgetPayment;
 
   String get infoTimetableChooseTemplate;
+
+  String get totalGifts;
+
+  String get noGiftsTitle;
+
+  String get noGiftsMessage;
+
+  String get totalValue;
 }

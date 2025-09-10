@@ -27,10 +27,6 @@ void _registerFactory<T extends Object>(T Function() factory) {
   sl.registerFactory<T>(factory);
 }
 
-void _registerAsyncSingleton<T extends Object>(Future<T> Function() factory) {
-  sl.registerLazySingletonAsync<T>(factory);
-}
-
 void _diCore() {
   _registerSingleton<NetworkInfo>(() => NetworkInfoImpl());
   _registerSingleton<IapService>(() => IapServiceImpl());
@@ -298,6 +294,7 @@ void _diUseCases() {
   _registerSingleton(() => ResetGuestsUC(sl()));
   _registerSingleton(() => GetGuestAnalyticsUC(sl()));
   _registerSingleton(() => SearchGuestUC(sl()));
+  _registerSingleton(() => GetGiftsUC(sl()));
 
   // Checklist Use Cases
   _registerSingleton(() => GetChecklistsUC(sl()));
@@ -417,6 +414,7 @@ void _diPresentations() {
   _registerFactory(() => GuestsCubit(sl(), sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => CreateGuestCubit(sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => SearchGuestCubit(sl(), sl()));
+  _registerFactory(() => GiftsCubit(sl()));
 
   // Budgets Cubit
   _registerFactory(() => BudgetCubit(sl(), sl(), sl(), sl(), sl(), sl()));
@@ -499,6 +497,7 @@ void _diPresentations() {
   _registerSingleton(CreateGuestScreen.new);
   _registerSingleton(GuestAnalyticsScreen.new);
   _registerSingleton(SearchGuestScreen.new);
+  _registerSingleton(GiftsScreen.new);
 
   // Budget Screen
   _registerSingleton(BudgetScreen.new);
