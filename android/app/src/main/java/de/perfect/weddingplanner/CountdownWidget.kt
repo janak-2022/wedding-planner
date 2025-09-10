@@ -6,74 +6,40 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 
-class CountdownWidgetSmall : AppWidgetProvider() {
-    override fun onUpdate(
-        context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray
-    ) {
-        CountdownWidgetUpdater.startForegroundUpdates(context, CountdownWidgetSmall::class.java)
-        CountdownWidgetUpdater.scheduleBackgroundAlarm(context, CountdownWidgetSmall::class.java)
+/**
+ * Base class for countdown widgets.
+ * Subclasses only need to provide a layoutId.
+ */
+abstract class BaseCountdownWidget(private val layoutId: Int) : AppWidgetProvider() {
 
-        for (appWidgetId in appWidgetIds) {
-            updateAppWidget(context, appWidgetManager, appWidgetId, R.layout.countdown_widget_small)
+    override fun onUpdate(context: Context, widgetManager: AppWidgetManager, widgetIds: IntArray) {
+        CountdownWidgetUpdater.startForegroundUpdates(context, this::class.java, layoutId)
+        CountdownWidgetUpdater.maybeScheduleBackgroundAlarm(context, this::class.java)
+
+        for (widgetId in widgetIds) {
+            updateAppWidget(context, widgetManager, widgetId, layoutId)
         }
     }
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         if (intent.action == CountdownWidgetUpdater.ACTION_COUNTDOWN_UPDATE) {
-            val appWidgetManager = AppWidgetManager.getInstance(context)
-            val appWidgetIds = appWidgetManager.getAppWidgetIds(
-                ComponentName(
-                    context, CountdownWidgetSmall::class.java
-                )
-            )
-            for (appWidgetId in appWidgetIds) {
-                updateAppWidget(
-                    context, appWidgetManager, appWidgetId, R.layout.countdown_widget_small
-                )
+            val widgetManager = AppWidgetManager.getInstance(context)
+            val widgetIds = widgetManager.getAppWidgetIds(ComponentName(context, this::class.java))
+            for (widgetId in widgetIds) {
+                updateAppWidget(context, widgetManager, widgetId, layoutId)
             }
         }
     }
 
     override fun onDisabled(context: Context) {
-        CountdownWidgetUpdater.stopForegroundUpdates(CountdownWidgetSmall::class.java)
-        CountdownWidgetUpdater.cancelBackgroundAlarm(context, CountdownWidgetSmall::class.java)
+        CountdownWidgetUpdater.stopForegroundUpdates(this::class.java)
+        CountdownWidgetUpdater.cancelBackgroundAlarm(context, this::class.java)
     }
 }
 
-class CountdownWidgetMedium : AppWidgetProvider() {
-    override fun onUpdate(
-        context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray
-    ) {
-        CountdownWidgetUpdater.startForegroundUpdates(context, CountdownWidgetMedium::class.java)
-        CountdownWidgetUpdater.scheduleBackgroundAlarm(context, CountdownWidgetMedium::class.java)
+/** Small widget variant */
+class CountdownWidgetSmall : BaseCountdownWidget(R.layout.countdown_widget_small)
 
-        for (appWidgetId in appWidgetIds) {
-            updateAppWidget(
-                context, appWidgetManager, appWidgetId, R.layout.countdown_widget_medium
-            )
-        }
-    }
-
-    override fun onReceive(context: Context, intent: Intent) {
-        super.onReceive(context, intent)
-        if (intent.action == CountdownWidgetUpdater.ACTION_COUNTDOWN_UPDATE) {
-            val appWidgetManager = AppWidgetManager.getInstance(context)
-            val appWidgetIds = appWidgetManager.getAppWidgetIds(
-                ComponentName(
-                    context, CountdownWidgetMedium::class.java
-                )
-            )
-            for (appWidgetId in appWidgetIds) {
-                updateAppWidget(
-                    context, appWidgetManager, appWidgetId, R.layout.countdown_widget_medium
-                )
-            }
-        }
-    }
-
-    override fun onDisabled(context: Context) {
-        CountdownWidgetUpdater.stopForegroundUpdates(CountdownWidgetMedium::class.java)
-        CountdownWidgetUpdater.cancelBackgroundAlarm(context, CountdownWidgetMedium::class.java)
-    }
-}
+/** Medium widget variant */
+class CountdownWidgetMedium : BaseCountdownWidget(R.layout.countdown_widget_medium)
