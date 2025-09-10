@@ -13,6 +13,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     this.automaticallyResetButton = false,
     this.onFilter,
     this.actions = const [],
+    super.key,
   });
 
   final String? title;
@@ -28,48 +29,61 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       surfaceTintColor: Colors.transparent,
-      leading: Builder(
-        builder: (context) {
-          if (onClose != null) {
-            return IconButton(
-              icon: Icon(Icons.close),
-              style: IconButton.styleFrom(minimumSize: Size(40, 40)),
-              onPressed: () => onClose?.call(),
-            );
-          } else if (automaticallyBackButton && context.canPop()) {
-            return IconButton(
-              icon: Icon(Icons.arrow_back_ios_new_rounded),
-              style: IconButton.styleFrom(minimumSize: Size(40, 40)),
-              onPressed: onBack ?? context.pop,
-            );
-          } else if (automaticallyDrawer &&
-              Scaffold.maybeOf(context)?.hasDrawer == true) {
-            return IconButton(
-              icon: SvgPicture.asset(AppIcons.icDrawerMenu),
-              style: IconButton.styleFrom(minimumSize: Size(40, 40)),
-              onPressed: () => Scaffold.of(context).openDrawer(),
-            );
-          }
-          return const SizedBox.shrink();
-        },
-      ),
-      title: title != null ? Text(title ?? context.strings.appName) : null,
-      actions: [
-        if (onFilter != null)
-          IconButton(
-            onPressed: () async {
-              final result = await showMenuDialog(
-                context,
-                automaticallyResetButton,
-              );
-              onFilter?.call(result ?? MenuType.none);
-            },
-            icon: SvgPicture.asset(AppIcons.icBottomMenu),
-            style: IconButton.styleFrom(minimumSize: Size(40, 40)),
-          ),
-        ...actions,
-      ],
+      leading: _buildLeading(context),
+      title: Text(title ?? context.strings.appName),
+      actions: _buildActions(context),
     );
+  }
+
+  Widget _buildLeading(BuildContext context) {
+    if (onClose != null) {
+      return IconButton(
+        icon: const Icon(Icons.close),
+        style: IconButton.styleFrom(minimumSize: const Size(40, 40)),
+        onPressed: onClose,
+      );
+    }
+
+    if (automaticallyBackButton && !automaticallyDrawer) {
+      return IconButton(
+        icon: const Icon(Icons.arrow_back_ios_new_rounded),
+        style: IconButton.styleFrom(minimumSize: const Size(40, 40)),
+        onPressed: onBack ?? context.pop,
+      );
+    }
+
+    if (automaticallyDrawer && Scaffold.maybeOf(context)?.hasDrawer == true) {
+      return IconButton(
+        icon: SvgPicture.asset(AppIcons.icDrawerMenu),
+        style: IconButton.styleFrom(minimumSize: const Size(40, 40)),
+        onPressed: () => Scaffold.of(context).openDrawer(),
+      );
+    }
+
+    return const SizedBox.shrink();
+  }
+
+  List<Widget> _buildActions(BuildContext context) {
+    final List<Widget> result = [];
+
+    if (onFilter != null) {
+      result.add(
+        IconButton(
+          icon: SvgPicture.asset(AppIcons.icBottomMenu),
+          style: IconButton.styleFrom(minimumSize: const Size(40, 40)),
+          onPressed: () async {
+            final selected = await showMenuDialog(
+              context,
+              automaticallyResetButton,
+            );
+            onFilter?.call(selected ?? MenuType.none);
+          },
+        ),
+      );
+    }
+
+    result.addAll(actions);
+    return result;
   }
 
   @override
