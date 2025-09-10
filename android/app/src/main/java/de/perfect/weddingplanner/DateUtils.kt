@@ -17,7 +17,7 @@ fun String.parseIsoToDate(): Date? = runCatching {
 }
 
 fun Date.toLongDateString(): String {
-    val formatter = SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault())
+    val formatter = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
     return formatter.format(this)
 }
 
