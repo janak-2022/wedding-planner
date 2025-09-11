@@ -23,53 +23,57 @@ class _CountdownScreenState extends State<CountdownScreen> {
   Widget build(BuildContext context) {
     final cubit = context.read<CountdownCubit>();
 
-    return ScaffoldWidget(
-      appBar: AppBarWidget(
-        title: context.strings.countdown,
-        actions: [
-          IconButton(
-            onPressed: () {
-              final item = cubit.state.items[currentPage.value];
-              cubit.onCreateCountdown(context, item);
-            },
-            icon: SvgPicture.asset(
-              AppIcons.icEditDropdown,
-              width: 22,
-              height: 22,
-              colorFilter: ColorFilter.mode(
-                AppColors.cTextDark,
-                BlendMode.srcATop,
-              ),
-            ),
-            style: IconButton.styleFrom(
-              minimumSize: const Size(40, 40),
+    return BlocBuilder<CountdownCubit, CountdownState>(
+      builder: (context, state) {
+        return ScaffoldWidget(
+          appBar: AppBarWidget(
+            title: context.strings.countdown,
+            actions: state.maybeWhen(
+              success: (items, _) =>
+              items.isNotEmpty ? [
+                IconButton(
+                  onPressed: () {
+                    final item = cubit.state.items[currentPage.value];
+                    cubit.onCreateCountdown(context, item);
+                  },
+                  icon: SvgPicture.asset(
+                    AppIcons.icEditDropdown,
+                    width: 22,
+                    height: 22,
+                    colorFilter: ColorFilter.mode(
+                      AppColors.cTextDark,
+                      BlendMode.srcATop,
+                    ),
+                  ),
+                  style: IconButton.styleFrom(
+                    minimumSize: const Size(40, 40),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: IconButton(
+                    onPressed: () {
+                      final key = cubit.state.keys[currentPage.value];
+                      Screenshot.instance.takeScreenshotAndShare(context, key);
+                    },
+                    icon: Icon(Icons.share_rounded),
+                    style: IconButton.styleFrom(
+                      foregroundColor: AppColors.cTextDark,
+                      minimumSize: const Size(40, 40),
+                    ),
+                  ),
+                ),
+              ] : [],
+              orElse: () => [],
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(right: 10),
-            child: IconButton(
-              onPressed: () {
-                final key = cubit.state.keys[currentPage.value];
-                Screenshot.instance.takeScreenshotAndShare(context, key);
-              },
-              icon: Icon(Icons.share_rounded),
-              style: IconButton.styleFrom(
-                foregroundColor: AppColors.cTextDark,
-                minimumSize: const Size(40, 40),
-              ),
-            ),
+          floatingActionButton: FloatingActionButton(
+            onPressed: () => cubit.onCreateCountdown(context, null),
+            child: const Icon(Icons.add, size: 32),
           ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => cubit.onCreateCountdown(context, null),
-        child: const Icon(Icons.add, size: 32),
-      ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        child: BlocBuilder<CountdownCubit, CountdownState>(
-          builder: (context, state) {
-            return state.maybeWhen(
+          body: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: state.maybeWhen(
               loading: () => Center(child: LoadingWidget()),
               failed: (message) {
                 return Center(
@@ -129,10 +133,10 @@ class _CountdownScreenState extends State<CountdownScreen> {
                 );
               },
               orElse: () => SizedBox.shrink(),
-            );
-          },
-        ),
-      ),
+            ),
+          ),
+        );
+      },
     );
   }
 }
