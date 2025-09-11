@@ -99,7 +99,7 @@ const epGuestMove = '$_prefixWeddingGuest/move';
 const epGuestDelete = '$_prefixWeddingGuest/delete';
 const epGuestSearch = '$_prefixWeddingGuest/search';
 const epGuestsReset = '$_prefixWeddingGuest/delete-all';
-const epGuestsGifts = '$_prefixWeddingGuest/gifts';
+const epGuestsGifts = '$_prefixWeddingGuest/gift';
 
 // Checklist API
 const epChecklists = '$_prefixWeddingChecklist';

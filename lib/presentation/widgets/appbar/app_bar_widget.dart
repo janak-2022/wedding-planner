@@ -30,7 +30,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       surfaceTintColor: Colors.transparent,
       leading: _buildLeading(context),
-      title: Text(title ?? context.strings.appName),
+      title: title != null ? Text(title ?? context.strings.appName) : null,
       actions: _buildActions(context),
     );
   }
