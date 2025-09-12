@@ -6,6 +6,8 @@ class OnboardingQuestionsState with _$OnboardingQuestionsState {
 
   const factory OnboardingQuestionsState.loading() = _Loading;
 
+  const factory OnboardingQuestionsState.submit() = _Submit;
+
   const factory OnboardingQuestionsState.success() = _Success;
 
   const factory OnboardingQuestionsState.failed() = _Failed;

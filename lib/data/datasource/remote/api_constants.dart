@@ -22,6 +22,7 @@ const _prefixUser = '$_prefixApiApp/user';
 const _prefixWedding = '$_prefixApiApp/wedding';
 const _prefixBlog = '$_prefixApiApp/blog';
 const _prefixSubscription = '$_prefixApiApp/subscription';
+const _prefixQuestionaries = '$_prefixApiApp/questionnaires';
 
 const _prefixUserProfile = '$_prefixUser/profile';
 const _prefixUserContactUs = '$_prefixUser/contact-us';
@@ -149,6 +150,7 @@ const epWeddings = '$_prefixWedding';
 const epWeddingCreate = '$_prefixWedding/create';
 const epWeddingDetails = '$_prefixWedding/${pkWId}';
 const epWeddingUsers = '$_prefixWedding/${pkWId}/users';
+const epWeddingQuestions = '$_prefixQuestionaries';
 
 // Common API
 const epGuestAttachment = '$_prefixWedding/${pkWId}/attachment';

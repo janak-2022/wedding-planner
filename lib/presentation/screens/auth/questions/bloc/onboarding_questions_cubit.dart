@@ -4,32 +4,15 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'onboarding_questions_cubit.freezed.dart';
+
 part 'onboarding_questions_state.dart';
 
-class RoleItem {
-  final String label;
-  final String icon;
-
-  RoleItem(this.label, this.icon);
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is RoleItem && runtimeType == other.runtimeType && label == other.label;
-
-  @override
-  int get hashCode => label.hashCode;
-
-  @override
-  String toString() {
-    return 'RoleItem{label: $label, icon: $icon}';
-  }
-}
-
 class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
-  OnboardingQuestionsCubit(this._createWeddingUC) : super(OnboardingQuestionsState.initial());
+  OnboardingQuestionsCubit(this._createWeddingUC, this._getWeddingQuestionsUC)
+    : super(OnboardingQuestionsState.initial());
 
   final CreateWeddingUC _createWeddingUC;
+  final GetWeddingQuestionsUC _getWeddingQuestionsUC;
 
   final formKey = GlobalKey<FormState>();
 
@@ -49,8 +32,9 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
   final partnerType2 = ValueNotifier<PartnerType?>(null);
 
   final page = ValueNotifier(0);
+  final items = ValueNotifier<List<WeddingQuestion>>([]);
 
-  void init(BuildContext context) {
+  void initPartnerDetails(BuildContext context) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final data = context.read<ProfileCubit>().state.maybeWhen(
         success: (data) => data,
@@ -63,6 +47,8 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
     });
   }
 
+  void init() => _getWeddingQuestions();
+
   Future<void> onBackPressed(BuildContext context) async {
     page.value = page.value - 1;
 
@@ -72,6 +58,17 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
         curve: Curves.easeInOut,
       );
     }
+  }
+
+  Future<void> _getWeddingQuestions() async {
+    emit(OnboardingQuestionsState.loading());
+    (await _getWeddingQuestionsUC()).fold(
+      (failure) => emit(OnboardingQuestionsState.failed()),
+      (response) {
+        items.value = response;
+        emit(OnboardingQuestionsState.success());
+      },
+    );
   }
 
   void _initDate({DateTime? value}) {
@@ -223,8 +220,7 @@ class OnboardingQuestionsCubit extends Cubit<OnboardingQuestionsState> {
   }
 
   Future<void> _onSubmitOnboardingQuestions(BuildContext context) async {
-    //Need to show notification popup then proceed with api call.
-    emit(OnboardingQuestionsState.loading());
+    emit(OnboardingQuestionsState.submit());
     (await _createWeddingUC(params.value)).fold(
       (failure) => emit(OnboardingQuestionsState.failed()),
       (response) {

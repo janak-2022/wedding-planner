@@ -9,30 +9,38 @@ class OnboardingQuestionBudgetWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<OnboardingQuestionsCubit>();
 
-    return Column(
-      children: [
-        Expanded(
-          child: ListView(
-            children: [
-              WeddingQuestionWidget(
-                image: AppIcons.icWeddingBudget,
-                title: context.strings.weddingBudgetTitle,
-                description: context.strings.weddingBudgetSubtitle,
-                child: InputTextWidget(
-                  controller: cubit.budget,
-                  hintText: context.strings.enterAmount,
-                  keyboardType: TextInputType.number,
-                  prefixIcon: CurrencyIconWidget(),
-                  textInputAction: TextInputAction.done,
-                  autoValidateMode: AutovalidateMode.onUserInteraction,
-                  validator: (value) => context.validator.validateBudget(value),
-                ),
+    return ValueListenableBuilder(
+      valueListenable: cubit.items,
+      builder: (context, snapshot, _) {
+        final item = snapshot.firstWhere((e) => e.type == QuestionType.budget);
+
+        return Column(
+          children: [
+            Expanded(
+              child: ListView(
+                children: [
+                  WeddingQuestionWidget(
+                    image: AppIcons.icWeddingBudget,
+                    title: item.title,
+                    description: item.description,
+                    child: InputTextWidget(
+                      controller: cubit.budget,
+                      hintText: context.strings.enterAmount,
+                      keyboardType: TextInputType.number,
+                      prefixIcon: CurrencyIconWidget(),
+                      textInputAction: TextInputAction.done,
+                      autoValidateMode: AutovalidateMode.onUserInteraction,
+                      validator: (value) =>
+                          context.validator.validateBudget(value),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-        ),
-        QuestionsBottomButtonWidget(),
-      ],
+            ),
+            QuestionsBottomButtonWidget(),
+          ],
+        );
+      },
     );
   }
 }

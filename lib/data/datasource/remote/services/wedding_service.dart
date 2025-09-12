@@ -8,6 +8,9 @@ part 'wedding_service.g.dart';
 abstract class WeddingService {
   factory WeddingService(Dio dio, {required String baseUrl}) = _WeddingService;
 
+  @GET(epWeddingQuestions)
+  Future<HttpResponse<GenericResponse<List<WeddingQuestion>>>> getQuestions();
+
   @POST(epWeddingCreate)
   Future<HttpResponse<GenericResponse<Wedding>>> createWedding(
     @Body() WeddingParams params,

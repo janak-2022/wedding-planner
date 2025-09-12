@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'generic_response.freezed.dart';
+
 part 'generic_response.g.dart';
 
 mixin _ResponseFields {

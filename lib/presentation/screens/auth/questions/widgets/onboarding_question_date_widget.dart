@@ -10,32 +10,44 @@ class OnboardingQuestionDateWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<OnboardingQuestionsCubit>();
 
-    return Column(
-      children: [
-        WeddingQuestionWidget(
-          image: AppIcons.icWeddingDate,
-          title: context.strings.weddingDateTitle1,
-          description: context.strings.weddingDateSubtitle,
-          child: ValueListenableBuilder(
-            valueListenable: cubit.date,
-            builder: (context, snapshot, _) {
-              return DatePickerWidget(
-                hintText: context.strings.weddingDate,
-                selected: snapshot,
-                onDateChange: (value) => cubit.date.value = value,
-                validator: (value) {
-                  return context.validator.validateEmptyField(
-                    value,
-                    context.strings.erWeddingDateEmpty,
-                  );
-                },
-              );
-            },
-          ),
-        ),
-        Spacer(),
-        QuestionsBottomButtonWidget(),
-      ],
+    return ValueListenableBuilder(
+      valueListenable: cubit.items,
+      builder: (context, snapshot, _) {
+        final item = snapshot.firstWhere((e) => e.type == QuestionType.date);
+
+        return Column(
+          children: [
+            Expanded(
+              child: ListView(
+                children: [
+                  WeddingQuestionWidget(
+                    image: AppIcons.icWeddingDate,
+                    title: item.title,
+                    description: item.description,
+                    child: ValueListenableBuilder(
+                      valueListenable: cubit.date,
+                      builder: (context, snapshot, _) {
+                        return DatePickerWidget(
+                          hintText: context.strings.weddingDate,
+                          selected: snapshot,
+                          onDateChange: (value) => cubit.date.value = value,
+                          validator: (value) {
+                            return context.validator.validateEmptyField(
+                              value,
+                              context.strings.erWeddingDateEmpty,
+                            );
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            QuestionsBottomButtonWidget(),
+          ],
+        );
+      },
     );
   }
 }
@@ -51,46 +63,62 @@ class OnboardingQuestionYearWidget extends StatelessWidget {
       return (DateTime.now().year + index).toString();
     })..add(context.strings.other);
 
-    return Column(
-      children: [
-        WeddingQuestionWidget(
-          title: context.strings.weddingYearTitle,
-          description: context.strings.weddingYearSubtitle,
-          child: ValueListenableBuilder(
-            valueListenable: cubit.year,
-            builder: (context, snapshot, child) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+    return ValueListenableBuilder(
+      valueListenable: cubit.items,
+      builder: (context, snapshot, _) {
+        final item = snapshot.firstWhere((e) => e.type == QuestionType.year);
+
+        return Column(
+          children: [
+            Expanded(
+              child: ListView(
                 children: [
-                  ItemSelectionListWidget(
-                    value: snapshot.text,
-                    items: years,
-                    onChanged: (value, index) {
-                      cubit.year.text = value;
-                      cubit.onNextPressed(context);
-                    },
+                  WeddingQuestionWidget(
+                    title: item.title,
+                    description: item.description,
+                    child: ValueListenableBuilder(
+                      valueListenable: cubit.year,
+                      builder: (context, snapshot, child) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            ItemSelectionListWidget(
+                              value: snapshot.text,
+                              items: years,
+                              onChanged: (value, index) {
+                                cubit.year.text = value;
+                                cubit.onNextPressed(context);
+                              },
+                            ),
+                            ...snapshot.text == context.strings.other
+                                ? [
+                                    SizedBox(height: 10),
+                                    child ?? const SizedBox(),
+                                  ]
+                                : [],
+                          ],
+                        );
+                      },
+                      child: InputTextWidget(
+                        controller: cubit.otherYear,
+                        hintText: context.strings.enterWeddingYear,
+                        keyboardType: TextInputType.number,
+                        prefixIcon: SvgPicture.asset(AppIcons.icCalendar),
+                        maxLength: 4,
+                        textInputAction: TextInputAction.done,
+                        autoValidateMode: AutovalidateMode.onUserInteraction,
+                        validator: (value) =>
+                            context.validator.validateWeddingYear(value),
+                      ),
+                    ),
                   ),
-                  ...snapshot.text == context.strings.other
-                      ? [SizedBox(height: 10), child ?? const SizedBox()]
-                      : [],
                 ],
-              );
-            },
-            child: InputTextWidget(
-              controller: cubit.otherYear,
-              hintText: context.strings.enterWeddingYear,
-              keyboardType: TextInputType.number,
-              prefixIcon: SvgPicture.asset(AppIcons.icCalendar),
-              maxLength: 4,
-              textInputAction: TextInputAction.done,
-              autoValidateMode: AutovalidateMode.onUserInteraction,
-              validator: (value) => context.validator.validateWeddingYear(value),
+              ),
             ),
-          ),
-        ),
-        Spacer(),
-        QuestionsBottomButtonWidget(submit: false),
-      ],
+            QuestionsBottomButtonWidget(submit: false),
+          ],
+        );
+      },
     );
   }
 }

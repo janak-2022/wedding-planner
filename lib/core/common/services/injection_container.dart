@@ -240,6 +240,7 @@ void _diUseCases() {
   _registerSingleton(() => SetIntroductionUC(sl()));
 
   // Wedding Use Cases
+  _registerSingleton(() => GetWeddingQuestionsUC(sl()));
   _registerSingleton(() => CreateWeddingUC(sl()));
   _registerSingleton(() => UpdateWeddingUC(sl()));
   _registerSingleton(() => WeddingUsersUC(sl()));
@@ -388,7 +389,7 @@ void _diPresentations() {
   _registerFactory(() => RegisterCubit());
   _registerFactory(() => PhoneCubit(sl(), sl(), sl(), sl(), sl(), sl()));
   _registerFactory(() => PasswordCubit(sl(), sl()));
-  _registerFactory(() => OnboardingQuestionsCubit(sl()));
+  _registerFactory(() => OnboardingQuestionsCubit(sl(), sl()));
 
   _registerSingleton(() => TableCubit(sl(), sl(), sl()));
   _registerSingleton(() => MenuCubit(sl(), sl(), sl()));

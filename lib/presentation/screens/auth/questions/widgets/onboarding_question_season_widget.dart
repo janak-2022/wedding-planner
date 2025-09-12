@@ -16,28 +16,40 @@ class OnboardingQuestionSeasonWidget extends StatelessWidget {
       context.strings.spring,
     ];
 
-    return Column(
-      children: [
-        WeddingQuestionWidget(
-          title: context.strings.weddingSeasonTitle,
-          description: context.strings.weddingSeasonSubtitle,
-          child: ValueListenableBuilder(
-            valueListenable: cubit.season,
-            builder: (context, snapshot, _) {
-              return ItemSelectionListWidget(
-                items: seasons,
-                value: snapshot.text,
-                onChanged: (value, index) {
-                  cubit.season.text = value;
-                  cubit.onNextPressed(context);
-                },
-              );
-            },
-          ),
-        ),
-        Spacer(),
-        QuestionsBottomButtonWidget(submit: false),
-      ],
+    return ValueListenableBuilder(
+      valueListenable: cubit.items,
+      builder: (context, snapshot, _) {
+        final item = snapshot.firstWhere((e) => e.type == QuestionType.season);
+
+        return Column(
+          children: [
+            Expanded(
+              child: ListView(
+                children: [
+                  WeddingQuestionWidget(
+                    title: item.title,
+                    description: item.description,
+                    child: ValueListenableBuilder(
+                      valueListenable: cubit.season,
+                      builder: (context, snapshot, _) {
+                        return ItemSelectionListWidget(
+                          items: seasons,
+                          value: snapshot.text,
+                          onChanged: (value, index) {
+                            cubit.season.text = value;
+                            cubit.onNextPressed(context);
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            QuestionsBottomButtonWidget(submit: false),
+          ],
+        );
+      },
     );
   }
 }

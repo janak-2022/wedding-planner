@@ -247,31 +247,10 @@ class French implements Translation {
   String get iDoNotKnowYet => 'I don\'t know yet';
 
   @override
-  String get weddingDateTitle1 => 'Do you have a wedding date?';
-
-  @override
-  String get weddingDateSubtitle1 =>
-      'Please select your wedding date or simply skip the question';
-
-  @override
-  String get weddingDateTitle => 'When do you plan on getting married?';
-
-  @override
-  String get weddingDateSubtitle =>
-      'Let us know your wedding date or simply skip the question';
-
-  @override
   String get weddingDate => 'Date du mariage';
 
   @override
   String get erWeddingDateEmpty => 'Please select your Wedding Date';
-
-  @override
-  String get aboutSoulMateTitle => 'Parle-nous de toi et de ton partenaire';
-
-  @override
-  String get aboutSoulMateSubtitle =>
-      'Entre ton nom complet. Ces infos servent pour ton compte.';
 
   @override
   String get select => 'Sélectionne';
@@ -293,34 +272,6 @@ class French implements Translation {
 
   @override
   String get other => 'Autre';
-
-  @override
-  String get weddingYearTitle => 'In which year do you plan to get married?';
-
-  @override
-  String get weddingYearSubtitle =>
-      'Tell us your date of marriage or if not sure, click on skip button';
-
-  @override
-  String get weddingSeasonTitle =>
-      'Tell us the season you plan your wedding in?';
-
-  @override
-  String get weddingSeasonSubtitle => 'Pick your desired wedding season';
-
-  @override
-  String get weddingDayTitle => 'Tell us about your wedding day?';
-
-  @override
-  String get weddingDaySubtitle =>
-      'Pick the day you plan to getting married on';
-
-  @override
-  String get weddingBudgetTitle => 'Do you have a wedding budget in mind?';
-
-  @override
-  String get weddingBudgetSubtitle =>
-      'Enter your budget with flexibility to edit anytime';
 
   @override
   String get enterAmount => 'Enter Amount';

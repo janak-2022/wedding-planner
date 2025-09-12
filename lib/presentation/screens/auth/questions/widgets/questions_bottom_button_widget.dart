@@ -49,7 +49,7 @@ class _NextButtonWidget extends StatelessWidget {
             }
           },
           state: cubit.state.maybeWhen(
-            loading: () => ButtonState.loading,
+            submit: () => ButtonState.loading,
             orElse: () => ButtonState.enable,
           ),
           autoResize: false,

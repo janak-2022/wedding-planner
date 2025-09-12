@@ -153,21 +153,9 @@ abstract interface class Translation {
 
   String get iDoNotKnowYet;
 
-  String get weddingDateTitle1;
-
-  String get weddingDateSubtitle1;
-
-  String get weddingDateTitle;
-
-  String get weddingDateSubtitle;
-
   String get weddingDate;
 
   String get erWeddingDateEmpty;
-
-  String get aboutSoulMateTitle;
-
-  String get aboutSoulMateSubtitle;
 
   String get select;
 
@@ -182,22 +170,6 @@ abstract interface class Translation {
   String get groom;
 
   String get other;
-
-  String get weddingYearTitle;
-
-  String get weddingYearSubtitle;
-
-  String get weddingSeasonTitle;
-
-  String get weddingSeasonSubtitle;
-
-  String get weddingDayTitle;
-
-  String get weddingDaySubtitle;
-
-  String get weddingBudgetTitle;
-
-  String get weddingBudgetSubtitle;
 
   String get enterAmount;
 
