@@ -195,4 +195,18 @@ extension DurationExtensions on Duration {
     if (this.inSeconds < 0) return Duration.zero;
     return this;
   }
+
+  int get years => inDays ~/ 365;
+
+  int get months => (inDays % 365) ~/ 30;
+
+  int get days => (inDays % 365) % 30;
+
+  int get hours => inHours % 24;
+
+  int get minutes => inMinutes % 60;
+
+  int get seconds => inSeconds % 60;
+
+  String formatTwoDigits(int n) => n.toString().padLeft(2, '0');
 }

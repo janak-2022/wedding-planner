@@ -1551,6 +1551,12 @@ class Russian implements Translation {
       'Are you sure you want to delete this Event? This action cannot be undone.';
 
   @override
+  String get years => 'Years';
+
+  @override
+  String get months => 'Months';
+
+  @override
   String get days => 'Days';
 
   @override

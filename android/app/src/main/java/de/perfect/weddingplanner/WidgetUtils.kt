@@ -58,6 +58,8 @@ fun updateAppWidgetCommon(context: Context, views: RemoteViews): Boolean {
 
         return if (!remaining.finished) {
             val (value, unit) = when {
+                remaining.year > 0 -> remaining.year to if (remaining.year == 1) "Year" else "Years"
+                remaining.month > 0 -> remaining.month to if (remaining.month == 1) "Month" else "Months"
                 remaining.days > 0 -> remaining.days to if (remaining.days == 1) "Day" else "Days"
                 remaining.hours > 0 -> remaining.hours to if (remaining.hours == 1) "Hour" else "Hours"
                 remaining.minutes > 0 -> remaining.minutes to if (remaining.minutes == 1) "Minute" else "Minutes"
@@ -92,6 +94,8 @@ fun updateAppWidgetCommon(context: Context, views: RemoteViews): Boolean {
 }
 
 data class RemainingTime(
+    val years: Int = 0,
+    val months: Int = 0,
     val days: Int = 0,
     val hours: Int = 0,
     val minutes: Int = 0,
@@ -99,10 +103,16 @@ data class RemainingTime(
     val finished: Boolean = false
 ) {
     override fun toString(): String {
-        return if (finished) {
-            "Finished"
-        } else {
-            "Time Remaining → ${days}d ${hours}h ${minutes}m ${seconds}s"
-        }
+        if (finished) return "Finished"
+
+        val parts = mutableListOf<String>()
+        if (years > 0) parts.add("${years}y")
+        if (months > 0) parts.add("${months}m")
+        if (days > 0) parts.add("${days}d")
+        if (hours > 0) parts.add("${hours}h")
+        if (minutes > 0) parts.add("${minutes}m")
+        if (seconds > 0) parts.add("${seconds}s")
+
+        return if (parts.isEmpty()) "Finished" else "Time Remaining → ${parts.joinToString(" ")}"
     }
 }

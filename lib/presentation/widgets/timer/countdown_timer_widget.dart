@@ -16,10 +16,7 @@ class _CountdownTimerWidgetState extends State<CountdownTimerWidget> {
   @override
   void initState() {
     super.initState();
-    final duration = widget.date
-        .toUtc()
-        .difference(DateTime.now())
-        .safeDuration();
+    final duration = widget.date.difference(DateTime.now()).safeDuration();
     countdown = CountdownTimer(initialSeconds: duration.inSeconds);
     countdown.start();
   }
@@ -35,38 +32,122 @@ class _CountdownTimerWidgetState extends State<CountdownTimerWidget> {
     return ValueListenableBuilder(
       valueListenable: countdown.remainingTime,
       builder: (_, snapshot, _) {
-        final days = snapshot.inDays;
-        final hours = snapshot.inHours % 24;
-        final minutes = snapshot.inMinutes % 60;
-        final seconds = snapshot.inSeconds % 60;
-
-        String format(int n) => n.toString().padLeft(2, '0');
-
-        return Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            _CountdownItemWidget(
-              value: format(days),
-              label: context.strings.days,
-            ),
-            _CountdownDividerWidget(),
-            _CountdownItemWidget(
-              value: format(hours),
-              label: context.strings.hours,
-            ),
-            _CountdownDividerWidget(),
-            _CountdownItemWidget(
-              value: format(minutes),
-              label: context.strings.minutes,
-            ),
-            _CountdownDividerWidget(),
-            _CountdownItemWidget(
-              value: format(seconds),
-              label: context.strings.seconds,
-            ),
-          ],
-        );
+        if (snapshot.years > 0) {
+          return CountdownYearsWidget(duration: snapshot);
+        } else if (snapshot.months > 0) {
+          return CountdownMonthsWidget(duration: snapshot);
+        } else {
+          return CountdownDaysWidget(duration: snapshot);
+        }
       },
+    );
+  }
+}
+
+class CountdownYearsWidget extends StatelessWidget {
+  final Duration duration;
+
+  const CountdownYearsWidget({super.key, required this.duration});
+
+  @override
+  Widget build(BuildContext context) {
+    String format(int n) => n.toString().padLeft(2, '0');
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        _CountdownItemWidget(
+          value: format(duration.years),
+          label: context.strings.years,
+        ),
+        _CountdownDividerWidget(),
+        _CountdownItemWidget(
+          value: format(duration.months),
+          label: context.strings.months,
+        ),
+        _CountdownDividerWidget(),
+        _CountdownItemWidget(
+          value: format(duration.days),
+          label: context.strings.days,
+        ),
+        _CountdownDividerWidget(),
+        _CountdownItemWidget(
+          value: format(duration.hours),
+          label: context.strings.hours,
+        ),
+      ],
+    );
+  }
+}
+
+class CountdownMonthsWidget extends StatelessWidget {
+  final Duration duration;
+
+  const CountdownMonthsWidget({super.key, required this.duration});
+
+  @override
+  Widget build(BuildContext context) {
+    String format(int n) => n.toString().padLeft(2, '0');
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        _CountdownItemWidget(
+          value: format(duration.months),
+          label: context.strings.months,
+        ),
+        _CountdownDividerWidget(),
+        _CountdownItemWidget(
+          value: format(duration.days),
+          label: context.strings.days,
+        ),
+        _CountdownDividerWidget(),
+        _CountdownItemWidget(
+          value: format(duration.hours),
+          label: context.strings.hours,
+        ),
+        _CountdownDividerWidget(),
+        _CountdownItemWidget(
+          value: format(duration.minutes),
+          label: context.strings.minutes,
+        ),
+      ],
+    );
+  }
+}
+
+class CountdownDaysWidget extends StatelessWidget {
+  final Duration duration;
+
+  const CountdownDaysWidget({super.key, required this.duration});
+
+  @override
+  Widget build(BuildContext context) {
+    String format(int n) => n.toString().padLeft(2, '0');
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: [
+        _CountdownItemWidget(
+          value: format(duration.days),
+          label: context.strings.days,
+        ),
+        _CountdownDividerWidget(),
+        _CountdownItemWidget(
+          value: format(duration.hours),
+          label: context.strings.hours,
+        ),
+        _CountdownDividerWidget(),
+        _CountdownItemWidget(
+          value: format(duration.minutes),
+          label: context.strings.minutes,
+        ),
+        _CountdownDividerWidget(),
+        _CountdownItemWidget(
+          value: format(duration.seconds),
+          label: context.strings.seconds,
+        ),
+      ],
     );
   }
 }

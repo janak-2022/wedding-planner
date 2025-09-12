@@ -249,9 +249,13 @@ extension Date {
     
     func timeRemaining(to futureDate: Date) -> (value: Int, unit: String) {
         let calendar = Calendar.current
-        let components = calendar.dateComponents([.day, .hour, .minute, .second], from: self, to: futureDate)
+        let components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: self, to: futureDate)
         
-        if let days = components.day, days > 0 {
+        if let years = components.year, years > 0 {
+            return (years, "Years")
+        } else if let months = components.month, months > 0 {
+            return (months, "Months")
+        } else if let days = components.day, days > 0 {
             return (days, "Days")
         } else if let hours = components.hour, hours > 0 {
             return (hours, "Hours")

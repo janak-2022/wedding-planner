@@ -26,27 +26,46 @@ fun Date.remainingTime(): RemainingTime {
 
     if (diffMillis <= 0) return RemainingTime(finished = true)
 
-    // Days as full days
-    val days = (diffMillis / TimeUnit.DAYS.toMillis(1)).toInt()
-    diffMillis -= TimeUnit.DAYS.toMillis(days.toLong())
+    // Total days
+    val totalDays = (diffMillis / TimeUnit.DAYS.toMillis(1)).toInt()
+    diffMillis -= TimeUnit.DAYS.toMillis(totalDays.toLong())
+
+    // Calculate years and months from days
+    val years = totalDays / 365
+    val months = (totalDays % 365) / 30
+    val days = (totalDays % 365) % 30
 
     // Hours as full hours
     val hours = (diffMillis / TimeUnit.HOURS.toMillis(1)).toInt()
     diffMillis -= TimeUnit.HOURS.toMillis(hours.toLong())
 
-    // Minutes rounded up if any leftover milliseconds
-    val minutes = ceil(diffMillis.toDouble() / TimeUnit.MINUTES.toMillis(1)).toInt()
+    // Minutes as full minutes
+    val minutes = (diffMillis / TimeUnit.MINUTES.toMillis(1)).toInt()
+    diffMillis -= TimeUnit.MINUTES.toMillis(minutes.toLong())
 
-    val finished = days <= 0 && hours <= 0 && minutes <= 0
+    // Seconds as full seconds
+    val seconds = (diffMillis / 1000).toInt()
 
-    return RemainingTime(days, hours, minutes, 0, finished)
+    val finished = years <= 0 && months <= 0 && days <= 0 && hours <= 0 && minutes <= 0 && seconds <= 0
+
+    return RemainingTime(
+        years = years,
+        months = months,
+        days = days,
+        hours = hours,
+        minutes = minutes,
+        seconds = seconds,
+        finished = finished
+    )
 }
 
 fun RemainingTime.toMillis(): Long {
+    val yearsMillis = TimeUnit.DAYS.toMillis((years * 365).toLong())
+    val monthsMillis = TimeUnit.DAYS.toMillis((months * 30).toLong())
     val daysMillis = TimeUnit.DAYS.toMillis(days.toLong())
     val hoursMillis = TimeUnit.HOURS.toMillis(hours.toLong())
     val minutesMillis = TimeUnit.MINUTES.toMillis(minutes.toLong())
     val secondsMillis = TimeUnit.SECONDS.toMillis(seconds.toLong())
 
-    return daysMillis + hoursMillis + minutesMillis + secondsMillis
+    return yearsMillis + monthsMillis + daysMillis + hoursMillis + minutesMillis + secondsMillis
 }
