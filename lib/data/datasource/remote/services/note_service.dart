@@ -15,13 +15,15 @@ abstract class NoteService {
 
   @POST(epNoteCreate)
   Future<HttpResponse<GenericResponse<Note>>> createNote(
-    @Field('note') String params,
+    @Field('title') String title,
+    @Field('note') String description,
   );
 
   @PUT(epNoteDetails)
   Future<HttpResponse<GenericResponse<Note>>> updateNote(
     @Path(pkId) String id,
-    @Field('note') String params,
+    @Field('title') String title,
+    @Field('note') String description,
   );
 
   @DELETE(epNoteDetails)

@@ -68,17 +68,39 @@ class _NoteDetailsScreenState extends State<NoteDetailsScreen>
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-        child: BorderedContainerWidget(
-          padding: EdgeInsets.symmetric(horizontal: 10),
-          background: AppColors.cTabBackground,
-          child: ValueListenableBuilder(
-            valueListenable: cubit.preview,
-            builder: (context, snapshot, _) {
-              return snapshot
-                  ? MarkupPreviewWidget(controller: cubit.controller)
-                  : MarkupEditorWidget(controller: cubit.controller);
-            },
-          ),
+        child: Column(
+          children: [
+            Form(
+              key: cubit.formKey,
+              child: InputTextWidget(
+                controller: cubit.title,
+                hintText: context.strings.title,
+                keyboardType: TextInputType.text,
+                textInputAction: TextInputAction.next,
+                autoValidateMode: AutovalidateMode.onUserInteraction,
+                prefixIcon: SvgPicture.asset(AppIcons.icNote),
+                validator: (value) => context.validator.validateEmptyField(
+                  value,
+                  context.strings.erTitleEmpty,
+                ),
+              ),
+            ),
+            SizedBox(height: 16),
+            Expanded(
+              child: BorderedContainerWidget(
+                padding: EdgeInsets.symmetric(horizontal: 10),
+                background: AppColors.cTabBackground,
+                child: ValueListenableBuilder(
+                  valueListenable: cubit.preview,
+                  builder: (context, snapshot, _) {
+                    return snapshot
+                        ? MarkupPreviewWidget(controller: cubit.description)
+                        : MarkupEditorWidget(controller: cubit.description);
+                  },
+                ),
+              ),
+            ),
+          ],
         ),
       ),
       bottomNavigationBar: BlocBuilder<NoteDetailsCubit, NoteDetailsState>(

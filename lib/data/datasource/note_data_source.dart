@@ -43,9 +43,9 @@ class NoteDataSourceImpl implements NoteDataSource {
     try {
       final response = await request(_networkInfo, () {
         if (params.id.isEmpty) {
-          return _apis.createNote(params.note);
+          return _apis.createNote(params.title, params.note);
         } else {
-          return _apis.updateNote(params.id, params.note);
+          return _apis.updateNote(params.id, params.title, params.note);
         }
       });
 

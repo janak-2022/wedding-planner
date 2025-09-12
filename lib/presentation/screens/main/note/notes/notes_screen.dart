@@ -90,7 +90,7 @@ class _NotesListWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${context.strings.note} ${index + 1}',
+                    item.title,
                     style: context.textStyles.textStyle16.copyWith(
                       fontWeight: FontWeight.w600,
                     ),

@@ -5,11 +5,12 @@ import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'note_details_cubit.freezed.dart';
+
 part 'note_details_state.dart';
 
 class NoteDetailsCubit extends Cubit<NoteDetailsState> {
   NoteDetailsCubit(this._saveNoteUC, this._deleteNoteUC)
-    : super(const NoteDetailsState.initial());
+      : super(const NoteDetailsState.initial());
 
   final SaveNoteUC _saveNoteUC;
   final DeleteNoteUC _deleteNoteUC;
@@ -18,34 +19,45 @@ class NoteDetailsCubit extends Cubit<NoteDetailsState> {
 
   final data = ValueNotifier<Note>(Note());
 
-  final controller = TextEditingController();
-  final preview = ValueNotifier(true);
+  final title = TextEditingController();
+  final description = TextEditingController();
+
+  final preview = ValueNotifier(false);
 
   void init(BuildContext context) {
     data.value = context.getExtras<Note>() ?? Note();
-    controller.text = data.value.note;
+    title.text = data.value.title;
+    description.text = data.value.note;
   }
 
   Future<void> onSaveNote(BuildContext context) async {
-    if (controller.text.trim().isEmpty) {
-      context.strings.erNotesEmpty.showSnackBar();
-    } else {
-      emit(NoteDetailsState.loading());
-      preview.value = true;
+    if (formKey.currentState?.validate() ?? false) {
+      if (description.text
+          .trim()
+          .isEmpty) {
+        context.strings.erNotesEmpty.showSnackBar();
+      } else {
+        emit(NoteDetailsState.loading());
+        preview.value = true;
 
-      final params = data.value.copyWith(note: controller.text.trim());
+        final params = data.value.copyWith(
+          title: title.text.trim(),
+          note: description.text.trim(),
+        );
 
-      (await _saveNoteUC.call(params)).fold(
-        (error) {
-          error.message.showSnackBar();
-          emit(NoteDetailsState.failed());
-        },
-        (response) {
-          data.value = response.data ?? Note();
-          response.message.showToast();
-          emit(NoteDetailsState.success());
-        },
-      );
+        (await _saveNoteUC.call(params)).fold(
+              (error) {
+            error.message.showSnackBar();
+            emit(NoteDetailsState.failed());
+          },
+              (response) {
+            data.value = response.data ?? Note();
+            response.message.showToast();
+            emit(NoteDetailsState.success());
+            context.pop(data.value);
+          },
+        );
+      }
     }
   }
 
@@ -58,11 +70,11 @@ class NoteDetailsCubit extends Cubit<NoteDetailsState> {
     if (result == true) {
       LoadingDialog(context).show();
       (await _deleteNoteUC(data.value.id)).fold(
-        (error) {
+            (error) {
           LoadingDialog(context).hide();
           error.message.showSnackBar();
         },
-        (response) {
+            (response) {
           LoadingDialog(context).hide();
           response.message.showToast();
           context.pop(data.value.copyWith(deleted: true));

@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'currency_cubit.freezed.dart';
+
 part 'currency_state.dart';
 
 class CurrencyCubit extends Cubit<CurrencyState> {
@@ -21,12 +22,13 @@ class CurrencyCubit extends Cubit<CurrencyState> {
   Future<void> init(BuildContext context) async {
     emit(const CurrencyState.loading());
 
+    final cubit = context.read<LocaleCubit>();
+    language.value = Language.fromKey(cubit.state.languageCode);
+
     (await _getLanguageCurrencyUC()).fold(
       (error) => emit(const CurrencyState.failed()),
       (data) {
-        language.value = data.language;
         currency.value = data.currency;
-
         emit(CurrencyState.success());
       },
     );

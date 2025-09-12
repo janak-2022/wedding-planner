@@ -9,6 +9,7 @@ abstract class Note with _$Note {
 
   const factory Note({
     @JsonKey(name: '_id') @Default('') String id,
+    @Default('') String title,
     @Default('') String note,
     DateTime? updatedAt,
     @Default(false) bool deleted,
