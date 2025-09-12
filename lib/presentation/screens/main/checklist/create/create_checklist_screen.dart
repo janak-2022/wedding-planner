@@ -314,7 +314,7 @@ class _ButtonContainerWidget extends StatelessWidget {
                 ? [
                     SizedBox(height: 16),
                     DeleteButtonWidget(
-                      name: context.strings.deleteCheckList,
+                      name: context.strings.deleteTask,
                       onTap: () => cubit.onDeleteChecklist(context),
                     ),
                   ]

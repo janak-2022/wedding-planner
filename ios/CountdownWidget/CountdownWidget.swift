@@ -251,18 +251,22 @@ extension Date {
         let calendar = Calendar.current
         let components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: self, to: futureDate)
         
+        func unitString(value: Int, singular: String, plural: String) -> String {
+            return value == 1 ? singular : plural
+        }
+        
         if let years = components.year, years > 0 {
-            return (years, "Years")
+            return (years, unitString(value: years, singular: "Year", plural: "Years"))
         } else if let months = components.month, months > 0 {
-            return (months, "Months")
+            return (months, unitString(value: months, singular: "Month", plural: "Months"))
         } else if let days = components.day, days > 0 {
-            return (days, "Days")
+            return (days, unitString(value: days, singular: "Day", plural: "Days"))
         } else if let hours = components.hour, hours > 0 {
-            return (hours, "Hours")
+            return (hours, unitString(value: hours, singular: "Hour", plural: "Hours"))
         } else if let minutes = components.minute, minutes > 0 {
-            return (minutes, "Minutes")
+            return (minutes, unitString(value: minutes, singular: "Minute", plural: "Minutes"))
         } else if let seconds = components.second, seconds > 0 {
-            return (seconds, "Seconds")
+            return (seconds, unitString(value: seconds, singular: "Second", plural: "Seconds"))
         } else {
             return (0, "")
         }

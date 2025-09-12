@@ -58,8 +58,8 @@ fun updateAppWidgetCommon(context: Context, views: RemoteViews): Boolean {
 
         return if (!remaining.finished) {
             val (value, unit) = when {
-                remaining.year > 0 -> remaining.year to if (remaining.year == 1) "Year" else "Years"
-                remaining.month > 0 -> remaining.month to if (remaining.month == 1) "Month" else "Months"
+                remaining.years > 0 -> remaining.years to if (remaining.years == 1) "Year" else "Years"
+                remaining.months > 0 -> remaining.months to if (remaining.months == 1) "Month" else "Months"
                 remaining.days > 0 -> remaining.days to if (remaining.days == 1) "Day" else "Days"
                 remaining.hours > 0 -> remaining.hours to if (remaining.hours == 1) "Hour" else "Hours"
                 remaining.minutes > 0 -> remaining.minutes to if (remaining.minutes == 1) "Minute" else "Minutes"

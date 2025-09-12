@@ -625,7 +625,7 @@ abstract interface class Translation {
 
   String get erTaskDueDateEmpty;
 
-  String get deleteCheckList;
+  String get deleteTask;
 
   String get deleteTaskMessage;
 

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class CreateCountdownScreen extends StatefulWidget {
@@ -28,6 +29,14 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
             title: cubit.data.value.id.isNotEmpty
                 ? context.strings.editCountdown
                 : context.strings.createCountdown,
+            onBack: () async {
+              final result = await showSaveConfirmationAlert(context);
+              if (result == true) {
+                cubit.onSaveCountdown(context);
+              } else if (result == false) {
+                context.pop();
+              }
+            },
           ),
           bottomNavigationBar: state.maybeWhen(
             loading: () => SizedBox.shrink(),

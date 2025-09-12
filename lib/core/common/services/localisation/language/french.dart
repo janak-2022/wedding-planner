@@ -967,7 +967,7 @@ class French implements Translation {
   String get erTaskDueDateEmpty => 'Please select due date of task.';
 
   @override
-  String get deleteCheckList => 'Delete Check List';
+  String get deleteTask => 'Delete Task';
 
   @override
   String get deleteTaskMessage =>
