@@ -9,13 +9,15 @@ class HomeEventsWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<HomeCubit>();
+
     return HomeSectionWidget(
       icon: AppIcons.icUpcomingEvent,
       title: context.strings.upcomingTasks,
-      onHeaderTap: () {
+      /*onHeaderTap: () {
         context.read<ThemeCubit>().changeTheme(ThemeType.green);
         ChecklistRoute().go(context);
-      },
+      },*/
       child: items.isNotEmpty
           ? ListView.separated(
               itemCount: items.length,
@@ -26,26 +28,29 @@ class HomeEventsWidget extends StatelessWidget {
               itemBuilder: (context, index) {
                 final item = items[index];
 
-                return Row(
-                  children: [
-                    BorderedContainerWidget(
-                      borderRadius: BorderRadius.circular(4),
-                      child: Container(),
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        item.title,
-                        style: context.textStyles.textStyle12,
+                return InkWell(
+                  onTap: () => cubit.onCompleteTask(context, item),
+                  child: Row(
+                    children: [
+                      BorderedContainerWidget(
+                        borderRadius: BorderRadius.circular(4),
+                        child: Container(),
                       ),
-                    ),
-                    Text(
-                      item.dueDate?.toddMMyyyy('.') ?? '',
-                      style: context.textStyles.textStyle10.copyWith(
-                        color: AppColors.cTextLight,
+                      SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          item.title,
+                          style: context.textStyles.textStyle12,
+                        ),
                       ),
-                    ),
-                  ],
+                      Text(
+                        item.dueDate?.toddMMyyyy('.') ?? '',
+                        style: context.textStyles.textStyle10.copyWith(
+                          color: AppColors.cTextLight,
+                        ),
+                      ),
+                    ],
+                  ),
                 );
               },
             )

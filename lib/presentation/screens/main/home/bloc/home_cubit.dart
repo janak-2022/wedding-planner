@@ -5,14 +5,18 @@ import 'package:perfect_wedding_planner/index.dart';
 import 'package:share_plus/share_plus.dart';
 
 part 'home_cubit.freezed.dart';
+
 part 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
-  HomeCubit(this._getHomeUC, this._widgetService)
+  HomeCubit(this._getHomeUC, this._moveChecklistsUC, this._widgetService)
     : super(const HomeState.initial());
 
   final GetHomeUC _getHomeUC;
+  final MoveChecklistsUC _moveChecklistsUC;
   final WidgetService _widgetService;
+
+  final refreshKey = GlobalKey<RefreshIndicatorState>();
 
   void init(BuildContext context) => _getHomePage();
 
@@ -55,5 +59,27 @@ class HomeCubit extends Cubit<HomeState> {
     } else {
       ProfileRoute().push<void>(context);
     }
+  }
+
+  Future<void> onCompleteTask(BuildContext context, Checklist item) async {
+    LoadingDialog(context).show();
+
+    final params = MoveDeleteParams(
+      checklist: [item.id],
+      field: CheckListTabs.status.toJson(),
+      value: TaskStatus.done.toJson(),
+    );
+
+    (await _moveChecklistsUC(params)).fold(
+      (error) {
+        error.message.showSnackBar();
+        LoadingDialog(context).hide();
+      },
+      (response) {
+        LoadingDialog(context).hide();
+        refreshKey.currentState?.show();
+        _getHomePage(refresh: true);
+      },
+    );
   }
 }

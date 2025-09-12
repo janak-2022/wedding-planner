@@ -30,7 +30,8 @@ class CountHeaderWidget extends StatelessWidget {
     return List.generate(items.length, (index) {
       final color = Theme.of(context).primaryColor;
       return Segment(
-        value: 1,
+      /*  value: 1,*/
+        value: items[index].count,
         color: color.getColorShade(index + 1, totalShades: items.length),
       );
     });

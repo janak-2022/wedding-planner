@@ -404,7 +404,7 @@ void _diPresentations() {
   _registerSingleton(() => CategoriesCubit(sl()));
 
   // Home Cubit
-  _registerFactory(() => HomeCubit(sl(), sl()));
+  _registerFactory(() => HomeCubit(sl(), sl(), sl()));
 
   // CheckList Cubit
   _registerFactory(() => ChecklistCubit(sl(), sl(), sl(), sl(), sl()));

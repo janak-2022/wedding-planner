@@ -6,6 +6,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'subscription_cubit.freezed.dart';
+
 part 'subscription_state.dart';
 
 class SubscriptionCubit extends Cubit<SubscriptionState> {
@@ -66,14 +67,14 @@ class SubscriptionCubit extends Cubit<SubscriptionState> {
         },
         purchaseError: (e) {
           logger.fine("Error: ${e.error}");
-          showPurchaseFailedAlert(context);
+          //showPurchaseFailedAlert(context);
           return null;
         },
       ),
     );
 
     await iapService.init();
-    await iapService.restorePurchases();
+    //await iapService.restorePurchases();
   }
 
   void productPurchase(

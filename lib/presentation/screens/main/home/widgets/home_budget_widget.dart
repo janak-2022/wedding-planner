@@ -50,76 +50,88 @@ class HomeBudgetWidget extends StatelessWidget {
         return HomeSectionWidget(
           icon: AppIcons.icBudgetInactive,
           title: '${context.strings.totalBudget}: $totalAmount',
-          onHeaderTap: () {
+          /*onHeaderTap: () {
             context.read<ThemeCubit>().changeTheme(ThemeType.pink);
             BudgetRoute().go(context);
-          },
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(16, 16, 16, 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ListView.separated(
-                  itemCount: items.length,
-                  shrinkWrap: true,
-                  padding: EdgeInsets.zero,
-                  physics: const NeverScrollableScrollPhysics(),
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
-                  itemBuilder: (context, index) {
-                    final item = items[index];
+          },*/
+          child: InkWell(
+            onTap: () {
+              context.read<ThemeCubit>().changeTheme(ThemeType.pink);
+              BudgetRoute().go(context);
+            },
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(16, 16, 16, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ListView.separated(
+                    itemCount: items.length,
+                    shrinkWrap: true,
+                    padding: EdgeInsets.zero,
+                    physics: const NeverScrollableScrollPhysics(),
+                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    itemBuilder: (context, index) {
+                      final item = items[index];
 
-                    final amount = context.formatAmountWithSymbolAtEnd(
-                      item.count,
-                      symbol: data.getCurrency().symbol,
-                    );
+                      final amount = context.formatAmountWithSymbolAtEnd(
+                        item.count,
+                        symbol: data.getCurrency().symbol,
+                      );
 
-                    return Row(
-                      children: [
-                        ContainerWidget(
-                          padding: EdgeInsets.all(5),
-                          borderRadius: BorderRadius.circular(10),
-                          background: getColorShade(index + 1),
-                          child: Container(),
-                        ),
-                        SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            item.groupName,
+                      return Row(
+                        children: [
+                          ContainerWidget(
+                            padding: EdgeInsets.all(5),
+                            borderRadius: BorderRadius.circular(10),
+                            background: getColorShade(index + 1),
+                            child: Container(),
+                          ),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              item.groupName,
+                              style: context.textStyles.textStyle12,
+                            ),
+                          ),
+                          Text(
+                            amount,
                             style: context.textStyles.textStyle12,
                           ),
-                        ),
-                        Text(
-                          amount,
-                          style: context.textStyles.textStyle12,
-                        ),
-                      ],
-                    );
-                  },
-                ),
-                SizedBox(height: 10),
-                PrimerProgressBar(
-                  showLegend: false,
-                  maxTotalValue: 3,
-                  barStyle: SegmentedBarStyle(
-                    gap: 0.1,
-                    padding: EdgeInsets.zero,
-                    backgroundColor: getColorShade(3),
+                        ],
+                      );
+                    },
                   ),
-                  segments: [
-                    Segment(value: 1, color: getColorShade(1)),
-                    Segment(value: 1, color: getColorShade(2)),
-                    Segment(value: 1, color: getColorShade(3)),
-                  ],
-                ),
-                SizedBox(height: 8),
-                Text(
-                  context.strings.spent.format([percentage]),
-                  style: context.textStyles.textStyle10.copyWith(
-                    color: AppColors.cTextLight,
-                    fontWeight: FontWeight.w500,
+                  SizedBox(height: 10),
+                  PrimerProgressBar(
+                    showLegend: false,
+                    maxTotalValue: 3,
+                    barStyle: SegmentedBarStyle(
+                      gap: 0.1,
+                      padding: EdgeInsets.zero,
+                      backgroundColor: getColorShade(3),
+                    ),
+                    segments: List.generate(items.length, (i) {
+                      return Segment(
+                        value: items[i].count,
+                        color: getColorShade(i + 1),
+                      );
+                    }),
+                    /* segments: [
+                      Segment(value: 1, color: getColorShade(1)),
+                      Segment(value: 1, color: getColorShade(2)),
+                      Segment(value: 1, color: getColorShade(3)),
+                    ],*/
                   ),
-                ),
-              ],
+                  SizedBox(height: 8),
+                  Text(
+                    context.strings.spent.format([percentage]),
+                    style: context.textStyles.textStyle10.copyWith(
+                      color: AppColors.cTextLight,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         );

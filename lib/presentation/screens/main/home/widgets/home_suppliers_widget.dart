@@ -1,7 +1,8 @@
+import 'package:collection/collection.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:perfect_wedding_planner/index.dart';
-import 'package:collection/collection.dart';
 
 class HomeSuppliersWidget extends StatelessWidget {
   const HomeSuppliersWidget({super.key, required this.data});
@@ -33,48 +34,58 @@ class HomeSuppliersWidget extends StatelessWidget {
     return HomeSectionWidget(
       icon: AppIcons.icSupplierInactive,
       title: '${context.strings.supplier}: ${data.total}',
-      child: Padding(
-        padding: EdgeInsets.all(10),
-        child: Column(
-          children: [
-            AspectRatio(
-              aspectRatio: 2.3,
-              child: PieChart(
-                PieChartData(
-                  sections: _buildChartSections(items),
-                  centerSpaceRadius: 22,
-                  sectionsSpace: 1,
+      /*onHeaderTap: () {
+        context.read<ThemeCubit>().changeTheme(ThemeType.orange);
+        GuestsRoute().go(context);
+      },*/
+      child: InkWell(
+        onTap: () {
+          context.read<ThemeCubit>().changeTheme(ThemeType.orange);
+          GuestsRoute().go(context);
+        },
+        child: Padding(
+          padding: EdgeInsets.all(10),
+          child: Column(
+            children: [
+              AspectRatio(
+                aspectRatio: 2.3,
+                child: PieChart(
+                  PieChartData(
+                    sections: _buildChartSections(items),
+                    centerSpaceRadius: 22,
+                    sectionsSpace: 1,
+                  ),
                 ),
               ),
-            ),
-            SizedBox(height: 10),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final double spacing = 6;
-                final double totalSpacing = spacing * 1;
-                final double itemWidth =
-                    (constraints.maxWidth - totalSpacing) / 2;
+              SizedBox(height: 10),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final double spacing = 6;
+                  final double totalSpacing = spacing * 1;
+                  final double itemWidth =
+                      (constraints.maxWidth - totalSpacing) / 2;
 
-                return Wrap(
-                  spacing: spacing,
-                  runSpacing: spacing,
-                  children: List.generate(items.length, (index) {
-                    final item = items[index];
-                    return SizedBox(
-                      width: itemWidth,
-                      child: _StatusButtonWidget(
-                        title: '${item.label} ${item.value}',
-                        background: AppColors.orangePrimary.getColorShade(
-                          index + 1,
-                          totalShades: items.length,
+                  return Wrap(
+                    spacing: spacing,
+                    runSpacing: spacing,
+                    children: List.generate(items.length, (index) {
+                      final item = items[index];
+                      return SizedBox(
+                        width: itemWidth,
+                        child: _StatusButtonWidget(
+                          title: '${item.label} ${item.value}',
+                          background: AppColors.orangePrimary.getColorShade(
+                            index + 1,
+                            totalShades: items.length,
+                          ),
                         ),
-                      ),
-                    );
-                  }),
-                );
-              },
-            ),
-          ],
+                      );
+                    }),
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -135,6 +135,7 @@ class _HomeBodyContentWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<HomeCubit>();
     return RefreshIndicator(
+      key: cubit.refreshKey,
       onRefresh: () => cubit.refresh(),
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16),
