@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'budget_cubit.freezed.dart';
+
 part 'budget_state.dart';
 
 class BudgetCubit extends Cubit<BudgetState> {
@@ -39,13 +40,25 @@ class BudgetCubit extends Cubit<BudgetState> {
 
   void onUpdateCounter() => count.value = getBudgetIds().length;
 
+  void init() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final checks = {
+        BudgetTabs.status: status.value,
+        BudgetTabs.date: dates.value,
+        BudgetTabs.category: categories.value,
+      };
+
+      for (final entry in checks.entries.where((e) => e.value.isEmpty)) {
+        getBudgets(tab: entry.key);
+      }
+    });
+  }
+
   void onRefresh() {
     statusRefreshKey.currentState?.show();
     dateRefreshKey.currentState?.show();
     categoryRefreshKey.currentState?.show();
   }
-
-  void onRetry() => getBudgets(tab: tab.value);
 
   Future<void> onCreateBudget(
     BuildContext context, {

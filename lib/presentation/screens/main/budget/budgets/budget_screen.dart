@@ -20,14 +20,7 @@ class _BudgetScreenState extends State<BudgetScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
-
-    final cubit = context.read<BudgetCubit>();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (cubit.status.value.isEmpty) cubit.getBudgets(tab: BudgetTabs.status);
-      if (cubit.dates.value.isEmpty) cubit.getBudgets(tab: BudgetTabs.date);
-      if (cubit.categories.value.isEmpty)
-        cubit.getBudgets(tab: BudgetTabs.category);
-    });
+    context.read<BudgetCubit>().init();
   }
 
   Future<void> _onMenuChanged(BuildContext context, MenuType type) async {

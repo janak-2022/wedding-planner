@@ -20,17 +20,7 @@ class _GuestListScreenState extends State<GuestsScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 5, vsync: this);
-
-    final cubit = context.read<GuestsCubit>();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (cubit.status.value.isEmpty) cubit.getGuests(tab: GuestTabs.status);
-      if (cubit.table.value.isEmpty) cubit.getGuests(tab: GuestTabs.table);
-      if (cubit.menu.value.isEmpty) cubit.getGuests(tab: GuestTabs.menu);
-      if (cubit.relationship.value.isEmpty)
-        cubit.getGuests(tab: GuestTabs.relationship);
-      if (cubit.accommodation.value.isEmpty)
-        cubit.getGuests(tab: GuestTabs.accommodation);
-    });
+    context.read<GuestsCubit>().init();
   }
 
   @override

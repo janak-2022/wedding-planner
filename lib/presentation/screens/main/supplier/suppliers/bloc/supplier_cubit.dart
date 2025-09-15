@@ -43,7 +43,19 @@ class SupplierCubit extends Cubit<SupplierState> {
     favouriteRefreshKey.currentState?.show();
   }
 
-  void onRetry() => getSuppliers(tab: tab.value);
+  void init() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final checks = {
+        SupplierTabs.status: status.value,
+        SupplierTabs.category: categories.value,
+        SupplierTabs.favorite: favourites.value,
+      };
+
+      for (final entry in checks.entries.where((e) => e.value.isEmpty)) {
+        getSuppliers(tab: entry.key);
+      }
+    });
+  }
 
   Future<void> onCreateSupplierTap(BuildContext context, {String? id}) async {
     final result = await CreateSupplierRoute(id: id).push<Supplier>(context);

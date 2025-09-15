@@ -19,13 +19,7 @@ class _SupplierScreenState extends State<SupplierScreen> with SingleTickerProvid
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
-
-    final cubit = context.read<SupplierCubit>();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (cubit.status.value.isEmpty) cubit.getSuppliers(tab: SupplierTabs.status);
-      if (cubit.categories.value.isEmpty) cubit.getSuppliers(tab: SupplierTabs.category);
-      if (cubit.favourites.value.isEmpty) cubit.getSuppliers(tab: SupplierTabs.favorite);
-    });
+    context.read<SupplierCubit>().init();
   }
 
   Future<void> _onMenuChanged(BuildContext context, MenuType type) async {

@@ -5,6 +5,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'guests_cubit.freezed.dart';
+
 part 'guests_state.dart';
 
 class GuestsCubit extends Cubit<GuestsState> {
@@ -44,6 +45,22 @@ class GuestsCubit extends Cubit<GuestsState> {
 
   void onUpdateCounter() => count.value = getGuestIds().length;
 
+  void init() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final checks = {
+        GuestTabs.status: status.value,
+        GuestTabs.table: table.value,
+        GuestTabs.menu: menu.value,
+        GuestTabs.relationship: relationship.value,
+        GuestTabs.accommodation: accommodation.value,
+      };
+
+      for (final entry in checks.entries.where((e) => e.value.isEmpty)) {
+        getGuests(tab: entry.key);
+      }
+    });
+  }
+
   void onRefresh() {
     statusRefreshKey.currentState?.show();
     tableRefreshKey.currentState?.show();
@@ -51,8 +68,6 @@ class GuestsCubit extends Cubit<GuestsState> {
     relationRefreshKey.currentState?.show();
     accommodationRefreshKey.currentState?.show();
   }
-
-  void onRetry() => getGuests(tab: tab.value);
 
   Future<void> onCreateGuest(BuildContext context) async {
     final result = await showContactAlert(context);

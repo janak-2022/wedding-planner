@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'checklist_cubit.freezed.dart';
+
 part 'checklist_state.dart';
 
 class ChecklistCubit extends Cubit<ChecklistState> {
@@ -39,14 +40,27 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
   void onUpdateCounter() => count.value = getTaskIds().length;
 
+  void init() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final checks = {
+        CheckListTabs.status: status.value,
+        CheckListTabs.date: dates.value,
+        CheckListTabs.category: categories.value,
+        CheckListTabs.priority: priorities.value,
+      };
+
+      for (final entry in checks.entries.where((e) => e.value.isEmpty)) {
+        getChecklists(tab: entry.key);
+      }
+    });
+  }
+
   void onRefresh() {
     statusRefreshKey.currentState?.show();
     dateRefreshKey.currentState?.show();
     categoryRefreshKey.currentState?.show();
     priorityRefreshKey.currentState?.show();
   }
-
-  void onRetry() => getChecklists(tab: tab.value);
 
   Future<void> onCreateCheckList(BuildContext context, {String? id}) async {
     final result = await CreateChecklistRoute(id: id).push<Checklist>(context);

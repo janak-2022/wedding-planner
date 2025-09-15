@@ -9,7 +9,8 @@ class ChecklistScreen extends StatefulWidget {
   State<ChecklistScreen> createState() => _ChecklistScreenState();
 }
 
-class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProviderStateMixin {
+class _ChecklistScreenState extends State<ChecklistScreen>
+    with SingleTickerProviderStateMixin {
   TabController? _tabController;
 
   final _tabKeys = List.generate(2, (_) => GlobalKey());
@@ -19,14 +20,7 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
   void initState() {
     super.initState();
     _tabController = TabController(length: 4, vsync: this);
-
-    final cubit = context.read<ChecklistCubit>();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (cubit.status.value.isEmpty) cubit.getChecklists(tab: CheckListTabs.status);
-      if (cubit.dates.value.isEmpty) cubit.getChecklists(tab: CheckListTabs.date);
-      if (cubit.categories.value.isEmpty) cubit.getChecklists(tab: CheckListTabs.category);
-      if (cubit.priorities.value.isEmpty) cubit.getChecklists(tab: CheckListTabs.priority);
-    });
+    context.read<ChecklistCubit>().init();
   }
 
   @override
@@ -106,7 +100,9 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
                         ? '${context.strings.selected} ($count)'
                         : context.strings.checklist,
                     automaticallyDrawer: true,
-                    onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
+                    onFilter: snapshot
+                        ? null
+                        : (type) => _onMenuChanged(context, type),
                     onClose: !snapshot
                         ? null
                         : () {
@@ -119,7 +115,8 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
                       : CircleShowCase(
                           showcaseKey: _fabKey,
                           title: context.strings.tutorialCheckListAddTitle,
-                          description: context.strings.tutorialCheckListAddTaskMessage,
+                          description:
+                              context.strings.tutorialCheckListAddTaskMessage,
                           controller: controller,
                           child: FloatingActionButton(
                             child: const Icon(Icons.add),
@@ -136,7 +133,9 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
                     builder: (context, state) {
                       return Container(
                         height: kToolbarHeight - 15,
-                        decoration: BoxDecoration(color: AppColors.cTabBackground),
+                        decoration: BoxDecoration(
+                          color: AppColors.cTabBackground,
+                        ),
                         child: TabBar(
                           controller: _tabController,
                           tabAlignment: TabAlignment.fill,
@@ -144,19 +143,26 @@ class _ChecklistScreenState extends State<ChecklistScreen> with SingleTickerProv
                           tabs: List.generate(tabs.length, (index) {
                             return index == 0 || index == 1
                                 ? RectShowcaseWidget(
-                                    showcaseKey: index == 0 ? _tabKeys.first : _tabKeys.last,
+                                    showcaseKey: index == 0
+                                        ? _tabKeys.first
+                                        : _tabKeys.last,
                                     title: tabs[index].localizedValue(context),
                                     description: index == 0
                                         ? descriptions.first
                                         : descriptions.last,
                                     controller: controller,
-                                    child: Tab(text: tabs[index].localizedValue(context)),
+                                    child: Tab(
+                                      text: tabs[index].localizedValue(context),
+                                    ),
                                   )
-                                : Tab(text: tabs[index].localizedValue(context));
+                                : Tab(
+                                    text: tabs[index].localizedValue(context),
+                                  );
                           }),
                           onTap: (index) {
                             if (state.isLoading) {
-                              _tabController?.index = _tabController?.previousIndex ?? 0;
+                              _tabController?.index =
+                                  _tabController?.previousIndex ?? 0;
                             } else {
                               if (cubit.tab.value != tabs[index]) {
                                 cubit.tab.value = tabs[index];
