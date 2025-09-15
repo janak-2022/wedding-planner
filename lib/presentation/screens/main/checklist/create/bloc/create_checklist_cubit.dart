@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_checklist_cubit.freezed.dart';
+
 part 'create_checklist_state.dart';
 
 class CreateChecklistCubit extends Cubit<CreateChecklistState> {
@@ -59,7 +60,6 @@ class CreateChecklistCubit extends Cubit<CreateChecklistState> {
     emit(const CreateChecklistState.loading());
     (await _getChecklistUC(id)).fold(
       (error) {
-        error.message.showSnackBar();
         emit(const CreateChecklistState.failed());
       },
       (response) {

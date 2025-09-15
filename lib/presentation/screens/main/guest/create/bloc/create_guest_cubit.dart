@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_guest_cubit.freezed.dart';
+
 part 'create_guest_state.dart';
 
 class CreateGuestCubit extends Cubit<CreateGuestState> {
@@ -77,7 +78,6 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     emit(CreateGuestState.loading());
     (await _getGuestDetailsUC(id)).fold(
       (error) {
-        error.message.showSnackBar();
         emit(CreateGuestState.failed());
       },
       (response) {
@@ -136,7 +136,10 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
   List<DynamicFieldParams>? _getDynamicFields() {
     final fields = this.fields.value
-        .mapIndexed((index, item) => item.copyWith(value: fieldControllers[index].text.trim()))
+        .mapIndexed(
+          (index, item) =>
+              item.copyWith(value: fieldControllers[index].text.trim()),
+        )
         .whereIndexed((index, item) => item.value?.isNotEmpty ?? false)
         .toList();
 
@@ -149,11 +152,17 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     if (giftDescription.text.trim().isEmpty || giftValue.text.trim().isEmpty) {
       return null;
     }
-    return GiftParams(description: giftDescription.text.trim(), value: giftValue.text.trim());
+    return GiftParams(
+      description: giftDescription.text.trim(),
+      value: giftValue.text.trim(),
+    );
   }
 
   List<String>? _getAttachments() {
-    final items = attachments.value.where((e) => e.isLocalFile).map((e) => e).toList();
+    final items = attachments.value
+        .where((e) => e.isLocalFile)
+        .map((e) => e)
+        .toList();
 
     return items.isNotEmpty ? items : null;
   }
@@ -187,7 +196,9 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     if (formKey.currentState?.validate() ?? false) {
       if (guest.value?.id.isNotEmpty ?? false) {
         emit(CreateGuestState.submit());
-        (await _updateGuestUC(_getGuestParams().copyWith(id: guest.value?.id))).fold(
+        (await _updateGuestUC(
+          _getGuestParams().copyWith(id: guest.value?.id),
+        )).fold(
           (error) {
             error.message.showSnackBar();
             emit(CreateGuestState.failed());
@@ -223,28 +234,34 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
 
     if (result == true) {
       LoadingDialog(context).show();
-      (await _deleteGuestUC(id ?? '')).fold((error) => LoadingDialog(context).hide(), (response) {
-        LoadingDialog(context).hide();
-        final item = companions.value.firstWhereOrNull((e) => e.id == id);
-        if (item != null && item.id == id) {
-          companions.value = [...companions.value]..remove(item);
-        } else if (id == guest.value?.id) {
-          context.pop(guest.value);
-        }
-      });
+      (await _deleteGuestUC(id ?? '')).fold(
+        (error) => LoadingDialog(context).hide(),
+        (response) {
+          LoadingDialog(context).hide();
+          final item = companions.value.firstWhereOrNull((e) => e.id == id);
+          if (item != null && item.id == id) {
+            companions.value = [...companions.value]..remove(item);
+          } else if (id == guest.value?.id) {
+            context.pop(guest.value);
+          }
+        },
+      );
     }
   }
 
   Future<void> onDeleteAttachment(BuildContext context, String value) async {
     LoadingDialog(context).show();
 
-    (await _deleteAttachmentUC(value)).fold((error) => LoadingDialog(context).hide(), (response) {
-      LoadingDialog(context).hide();
-      final item = attachments.value.firstWhereOrNull((e) => e == value);
-      if (item != null && item == value) {
-        attachments.value = [...attachments.value]..remove(item);
-      }
-    });
+    (await _deleteAttachmentUC(value)).fold(
+      (error) => LoadingDialog(context).hide(),
+      (response) {
+        LoadingDialog(context).hide();
+        final item = attachments.value.firstWhereOrNull((e) => e == value);
+        if (item != null && item == value) {
+          attachments.value = [...attachments.value]..remove(item);
+        }
+      },
+    );
   }
 
   @override

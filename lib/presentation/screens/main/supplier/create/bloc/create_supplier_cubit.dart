@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_supplier_cubit.freezed.dart';
+
 part 'create_supplier_state.dart';
 
 class CreateSupplierCubit extends Cubit<CreateSupplierState> {
@@ -64,7 +65,6 @@ class CreateSupplierCubit extends Cubit<CreateSupplierState> {
 
     (await _getSupplierUC(id)).fold(
       (error) {
-        error.message.showSnackBar();
         emit(const CreateSupplierState.failed());
       },
       (response) {

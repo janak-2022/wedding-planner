@@ -60,7 +60,6 @@ class CreateExpenseCubit extends Cubit<CreateExpenseState> {
     emit(const CreateExpenseState.loading());
     (await _budgetDetailsUC(id)).fold(
       (error) {
-        error.message.showSnackBar();
         emit(const CreateExpenseState.failed());
       },
       (response) {

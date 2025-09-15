@@ -84,6 +84,11 @@ class _StaticPageScreenState extends State<StaticPageScreen> {
                 },*/
               ),
             ),
+            failed: () => Center(
+              child: FirstPageErrorWidget(
+                onRetry: () => cubit.init(context),
+              ),
+            ),
             orElse: () => const SizedBox.shrink(),
           );
         },

@@ -37,7 +37,6 @@ class TipsCubit extends Cubit<TipsState> {
 
     (await _getTipsUC(PaginationParams())).fold(
       (error) {
-        error.message.showSnackBar();
         emit(TipsState.failed());
       },
       (response) {
@@ -52,7 +51,6 @@ class TipsCubit extends Cubit<TipsState> {
 
     (await _getTipsDetailsUC(data.value.id)).fold(
       (error) {
-        error.message.showSnackBar();
         emit(TipsState.failed());
       },
       (response) {

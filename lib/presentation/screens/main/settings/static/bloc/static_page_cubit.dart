@@ -28,7 +28,6 @@ class StaticPageCubit extends Cubit<StaticPageState> {
 
     (await _getStaticPageUseCase(type.value)).fold(
       (error) {
-        error.message.showSnackBar();
         emit(const StaticPageState.failed());
       },
       (response) {
