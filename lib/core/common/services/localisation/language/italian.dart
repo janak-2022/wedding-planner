@@ -1988,6 +1988,9 @@ class Italian implements Translation {
   String get shareTipText => 'Read this tip on Perfect Wedding Planner:\n%s';
 
   @override
+  String get shareBlogText => 'Read this blog on Perfect Wedding Planner:\n%s';
+
+  @override
   String get noCountdownTitle => 'There are no Countdown';
 
   @override

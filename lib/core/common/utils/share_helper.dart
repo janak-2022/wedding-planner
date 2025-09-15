@@ -76,6 +76,9 @@ class ShareHelper {
   String generateTipsLink(String id) =>
       _generateLink('/${RoutesNames.usefulInformation}/$id');
 
+  String generateBlogsLink(String id) =>
+      _generateLink('/${RoutesNames.blogs}/$id');
+
   Future<ShareResult> invite(String name, String code) {
     final message = _context.strings.invitationText.format([
       name,
@@ -107,6 +110,14 @@ class ShareHelper {
   Future<ShareResult> shareTips(String title, String id) {
     final message = _context.strings.shareTipText.format([
       generateTipsLink(id),
+    ]);
+
+    return _shareText(text: message.trim());
+  }
+
+  Future<ShareResult> shareBlogs(String title, String id) {
+    final message = _context.strings.shareBlogText.format([
+      generateBlogsLink(id),
     ]);
 
     return _shareText(text: message.trim());

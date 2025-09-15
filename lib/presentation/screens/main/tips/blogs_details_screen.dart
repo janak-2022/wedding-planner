@@ -57,7 +57,7 @@ class _BlogContentWidget extends StatelessWidget {
               return Row(
                 children: [
                   IconButton(
-                    onPressed: () => cubit.onShareTips(context, data),
+                    onPressed: () => cubit.onShareBlogs(context, data),
                     icon: SvgPicture.asset(
                       AppIcons.icShare,
                       colorFilter: ColorFilter.mode(
@@ -84,12 +84,28 @@ class _BlogContentWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '${data.title} | ${data.createdAt?.todMMMYyyy()}',
+              data.title,
               style: context.textStyles.textStyle16.copyWith(
                 fontWeight: FontWeight.w600,
               ),
             ),
-            SizedBox(height: 10),
+            SizedBox(height: 6),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  context.strings.by.format([data.author]),
+                  style: context.textStyles.textStyle12.copyWith(
+                    color: AppColors.cTextLight,
+                  ),
+                ),
+                Text(
+                  '${data.createdAt?.todMMMYyyy()}',
+                  style: context.textStyles.textStyle12,
+                ),
+              ],
+            ),
+            SizedBox(height: 16),
             Text(
               data.description,
               style: context.textStyles.textStyle12.copyWith(

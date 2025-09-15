@@ -88,4 +88,8 @@ class TipsCubit extends Cubit<TipsState> {
   Future<void> onShareTips(BuildContext context, Blog data) async {
     await ShareHelper.instance.shareTips(data.title, data.id);
   }
+
+  Future<void> onShareBlogs(BuildContext context, Blog data) async {
+    await ShareHelper.instance.shareBlogs(data.title, data.id);
+  }
 }
