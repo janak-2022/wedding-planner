@@ -31,7 +31,7 @@ class _GiftsScreenState extends State<GiftsScreen> {
           return state.maybeWhen(
             loading: () => Center(child: LoadingWidget()),
             success: (data) {
-              if (data == null) {
+              if (data == null || data.gifts.isEmpty) {
                 return Center(
                   child: NoDataFoundWidget(
                     image: AppImages.imgNoEventData,

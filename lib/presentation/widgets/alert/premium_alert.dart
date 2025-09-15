@@ -79,7 +79,7 @@ Future<bool?> showBuyPremiumAlert(BuildContext context) async {
                   children: [
                     Icon(
                       Icons.check_rounded,
-                      color: Theme.of(context).primaryColor,
+                      color: AppColors.greenPrimary,
                       size: 20,
                     ),
                     SizedBox(width: 10),
@@ -99,9 +99,12 @@ Future<bool?> showBuyPremiumAlert(BuildContext context) async {
             SizedBox(height: 30),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: ButtonWidget.elevated(
-                text: context.strings.update,
+              child: ElevatedButton(
                 onPressed: () => context.pop(true),
+                child: Text(context.strings.update),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.greenPrimary,
+                ),
               ),
             ),
             SizedBox(height: 10),

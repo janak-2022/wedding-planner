@@ -11,7 +11,7 @@ Future<T> request<T>(
   Future<HttpResponse<T>> Function() call,
 ) async {
   try {
-    if (await networkInfo.isConnected()) {
+    if (!await networkInfo.isConnected()) {
       throw const NetworkException();
     }
 
