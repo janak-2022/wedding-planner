@@ -48,7 +48,7 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   Future<void> onCountdownDetails(BuildContext context, HomeData data) async {
-    if (data.countdown != null) {
+    if (data.countdown?.id.isNotEmpty ?? false) {
       CreateCountdownRoute(
         $extra: data.countdown,
       ).push<Countdown>(context).then((result) {
