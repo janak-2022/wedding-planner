@@ -78,6 +78,7 @@ class _CountdownScreenState extends State<CountdownScreen> {
               failed: (message) {
                 return Center(
                   child: FirstPageErrorWidget(
+                    message: context.strings.erCountdownMessage,
                     onRetry: () => cubit.refresh(),
                   ),
                 );

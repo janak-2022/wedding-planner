@@ -45,7 +45,7 @@ class _GiftsScreenState extends State<GiftsScreen> {
             },
             failed: (message) => Center(
               child: FirstPageErrorWidget(
-                message: context.strings.noNotesDescription,
+                message: context.strings.erGiftsMessage,
                 onRetry: () => cubit.init(),
               ),
             ),

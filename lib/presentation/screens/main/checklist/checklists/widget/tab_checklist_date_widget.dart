@@ -60,7 +60,7 @@ class TabChecklistDateWidget extends BaseTabContainerWidget {
             ),
             failed: (error) => Center(
               child: FirstPageErrorWidget(
-                message: error,
+                message: context.strings.erChecklistMessage,
                 onRetry: () => cubit.init(),
               ),
             ),

@@ -51,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
             success: (data) => _HomeContainerWidget(data: data),
             failed: () => Center(
               child: FirstPageErrorWidget(
-                message: context.strings.noHomeDescription,
+                message: context.strings.erHomeMessage,
                 onRetry: () => cubit.init(context),
               ),
             ),

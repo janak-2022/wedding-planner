@@ -38,6 +38,7 @@ class _TimetablesScreenState extends State<TimetablesScreen> {
             loading: () => Center(child: LoadingWidget()),
             failed: (message) => Center(
               child: FirstPageErrorWidget(
+                message: context.strings.erTimetableMessage,
                 onRetry: () => cubit.refresh(),
               ),
             ),

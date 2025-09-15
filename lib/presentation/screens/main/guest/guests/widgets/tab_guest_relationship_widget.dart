@@ -47,7 +47,7 @@ class TabGuestRelationshipWidget extends BaseTabContainerWidget {
             },
             failed: (error) => Center(
               child: FirstPageErrorWidget(
-                message: error,
+                message: context.strings.erGuestMessage,
                 onRetry: () => cubit.init(),
               ),
             ),

@@ -60,7 +60,7 @@ class TabSupplierStatusWidget extends BaseTabContainerWidget {
             ),
             failed: (error) => Center(
               child: FirstPageErrorWidget(
-                message: error,
+                message: context.strings.erSupplierMessage,
                 onRetry: () => cubit.init(),
               ),
             ),

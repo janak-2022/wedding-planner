@@ -66,7 +66,7 @@ class TabBudgetStatusWidget extends BaseTabContainerWidget {
             ),
             failed: (error) => Center(
               child: FirstPageErrorWidget(
-                message: error,
+                message: context.strings.erBudgetMessage,
                 onRetry: () => cubit.init(),
               ),
             ),

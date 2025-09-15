@@ -29,7 +29,7 @@ class _TicketsScreenState extends State<TicketsScreen> {
             loading: () => Center(child: LoadingWidget()),
             failed: (message) => Center(
               child: FirstPageErrorWidget(
-                message: message,
+                message: context.strings.erTicketsMessage,
                 onRetry: () => cubit.init(),
               ),
             ),

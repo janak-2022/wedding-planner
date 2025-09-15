@@ -23,16 +23,32 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return ScaffoldWidget(
-      appBar: AppBarWidget(
-        title: context.strings.category,
-        onBack: () => context.pop(),
-      ),
-      bottomNavigationBar: const _CategoryButtonWidget(),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-        child: Column(
-          children: [_CategoriesListWidget(), SizedBox(height: 10)],
+    final cubit = context.read<CategoriesCubit>();
+
+    return BlocBuilder<CategoriesCubit, CategoriesState>(
+      builder: (context, state) => ScaffoldWidget(
+        appBar: AppBarWidget(
+          title: context.strings.category,
+          onBack: () => context.pop(),
+        ),
+        bottomNavigationBar: state.maybeWhen(
+          success: () => const _CategoryButtonWidget(),
+          orElse: () => SizedBox.shrink(),
+        ),
+        body: state.maybeWhen(
+          loading: () => Center(child: LoadingWidget()),
+          failed: () => Center(
+            child: FirstPageErrorWidget(
+              message: context.strings.erCategoriesMessage,
+              onRetry: () => cubit.init(),
+            ),
+          ),
+          orElse: () => Column(
+            children: [
+              Expanded(child: _CategoriesListWidget()),
+              SizedBox(height: 10),
+            ],
+          ),
         ),
       ),
     );
@@ -46,31 +62,23 @@ class _CategoriesListWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<CategoriesCubit>();
 
-    return Expanded(
-      child: BlocBuilder<CategoriesCubit, CategoriesState>(
-        builder: (context, state) {
-          return state.maybeWhen(
-            loading: () => Center(child: LoadingWidget()),
-            orElse: () => ValueListenableBuilder(
-              valueListenable: cubit.items,
-              builder: (context, snapshot, _) {
-                return ListView.separated(
-                  itemCount: snapshot.length,
-                  separatorBuilder: (_, _) => SizedBox(height: 10),
-                  itemBuilder: (context, index) {
-                    final item = snapshot[index];
+    return ValueListenableBuilder(
+      valueListenable: cubit.items,
+      builder: (context, snapshot, _) {
+        return ListView.separated(
+          itemCount: snapshot.length,
+          separatorBuilder: (_, _) => SizedBox(height: 10),
+          padding: EdgeInsets.all(20),
+          itemBuilder: (context, index) {
+            final item = snapshot[index];
 
-                    return InkWell(
-                      onTap: () => cubit.selected.value = item,
-                      child: _CategoryItemWidget(item: item),
-                    );
-                  },
-                );
-              },
-            ),
-          );
-        },
-      ),
+            return InkWell(
+              onTap: () => cubit.selected.value = item,
+              child: _CategoryItemWidget(item: item),
+            );
+          },
+        );
+      },
     );
   }
 }
@@ -96,7 +104,9 @@ class _CategoryItemWidget extends StatelessWidget {
                 ? Theme.of(context).primaryColor.withValues(alpha: 0.1)
                 : AppColors.cTabBackground,
             border: Border.all(
-              color: snapshot?.id == item.id ? Theme.of(context).primaryColor : AppColors.cDivider,
+              color: snapshot?.id == item.id
+                  ? Theme.of(context).primaryColor
+                  : AppColors.cDivider,
             ),
             borderRadius: BorderRadius.circular(10),
           ),
@@ -166,7 +176,9 @@ class _CategoryButtonWidget extends StatelessWidget {
               builder: (context, snapshot, _) {
                 return ButtonWidget.elevated(
                   text: context.strings.save,
-                  state: snapshot != null ? ButtonState.enable : ButtonState.disable,
+                  state: snapshot != null
+                      ? ButtonState.enable
+                      : ButtonState.disable,
                   onPressed: () {
                     if (snapshot != null) {
                       context.pop(cubit.selected.value);

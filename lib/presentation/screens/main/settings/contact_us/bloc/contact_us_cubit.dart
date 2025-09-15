@@ -5,22 +5,22 @@ import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'contact_us_cubit.freezed.dart';
+
 part 'contact_us_state.dart';
 
 class ContactUsCubit extends Cubit<ContactUsState> {
-  ContactUsCubit(this._contactUsUC)
-      : super(const ContactUsState.initial());
+  ContactUsCubit(this._contactUsUC) : super(const ContactUsState.initial());
 
   final ContactUsUC _contactUsUC;
 
   final formKey = GlobalKey<FormState>();
 
-  final firstName = TextEditingController(text: 'Janak');
-  final lastName = TextEditingController(text: 'Khimsuriya');
-  final phone = MobileController(initialNumber: '8140900791');
-  final email = TextEditingController(text: 'janak.khimsuriya@openxcell.com');
-  final subject = TextEditingController(text: 'Payment Issue');
-  final description = TextEditingController(text: 'Payment Related Issue');
+  final firstName = TextEditingController();
+  final lastName = TextEditingController();
+  final phone = MobileController();
+  final email = TextEditingController();
+  final subject = TextEditingController();
+  final description = TextEditingController();
   final attachments = ValueNotifier<List<String>>([]);
 
   Future<void> onCreateTicket(BuildContext context) async {

@@ -12,7 +12,8 @@ class TabSupplierFavouriteWidget extends StatelessWidget {
 
     return RefreshIndicator(
       key: cubit.favouriteRefreshKey,
-      onRefresh: () async => await cubit.getSuppliers(tab: SupplierTabs.favorite, refresh: true),
+      onRefresh: () async =>
+          await cubit.getSuppliers(tab: SupplierTabs.favorite, refresh: true),
       child: BlocBuilder<SupplierCubit, SupplierState>(
         buildWhen: (_, state) => state.maybeWhen(
           loading: () => cubit.favourites.value.isEmpty,
@@ -48,7 +49,7 @@ class TabSupplierFavouriteWidget extends StatelessWidget {
             ),
             failed: (error) => Center(
               child: FirstPageErrorWidget(
-                message: error,
+                message: context.strings.erSupplierMessage,
                 onRetry: () => cubit.init(),
               ),
             ),
@@ -76,7 +77,10 @@ class _CountsHeaderWidget extends StatelessWidget {
           title: context.strings.totalSuppliers,
           total: snapshot.total.toString(),
           items: List.generate(counts.length, (index) {
-            return CountData(count: counts[index].count, name: counts[index].groupName);
+            return CountData(
+              count: counts[index].count,
+              name: counts[index].groupName,
+            );
           }),
         );
       },
@@ -111,7 +115,10 @@ class _SuppliersWidget extends StatelessWidget {
               onTap.call(item, index);
             }
           },
-          child: _SupplierInfoWidget(item: item, onSelect: (item) => onTap.call(item, index)),
+          child: _SupplierInfoWidget(
+            item: item,
+            onSelect: (item) => onTap.call(item, index),
+          ),
         );
       },
     );
@@ -162,15 +169,18 @@ class _SupplierInfoWidget extends StatelessWidget {
                     item.rating != Rating.none
                         ? ContainerWidget(
                             padding: EdgeInsets.fromLTRB(8, 2, 6, 2),
-                            background: Theme.of(context).primaryColor.withAlpha(60),
+                            background: Theme.of(
+                              context,
+                            ).primaryColor.withAlpha(60),
                             child: Row(
                               children: [
                                 Text(
                                   ratingToJson(item.rating).toString(),
-                                  style: context.textStyles.textStyle12.copyWith(
-                                    height: 1,
-                                    letterSpacing: 1,
-                                  ),
+                                  style: context.textStyles.textStyle12
+                                      .copyWith(
+                                        height: 1,
+                                        letterSpacing: 1,
+                                      ),
                                 ),
                                 SizedBox(width: 2),
                                 SvgPicture.asset(
@@ -190,17 +200,23 @@ class _SupplierInfoWidget extends StatelessWidget {
                     item.status?.when(
                           identified: () => ColoredLabelWidget(
                             text: context.strings.identified,
-                            background: Theme.of(context).primaryColor.withAlpha(80),
+                            background: Theme.of(
+                              context,
+                            ).primaryColor.withAlpha(80),
                             foreground: Theme.of(context).primaryColorDark,
                           ),
                           requested: () => ColoredLabelWidget(
                             text: context.strings.requested,
-                            background: Theme.of(context).primaryColor.withAlpha(200),
+                            background: Theme.of(
+                              context,
+                            ).primaryColor.withAlpha(200),
                             foreground: Theme.of(context).primaryColorDark,
                           ),
                           rejected: () => ColoredLabelWidget(
                             text: context.strings.rejected,
-                            background: Theme.of(context).primaryColor.withAlpha(120),
+                            background: Theme.of(
+                              context,
+                            ).primaryColor.withAlpha(120),
                             foreground: Theme.of(context).primaryColorDark,
                           ),
                           booked: () => ColoredLabelWidget(

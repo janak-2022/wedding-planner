@@ -1233,7 +1233,15 @@ abstract interface class Translation {
 
   String get noHomeTitle;
 
-  String get noHomeDescription;
+  String get erHomeMessage;
+
+  String get erChecklistMessage;
+
+  String get erGuestMessage;
+
+  String get erBudgetMessage;
+
+  String get erSupplierMessage;
 
   String get by;
 
@@ -1379,7 +1387,19 @@ abstract interface class Translation {
 
   String get noGiftsMessage;
 
+  String get erGiftsMessage;
+
   String get totalValue;
 
   String get blog;
+
+  String get erCountdownMessage;
+
+  String get erTimetableMessage;
+
+  String get erTipsMessage;
+
+  String get erCategoriesMessage;
+
+  String get erTicketsMessage;
 }

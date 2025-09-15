@@ -39,6 +39,12 @@ class _TipsScreenState extends State<TipsScreen> {
                 return _NotesListWidget(items: [...snapshot]);
               },
             ),
+            failed: () => Center(
+              child: FirstPageErrorWidget(
+                message: context.strings.erTipsMessage,
+                onRetry: () => cubit.initTips(context),
+              ),
+            ),
             orElse: () => SizedBox.shrink(),
           );
         },

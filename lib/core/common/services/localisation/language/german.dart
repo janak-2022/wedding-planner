@@ -1531,7 +1531,7 @@ class German implements Translation {
 
   @override
   String get erFirstPageError =>
-      'Oops! We couldn’t load the data. Please check your connection and try again.';
+      'Oops! We couldn’t load the data.\nPlease check your connection and try again.';
 
   @override
   String get erNextPageError => 'Something went wrong while loading more data.';
@@ -1967,8 +1967,24 @@ class German implements Translation {
   String get noHomeTitle => 'Something Went Wrong';
 
   @override
-  String get noHomeDescription =>
+  String get erHomeMessage =>
       'We couldn\'t load your dashboard.\nPlease check your connection and try again.';
+
+  @override
+  String get erChecklistMessage =>
+      'We couldn\'t load your tasks.\nPlease check your connection and try again.';
+
+  @override
+  String get erGuestMessage =>
+      'We couldn\'t load your guests.\nPlease check your connection and try again.';
+
+  @override
+  String get erBudgetMessage =>
+      'We couldn\'t load your budgets.\nPlease check your connection and try again.';
+
+  @override
+  String get erSupplierMessage =>
+      'We couldn\'t load your suppliers.\nPlease check your connection and try again.';
 
   @override
   String get by => 'By %s';
@@ -2210,8 +2226,32 @@ class German implements Translation {
       'No gifts have been added yet.\nThey will appear here once available.';
 
   @override
+  String get erGiftsMessage =>
+      'We couldn\'t load your gifts.\nPlease check your connection and try again.';
+
+  @override
   String get totalValue => 'Total Value';
 
   @override
   String get blog => 'Blog';
+
+  @override
+  String get erCountdownMessage =>
+      'We couldn\'t load your countdown.\nPlease check your connection and try again.';
+
+  @override
+  String get erTimetableMessage =>
+      'We couldn\'t load your events.\nPlease check your connection and try again.';
+
+  @override
+  String get erTipsMessage =>
+      'We couldn\'t load useful information for you.\nPlease check your connection and try again.';
+
+  @override
+  String get erCategoriesMessage =>
+      'We couldn\'t load your categories.\nPlease check your connection and try again.';
+
+  @override
+  String get erTicketsMessage =>
+      'We couldn\'t load your tickets.\nPlease check your connection and try again.';
 }
