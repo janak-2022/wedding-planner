@@ -276,7 +276,7 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                   SizedBox(height: 10),
                   PrimerProgressBar(
                     showLegend: false,
-                    maxTotalValue: item.count,
+                    maxTotalValue: item.count > 0 ? item.count : 1,
                     barStyle: SegmentedBarStyle(
                       gap: 0.1,
                       size: 6,

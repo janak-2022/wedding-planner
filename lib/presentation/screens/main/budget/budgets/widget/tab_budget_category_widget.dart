@@ -268,7 +268,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                           const SizedBox(height: 8),
                           PrimerProgressBar(
                             showLegend: false,
-                            maxTotalValue: total,
+                            maxTotalValue: total > 0 ? total : 1,
                             barStyle: SegmentedBarStyle(
                               gap: 0.1,
                               size: 8,

@@ -104,7 +104,7 @@ class HomeBudgetWidget extends StatelessWidget {
                   SizedBox(height: 10),
                   PrimerProgressBar(
                     showLegend: false,
-                    maxTotalValue: 3,
+                    maxTotalValue: this.data.total > 0 ? this.data.total : 1,
                     barStyle: SegmentedBarStyle(
                       gap: 0.1,
                       padding: EdgeInsets.zero,

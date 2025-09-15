@@ -86,7 +86,7 @@ class HomeTasksWidget extends StatelessWidget {
               SizedBox(height: 10),
               PrimerProgressBar(
                 showLegend: false,
-                maxTotalValue: items.length,
+                maxTotalValue: data.total > 0 ? data.total : 1,
                 barStyle: SegmentedBarStyle(
                   gap: 0.1,
                   padding: EdgeInsets.zero,

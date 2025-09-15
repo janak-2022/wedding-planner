@@ -165,9 +165,9 @@ class _SearchItemWidget extends StatelessWidget {
           SizedBox(height: 10),
           PrimerProgressBar(
             showLegend: false,
-            maxTotalValue: item.totalUtilized == 0
-                ? 1
-                : item.totalUtilized.toInt(),
+            maxTotalValue: item.totalUtilized > 0
+                ? item.totalUtilized.toInt()
+                : 1,
             barStyle: SegmentedBarStyle(
               gap: 0.1,
               size: 8,

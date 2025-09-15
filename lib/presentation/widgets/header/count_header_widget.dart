@@ -58,7 +58,7 @@ class CountHeaderWidget extends StatelessWidget {
               const SizedBox(height: 10),
               PrimerProgressBar(
                 showLegend: false,
-                maxTotalValue: items.length > 0 ? items.length : 1,
+                maxTotalValue: total > 0 ? total : 1,
                 barStyle: SegmentedBarStyle(
                   gap: 0.1,
                   padding: EdgeInsets.zero,

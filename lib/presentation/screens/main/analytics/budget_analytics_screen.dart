@@ -329,7 +329,7 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                   SizedBox(height: 10),
                   PrimerProgressBar(
                     showLegend: false,
-                    maxTotalValue: item.totalAllocated,
+                    maxTotalValue: item.totalAllocated > 0 ? item.totalAllocated : 1,
                     barStyle: SegmentedBarStyle(gap: 0.1, size: 6, padding: EdgeInsets.zero),
                     segments: [
                       Segment(value: item.totalUtilized, color: Theme.of(context).primaryColor),
