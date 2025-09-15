@@ -43,12 +43,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               onRetry: () => cubit.init(),
             ),
           ),
-          orElse: () => Column(
-            children: [
-              Expanded(child: _CategoriesListWidget()),
-              SizedBox(height: 10),
-            ],
-          ),
+          orElse: () => _CategoriesListWidget(),
         ),
       ),
     );
