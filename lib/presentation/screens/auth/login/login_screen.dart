@@ -30,7 +30,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final cubit = context.read<AuthCubit>();
 
     return ScaffoldWidget(
-      appBar: AppBarWidget(),
+      appBar: AppBarWidget(automaticallyBackButton: false),
       backgroundColor: Colors.white,
       body: BlocBuilder<AuthCubit, AuthState>(
         builder: (context, state) {
