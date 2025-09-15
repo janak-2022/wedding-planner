@@ -34,7 +34,7 @@ class _ArticleCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       borderRadius: BorderRadius.circular(10),
-      /*onTap: () => TipsDetailsRoute(id: item.id).push<Blog>(context),*/
+      onTap: () => BogsDetailsRoute($extra: item).push<void>(context),
       child: SizedBox(
         width: 320,
         child: ContainerWidget(

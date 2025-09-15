@@ -2208,4 +2208,7 @@ class French implements Translation {
 
   @override
   String get totalValue => 'Total Value';
+
+  @override
+  String get blog => 'Blog';
 }

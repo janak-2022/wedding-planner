@@ -545,6 +545,7 @@ void _diPresentations() {
   _registerSingleton(NoteDetailsScreen.new);
   _registerSingleton(TipsScreen.new);
   _registerSingleton(TipsDetailsScreen.new);
+  _registerSingleton(BlogsDetailsScreen.new);
   _registerSingleton(FaqsScreen.new);
   _registerSingleton(TicketsScreen.new);
 }

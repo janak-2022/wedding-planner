@@ -49,6 +49,7 @@ class RoutesNames {
   static const String noteDetails = 'note-details';
   static const String usefulInformations = 'useful-informations';
   static const String usefulInformation = 'useful-information';
+  static const String blogs = 'blogs';
   static const String faqs = 'faqs';
   static const String subscriptions = 'subscriptions';
   static const String subscription = 'subscription';
@@ -611,6 +612,24 @@ class TipsDetailsRoute extends GoRouteData with _$TipsDetailsRoute {
   }
 }
 
+@TypedGoRoute<BogsDetailsRoute>(
+  name: RoutesNames.blogs,
+  path: '${RoutesNames.root}${RoutesNames.blogs}',
+)
+class BogsDetailsRoute extends GoRouteData with _$BogsDetailsRoute {
+  const BogsDetailsRoute({this.$extra});
+
+  final Blog? $extra;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return BlocProvider(
+      create: (context) => sl<TipsCubit>(),
+      child: sl<BlogsDetailsScreen>(),
+    );
+  }
+}
+
 @TypedGoRoute<FaqsRoute>(
   name: RoutesNames.faqs,
   path: '${RoutesNames.root}${RoutesNames.faqs}',
@@ -633,6 +652,7 @@ class FaqsRoute extends GoRouteData with _$FaqsRoute {
 )
 class TicketsRoute extends GoRouteData with _$TicketsRoute {
   const TicketsRoute();
+
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return BlocProvider(
@@ -1075,6 +1095,7 @@ class CreateTimetableRoute extends GoRouteData with _$CreateTimetableRoute {
 )
 class TimetableDetailsRoute extends GoRouteData with _$TimetableDetailsRoute {
   const TimetableDetailsRoute({this.id});
+
   final String? id;
 
   @override

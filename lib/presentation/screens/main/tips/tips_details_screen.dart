@@ -15,7 +15,7 @@ class _TipsDetailsScreenState extends State<TipsDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<TipsCubit>().init(context);
+    context.read<TipsCubit>().initTips(context);
   }
 
   @override

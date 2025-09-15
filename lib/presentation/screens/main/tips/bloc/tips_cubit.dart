@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'tips_cubit.freezed.dart';
+
 part 'tips_state.dart';
 
 class TipsCubit extends Cubit<TipsState> {
@@ -17,7 +18,11 @@ class TipsCubit extends Cubit<TipsState> {
   final data = ValueNotifier<Blog>(Blog());
   final items = ValueNotifier<List<Blog>>([]);
 
-  void init(BuildContext context) {
+  void initBlogs(BuildContext context) {
+    data.value = context.getExtras<Blog>() ?? Blog();
+  }
+
+  void initTips(BuildContext context) {
     data.value = data.value.copyWith(id: context.getPathParam(pId));
 
     if (data.value.id.isNotEmpty) {

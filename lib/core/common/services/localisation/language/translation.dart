@@ -1378,4 +1378,6 @@ abstract interface class Translation {
   String get noGiftsMessage;
 
   String get totalValue;
+
+  String get blog;
 }
