@@ -60,6 +60,12 @@ class TabBudgetDateWidget extends BaseTabContainerWidget {
                 );
               },
             ),
+            failed: (error) => Center(
+              child: FirstPageErrorWidget(
+                message: error,
+                onRetry: () => cubit.onRetry(),
+              ),
+            ),
             orElse: () => Center(child: LoadingWidget()),
           );
         },

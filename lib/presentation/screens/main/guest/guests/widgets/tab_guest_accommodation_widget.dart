@@ -47,17 +47,12 @@ class TabGuestAccommodationWidget extends BaseTabContainerWidget {
                 },
               );
             },
-            failed: (error) {
-              return Center(
-                child: NoDataFoundWidget(
-                  image: AppImages.imgNoGuestData,
-                  title: context.strings.noGuestTitle,
-                  description: context.strings.noGuestDescription,
-                  onRetry: () =>
-                      cubit.accommodationRefreshKey.currentState?.show(),
-                ),
-              );
-            },
+            failed: (error) => Center(
+              child: FirstPageErrorWidget(
+                message: error,
+                onRetry: () => cubit.onRetry(),
+              ),
+            ),
             orElse: () => Center(child: LoadingWidget()),
           );
         },

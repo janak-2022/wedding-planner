@@ -52,6 +52,8 @@ class GuestsCubit extends Cubit<GuestsState> {
     accommodationRefreshKey.currentState?.show();
   }
 
+  void onRetry() => getGuests(tab: tab.value);
+
   Future<void> onCreateGuest(BuildContext context) async {
     final result = await showContactAlert(context);
     if (result == ContactType.contact) {

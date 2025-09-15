@@ -45,6 +45,8 @@ class BudgetCubit extends Cubit<BudgetState> {
     categoryRefreshKey.currentState?.show();
   }
 
+  void onRetry() => getBudgets(tab: tab.value);
+
   Future<void> onCreateBudget(
     BuildContext context, {
     String? id,

@@ -46,6 +46,8 @@ class ChecklistCubit extends Cubit<ChecklistState> {
     priorityRefreshKey.currentState?.show();
   }
 
+  void onRetry() => getChecklists(tab: tab.value);
+
   Future<void> onCreateCheckList(BuildContext context, {String? id}) async {
     final result = await CreateChecklistRoute(id: id).push<Checklist>(context);
     if (result != null) {

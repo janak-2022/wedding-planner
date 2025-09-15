@@ -61,15 +61,12 @@ class TabChecklistStatusWidget extends BaseTabContainerWidget {
                 );
               },
             ),
-            failed: (error) {
-              return Center(
-                child: NoDataFoundWidget(
-                  image: AppImages.imgNoEventData,
-                  title: context.strings.noEventTitle,
-                  description: context.strings.noEventDescription,
-                ),
-              );
-            },
+            failed: (error) => Center(
+              child: FirstPageErrorWidget(
+                message: error,
+                onRetry: () => cubit.onRetry(),
+              ),
+            ),
             orElse: () => Center(child: LoadingWidget()),
           );
         },

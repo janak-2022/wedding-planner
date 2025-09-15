@@ -64,15 +64,12 @@ class TabBudgetStatusWidget extends BaseTabContainerWidget {
                 );
               },
             ),
-            failed: (error) {
-              return Center(
-                child: NoDataFoundWidget(
-                  image: AppImages.imgNoBudgetData,
-                  title: context.strings.noBudgetTitle,
-                  description: context.strings.noBudgetDescription,
-                ),
-              );
-            },
+            failed: (error) => Center(
+              child: FirstPageErrorWidget(
+                message: error,
+                onRetry: () => cubit.onRetry(),
+              ),
+            ),
             orElse: () => Center(child: LoadingWidget()),
           );
         },

@@ -43,6 +43,8 @@ class SupplierCubit extends Cubit<SupplierState> {
     favouriteRefreshKey.currentState?.show();
   }
 
+  void onRetry() => getSuppliers(tab: tab.value);
+
   Future<void> onCreateSupplierTap(BuildContext context, {String? id}) async {
     final result = await CreateSupplierRoute(id: id).push<Supplier>(context);
     if (result != null) {
