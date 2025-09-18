@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'checklist_analytics.freezed.dart';
+
 part 'checklist_analytics.g.dart';
 
 @freezed
@@ -34,7 +35,6 @@ abstract class ChecklistAnalyticsCount with _$ChecklistAnalyticsCount {
     @Default('') String icon,
     @Default(0) int count,
     @Default(0) int doneCount,
-    @Default(0) int totalCount,
     @Default(0) int todoCount,
     @Default(0) int inProgressCount,
     @Default(0) int weekNumber,
@@ -49,5 +49,5 @@ abstract class ChecklistAnalyticsCount with _$ChecklistAnalyticsCount {
   factory ChecklistAnalyticsCount.fromJson(Map<String, dynamic> json) =>
       _$ChecklistAnalyticsCountFromJson(json);
 
-  int get remainingCount => count - doneCount;
+  int get totalCount => doneCount + todoCount + inProgressCount;
 }

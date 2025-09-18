@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'supplier_analytics.freezed.dart';
+
 part 'supplier_analytics.g.dart';
 
 @freezed
@@ -31,9 +32,13 @@ abstract class SupplierAnalyticsCount with _$SupplierAnalyticsCount {
     @Default(0) int count,
     @Default(0) int booked,
     SupplierStatus? status,
-    @JsonKey(fromJson: ratingFromJson, toJson: ratingToJson) @Default(Rating.none) Rating rating,
+    @JsonKey(fromJson: ratingFromJson, toJson: ratingToJson)
+    @Default(Rating.none)
+    Rating rating,
   }) = _SupplierAnalyticsCount;
 
   factory SupplierAnalyticsCount.fromJson(Map<String, dynamic> json) =>
       _$SupplierAnalyticsCountFromJson(json);
+
+  int get remaining => count - booked;
 }

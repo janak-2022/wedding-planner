@@ -230,6 +230,8 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
         final item = data[index];
         final icon = CategoryIcon.fromName(item.icon);
 
+        final total = item.count + item.remaining + item.booked;
+
         return Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [

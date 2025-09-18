@@ -164,8 +164,6 @@ class BarChartMultiLevelWidget extends StatelessWidget {
                 ? (data.first.values.length - 1) - i
                 : i;
 
-            logger.fine(rIndex);
-
             return LegendItem(
               color: color.getColorShade(
                 rIndex,

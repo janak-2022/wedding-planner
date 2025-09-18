@@ -218,9 +218,17 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
 
         final color = Theme.of(context).primaryColor;
 
-        final total = widget.item.totalUtilized > widget.item.totalAllocated
-            ? widget.item.totalUtilized
-            : widget.item.totalAllocated;
+        final paid = widget.item.budgets
+            .where((e) => e.status == BudgetStatus.paid)
+            .length;
+
+        final booked = widget.item.budgets
+            .where((e) => e.status == BudgetStatus.paid)
+            .length;
+
+        final planning = widget.item.budgets
+            .where((e) => e.status == BudgetStatus.paid)
+            .length;
 
         return Column(
           children: [
@@ -274,10 +282,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                           const SizedBox(height: 8),
                           PrimerProgressBar(
                             showLegend: false,
-                            maxTotalValue:
-                                widget.item.totalAllocated +
-                                widget.item.totalPaid +
-                                remaining,
+                            maxTotalValue: paid + booked + planning,
                             barStyle: SegmentedBarStyle(
                               gap: 0.1,
                               size: 8,
@@ -285,15 +290,15 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                             ),
                             segments: [
                               Segment(
-                                value: widget.item.totalPaid,
+                                value: paid,
                                 color: color.getColorShade(1, totalShades: 3),
                               ),
                               Segment(
-                                value: remaining,
+                                value: booked,
                                 color: color.getColorShade(2, totalShades: 3),
                               ),
                               Segment(
-                                value: widget.item.totalAllocated,
+                                value: planning,
                                 color: color.getColorShade(3, totalShades: 3),
                               ),
                             ],

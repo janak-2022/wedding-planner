@@ -446,8 +446,6 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
         final item = data[index];
         final icon = CategoryIcon.fromName(item.icon);
 
-        final total = item.count + item.remainingCount + item.doneCount;
-
         return Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -484,7 +482,7 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '${item.doneCount}/${item.count}',
+                        '${item.doneCount}/${item.totalCount}',
                         style: context.textStyles.textStyle12.copyWith(
                           color: AppColors.cTextLight,
                           fontWeight: FontWeight.w500,
@@ -496,7 +494,7 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                   SizedBox(height: 10),
                   PrimerProgressBar(
                     showLegend: false,
-                    maxTotalValue: total > 0 ? total : 1,
+                    maxTotalValue: item.totalCount > 0 ? item.totalCount : 1,
                     barStyle: SegmentedBarStyle(
                       gap: 0.1,
                       size: 6,
@@ -508,11 +506,11 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                         color: color.getColorShade(1, totalShades: 3),
                       ),
                       Segment(
-                        value: item.remainingCount,
+                        value: item.inProgressCount,
                         color: color.getColorShade(2, totalShades: 3),
                       ),
                       Segment(
-                        value: item.count,
+                        value: item.todoCount,
                         color: color.getColorShade(3, totalShades: 3),
                       ),
                     ],
@@ -566,8 +564,6 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
                 ? item.name
                 : context.strings.notAssigned;
 
-            final total = item.count + item.remainingCount + item.doneCount;
-
             return ContainerWidget(
               background: Colors.white,
               child: Row(
@@ -606,7 +602,7 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              '${item.doneCount}/${item.count}',
+                              '${item.doneCount}/${item.totalCount}',
                               style: context.textStyles.textStyle12.copyWith(
                                 color: AppColors.cTextLight,
                                 fontWeight: FontWeight.w500,
@@ -618,7 +614,9 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
                         SizedBox(height: 10),
                         PrimerProgressBar(
                           showLegend: false,
-                          maxTotalValue: total > 0 ? total : 1,
+                          maxTotalValue: item.totalCount > 0
+                              ? item.totalCount
+                              : 1,
                           barStyle: SegmentedBarStyle(
                             gap: 0.1,
                             size: 6,
@@ -630,11 +628,11 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
                               color: color.getColorShade(1, totalShades: 3),
                             ),
                             Segment(
-                              value: item.remainingCount,
+                              value: item.inProgressCount,
                               color: color.getColorShade(2, totalShades: 3),
                             ),
                             Segment(
-                              value: item.count,
+                              value: item.todoCount,
                               color: color.getColorShade(3, totalShades: 3),
                             ),
                           ],
