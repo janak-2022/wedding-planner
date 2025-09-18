@@ -3,12 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class DoughnutChartWidget extends StatelessWidget {
-  const DoughnutChartWidget({super.key, required this.data});
+  const DoughnutChartWidget({
+    super.key,
+    required this.data,
+    this.reverseColor = false,
+  });
 
   final List<ChartData> data;
+  final bool reverseColor;
 
   @override
   Widget build(BuildContext context) {
+    final color = Theme.of(context).primaryColor.getColorShade(4);
+
     return Column(
       children: [
         SizedBox(height: 5),
@@ -17,11 +24,11 @@ class DoughnutChartWidget extends StatelessWidget {
           child: PieChart(
             PieChartData(
               sections: List.generate(data.length, (index) {
-                final color = Theme.of(context).primaryColor.getColorShade(4);
+                final rIndex = (data.length - 1) - index;
 
                 return PieChartSectionData(
                   value: data[index].value.toDouble(),
-                  color: color.getColorShade(index, totalShades: data.length),
+                  color: color.getColorShade(rIndex, totalShades: data.length),
                   radius: 30,
                   title: '',
                   badgePositionPercentageOffset: 1,
@@ -55,10 +62,11 @@ class DoughnutChartWidget extends StatelessWidget {
           alignment: WrapAlignment.start,
           crossAxisAlignment: WrapCrossAlignment.start,
           children: List.generate(data.length, (index) {
-            final color = Theme.of(context).primaryColor.getColorShade(4);
+            final rIndex = (data.length - 1) - index;
+
             return Container(
               decoration: BoxDecoration(
-                color: color.getColorShade(index, totalShades: data.length),
+                color: color.getColorShade(rIndex, totalShades: data.length),
                 borderRadius: BorderRadius.circular(8),
               ),
               padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),

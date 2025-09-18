@@ -234,7 +234,7 @@ class _AnalyticsPriorityWidget extends StatelessWidget {
       );
     }).toList();
 
-    return DoughnutChartWidget(data: items);
+    return DoughnutChartWidget(data: items, reverseColor: true);
   }
 }
 
