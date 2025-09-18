@@ -188,11 +188,21 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final completed = widget.item.checklists
+    final done = widget.item.checklists
         .where((e) => e.status == TaskStatus.done)
         .length;
 
+    final inProgress = widget.item.checklists
+        .where((e) => e.status == TaskStatus.inProgress)
+        .length;
+
+    final todo = widget.item.checklists
+        .where((e) => e.status == TaskStatus.toDo)
+        .length;
+
     final total = widget.item.checklists.length;
+
+    final color = Theme.of(context).primaryColor;
 
     final icon = CategoryIcon.fromName(widget.item.groupIcon);
 
@@ -262,20 +272,26 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                             ),
                             segments: [
                               Segment(
-                                value: completed,
-                                color: Theme.of(context).primaryColor,
+                                value: done,
+                                color: color.getColorShade(1, totalShades: 3),
                               ),
                               Segment(
-                                value: total - completed,
+                                value: inProgress,
                                 color: Theme.of(
                                   context,
-                                ).primaryColor.getColorShade(10),
+                                ).primaryColor.getColorShade(2, totalShades: 3),
+                              ),
+                              Segment(
+                                value: todo,
+                                color: Theme.of(
+                                  context,
+                                ).primaryColor.getColorShade(3, totalShades: 3),
                               ),
                             ],
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            '${completed}/${total} ${context.strings.tasksDone}',
+                            '${done}/${total} ${context.strings.tasksDone}',
                             style: context.textStyles.textStyle14.copyWith(
                               color: AppColors.cTextLight,
                               height: 1,
