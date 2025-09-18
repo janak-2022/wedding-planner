@@ -446,7 +446,7 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
         final item = data[index];
         final icon = CategoryIcon.fromName(item.icon);
 
-        final pending = item.count - item.doneCount;
+        final total = item.count + item.remainingCount + item.doneCount;
 
         return Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -496,7 +496,7 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                   SizedBox(height: 10),
                   PrimerProgressBar(
                     showLegend: false,
-                    maxTotalValue: item.count > 0 ? item.count : 1,
+                    maxTotalValue: total > 0 ? total : 1,
                     barStyle: SegmentedBarStyle(
                       gap: 0.1,
                       size: 6,
@@ -508,11 +508,11 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                         color: color.getColorShade(1, totalShades: 3),
                       ),
                       Segment(
-                        value: pending,
+                        value: item.remainingCount,
                         color: color.getColorShade(2, totalShades: 3),
                       ),
                       Segment(
-                        value: item.count - item.doneCount - pending,
+                        value: item.count,
                         color: color.getColorShade(3, totalShades: 3),
                       ),
                     ],
@@ -566,7 +566,7 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
                 ? item.name
                 : context.strings.notAssigned;
 
-            final pending = item.count - item.doneCount;
+            final total = item.count + item.remainingCount + item.doneCount;
 
             return ContainerWidget(
               background: Colors.white,
@@ -618,7 +618,7 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
                         SizedBox(height: 10),
                         PrimerProgressBar(
                           showLegend: false,
-                          maxTotalValue: item.count > 0 ? item.count : 1,
+                          maxTotalValue: total > 0 ? total : 1,
                           barStyle: SegmentedBarStyle(
                             gap: 0.1,
                             size: 6,
@@ -630,11 +630,11 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
                               color: color.getColorShade(1, totalShades: 3),
                             ),
                             Segment(
-                              value: pending,
+                              value: item.remainingCount,
                               color: color.getColorShade(2, totalShades: 3),
                             ),
                             Segment(
-                              value: item.count - item.doneCount - pending,
+                              value: item.count,
                               color: color.getColorShade(3, totalShades: 3),
                             ),
                           ],

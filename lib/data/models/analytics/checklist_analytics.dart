@@ -48,4 +48,6 @@ abstract class ChecklistAnalyticsCount with _$ChecklistAnalyticsCount {
 
   factory ChecklistAnalyticsCount.fromJson(Map<String, dynamic> json) =>
       _$ChecklistAnalyticsCountFromJson(json);
+
+  int get remainingCount => count - doneCount;
 }

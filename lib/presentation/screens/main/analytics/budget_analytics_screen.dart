@@ -94,7 +94,10 @@ class _AnalyticsContentWidget extends StatelessWidget {
 }
 
 class _AnalyticsOverviewWidget extends StatelessWidget {
-  const _AnalyticsOverviewWidget({required this.totalBudget, required this.totalPaid});
+  const _AnalyticsOverviewWidget({
+    required this.totalBudget,
+    required this.totalPaid,
+  });
 
   final int totalBudget;
   final int totalPaid;
@@ -139,13 +142,17 @@ class _AnalyticsOverviewWidget extends StatelessWidget {
           children: [
             Text(
               title,
-              style: context.textStyles.textStyle12.copyWith(color: AppColors.cTextLight),
+              style: context.textStyles.textStyle12.copyWith(
+                color: AppColors.cTextLight,
+              ),
             ),
             ProfileBuilderWidget(
               builder: (context, data) {
                 return Text(
                   '${data.getCurrency().symbol}${count}',
-                  style: context.textStyles.textStyle24.copyWith(fontWeight: FontWeight.w500),
+                  style: context.textStyles.textStyle24.copyWith(
+                    fontWeight: FontWeight.w500,
+                  ),
                 );
               },
             ),
@@ -175,7 +182,10 @@ class _AnalyticsStatusWidget extends StatelessWidget {
         planning: () => context.strings.planning,
       );
 
-      return ChartData(value: e.totalAllocated, label: status ?? context.strings.notSelected);
+      return ChartData(
+        value: e.totalAllocated,
+        label: status ?? context.strings.notSelected,
+      );
     }).toList();
 
     items.sort((a, b) {
@@ -237,7 +247,9 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
                         label: Text(context.strings.date),
                         iconAlignment: IconAlignment.end,
                         icon: InfoIconWidget(size: 16),
-                        style: TextButton.styleFrom(foregroundColor: AppColors.cTextDark),
+                        style: TextButton.styleFrom(
+                          foregroundColor: AppColors.cTextDark,
+                        ),
                         onPressed: () {
                           showInvitationInformationDialog(
                             context,
@@ -247,7 +259,9 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
                       ),
                       Text(
                         '${context.strings.date}: ${snapshot.toStartDate()} - ${snapshot.toEndDate()}',
-                        style: context.textStyles.textStyle12.copyWith(color: AppColors.cTextLight),
+                        style: context.textStyles.textStyle12.copyWith(
+                          color: AppColors.cTextLight,
+                        ),
                       ),
                     ],
                   ),
@@ -279,6 +293,8 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = Theme.of(context).primaryColor;
+
     return ListView.separated(
       itemCount: data.length,
       shrinkWrap: true,
@@ -288,15 +304,25 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
         final item = data[index];
         final icon = CategoryIcon.fromName(item.icon);
 
+        final total =
+            item.totalAllocated + item.totalRemaining + item.totalUtilized;
+
         return Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
               padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(color: AppColors.cTabBackground, shape: BoxShape.circle),
+              decoration: BoxDecoration(
+                color: AppColors.cTabBackground,
+                shape: BoxShape.circle,
+              ),
               child: icon != null
                   ? CategoryIconWidget(icon: icon, size: 24)
-                  : SvgPicture.asset(AppIcons.icCategory, width: 24, height: 24),
+                  : SvgPicture.asset(
+                      AppIcons.icCategory,
+                      width: 24,
+                      height: 24,
+                    ),
             ),
             SizedBox(width: 10),
             Expanded(
@@ -311,8 +337,12 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            item.name.isNotEmpty ? item.name : context.strings.others,
-                            style: context.textStyles.textStyle14.copyWith(height: 1),
+                            item.name.isNotEmpty
+                                ? item.name
+                                : context.strings.others,
+                            style: context.textStyles.textStyle14.copyWith(
+                              height: 1,
+                            ),
                           ),
                           Text(
                             '${data.getCurrency().symbol}${item.totalUtilized}/${data.getCurrency().symbol}${item.totalAllocated}',
@@ -329,13 +359,24 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                   SizedBox(height: 10),
                   PrimerProgressBar(
                     showLegend: false,
-                    maxTotalValue: item.totalAllocated > 0 ? item.totalAllocated : 1,
-                    barStyle: SegmentedBarStyle(gap: 0.1, size: 6, padding: EdgeInsets.zero),
+                    maxTotalValue: total > 0 ? total : 1,
+                    barStyle: SegmentedBarStyle(
+                      gap: 0.1,
+                      size: 6,
+                      padding: EdgeInsets.zero,
+                    ),
                     segments: [
-                      Segment(value: item.totalUtilized, color: Theme.of(context).primaryColor),
                       Segment(
-                        value: item.totalAllocated - item.totalUtilized,
-                        color: Theme.of(context).primaryColor.getColorShade(10),
+                        value: item.totalUtilized,
+                        color: color.getColorShade(1, totalShades: 3),
+                      ),
+                      Segment(
+                        value: item.totalRemaining,
+                        color: color.getColorShade(2, totalShades: 3),
+                      ),
+                      Segment(
+                        value: item.totalAllocated,
+                        color: color.getColorShade(3, totalShades: 3),
                       ),
                     ],
                   ),
