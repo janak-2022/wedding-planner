@@ -274,7 +274,10 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                           const SizedBox(height: 8),
                           PrimerProgressBar(
                             showLegend: false,
-                            maxTotalValue: total > 0 ? total : 1,
+                            maxTotalValue:
+                                widget.item.totalAllocated +
+                                widget.item.totalPaid +
+                                remaining,
                             barStyle: SegmentedBarStyle(
                               gap: 0.1,
                               size: 8,
@@ -286,13 +289,11 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                                 color: color.getColorShade(1, totalShades: 3),
                               ),
                               Segment(
-                                value:
-                                    widget.item.totalUtilized -
-                                    widget.item.totalPaid,
+                                value: remaining,
                                 color: color.getColorShade(2, totalShades: 3),
                               ),
                               Segment(
-                                value: total - widget.item.totalUtilized,
+                                value: widget.item.totalAllocated,
                                 color: color.getColorShade(3, totalShades: 3),
                               ),
                             ],
