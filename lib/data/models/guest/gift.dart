@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'gift.freezed.dart';
+
 part 'gift.g.dart';
 
 @freezed
@@ -41,8 +42,15 @@ abstract class Gift with _$Gift {
 
   const factory Gift({
     @Default('') String description,
-    @Default('') String value,
+    @JsonKey(fromJson: _fromJson, toJson: _toJson) @Default('') String value,
   }) = _Gift;
 
   factory Gift.fromJson(Map<String, dynamic> json) => _$GiftFromJson(json);
 }
+
+String _fromJson(Object? value) {
+  if (value == null) return '';
+  return value.toString();
+}
+
+Object? _toJson(String value) => int.tryParse(value);

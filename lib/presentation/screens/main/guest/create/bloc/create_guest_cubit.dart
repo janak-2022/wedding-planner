@@ -154,7 +154,7 @@ class CreateGuestCubit extends Cubit<CreateGuestState> {
     }
     return GiftParams(
       description: giftDescription.text.trim(),
-      value: giftValue.text.trim(),
+      value: int.tryParse(giftValue.text.trim()),
     );
   }
 

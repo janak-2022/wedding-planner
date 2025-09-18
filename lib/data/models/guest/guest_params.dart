@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'guest_params.freezed.dart';
+
 part 'guest_params.g.dart';
 
 String? _emptyToNull(String? value) {
@@ -74,7 +75,7 @@ abstract class GiftParams with _$GiftParams {
 
   const factory GiftParams({
     @JsonKey(toJson: _emptyToNull) String? description,
-    @JsonKey(toJson: _emptyToNull) String? value,
+    int? value,
   }) = _GiftParams;
 
   factory GiftParams.fromJson(Map<String, dynamic> json) =>

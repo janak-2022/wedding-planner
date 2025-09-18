@@ -36,6 +36,7 @@ class GuestGiftWidget extends StatelessWidget {
                 controller: cubit.giftValue,
                 hintText: context.strings.value,
                 prefixIcon: CurrencyIconWidget(),
+                keyboardType: TextInputType.number,
                 textInputAction: TextInputAction.done,
               ),
             ),
