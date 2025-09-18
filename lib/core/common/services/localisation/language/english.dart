@@ -2254,4 +2254,7 @@ class English implements Translation {
   @override
   String get erTicketsMessage =>
       'We couldn\'t load your tickets.\nPlease check your connection and try again.';
+
+  @override
+  String get total => 'Total';
 }

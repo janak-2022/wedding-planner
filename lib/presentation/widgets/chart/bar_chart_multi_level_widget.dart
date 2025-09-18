@@ -10,9 +10,14 @@ class MultiChartData {
 }
 
 class BarChartMultiLevelWidget extends StatelessWidget {
-  const BarChartMultiLevelWidget({super.key, required this.data});
+  const BarChartMultiLevelWidget({
+    super.key,
+    required this.data,
+    this.reverseColor = false,
+  });
 
   final List<MultiChartData> data;
+  final bool reverseColor;
 
   static double getMaxY(List<MultiChartData> data) {
     if (data.isNotEmpty) {
@@ -37,6 +42,8 @@ class BarChartMultiLevelWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = Theme.of(context).primaryColor;
+
     return Column(
       children: [
         AspectRatio(
@@ -76,8 +83,12 @@ class BarChartMultiLevelWidget extends StatelessWidget {
                     },
                   ),
                 ),
-                topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                topTitles: const AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
+                rightTitles: const AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
               ),
               borderData: FlBorderData(show: false),
               gridData: FlGridData(
@@ -90,22 +101,32 @@ class BarChartMultiLevelWidget extends StatelessWidget {
               ),
               extraLinesData: ExtraLinesData(
                 horizontalLines: [
-                  HorizontalLine(y: getMaxY(data), color: AppColors.cDivider, strokeWidth: 0.5),
-                  HorizontalLine(y: 0, color: AppColors.cDivider, strokeWidth: 0.5),
+                  HorizontalLine(
+                    y: getMaxY(data),
+                    color: AppColors.cDivider,
+                    strokeWidth: 0.5,
+                  ),
+                  HorizontalLine(
+                    y: 0,
+                    color: AppColors.cDivider,
+                    strokeWidth: 0.5,
+                  ),
                 ],
               ),
               barGroups: List.generate(data.length, (index) {
                 final weekData = data[index];
+                final rIndex = reverseColor ? (data.length - 1) - index : index;
 
                 return BarChartGroupData(
                   x: index,
                   barRods: List.generate(weekData.values.length, (i) {
-                    final color = Theme.of(context).primaryColor.getColorShade(4);
-
                     return BarChartRodData(
                       toY: weekData.values[i].value.toDouble(),
                       width: 8,
-                      color: color.getColorShade(i, totalShades: weekData.values.length),
+                      color: color.getColorShade(
+                        rIndex,
+                        totalShades: weekData.values.length,
+                      ),
                       borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(13),
                         topRight: Radius.circular(13),
@@ -127,7 +148,8 @@ class BarChartMultiLevelWidget extends StatelessWidget {
 
   Widget _buildLegends(BuildContext context) {
     if (data.isNotEmpty && data.first.values.isNotEmpty) {
-      final baseColor = Theme.of(context).primaryColor.getColorShade(4);
+      final color = Theme.of(context).primaryColor;
+
       final valueCount = data.first.values.length;
 
       return Padding(
@@ -137,8 +159,20 @@ class BarChartMultiLevelWidget extends StatelessWidget {
           runSpacing: 8,
           children: List.generate(valueCount, (i) {
             final label = data.first.values[i].label;
-            final color = baseColor.getColorShade(i, totalShades: valueCount);
-            return LegendItem(color: color, label: label);
+
+            final rIndex = reverseColor
+                ? (data.first.values.length - 1) - i
+                : i;
+
+            logger.fine(rIndex);
+
+            return LegendItem(
+              color: color.getColorShade(
+                rIndex,
+                totalShades: valueCount,
+              ),
+              label: label,
+            );
           }),
         ),
       );
@@ -166,7 +200,10 @@ class LegendItem extends StatelessWidget {
         ),
         Text(
           label,
-          style: TextStyle(fontSize: 12, color: Theme.of(context).textTheme.bodySmall?.color),
+          style: TextStyle(
+            fontSize: 12,
+            color: Theme.of(context).textTheme.bodySmall?.color,
+          ),
         ),
       ],
     );

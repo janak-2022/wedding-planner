@@ -123,7 +123,7 @@ class _AnalyticsOverviewWidget extends StatelessWidget {
           child: _buildDataWidget(
             context,
             icon: AppIcons.icTotalInvited,
-            title: context.strings.notSelected,
+            title: context.strings.total,
             count: totalRemaining.toString(),
           ),
         ),
@@ -421,7 +421,7 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
           SizedBox(height: 10),
           Divider(),
           SizedBox(height: 20),
-          BarChartMultiLevelWidget(data: items),
+          BarChartMultiLevelWidget(data: items, reverseColor: true),
         ],
       ),
     );
@@ -435,6 +435,8 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = Theme.of(context).primaryColor;
+
     return ListView.separated(
       itemCount: data.length,
       shrinkWrap: true,
@@ -443,6 +445,8 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
       itemBuilder: (context, index) {
         final item = data[index];
         final icon = CategoryIcon.fromName(item.icon);
+
+        final pending = item.count - item.doneCount;
 
         return Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -501,11 +505,15 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                     segments: [
                       Segment(
                         value: item.doneCount,
-                        color: Theme.of(context).primaryColor,
+                        color: color.getColorShade(1, totalShades: 3),
                       ),
                       Segment(
-                        value: item.count - item.doneCount,
-                        color: Theme.of(context).primaryColor.getColorShade(10),
+                        value: pending,
+                        color: color.getColorShade(2, totalShades: 3),
+                      ),
+                      Segment(
+                        value: item.count - item.doneCount - pending,
+                        color: color.getColorShade(3, totalShades: 3),
                       ),
                     ],
                   ),
@@ -527,6 +535,8 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = Theme.of(context).primaryColor;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -555,6 +565,8 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
             final name = item.name.isNotEmpty
                 ? item.name
                 : context.strings.notAssigned;
+
+            final pending = item.count - item.doneCount;
 
             return ContainerWidget(
               background: Colors.white,
@@ -615,13 +627,15 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
                           segments: [
                             Segment(
                               value: item.doneCount,
-                              color: Theme.of(context).primaryColor,
+                              color: color.getColorShade(1, totalShades: 3),
                             ),
                             Segment(
-                              value: item.count - item.doneCount,
-                              color: Theme.of(
-                                context,
-                              ).primaryColor.getColorShade(10),
+                              value: pending,
+                              color: color.getColorShade(2, totalShades: 3),
+                            ),
+                            Segment(
+                              value: item.count - item.doneCount - pending,
+                              color: color.getColorShade(3, totalShades: 3),
                             ),
                           ],
                         ),

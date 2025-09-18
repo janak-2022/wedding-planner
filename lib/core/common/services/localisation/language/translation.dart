@@ -1402,4 +1402,6 @@ abstract interface class Translation {
   String get erCategoriesMessage;
 
   String get erTicketsMessage;
+
+  String get total;
 }

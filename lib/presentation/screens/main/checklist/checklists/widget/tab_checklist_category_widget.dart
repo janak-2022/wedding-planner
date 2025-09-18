@@ -277,15 +277,11 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                               ),
                               Segment(
                                 value: inProgress,
-                                color: Theme.of(
-                                  context,
-                                ).primaryColor.getColorShade(2, totalShades: 3),
+                                color: color.getColorShade(2, totalShades: 3),
                               ),
                               Segment(
                                 value: todo,
-                                color: Theme.of(
-                                  context,
-                                ).primaryColor.getColorShade(3, totalShades: 3),
+                                color: color.getColorShade(3, totalShades: 3),
                               ),
                             ],
                           ),

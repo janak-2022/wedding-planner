@@ -24,7 +24,7 @@ class DoughnutChartWidget extends StatelessWidget {
           child: PieChart(
             PieChartData(
               sections: List.generate(data.length, (index) {
-                final rIndex = (data.length - 1) - index;
+                final rIndex = reverseColor ? (data.length - 1) - index : index;
 
                 return PieChartSectionData(
                   value: data[index].value.toDouble(),
@@ -62,7 +62,7 @@ class DoughnutChartWidget extends StatelessWidget {
           alignment: WrapAlignment.start,
           crossAxisAlignment: WrapCrossAlignment.start,
           children: List.generate(data.length, (index) {
-            final rIndex = (data.length - 1) - index;
+            final rIndex = reverseColor ? (data.length - 1) - index : index;
 
             return Container(
               decoration: BoxDecoration(
