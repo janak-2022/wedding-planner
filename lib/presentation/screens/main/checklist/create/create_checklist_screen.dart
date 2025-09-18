@@ -32,13 +32,21 @@ class _CreateChecklistScreenState extends State<CreateChecklistScreen> {
                 ? context.strings.editTask
                 : context.strings.addTask,
             onBack: () async {
-              final result = await showSaveConfirmationAlert(context);
+              /*final result = await showSaveConfirmationAlert(context);
               if (result == true) {
                 cubit.onCreateChecklist(context);
               } else if (result == false) {
                 context.pop(snapshot);
-              }
+              }*/
+              cubit.onCreateChecklist(context);
             },
+            actions: [
+              IconButton(
+                icon: Icon(Icons.close_rounded),
+                style: IconButton.styleFrom(minimumSize: const Size(40, 40)),
+                onPressed: () => context.pop(snapshot),
+              ),
+            ],
           ),
           body: child ?? SizedBox.shrink(),
         );

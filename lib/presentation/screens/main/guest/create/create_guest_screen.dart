@@ -31,13 +31,21 @@ class _CreateGuestScreenState extends State<CreateGuestScreen> {
                 ? context.strings.guestSummary
                 : context.strings.addGuest,
             onBack: () async {
-              final result = await showSaveConfirmationAlert(context);
+              /*final result = await showSaveConfirmationAlert(context);
               if (result == true) {
                 cubit.onCreateGuest(context);
               } else if (result == false) {
                 context.pop(snapshot);
-              }
+              }*/
+              cubit.onCreateGuest(context);
             },
+            actions: [
+              IconButton(
+                icon: Icon(Icons.close_rounded),
+                style: IconButton.styleFrom(minimumSize: const Size(40, 40)),
+                onPressed: () => context.pop(snapshot),
+              ),
+            ],
           ),
           body: child ?? SizedBox.shrink(),
         );

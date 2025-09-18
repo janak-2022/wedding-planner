@@ -30,13 +30,21 @@ class _CreateCountdownScreenState extends State<CreateCountdownScreen> {
                 ? context.strings.editCountdown
                 : context.strings.createCountdown,
             onBack: () async {
-              final result = await showSaveConfirmationAlert(context);
+              /*final result = await showSaveConfirmationAlert(context);
               if (result == true) {
                 cubit.onSaveCountdown(context);
               } else if (result == false) {
                 context.pop();
-              }
+              }*/
+              cubit.onSaveCountdown(context);
             },
+            actions: [
+              IconButton(
+                icon: Icon(Icons.close_rounded),
+                style: IconButton.styleFrom(minimumSize: const Size(40, 40)),
+                onPressed: () => context.pop(),
+              ),
+            ],
           ),
           bottomNavigationBar: state.maybeWhen(
             loading: () => SizedBox.shrink(),

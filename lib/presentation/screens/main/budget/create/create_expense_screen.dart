@@ -31,13 +31,21 @@ class _CreateExpenseScreenState extends State<CreateExpenseScreen> {
                 ? snapshot.title
                 : context.strings.addExpense,
             onBack: () async {
-              final result = await showSaveConfirmationAlert(context);
+              /*final result = await showSaveConfirmationAlert(context);
               if (result == true) {
                 cubit.onCreateBudget(context);
               } else if (result == false) {
                 context.pop(snapshot);
-              }
+              }*/
+              cubit.onCreateBudget(context);
             },
+            actions: [
+              IconButton(
+                icon: Icon(Icons.close_rounded),
+                style: IconButton.styleFrom(minimumSize: const Size(40, 40)),
+                onPressed: () => context.pop(snapshot),
+              ),
+            ],
           ),
           body: BlocBuilder<CreateExpenseCubit, CreateExpenseState>(
             buildWhen: (_, state) {

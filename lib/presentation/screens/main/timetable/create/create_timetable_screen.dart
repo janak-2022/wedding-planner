@@ -60,25 +60,39 @@ class _CreateTimetableScreenState extends State<CreateTimetableScreen> {
                       expandedForegroundColor: Colors.white,
                       collapsedForegroundColor: AppColors.cTextDark,
                       onBack: () async {
-                        final result = await showSaveConfirmationAlert(context);
+                        /*final result = await showSaveConfirmationAlert(context);
                         if (result == true) {
                           cubit.onSaveTimetable(context);
                         } else {
                           context.pop();
-                        }
+                        }*/
+                        cubit.onSaveTimetable(context);
                       },
                       actionsBuilder: (context, collapsed) {
-                        return IconButton(
-                          onPressed: () =>
-                              cubit.onSelectImage(context, snapshot),
-                          icon: Icon(Icons.add_photo_alternate_outlined),
-                          style: IconButton.styleFrom(
-                            foregroundColor: collapsed
-                                ? AppColors.cTextDark
-                                : Colors.white,
-                            minimumSize: const Size(40, 40),
-                            padding: EdgeInsets.symmetric(horizontal: 20),
-                          ),
+                        return Row(
+                          children: [
+                            IconButton(
+                              onPressed: () =>
+                                  cubit.onSelectImage(context, snapshot),
+                              icon: Icon(Icons.add_photo_alternate_outlined),
+                              style: IconButton.styleFrom(
+                                foregroundColor: collapsed
+                                    ? AppColors.cTextDark
+                                    : Colors.white,
+                                minimumSize: const Size(40, 40),
+                              ),
+                            ),
+                            IconButton(
+                              icon: Icon(Icons.close_rounded),
+                              style: IconButton.styleFrom(
+                                minimumSize: const Size(40, 40),
+                                foregroundColor: collapsed
+                                    ? AppColors.cTextDark
+                                    : Colors.white,
+                              ),
+                              onPressed: () => context.pop(),
+                            ),
+                          ],
                         );
                       },
                     );

@@ -34,13 +34,21 @@ class _CreateSupplierScreenState extends State<CreateSupplierScreen> {
                 ? context.strings.editSupplier
                 : context.strings.addSupplier,
             onBack: () async {
-              final result = await showSaveConfirmationAlert(context);
+              /*final result = await showSaveConfirmationAlert(context);
               if (result == true) {
                 cubit.onCreateSupplier(context);
               } else if (result == false) {
                 context.pop(snapshot);
-              }
+              }*/
+              cubit.onCreateSupplier(context);
             },
+            actions: [
+              IconButton(
+                icon: Icon(Icons.close_rounded),
+                style: IconButton.styleFrom(minimumSize: const Size(40, 40)),
+                onPressed: () => context.pop(snapshot),
+              ),
+            ],
           ),
           body: child ?? SizedBox.shrink(),
         );

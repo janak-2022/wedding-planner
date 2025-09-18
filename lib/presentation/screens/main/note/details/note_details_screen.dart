@@ -26,7 +26,7 @@ class _NoteDetailsScreenState extends State<NoteDetailsScreen>
     return ScaffoldWidget(
       appBar: AppBarWidget(
         title: context.strings.notes,
-        onBack: () => context.pop(cubit.data.value),
+        onBack: () => cubit.onSaveNote(context),
         actions: [
           BlocBuilder<NoteDetailsCubit, NoteDetailsState>(
             builder: (context, state) {
@@ -38,31 +38,33 @@ class _NoteDetailsScreenState extends State<NoteDetailsScreen>
               return ValueListenableBuilder(
                 valueListenable: cubit.preview,
                 builder: (context, snapshot, _) {
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    child: IconButton(
-                      onPressed: loading
-                          ? null
-                          : () => cubit.preview.value = !snapshot,
-                      icon: SvgPicture.asset(
-                        snapshot
-                            ? AppIcons.icEditDropdown
-                            : AppIcons.icPasswordVisible,
-                        width: snapshot ? 22 : 18,
-                        height: snapshot ? 22 : 18,
-                        colorFilter: ColorFilter.mode(
-                          AppColors.cTextDark,
-                          BlendMode.srcATop,
-                        ),
+                  return IconButton(
+                    onPressed: loading
+                        ? null
+                        : () => cubit.preview.value = !snapshot,
+                    icon: SvgPicture.asset(
+                      snapshot
+                          ? AppIcons.icEditDropdown
+                          : AppIcons.icPasswordVisible,
+                      width: snapshot ? 22 : 18,
+                      height: snapshot ? 22 : 18,
+                      colorFilter: ColorFilter.mode(
+                        AppColors.cTextDark,
+                        BlendMode.srcATop,
                       ),
-                      style: IconButton.styleFrom(
-                        minimumSize: const Size(40, 40),
-                      ),
+                    ),
+                    style: IconButton.styleFrom(
+                      minimumSize: const Size(40, 40),
                     ),
                   );
                 },
               );
             },
+          ),
+          IconButton(
+            icon: Icon(Icons.close_rounded),
+            style: IconButton.styleFrom(minimumSize: const Size(40, 40)),
+            onPressed: () => context.pop(cubit.data.value),
           ),
         ],
       ),
