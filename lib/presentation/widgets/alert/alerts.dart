@@ -310,7 +310,7 @@ Future<MenuType?> showMenuDialog(BuildContext context, bool reset) async {
   return await showBottomSheetDialog<MenuType>(
     context,
     child: MenuBottomSheetWidget(reset: reset),
-    isScrollControlled: false,
+    isScrollControlled: true,
     isDraggable: false,
   );
 }
