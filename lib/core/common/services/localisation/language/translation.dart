@@ -1404,4 +1404,6 @@ abstract interface class Translation {
   String get erTicketsMessage;
 
   String get total;
+
+  String get saveToCalendar;
 }

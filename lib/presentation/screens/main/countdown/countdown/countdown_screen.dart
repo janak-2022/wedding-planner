@@ -29,47 +29,72 @@ class _CountdownScreenState extends State<CountdownScreen> {
           appBar: AppBarWidget(
             title: context.strings.countdown,
             actions: state.maybeWhen(
-              success: (items, _) =>
-              items.isNotEmpty ? [
-                IconButton(
-                  onPressed: () {
-                    final item = cubit.state.items[currentPage.value];
-                    cubit.onCreateCountdown(context, item);
-                  },
-                  icon: SvgPicture.asset(
-                    AppIcons.icEditDropdown,
-                    width: 22,
-                    height: 22,
-                    colorFilter: ColorFilter.mode(
-                      AppColors.cTextDark,
-                      BlendMode.srcATop,
-                    ),
-                  ),
-                  style: IconButton.styleFrom(
-                    minimumSize: const Size(40, 40),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(right: 10),
-                  child: IconButton(
-                    onPressed: () {
-                      final key = cubit.state.keys[currentPage.value];
-                      Screenshot.instance.takeScreenshotAndShare(context, key);
-                    },
-                    icon: Icon(Icons.share_rounded),
-                    style: IconButton.styleFrom(
-                      foregroundColor: AppColors.cTextDark,
-                      minimumSize: const Size(40, 40),
-                    ),
-                  ),
-                ),
-              ] : [],
+              success: (items, _) => items.isNotEmpty
+                  ? [
+                      IconButton(
+                        onPressed: () {
+                          final item = cubit.state.items[currentPage.value];
+                          cubit.onCreateCountdown(context, item);
+                        },
+                        icon: SvgPicture.asset(
+                          AppIcons.icEditDropdown,
+                          width: 22,
+                          height: 22,
+                          colorFilter: ColorFilter.mode(
+                            AppColors.cTextDark,
+                            BlendMode.srcATop,
+                          ),
+                        ),
+                        style: IconButton.styleFrom(
+                          minimumSize: const Size(40, 40),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(right: 10),
+                        child: IconButton(
+                          onPressed: () {
+                            final key = cubit.state.keys[currentPage.value];
+                            Screenshot.instance.takeScreenshotAndShare(
+                              context,
+                              key,
+                            );
+                          },
+                          icon: Icon(Icons.share_rounded),
+                          style: IconButton.styleFrom(
+                            foregroundColor: AppColors.cTextDark,
+                            minimumSize: const Size(40, 40),
+                          ),
+                        ),
+                      ),
+                    ]
+                  : [],
               orElse: () => [],
             ),
           ),
-          floatingActionButton: FloatingActionButton(
-            onPressed: () => cubit.onCreateCountdown(context, null),
-            child: const Icon(Icons.add, size: 32),
+          floatingActionButton: Row(
+            children: [
+              const SizedBox(width: 32),
+              state.maybeWhen(
+                success: (items, _) {
+                  return items.isNotEmpty
+                      ? FloatingActionButton(
+                          onPressed: () {
+                            final item = cubit.state.items[currentPage.value];
+                            cubit.onSaveToCalendar(context, item);
+                          },
+                          child: const Icon(Icons.event_rounded, size: 30),
+                        )
+                      : SizedBox.shrink();
+                },
+                orElse: () => SizedBox.shrink(),
+              ),
+
+              Spacer(),
+              FloatingActionButton(
+                onPressed: () => cubit.onCreateCountdown(context, null),
+                child: const Icon(Icons.add, size: 32),
+              ),
+            ],
           ),
           body: Padding(
             padding: const EdgeInsets.symmetric(vertical: 16),

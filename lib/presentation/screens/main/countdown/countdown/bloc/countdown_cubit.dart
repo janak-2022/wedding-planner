@@ -1,3 +1,4 @@
+import 'package:add_2_calendar/add_2_calendar.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -52,5 +53,16 @@ class CountdownCubit extends Cubit<CountdownState> {
         }
       }
     });
+  }
+
+  Future<void> onSaveToCalendar(BuildContext context, Countdown data) async {
+    final event = Event(
+      title: data.title,
+      startDate: data.safeDate,
+      endDate: data.safeDate,
+      allDay: true,
+    );
+
+    await Add2Calendar.addEvent2Cal(event);
   }
 }

@@ -2257,4 +2257,7 @@ class English implements Translation {
 
   @override
   String get total => 'Total';
+
+  @override
+  String get saveToCalendar => 'Save To Calendar';
 }

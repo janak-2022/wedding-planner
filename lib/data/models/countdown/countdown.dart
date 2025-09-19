@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'countdown.freezed.dart';
+
 part 'countdown.g.dart';
 
 @freezed
@@ -19,10 +20,13 @@ abstract class Countdown with _$Countdown {
     @Default(false) bool dashboard,
     @Default(false) bool widget,
     @Default(false) bool notification,
-    @JsonKey(includeFromJson: false, includeToJson: false) @Default(false) bool deleted,
+    @JsonKey(includeFromJson: false, includeToJson: false)
+    @Default(false)
+    bool deleted,
   }) = _Countdown;
 
-  factory Countdown.fromJson(Map<String, dynamic> json) => _$CountdownFromJson(json);
+  factory Countdown.fromJson(Map<String, dynamic> json) =>
+      _$CountdownFromJson(json);
 
   DateTime get safeDate => date?.copy() ?? DateTime.now();
 
