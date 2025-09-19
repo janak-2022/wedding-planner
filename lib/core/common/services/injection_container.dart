@@ -35,8 +35,13 @@ void _diCore() {
   _registerSingleton(SharedPreferencesAsync.new);
   _registerSingleton<PreferenceManager>(() => PreferenceManager(sl()));
   _registerSingleton<AppLocalization>(() => AppLocalization(sl()));
-  _registerSingleton<English>(() => English());
-  _registerSingleton<German>(() => German());
+  _registerSingleton<English>(English.new);
+  _registerSingleton<French>(French.new);
+  _registerSingleton<German>(German.new);
+  _registerSingleton<Spanish>(Spanish.new);
+  _registerSingleton<Dutch>(Dutch.new);
+  _registerSingleton<Italian>(Italian.new);
+  _registerSingleton<Russian>(Russian.new);
   _registerSingleton<LocaleCubit>(() => LocaleCubit(sl()));
   _registerSingleton(() => RecentSearchHelper(sl()));
   _registerSingleton(() => RouterStateNotifier());
