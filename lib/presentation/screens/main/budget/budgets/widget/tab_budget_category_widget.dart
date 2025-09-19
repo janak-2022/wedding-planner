@@ -218,18 +218,6 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
 
         final color = Theme.of(context).primaryColor;
 
-        final paid = widget.item.budgets
-            .where((e) => e.status == BudgetStatus.paid)
-            .length;
-
-        final booked = widget.item.budgets
-            .where((e) => e.status == BudgetStatus.paid)
-            .length;
-
-        final planning = widget.item.budgets
-            .where((e) => e.status == BudgetStatus.paid)
-            .length;
-
         return Column(
           children: [
             InkWell(
@@ -282,23 +270,26 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                           const SizedBox(height: 8),
                           PrimerProgressBar(
                             showLegend: false,
-                            maxTotalValue: paid + booked + planning,
+                            maxTotalValue: widget.item.total > 0
+                                ? widget.item.total
+                                : 1,
                             barStyle: SegmentedBarStyle(
                               gap: 0.1,
                               size: 8,
                               padding: EdgeInsets.zero,
+                              backgroundColor: color.getColorShade(10),
                             ),
                             segments: [
                               Segment(
-                                value: paid,
+                                value: widget.item.paid,
                                 color: color.getColorShade(1, totalShades: 3),
                               ),
                               Segment(
-                                value: booked,
+                                value: widget.item.booked,
                                 color: color.getColorShade(2, totalShades: 3),
                               ),
                               Segment(
-                                value: planning,
+                                value: widget.item.planning,
                                 color: color.getColorShade(3, totalShades: 3),
                               ),
                             ],

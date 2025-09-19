@@ -145,10 +145,10 @@ class _SupplierCategoryWidget extends StatelessWidget {
           textInputAction: TextInputAction.next,
           autoValidateMode: AutovalidateMode.onUserInteraction,
           onTap: () => _onSelectCategory(context, snapshot),
-          validator: (value) => context.validator.validateEmptyField(
+          /*validator: (value) => context.validator.validateEmptyField(
             value,
             context.strings.erSelectCategoryInvalid,
-          ),
+          ),*/
         );
       },
     );

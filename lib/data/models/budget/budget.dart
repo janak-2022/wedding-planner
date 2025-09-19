@@ -34,6 +34,8 @@ abstract class Budget with _$Budget {
 
   factory Budget.fromJson(Map<String, dynamic> json) => _$BudgetFromJson(json);
 
+  int get total => totalPaid + totalPending + budgetAllocated;
+
   int get budgetRemaining {
     final utilized = payments.fold((0), (sum, e) => sum + e.amount);
     return budgetAllocated - utilized;

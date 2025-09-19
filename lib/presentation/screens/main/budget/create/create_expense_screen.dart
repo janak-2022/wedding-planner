@@ -158,6 +158,7 @@ class _BudgetAmountWidget extends StatelessWidget {
       hintText: context.strings.budgetAmount,
       prefixIcon: CurrencyIconWidget(),
       textInputAction: TextInputAction.next,
+      keyboardType: TextInputType.number,
       autoValidateMode: AutovalidateMode.onUserInteraction,
       validator: (value) {
         return context.validator.validateEmptyField(

@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'budget_group.freezed.dart';
+
 part 'budget_group.g.dart';
 
 @freezed
@@ -22,6 +23,15 @@ abstract class BudgetGroup with _$BudgetGroup {
   factory BudgetGroup.fromJson(Map<String, dynamic> json) =>
       _$BudgetGroupFromJson(json);
 
+  int get paid => budgets.where((e) => e.status == BudgetStatus.paid).length;
+
+  int get booked => budgets.where((e) => e.status == BudgetStatus.paid).length;
+
+  int get planning =>
+      budgets.where((e) => e.status == BudgetStatus.paid).length;
+
+  int get total => paid + booked + planning;
+
   bool get selected {
     if (budgets.isEmpty) return false;
     return budgets.every((e) => e.selected);
@@ -35,7 +45,7 @@ abstract class BudgetGroup with _$BudgetGroup {
     return copyWith(budgets: items);
   }
 
-  List<String> getSelectedIds(){
+  List<String> getSelectedIds() {
     return budgets.where((e) => e.selected).map((e) => e.id).toList();
   }
 }

@@ -128,6 +128,8 @@ class _SearchItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = Theme.of(context).primaryColor;
+
     return ContainerWidget(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -165,22 +167,25 @@ class _SearchItemWidget extends StatelessWidget {
           SizedBox(height: 10),
           PrimerProgressBar(
             showLegend: false,
-            maxTotalValue: item.totalUtilized > 0
-                ? item.totalUtilized.toInt()
-                : 1,
+            maxTotalValue: item.total > 0 ? item.total : 1,
             barStyle: SegmentedBarStyle(
               gap: 0.1,
               size: 8,
               padding: EdgeInsets.zero,
+              backgroundColor: color.getColorShade(10),
             ),
             segments: [
               Segment(
-                value: item.totalPaid.toInt(),
-                color: Theme.of(context).primaryColor,
+                value: item.totalPaid,
+                color: color.getColorShade(1, totalShades: 3),
               ),
               Segment(
-                value: item.totalPending.toInt(),
-                color: Theme.of(context).primaryColor.getColorShade(10),
+                value: item.totalPending,
+                color: color.getColorShade(2, totalShades: 3),
+              ),
+              Segment(
+                value: item.budgetAllocated,
+                color: color.getColorShade(3, totalShades: 3),
               ),
             ],
           ),

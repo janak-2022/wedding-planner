@@ -499,6 +499,7 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                       gap: 0.1,
                       size: 6,
                       padding: EdgeInsets.zero,
+                      backgroundColor: color.getColorShade(10),
                     ),
                     segments: [
                       Segment(
@@ -621,6 +622,7 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
                             gap: 0.1,
                             size: 6,
                             padding: EdgeInsets.zero,
+                            backgroundColor: color.getColorShade(10),
                           ),
                           segments: [
                             Segment(

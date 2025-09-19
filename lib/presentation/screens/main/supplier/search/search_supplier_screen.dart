@@ -209,7 +209,7 @@ class _SearchItemWidget extends StatelessWidget {
               ),
               Spacer(),
               Text(
-                item.amount.toString(),
+                '${item.amount ?? '0'}',
                 style: context.textStyles.textStyle14.copyWith(
                   color: AppColors.cTextLight,
                   height: 1,

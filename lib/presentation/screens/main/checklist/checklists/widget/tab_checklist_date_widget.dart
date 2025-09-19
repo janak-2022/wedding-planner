@@ -262,6 +262,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                               gap: 0.1,
                               size: 8,
                               padding: EdgeInsets.zero,
+                              backgroundColor: color.getColorShade(10),
                             ),
                             segments: [
                               Segment(

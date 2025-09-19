@@ -9,6 +9,7 @@ class DownloaderAlertWidget extends StatefulWidget {
     required this.filePath,
     required this.fileName,
   });
+
   final String filePath;
   final String fileName;
 
@@ -47,6 +48,9 @@ class _DownloaderAlertWidgetState extends State<DownloaderAlertWidget> {
                 gap: 0.1,
                 size: 6,
                 padding: EdgeInsets.zero,
+                backgroundColor: Theme.of(
+                  context,
+                ).primaryColor.getColorShade(10),
               ),
               segments: [
                 Segment(

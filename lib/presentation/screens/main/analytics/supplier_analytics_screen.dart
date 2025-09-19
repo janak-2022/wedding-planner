@@ -8,7 +8,8 @@ class SupplierAnalyticsScreen extends StatefulWidget {
   const SupplierAnalyticsScreen({super.key});
 
   @override
-  State<SupplierAnalyticsScreen> createState() => _SupplierAnalyticsScreenState();
+  State<SupplierAnalyticsScreen> createState() =>
+      _SupplierAnalyticsScreenState();
 }
 
 class _SupplierAnalyticsScreenState extends State<SupplierAnalyticsScreen> {
@@ -180,8 +181,12 @@ class _AnalyticsRatingWidget extends StatelessWidget {
     }).toList();
 
     items.sort((a, b) {
-      final aRating = int.tryParse(RegExp(r'\d+').firstMatch(a.label)?.group(0) ?? '0') ?? 0;
-      final bRating = int.tryParse(RegExp(r'\d+').firstMatch(b.label)?.group(0) ?? '0') ?? 0;
+      final aRating =
+          int.tryParse(RegExp(r'\d+').firstMatch(a.label)?.group(0) ?? '0') ??
+          0;
+      final bRating =
+          int.tryParse(RegExp(r'\d+').firstMatch(b.label)?.group(0) ?? '0') ??
+          0;
       return aRating.compareTo(bRating);
     });
 
@@ -221,6 +226,8 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = Theme.of(context).primaryColor;
+
     return ListView.separated(
       itemCount: data.length,
       shrinkWrap: true,
@@ -260,7 +267,9 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        item.name.isNotEmpty ? item.name : context.strings.others,
+                        item.name.isNotEmpty
+                            ? item.name
+                            : context.strings.others,
                         style: context.textStyles.textStyle14.copyWith(
                           height: 1,
                         ),
@@ -283,15 +292,16 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                       gap: 0.1,
                       size: 6,
                       padding: EdgeInsets.zero,
+                      backgroundColor: color.getColorShade(10),
                     ),
                     segments: [
                       Segment(
                         value: item.booked,
-                        color: Theme.of(context).primaryColor,
+                        color: color,
                       ),
                       Segment(
                         value: item.count - item.booked,
-                        color: Theme.of(context).primaryColor.withAlpha(10),
+                        color: color.withAlpha(10),
                       ),
                     ],
                   ),
