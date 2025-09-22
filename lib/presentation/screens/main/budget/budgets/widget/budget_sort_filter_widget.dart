@@ -32,7 +32,9 @@ class _BudgetSortFilterWidgetState extends State<BudgetSortFilterWidget> {
           SizedBox(height: 20),
           Text(
             context.strings.sortAndFilter,
-            style: context.textStyles.textStyle24.copyWith(fontWeight: FontWeight.w600),
+            style: context.textStyles.textStyle24.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
           ),
           SizedBox(height: 20),
           Expanded(
@@ -47,14 +49,22 @@ class _BudgetSortFilterWidgetState extends State<BudgetSortFilterWidget> {
                       _BudgetSortByWidget(
                         data: snapshot.sortBy,
                         onUpdate: (value) {
-                          data.value = snapshot.copyWith(sortBy: value);
+                          if (snapshot.sortBy == value) {
+                            data.value = snapshot.copyWith(sortBy: null);
+                          } else {
+                            data.value = snapshot.copyWith(sortBy: value);
+                          }
                         },
                       ),
                       SizedBox(height: 16),
                       _StatusFilterWidget(
                         item: snapshot.status,
                         onSelect: (value) {
-                          data.value = snapshot.copyWith(status: value);
+                          if (snapshot.status == value) {
+                            data.value = snapshot.copyWith(status: null);
+                          } else {
+                            data.value = snapshot.copyWith(status: value);
+                          }
                         },
                       ),
                       SizedBox(height: 16),
@@ -62,21 +72,32 @@ class _BudgetSortFilterWidgetState extends State<BudgetSortFilterWidget> {
                         startDate: snapshot.startDate,
                         endDate: snapshot.endDate,
                         onSelect: (startDate, endDate) {
-                          data.value = snapshot.copyWith(startDate: startDate, endDate: endDate);
+                          data.value = snapshot.copyWith(
+                            startDate: startDate,
+                            endDate: endDate,
+                          );
                         },
                       ),
                       SizedBox(height: 10),
                       _DueDateFilterWidget(
                         item: snapshot.dueDate,
                         onSelect: (value) {
-                          data.value = snapshot.copyWith(dueDate: value);
+                          if (snapshot.dueDate == value) {
+                            data.value = snapshot.copyWith(dueDate: null);
+                          } else {
+                            data.value = snapshot.copyWith(dueDate: value);
+                          }
                         },
                       ),
                       SizedBox(height: 16),
                       _CategoryFilterWidget(
                         item: snapshot.category,
                         onSelect: (value) {
-                          data.value = snapshot.copyWith(category: value);
+                          if (snapshot.category == value) {
+                            data.value = snapshot.copyWith(category: null);
+                          } else {
+                            data.value = snapshot.copyWith(category: value);
+                          }
                         },
                       ),
                       SizedBox(height: 16),
@@ -142,7 +163,9 @@ class _BudgetSortByWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.sortBy,
-          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         SizedBox(height: 10),
         CustomFormDropdownButton2<DropDown>(
@@ -151,7 +174,11 @@ class _BudgetSortByWidget extends StatelessWidget {
           hint: context.strings.sortByHint,
           onChanged: (value) => onUpdate.call(value),
           itemBuilder: (item, index) {
-            return Row(children: [Text(item.name, style: context.textStyles.textStyle16)]);
+            return Row(
+              children: [
+                Text(item.name, style: context.textStyles.textStyle16),
+              ],
+            );
           },
         ),
       ],
@@ -178,7 +205,9 @@ class _StatusFilterWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.filter,
-          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         SizedBox(height: 10),
         SegmentButtonsWidget(
@@ -188,7 +217,8 @@ class _StatusFilterWidget extends StatelessWidget {
             paid: () => segments[2],
           ),
           segments: segments,
-          onTabSelected: (value, index) => onSelect.call(BudgetStatus.values[index]),
+          onTabSelected: (value, index) =>
+              onSelect.call(BudgetStatus.values[index]),
         ),
       ],
     );
@@ -196,7 +226,11 @@ class _StatusFilterWidget extends StatelessWidget {
 }
 
 class _DateFilterWidget extends StatelessWidget {
-  const _DateFilterWidget({this.startDate, this.endDate, required this.onSelect});
+  const _DateFilterWidget({
+    this.startDate,
+    this.endDate,
+    required this.onSelect,
+  });
 
   final DateTime? startDate;
   final DateTime? endDate;
@@ -209,7 +243,9 @@ class _DateFilterWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.date,
-          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         SizedBox(height: 10),
         Row(
@@ -279,7 +315,9 @@ class _DueDateFilterWidget extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
           decoration: BoxDecoration(
-            color: selected ? Theme.of(context).primaryColor : AppColors.cTabBackground,
+            color: selected
+                ? Theme.of(context).primaryColor
+                : AppColors.cTabBackground,
             borderRadius: BorderRadius.circular(10),
           ),
           alignment: Alignment.center,
@@ -385,7 +423,9 @@ class _PriceRangeWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.price,
-          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         SizedBox(height: 10),
         Padding(
@@ -408,7 +448,9 @@ class _PriceRangeWidget extends StatelessWidget {
           max: Constants.budget.max.toDouble(),
           divisions: Constants.budget.max,
           onChanged: (RangeValues values) {
-            onChange.call(Range(min: values.start.toInt(), max: values.end.toInt()));
+            onChange.call(
+              Range(min: values.start.toInt(), max: values.end.toInt()),
+            );
           },
         ),
       ],

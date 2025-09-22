@@ -72,7 +72,6 @@ class _ChecklistSortFilterWidgetState extends State<ChecklistSortFilterWidget> {
                       _PriorityFilterWidget(
                         item: snapshot.priority,
                         onSelect: (value) {
-                          /*data.value = snapshot.copyWith(priority: value);*/
                           if (snapshot.priority == value) {
                             data.value = snapshot.copyWith(priority: null);
                           } else {
