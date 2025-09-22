@@ -160,10 +160,10 @@ class _ActivityDetailsWidgetState extends State<ActivityDetailsWidget> {
               maxLines: 5,
               maxLength: 400,
               autoValidateMode: AutovalidateMode.onUserInteraction,
-              validator: (value) => context.validator.validateEmptyField(
-                value,
-                context.strings.erEventNoteEmpty,
-              ),
+              // validator: (value) => context.validator.validateEmptyField(
+              //   value,
+              //   context.strings.erEventNoteEmpty,
+              // ),
             ),
             Spacer(),
             ButtonWidget.elevated(

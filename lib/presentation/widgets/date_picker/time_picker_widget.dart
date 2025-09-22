@@ -54,9 +54,16 @@ class TimePickerWidget extends StatelessWidget {
   }
 
   Future<void> _showTimePickerDialog(BuildContext context) async {
+    final initialTime = selected ?? TimeOfDay.now();
+
+    final roundedTime = TimeOfDay(
+      hour: initialTime.hour.round(),
+      minute: 0,
+    );
+
     final time = await showTimePicker(
       context: context,
-      initialTime: selected ?? TimeOfDay.now(),
+      initialTime: roundedTime,
       builder: (BuildContext context, Widget? child) {
         return MediaQuery(
           data: MediaQuery.of(context).copyWith(
