@@ -359,14 +359,15 @@ class _ChecklistTaskWidget extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Text(
-                        item.title,
-                        style: context.textStyles.textStyle14.copyWith(
-                          fontWeight: FontWeight.w500,
-                          height: 1,
+                      Expanded(
+                        child: Text(
+                          item.title,
+                          style: context.textStyles.textStyle14.copyWith(
+                            fontWeight: FontWeight.w500,
+                            height: 1,
+                          ),
                         ),
                       ),
-                      Spacer(),
                       item.priority?.when(
                             low: () => SizedBox.shrink(),
                             medium: () => SizedBox.shrink(),

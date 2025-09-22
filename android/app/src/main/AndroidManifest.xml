@@ -97,11 +97,11 @@
                 android:resource="@style/NormalTheme" />
 
             <!-- Comment MAIN + LAUNCHER intent-filter for Release mode -->
-            <intent-filter>
+            <!--<intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+            </intent-filter>-->
 
             <!-- 🔥 REQUIRED for Sign in with Apple on Android -->
             <intent-filter android:autoVerify="true">
