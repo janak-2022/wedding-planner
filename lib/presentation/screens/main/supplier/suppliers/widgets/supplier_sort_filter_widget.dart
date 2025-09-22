@@ -11,7 +11,8 @@ class SupplierSortFilterWidget extends StatefulWidget {
   final SupplierFilterData data;
 
   @override
-  State<SupplierSortFilterWidget> createState() => _SupplierSortFilterWidgetState();
+  State<SupplierSortFilterWidget> createState() =>
+      _SupplierSortFilterWidgetState();
 }
 
 class _SupplierSortFilterWidgetState extends State<SupplierSortFilterWidget> {
@@ -49,28 +50,44 @@ class _SupplierSortFilterWidgetState extends State<SupplierSortFilterWidget> {
                       _SupplierSortByWidget(
                         data: snapshot.sortBy,
                         onUpdate: (value) {
-                          data.value = snapshot.copyWith(sortBy: value);
+                          if (snapshot.sortBy == value) {
+                            data.value = snapshot.copyWith(sortBy: null);
+                          } else {
+                            data.value = snapshot.copyWith(sortBy: value);
+                          }
                         },
                       ),
                       SizedBox(height: 16),
                       _StatusFilterWidget(
                         item: snapshot.status,
                         onSelect: (value) {
-                          data.value = snapshot.copyWith(status: value);
+                          if (snapshot.status == value) {
+                            data.value = snapshot.copyWith(status: null);
+                          } else {
+                            data.value = snapshot.copyWith(status: value);
+                          }
                         },
                       ),
                       SizedBox(height: 16),
                       _PaymentFilterWidget(
                         item: snapshot.payment,
                         onSelect: (value) {
-                          data.value = snapshot.copyWith(payment: value);
+                          if (snapshot.payment == value) {
+                            data.value = snapshot.copyWith(payment: null);
+                          } else {
+                            data.value = snapshot.copyWith(payment: value);
+                          }
                         },
                       ),
                       SizedBox(height: 16),
                       _CategoryFilterWidget(
                         item: snapshot.category,
                         onSelect: (value) {
-                          data.value = snapshot.copyWith(category: value);
+                          if (snapshot.category == value) {
+                            data.value = snapshot.copyWith(category: null);
+                          } else {
+                            data.value = snapshot.copyWith(category: value);
+                          }
                         },
                       ),
                       SizedBox(height: 16),
@@ -143,7 +160,9 @@ class _SupplierSortByWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.sortBy,
-          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         SizedBox(height: 10),
         CustomFormDropdownButton2<DropDown>(
@@ -152,7 +171,11 @@ class _SupplierSortByWidget extends StatelessWidget {
           hint: context.strings.sortByHint,
           onChanged: (value) => onUpdate.call(value),
           itemBuilder: (item, index) {
-            return Row(children: [Text(item.name, style: context.textStyles.textStyle16)]);
+            return Row(
+              children: [
+                Text(item.name, style: context.textStyles.textStyle16),
+              ],
+            );
           },
         ),
       ],
@@ -180,7 +203,9 @@ class _StatusFilterWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.filter,
-          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         SizedBox(height: 10),
         SegmentButtonsWidget(
@@ -191,7 +216,8 @@ class _StatusFilterWidget extends StatelessWidget {
             booked: () => segments[3],
           ),
           segments: segments,
-          onTabSelected: (value, index) => onSelect.call(SupplierStatus.values[index]),
+          onTabSelected: (value, index) =>
+              onSelect.call(SupplierStatus.values[index]),
         ),
       ],
     );
@@ -211,7 +237,9 @@ class _PaymentFilterWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.payment,
-          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         SizedBox(height: 10),
         Row(
@@ -256,7 +284,9 @@ class _PaymentFilterWidget extends StatelessWidget {
           height: 45,
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
           decoration: BoxDecoration(
-            color: selected ? Theme.of(context).primaryColor : AppColors.cTabBackground,
+            color: selected
+                ? Theme.of(context).primaryColor
+                : AppColors.cTabBackground,
             borderRadius: BorderRadius.circular(10),
           ),
           alignment: Alignment.center,
@@ -344,7 +374,9 @@ class _RatingFilterWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.ourRating,
-          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         SizedBox(height: 10),
         Padding(
@@ -368,7 +400,9 @@ class _RatingFilterWidget extends StatelessWidget {
           max: Constants.rating.max.toDouble(),
           divisions: Constants.rating.max,
           onChanged: (RangeValues values) {
-            onChange.call(Range(min: values.start.toInt(), max: values.end.toInt()));
+            onChange.call(
+              Range(min: values.start.toInt(), max: values.end.toInt()),
+            );
           },
         ),
       ],
@@ -389,7 +423,9 @@ class _PriceRangeWidget extends StatelessWidget {
       children: [
         Text(
           context.strings.price,
-          style: context.textStyles.textStyle16.copyWith(fontWeight: FontWeight.w600),
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
         ),
         SizedBox(height: 10),
         Padding(
@@ -412,7 +448,9 @@ class _PriceRangeWidget extends StatelessWidget {
           max: Constants.budget.max.toDouble(),
           divisions: Constants.budget.max,
           onChanged: (RangeValues values) {
-            onChange.call(Range(min: values.start.toInt(), max: values.end.toInt()));
+            onChange.call(
+              Range(min: values.start.toInt(), max: values.end.toInt()),
+            );
           },
         ),
       ],
