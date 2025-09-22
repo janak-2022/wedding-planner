@@ -4,10 +4,15 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestMenusWidget extends StatelessWidget {
-  const GuestMenusWidget({required this.menu, this.editable = true});
+  const GuestMenusWidget({
+    required this.menu,
+    this.editable = true,
+    this.deselectable = false,
+  });
 
   final ValueNotifier<DropDown?> menu;
   final bool editable;
+  final bool deselectable;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +27,13 @@ class GuestMenusWidget extends StatelessWidget {
               value: items.contains(snapshot) ? snapshot : null,
               hintIcon: SvgPicture.asset(AppIcons.icMenu),
               dropdownItems: items,
-              onChanged: (value) => menu.value = value,
+              onChanged: (value) {
+                if (deselectable && menu.value == value) {
+                  menu.value = null;
+                } else {
+                  menu.value = value;
+                }
+              },
               itemBuilder: (item, index) {
                 return Row(
                   children: [
@@ -124,7 +135,9 @@ class _MenuCreateWidgetState extends State<_MenuCreateWidget> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  widget.item != null ? context.strings.editMenu : context.strings.addNewMenu,
+                  widget.item != null
+                      ? context.strings.editMenu
+                      : context.strings.addNewMenu,
                   style: context.textStyles.textStyle22.copyWith(
                     fontWeight: FontWeight.w700,
                   ),

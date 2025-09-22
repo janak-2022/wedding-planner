@@ -534,24 +534,22 @@ class _TagsFilterWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return items.isNotEmpty
-        ? Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                context.strings.tags,
-                style: context.textStyles.textStyle16.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              SizedBox(height: 6),
-              TagsBuilderWidget(
-                selected: items,
-                onTap: (value) => onSelect.call(value),
-              ),
-            ],
-          )
-        : SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          context.strings.tags,
+          style: context.textStyles.textStyle16.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        SizedBox(height: 6),
+        TagsBuilderWidget(
+          selected: items,
+          onTap: (value) => onSelect.call(value),
+        ),
+      ],
+    );
   }
 }

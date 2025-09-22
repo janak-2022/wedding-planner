@@ -7,10 +7,12 @@ class GuestRelationshipsWidget extends StatelessWidget {
   const GuestRelationshipsWidget({
     required this.notifier,
     this.editable = true,
+    this.deselectable = false,
   });
 
   final ValueNotifier<DropDown?> notifier;
   final bool editable;
+  final bool deselectable;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,13 @@ class GuestRelationshipsWidget extends StatelessWidget {
               value: items.contains(snapshot) ? snapshot : null,
               hintIcon: SvgPicture.asset(AppIcons.icUsers),
               dropdownItems: items,
-              onChanged: (value) => notifier.value = value,
+              onChanged: (value) {
+                if (deselectable && notifier.value == value) {
+                  notifier.value = null;
+                } else {
+                  notifier.value = value;
+                }
+              },
               itemBuilder: (item, index) {
                 return Row(
                   children: [

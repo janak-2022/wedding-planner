@@ -99,18 +99,28 @@ class _GuestSortFilterWidgetState extends State<GuestSortFilterWidget> {
                   SizedBox(height: 10),
                   GenderSelector(gender: gender),
                   SizedBox(height: 10),
-                  GuestTablesWidget(table: table, editable: false),
+                  GuestTablesWidget(
+                    table: table,
+                    editable: false,
+                    deselectable: true,
+                  ),
                   SizedBox(height: 10),
-                  GuestMenusWidget(menu: menu, editable: false),
+                  GuestMenusWidget(
+                    menu: menu,
+                    editable: false,
+                    deselectable: true,
+                  ),
                   SizedBox(height: 10),
                   GuestRelationshipsWidget(
                     notifier: relationship,
                     editable: false,
+                    deselectable: true,
                   ),
                   SizedBox(height: 10),
                   GuestAccommodationsWidget(
                     notifier: accommodation,
                     editable: false,
+                    deselectable: true,
                   ),
                   SizedBox(height: 10),
                   _TagsFilterWidget(notifier: tags),
@@ -179,7 +189,13 @@ class _GuestSortByWidget extends StatelessWidget {
               value: snapshot,
               dropdownItems: guests,
               hint: context.strings.sortByHint,
-              onChanged: (value) => notifier.value = value,
+              onChanged: (value) {
+                if (snapshot == value) {
+                  notifier.value = null;
+                } else {
+                  notifier.value = value;
+                }
+              },
               itemBuilder: (item, index) {
                 return Row(
                   children: [
@@ -236,7 +252,11 @@ class _StatusFilterWidget extends StatelessWidget {
                 context.strings.erInvitationStatusEmpty,
               ),
               onTabSelected: (value, index) {
-                notifier.value = Status.values[index];
+                if (snapshot == Status.values[index]) {
+                  notifier.value = null;
+                } else {
+                  notifier.value = Status.values[index];
+                }
               },
             ),
           ],
@@ -284,12 +304,18 @@ class _AgeRangeWidget extends StatelessWidget {
             ),
             SizedBox(height: 10),
             RangeSlider(
-              values: RangeValues(snapshot.min.toDouble(), snapshot.max.toDouble()),
+              values: RangeValues(
+                snapshot.min.toDouble(),
+                snapshot.max.toDouble(),
+              ),
               min: 0,
               max: 100,
               divisions: 100,
               onChanged: (RangeValues values) {
-                valueNotifier.value = Range(min: values.start.toInt(), max: values.end.toInt());
+                valueNotifier.value = Range(
+                  min: values.start.toInt(),
+                  max: values.end.toInt(),
+                );
               },
             ),
           ],
@@ -323,7 +349,11 @@ class _AgeGroupFilterWidget extends StatelessWidget {
           ),
           segments: segments,
           onTabSelected: (value, index) {
-            notifier.value = AgeGroup.values[index];
+            if (snapshot == AgeGroup.values[index]) {
+              notifier.value = null;
+            } else {
+              notifier.value = AgeGroup.values[index];
+            }
           },
         );
       },

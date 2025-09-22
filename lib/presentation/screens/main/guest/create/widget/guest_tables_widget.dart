@@ -4,10 +4,15 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 class GuestTablesWidget extends StatelessWidget {
-  const GuestTablesWidget({required this.table, this.editable = true});
+  const GuestTablesWidget({
+    required this.table,
+    this.editable = true,
+    this.deselectable = false,
+  });
 
   final ValueNotifier<DropDown?> table;
   final bool editable;
+  final bool deselectable;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +27,13 @@ class GuestTablesWidget extends StatelessWidget {
               value: items.contains(snapshot) ? snapshot : null,
               hintIcon: SvgPicture.asset(AppIcons.icTable),
               dropdownItems: items,
-              onChanged: (value) => table.value = value,
+              onChanged: (value) {
+                if (deselectable && table.value == value) {
+                  table.value = null;
+                } else {
+                  table.value = value;
+                }
+              },
               itemBuilder: (item, index) {
                 return Row(
                   children: [

@@ -40,7 +40,10 @@ class GuestAgeGenderWidget extends StatelessWidget {
 }
 
 class GenderSelector extends StatelessWidget {
-  const GenderSelector({required this.gender, this.enabled = true});
+  const GenderSelector({
+    required this.gender,
+    this.enabled = true,
+  });
 
   final bool enabled;
   final ValueNotifier<Gender?> gender;
@@ -62,21 +65,33 @@ class GenderSelector extends StatelessWidget {
               Expanded(
                 child: _GuestMaleWidget(
                   checked: snapshot == Gender.male,
-                  onTap: (value) => enabled ? gender.value = value : null,
+                  onTap: (value) {
+                    gender.value = enabled
+                        ? (gender.value == Gender.male ? null : value)
+                        : null;
+                  },
                 ),
               ),
               SizedBox(width: 1),
               Expanded(
                 child: _GuestFemaleWidget(
                   checked: snapshot == Gender.female,
-                  onTap: (value) => enabled ? gender.value = value : null,
+                  onTap: (value) {
+                    gender.value = enabled
+                        ? (gender.value == Gender.female ? null : value)
+                        : null;
+                  },
                 ),
               ),
               SizedBox(width: 1),
               Expanded(
                 child: _GuestOtherWidget(
                   checked: snapshot == Gender.trans,
-                  onTap: (value) => enabled ? gender.value = value : null,
+                  onTap: (value) {
+                    gender.value = enabled
+                        ? (gender.value == Gender.trans ? null : value)
+                        : null;
+                  },
                 ),
               ),
             ],
