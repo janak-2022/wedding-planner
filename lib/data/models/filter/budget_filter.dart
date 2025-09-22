@@ -36,7 +36,7 @@ abstract class BudgetFilterData with _$BudgetFilterData {
 
   String getSortBy() {
     if (sortBy?.id == '3' || sortBy?.id == '4') {
-      return 'name';
+      return 'title';
     }
     if (sortBy?.id == '1' || sortBy?.id == '2') {
       return 'date';

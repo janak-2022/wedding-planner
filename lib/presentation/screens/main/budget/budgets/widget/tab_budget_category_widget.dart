@@ -281,15 +281,15 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                             ),
                             segments: [
                               Segment(
-                                value: widget.item.paid,
+                                value: widget.item.paidAllocated,
                                 color: color.getColorShade(1, totalShades: 3),
                               ),
                               Segment(
-                                value: widget.item.booked,
+                                value: widget.item.bookedAllocated,
                                 color: color.getColorShade(2, totalShades: 3),
                               ),
                               Segment(
-                                value: widget.item.planning,
+                                value: widget.item.planningAllocated,
                                 color: color.getColorShade(3, totalShades: 3),
                               ),
                             ],

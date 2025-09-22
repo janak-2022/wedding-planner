@@ -40,7 +40,7 @@ abstract class ChecklistFilterData with _$ChecklistFilterData {
 
   String getSortBy() {
     if (sortBy?.id == '3' || sortBy?.id == '4') {
-      return 'name';
+      return 'title';
     }
     if (sortBy?.id == '1' || sortBy?.id == '2') {
       return 'dueDate';

@@ -15,6 +15,9 @@ abstract class BudgetGroup with _$BudgetGroup {
     @Default(0) int totalAllocated,
     @Default(0) int totalUtilized,
     @Default(0) int totalPaid,
+    @Default(0) int paidAllocated,
+    @Default(0) int bookedAllocated,
+    @Default(0) int planningAllocated,
     @Default('') String groupName,
     @Default('') String groupIcon,
     @Default([]) List<Budget> budgets,
@@ -23,14 +26,7 @@ abstract class BudgetGroup with _$BudgetGroup {
   factory BudgetGroup.fromJson(Map<String, dynamic> json) =>
       _$BudgetGroupFromJson(json);
 
-  int get paid => budgets.where((e) => e.status == BudgetStatus.paid).length;
-
-  int get booked => budgets.where((e) => e.status == BudgetStatus.paid).length;
-
-  int get planning =>
-      budgets.where((e) => e.status == BudgetStatus.paid).length;
-
-  int get total => paid + booked + planning;
+  int get total => paidAllocated + bookedAllocated + planningAllocated;
 
   bool get selected {
     if (budgets.isEmpty) return false;
