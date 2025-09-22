@@ -46,11 +46,26 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
     }
   }
 
+  TimeOfDay? getStartTime() {
+    if (activities.value.isNotEmpty) {
+      return activities.value.last.endTime;
+    } else {
+      return startTime.value;
+    }
+  }
+
+  int _toMinutes(TimeOfDay? t) => (t?.hour ?? 0) * 60 + (t?.minute ?? 0);
+
   Future<void> onActivitySelected(
     BuildContext context, {
-    ActivityParams? item,
+    ActivityParams item = const ActivityParams(),
   }) async {
-    final result = await showActivityDetailsAlert(context, item: item);
+    final t = item.copyWith(
+      date: item.date ?? date.value,
+      startTime: item.startTime ?? getStartTime(),
+    );
+
+    final result = await showActivityDetailsAlert(context, item: t);
     if (result != null) {
       final index = activities.value.indexWhere((e) => e.id == result.id);
 
@@ -64,6 +79,13 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
       } else {
         activities.value = [...activities.value, result];
       }
+
+      final items = [...activities.value]
+        ..sort((a, b) {
+          return _toMinutes(a.startTime).compareTo(_toMinutes(b.startTime));
+        });
+
+      activities.value = items;
     }
   }
 

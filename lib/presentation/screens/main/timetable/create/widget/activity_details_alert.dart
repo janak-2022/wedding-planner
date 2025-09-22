@@ -5,7 +5,7 @@ import 'package:perfect_wedding_planner/index.dart';
 
 Future<ActivityParams?> showActivityDetailsAlert(
   BuildContext context, {
-  ActivityParams? item,
+  required ActivityParams item,
 }) async {
   return await showFixedHeightBottomSheetDialog<ActivityParams>(
     context,
@@ -15,9 +15,9 @@ Future<ActivityParams?> showActivityDetailsAlert(
 }
 
 class ActivityDetailsWidget extends StatefulWidget {
-  const ActivityDetailsWidget({super.key, this.item});
+  const ActivityDetailsWidget({super.key, required this.item});
 
-  final ActivityParams? item;
+  final ActivityParams item;
 
   @override
   State<ActivityDetailsWidget> createState() => _ActivityDetailsWidgetState();
@@ -35,11 +35,11 @@ class _ActivityDetailsWidgetState extends State<ActivityDetailsWidget> {
   @override
   void initState() {
     super.initState();
-    title.text = widget.item?.name ?? '';
-    date.value = widget.item?.date;
-    startTime.value = widget.item?.startTime;
-    endTime.value = widget.item?.endTime;
-    description.text = widget.item?.note ?? '';
+    title.text = widget.item.name;
+    date.value = widget.item.date;
+    startTime.value = widget.item.startTime;
+    endTime.value = widget.item.endTime;
+    description.text = widget.item.note ?? '';
   }
 
   @override
@@ -54,8 +54,8 @@ class _ActivityDetailsWidgetState extends State<ActivityDetailsWidget> {
 
   void _onSaveActivity(BuildContext context) {
     if (formKey.currentState?.validate() ?? false) {
-      final params = (widget.item ?? ActivityParams()).copyWith(
-        id: widget.item?.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
+      final params = widget.item.copyWith(
+        id: widget.item.id ?? DateTime.now().millisecondsSinceEpoch.toString(),
         name: title.text,
         date: date.value,
         startTime: startTime.value,
@@ -78,7 +78,7 @@ class _ActivityDetailsWidgetState extends State<ActivityDetailsWidget> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              widget.item != null
+              widget.item.id?.isNotEmpty ?? false
                   ? context.strings.editActivity
                   : context.strings.addNewActivity,
               style: context.textStyles.textStyle22.copyWith(
@@ -171,13 +171,13 @@ class _ActivityDetailsWidgetState extends State<ActivityDetailsWidget> {
               autoResize: false,
               onPressed: () => _onSaveActivity(context),
             ),
-            ...widget.item != null
+            ...widget.item.id?.isNotEmpty ?? false
                 ? [
                     SizedBox(height: 16),
                     DeleteButtonWidget(
                       name: context.strings.deleteActivity,
                       onTap: () =>
-                          context.pop(widget.item?.copyWith(deleted: true)),
+                          context.pop(widget.item.copyWith(deleted: true)),
                     ),
                   ]
                 : [],
