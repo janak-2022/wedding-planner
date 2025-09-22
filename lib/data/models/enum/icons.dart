@@ -1,10 +1,11 @@
 import 'package:perfect_wedding_planner/index.dart';
 
 enum IconType {
-  blue(AppIcons.icAppIconBlue, 'Icon 1'),
-  green(AppIcons.icAppIconGreen, 'Icon 2'),
-  orange(AppIcons.icAppIconOrange, 'Icon 3'),
-  pink(AppIcons.icAppIconPink, 'Icon 4');
+  pride(AppIcons.icAppIconPride, 'Icon 1'),
+  blue(AppIcons.icAppIconBlue, 'Icon 2'),
+  green(AppIcons.icAppIconGreen, 'Icon 3'),
+  orange(AppIcons.icAppIconOrange, 'Icon 4'),
+  pink(AppIcons.icAppIconPink, 'Icon 5');
 
   final String icon;
   final String title;
@@ -20,12 +21,15 @@ enum IconType {
   }
 
   T when<T>({
+    required T Function() pride,
     required T Function() blue,
     required T Function() green,
     required T Function() orange,
     required T Function() pink,
   }) {
     switch (this) {
+      case IconType.pride:
+        return pride();
       case IconType.blue:
         return blue();
       case IconType.green:

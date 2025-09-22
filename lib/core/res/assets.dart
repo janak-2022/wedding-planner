@@ -143,6 +143,7 @@ class AppIcons {
   static const icReset = 'assets/icons/ic_reset.svg';
   static const icTicket = 'assets/icons/ic_ticket.svg';
 
+  static const icAppIconPride = 'assets/icons/ic_app_icon_pride.png';
   static const icAppIconBlue = 'assets/icons/ic_app_icon_blue.png';
   static const icAppIconGreen = 'assets/icons/ic_app_icon_green.png';
   static const icAppIconOrange = 'assets/icons/ic_app_icon_orange.png';
@@ -193,6 +194,11 @@ class AppImages {
   static const bgTemplateFrame9 = 'assets/images/bg_template_frame_9.png';
   static const bgTemplateFrame11 = 'assets/images/bg_template_frame_11.png';
   static const bgTemplateFrame12 = 'assets/images/bg_template_frame_12.png';
+}
+
+class Confetti {
+  static const icGamificationConfetti =
+      'assets/anim/ic_gamification_confetti.gif';
 }
 
 class AppFonts {

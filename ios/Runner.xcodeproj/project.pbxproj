@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 54;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -28,6 +28,10 @@
 		9D6AC0852E60247700FC11E2 /* pink167.png in Resources */ = {isa = PBXBuildFile; fileRef = 9D6AC07E2E60247700FC11E2 /* pink167.png */; };
 		9D6AC0862E60247700FC11E2 /* orange167.png in Resources */ = {isa = PBXBuildFile; fileRef = 9D6AC07B2E60247700FC11E2 /* orange167.png */; };
 		9D6AC0872E60247700FC11E2 /* blue152.png in Resources */ = {isa = PBXBuildFile; fileRef = 9D6AC0772E60247700FC11E2 /* blue152.png */; };
+		9D8FDDFC2E811F98002818A9 /* pride.png in Resources */ = {isa = PBXBuildFile; fileRef = 9D8FDDFB2E811F98002818A9 /* pride.png */; };
+		9D8FDE002E812024002818A9 /* pride120.png in Resources */ = {isa = PBXBuildFile; fileRef = 9D8FDDFD2E812024002818A9 /* pride120.png */; };
+		9D8FDE012E812024002818A9 /* pride152.png in Resources */ = {isa = PBXBuildFile; fileRef = 9D8FDDFE2E812024002818A9 /* pride152.png */; };
+		9D8FDE022E812024002818A9 /* pride167.png in Resources */ = {isa = PBXBuildFile; fileRef = 9D8FDDFF2E812024002818A9 /* pride167.png */; };
 		9DA62B572E5852860039EA52 /* WeddingProducts.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 9DA62B562E5852860039EA52 /* WeddingProducts.storekit */; };
 		9DB746682E55F8940045F770 /* blue.png in Resources */ = {isa = PBXBuildFile; fileRef = 9DB746652E55F8940045F770 /* blue.png */; };
 		9DB746692E55F8940045F770 /* pink.png in Resources */ = {isa = PBXBuildFile; fileRef = 9DB746672E55F8940045F770 /* pink.png */; };
@@ -123,6 +127,10 @@
 		9D6AC07C2E60247700FC11E2 /* pink120.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pink120.png; sourceTree = "<group>"; };
 		9D6AC07D2E60247700FC11E2 /* pink152.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pink152.png; sourceTree = "<group>"; };
 		9D6AC07E2E60247700FC11E2 /* pink167.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pink167.png; sourceTree = "<group>"; };
+		9D8FDDFB2E811F98002818A9 /* pride.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pride.png; sourceTree = "<group>"; };
+		9D8FDDFD2E812024002818A9 /* pride120.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pride120.png; sourceTree = "<group>"; };
+		9D8FDDFE2E812024002818A9 /* pride152.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pride152.png; sourceTree = "<group>"; };
+		9D8FDDFF2E812024002818A9 /* pride167.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = pride167.png; sourceTree = "<group>"; };
 		9DA62B562E5852860039EA52 /* WeddingProducts.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = WeddingProducts.storekit; sourceTree = "<group>"; };
 		9DB746652E55F8940045F770 /* blue.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = blue.png; sourceTree = "<group>"; };
 		9DB746662E55F8940045F770 /* orange.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = orange.png; sourceTree = "<group>"; };
@@ -136,7 +144,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		5EEA94BF2E5EE2C5007DB768 /* Exceptions for "CountdownWidget" folder in "CountdownWidgetExtension" target */ = {
+		5EEA94BF2E5EE2C5007DB768 /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -146,18 +154,7 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		5EEA94A42E5EE2C3007DB768 /* CountdownWidget */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				5EEA94BF2E5EE2C5007DB768 /* Exceptions for "CountdownWidget" folder in "CountdownWidgetExtension" target */,
-			);
-			explicitFileTypes = {
-			};
-			explicitFolders = (
-			);
-			path = CountdownWidget;
-			sourceTree = "<group>";
-		};
+		5EEA94A42E5EE2C3007DB768 /* CountdownWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (5EEA94BF2E5EE2C5007DB768 /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = CountdownWidget; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -292,6 +289,10 @@
 				9D6AC07C2E60247700FC11E2 /* pink120.png */,
 				9D6AC07D2E60247700FC11E2 /* pink152.png */,
 				9D6AC07E2E60247700FC11E2 /* pink167.png */,
+				9D8FDDFB2E811F98002818A9 /* pride.png */,
+				9D8FDDFD2E812024002818A9 /* pride120.png */,
+				9D8FDDFE2E812024002818A9 /* pride152.png */,
+				9D8FDDFF2E812024002818A9 /* pride167.png */,
 			);
 			path = AppIcons;
 			sourceTree = "<group>";
@@ -452,10 +453,14 @@
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
+				9D8FDDFC2E811F98002818A9 /* pride.png in Resources */,
 				366B4314162A013BC658D58E /* GoogleService-Info.plist in Resources */,
 				9DA62B572E5852860039EA52 /* WeddingProducts.storekit in Resources */,
 				9DB746682E55F8940045F770 /* blue.png in Resources */,
 				9DB746692E55F8940045F770 /* pink.png in Resources */,
+				9D8FDE002E812024002818A9 /* pride120.png in Resources */,
+				9D8FDE012E812024002818A9 /* pride152.png in Resources */,
+				9D8FDE022E812024002818A9 /* pride167.png in Resources */,
 				9DB7466A2E55F8940045F770 /* orange.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -487,9 +492,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -504,9 +513,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;

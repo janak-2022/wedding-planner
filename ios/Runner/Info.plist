@@ -50,6 +50,18 @@
 				<key>UIPrerenderedIcon</key>
 				<false/>
 			</dict>
+            <key>pride</key>
+            <dict>
+                <key>CFBundleIconFiles</key>
+                <array>
+                    <string>pride</string>
+                    <string>pride120</string>
+                    <string>pride152</string>
+                    <string>pride167</string>
+                </array>
+                <key>UIPrerenderedIcon</key>
+                <false/>
+            </dict>
 		</dict>
 		<key>CFBundlePrimaryIcon</key>
 		<dict>

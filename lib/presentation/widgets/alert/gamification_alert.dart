@@ -71,7 +71,16 @@ class _GamificationContentWidget extends StatelessWidget {
                   fit: BoxFit.fill,
                 ),
               ),
-              _GamificationIconWidget(icon: data.icon),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 0),
+                child: _GamificationIconWidget(icon: data.icon),
+              ),
+              /*Positioned.fill(
+                child: Image.asset(
+                  Confetti.icGamificationConfetti,
+                  fit: BoxFit.fill,
+                ),
+              ),*/
             ],
           ),
           SizedBox(height: 26),
