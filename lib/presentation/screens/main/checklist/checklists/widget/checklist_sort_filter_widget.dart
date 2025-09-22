@@ -50,21 +50,34 @@ class _ChecklistSortFilterWidgetState extends State<ChecklistSortFilterWidget> {
                       _ChecklistSortByWidget(
                         data: snapshot.sortBy,
                         onUpdate: (value) {
-                          data.value = snapshot.copyWith(sortBy: value);
+                          if (snapshot.sortBy == value) {
+                            data.value = snapshot.copyWith(sortBy: null);
+                          } else {
+                            data.value = snapshot.copyWith(sortBy: value);
+                          }
                         },
                       ),
                       SizedBox(height: 16),
                       _StatusFilterWidget(
                         item: snapshot.status,
                         onSelect: (value) {
-                          data.value = snapshot.copyWith(status: value);
+                          if (snapshot.status == value) {
+                            data.value = snapshot.copyWith(status: null);
+                          } else {
+                            data.value = snapshot.copyWith(status: value);
+                          }
                         },
                       ),
                       SizedBox(height: 16),
                       _PriorityFilterWidget(
                         item: snapshot.priority,
                         onSelect: (value) {
-                          data.value = snapshot.copyWith(priority: value);
+                          /*data.value = snapshot.copyWith(priority: value);*/
+                          if (snapshot.priority == value) {
+                            data.value = snapshot.copyWith(priority: null);
+                          } else {
+                            data.value = snapshot.copyWith(priority: value);
+                          }
                         },
                       ),
                       SizedBox(height: 16),
@@ -82,21 +95,33 @@ class _ChecklistSortFilterWidgetState extends State<ChecklistSortFilterWidget> {
                       _DueDateFilterWidget(
                         item: snapshot.dueDate,
                         onSelect: (value) {
-                          data.value = snapshot.copyWith(dueDate: value);
+                          if (snapshot.dueDate == value) {
+                            data.value = snapshot.copyWith(dueDate: null);
+                          } else {
+                            data.value = snapshot.copyWith(dueDate: value);
+                          }
                         },
                       ),
                       SizedBox(height: 16),
                       _CategoryFilterWidget(
                         item: snapshot.category,
                         onSelect: (value) {
-                          data.value = snapshot.copyWith(category: value);
+                          if (snapshot.category == value) {
+                            data.value = snapshot.copyWith(category: null);
+                          } else {
+                            data.value = snapshot.copyWith(category: value);
+                          }
                         },
                       ),
                       SizedBox(height: 10),
                       _UsersFilterWidget(
                         item: snapshot.owner,
                         onSelect: (value) {
-                          data.value = snapshot.copyWith(owner: value);
+                          if (snapshot.owner == value) {
+                            data.value = snapshot.copyWith(owner: null);
+                          } else {
+                            data.value = snapshot.copyWith(owner: value);
+                          }
                         },
                       ),
                       SizedBox(height: 16),
@@ -509,22 +534,24 @@ class _TagsFilterWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          context.strings.tags,
-          style: context.textStyles.textStyle16.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        SizedBox(height: 6),
-        TagsBuilderWidget(
-          selected: items,
-          onTap: (value) => onSelect.call(value),
-        ),
-      ],
-    );
+    return items.isNotEmpty
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                context.strings.tags,
+                style: context.textStyles.textStyle16.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              SizedBox(height: 6),
+              TagsBuilderWidget(
+                selected: items,
+                onTap: (value) => onSelect.call(value),
+              ),
+            ],
+          )
+        : SizedBox.shrink();
   }
 }
