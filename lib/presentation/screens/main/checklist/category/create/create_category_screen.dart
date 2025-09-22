@@ -145,7 +145,9 @@ class _CategoryItemWidget extends StatelessWidget {
                     splashColor: Colors.transparent,
                     onTap: () {
                       cubit.icon.value = icons[index];
-                      cubit.name.text = item.displayName;
+                      if (cubit.name.text.isEmpty) {
+                        cubit.name.text = item.displayName;
+                      }
                     },
                     child: ContainerWidget(
                       borderRadius: BorderRadius.circular(26),
