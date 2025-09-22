@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'create_timetable_cubit.freezed.dart';
+
 part 'create_timetable_state.dart';
 
 class CreateTimetableCubit extends Cubit<CreateTimetableState> {
@@ -31,7 +32,7 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
       image.value = data.value?.cover ?? '';
       title.text = data.value?.name ?? '';
       date.value = data.value?.date;
-      startTime.value = data.value?.startTime ;
+      startTime.value = data.value?.startTime;
       endTime.value = data.value?.endTime;
       description.text = data.value?.note ?? '';
       activities.value = data.value?.activities ?? [];
@@ -72,6 +73,14 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
 
       final note = description.text.trim();
 
+      final activities = this.activities.value.map((element) {
+        if (data.value?.activities?.any((e) => e.id == element.id) ?? false) {
+          return element;
+        }
+
+        return element.copyWith(id: null);
+      }).toList();
+
       final params = TimetableParams(
         id: data.value?.id,
         name: title.text.trim(),
@@ -81,7 +90,7 @@ class CreateTimetableCubit extends Cubit<CreateTimetableState> {
         note: note.isNotEmpty ? note : null,
         cover: image.value.isNotEmpty && image.value.isLocalFile,
         coverUrl: image.value.isNotEmpty ? image.value : null,
-        activity: activities.value,
+        activity: activities,
       );
 
       if (data.value?.id.isNotEmpty ?? false) {

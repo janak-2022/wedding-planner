@@ -221,7 +221,7 @@ class _TimetableActivitiesWidget extends StatelessWidget {
                             length: snapshot.length,
                             name: item.name,
                             date: timeSlot ?? context.strings.notAssigned,
-                            note: item.note,
+                            note: item.note ?? '',
                           ),
                           Positioned(
                             top: 0,

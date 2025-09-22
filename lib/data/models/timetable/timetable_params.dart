@@ -3,6 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:intl/intl.dart';
 
 part 'timetable_params.freezed.dart';
+
 part 'timetable_params.g.dart';
 
 @freezed
@@ -46,7 +47,7 @@ abstract class ActivityParams with _$ActivityParams {
     @JsonKey(toJson: _timeToString, fromJson: _stringToTime)
     TimeOfDay? startTime,
     @JsonKey(toJson: _timeToString, fromJson: _stringToTime) TimeOfDay? endTime,
-    @Default('') String note,
+    @JsonKey(toJson: _emptyToNull) @JsonKey(includeIfNull: false) String? note,
     @JsonKey(includeFromJson: false, includeToJson: false)
     @Default(false)
     bool deleted,
@@ -70,4 +71,8 @@ String? _timeToString(TimeOfDay? time) {
 TimeOfDay _stringToTime(String timeString) {
   final dt = DateFormat.jm().parse(timeString);
   return TimeOfDay(hour: dt.hour, minute: dt.minute);
+}
+
+String? _emptyToNull(String? value) {
+  return (value == null || value.isEmpty) ? null : value;
 }

@@ -67,9 +67,14 @@ class EventActivityDetailsWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ContainerWidget(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 4,
+                      ),
                       borderRadius: BorderRadius.circular(20),
-                      background: Theme.of(context).primaryColor.withValues(alpha: 0.2),
+                      background: Theme.of(
+                        context,
+                      ).primaryColor.withValues(alpha: 0.2),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -85,11 +90,16 @@ class EventActivityDetailsWidget extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 6),
-                    ContainerWidget(
-                      background: AppColors.cTabBackground,
-                      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-                      child: ExpandableDescription(description: note),
-                    ),
+                    note.isNotEmpty
+                        ? ContainerWidget(
+                            background: AppColors.cTabBackground,
+                            padding: EdgeInsets.symmetric(
+                              vertical: 8,
+                              horizontal: 16,
+                            ),
+                            child: ExpandableDescription(description: note),
+                          )
+                        : SizedBox.shrink(),
                   ],
                 ),
               ),
@@ -126,17 +136,22 @@ class ExpandableDescription extends StatelessWidget {
 
         return RichText(
           text: TextSpan(
-            style: context.textStyles.textStyle12.copyWith(color: AppColors.cTextLight),
+            style: context.textStyles.textStyle12.copyWith(
+              color: AppColors.cTextLight,
+            ),
             children: [
               TextSpan(text: displayText),
               if (needsTruncation)
                 TextSpan(
-                  text: isExpanded ? context.strings.readLess : context.strings.readMore,
+                  text: isExpanded
+                      ? context.strings.readLess
+                      : context.strings.readMore,
                   style: context.textStyles.textStyle12.copyWith(
                     color: AppColors.bluePrimary,
                     fontWeight: FontWeight.w500,
                   ),
-                  recognizer: TapGestureRecognizer()..onTap = () => readMore.value = !isExpanded,
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = () => readMore.value = !isExpanded,
                 ),
             ],
           ),
