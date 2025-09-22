@@ -12,8 +12,29 @@
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIcons</key>
 	<dict>
+		<key>CFBundlePrimaryIcon</key>
+		<dict>
+			<key>CFBundleIconFiles</key>
+			<array>
+				<string>AppIcon</string>
+			</array>
+			<key>UIPrerenderedIcon</key>
+			<false/>
+		</dict>
 		<key>CFBundleAlternateIcons</key>
 		<dict>
+			<key>pride</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>pride</string>
+                    <string>pride120</string>
+                    <string>pride152</string>
+                    <string>pride167</string>
+				</array>
+				<key>UIPrerenderedIcon</key>
+				<false/>
+			</dict>
 			<key>blue</key>
 			<dict>
 				<key>CFBundleIconFiles</key>
@@ -22,18 +43,6 @@
                     <string>blue120</string>
                     <string>blue152</string>
                     <string>blue167</string>
-				</array>
-				<key>UIPrerenderedIcon</key>
-				<false/>
-			</dict>
-			<key>orange</key>
-			<dict>
-				<key>CFBundleIconFiles</key>
-				<array>
-					<string>orange</string>
-                    <string>orange120</string>
-                    <string>orange152</string>
-                    <string>orange167</string>
 				</array>
 				<key>UIPrerenderedIcon</key>
 				<false/>
@@ -50,27 +59,18 @@
 				<key>UIPrerenderedIcon</key>
 				<false/>
 			</dict>
-            <key>pride</key>
-            <dict>
-                <key>CFBundleIconFiles</key>
-                <array>
-                    <string>pride</string>
-                    <string>pride120</string>
-                    <string>pride152</string>
-                    <string>pride167</string>
-                </array>
-                <key>UIPrerenderedIcon</key>
-                <false/>
-            </dict>
-		</dict>
-		<key>CFBundlePrimaryIcon</key>
-		<dict>
-			<key>CFBundleIconFiles</key>
-			<array>
-				<string>AppIcon</string>
-			</array>
-			<key>UIPrerenderedIcon</key>
-			<false/>
+			<key>orange</key>
+			<dict>
+				<key>CFBundleIconFiles</key>
+				<array>
+					<string>orange</string>
+                    <string>orange120</string>
+                    <string>orange152</string>
+                    <string>orange167</string>
+				</array>
+				<key>UIPrerenderedIcon</key>
+				<false/>
+			</dict>
 		</dict>
 	</dict>
 	<key>CFBundleIdentifier</key>
@@ -139,61 +139,5 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-<!--    <key>CFBundleDisplayName</key>-->
-<!--    <string>Countdown Widget</string>-->
-<!--    <key>NSExtension</key>-->
-<!--    <dict>-->
-<!--      <key>NSExtensionAttributes</key>-->
-<!--      <dict>-->
-<!--        <key>WKAppBundleIdentifier</key>-->
-<!--        <string>$(PRODUCT_BUNDLE_IDENTIFIER).Runner</string>-->
-<!--      </dict>-->
-<!--      <key>NSExtensionPointIdentifier</key>-->
-<!--      <string>com.apple.widgetkit-extension</string>-->
-<!--    </dict>-->
-	<key>NSUserTrackingUsageDescription</key>
-    <string>Your data, including product interaction, crash data, diagnostic information, device ID, and usage data, will be used to improve your experience. This helps us enhance app functionality and provide a better service to you.</string>
-    <key>CFBundleIcons</key>
-    <dict>
-        <key>CFBundlePrimaryIcon</key>
-        <dict>
-            <key>CFBundleIconFiles</key>
-            <array>
-                <string>AppIcon</string>
-            </array>
-            <key>UIPrerenderedIcon</key>
-            <false/>
-        </dict>
-        <key>CFBundleAlternateIcons</key>
-        <dict>
-            <key>blue</key>
-            <dict>
-                <key>CFBundleIconFiles</key>
-                <array>
-                    <string>blue</string>
-                </array>
-                <key>UIPrerenderedIcon</key>
-                <false/>
-            </dict>
-            <key>pink</key>
-            <dict>
-                <key>CFBundleIconFiles</key>
-                <array>
-                    <string>pink</string>
-                </array>
-                <key>UIPrerenderedIcon</key>
-                <false/>
-            </dict>
-            <key>orange</key>
-            <dict>
-                <key>CFBundleIconFiles</key>
-                <array>
-                    <string>orange</string>
-                </array>
-                <key>UIPrerenderedIcon</key>
-                <false/>
-            </dict>
-        </dict>
-    </dict>
 </dict>
 </plist>

@@ -57,7 +57,7 @@ class MainActivity : FlutterActivity() {
         val pkg = applicationContext.packageName
 
         // All aliases, including green (default)
-        val aliases = listOf("green", "blue", "orange", "pink")
+        val aliases = listOf("green", "blue", "orange", "pink", "pride")
 
         // First, disable all
         for (alias in aliases) {
@@ -81,7 +81,7 @@ class MainActivity : FlutterActivity() {
         val pm = applicationContext.packageManager
         val pkg = applicationContext.packageName
 
-        val aliases = listOf("green", "blue", "orange", "pink")
+        val aliases = listOf("green", "blue", "orange", "pink", "pride")
         for (alias in aliases) {
             val component = ComponentName(pkg, "$pkg.$alias")
             if (pm.getComponentEnabledSetting(component) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) {

@@ -99,6 +99,7 @@ class _AppIconsWidgetState extends State<_AppIconsWidget> {
                     text: context.strings.save,
                     autoResize: false,
                     onPressed: () async {
+                      logger.fine("Selected icon: ${snapshot.name}");
                       if (snapshot != IconType.green) {
                         AppIconService.instance.changeIcon(snapshot.name);
                       } else {

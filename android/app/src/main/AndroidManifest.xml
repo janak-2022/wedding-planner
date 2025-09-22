@@ -173,6 +173,19 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
+            android:name=".pride"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_pride"
+            android:roundIcon="@mipmap/ic_pride_round"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
             android:name=".green"
             android:enabled="true"
             android:exported="true"
