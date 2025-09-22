@@ -174,7 +174,7 @@ class _MoreDetailsWidget extends StatelessWidget {
           SizedBox(height: 10),
           MobileNumberInputWidget(
             controller: cubit.mobile,
-            validator: (value) => context.validator.validatePhoneNumber(value),
+            // validator: (value) => context.validator.validatePhoneNumber(value),
           ),
           SizedBox(height: 12),
           InputTextWidget(
@@ -184,7 +184,7 @@ class _MoreDetailsWidget extends StatelessWidget {
             textInputAction: TextInputAction.next,
             autoValidateMode: AutovalidateMode.onUserInteraction,
             prefixIcon: SvgPicture.asset(AppIcons.icMail),
-            validator: (value) => context.validator.validateEmail(value),
+            // validator: (value) => context.validator.validateEmail(value),
           ),
           SizedBox(height: 12),
           InputTextWidget(
