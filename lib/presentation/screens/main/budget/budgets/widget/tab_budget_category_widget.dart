@@ -300,7 +300,7 @@ class _CollapsibleSectionWidgetState extends State<_CollapsibleSectionWidget> {
                               final paid =
                                   '${widget.item.totalPaid}${data.getCurrency().symbol} ${context.strings.paid}';
                               final planned =
-                                  '${widget.item.totalAllocated}${data.getCurrency().symbol} ${context.strings.planning}';
+                                  '${widget.item.totalAllocated}${data.getCurrency().symbol} ${context.strings.planned}';
 
                               return Text(
                                 '${context.strings.expenses} ${paid} / ${planned}',

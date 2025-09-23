@@ -25,7 +25,7 @@ class HomeBudgetWidget extends StatelessWidget {
 
     return [
       paid.copyWith(groupName: context.strings.paid),
-      planning.copyWith(groupName: context.strings.planning),
+      planning.copyWith(groupName: context.strings.planned),
       BudgetGroup(groupName: context.strings.remaining, count: remaining),
     ];
   }

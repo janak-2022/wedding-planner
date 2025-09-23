@@ -569,7 +569,7 @@ abstract interface class Translation {
 
   String get booked;
 
-  String get planning;
+  String get planned;
 
   String get paid;
 

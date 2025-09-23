@@ -28,7 +28,7 @@ enum BudgetStatus {
       case BudgetStatus.booked:
         return context.strings.booked;
       case BudgetStatus.planning:
-        return context.strings.planning;
+        return context.strings.planned;
     }
   }
 

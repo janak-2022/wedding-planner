@@ -881,7 +881,7 @@ class Italian implements Translation {
   String get paid => 'Pagato';
 
   @override
-  String get planning => 'Planning';
+  String get planned => 'Planned';
 
   @override
   String get booked => 'Booked';

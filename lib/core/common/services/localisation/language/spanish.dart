@@ -881,7 +881,7 @@ class Spanish implements Translation {
   String get paid => 'Pagado';
 
   @override
-  String get planning => 'Planning';
+  String get planned => 'Planned';
 
   @override
   String get booked => 'Booked';

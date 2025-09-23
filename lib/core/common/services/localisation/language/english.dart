@@ -881,7 +881,7 @@ class English implements Translation {
   String get paid => 'Paid';
 
   @override
-  String get planning => 'Planning';
+  String get planned => 'Planned';
 
   @override
   String get booked => 'Booked';

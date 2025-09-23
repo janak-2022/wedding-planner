@@ -881,7 +881,7 @@ class French implements Translation {
   String get paid => 'Payé';
 
   @override
-  String get planning => 'Planning';
+  String get planned => 'Planned';
 
   @override
   String get booked => 'Booked';

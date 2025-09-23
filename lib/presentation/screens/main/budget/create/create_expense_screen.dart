@@ -178,7 +178,7 @@ class _BudgetPaymentTabsWidget extends StatelessWidget {
     final cubit = context.read<CreateExpenseCubit>();
 
     final segments = [
-      SegmentData(title: context.strings.planning),
+      SegmentData(title: context.strings.planned),
       SegmentData(title: context.strings.booked),
       SegmentData(title: context.strings.paid),
     ];

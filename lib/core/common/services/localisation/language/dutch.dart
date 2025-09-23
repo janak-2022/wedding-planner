@@ -881,7 +881,7 @@ class Dutch implements Translation {
   String get paid => 'Betaald';
 
   @override
-  String get planning => 'Planning';
+  String get planned => 'Planned';
 
   @override
   String get booked => 'Booked';

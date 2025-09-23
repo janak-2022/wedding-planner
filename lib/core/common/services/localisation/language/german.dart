@@ -881,7 +881,7 @@ class German implements Translation {
   String get paid => 'Bezahlt';
 
   @override
-  String get planning => 'Planning';
+  String get planned => 'Planned';
 
   @override
   String get booked => 'Booked';

@@ -179,7 +179,7 @@ class _AnalyticsStatusWidget extends StatelessWidget {
       final status = e.status?.when(
         paid: () => context.strings.paid,
         booked: () => context.strings.booked,
-        planning: () => context.strings.planning,
+        planning: () => context.strings.planned,
       );
 
       return ChartData(
