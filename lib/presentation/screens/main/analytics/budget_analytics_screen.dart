@@ -210,7 +210,7 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<AnalyticsCubit>();
 
-    final items = data.map((e) {
+    /*final items = data.map((e) {
       return MultiChartData(
         label: e.name,
         values: [
@@ -219,7 +219,28 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
           ChartData(value: e.totalPending, label: context.strings.pending),
         ],
       );
-    }).toList();
+    }).toList();*/
+
+    final items = [
+      MultiChartData(
+        label: context.strings.paid,
+        values: data
+            .map((e) => ChartData(value: e.totalPaid, label: ''))
+            .toList(),
+      ),
+      MultiChartData(
+        label: context.strings.pending,
+        values: data
+            .map((e) => ChartData(value: e.totalPending, label: ''))
+            .toList(),
+      ),
+      MultiChartData(
+        label: context.strings.booked,
+        values: data
+            .map((e) => ChartData(value: e.totalAllocated, label: ''))
+            .toList(),
+      ),
+    ];
 
     items.sort((a, b) {
       if (a.label == context.strings.notSelected) return 1;
@@ -279,7 +300,41 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
           SizedBox(height: 10),
           Divider(),
           SizedBox(height: 20),
-          BarChartMultiLevelWidget(data: items),
+          LineChartWidget(
+            data: items,
+            /*data: [
+              MultiChartData(
+                label: context.strings.paid,
+                values: [
+                  ChartData(value: 40, label: 'Week 1'),
+                  ChartData(value: 55, label: 'Week 2'),
+                  ChartData(value: 60, label: 'Week 3'),
+                  ChartData(value: 45, label: 'Week 4'),
+                  ChartData(value: 70, label: 'Week 5'),
+                ],
+              ),
+              MultiChartData(
+                label: context.strings.pending,
+                values: [
+                  ChartData(value: 35, label: 'Week 1'),
+                  ChartData(value: 20, label: 'Week 2'),
+                  ChartData(value: 25, label: 'Week 3'),
+                  ChartData(value: 30, label: 'Week 4'),
+                  ChartData(value: 10, label: 'Week 5'),
+                ],
+              ),
+              MultiChartData(
+                label: context.strings.booked,
+                values: [
+                  ChartData(value: 25, label: 'Week 1'),
+                  ChartData(value: 30, label: 'Week 2'),
+                  ChartData(value: 15, label: 'Week 3'),
+                  ChartData(value: 35, label: 'Week 4'),
+                  ChartData(value: 20, label: 'Week 5'),
+                ],
+              ),
+            ],*/
+          ),
         ],
       ),
     );

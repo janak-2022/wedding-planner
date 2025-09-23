@@ -1406,4 +1406,6 @@ abstract interface class Translation {
   String get total;
 
   String get saveToCalendar;
+
+  String get inWeeks;
 }

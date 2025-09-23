@@ -2260,4 +2260,7 @@ class French implements Translation {
 
   @override
   String get saveToCalendar => 'Save To Calendar';
+
+  @override
+  String get inWeeks => 'In Weeks';
 }

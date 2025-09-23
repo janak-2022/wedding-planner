@@ -38,11 +38,14 @@ class BarChartWidget extends StatelessWidget {
               sideTitles: SideTitles(
                 showTitles: true,
                 getTitlesWidget: (value, meta) {
-                  return Text(
-                    data[value.toInt()].label,
-                    style: context.textStyles.textStyle12.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.cTextLight,
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      data[value.toInt()].label,
+                      style: context.textStyles.textStyle12.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.cTextLight,
+                      ),
                     ),
                   );
                 },
