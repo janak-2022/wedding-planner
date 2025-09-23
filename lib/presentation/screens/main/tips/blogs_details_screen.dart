@@ -47,7 +47,7 @@ class _BlogContentWidget extends StatelessWidget {
       headerSliverBuilder: (context, _) {
         return [
           CollapsibleAppBar(
-            titleBuilder: (collapsed) => collapsed ? context.strings.blog : '',
+            titleBuilder: (collapsed) => collapsed ? data.title : '',
             cover: data.cover,
             expandedHeight: 260,
             expandedForegroundColor: Colors.white,
