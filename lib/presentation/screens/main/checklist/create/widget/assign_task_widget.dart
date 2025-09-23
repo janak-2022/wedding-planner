@@ -27,7 +27,13 @@ class AssignTaskWidget extends StatelessWidget {
               value: items.contains(snapshot) ? snapshot : null,
               hintIcon: SvgPicture.asset(AppIcons.icAssignTask),
               dropdownItems: items,
-              onChanged: (value) => task.value = value,
+              onChanged: (value) {
+                if (value == snapshot) {
+                  task.value = null;
+                } else {
+                  task.value = value;
+                }
+              },
               itemBuilder: (item, index) {
                 return Row(
                   children: [
