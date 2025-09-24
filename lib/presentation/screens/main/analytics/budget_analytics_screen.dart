@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -60,6 +62,8 @@ class _AnalyticsContentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<AnalyticsCubit>();
+
     return SingleChildScrollView(
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       child: Column(
@@ -81,10 +85,31 @@ class _AnalyticsContentWidget extends StatelessWidget {
           SizedBox(height: 10),
           _AnalyticsWeeklyWidget(data: data.distinctWeek),
           SizedBox(height: 10),
-          TitleContainerWidget(
-            title: context.strings.category,
-            infoButton: true,
-            content: _AnalyticsCategoryWidget(data: data.distinctCategory),
+          ValueListenableBuilder(
+            valueListenable: cubit.epCategory,
+            builder: (context, snapshot, _) {
+              return Column(
+                children: [
+                  TitleContainerWidget(
+                    title: context.strings.category,
+                    infoButton: true,
+                    content: _AnalyticsCategoryWidget(
+                      data: data.distinctCategory,
+                      expanded: snapshot,
+                    ),
+                  ),
+                  ...data.distinctCategory.length > 3
+                      ? [
+                          SizedBox(height: 10),
+                          ShowMoreButtonWidget(
+                            expanded: snapshot,
+                            onPressed: () => cubit.epCategory.value = !snapshot,
+                          ),
+                        ]
+                      : [],
+                ],
+              );
+            },
           ),
           SizedBox(height: 10),
         ],
@@ -300,41 +325,7 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
           SizedBox(height: 10),
           Divider(),
           SizedBox(height: 20),
-          LineChartWidget(
-            data: items,
-            /*data: [
-              MultiChartData(
-                label: context.strings.paid,
-                values: [
-                  ChartData(value: 40, label: 'Week 1'),
-                  ChartData(value: 55, label: 'Week 2'),
-                  ChartData(value: 60, label: 'Week 3'),
-                  ChartData(value: 45, label: 'Week 4'),
-                  ChartData(value: 70, label: 'Week 5'),
-                ],
-              ),
-              MultiChartData(
-                label: context.strings.pending,
-                values: [
-                  ChartData(value: 35, label: 'Week 1'),
-                  ChartData(value: 20, label: 'Week 2'),
-                  ChartData(value: 25, label: 'Week 3'),
-                  ChartData(value: 30, label: 'Week 4'),
-                  ChartData(value: 10, label: 'Week 5'),
-                ],
-              ),
-              MultiChartData(
-                label: context.strings.booked,
-                values: [
-                  ChartData(value: 25, label: 'Week 1'),
-                  ChartData(value: 30, label: 'Week 2'),
-                  ChartData(value: 15, label: 'Week 3'),
-                  ChartData(value: 35, label: 'Week 4'),
-                  ChartData(value: 20, label: 'Week 5'),
-                ],
-              ),
-            ],*/
-          ),
+          LineChartWidget(data: items),
         ],
       ),
     );
@@ -342,16 +333,17 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
 }
 
 class _AnalyticsCategoryWidget extends StatelessWidget {
-  const _AnalyticsCategoryWidget({required this.data});
+  const _AnalyticsCategoryWidget({required this.data, this.expanded = false});
 
   final List<BudgetAnalyticsCount> data;
+  final bool expanded;
 
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).primaryColor;
 
     return ListView.separated(
-      itemCount: data.length,
+      itemCount: expanded ? data.length : min(3, data.length),
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
       separatorBuilder: (_, _) => SizedBox(height: 10),
