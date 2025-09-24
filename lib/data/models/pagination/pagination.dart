@@ -2,6 +2,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'pagination.freezed.dart';
+
 part 'pagination.g.dart';
 
 @freezed
@@ -11,7 +12,7 @@ abstract class PaginationParams with _$PaginationParams {
   const factory PaginationParams({
     @Default(false) bool pagination,
     @Default(-1) int sort,
-    @Default('createdAt') String sortBy,
+    @JsonKey(includeIfNull: false) String? sortBy,
     @JsonKey(includeIfNull: false) String? groupBy,
     @JsonKey(includeIfNull: false) String? search,
     @JsonKey(includeIfNull: false) String? fields,
@@ -35,7 +36,8 @@ abstract class PaginationParams with _$PaginationParams {
     @JsonKey(includeIfNull: false, toJson: _priceToJson) Range? priceRange,
   }) = _PaginationParams;
 
-  factory PaginationParams.fromJson(Map<String, Object?> json) => _$PaginationParamsFromJson(json);
+  factory PaginationParams.fromJson(Map<String, Object?> json) =>
+      _$PaginationParamsFromJson(json);
 }
 
 Map<String, dynamic>? _ageToJson(Range? value) {
@@ -69,8 +71,10 @@ abstract class PaginationData<T> with _$PaginationData<T> {
     @Default([]) List<T> docs,
   }) = _PaginationData;
 
-  factory PaginationData.fromJson(Map<String, dynamic> json, T Function(Object?) fromJsonT) =>
-      _$PaginationDataFromJson(json, fromJsonT);
+  factory PaginationData.fromJson(
+    Map<String, dynamic> json,
+    T Function(Object?) fromJsonT,
+  ) => _$PaginationDataFromJson(json, fromJsonT);
 
   bool isLastPage() {
     return page >= totalPages;

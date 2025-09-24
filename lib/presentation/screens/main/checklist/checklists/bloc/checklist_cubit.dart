@@ -131,7 +131,7 @@ class ChecklistCubit extends Cubit<ChecklistState> {
 
   void _onUpdatePriorities(List<ChecklistGroup> items) {
     if (filter.value.priority == null) {
-      final checklists = TaskPriority.values.map((e) {
+      final checklists = TaskPriority.values.reversed.map((e) {
         return ChecklistGroup(groupName: e.toJson());
       }).toList();
 
