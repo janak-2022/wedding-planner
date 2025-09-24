@@ -1408,4 +1408,8 @@ abstract interface class Translation {
   String get saveToCalendar;
 
   String get inWeeks;
+
+  String get showMore;
+
+  String get showLess;
 }

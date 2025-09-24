@@ -2263,4 +2263,10 @@ class German implements Translation {
 
   @override
   String get inWeeks => 'In Weeks';
+
+  @override
+  String get showMore => 'Show More';
+
+  @override
+  String get showLess => 'Show Less';
 }

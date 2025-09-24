@@ -148,6 +148,8 @@ class AppIcons {
   static const icAppIconGreen = 'assets/icons/ic_app_icon_green.png';
   static const icAppIconOrange = 'assets/icons/ic_app_icon_orange.png';
   static const icAppIconPink = 'assets/icons/ic_app_icon_pink.png';
+
+  static const icCircleArrow = 'assets/icons/ic_arrow_circle.svg';
 }
 
 class AppImages {

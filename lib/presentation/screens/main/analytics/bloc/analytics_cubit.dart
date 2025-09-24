@@ -4,6 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:perfect_wedding_planner/index.dart';
 
 part 'analytics_cubit.freezed.dart';
+
 part 'analytics_state.dart';
 
 class AnalyticsCubit extends Cubit<AnalyticsState> {
@@ -27,6 +28,10 @@ class AnalyticsCubit extends Cubit<AnalyticsState> {
   final supplierData = ValueNotifier<SupplierAnalytics?>(null);
 
   final date = ValueNotifier<DateTime>(DateTime.now());
+
+  final epOverdue = ValueNotifier(false);
+  final epCategory = ValueNotifier(false);
+  final epAssignee = ValueNotifier(false);
 
   Future<void> getGuestAnalytics({bool refresh = false}) async {
     if (refresh) {
@@ -88,7 +93,10 @@ class AnalyticsCubit extends Cubit<AnalyticsState> {
     );
   }
 
-  Future<void> getSupplierAnalytics({bool refresh = false, String? year}) async {
+  Future<void> getSupplierAnalytics({
+    bool refresh = false,
+    String? year,
+  }) async {
     if (refresh) {
       emit(AnalyticsState.refresh());
     } else {

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -61,6 +63,8 @@ class _AnalyticsContentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<AnalyticsCubit>();
+
     return SingleChildScrollView(
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       child: Column(
@@ -87,17 +91,80 @@ class _AnalyticsContentWidget extends StatelessWidget {
             content: _AnalyticsPriorityWidget(data: data.distinctPriority),
           ),
           SizedBox(height: 10),
-          _AnalyticsOverdueWidget(data: data.overdueChecklist),
+          ValueListenableBuilder(
+            valueListenable: cubit.epOverdue,
+            builder: (context, snapshot, _) {
+              return Column(
+                children: [
+                  _AnalyticsOverdueWidget(
+                    data: data.overdueChecklist,
+                    expanded: snapshot,
+                  ),
+                  ...data.overdueChecklist.length > 3
+                      ? [
+                          SizedBox(height: 10),
+                          ShowMoreButtonWidget(
+                            expanded: snapshot,
+                            onPressed: () => cubit.epOverdue.value = !snapshot,
+                          ),
+                        ]
+                      : [],
+                ],
+              );
+            },
+          ),
           SizedBox(height: 10),
           _AnalyticsWeeklyWidget(data: data.distinctWeek),
           SizedBox(height: 10),
-          TitleContainerWidget(
-            title: context.strings.category,
-            infoButton: true,
-            content: _AnalyticsCategoryWidget(data: data.distinctCategory),
+          ValueListenableBuilder(
+            valueListenable: cubit.epCategory,
+            builder: (context, snapshot, _) {
+              return Column(
+                children: [
+                  TitleContainerWidget(
+                    title: context.strings.category,
+                    infoButton: true,
+                    content: _AnalyticsCategoryWidget(
+                      data: data.distinctCategory,
+                      expanded: snapshot,
+                    ),
+                  ),
+                  ...data.distinctCategory.length > 3
+                      ? [
+                          SizedBox(height: 10),
+                          ShowMoreButtonWidget(
+                            expanded: snapshot,
+                            onPressed: () => cubit.epCategory.value = !snapshot,
+                          ),
+                        ]
+                      : [],
+                ],
+              );
+            },
           ),
           SizedBox(height: 10),
-          _AnalyticsOwnerWidget(data: data.distinctAssign),
+          ValueListenableBuilder(
+            valueListenable: cubit.epAssignee,
+            builder: (context, snapshot, _) {
+              return Column(
+                children: [
+                  _AnalyticsOwnerWidget(
+                    data: data.distinctAssign,
+                    expanded: snapshot,
+                  ),
+                  ...data.distinctAssign.length > 3
+                      ? [
+                          SizedBox(height: 10),
+                          ShowMoreButtonWidget(
+                            expanded: snapshot,
+                            onPressed: () => cubit.epAssignee.value = !snapshot,
+                          ),
+                        ]
+                      : [],
+                ],
+              );
+            },
+          ),
           SizedBox(height: 10),
         ],
       ),
@@ -239,9 +306,10 @@ class _AnalyticsPriorityWidget extends StatelessWidget {
 }
 
 class _AnalyticsOverdueWidget extends StatelessWidget {
-  const _AnalyticsOverdueWidget({required this.data});
+  const _AnalyticsOverdueWidget({required this.data, this.expanded = false});
 
   final List<ChecklistAnalyticsCount> data;
+  final bool expanded;
 
   @override
   Widget build(BuildContext context) {
@@ -263,7 +331,7 @@ class _AnalyticsOverdueWidget extends StatelessWidget {
         ),
         SizedBox(height: 6),
         ListView.separated(
-          itemCount: data.length,
+          itemCount: expanded ? data.length : min(3, data.length),
           shrinkWrap: true,
           physics: NeverScrollableScrollPhysics(),
           separatorBuilder: (_, _) => SizedBox(height: 10),
@@ -428,16 +496,17 @@ class _AnalyticsWeeklyWidget extends StatelessWidget {
 }
 
 class _AnalyticsCategoryWidget extends StatelessWidget {
-  const _AnalyticsCategoryWidget({required this.data});
+  const _AnalyticsCategoryWidget({required this.data, this.expanded = false});
 
   final List<ChecklistAnalyticsCount> data;
+  final bool expanded;
 
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).primaryColor;
 
     return ListView.separated(
-      itemCount: data.length,
+      itemCount: expanded ? data.length : min(3, data.length),
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
       separatorBuilder: (_, _) => SizedBox(height: 10),
@@ -527,9 +596,10 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
 }
 
 class _AnalyticsOwnerWidget extends StatelessWidget {
-  const _AnalyticsOwnerWidget({required this.data});
+  const _AnalyticsOwnerWidget({required this.data, this.expanded = false});
 
   final List<ChecklistAnalyticsCount> data;
+  final bool expanded;
 
   @override
   Widget build(BuildContext context) {
@@ -553,7 +623,7 @@ class _AnalyticsOwnerWidget extends StatelessWidget {
         ),
         SizedBox(height: 6),
         ListView.separated(
-          itemCount: data.length,
+          itemCount: expanded ? data.length : min(3, data.length),
           shrinkWrap: true,
           physics: NeverScrollableScrollPhysics(),
           separatorBuilder: (_, _) => SizedBox(height: 10),
