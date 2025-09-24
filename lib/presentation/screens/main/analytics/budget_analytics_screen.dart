@@ -137,7 +137,7 @@ class _AnalyticsOverviewWidget extends StatelessWidget {
             context,
             icon: AppIcons.icTotalBudget,
             title: context.strings.totalBudget,
-            count: totalBudget.toString(),
+            count: totalBudget.toShortAmount(),
           ),
         ),
         Expanded(
@@ -145,7 +145,7 @@ class _AnalyticsOverviewWidget extends StatelessWidget {
             context,
             icon: AppIcons.icTotalPaid,
             title: context.strings.totalPaid,
-            count: totalPaid.toString(),
+            count: totalPaid.toShortAmount(),
           ),
         ),
       ],

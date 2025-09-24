@@ -11,9 +11,8 @@ class BarChartWidget extends StatelessWidget {
     if (data.isEmpty) return 10;
 
     final max = data.map((e) => e.value).reduce((a, b) => a > b ? a : b);
-    final adjustedMax = (max * 1.1).ceilToDouble();
-
-    return adjustedMax > 0 ? adjustedMax : 10;
+    final rounded = ((max / 10).ceil() * 10).toDouble();
+    return rounded;
   }
 
   static double getInterval(List<ChartData> data) {
