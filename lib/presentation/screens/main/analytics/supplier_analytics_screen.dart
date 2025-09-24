@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -61,6 +63,8 @@ class _AnalyticsContentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<AnalyticsCubit>();
+
     return SingleChildScrollView(
       padding: EdgeInsets.symmetric(vertical: 20, horizontal: 20),
       child: Column(
@@ -88,10 +92,30 @@ class _AnalyticsContentWidget extends StatelessWidget {
             content: _AnalyticsStatusWidget(data: data.distinctStatus),
           ),
           SizedBox(height: 10),
-          TitleContainerWidget(
-            title: context.strings.category,
-            infoButton: true,
-            content: _AnalyticsCategoryWidget(data: data.distinctCategory),
+          ValueListenableBuilder(
+            valueListenable: cubit.epCategory,
+            builder: (context, snapshot, _) {
+              return Column(
+                children: [
+                  TitleContainerWidget(
+                    title: context.strings.category,
+                    infoButton: true,
+                    content: _AnalyticsCategoryWidget(
+                      data: data.distinctCategory,
+                    ),
+                  ),
+                  ...data.distinctCategory.length > 3
+                      ? [
+                          SizedBox(height: 10),
+                          ShowMoreButtonWidget(
+                            expanded: snapshot,
+                            onPressed: () => cubit.epCategory.value = !snapshot,
+                          ),
+                        ]
+                      : [],
+                ],
+              );
+            },
           ),
           SizedBox(height: 10),
         ],
@@ -220,16 +244,17 @@ class _AnalyticsStatusWidget extends StatelessWidget {
 }
 
 class _AnalyticsCategoryWidget extends StatelessWidget {
-  const _AnalyticsCategoryWidget({required this.data});
+  const _AnalyticsCategoryWidget({required this.data, this.expanded = false});
 
   final List<SupplierAnalyticsCount> data;
+  final bool expanded;
 
   @override
   Widget build(BuildContext context) {
     final color = Theme.of(context).primaryColor;
 
     return ListView.separated(
-      itemCount: data.length,
+      itemCount: expanded ? data.length : min(3, data.length),
       shrinkWrap: true,
       physics: NeverScrollableScrollPhysics(),
       separatorBuilder: (_, _) => SizedBox(height: 10),
