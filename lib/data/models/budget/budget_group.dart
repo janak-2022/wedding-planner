@@ -44,4 +44,11 @@ abstract class BudgetGroup with _$BudgetGroup {
   List<String> getSelectedIds() {
     return budgets.where((e) => e.selected).map((e) => e.id).toList();
   }
+
+  List<String> getSelectedPaymentIds() {
+    return budgets
+        .where((e) => e.selected)
+        .map((e) => e.payment?.id ?? '')
+        .toList();
+  }
 }

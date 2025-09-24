@@ -171,7 +171,7 @@ class BudgetCubit extends Cubit<BudgetState> {
     if (tab.value == BudgetTabs.status) {
       return status.value.expand((e) => e.getSelectedIds()).toList();
     } else if (tab.value == BudgetTabs.date) {
-      return dates.value.expand((e) => e.getSelectedIds()).toList();
+      return dates.value.expand((e) => e.getSelectedPaymentIds()).toList();
     } else if (tab.value == BudgetTabs.category) {
       return categories.value.expand((e) => e.getSelectedIds()).toList();
     }
