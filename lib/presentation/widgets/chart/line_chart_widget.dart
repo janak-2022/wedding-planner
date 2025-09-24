@@ -162,9 +162,7 @@ class LineChartWidget extends StatelessWidget {
           spacing: 16,
           runSpacing: 8,
           children: List.generate(data.length, (i) {
-            final rIndex = reverseColor
-                ? (data.first.values.length - 1) - i
-                : i;
+            final rIndex = reverseColor ? (data.length - 1) - i : i;
 
             return LegendItem(
               color: color.getColorShade(
