@@ -94,7 +94,7 @@ class HomeGuestsWidget extends StatelessWidget {
   List<PieChartSectionData> _buildChartSections(List<ChartData> items) {
     final total = items.fold<int>(0, (sum, item) => sum + item.value);
 
-    final color = AppColors.bluePrimary.getColorShade(4);
+    final color = AppColors.bluePrimary/*.getColorShade(4)*/;
 
     if (total == 0) {
       return [

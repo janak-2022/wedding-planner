@@ -1412,4 +1412,6 @@ abstract interface class Translation {
   String get showMore;
 
   String get showLess;
+
+  String get noDataAvailable;
 }

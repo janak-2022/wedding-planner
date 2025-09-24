@@ -12,7 +12,7 @@ class BarChartWidget extends StatelessWidget {
 
     final max = data.map((e) => e.value).reduce((a, b) => a > b ? a : b);
     final rounded = ((max / 10).ceil() * 10).toDouble();
-    return rounded;
+    return rounded > 0 ? rounded : 10;
   }
 
   static double getInterval(List<ChartData> data) {
@@ -26,6 +26,8 @@ class BarChartWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    logger.fine(data);
+
     return AspectRatio(
       aspectRatio: 2,
       child: BarChart(

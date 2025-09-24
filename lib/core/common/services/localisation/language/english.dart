@@ -2269,4 +2269,7 @@ class English implements Translation {
 
   @override
   String get showLess => 'Show Less';
+
+  @override
+  String get noDataAvailable => 'No data available';
 }

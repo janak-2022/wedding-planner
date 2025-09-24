@@ -14,7 +14,7 @@ class DoughnutChartWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).primaryColor.getColorShade(4);
+    final color = Theme.of(context).primaryColor;
 
     return Column(
       children: [
@@ -23,33 +23,7 @@ class DoughnutChartWidget extends StatelessWidget {
           aspectRatio: 2,
           child: PieChart(
             PieChartData(
-              sections: List.generate(data.length, (index) {
-                final rIndex = reverseColor ? (data.length - 1) - index : index;
-
-                return PieChartSectionData(
-                  value: data[index].value.toDouble(),
-                  color: color.getColorShade(rIndex, totalShades: data.length),
-                  radius: 30,
-                  title: '',
-                  badgePositionPercentageOffset: 1,
-                  badgeWidget: Container(
-                    width: 26,
-                    height: 26,
-                    decoration: BoxDecoration(
-                      color: AppColors.cTabBackground,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      '${data[index].value}',
-                      style: context.textStyles.textStyle10.copyWith(
-                        fontWeight: FontWeight.w500,
-                        height: 1,
-                      ),
-                    ),
-                  ),
-                );
-              }),
+              sections: _buildChartSections(context, data),
               centerSpaceRadius: 40,
               sectionsSpace: 1,
             ),
@@ -79,5 +53,53 @@ class DoughnutChartWidget extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  List<PieChartSectionData> _buildChartSections(
+    BuildContext context,
+    List<ChartData> items,
+  ) {
+    final total = items.fold<int>(0, (sum, item) => sum + item.value);
+
+    final color = Theme.of(context).primaryColor;
+
+    if (total == 0) {
+      return [
+        PieChartSectionData(
+          value: 1,
+          color: AppColors.cDivider,
+          title: '',
+          radius: 30,
+        ),
+      ];
+    }
+
+    return List.generate(data.length, (index) {
+      final rIndex = reverseColor ? (data.length - 1) - index : index;
+
+      return PieChartSectionData(
+        value: data[index].value.toDouble(),
+        color: color.getColorShade(rIndex, totalShades: data.length),
+        radius: 30,
+        title: '',
+        badgePositionPercentageOffset: 1,
+        badgeWidget: Container(
+          width: 26,
+          height: 26,
+          decoration: BoxDecoration(
+            color: AppColors.cTabBackground,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            '${data[index].value}',
+            style: context.textStyles.textStyle10.copyWith(
+              fontWeight: FontWeight.w500,
+              height: 1,
+            ),
+          ),
+        ),
+      );
+    });
   }
 }

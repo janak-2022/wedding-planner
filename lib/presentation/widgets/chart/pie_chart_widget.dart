@@ -12,41 +12,47 @@ class PieChartWidget extends StatelessWidget {
     return Column(
       children: [
         SizedBox(height: 5),
-        AspectRatio(
-          aspectRatio: 2,
-          child: PieChart(
-            PieChartData(
-              sections: List.generate(data.length, (index) {
-                final color = Theme.of(context).primaryColor;
-                return PieChartSectionData(
-                  value: data[index].value.toDouble(),
-                  color: color.getColorShade(index, totalShades: data.length),
-                  radius: 70,
-                  title: '',
-                  badgePositionPercentageOffset: 1,
-                  badgeWidget: Container(
-                    width: 26,
-                    height: 26,
-                    decoration: BoxDecoration(
-                      color: AppColors.cTabBackground,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      '${data[index].value}',
-                      style: context.textStyles.textStyle10.copyWith(
-                        fontWeight: FontWeight.w500,
-                        height: 1,
-                      ),
-                    ),
+        data.isNotEmpty
+            ? AspectRatio(
+                aspectRatio: 2,
+                child: PieChart(
+                  PieChartData(
+                    sections: List.generate(data.length, (index) {
+                      final color = Theme.of(context).primaryColor;
+
+                      return PieChartSectionData(
+                        value: data[index].value.toDouble(),
+                        color: color.getColorShade(
+                          index,
+                          totalShades: data.length,
+                        ),
+                        radius: 70,
+                        title: '',
+                        badgePositionPercentageOffset: 1,
+                        badgeWidget: Container(
+                          width: 26,
+                          height: 26,
+                          decoration: BoxDecoration(
+                            color: AppColors.cTabBackground,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            '${data[index].value}',
+                            style: context.textStyles.textStyle10.copyWith(
+                              fontWeight: FontWeight.w500,
+                              height: 1,
+                            ),
+                          ),
+                        ),
+                      );
+                    }),
+                    centerSpaceRadius: 0,
+                    sectionsSpace: 1,
                   ),
-                );
-              }),
-              centerSpaceRadius: 0,
-              sectionsSpace: 1,
-            ),
-          ),
-        ),
+                ),
+              )
+            : EmptyDataMessage(),
         SizedBox(height: 20),
         Wrap(
           spacing: 10,
