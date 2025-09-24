@@ -34,13 +34,13 @@ abstract class BudgetFilterData with _$BudgetFilterData {
     return -1;
   }
 
-  String getSortBy() {
+  String? getSortBy() {
     if (sortBy?.id == '3' || sortBy?.id == '4') {
       return 'title';
     }
     if (sortBy?.id == '1' || sortBy?.id == '2') {
       return 'date';
     }
-    return 'groupName';
+    return null;
   }
 }
