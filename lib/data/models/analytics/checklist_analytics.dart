@@ -31,6 +31,7 @@ abstract class ChecklistAnalyticsCount with _$ChecklistAnalyticsCount {
 
   const factory ChecklistAnalyticsCount({
     @JsonKey(name: '_id') @Default('') String id,
+    @Default('') String title,
     @Default('') String name,
     @Default('') String icon,
     @Default(0) int count,

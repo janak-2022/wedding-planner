@@ -69,7 +69,7 @@ class _AnalyticsContentWidget extends StatelessWidget {
           TitleContainerWidget(
             title: context.strings.overview,
             content: _AnalyticsOverviewWidget(
-              totalRemaining: data.totalRemaining,
+              totalRemaining: data.totalChecklist,
               totalCompleted: data.totalDoneChecklist,
             ),
           ),
@@ -274,7 +274,7 @@ class _AnalyticsOverdueWidget extends StatelessWidget {
             return ContainerWidget(
               background: Colors.white,
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
                     padding: const EdgeInsets.all(8),
@@ -297,9 +297,7 @@ class _AnalyticsOverdueWidget extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          item.categoryName.isNotEmpty
-                              ? item.categoryName
-                              : context.strings.others,
+                          item.title,
                           style: context.textStyles.textStyle14,
                         ),
                         Text(
@@ -313,6 +311,7 @@ class _AnalyticsOverdueWidget extends StatelessWidget {
                       ],
                     ),
                   ),
+                  SizedBox(width: 10),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [

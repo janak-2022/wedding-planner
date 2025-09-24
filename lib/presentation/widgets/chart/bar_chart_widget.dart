@@ -94,13 +94,16 @@ class BarChartWidget extends StatelessWidget {
             ],
           ),
           barGroups: List.generate(data.length, (index) {
+            final color = Theme.of(context).primaryColor;
+            final rIndex = (data.length - 1) - index;
+
             return BarChartGroupData(
               x: index,
               barRods: [
                 BarChartRodData(
                   width: 26,
                   toY: data[index].value.toDouble(),
-                  color: Theme.of(context).primaryColor.getColorShade(4),
+                  color: color.getColorShade(rIndex, totalShades: data.length),
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(13),
                     topRight: Radius.circular(13),
