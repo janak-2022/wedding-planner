@@ -30,18 +30,30 @@ class TabSupplierFavouriteWidget extends StatelessWidget {
                   children: [
                     _CountsHeaderWidget(),
                     SizedBox(height: 16),
-                    _SuppliersWidget(
-                      items: snapshot,
-                      onTap: (value, index) {
-                        if (cubit.selection.value) {
-                          final items = [...snapshot]..[index] = value;
-                          cubit.favourites.value = items;
-                          cubit.onUpdateCounter();
-                        } else {
-                          cubit.onCreateSupplierTap(context, id: value.id);
-                        }
-                      },
-                    ),
+                    snapshot.isNotEmpty
+                        ? _SuppliersWidget(
+                            items: snapshot,
+                            onTap: (value, index) {
+                              if (cubit.selection.value) {
+                                final items = [...snapshot]..[index] = value;
+                                cubit.favourites.value = items;
+                                cubit.onUpdateCounter();
+                              } else {
+                                cubit.onCreateSupplierTap(
+                                  context,
+                                  id: value.id,
+                                );
+                              }
+                            },
+                          )
+                        : Padding(
+                            padding: const EdgeInsets.only(top: 100),
+                            child: NoDataFoundWidget(
+                              image: AppImages.imgNoBudgetData,
+                              title: context.strings.noBudgetTitle,
+                              description: context.strings.noBudgetDescription,
+                            ),
+                          ),
                     SizedBox(height: 70),
                   ],
                 );
