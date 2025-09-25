@@ -9,7 +9,8 @@ class SupplierScreen extends StatefulWidget {
   State<SupplierScreen> createState() => _SupplierScreenState();
 }
 
-class _SupplierScreenState extends State<SupplierScreen> with SingleTickerProviderStateMixin {
+class _SupplierScreenState extends State<SupplierScreen>
+    with SingleTickerProviderStateMixin {
   TabController? _tabController;
 
   final _tabKeys = List.generate(2, (_) => GlobalKey());
@@ -94,7 +95,9 @@ class _SupplierScreenState extends State<SupplierScreen> with SingleTickerProvid
                         ? '${context.strings.selected} ($count)'
                         : context.strings.supplier,
                     automaticallyDrawer: true,
-                    onFilter: snapshot ? null : (type) => _onMenuChanged(context, type),
+                    onFilter: snapshot
+                        ? null
+                        : (type) => _onMenuChanged(context, type),
                     onClose: !snapshot ? null : () => cubit.onClearSelection(),
                   ),
                   floatingActionButton: snapshot
@@ -102,7 +105,8 @@ class _SupplierScreenState extends State<SupplierScreen> with SingleTickerProvid
                       : CircleShowCase(
                           showcaseKey: _fabKey,
                           title: context.strings.tutorialSupplierAddTitle,
-                          description: context.strings.tutorialSupplierAddMessage,
+                          description:
+                              context.strings.tutorialSupplierAddMessage,
                           controller: controller,
                           child: FloatingActionButton(
                             child: const Icon(Icons.add),
@@ -125,7 +129,9 @@ class _SupplierScreenState extends State<SupplierScreen> with SingleTickerProvid
                               tabs: List.generate(tabs.length, (index) {
                                 return index == 0 || index == 1
                                     ? RectShowcaseWidget(
-                                        showcaseKey: index == 0 ? _tabKeys.first : _tabKeys.last,
+                                        showcaseKey: index == 0
+                                            ? _tabKeys.first
+                                            : _tabKeys.last,
                                         title: tabs[index].localizedValue(
                                           context,
                                         ),
@@ -133,13 +139,22 @@ class _SupplierScreenState extends State<SupplierScreen> with SingleTickerProvid
                                             ? descriptions.first
                                             : descriptions.last,
                                         controller: controller,
-                                        child: Tab(text: tabs[index].localizedValue(context)),
+                                        child: Tab(
+                                          text: tabs[index].localizedValue(
+                                            context,
+                                          ),
+                                        ),
                                       )
-                                    : Tab(text: tabs[index].localizedValue(context));
+                                    : Tab(
+                                        text: tabs[index].localizedValue(
+                                          context,
+                                        ),
+                                      );
                               }),
                               onTap: (index) {
                                 if (state.isLoading) {
-                                  _tabController?.index = _tabController?.previousIndex ?? 0;
+                                  _tabController?.index =
+                                      _tabController?.previousIndex ?? 0;
                                 } else {
                                   if (cubit.tab.value != tabs[index]) {
                                     cubit.tab.value = tabs[index];
@@ -227,6 +242,73 @@ class _SupplierFiltersWidget extends StatelessWidget {
           text: data.sortBy!.name,
           onRemove: () {
             _onFilterUpdated(context, data.copyWith(sortBy: null));
+          },
+        ),
+      );
+    }
+
+    if (data.status != null) {
+      filters.add(
+        FilterItemWidget(
+          text: data.status!.localizedValue(context),
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(status: null));
+          },
+        ),
+      );
+    }
+
+    if (data.payment != null) {
+      filters.add(
+        FilterItemWidget(
+          text: data.payment!.when(
+            noPayment: () => context.strings.noPayment,
+            partial: () => context.strings.partial,
+            fullPayment: () => context.strings.fullPayment,
+          ),
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(payment: null));
+          },
+        ),
+      );
+    }
+
+    if (data.category != null) {
+      filters.add(
+        FilterItemWidget(
+          text: data.category!.name,
+          onRemove: () {
+            _onFilterUpdated(context, data.copyWith(category: null));
+          },
+        ),
+      );
+    }
+
+    if (data.price != Constants.budget) {
+      filters.add(
+        FilterItemWidget(
+          text:
+          '${context.strings.budget}: ${data.price.min} - ${data.price.max}',
+          onRemove: () {
+            _onFilterUpdated(
+              context,
+              data.copyWith(price: Constants.budget),
+            );
+          },
+        ),
+      );
+    }
+
+    if (data.rating != Constants.rating) {
+      filters.add(
+        FilterItemWidget(
+          text:
+          '${context.strings.rating}: ${data.rating.min} - ${data.rating.max}',
+          onRemove: () {
+            _onFilterUpdated(
+              context,
+              data.copyWith(rating: Constants.rating),
+            );
           },
         ),
       );
