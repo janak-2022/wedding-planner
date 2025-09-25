@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:perfect_wedding_planner/core/utils/platform_utils.dart';
 import 'package:perfect_wedding_planner/presentation/screens/auth/forgot_password_screen.dart';
 import 'package:perfect_wedding_planner/presentation/screens/auth/login_screen.dart';
 import 'package:perfect_wedding_planner/presentation/screens/auth/register_screen.dart';
@@ -22,25 +23,70 @@ class AppRouter {
     router = GoRouter(
       debugLogDiagnostics: true,
       initialLocation: '/',
+      // Web-specific URL configuration
+      urlPathStrategy: UrlPathStrategy.path,
       routes: [
         // Splash and onboarding
         GoRoute(
           path: '/',
           builder: (context, state) => const SplashScreen(),
+          // Add page title for web
+          pageBuilder: (context, state) => CustomTransitionPage(
+            key: state.pageKey,
+            child: const SplashScreen(),
+            transitionsBuilder: PlatformUtils.isWeb 
+                ? (context, animation, secondaryAnimation, child) => child
+                : (context, animation, secondaryAnimation, child) => 
+                    FadeTransition(opacity: animation, child: child),
+          ),
         ),
         GoRoute(
           path: '/onboarding',
           builder: (context, state) => const OnboardingScreen(),
+          pageBuilder: (context, state) => CustomTransitionPage(
+            key: state.pageKey,
+            child: const OnboardingScreen(),
+            transitionsBuilder: PlatformUtils.isWeb 
+                ? (context, animation, secondaryAnimation, child) => child
+                : (context, animation, secondaryAnimation, child) => 
+                    SlideTransition(
+                      position: animation.drive(
+                        Tween(begin: const Offset(1.0, 0.0), end: Offset.zero),
+                      ),
+                      child: child,
+                    ),
+          ),
         ),
         
         // Auth routes
         GoRoute(
           path: '/login',
           builder: (context, state) => const LoginScreen(),
+          pageBuilder: (context, state) => CustomTransitionPage(
+            key: state.pageKey,
+            child: const LoginScreen(),
+            transitionsBuilder: PlatformUtils.isWeb 
+                ? (context, animation, secondaryAnimation, child) => child
+                : (context, animation, secondaryAnimation, child) => 
+                    FadeTransition(opacity: animation, child: child),
+          ),
         ),
         GoRoute(
           path: '/register',
           builder: (context, state) => const RegisterScreen(),
+          pageBuilder: (context, state) => CustomTransitionPage(
+            key: state.pageKey,
+            child: const RegisterScreen(),
+            transitionsBuilder: PlatformUtils.isWeb 
+                ? (context, animation, secondaryAnimation, child) => child
+                : (context, animation, secondaryAnimation, child) => 
+                    SlideTransition(
+                      position: animation.drive(
+                        Tween(begin: const Offset(1.0, 0.0), end: Offset.zero),
+                      ),
+                      child: child,
+                    ),
+          ),
         ),
         GoRoute(
           path: '/forgot-password',

@@ -2,6 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:perfect_wedding_planner/core/network/dio_client.dart';
 import 'package:perfect_wedding_planner/core/router/app_router.dart';
+import 'package:perfect_wedding_planner/core/services/storage_service.dart';
+import 'package:perfect_wedding_planner/core/services/connectivity_service.dart';
 import 'package:perfect_wedding_planner/data/datasources/auth_remote_data_source.dart';
 import 'package:perfect_wedding_planner/data/repositories/auth_repository_impl.dart';
 import 'package:perfect_wedding_planner/data/repositories/budget_repository_impl.dart';
@@ -24,6 +26,10 @@ Future<void> initDependencies() async {
   // External dependencies
   final sharedPreferences = await SharedPreferences.getInstance();
   getIt.registerSingleton<SharedPreferences>(sharedPreferences);
+  
+  // Initialize services
+  await StorageService.init();
+  await ConnectivityService.init();
   
   // Router
   getIt.registerSingleton<AppRouter>(AppRouter());

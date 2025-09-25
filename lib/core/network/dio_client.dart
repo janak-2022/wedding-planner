@@ -1,8 +1,10 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:perfect_wedding_planner/core/config/env_config.dart';
 import 'package:perfect_wedding_planner/core/constants/api_constants.dart';
 import 'package:perfect_wedding_planner/core/network/interceptors/auth_interceptor.dart';
 import 'package:perfect_wedding_planner/core/network/interceptors/logging_interceptor.dart';
+import 'package:dio_web_adapter/dio_web_adapter.dart' if (dart.library.html) 'package:dio_web_adapter/dio_web_adapter.dart';
 
 class DioClient {
   static Dio createDio() {
@@ -21,6 +23,11 @@ class DioClient {
         },
       ),
     );
+
+    // Configure web adapter for better web compatibility
+    if (kIsWeb) {
+      dio.httpClientAdapter = BrowserHttpClientAdapter();
+    }
 
     // Add interceptors
     dio.interceptors.add(AuthInterceptor());

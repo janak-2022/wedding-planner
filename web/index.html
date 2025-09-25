@@ -18,24 +18,64 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="description" content="Perfect Wedding Planner - Your comprehensive wedding planning solution">
+  <meta name="keywords" content="wedding, planner, budget, guests, vendors, checklist, planning">
+  <meta name="author" content="Perfect Wedding Planner">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://perfectweddingplanner.com/">
+  <meta property="og:title" content="Perfect Wedding Planner">
+  <meta property="og:description" content="Your comprehensive wedding planning solution">
+  <meta property="og:image" content="https://perfectweddingplanner.com/icons/Icon-512.png">
+  
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://perfectweddingplanner.com/">
+  <meta property="twitter:title" content="Perfect Wedding Planner">
+  <meta property="twitter:description" content="Your comprehensive wedding planning solution">
+  <meta property="twitter:image" content="https://perfectweddingplanner.com/icons/Icon-512.png">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Perfect Wedding Planner">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  
+  <!-- PWA meta tags -->
+  <meta name="theme-color" content="#FF5A79">
+  <meta name="msapplication-navbutton-color" content="#FF5A79">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.ico">
 
   <title>Perfect Wedding Planner</title>
   <link rel="manifest" href="manifest.json">
+  
+  <!-- Preload critical resources -->
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" as="style">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
 
   <!-- Add loading indicator styles -->
   <style>
+    * {
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    
     .loading {
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       margin: 0;
@@ -44,19 +84,89 @@
       left: 0;
       height: 100%;
       width: 100%;
-      background-color: #ffffff;
+      background: linear-gradient(135deg, #FF5A79 0%, #FF8C9E 100%);
+      color: white;
     }
+    
+    .loading-logo {
+      width: 80px;
+      height: 80px;
+      background-color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      animation: pulse 2s infinite;
+    }
+    
+    .loading-logo::before {
+      content: '♥';
+      font-size: 40px;
+      color: #FF5A79;
+    }
+    
     .loading-text {
-      font-family: Arial, sans-serif;
+      font-family: 'Playfair Display', serif;
       font-size: 24px;
-      color: #333333;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 8px;
+    }
+    
+    .loading-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 32px;
+    }
+    
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top: 3px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Hide loading screen when Flutter is ready */
+    .flutter-ready .loading {
+      display: none;
     }
   </style>
 </head>
 <body>
   <div id="loading" class="loading">
-    <div class="loading-text">Loading Perfect Wedding Planner...</div>
+    <div class="loading-logo"></div>
+    <div class="loading-text">Perfect Wedding Planner</div>
+    <div class="loading-subtitle">Planning your perfect day...</div>
+    <div class="loading-spinner"></div>
   </div>
+  
+  <script>
+    // Hide loading screen when Flutter is ready
+    window.addEventListener('flutter-first-frame', function () {
+      document.body.classList.add('flutter-ready');
+    });
+    
+    // Fallback to hide loading screen after 10 seconds
+    setTimeout(function() {
+      document.body.classList.add('flutter-ready');
+    }, 10000);
+  </script>
+  
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

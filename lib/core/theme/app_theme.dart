@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:perfect_wedding_planner/core/theme/app_colors.dart';
 import 'package:perfect_wedding_planner/core/theme/text_styles.dart';
+import 'package:perfect_wedding_planner/core/utils/platform_utils.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {
@@ -31,6 +32,28 @@ class AppTheme {
         type: BottomNavigationBarType.fixed,
         elevation: 8,
       ),
+      // Web-specific hover effects
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+          textStyle: TextStyles.button,
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          elevation: 0,
+        ).copyWith(
+          overlayColor: WidgetStateProperty.resolveWith<Color?>(
+            (Set<WidgetState> states) {
+              if (states.contains(WidgetState.hovered) && PlatformUtils.isWeb) {
+                return Colors.white.withOpacity(0.1);
+              }
+              return null;
+            },
+          ),
+        ),
+      ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
@@ -52,6 +75,15 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
+        ).copyWith(
+          overlayColor: WidgetStateProperty.resolveWith<Color?>(
+            (Set<WidgetState> states) {
+              if (states.contains(WidgetState.hovered) && PlatformUtils.isWeb) {
+                return AppColors.primary.withOpacity(0.05);
+              }
+              return null;
+            },
+          ),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
@@ -59,6 +91,15 @@ class AppTheme {
           foregroundColor: AppColors.primary,
           textStyle: TextStyles.button,
           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+        ).copyWith(
+          overlayColor: WidgetStateProperty.resolveWith<Color?>(
+            (Set<WidgetState> states) {
+              if (states.contains(WidgetState.hovered) && PlatformUtils.isWeb) {
+                return AppColors.primary.withOpacity(0.05);
+              }
+              return null;
+            },
+          ),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
