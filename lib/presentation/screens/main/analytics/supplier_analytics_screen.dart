@@ -102,6 +102,7 @@ class _AnalyticsContentWidget extends StatelessWidget {
                     infoButton: true,
                     content: _AnalyticsCategoryWidget(
                       data: data.distinctCategory,
+                      expanded: snapshot,
                     ),
                   ),
                   ...data.distinctCategory.length > 3
@@ -225,7 +226,7 @@ class _AnalyticsStatusWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = data.reversed.map((e) {
+    final items = data.map((e) {
       final status = e.status?.when(
         identified: () => context.strings.identified,
         requested: () => context.strings.requested,
@@ -261,8 +262,6 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
       itemBuilder: (context, index) {
         final item = data[index];
         final icon = CategoryIcon.fromName(item.icon);
-
-        final total = item.count + item.remaining + item.booked;
 
         return Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -300,7 +299,7 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        '${item.booked}/${item.count}',
+                        '${item.bookedCount}/${item.count}',
                         style: context.textStyles.textStyle12.copyWith(
                           color: AppColors.cTextLight,
                           fontWeight: FontWeight.w500,
@@ -312,21 +311,29 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                   SizedBox(height: 10),
                   PrimerProgressBar(
                     showLegend: false,
-                    maxTotalValue: item.count > 0 ? item.count : 1,
+                    maxTotalValue: item.total > 0 ? item.total : 1,
                     barStyle: SegmentedBarStyle(
                       gap: 0.1,
                       size: 6,
                       padding: EdgeInsets.zero,
-                      backgroundColor: color.getColorShade(10),
+                      backgroundColor: color.getColorShade(4),
                     ),
                     segments: [
                       Segment(
-                        value: item.booked,
-                        color: color,
+                        value: item.bookedCount,
+                        color: color.getColorShade(1, totalShades: 4),
                       ),
                       Segment(
-                        value: item.count - item.booked,
-                        color: color.withAlpha(10),
+                        value: item.rejectedCount,
+                        color: color.getColorShade(2, totalShades: 4),
+                      ),
+                      Segment(
+                        value: item.requestedCount,
+                        color: color.getColorShade(3, totalShades: 4),
+                      ),
+                      Segment(
+                        value: item.identifiedCount,
+                        color: color.getColorShade(4, totalShades: 4),
                       ),
                     ],
                   ),

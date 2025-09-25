@@ -30,7 +30,10 @@ abstract class SupplierAnalyticsCount with _$SupplierAnalyticsCount {
     @Default('') String name,
     @Default('') String icon,
     @Default(0) int count,
-    @Default(0) int booked,
+    @Default(0) int identifiedCount,
+    @Default(0) int requestedCount,
+    @Default(0) int rejectedCount,
+    @Default(0) int bookedCount,
     SupplierStatus? status,
     @JsonKey(fromJson: ratingFromJson, toJson: ratingToJson)
     @Default(Rating.none)
@@ -40,5 +43,6 @@ abstract class SupplierAnalyticsCount with _$SupplierAnalyticsCount {
   factory SupplierAnalyticsCount.fromJson(Map<String, dynamic> json) =>
       _$SupplierAnalyticsCountFromJson(json);
 
-  int get remaining => count - booked;
+  int get total =>
+      identifiedCount + requestedCount + rejectedCount + bookedCount;
 }
