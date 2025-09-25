@@ -96,7 +96,7 @@ class SupplierCubit extends Cubit<SupplierState> {
       category: filter.value.category?.id,
       rating: filter.value.rating,
       priceRange: filter.value.price,
-      dueDate: filter.value.payment?.name,
+      payments: filter.value.payment?.name,
     );
 
     counts.value = await _getCountsUC.getSupplierCounts();

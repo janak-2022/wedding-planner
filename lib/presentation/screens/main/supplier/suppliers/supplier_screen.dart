@@ -263,7 +263,7 @@ class _SupplierFiltersWidget extends StatelessWidget {
         FilterItemWidget(
           text: data.payment!.when(
             noPayment: () => context.strings.noPayment,
-            partial: () => context.strings.partial,
+            partialPayment: () => context.strings.partial,
             fullPayment: () => context.strings.fullPayment,
           ),
           onRemove: () {

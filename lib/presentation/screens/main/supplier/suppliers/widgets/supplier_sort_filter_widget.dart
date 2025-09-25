@@ -253,8 +253,8 @@ class _PaymentFilterWidget extends StatelessWidget {
             SizedBox(width: 10),
             _buildDueStatusOption(
               context,
-              status: PaymentType.partial,
-              selected: item == PaymentType.partial,
+              status: PaymentType.partialPayment,
+              selected: item == PaymentType.partialPayment,
               onSelect: onSelect,
             ),
             SizedBox(width: 10),
@@ -293,7 +293,7 @@ class _PaymentFilterWidget extends StatelessWidget {
           child: AutoSizeText(
             status.when(
               noPayment: () => context.strings.noPayment,
-              partial: () => context.strings.partial,
+              partialPayment: () => context.strings.partial,
               fullPayment: () => context.strings.fullPayment,
             ),
             style: context.textStyles.textStyle14.copyWith(

@@ -19,6 +19,7 @@ abstract class PaginationParams with _$PaginationParams {
     @JsonKey(includeIfNull: false) String? dueDate,
     @JsonKey(includeIfNull: false) String? startDate,
     @JsonKey(includeIfNull: false) String? endDate,
+    @JsonKey(includeIfNull: false) String? payments,
     @JsonKey(includeIfNull: false) String? assign,
     @JsonKey(includeIfNull: false, toJson: _ageToJson) Range? age,
     @JsonKey(includeIfNull: false) String? status,

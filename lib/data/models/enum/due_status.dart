@@ -17,19 +17,19 @@ enum DueStatus {
 
 enum PaymentType {
   noPayment,
-  partial,
+  partialPayment,
   fullPayment;
 
   T when<T>({
     required T Function() noPayment,
-    required T Function() partial,
+    required T Function() partialPayment,
     required T Function() fullPayment,
   }) {
     switch (this) {
       case PaymentType.noPayment:
         return noPayment();
-      case PaymentType.partial:
-        return partial();
+      case PaymentType.partialPayment:
+        return partialPayment();
       case PaymentType.fullPayment:
         return fullPayment();
     }
