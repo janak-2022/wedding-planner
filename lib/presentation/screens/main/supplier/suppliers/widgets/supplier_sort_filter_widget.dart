@@ -373,7 +373,7 @@ class _RatingFilterWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          context.strings.ourRating,
+          context.strings.rating,
           style: context.textStyles.textStyle16.copyWith(
             fontWeight: FontWeight.w600,
           ),

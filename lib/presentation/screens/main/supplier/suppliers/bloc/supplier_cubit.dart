@@ -94,6 +94,7 @@ class SupplierCubit extends Cubit<SupplierState> {
       sort: filter.value.getSort(),
       status: filter.value.status?.toJson(),
       category: filter.value.category?.id,
+      rating: filter.value.rating,
       priceRange: filter.value.price,
       dueDate: filter.value.payment?.name,
     );

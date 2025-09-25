@@ -34,6 +34,7 @@ abstract class PaginationParams with _$PaginationParams {
     @JsonKey(includeToJson: false) @Default(0) int page,
     @JsonKey(includeToJson: false) @Default(20) int limit,
     @JsonKey(includeIfNull: false, toJson: _priceToJson) Range? priceRange,
+    @JsonKey(includeIfNull: false, toJson: _ratingToJson) Range? rating,
   }) = _PaginationParams;
 
   factory PaginationParams.fromJson(Map<String, Object?> json) =>
@@ -47,6 +48,11 @@ Map<String, dynamic>? _ageToJson(Range? value) {
 
 Map<String, dynamic>? _priceToJson(Range? value) {
   if (value == Constants.budget) return null;
+  return value?.toJson();
+}
+
+Map<String, dynamic>? _ratingToJson(Range? value) {
+  if (value == Constants.rating) return null;
   return value?.toJson();
 }
 
