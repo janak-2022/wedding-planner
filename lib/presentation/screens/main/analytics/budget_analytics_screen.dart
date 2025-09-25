@@ -351,9 +351,6 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
         final item = data[index];
         final icon = CategoryIcon.fromName(item.icon);
 
-        final total =
-            item.totalAllocated + item.totalRemaining + item.totalUtilized;
-
         return Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -406,7 +403,7 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                   SizedBox(height: 10),
                   PrimerProgressBar(
                     showLegend: false,
-                    maxTotalValue: total > 0 ? total : 1,
+                    maxTotalValue: item.total > 0 ? item.total : 1,
                     barStyle: SegmentedBarStyle(
                       gap: 0.1,
                       size: 6,
@@ -415,15 +412,15 @@ class _AnalyticsCategoryWidget extends StatelessWidget {
                     ),
                     segments: [
                       Segment(
-                        value: item.totalUtilized,
+                        value: item.paidAllocated,
                         color: color.getColorShade(1, totalShades: 3),
                       ),
                       Segment(
-                        value: item.totalRemaining,
+                        value: item.bookedAllocated,
                         color: color.getColorShade(2, totalShades: 3),
                       ),
                       Segment(
-                        value: item.totalAllocated,
+                        value: item.planningAllocated,
                         color: color.getColorShade(3, totalShades: 3),
                       ),
                     ],

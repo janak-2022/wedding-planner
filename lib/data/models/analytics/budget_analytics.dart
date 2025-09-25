@@ -35,11 +35,14 @@ abstract class BudgetAnalyticsCount with _$BudgetAnalyticsCount {
     @Default(0) int totalPending,
     @Default(0) int totalAllocated,
     @Default(0) int totalUtilized,
+    @Default(0) int paidAllocated,
+    @Default(0) int bookedAllocated,
+    @Default(0) int planningAllocated,
     BudgetStatus? status,
   }) = _BudgetAnalyticsCount;
 
   factory BudgetAnalyticsCount.fromJson(Map<String, dynamic> json) =>
       _$BudgetAnalyticsCountFromJson(json);
 
-  int get totalRemaining => totalAllocated - totalUtilized;
+  int get total => paidAllocated + bookedAllocated + planningAllocated;
 }
